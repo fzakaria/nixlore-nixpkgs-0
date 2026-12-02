@@ -1,32 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sdl-jstest: enable on darwin
-Date: Wed, 02 Dec 2026 07:37:15 +0000
-Message-ID: <596462.patch.5ee02e81fa13@nixpkgs.nixlore.dev>
-In-Reply-To: <596462@nixpkgs.nixlore.dev>
-References: <596462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] magento-cache-clean: 1.1.6 -> 1.2.0
+Date: Wed, 02 Dec 2026 07:37:17 +0000
+Message-ID: <596463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596462/commits/5ee02e81fa13a3628ccaf1d1b1ee52906fac82c6
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/sd/sdl-jstest/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #596429.
 
-diff --git a/pkgs/by-name/sd/sdl-jstest/package.nix b/pkgs/by-name/sd/sdl-jstest/package.nix
-index 3d6ba43435fa..8e6c6fa64517 100644
---- a/pkgs/by-name/sd/sdl-jstest/package.nix
-+++ b/pkgs/by-name/sd/sdl-jstest/package.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/Grumbel/sdl-jstest";
-     description = "Simple SDL joystick test application for the console";
-     license = lib.licenses.gpl3Plus;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = with lib.maintainers; [
-       yuannan
-     ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596463
+base-commit: dc69caad4c8e60b84dd2a50dea54d8c56b75c3ff
