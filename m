@@ -1,195 +1,31 @@
 From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] speech-tools: fix naming conflict with C++ concepts
-Date: Wed, 02 Dec 2026 17:40:42 +0000
-Message-ID: <596722.patch.7cb2af659b04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] speech-tools: switch from `sha256` to `hash`
+Date: Wed, 02 Dec 2026 17:40:43 +0000
+Message-ID: <596722.patch.176cdb00e032@nixpkgs.nixlore.dev>
 In-Reply-To: <596722@nixpkgs.nixlore.dev>
 References: <596722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596722/commits/7cb2af659b041d436727e1449d3a70d2b9ce7425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596722/commits/176cdb00e032c18a1d3a59d97479eca60bb558f8
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sp/speech-tools/fix-concepts.patch        | 156 ++++++++++++++++++
- pkgs/by-name/sp/speech-tools/package.nix      |   2 +
- 2 files changed, 158 insertions(+)
- create mode 100644 pkgs/by-name/sp/speech-tools/fix-concepts.patch
+ pkgs/by-name/sp/speech-tools/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sp/speech-tools/fix-concepts.patch b/pkgs/by-name/sp/speech-tools/fix-concepts.patch
-new file mode 100644
-index 000000000000..0817a0e6a220
---- /dev/null
-+++ b/pkgs/by-name/sp/speech-tools/fix-concepts.patch
-@@ -0,0 +1,156 @@
-+diff --git a/include/ling_class/EST_Relation.h b/include/ling_class/EST_Relation.h2
-+index c6a89d4..50b7adf 100644
-+--- a/include/ling_class/EST_Relation.h
-++++ b/include/ling_class/EST_Relation.h2
-+@@ -200,7 +200,7 @@ class EST_Relation
-+     friend class EST_Item;
-+ };
-+ 
-+-VAL_REGISTER_CLASS_DCLS(relation,EST_Relation)
-++VAL_REGISTER_CLASS_DCLS(est_relation,EST_Relation)
-+ 
-+ inline bool operator==(const EST_Relation &a, const EST_Relation &b)
-+    { return (&a == &b); }
-+diff --git a/ling_class/EST_UtteranceFile.cc b/ling_class/EST_UtteranceFile.cc2
-+index cce5a88..ad2727c 100644
-+--- a/ling_class/EST_UtteranceFile.cc
-++++ b/ling_class/EST_UtteranceFile.cc2
-+@@ -276,7 +276,7 @@ EST_write_status EST_UtteranceFile::save_est_ascii(ostream &outf,const EST_Utter
-+     EST_Features::Entries p;
-+     for (p.begin(utt.relations); p; p++)
-+     {
-+-	v = relation(p->v)->save(outf,sinames);
-++	v = est_relation(p->v)->save(outf,sinames);
-+ 	if (v == write_fail) return v;
-+     }
-+     outf << "End_of_Relations\n";
-+@@ -300,7 +300,7 @@ static EST_write_status utt_save_all_contents(ostream &outf,
-+     EST_Features::Entries p;
-+     for (p.begin(utt.relations); p; p++)
-+     {
-+-	v = utt_save_all_contents(outf,relation(p->v)->head(),
-++	v = utt_save_all_contents(outf,est_relation(p->v)->head(),
-+ 				  sinames,si_count);
-+ 	if (v == write_fail) return v;
-+     }
-+@@ -381,7 +381,7 @@ EST_write_status EST_UtteranceFile::save_xlabel(ostream &outf,
-+ 
-+     for (p.begin(utt.relations); p; p++)
-+     {
-+-        rel = ::relation(p->v);
-++        rel = ::est_relation(p->v);
-+ 
-+         EST_Item * hd = rel->head();
-+ 
-+@@ -486,7 +486,7 @@ EST_write_status EST_UtteranceFile::save_genxml(ostream &outf,
-+ 
-+     for (p.begin(utt.relations); p; ++p)
-+     {
-+-        EST_Relation *rel = ::relation(p->v);
-++        EST_Relation *rel = ::est_relation(p->v);
-+         EST_Item * hd = rel->head();
-+       
-+         while (hd)
-+@@ -520,7 +520,7 @@ EST_write_status EST_UtteranceFile::save_genxml(ostream &outf,
-+ 
-+     for (p.begin(utt.relations); p; ++p)
-+     {
-+-        EST_Relation *rel = ::relation(p->v);
-++        EST_Relation *rel = ::est_relation(p->v);
-+ 
-+         EST_Item * hd = rel->head();
-+ 
-+diff --git a/ling_class/EST_Utterance.cc b/ling_class/EST_Utterance.cc2
-+index c9b0855..0fe22e7 100644
-+--- a/ling_class/EST_Utterance.cc
-++++ b/ling_class/EST_Utterance.cc2
-+@@ -92,7 +92,7 @@ void EST_Utterance::clear_relations()
-+ {
-+     EST_Features::Entries p;
-+     for (p.begin(relations); p; p++)
-+-	::relation(p->v)->clear();
-++	est_relation(p->v)->clear();
-+ }
-+ 
-+ EST_Relation *EST_Utterance::create_relation(const EST_String &n)
-+@@ -134,7 +134,7 @@ EST_Item *EST_Utterance::id(const EST_String &n) const
-+     EST_Features::Entries p;
-+     
-+     for (p.begin(relations); p; p++)
-+-	for (s = ::relation(p->v)->head(); s; s = next_item(s))
-++	for (s = est_relation(p->v)->head(); s; s = next_item(s))
-+ 	    if ((t = item_id(s, n)) != 0)
-+ 		return t;
-+     EST_error("Could not find item matching id %s\n", (const char *)n);
-+@@ -146,7 +146,7 @@ void EST_Utterance::evaluate_all_features()
-+     EST_Features::Entries p;
-+ 
-+     for (p.begin(relations); p; p++)
-+-	::relation(p->v)->evaluate_item_features();
-++	est_relation(p->v)->evaluate_item_features();
-+ }
-+ 
-+ void EST_Utterance::remove_relation(const EST_String &n)
-+@@ -160,11 +160,11 @@ void EST_Utterance::remove_relation(const EST_String &n)
-+ EST_Relation *EST_Utterance::relation(const char *name,int err) const
-+ {
-+     if (err)
-+-	return ::relation(relations.f(name));
-++	return est_relation(relations.f(name));
-+     else
-+     {
-+ 	EST_Relation *r = 0;
-+-	return ::relation(relations.f(name,est_val(r)));
-++	return est_relation(relations.f(name,est_val(r)));
-+     }
-+ }
-+ 
-+@@ -210,7 +210,7 @@ void EST_Utterance::copy(const EST_Utterance &u)
-+     EST_Features::Entries r;
-+     for (r.begin(u.relations); r; r++)
-+     {
-+-	EST_Relation *rr = ::relation(r->v);
-++	EST_Relation *rr = est_relation(r->v);
-+ 	nrel = create_relation(rr->name());
-+ 	nrel->f = rr->f;
-+ 	if (rr->head() != 0)
-+@@ -269,7 +269,7 @@ int utterance_merge(EST_Utterance &utt,
-+     EST_Features::Entries ri;
-+     for(ri.begin(utt.relations); ri; ri++)
-+     {
-+-	EST_Relation *rel = relation(ri->v);
-++	EST_Relation *rel = est_relation(ri->v);
-+ 	for(EST_Item *i=rel->head(); i != NULL; i=next_item(i))
-+ 	{
-+ 	    EST_String id = i->S(feature);
-+@@ -280,7 +280,7 @@ int utterance_merge(EST_Utterance &utt,
-+     EST_Features::Entries eri;
-+     for(eri.begin(extra.relations); eri; eri++)
-+     {
-+-	EST_Relation *rel = relation(eri->v);
-++	EST_Relation *rel = est_relation(eri->v);
-+ 	EST_String rel_name = rel->name();
-+ 
-+ 	while (utt.relation_present(rel_name))
-+@@ -330,7 +330,7 @@ int utterance_merge(EST_Utterance &utt,
-+     EST_Features::Entries r;
-+     for (r.begin(sub_utt.relations); r; r++)
-+     {
-+-	EST_Relation *rr = ::relation(r->v);
-++	EST_Relation *rr = ::est_relation(r->v);
-+ 	if (rr->name() != utt_root->relation_name())
-+ 	{
-+ 	    if (!utt.relation_present(rr->name()))
-+diff --git a/ling_class/EST_Relation.cc b/ling_class/EST_Relation.cc2
-+index 8f47130..0fe32f8 100644
-+--- a/ling_class/EST_Relation.cc
-++++ b/ling_class/EST_Relation.cc2
-+@@ -44,7 +44,7 @@
-+ #include "ling_class/EST_Item.h"
-+ #include "relation_io.h"
-+ 
-+-VAL_REGISTER_CLASS(relation,EST_Relation)
-++VAL_REGISTER_CLASS(est_relation,EST_Relation)
-+ 
-+ EST_Relation::EST_Relation(const EST_String &name)
-+ {
 diff --git a/pkgs/by-name/sp/speech-tools/package.nix b/pkgs/by-name/sp/speech-tools/package.nix
-index c11751b7b5f2..9a2a53fa067d 100644
+index 9a2a53fa067d..3a1e970e0a28 100644
 --- a/pkgs/by-name/sp/speech-tools/package.nix
 +++ b/pkgs/by-name/sp/speech-tools/package.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ./fix-unbonded-variable.patch
-     # Fix "ISO C++17 does not allow 'register' storage class specifier
-     ./remove-register-specifier.patch
-+    # Fix naming conflict with C++20 concepts
-+    ./fix-concepts.patch
-   ];
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   buildInputs = [
+   src = fetchurl {
+     url = "http://www.festvox.org/packed/festival/${lib.versions.majorMinor finalAttrs.version}/speech_tools-${finalAttrs.version}-release.tar.gz";
+-    sha256 = "1k2xh13miyv48gh06rgsq2vj25xwj7z6vwq9ilsn8i7ig3nrgzg4";
++    hash = "sha256-5P2X7XjxRGQ1jQnzbf6RvBcht8D6ZQPgQ2T7WEeAXcw=";
+   };
+ 
+   patches = [
