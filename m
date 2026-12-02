@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vita3k: 4437 -> 4501
-Date: Wed, 02 Dec 2026 16:22:55 +0000
-Message-ID: <596696.patch.526744cfcb8f@nixpkgs.nixlore.dev>
-In-Reply-To: <596696@nixpkgs.nixlore.dev>
-References: <596696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 1.30.2 -> 1.31.0
+Date: Wed, 02 Dec 2026 16:25:12 +0000
+Message-ID: <596697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596696/commits/526744cfcb8f18e3ec6490106500e386e5b59e00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596697
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vita3k/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/zed-industries/zed/releases/tag/v1.31.0
 
-diff --git a/pkgs/by-name/vi/vita3k/package.nix b/pkgs/by-name/vi/vita3k/package.nix
-index fbf67fd2ee55..3e8a50c92d35 100644
---- a/pkgs/by-name/vi/vita3k/package.nix
-+++ b/pkgs/by-name/vi/vita3k/package.nix
-@@ -27,7 +27,7 @@
- 
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "vita3k";
--  version = "4437";
-+  version = "4501";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -35,9 +35,9 @@ clangStdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "Vita3K";
-     repo = "Vita3K";
--    rev = "b123d9ddc974a5e81fdfba92f0eed9c4428d11d4";
-+    rev = "0d3373810bdc5a89c136d5eda77fa274d2553137";
-     fetchSubmodules = true;
--    hash = "sha256-PK5WP6O+NnXRjPGt5vTwhFzqI8mRyIH5mg+ojxyWolo=";
-+    hash = "sha256-xzm7rOOdAId66jwUjAV0LhX+8thTIsqA01yMx0WZH9Q=";
-   };
- 
-   patches = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596697
+base-commit: 16d3a7b81ba40e1bac49c25a73789c7e7b426b52
