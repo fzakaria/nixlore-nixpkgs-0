@@ -1,8 +1,8 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] martin: adding darwin support
-Date: Wed, 02 Dec 2026 17:22:44 +0000
-Message-ID: <594959.closed.1796232164@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 17:22:52 +0000
+Message-ID: <594959.reopened.1796232172@nixpkgs.nixlore.dev>
 In-Reply-To: <594959@nixpkgs.nixlore.dev>
 References: <594959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
