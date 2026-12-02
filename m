@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "arexon" <arexon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.11] wechat: 4.2.1.5-270597 -> 4.2.1.12-270604 (darwin)
-Date: Wed, 02 Dec 2026 06:00:04 +0000
-Message-ID: <596387.r6145536162@nixpkgs.nixlore.dev>
-In-Reply-To: <596387@nixpkgs.nixlore.dev>
-References: <596387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regolith: 1.8.0 -> 1.9.0
+Date: Wed, 02 Dec 2026 06:05:46 +0000
+Message-ID: <596369.r6145592824@nixpkgs.nixlore.dev>
+In-Reply-To: <596369@nixpkgs.nixlore.dev>
+References: <596369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596387#pullrequestreview-6145536162
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596369#pullrequestreview-6145592824
+X-GitHub-Login: arexon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Doesn't seem to be the right approach.  I think you can just cherry-pick multiple commits instead?
+Reviewed-by: arexon <arexon@users.noreply.github.com>
