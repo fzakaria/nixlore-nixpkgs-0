@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.14.5 -> 1.14.6
-Date: Wed, 02 Dec 2026 03:30:37 +0000
-Message-ID: <595007.c7333953088@nixpkgs.nixlore.dev>
-In-Reply-To: <595007@nixpkgs.nixlore.dev>
-References: <595007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-nyanpasu: 1.6.1 -> 2.0.1 & init module nixos/clash-nyanpasu
+Date: Wed, 02 Dec 2026 08:13:22 +0000
+Message-ID: <595008.c7339160977@nixpkgs.nixlore.dev>
+In-Reply-To: <595008@nixpkgs.nixlore.dev>
+References: <595008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595007#issuecomment-7333953088
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595008#issuecomment-7339160977
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #596398
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3558
