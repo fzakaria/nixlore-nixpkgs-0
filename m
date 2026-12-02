@@ -1,39 +1,60 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo: fix desktop darwin build
-Date: Wed, 02 Dec 2026 20:39:41 +0000
-Message-ID: <596796.patch.38390077b9bc@nixpkgs.nixlore.dev>
-In-Reply-To: <596796@nixpkgs.nixlore.dev>
-References: <596796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] music-assistant: 2.10.13 -> 2.10.15
+Date: Wed, 02 Dec 2026 20:41:47 +0000
+Message-ID: <596792.c7358163538@nixpkgs.nixlore.dev>
+In-Reply-To: <596792@nixpkgs.nixlore.dev>
+References: <596792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596796/commits/38390077b9bc311561901fe79566d3b40e9dcb30
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596792#issuecomment-7358163538
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: OpenAI GPT-6.2 Sol in omp/19.4.0
----
- pkgs/by-name/pa/paseo/desktop.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paseo/desktop.nix b/pkgs/by-name/pa/paseo/desktop.nix
-index ed5dbf2fb262..3548e76a7846 100644
---- a/pkgs/by-name/pa/paseo/desktop.nix
-+++ b/pkgs/by-name/pa/paseo/desktop.nix
-@@ -6,6 +6,7 @@
-   src,
-   version,
- 
-+  actool,
-   autoPatchelfHook,
-   buildNpmPackage,
-   copyDesktopItems,
-@@ -40,6 +41,7 @@ buildNpmPackage {
-     makeWrapper
-     python3
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ actool ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     autoPatchelfHook
-     copyDesktopItems
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 596792`
+Commit: [`4de3ace05efac94892c525f51d64e83aae0e8f37`](https://github.com/NixOS/nixpkgs/commit/4de3ace05efac94892c525f51d64e83aae0e8f37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4de3ace05efac94892c525f51d64e83aae0e8f37..pull/596792/head))
+Merge: [`79bfe611e9b6f71cb72370b673aebd46219b75b1`](https://github.com/NixOS/nixpkgs/commit/79bfe611e9b6f71cb72370b673aebd46219b75b1)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46963185201/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- ledfx
+
+  :white_check_mark: 10 packages built:
+
+- airplay-cli
+- python313Packages.aiosendspin
+- python313Packages.aiosendspin-mpris
+- python313Packages.sendspin
+- python314Packages.aiosendspin
+- python314Packages.aiosendspin-mpris
+- python314Packages.sendspin
+- sendspin
+- toothspin
+- music-assistant
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- airplay-cli
+- python313Packages.aiosendspin
+- python313Packages.aiosendspin-mpris
+- python313Packages.sendspin
+- python314Packages.aiosendspin
+- python314Packages.aiosendspin-mpris
+- python314Packages.sendspin
+- sendspin
+- toothspin
+- ledfx
+- music-assistant
