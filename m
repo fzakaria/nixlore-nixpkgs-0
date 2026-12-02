@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.toothbrush-card: 0.39.0 -> 0.40.0
-Date: Wed, 02 Dec 2026 22:16:45 +0000
-Message-ID: <596830.patch.15cb7c24f57d@nixpkgs.nixlore.dev>
-In-Reply-To: <596830@nixpkgs.nixlore.dev>
-References: <596830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] obs-studio-plugins.obs-stroke-glow-shadow: drop v prefix from version, modernize
+Date: Wed, 02 Dec 2026 22:19:26 +0000
+Message-ID: <596831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596830/commits/15cb7c24f57dd44146e4b6341d77521a9dc6c263
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596831
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/toothbrush-card/package.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/obs-studio-plugins.obs-stroke-glow-shadow/2026-12-01.log
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
-index e5c7f90c9c4a..e0df9c188b8c 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "toothbrush-card";
--  version = "0.39.0";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "mtheli";
-     repo = "toothbrush-card";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w2+s41KRQQtHYmoePyX1sILlLYioPv5AT+ivVWg7hl0=";
-+    hash = "sha256-RdjsYJfsxEe1G4kKHTZE1kIgxAou2sLD04De1oNZnWo=";
-   };
- 
--  npmDepsHash = "sha256-png+Asj6YEXeES400j+LMhfwP0s2FK3AmaOL95czXew=";
-+  npmDepsHash = "sha256-5lw8EmIcUj1V2esTcNL3545eu2uWIup5SwEJOHCRp0Q=";
- 
-   postPatch = ''
-     # do not embed build time
+This fixes the update bot error and modernizes the package.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596831
+base-commit: 7bdf9f80aae7d213a657a1ff4601c12a9c57a143
