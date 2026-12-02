@@ -1,19 +1,24 @@
-From: "365tuwe" <365tuwe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stashcat: 6.58.0 -> 6.59.0
-Date: Wed, 02 Dec 2026 13:09:17 +0000
-Message-ID: <596564.r6151356885@nixpkgs.nixlore.dev>
-In-Reply-To: <596564@nixpkgs.nixlore.dev>
-References: <596564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] jackett: 0.25.39 -> 0.25.72
+Date: Wed, 02 Dec 2026 13:09:20 +0000
+Message-ID: <596599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596564#pullrequestreview-6151356885
-X-GitHub-Login: 365tuwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #596309.
 
-@NixOS/nixpkgs-merge-bot merge
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: 365tuwe <365tuwe@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596599
+base-commit: 24fa04fa841017cb27eb4c30b116ab36c6bc399d
