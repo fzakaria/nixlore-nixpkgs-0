@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gogup: 1.10.5 -> 1.11.0
-Date: Wed, 02 Dec 2026 03:48:27 +0000
-Message-ID: <596405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gogup: 1.10.5 -> 1.11.0
+Date: Wed, 02 Dec 2026 03:48:28 +0000
+Message-ID: <596405.patch.c380155f9d73@nixpkgs.nixlore.dev>
+In-Reply-To: <596405@nixpkgs.nixlore.dev>
+References: <596405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596405/commits/c380155f9d730919dc3ddd6b81207eebd5a5a66a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #596323.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 656b76ec53a99138d738219f22ed17fee04b44e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596405
-base-commit: 5746668726b69dae69f1419a075f290c83ad78ef
+ pkgs/by-name/go/gogup/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
+index acb23bb1ae7f..b20046501bd0 100644
+--- a/pkgs/by-name/go/gogup/package.nix
++++ b/pkgs/by-name/go/gogup/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gogup";
+-  version = "1.10.5";
++  version = "1.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nao1215";
+     repo = "gup";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-vvSbIEeWrvbX75OEaxnBqDJHuOMKfR7DF61h4nW5hYw=";
++    hash = "sha256-RiKlUk+VAyX3MtOsQmMxLNzfhK10M3/X+dveBLF+OrM=";
+   };
+ 
+   vendorHash = "sha256-Ix+wzomD6udHKJgKXbC9MSBE7mokyWkomWcvZL+6pA0=";
