@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] luanti: 5.18.0 -> 5.18.1
-Date: Wed, 02 Dec 2026 18:21:31 +0000
-Message-ID: <596740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luanti: 5.18.0 -> 5.18.1
+Date: Wed, 02 Dec 2026 18:21:32 +0000
+Message-ID: <596740.patch.c12742a90a90@nixpkgs.nixlore.dev>
+In-Reply-To: <596740@nixpkgs.nixlore.dev>
+References: <596740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596740/commits/c12742a90a90f3cf54f5eee204cb13ce51b2b496
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596186.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/luanti-org/luanti/compare/5.18.0...5.18.1
+(cherry picked from commit 058c470a2cdc585d1370b359adcb62668256fa41)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596740
-base-commit: 06bcbd0ebea8519933732e2330d6c9782e978e05
+ pkgs/by-name/lu/luanti/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lu/luanti/package.nix b/pkgs/by-name/lu/luanti/package.nix
+index f31cf2d9a9f2..c61cd99620d5 100644
+--- a/pkgs/by-name/lu/luanti/package.nix
++++ b/pkgs/by-name/lu/luanti/package.nix
+@@ -42,13 +42,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "luanti";
+-  version = "5.18.0";
++  version = "5.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "luanti-org";
+     repo = "luanti";
+     tag = finalAttrs.version;
+-    hash = "sha256-39N8CiAh8d6nmQdEaf+P8kDaasxUJFvpJfDKItQL9uw=";
++    hash = "sha256-ZcgwdzjkpazanUee82edrrs58P9+yquxRaqxfLiSnpY=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
