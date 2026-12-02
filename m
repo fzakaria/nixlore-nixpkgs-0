@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.twitchapi: 4.5.0 -> 4.6.0
-Date: Wed, 02 Dec 2026 19:00:35 +0000
-Message-ID: <596708.closed.1796238035@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 19:00:39 +0000
+Message-ID: <596708.reopened.1796238039@nixpkgs.nixlore.dev>
 In-Reply-To: <596708@nixpkgs.nixlore.dev>
 References: <596708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
