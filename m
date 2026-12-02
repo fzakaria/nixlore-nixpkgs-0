@@ -1,66 +1,63 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "jpavonabian" <jpavonabian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchgit: allow fetchTags without leaveDotGit
-Date: Wed, 02 Dec 2026 13:40:21 +0000
-Message-ID: <596608.patch.b382f928081c@nixpkgs.nixlore.dev>
-In-Reply-To: <596608@nixpkgs.nixlore.dev>
-References: <596608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/espeakup: init module
+Date: Wed, 02 Dec 2026 13:44:37 +0000
+Message-ID: <596609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596608/commits/b382f928081cd7ef98f67d3a1006a736c70fc650
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596609
+X-GitHub-Login: jpavonabian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the fetchTags argument was added to fetchgit in 124703168968
-(pkgs/build-support/fetchgit: add fetchTags parameter, 2025-05-27)
-/ #411561, there was no easy way to actually use the tags it would fetch
-unless leaveDotGit was true.
+Add the `services.espeakup` module. While the `espeakup` package exists, it cannot be easily enabled.
+This would help address issue #30760. As a blind user, this removes some of the current barriers to using NixOS independently.
+It loads `speakup_soft` and utilizes the `espeakup` systemd unit.
+The `modprobe` command within the `espeakup` unit (version 0.90) has been removed, as it fails on NixOS when attempting to locate the module in its standard search path. In the upstream `espeakup` repository, this has been replaced by the use of `modprobe@speakup_soft.service`.
+I have tested this both in a virtual machine (by generating an ISO) and on a laptop using that same ISO. The automated test `nixosTests.espeakup` passes.
+I used Claude Opus 5.5 to assist in writing of the module's code. I fully understand it and can account for it; I have reviewed every line to ensure I know exactly what it does.
+Original, spanish:
+Añade el módulo services.espeakup. El paquete Espeakup existe, pero no puede activarse de forma sencilla.
+Esto ayudaría con el issue #30760. Soy un usuario ciego, y esto soluciona parte de las barreras que existen actualmente para usar NixOS de forma autónoma para nosotros.
+Carga speakup_soft y usa el unit systemd del propio espeakup.
+Se anula el modprobe del unit de espeakup  (versión 0.90) porque falla en NixOS cuando trata de encontrarlo en su ruta de búsqueda habitual. En la rama principal de Espeakup lo han quitado y usan modprobe@speakup_soft.service.
+Lo he probado tanto en una máquina virtual generando una iso como en un portátil con esa misma iso. El test automático nixosTests.espeakup  pasa.
+He usado Claude Opus 5.5 para escribir el código del módulo. Lo entiendo y puedo defenderlo, sé qué hace cada línea, pues me he tomado el tiempo de revisarlo.
+cc @ethindp
+## Things done
 
-That changed with the addition of the postCheckout hook in fc295b1e286c
-(fetchgit: take postCheckout to allow collecting revision without
-leaving .git, 2025-11-27) / #465497.  The postCheckout hook can make use
-of the tags before the .git directory is removed.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-To allow this, remove the assertion that prevents using fetchTags
-without having leaveDotGit be true.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/build-support/fetchgit/default.nix |  1 -
- pkgs/build-support/fetchgit/tests.nix   | 12 ++++++++++++
- 2 files changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index 01f8d974ff11..d3cfa441c50c 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -205,7 +205,6 @@ lib.makeOverridable (
-             ;
-           leaveDotGit =
-             if leaveDotGit != null then
--              assert fetchTags -> leaveDotGit;
-               assert rootDir != "" -> !leaveDotGit;
-               leaveDotGit
-             else
-diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
-index 25bb55ed53bf..0fd72d3e995d 100644
---- a/pkgs/build-support/fetchgit/tests.nix
-+++ b/pkgs/build-support/fetchgit/tests.nix
-@@ -45,6 +45,18 @@
-     '';
-   };
- 
-+  describe-tag-from-rev = testers.invalidateFetcherByDrvHash fetchgit {
-+    name = "describe-tag-from-rev-nix-source";
-+    url = "https://github.com/NixOS/nix";
-+    rev = "23568ee4493aca1beac0c61dd83536d0a53f3012";
-+    fetchTags = true;
-+    leaveDotGit = false;
-+    hash = "sha256-y7l+46lVP2pzJwGON5qEV0EoxWofRoWAym5q9VXvpc8="; # Should be identical to describe-tag
-+    postCheckout = ''
-+      { git -C "$out" describe || echo "git describe failed"; } | tee "$out"/describe-output.txt
-+    '';
-+  };
-+
-   sparseCheckout = testers.invalidateFetcherByDrvHash fetchgit {
-     name = "sparse-checkout-nix-source";
-     url = "https://github.com/NixOS/nix";
+GitHub: https://github.com/NixOS/nixpkgs/pull/596609
+base-commit: a16a98666f9d890ec4e071c14b20e0a261adbe28
