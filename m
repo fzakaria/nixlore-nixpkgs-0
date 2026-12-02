@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddymko" <ddymko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.mass-queue: 0.11.0 -> v0.10.4
-Date: Wed, 02 Dec 2026 01:42:35 +0000
-Message-ID: <596371.patch.7af533f3ff5c@nixpkgs.nixlore.dev>
-In-Reply-To: <596371@nixpkgs.nixlore.dev>
-References: <596371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goreleaser: 2.20.1 -> 2.20.2
+Date: Wed, 02 Dec 2026 01:42:42 +0000
+Message-ID: <596372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596371/commits/7af533f3ff5c8dad28d13d3be0e847448113acd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596372
+X-GitHub-Login: ddymko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/mass-queue/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+Updates GoReleaser from 2.20.1 to 2.20.2
 
-diff --git a/pkgs/servers/home-assistant/custom-components/mass-queue/package.nix b/pkgs/servers/home-assistant/custom-components/mass-queue/package.nix
-index 6478c410f358..c116b4aed4fd 100644
---- a/pkgs/servers/home-assistant/custom-components/mass-queue/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/mass-queue/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent rec {
-   owner = "droans";
-   domain = "mass_queue";
--  version = "0.11.0";
-+  version = "v0.10.4";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "mass_queue";
-     tag = version;
--    hash = "sha256-PpE5hZTGTkgqB8SYjTN0vIKtPUoqbYX5UskwnXbJz44=";
-+    hash = "sha256-VLX32fDcqnwYqbcHUPNtfjPgw0grxNSbUjkMce4pKDA=";
-   };
- 
-   dependencies = [
+Update source and vendor hashes.
+
+Changelog: https://github.com/goreleaser/goreleaser/releases/tag/v2.20.2
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596372
+base-commit: 6821fa7d268f34a45387c4d54571e5a9351e94d4
