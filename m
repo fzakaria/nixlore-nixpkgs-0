@@ -1,12 +1,12 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] lib/modules/evalOptionValue: inline mkOptionDefault
-Date: Wed, 02 Dec 2026 06:59:01 +0000
-Message-ID: <596454.patch.d46196bceb20@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] lib/modules/pushDownProperties: inline mkIf
+Date: Wed, 02 Dec 2026 06:59:02 +0000
+Message-ID: <596454.patch.5cd68c2f1715@nixpkgs.nixlore.dev>
 In-Reply-To: <596454@nixpkgs.nixlore.dev>
 References: <596454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596454/commits/d46196bceb20a4034964ed1e27fd6b141814ff61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596454/commits/5cd68c2f1715936330343d4f0029b820aab495c4
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,50 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 This is one of the most called functions according to NIX_COUNT_CALLS.
 ---
- lib/modules.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ lib/modules.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 58aa049173b5..6a4619b6d9fe 100644
+index 6a4619b6d9fe..b2433c64ae7e 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1191,7 +1191,13 @@ let
-           [
-             {
-               file = _file;
--              value = mkOptionDefault options.default;
-+              # Inlined `mkOptionDefault options.default`, since this is an
-+              # extremely hot function
-+              value = {
-+                _type = "override";
-+                priority = mkOptionDefaultPrio;
-+                content = options.default;
-+              };
-             }
-           ]
-           ++ defs
-@@ -1263,7 +1269,13 @@ let
-           [
-             {
-               file = head opt.declarations;
--              value = mkOptionDefault opt.default;
-+              # Inlined `mkOptionDefault opt.default`, since this is an
-+              # extremely hot function
-+              value = {
-+                _type = "override";
-+                priority = mkOptionDefaultPrio;
-+                content = opt.default;
-+              };
-             }
-           ]
-           ++ defs
-@@ -1788,7 +1800,8 @@ let
-   /**
-     Labels a definition with the priority of option declaration defaults.
-   */
--  mkOptionDefault = mkOverride 1500;
-+  mkOptionDefault = mkOverride mkOptionDefaultPrio;
-+  mkOptionDefaultPrio = 1500;
- 
-   /**
-     Labels a definition with the priority used in config sections of non-user modules to set a default.
+@@ -1527,7 +1527,12 @@ let
+     in
+     cfg:
+     if cfg._type == "if" then
+-      pushDownContent (_: mkIf cfg.condition) cfg.content
++      # Inlined `mkIf cfg.condition`, since this is a very hot function
++      pushDownContent (_: content: {
++        _type = "if";
++        condition = cfg.condition;
++        inherit content;
++      }) cfg.content
+     else if cfg._type == "merge" then
+       concatMap (cfg: if cfg ? _type then pushDownProperties cfg else [ cfg ]) cfg.contents
+     else if cfg._type == "override" then
