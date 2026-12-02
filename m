@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] jackett: 0.25.39 -> 0.25.72
-Date: Wed, 02 Dec 2026 13:09:20 +0000
-Message-ID: <596599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.25.39 -> 0.25.72
+Date: Wed, 02 Dec 2026 13:09:21 +0000
+Message-ID: <596599.patch.00a618f62167@nixpkgs.nixlore.dev>
+In-Reply-To: <596599@nixpkgs.nixlore.dev>
+References: <596599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596599/commits/00a618f62167a1e5526a05d3d4d611983c1bf3c3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596309.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ff4f8b9a3b6feb8b2e1cac81a4c9764fc74fb601)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596599
-base-commit: 24fa04fa841017cb27eb4c30b116ab36c6bc399d
+ pkgs/by-name/ja/jackett/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jackett/package.nix b/pkgs/by-name/ja/jackett/package.nix
+index 822d3c031954..49c82d77036c 100644
+--- a/pkgs/by-name/ja/jackett/package.nix
++++ b/pkgs/by-name/ja/jackett/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "jackett";
+-  version = "0.25.39";
++  version = "0.25.72";
+ 
+   src = fetchFromGitHub {
+     owner = "jackett";
+     repo = "jackett";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PGUyxMjCsNqUWFd4ME/aUpLHWO9f8gd9QZhHSQDRFXk=";
++    hash = "sha256-Lx06HRbZqpGqM1F/8TyHKAb5RBkYZ3CNYrG+N0Y3cIE=";
+   };
+ 
+   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
