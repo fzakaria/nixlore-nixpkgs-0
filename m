@@ -1,44 +1,24 @@
-From: "David Dymko" <dymkod@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 2.20.1 -> 2.20.2
-Date: Wed, 02 Dec 2026 01:42:43 +0000
-Message-ID: <596372.patch.fa5229e5ffbd@nixpkgs.nixlore.dev>
-In-Reply-To: <596372@nixpkgs.nixlore.dev>
-References: <596372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] swiftPackages.swift-build: use dsymutil from the store
+Date: Wed, 02 Dec 2026 01:45:59 +0000
+Message-ID: <596373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596372/commits/fa5229e5ffbd41bb1fda55f5a56d89d641605465
-X-GitHub-Login: ddymko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596373
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goreleaser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591138.
 
-diff --git a/pkgs/by-name/go/goreleaser/package.nix b/pkgs/by-name/go/goreleaser/package.nix
-index 866267c6660f..cc9bd246b16d 100644
---- a/pkgs/by-name/go/goreleaser/package.nix
-+++ b/pkgs/by-name/go/goreleaser/package.nix
-@@ -11,7 +11,7 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "goreleaser";
--  version = "2.20.1";
-+  version = "2.20.2";
- 
-   __structuredAttrs = true;
- 
-@@ -19,10 +19,10 @@ buildGo127Module (finalAttrs: {
-     owner = "goreleaser";
-     repo = "goreleaser";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JBJI+swqFEEKjb0UVF0LP+jF8PoTPHVZ1DtL0W/z6T8=";
-+    hash = "sha256-GDN753/Lx8yNWw1pLIge7UNbxh1ZQLt0/qj3m0actrQ=";
-   };
- 
--  vendorHash = "sha256-zuYdzZJaYGEUOnwcpCtSAygRU0X30wwBtbE4oK0pS3w=";
-+  vendorHash = "sha256-dWjLZnXj/vGs+tcx2MUyHKA5TEZgo5NCZSeUzmQh1sU=";
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596373
+base-commit: fccff26a0c62a3f9d712cf66873b3a5163191907
