@@ -1,41 +1,71 @@
 From: "Albin Parou" <nixpkgs@parou.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] diesel-cli: 2.3.14 -> 2.4.0
-Date: Wed, 02 Dec 2026 15:25:47 +0000
-Message-ID: <596670.patch.6b343e08f437@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] diesel-cli: add mariadb support
+Date: Wed, 02 Dec 2026 15:25:48 +0000
+Message-ID: <596670.patch.1d14ad68828a@nixpkgs.nixlore.dev>
 In-Reply-To: <596670@nixpkgs.nixlore.dev>
 References: <596670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596670/commits/6b343e08f437db7189af4522fb851e9fe0fbbf4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596670/commits/1d14ad68828aebd0b01fcbcbf98cf27758664abf
 X-GitHub-Login: Fumesover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/diesel-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/di/diesel-cli/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
-index be2ab21c668f..0901ee42e834 100644
+index 0901ee42e834..3fb2f55872ca 100644
 --- a/pkgs/by-name/di/diesel-cli/package.nix
 +++ b/pkgs/by-name/di/diesel-cli/package.nix
-@@ -27,15 +27,15 @@ assert lib.assertMsg (lib.elem true [
+@@ -17,14 +17,20 @@
+   sqliteSupport ? true,
+   postgresqlSupport ? true,
+   mysqlSupport ? true,
++  mariadbSupport ? true,
+ }:
  
+ assert lib.assertMsg (lib.elem true [
+   postgresqlSupport
+   mysqlSupport
++  mariadbSupport
+   sqliteSupport
+ ]) "support for at least one database must be enabled";
+ 
++let
++  # the mariadb backend links the same client library as the mysql one
++  mysqlClientSupport = mysqlSupport || mariadbSupport;
++in
  rustPlatform.buildRustPackage rec {
    pname = "diesel-cli";
--  version = "2.3.14";
-+  version = "2.4.0";
+   version = "2.4.0";
+@@ -47,7 +53,7 @@ rustPlatform.buildRustPackage rec {
+   ]
+   ++ lib.optional sqliteSupport sqlite
+   ++ lib.optional postgresqlSupport libpq
+-  ++ lib.optionals mysqlSupport [
++  ++ lib.optionals mysqlClientSupport [
+     libmysqlclient
+     zlib
+   ];
+@@ -56,7 +62,8 @@ rustPlatform.buildRustPackage rec {
+   buildFeatures =
+     lib.optional sqliteSupport "sqlite"
+     ++ lib.optional postgresqlSupport "postgres"
+-    ++ lib.optional mysqlSupport "mysql";
++    ++ lib.optional mysqlSupport "mysql"
++    ++ lib.optional mariadbSupport "mariadb";
  
-   src = fetchCrate {
-     inherit version;
-     crateName = "diesel_cli";
--    hash = "sha256-kf1vVtcgDnO5jK3kpEcfaokBfeWxrHd8vKPMkVY5MHs=";
-+    hash = "sha256-YG+bQAvMtGa38JguEbsT8N4B2rxkk5NXGVOBxDTgvQw=";
-   };
+   checkFlags = [
+     # all of these require a live database to be running
+@@ -87,7 +94,7 @@ rustPlatform.buildRustPackage rec {
  
--  cargoHash = "sha256-u+8QUz0o73BYvzx3n/ZbHr0OExPfJNWLhLe1cu59LPs=";
-+  cargoHash = "sha256-VR1T7/kwE35WpF2EjV+jitE/xv78nJfGsYKy48bpsh8=";
+   # Fix the build with mariadb, which otherwise shows "error adding symbols:
+   # DSO missing from command line" errors for libz and libssl.
+-  env.NIX_LDFLAGS = lib.optionalString mysqlSupport "-lz -lssl -lcrypto";
++  env.NIX_LDFLAGS = lib.optionalString mysqlClientSupport "-lz -lssl -lcrypto";
  
-   nativeBuildInputs = [
-     installShellFiles
+   passthru = {
+     tests.version = testers.testVersion { package = diesel-cli; };
