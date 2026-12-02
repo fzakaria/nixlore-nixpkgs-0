@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.11]_nixos/home-assistant:_enab?= =?utf-8?q?le_bluetooth_when_using_any_bluetooth_compo=E2=80=A6?=
-Date: Wed, 02 Dec 2026 14:56:45 +0000
-Message-ID: <596657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/home-assistant: enable bluetooth when using any bluetooth component
+Date: Wed, 02 Dec 2026 14:56:46 +0000
+Message-ID: <596657.patch.a320974292a0@nixpkgs.nixlore.dev>
+In-Reply-To: <596657@nixpkgs.nixlore.dev>
+References: <596657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596657/commits/a320974292a08c1b1e1237ac0fa0f456be4b647b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596205.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a49d1301ed8a9f45dd0777ab08f8f41c3e47f429)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596657
-base-commit: df35ef0a3fef2e624d099f82851917619a19405b
+ nixos/modules/services/home-automation/home-assistant.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index 173d50b76c66..96328fc7ddf7 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -855,6 +855,8 @@ in
+       optionals (useComponent "homekit") [ 5353 ]
+     );
+ 
++    hardware.bluetooth.enable = mkIf (any useComponent componentsUsingBluetooth) true;
++
+     # symlink the configuration to /etc/home-assistant
+     environment.etc = mkMerge [
+       (mkIf (cfg.config != null && !cfg.configWritable) {
