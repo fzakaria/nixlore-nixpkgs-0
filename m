@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mreichardt95" <mreichardt95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: isolate and clean containers with cgroup v2
-Date: Wed, 02 Dec 2026 18:12:59 +0000
-Message-ID: <595905.c7354141541@nixpkgs.nixlore.dev>
-In-Reply-To: <595905@nixpkgs.nixlore.dev>
-References: <595905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awakened-poe-trade: 3.30.102 -> 3.30.103
+Date: Wed, 02 Dec 2026 20:08:54 +0000
+Message-ID: <595946.r6158086264@nixpkgs.nixlore.dev>
+In-Reply-To: <595946@nixpkgs.nixlore.dev>
+References: <595946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595905#issuecomment-7354141541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595946#pullrequestreview-6158086264
+X-GitHub-Login: mreichardt95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8108
+Reviewed-by: mreichardt95 <mreichardt95@users.noreply.github.com>
