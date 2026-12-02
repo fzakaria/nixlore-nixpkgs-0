@@ -1,48 +1,56 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django_6_0: 6.0.10 -> 6.0.11
-Date: Wed, 02 Dec 2026 16:32:39 +0000
-Message-ID: <596700.patch.5f28785af62d@nixpkgs.nixlore.dev>
-In-Reply-To: <596700@nixpkgs.nixlore.dev>
-References: <596700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {ungoogled-,}chromium,chromedriver: 158.0.8127.88 -> 158.0.8127.107
+Date: Wed, 02 Dec 2026 16:35:48 +0000
+Message-ID: <596701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596700/commits/5f28785af62dbd705a04b65b3b857c38a4000b2c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596701
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/6.0/releases/6.0.11/
-https://www.djangoproject.com/weblog/2026/dec/02/security-releases/
+https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html
 
-Fixes:
-CVE-2026-115868, CVE-2026-125673, CVE-2026-119642, CVE-2026-127929,
-CVE-2026-132809, CVE-2026-132092
+This update includes 229 security fixes.
 
-(cherry picked from commit d2c768e92686101cc7fbb158aacf0edf308c2b93)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+	  - [x] chromium
+	  - [x] chromedriver
+	  - [x] ungoogled-chromium
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/django/6_0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/6_0.nix b/pkgs/development/python-modules/django/6_0.nix
-index eab4e0d3d793..e161f50f0733 100644
---- a/pkgs/development/python-modules/django/6_0.nix
-+++ b/pkgs/development/python-modules/django/6_0.nix
-@@ -42,7 +42,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "django";
--  version = "6.0.10";
-+  version = "6.0.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "django";
-     repo = "django";
-     tag = finalAttrs.version;
--    hash = "sha256-U/nJDtQWu7jsS3QPBTGZmcY4DxCjLIPZUsDnqZqzxfk=";
-+    hash = "sha256-7SGOSuujIufsbQzYcRE4A5d8xc+VPKELzBzgJLmAW2s=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/596701
+base-commit: 4a8ccf8f49fcb6d41d805ec425c5b074febc78da
