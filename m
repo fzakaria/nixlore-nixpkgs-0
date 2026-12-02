@@ -1,50 +1,41 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: backport fix for CVE-2026-138386
-Date: Wed, 02 Dec 2026 06:28:33 +0000
-Message-ID: <596444.c7337055896@nixpkgs.nixlore.dev>
-In-Reply-To: <596444@nixpkgs.nixlore.dev>
-References: <596444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fallout{,2}-ce: add darwin support
+Date: Wed, 02 Dec 2026 06:28:42 +0000
+Message-ID: <596445.c7337058676@nixpkgs.nixlore.dev>
+In-Reply-To: <596445@nixpkgs.nixlore.dev>
+References: <596445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596444#issuecomment-7337055896
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596445#issuecomment-7337058676
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 596444`
-Commit: [`b65023077fe7bae4fe3c22b9047f5d5401e166e9`](https://github.com/NixOS/nixpkgs/commit/b65023077fe7bae4fe3c22b9047f5d5401e166e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b65023077fe7bae4fe3c22b9047f5d5401e166e9..pull/596444/head))
-Merge: [`04c3363c0fe47b1a9f2cbe47dad5a0fc1d887db9`](https://github.com/NixOS/nixpkgs/commit/04c3363c0fe47b1a9f2cbe47dad5a0fc1d887db9)
+Command: `nixpkgs-review pr 596445`
+Commit: [`7df8da2e3bfc8e74367c1373a44f78782627a889`](https://github.com/NixOS/nixpkgs/commit/7df8da2e3bfc8e74367c1373a44f78782627a889) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7df8da2e3bfc8e74367c1373a44f78782627a889..pull/596445/head))
+Merge: [`952d7184848190a45029bc36978aa279411aa0e6`](https://github.com/NixOS/nixpkgs/commit/952d7184848190a45029bc36978aa279411aa0e6)
 
-Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/46823328422/attempts/1
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46823928388/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-  :white_check_mark: 6 packages built:
-
-- aider-chat
-- aider-chat-with-bedrock
-- aider-chat-with-browser
-- aider-chat-with-playwright
-- aider-chat-with-help
-- aider-chat-full
+- fallout-ce
+- fallout2-ce
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 2 packages built:
 
-  :white_check_mark: 6 packages built:
-
-- aider-chat-with-bedrock
-- aider-chat
-- aider-chat-with-browser
-- aider-chat-with-playwright
-- aider-chat-with-help
-- aider-chat-full
+- fallout2-ce
+- fallout-ce
 
 ---
 ### `x86_64-darwin`
@@ -52,12 +43,8 @@ Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/46823328422/attemp
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
 
-  :white_check_mark: 6 packages built:
-
-- aider-chat
-- aider-chat-full
-- aider-chat-with-bedrock
-- aider-chat-with-browser
-- aider-chat-with-help
-- aider-chat-with-playwright
+- fallout-ce
+- fallout2-ce
+- fpattern
