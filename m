@@ -1,10 +1,12 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: 0.4.9.17 -> 0.4.9.18
-Date: Wed, 02 Dec 2026 22:41:16 +0000
-Message-ID: <596838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.4.9.17 -> 0.4.9.18
+Date: Wed, 02 Dec 2026 22:41:17 +0000
+Message-ID: <596838.patch.c9706db8395b@nixpkgs.nixlore.dev>
+In-Reply-To: <596838@nixpkgs.nixlore.dev>
+References: <596838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596838/commits/c9706db8395b37f67c8d6f41f28e629a2ce52f37
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,47 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.18/ReleaseNotes
 diff: https://gitlab.torproject.org/tpo/core/tor/-/compare/tor-0.4.9.17...tor-0.4.9.18
-
-tested:
-- running a relay with the NixOS module
-- usage as a SOCKS5 proxy with curl
-- usage as a standalone instance with Tor Browser
-- running a full mini-network in the NixOS test
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`. (x86_64-linux)
-  - [x] [NixOS tests] in [nixos/tests]. (x86_64-linux)
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596838
-base-commit: 93d211eb67b9471114aebfc8bb8560f38327e4db
+ pkgs/by-name/to/tor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
+index 5db754a44258..3733df245f03 100644
+--- a/pkgs/by-name/to/tor/package.nix
++++ b/pkgs/by-name/to/tor/package.nix
+@@ -46,11 +46,11 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tor";
+-  version = "0.4.9.17";
++  version = "0.4.9.18";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-/zcsQe5wE1V/5bes2WyQmVCyenlZxZ/Lh8AlkWgvq+I=";
++    hash = "sha256-1AMh47n63YeD4snRYGWGWS8sZRhLHG6B0fvj/Vhs3Fk=";
+   };
+ 
+   outputs = [
