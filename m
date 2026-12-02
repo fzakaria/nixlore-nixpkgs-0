@@ -1,15 +1,19 @@
-From: "albertbogusz" <albertbogusz@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: Fix Zsh completions and generate native completions for SDK 10+
-Date: Wed, 02 Dec 2026 01:23:16 +0000
-Message-ID: <596042.c7331646508@nixpkgs.nixlore.dev>
-In-Reply-To: <596042@nixpkgs.nixlore.dev>
-References: <596042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: unbreak packages on darwin (1/8)
+Date: Wed, 02 Dec 2026 01:26:16 +0000
+Message-ID: <596021.r6143229449@nixpkgs.nixlore.dev>
+In-Reply-To: <596021@nixpkgs.nixlore.dev>
+References: <596021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596042#issuecomment-7331646508
-X-GitHub-Login: albertbogusz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596021#pullrequestreview-6143229449
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the mass rebuild I will avoid a followup and instead include the native completions here. Let me know your thoughts, please and thanks!
+Approved.
+
+overall LGTM, thanks for your contribution!
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
