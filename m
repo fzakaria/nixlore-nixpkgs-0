@@ -1,27 +1,26 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: 0.11.2 -> 0.13.0
-Date: Wed, 02 Dec 2026 00:13:13 +0000
-Message-ID: <595962.c7330285619@nixpkgs.nixlore.dev>
-In-Reply-To: <595962@nixpkgs.nixlore.dev>
-References: <595962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/freshrss: add Apache and OIDC support
+Date: Wed, 02 Dec 2026 01:16:24 +0000
+Message-ID: <595963.r6143133150@nixpkgs.nixlore.dev>
+In-Reply-To: <595963@nixpkgs.nixlore.dev>
+References: <595963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595962#issuecomment-7330285619
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#pullrequestreview-6143133150
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 595962`
-Commit: `2e782391ad60039c3e4778bb627afafd1df277e7`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- just-lsp
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
