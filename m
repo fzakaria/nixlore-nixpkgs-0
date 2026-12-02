@@ -1,8 +1,8 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-26.05] mastodon: 4.6.12 -> 4.6.13
-Date: Wed, 02 Dec 2026 21:23:13 +0000
-Message-ID: <596706.closed.1796246593@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 21:23:21 +0000
+Message-ID: <596706.reopened.1796246601@nixpkgs.nixlore.dev>
 In-Reply-To: <596706@nixpkgs.nixlore.dev>
 References: <596706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
