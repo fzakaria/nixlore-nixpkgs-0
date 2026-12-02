@@ -1,86 +1,59 @@
-From: "notaclementine" <notaclementine@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: limine: add support for config.hardware.deviceTree
-Date: Wed, 02 Dec 2026 21:06:56 +0000
-Message-ID: <596803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] casa packages: update and fix build
+Date: Wed, 02 Dec 2026 21:07:29 +0000
+Message-ID: <596804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596803
-X-GitHub-Login: notaclementine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596804
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+- Update the CASA radio astronomy processing stack (casacore, casaconfig, casatasks, casatools)
+- Fixes the casatools build on all platforms and casacpp on darwin
+- Update my maintainer entry
+- This PR supersedes #589139, #552310, #569619 and is related to #595082. The backport is still needed unless you feel like backporting the 3.8.1 release, which I don't see a need to.
 
-- Unstable (27.05)
+@dotlambda, @applePrincess
 
-### Describe the bug
+Code changes and patches were made with Claude Code (Opus 5.5).
+Commit message bodies and this description were written by me.
 
-My phone requires custom device trees but due to not wanting to reflash the phone every update uboot is not built with them. systemd-boot nixos module already supports loading the device trees with `boot.loader.systemd-boot.installDeviceTree` and limine supports loading the device trees with a `dtb_path` per boot menu entry, but the nixos module/installer (the old python one or the new rust one) does not implement support for this. So I am requesting for that to be added pretty please, I cannot do it myself unfortunately.
+## Things done
 
-### Steps to reproduce
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-read limine nixos options - not there
-read limine installer python code - not there
-read limine installer rust code - not there
-read limine docs - is there
-read systemd nixos module - is there
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-limine to load the dtb for a generation into its matching bootmenu entry.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.18.65, NixOS, 27.05 (Axolotl), 27.05.20261129.e713fda`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/8k6krmi5gzqzbw28qr293mc8r0a85kzw-source`
-
-### Notify maintainers
-
-@johnrtitor @lzcunt @Moraxyc @Prince213 @programmerlexi @ryand56
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/596803
+GitHub: https://github.com/NixOS/nixpkgs/pull/596804
+base-commit: 350c1f774c224680de434a5000d0c891e91f3e2f
