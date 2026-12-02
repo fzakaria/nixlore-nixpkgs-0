@@ -1,47 +1,30 @@
-From: "bnuuydev" <bnuuydev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openscad-unstable
-Date: Wed, 02 Dec 2026 08:28:15 +0000
-Message-ID: <596414.c7339494766@nixpkgs.nixlore.dev>
-In-Reply-To: <596414@nixpkgs.nixlore.dev>
-References: <596414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timoni: 0.37.0 -> 0.38.0
+Date: Wed, 02 Dec 2026 08:28:21 +0000
+Message-ID: <596474.c7339497157@nixpkgs.nixlore.dev>
+In-Reply-To: <596474@nixpkgs.nixlore.dev>
+References: <596474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596414#issuecomment-7339494766
-X-GitHub-Login: bnuuydev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596474#issuecomment-7339497157
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Managed to get some core dumps produced. One stack trace for example:
-```
-                #0  0x0000000000000000 n/a (n/a + 0x0)
-                #1  0x00007ffff7adcf64 _ZN7OpenCSG24ChannelManagerForBatchesC1Ev (libopencsg.so.1 + 0x1af64)
-                #2  0x00007ffff7ae5cb8 _ZN7OpenCSG17renderGoldfeatherERKSt6vectorIPNS_9PrimitiveESaIS2_EENS_24DepthComplexityAlgorithmE (libopencsg.so.1 + 0x23cb8)
-                #3  0x0000555555ed2353 _ZNK15OpenCSGRenderer4drawEbPKN11ShaderUtils10ShaderInfoE (openscad + 0x97e353)
-                #4  0x0000555555ec84fc _ZN6GLView7paintGLEv (openscad + 0x9744fc)
-                #5  0x00005555559a329b _Z15prepare_previewR4TreeRK11ViewOptionsR6Camera (openscad + 0x44f29b)
-                #6  0x00005555556a97fe _ZN12_GLOBAL__N_19do_exportERK11CommandLineRK15RenderVariables10FileFormatP10SourceFile (openscad + 0x1557fe)
-                #7  0x000055555568ff1a _Z13openscad_mainiPPc (openscad + 0x13bf1a)
-                #8  0x00007ffff3509391 __libc_start_call_main (libc.so.6 + 0x2b391)
-                #9  0x00007ffff35094a8 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x2b4a8)
-                #10 0x00005555556813e5 _start (openscad + 0x12d3e5)
-```
+@janvotava wants to merge this PR.
 
-another:
-```
-                #0  0x0000000000000000 n/a (n/a + 0x0)
-                #1  0x00007ffff7adcf64 _ZN7OpenCSG24ChannelManagerForBatchesC1Ev (libopencsg.so.1 + 0x1af64)
-                #2  0x00007ffff7ae7ca2 _ZN7OpenCSG9renderSCSERKSt6vectorIPNS_9PrimitiveESaIS2_EENS_24DepthComplexityAlgorithmE (libopencsg.so.1 + 0x25ca2)
-                #3  0x0000555555ed2353 _ZNK15OpenCSGRenderer4drawEbPKN11ShaderUtils10ShaderInfoE (openscad + 0x97e353)
-                #4  0x0000555555ec84fc _ZN6GLView7paintGLEv (openscad + 0x9744fc)
-                #5  0x00005555559a329b _Z15prepare_previewR4TreeRK11ViewOptionsR6Camera (openscad + 0x44f29b)
-                #6  0x00005555556a97fe _ZN12_GLOBAL__N_19do_exportERK11CommandLineRK15RenderVariables10FileFormatP10SourceFile (openscad + 0x1557fe)
-                #7  0x000055555568ff1a _Z13openscad_mainiPPc (openscad + 0x13bf1a)
-                #8  0x00007ffff3509391 __libc_start_call_main (libc.so.6 + 0x2b391)
-                #9  0x00007ffff35094a8 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x2b4a8)
-                #10 0x00005555556813e5 _start (openscad + 0x12d3e5)
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: janvotava is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: janvotava is a maintainer of all touched packages on the master branch.
 
-Of the ones I checked, they tended to follow a similar form, with some being completely identical. But the obvious commonality is `_ZN7OpenCSG24ChannelManagerForBatchesC1Ev` seemingly calling a null function pointer.
-
-I wouldn't know where to go further with debugging this, but I hope that can help point to what's going wrong.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
