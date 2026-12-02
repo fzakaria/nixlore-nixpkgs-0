@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] mariadb: fix galera_new_cluster on NixOS
-Date: Wed, 02 Dec 2026 12:05:42 +0000
-Message-ID: <596574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.mariadb-galera: test galera_new_cluster
+Date: Wed, 02 Dec 2026 12:05:43 +0000
+Message-ID: <596574.patch.3eefe6aedefb@nixpkgs.nixlore.dev>
+In-Reply-To: <596574@nixpkgs.nixlore.dev>
+References: <596574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596574/commits/3eefe6aedefb3043cd4cf96d61c29ef5c9e863e9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #585669.
+I just noticed galera_new_cluster fails on my cluster, and we just pass the nixostest because the cluster address is empty for one node :/ in a testcase
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f5449a9423103b38fb712e5a1e9bcd80528a1866)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596574
-base-commit: bb08ba67c3e1caac196dc86309899ad170656bb3
+ nixos/tests/mysql/mariadb-galera.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/mysql/mariadb-galera.nix b/nixos/tests/mysql/mariadb-galera.nix
+index b659f4647472..3f58ae8b4c44 100644
+--- a/nixos/tests/mysql/mariadb-galera.nix
++++ b/nixos/tests/mysql/mariadb-galera.nix
+@@ -91,8 +91,8 @@ let
+ 
+                   clusterAddress =
+                     "gcomm://"
+-                    + lib.optionalString (id == 2 || id == 3) "galera_01,galera_02,galera_03"
+-                    + lib.optionalString (id == 5 || id == 6) "galera_04,galera_05,galera_06";
++                    + lib.optionalString (id == 1 || id == 2 || id == 3) "galera_01,galera_02,galera_03"
++                    + lib.optionalString (id == 4 || id == 5 || id == 6) "galera_04,galera_05,galera_06";
+                 };
+ 
+                 settings = {
+@@ -138,6 +138,7 @@ let
+ 
+       testScript = ''
+         galera_01.start()
++        galera_01.succeed("galera_new_cluster")
+         galera_01.wait_for_unit("mysql")
+         galera_01.wait_for_open_port(3306)
+         galera_01.succeed(
+@@ -193,6 +194,7 @@ let
+         galera_03.crash()
+ 
+         galera_04.start()
++        galera_04.succeed("galera_new_cluster")
+         galera_04.wait_for_unit("mysql")
+         galera_04.wait_for_open_port(3306)
+         galera_04.succeed(
