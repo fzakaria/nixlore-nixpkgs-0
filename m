@@ -1,15 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: declare binary source provenance
-Date: Wed, 02 Dec 2026 00:18:24 +0000
-Message-ID: <594483.merged.1796170704@nixpkgs.nixlore.dev>
-In-Reply-To: <594483@nixpkgs.nixlore.dev>
-References: <594483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] minimal-bootstrap: various fixes to binutils, gcc and libc's
+Date: Wed, 02 Dec 2026 04:27:11 +0000
+Message-ID: <594495.rc4764735265@nixpkgs.nixlore.dev>
+In-Reply-To: <594495.patch.3b0140ce5748@nixpkgs.nixlore.dev>
+References: <594495@nixpkgs.nixlore.dev> <594495.patch.3b0140ce5748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594483
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594495#discussion_r4764735265
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b81fcd22e5658fb74e32816f5f702bc0658f566d.
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
+> @@ -41,10 +42,12 @@ let
+>  
+>    configureFlags = [
+>      # otherwise the binary links dynamically and pulls gcc into the closure
+> +    "CFLAGS=-Wno-discarded-qualifiers"
+>      "LDFLAGS=--static"
+
+Setting `CFLAGS` here replaces configure’s default `-g -O2`, so native binutils builds also lose optimization. We should preserve the defaults and scope the flag workaround to the specific affected combination.
