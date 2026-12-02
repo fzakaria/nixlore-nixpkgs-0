@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogup: 1.10.5 -> 1.11.0
-Date: Wed, 02 Dec 2026 03:48:35 +0000
-Message-ID: <596406.patch.5cf4109e23c1@nixpkgs.nixlore.dev>
-In-Reply-To: <596406@nixpkgs.nixlore.dev>
-References: <596406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] sing-box: 1.14.5 -> 1.14.6
+Date: Wed, 02 Dec 2026 03:55:54 +0000
+Message-ID: <596398.c7334383517@nixpkgs.nixlore.dev>
+In-Reply-To: <596398@nixpkgs.nixlore.dev>
+References: <596398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596406/commits/5cf4109e23c13c28c9ff0afbbcfaaab2f3e060ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596398#issuecomment-7334383517
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 656b76ec53a99138d738219f22ed17fee04b44e2)
----
- pkgs/by-name/go/gogup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
-index acb23bb1ae7f..b20046501bd0 100644
---- a/pkgs/by-name/go/gogup/package.nix
-+++ b/pkgs/by-name/go/gogup/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gogup";
--  version = "1.10.5";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "nao1215";
-     repo = "gup";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vvSbIEeWrvbX75OEaxnBqDJHuOMKfR7DF61h4nW5hYw=";
-+    hash = "sha256-RiKlUk+VAyX3MtOsQmMxLNzfhK10M3/X+dveBLF+OrM=";
-   };
- 
-   vendorHash = "sha256-Ix+wzomD6udHKJgKXbC9MSBE7mokyWkomWcvZL+6pA0=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
