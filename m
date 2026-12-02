@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.freeintv: 0-unstable-2026-08-11 -> 0-unstable-2026-11-28
-Date: Wed, 02 Dec 2026 08:30:47 +0000
-Message-ID: <596481.patch.1d109136fe44@nixpkgs.nixlore.dev>
-In-Reply-To: <596481@nixpkgs.nixlore.dev>
-References: <596481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlykey: 5.5.0 -> 6.0.0
+Date: Wed, 02 Dec 2026 08:31:18 +0000
+Message-ID: <596416.c7339564395@nixpkgs.nixlore.dev>
+In-Reply-To: <596416@nixpkgs.nixlore.dev>
+References: <596416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596481/commits/1d109136fe44b5916fcb182e59e0b026276c39bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596416#issuecomment-7339564395
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/freeintv.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+tested locally as well and seem to be working
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/freeintv.nix b/pkgs/by-name/li/libretroPackages/cores/freeintv.nix
-index 259927ca5f88..74d1a719c8d3 100644
---- a/pkgs/by-name/li/libretroPackages/cores/freeintv.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/freeintv.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "freeintv";
--  version = "0-unstable-2026-08-11";
-+  version = "0-unstable-2026-11-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "freeintv";
--    rev = "ef3e0fe322bec62a7f916c0bb0834c08c348d0b4";
--    hash = "sha256-VS0uB2afgDaZUww7iY9QcBJ+iA3haLQrjpNvhzFj1QA=";
-+    rev = "23fdc03330c31dc7c866ef216a74baf25e4095e5";
-+    hash = "sha256-k+u1ybQZtCjhsY3B2Rh3xVvge767QOUW9Xh+wZByr+E=";
-   };
- 
-   makefile = "Makefile";
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 596416`
+Commit: [`53aa7dae0d34686ef079d901f1fe96b9d90d825e`](https://github.com/NixOS/nixpkgs/commit/53aa7dae0d34686ef079d901f1fe96b9d90d825e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/53aa7dae0d34686ef079d901f1fe96b9d90d825e..pull/596416/head))
+Merge: [`19c95cdd05ff12e24fc17ee48cabdc74e3842955`](https://github.com/NixOS/nixpkgs/commit/19c95cdd05ff12e24fc17ee48cabdc74e3842955)
+
+Logs: https://github.com/DrymarchonShaun/nixpkgs-review-gha/actions/runs/46840846026/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- onlykey
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- onlykey
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
