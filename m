@@ -1,51 +1,86 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] matrix-continuwuity_latest: fix build with stable's rustc
-Date: Wed, 02 Dec 2026 17:13:18 +0000
-Message-ID: <596712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-continuwuity_latest: fix build with stable's rustc
+Date: Wed, 02 Dec 2026 17:13:19 +0000
+Message-ID: <596712.patch.71a883cc345a@nixpkgs.nixlore.dev>
+In-Reply-To: <596712@nixpkgs.nixlore.dev>
+References: <596712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596712/commits/71a883cc345ac53f3005a16e9892a50a9a9d0ad3
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a regression I introduced in https://github.com/NixOS/nixpkgs/pull/595776. Patches in unstable feature flags and builds with RUSTC_BOOTSTRAP to get Continuwuity building against 26.05's older rustc, since it uses unstable features from Rust 1.100.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596712
-base-commit: 02c2b5b48355961ddce5bb2b7d5dd1a56449ed65
+ .../add-feature.patch                         | 34 +++++++++++++++++++
+ .../ma/matrix-continuwuity_latest/package.nix |  8 +++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ma/matrix-continuwuity_latest/add-feature.patch
+
+diff --git a/pkgs/by-name/ma/matrix-continuwuity_latest/add-feature.patch b/pkgs/by-name/ma/matrix-continuwuity_latest/add-feature.patch
+new file mode 100644
+index 000000000000..411d30eff651
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-continuwuity_latest/add-feature.patch
+@@ -0,0 +1,34 @@
++diff --git a/src/api/mod.rs b/src/api/mod.rs
++index df050e7be..f536a0de9 100644
++--- a/src/api/mod.rs
+++++ b/src/api/mod.rs
++@@ -1,6 +1,7 @@
++ #![type_length_limit = "16384"] //TODO: reduce me
++ #![recursion_limit = "256"] // My Giant Async Function
++ #![allow(clippy::toplevel_ref_arg)]
+++#![feature(result_option_map_or_default)]
++
++ extern crate conduwuit_core as conduwuit;
++ extern crate conduwuit_service as service;
++diff --git a/src/database/mod.rs b/src/database/mod.rs
++index 020530219..6bba6bd7b 100644
++--- a/src/database/mod.rs
+++++ b/src/database/mod.rs
++@@ -1,4 +1,5 @@
++ #![type_length_limit = "3072"]
+++#![feature(result_option_map_or_default)]
++
++ extern crate conduwuit_core as conduwuit;
++ extern crate rust_rocksdb as rocksdb;
++diff --git a/src/service/mod.rs b/src/service/mod.rs
++index 5d7de067f..95f4020d2 100644
++--- a/src/service/mod.rs
+++++ b/src/service/mod.rs
++@@ -1,6 +1,7 @@
++ #![type_length_limit = "8192"]
++ #![recursion_limit = "256"]
++ #![allow(refining_impl_trait)]
+++#![feature(result_option_map_or_default)]
++
++ extern crate conduwuit_core as conduwuit;
++ extern crate conduwuit_database as database;
+diff --git a/pkgs/by-name/ma/matrix-continuwuity_latest/package.nix b/pkgs/by-name/ma/matrix-continuwuity_latest/package.nix
+index a5326db53e0b..5b06737971ba 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity_latest/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity_latest/package.nix
+@@ -31,6 +31,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-PBgDIyDM4kYk/Ni0yoXfN6rxHCBWbRYU+7VyXnmFKhE=";
+ 
++  patches = [
++    # continuwuity 26.11 relies on unstable features not in nixpkgs 26.05's rustc, so we patch
++    # the source to flip the feature flag back on
++    ./add-feature.patch
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.bindgenHook
+@@ -47,6 +53,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ZSTD_SYS_USE_PKG_CONFIG = true;
+     ROCKSDB_INCLUDE_DIR = "${finalAttrs.rocksdb}/include";
+     ROCKSDB_LIB_DIR = "${finalAttrs.rocksdb}/lib";
++    # workaround allowing use of unstable Rust features even in stable toolchains
++    RUSTC_BOOTSTRAP = 1;
+   };
+ 
+   rocksdb = callPackage ./rocksdb.nix { }; # make used rocksdb version available (e.g., for backup scripts)
