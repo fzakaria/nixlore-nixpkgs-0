@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twitchapi: 4.5.0 -> 4.6.0
-Date: Wed, 02 Dec 2026 19:17:57 +0000
-Message-ID: <596708.merged.1796239077@nixpkgs.nixlore.dev>
-In-Reply-To: <596708@nixpkgs.nixlore.dev>
-References: <596708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] {ungoogled-,}chromium,chromedriver: 158.0.8127.88 -> 158.0.8127.107
+Date: Wed, 02 Dec 2026 19:19:46 +0000
+Message-ID: <596754.merged.1796239186@nixpkgs.nixlore.dev>
+In-Reply-To: <596754@nixpkgs.nixlore.dev>
+References: <596754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596708
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596754
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4c040f96e6e90689260bd60c29b69132ebc2bd8.
+Merged into release-26.11 as 8723b6172d311ce3a4430fef099601c60b2ef5a3.
