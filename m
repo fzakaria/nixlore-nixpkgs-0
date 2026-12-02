@@ -1,55 +1,65 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mixing-station: add desktop entry and use `stdenvNoCC`
-Date: Wed, 02 Dec 2026 13:07:03 +0000
-Message-ID: <596596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mixing-station: add desktop entry
+Date: Wed, 02 Dec 2026 13:07:04 +0000
+Message-ID: <596596.patch.fde9dcac0457@nixpkgs.nixlore.dev>
+In-Reply-To: <596596@nixpkgs.nixlore.dev>
+References: <596596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596596/commits/fde9dcac0457bf1c73a107f41e58a91a683bf45d
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just added the desktop entry for this package.
-
-Note: the package fails to build, but this has nothing to do with this PR; it's because the upstream URL no longer works for downloading the specific release version. See #595110.
-
-(Build and tested with #595110's patch)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596596
-base-commit: b0a7d2f07b312128003fd17ea04c6e50cbacd651
+ pkgs/by-name/mi/mixing-station/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/by-name/mi/mixing-station/package.nix b/pkgs/by-name/mi/mixing-station/package.nix
+index 04130dd3ee01..595986a16349 100644
+--- a/pkgs/by-name/mi/mixing-station/package.nix
++++ b/pkgs/by-name/mi/mixing-station/package.nix
+@@ -3,6 +3,8 @@
+   stdenv,
+   fetchzip,
+   makeWrapper,
++  makeDesktopItem,
++  copyDesktopItems,
+   unzip,
+   jre,
+   libGL,
+@@ -33,7 +35,24 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [
++    copyDesktopItems
+     makeWrapper
++    unzip
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "mixing-station";
++      desktopName = "Mixing Station";
++      comment = "Remote control app for digital audio mixers";
++      exec = "mixing-station";
++      icon = "mixing-station";
++      categories = [
++        "AudioVideo"
++        "Audio"
++        "Mixer"
++      ];
++    })
+   ];
+ 
+   dontBuild = true;
+@@ -69,6 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
+             --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
+             --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib" \
+             --suffix PATH : "${lib.makeBinPath dialogTools}"
++      unzip -p mixing-station-desktop.jar html/favicon.png > mixing-station.png
++      install -Dm644 mixing-station.png "$out/share/pixmaps/mixing-station.png"
+       runHook postInstall
+     '';
+ 
