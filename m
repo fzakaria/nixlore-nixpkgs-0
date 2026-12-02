@@ -1,29 +1,15 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.harlequin-snowflake: init at 0.1.0, harlequin: add snowflake adapter
-Date: Wed, 02 Dec 2026 22:27:24 +0000
-Message-ID: <596192.rc4776997595@nixpkgs.nixlore.dev>
-In-Reply-To: <596192.patch.07e3ae7ec29d@nixpkgs.nixlore.dev>
-References: <596192@nixpkgs.nixlore.dev> <596192.patch.07e3ae7ec29d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcuboot-imgtool: 2.5.0 -> 2.5.1
+Date: Wed, 02 Dec 2026 23:17:02 +0000
+Message-ID: <596183.c7361796247@nixpkgs.nixlore.dev>
+In-Reply-To: <596183@nixpkgs.nixlore.dev>
+References: <596183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192#discussion_r4776997595
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596183#issuecomment-7361796247
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/harlequin-snowflake/default.nix b/pkgs/development/python-modules/harlequin-snowflake/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "harlequin-snowflake";
-> +  version = "0.1.0";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-
-Can you use the source from github directly by any chance?
-
-https://github.com/tconbeer/harlequin-snowflake
+A new automated update request has been sent, so I'm closing this one.
