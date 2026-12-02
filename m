@@ -1,17 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261127 -> 11.0-20261202
-Date: Wed, 02 Dec 2026 22:35:18 +0000
-Message-ID: <596834.r6160252538@nixpkgs.nixlore.dev>
-In-Reply-To: <596834@nixpkgs.nixlore.dev>
-References: <596834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openrgb: add option to set the host ip
+Date: Wed, 02 Dec 2026 22:36:05 +0000
+Message-ID: <596836.r6160262119@nixpkgs.nixlore.dev>
+In-Reply-To: <596836@nixpkgs.nixlore.dev>
+References: <596836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596834#pullrequestreview-6160252538
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596836#pullrequestreview-6160262119
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Nice improvement! LGTM.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
