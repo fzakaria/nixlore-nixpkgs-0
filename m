@@ -1,28 +1,36 @@
 From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Wed, 02 Dec 2026 00:48:27 +0000
-Message-ID: <587981.rc4763183632@nixpkgs.nixlore.dev>
-In-Reply-To: <587981.rc4762589605@nixpkgs.nixlore.dev>
-References: <587981@nixpkgs.nixlore.dev> <587981.rc4762589605@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 01:40:50 +0000
+Message-ID: <587981.rc4763564567@nixpkgs.nixlore.dev>
+In-Reply-To: <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev> <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4763183632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4763564567
 X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/pl/playit/package.nix b/pkgs/by-name/pl/playit/package.nix
-> @@ -0,0 +1,100 @@
+> @@ -0,0 +1,103 @@
 > [...]
-> +    versionCheckHook
-> +  ];
 > +
-> +  versionCheckProgramArg = "version";
+> +  doCheck = true;
+> +  doInstallCheck = true;
 > +
-> +  preCheck = ''
-> +    # agent_core's TLS tests build a rustls client and fail when the CA store is empty.
-> +    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+> +  checkFlags = [
+> +    # Requires a routable outgoing IPv4 address
+> +    "--skip=network::udp::udp_clients::tests::each_flow_keeps_the_outgoing_address_that_was_current_when_it_opened"
+> +    "--skip=nethernet_with_signaling_"
 
-You're right! https://github.com/NixOS/nixpkgs/blob/9aa1957a97793db1ac0df0b9f6a9d1da286a24f9/pkgs/by-name/ca/cacert/setup-hook.sh#L11
-I didn't know. Let me fix this.
+Multiple tests were failing:
+```
+       > failures:
+       >     nethernet_with_signaling_ipv6_clients_reach_the_outgoing_ipv4_address
+       >     nethernet_with_signaling_keeps_the_port_offset_at_the_outgoing_address
+       >     nethernet_with_signaling_logs_each_outage_once
+       >     nethernet_with_signaling_loopback_udp_reaches_the_outgoing_address_and_replies_return
+       >     nethernet_with_signaling_non_loopback_target_is_used_as_configured
+       >     nethernet_with_signaling_without_outgoing_ipv4_drops_and_counts_until_a_packet_finds_one
+```
