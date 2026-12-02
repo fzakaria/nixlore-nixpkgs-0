@@ -1,53 +1,1522 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cuda: select compatible drivers at first lookup
-Date: Wed, 02 Dec 2026 22:09:28 +0000
-Message-ID: <596826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cuda_compat: install a runtime driver selector
+Date: Wed, 02 Dec 2026 22:09:29 +0000
+Message-ID: <596826.patch.922e888093fd@nixpkgs.nixlore.dev>
+In-Reply-To: <596826@nixpkgs.nixlore.dev>
+References: <596826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596826/commits/922e888093fd6205c534ebcae0a735e40eae5343
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Placeholder**
+Read the supported kernel branches from the vendor library and select an eligible user-space driver at first lookup. Keep a private toolkit helper for library callers and share the eligibility policy with the glibc auditor.
 
-The description was drafted with AI.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596826
-base-commit: e501604dc1e86fd7283d97d40fb6cfbf587241fd
+ pkgs/development/cuda-modules/default.nix     |   2 +-
+ .../packages/cudaDriverSelector/Cargo.lock    |  67 ++++
+ .../packages/cudaDriverSelector/Cargo.toml    |  17 +
+ .../cudaDriverSelector/elf/elf_edit.py        |  55 ++++
+ .../cudaDriverSelector/elf/manifest.py        |  80 +++++
+ .../cudaDriverSelector/host-directories.nix   |  16 +
+ .../cudaDriverSelector/install-driver.nix     |  33 ++
+ .../cudaDriverSelector/install-driver.sh      |  29 ++
+ .../packages/cudaDriverSelector/lookup.rs     | 137 ++++++++
+ .../packages/cudaDriverSelector/package.nix   |  97 ++++++
+ .../cudaDriverSelector/src/allocator.rs       |  27 ++
+ .../packages/cudaDriverSelector/src/host.rs   | 139 ++++++++
+ .../packages/cudaDriverSelector/src/io.rs     | 112 +++++++
+ .../packages/cudaDriverSelector/src/lib.rs    | 306 ++++++++++++++++++
+ .../packages/cudaDriverSelector/src/policy.rs |  52 +++
+ .../packages/cudaDriverSelector/src/tests.rs  | 145 +++++++++
+ .../cuda-modules/packages/cuda_compat.nix     |  19 +-
+ 17 files changed, 1331 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/Cargo.lock
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/Cargo.toml
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/elf/elf_edit.py
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/elf/manifest.py
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/host-directories.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/install-driver.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/install-driver.sh
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/lookup.rs
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/package.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/src/allocator.rs
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/src/host.rs
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/src/io.rs
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/src/lib.rs
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/src/policy.rs
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaDriverSelector/src/tests.rs
+
+diff --git a/pkgs/development/cuda-modules/default.nix b/pkgs/development/cuda-modules/default.nix
+index d003954ec587..1b00f0196fe6 100644
+--- a/pkgs/development/cuda-modules/default.nix
++++ b/pkgs/development/cuda-modules/default.nix
+@@ -139,13 +139,13 @@ let
+           autoAddDriverRunpath
+           autoPatchelfHook
+           fetchurl
+-          patchelf
+           srcOnly
+           stdenv
+           stdenvNoCC
+           zstd
+           testers
+           ;
++        inherit (pkgs.buildPackages) patchelf;
+         inherit (finalCudaPackages)
+           autoAddCudaCompatRunpath
+           backendStdenv
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/Cargo.lock b/pkgs/development/cuda-modules/packages/cudaDriverSelector/Cargo.lock
+new file mode 100644
+index 000000000000..66f05b1a2568
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/Cargo.lock
+@@ -0,0 +1,67 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 4
++
++[[package]]
++name = "bitflags"
++version = "2.13.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
++
++[[package]]
++name = "nix-cuda-policy"
++version = "0.1.0"
++dependencies = [
++ "libc",
++ "rustix",
++]
++
++[[package]]
++name = "errno"
++version = "0.3.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
++dependencies = [
++ "libc",
++ "windows-sys",
++]
++
++[[package]]
++name = "libc"
++version = "0.2.191"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
++
++[[package]]
++name = "linux-raw-sys"
++version = "0.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
++
++[[package]]
++name = "rustix"
++version = "1.1.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
++dependencies = [
++ "bitflags",
++ "errno",
++ "libc",
++ "linux-raw-sys",
++ "windows-sys",
++]
++
++[[package]]
++name = "windows-link"
++version = "0.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
++
++[[package]]
++name = "windows-sys"
++version = "0.61.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
++dependencies = [
++ "windows-link",
++]
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/Cargo.toml b/pkgs/development/cuda-modules/packages/cudaDriverSelector/Cargo.toml
+new file mode 100644
+index 000000000000..fd0da1aa4745
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/Cargo.toml
+@@ -0,0 +1,17 @@
++[package]
++name = "nix-cuda-policy"
++version = "0.1.0"
++edition = "2024"
++
++[lib]
++crate-type = ["staticlib"]
++
++[dependencies]
++libc = { version = "0.2", default-features = false }
++rustix = { version = "=1.1.6", default-features = false, features = ["alloc", "fs", "linux_4_11"] }
++
++[profile.release]
++opt-level = "s"
++panic = "abort"
++codegen-units = 1
++lto = true
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/elf/elf_edit.py b/pkgs/development/cuda-modules/packages/cudaDriverSelector/elf/elf_edit.py
+new file mode 100644
+index 000000000000..fdf84dc39c7a
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/elf/elf_edit.py
+@@ -0,0 +1,55 @@
++from contextlib import contextmanager
++import shutil
++import stat
++import subprocess
++import tempfile
++from pathlib import Path
++
++
++@contextmanager
++def edit_elf(path):
++    """Replace this directory entry atomically, preserving any other hard links."""
++    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
++        target = Path(tmp) / "elf"
++        shutil.copy2(path, target)
++        mode = stat.S_IMODE(target.stat().st_mode)
++        target.chmod(mode | stat.S_IWUSR)
++        yield target
++        target.chmod(mode)
++        target.replace(path)
++
++
++def imports_glibc_dlopen(elf):
++    # patchelf renames every symbol with this name. Only rewrite an unambiguous
++    # glibc import, never a definition or an unrelated ABI.
++    symbols = elf.get_section_by_name(".dynsym")
++    versions = elf.get_section_by_name(".gnu.version")
++    needs = elf.get_section_by_name(".gnu.version_r")
++    if not (symbols and versions and needs):
++        return False
++    glibc = {
++        aux["vna_other"]
++        for lib, auxiliaries in needs.iter_versions()
++        if lib.name in ("libdl.so.2", "libc.so.6")
++        for aux in auxiliaries
++        if aux.name.startswith("GLIBC_")
++    }
++    found = False
++    for i, symbol in enumerate(symbols.iter_symbols()):
++        if symbol.name == "dlopen":
++            if symbol["st_shndx"] != "SHN_UNDEF" or versions.get_symbol(i)["ndx"] not in glibc:
++                return False
++            found = True
++    return found
++
++
++def wrap_lookup(path, patchelf, lookup, symbol):
++    with edit_elf(path) as target:
++        mapping = target.parent / "rename"
++        mapping.write_text(f"dlopen {symbol}\n")
++        # patchelf clears versions before renaming. The private symbol is
++        # unversioned; leaving GLIBC_* on it breaks downstream static linking.
++        subprocess.run(
++            [patchelf, "--clear-symbol-version", "dlopen", "--rename-dynamic-symbols", mapping, "--add-needed", lookup, target],
++            check=True,
++        )
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/elf/manifest.py b/pkgs/development/cuda-modules/packages/cudaDriverSelector/elf/manifest.py
+new file mode 100644
+index 000000000000..cc60b5dd6867
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/elf/manifest.py
+@@ -0,0 +1,80 @@
++"""Write the driver's selection manifest and optionally prepare its private companion lookups."""
++
++import argparse
++import json
++import os
++from pathlib import Path
++import re
++import sys
++
++from elftools.elf.elffile import ELFFile
++
++from elf_edit import imports_glibc_dlopen, wrap_lookup
++
++
++def supported_branches(elf):
++    section = elf.get_section_by_name(".note.cuda.fwd_compatibility")
++    if section is None or section["sh_type"] != "SHT_NOTE":
++        return []
++    notes = list(section.iter_notes())
++    if len(notes) != 1:
++        return []
++    note = notes[0]
++    if note["n_name"] != "NVIDIA Corporation" or note["n_type"] != 0:
++        return []
++    try:
++        policy = json.loads(note["n_desc"].rstrip(b"\0"))
++    except (UnicodeDecodeError, ValueError):
++        return []
++    if not isinstance(policy, dict) or type(policy.get("format")) is not int or policy["format"] != 1:
++        return []
++    branches = policy.get("driver")
++    if not isinstance(branches, list) or not all(type(b) is int and 0 < b <= 2**31 - 1 for b in branches):
++        return []
++    return sorted(set(branches))
++
++
++def write_manifest(out, platform, wrap):
++    directory = out / "compat"
++    driver = (directory / "libcuda.so.1").resolve(strict=True)
++    match = re.fullmatch(r"libcuda\.so\.([0-9]+)\.([0-9]+)(?:\.([0-9]+))?", driver.name)
++    if driver.parent != directory or not driver.is_file() or match is None:
++        raise ValueError(f"unexpected compatibility driver path: {driver}")
++    version = ".".join(str(int(part)) for part in match.groups("0"))
++
++    companions = []
++    with driver.open("rb") as f:
++        elf = ELFFile(f)
++        dynamic = elf.get_section_by_name(".dynamic")
++        if dynamic is None or [tag.soname for tag in dynamic.iter_tags("DT_SONAME")] != ["libcuda.so.1"]:
++            raise ValueError(f"unexpected SONAME for {driver}")
++        # The legacy Tegra libcuda.so.1.1 filename describes an ABI, not the driver release.
++        branches = [] if platform == "linux-aarch64" else supported_branches(elf)
++        if branches and wrap and imports_glibc_dlopen(elf):
++            companions = sorted(
++                p for p in directory.iterdir()
++                if re.fullmatch(r"lib.*\.so(?:\..*)?", p.name) and p.is_file() and not p.samefile(driver)
++            )
++    if not branches:
++        print(f"{driver}: no supported automatic selection policy for {platform}", file=sys.stderr)
++    support = out / "nix-support"
++    support.mkdir(exist_ok=True)
++    manifest = support / "nix-cuda-compat"
++    manifest.write_text(
++        f"{version}\n{' '.join(map(str, branches))}\n{driver}\n", encoding="ascii"
++    )
++
++    if companions:
++        wrap_lookup(driver, *wrap)
++        for p in companions:
++            # The Rust lookup embeds NUL-terminated alias/canonical-path pairs.
++            sys.stdout.buffer.write(os.fsencode(p.name) + b"\0" + os.fsencode(p.resolve(strict=True)) + b"\0")
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("platform")
++    parser.add_argument("output", type=Path)
++    parser.add_argument("--wrap", nargs=3, metavar=("PATCHELF", "HELPER", "SYMBOL"))
++    args = parser.parse_args()
++    write_manifest(args.output, args.platform, args.wrap)
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/host-directories.nix b/pkgs/development/cuda-modules/packages/cudaDriverSelector/host-directories.nix
+new file mode 100644
+index 000000000000..27afcd45e3a4
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/host-directories.nix
+@@ -0,0 +1,16 @@
++{ lib, stdenv }:
++[
++  "/run/opengl-driver/lib"
++  "/usr/lib/wsl/lib"
++  "/usr/local/nvidia/lib64"
++]
++++ lib.optionals stdenv.hostPlatform.isAarch64 [
++  "/usr/lib/aarch64-linux-gnu"
++  "/usr/lib/aarch64-linux-gnu/nvidia"
++  "/usr/lib/aarch64-linux-gnu/tegra"
++]
++++ lib.optional stdenv.hostPlatform.isx86_64 "/usr/lib/x86_64-linux-gnu"
++++ [
++  "/usr/lib64"
++  "/usr/lib"
++]
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/install-driver.nix b/pkgs/development/cuda-modules/packages/cudaDriverSelector/install-driver.nix
+new file mode 100644
+index 000000000000..20a4ec72e3b9
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/install-driver.nix
+@@ -0,0 +1,33 @@
++{
++  buildPackages,
++  cudaDriverSelector,
++  lib,
++  redistSystem,
++  stdenv,
++}:
++let
++  python = buildPackages.python3.withPackages (ps: [ ps.pyelftools ]);
++  manifest = [
++    python.interpreter
++    "-B"
++    "${./elf}/manifest.py"
++    redistSystem
++  ];
++in
++if stdenv.hostPlatform.libc != "glibc" || redistSystem == "linux-aarch64" then
++  lib.escapeShellArgs manifest
++else
++  lib.getExe (
++    buildPackages.writeShellApplication {
++      name = "install-cuda-driver";
++      runtimeEnv = {
++        inherit manifest;
++        patchelf = lib.getExe buildPackages.patchelfUnstable;
++        rustc = cudaDriverSelector.compileObject;
++        cc = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
++        policy = "${cudaDriverSelector.dev}/lib/libnix_cuda_policy.a";
++        lookupRs = ./lookup.rs;
++      };
++      text = builtins.readFile ./install-driver.sh;
++    }
++  )
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/install-driver.sh b/pkgs/development/cuda-modules/packages/cudaDriverSelector/install-driver.sh
+new file mode 100644
+index 000000000000..fc9a49917f52
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/install-driver.sh
+@@ -0,0 +1,29 @@
++# shellcheck shell=bash
++output=$1
++
++work=$(mktemp -d)
++trap 'rm -rf -- "$work"' EXIT
++cd "$work"
++
++name=${output##*/}
++hash=${name%%-*}
++private=$output/libexec/driver
++export CUDA_COMPAT_MANIFEST="$output/nix-support/nix-cuda-compat"
++export CUDA_LOOKUP_PATH="$output/libexec/libnix-cuda-driver-lookup.so"
++export CUDA_COMPANIONS="$work/companions"
++export CUDA_LOOKUP_SYMBOL="nix_cuda_dlopen_$hash" CUDA_COMPANION_SYMBOL="nix_cuda_companion_dlopen_$hash"
++"${manifest[@]}" "$output" --wrap "$patchelf" "$CUDA_LOOKUP_PATH" "$CUDA_COMPANION_SYMBOL" > "$CUDA_COMPANIONS"
++CUDA_COMPAT_DRIVER=$(realpath -e "$output/compat/libcuda.so.1")
++export CUDA_COMPAT_DRIVER
++mkdir -p "$private"
++ln -s "$CUDA_COMPAT_DRIVER" "$private/libcuda.so.1"
++
++"$rustc" nix_cuda_driver_lookup explicit_tail_calls "$lookupRs" -o lookup.o
++printf '{ global: %s; %s; nix_cuda_try_driver; local: *; };\n' "$CUDA_LOOKUP_SYMBOL" "$CUDA_COMPANION_SYMBOL" > exports
++"$cc" -shared -s -Wl,-z,now,-z,defs,--gc-sections,--version-script=exports \
++    lookup.o "$policy" -Wl,--push-state,--no-as-needed \
++    -l:libdl.so.2 -Wl,--pop-state -o "$CUDA_LOOKUP_PATH"
++# stdenv also passes its output's lib directory to the linker.
++"$patchelf" --force-rpath --set-rpath "$private" "$CUDA_LOOKUP_PATH"
++CUDA_LOOKUP_SYMBOL="${CUDA_LOOKUP_SYMBOL}_archive" "$rustc" nix_cuda_static_lookup explicit_tail_calls \
++    --cfg static_cudart "$lookupRs" -o "$output/libexec/nix-cuda-static-lookup.o"
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/lookup.rs b/pkgs/development/cuda-modules/packages/cudaDriverSelector/lookup.rs
+new file mode 100644
+index 000000000000..fdf6f946999f
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/lookup.rs
+@@ -0,0 +1,137 @@
++#![no_std]
++#![feature(explicit_tail_calls)]
++#![allow(incomplete_features)]
++
++use core::ffi::{CStr, c_char, c_int, c_void};
++use core::ptr;
++
++type Handle = *mut c_void;
++const RTLD_NOLOAD: c_int = 4;
++
++unsafe extern "C" {
++    // The DSO must also load under glibc before 2.34, where dlopen lives in
++    // libdl. The archive's undefined references bind at the consumer's link.
++    #[cfg_attr(
++        all(not(static_cudart), target_arch = "aarch64"),
++        link_name = "dlopen@GLIBC_2.17"
++    )]
++    #[cfg_attr(
++        all(not(static_cudart), target_arch = "x86_64"),
++        link_name = "dlopen@GLIBC_2.2.5"
++    )]
++    fn dlopen(name: *const c_char, flags: c_int) -> Handle;
++    fn __errno_location() -> *mut c_int;
++}
++
++#[unsafe(export_name = env!("CUDA_LOOKUP_SYMBOL"))]
++pub unsafe extern "C" fn lookup(name: *const c_char, flags: c_int) -> Handle {
++    if !name.is_null()
++        && flags & RTLD_NOLOAD == 0
++        && unsafe { CStr::from_ptr(name) } == c"libcuda.so.1"
++    {
++        let driver = unsafe { provider::try_driver(flags) };
++        if !driver.is_null() {
++            return driver;
++        }
++    }
++    // glibc uses its caller's return address for the namespace, RUNPATH and $ORIGIN.
++    unsafe { become dlopen(name, flags) }
++}
++
++#[cfg(not(static_cudart))]
++mod provider {
++    use super::*;
++
++    unsafe extern "C" {
++        fn nix_candidate_matches(manifest: *const c_char, expected: *const c_char) -> bool;
++    }
++
++    // dlsym on the helper supplies this entry to static CUDART. Bind lookup's
++    // own call locally when another toolkit exports the same entry in the process.
++    core::arch::global_asm!(".protected nix_cuda_try_driver");
++    #[inline(never)]
++    #[unsafe(export_name = "nix_cuda_try_driver")]
++    pub(super) unsafe extern "C" fn try_driver(flags: c_int) -> Handle {
++        let errno = unsafe { __errno_location() };
++        let saved = unsafe { *errno };
++        let eligible = unsafe {
++            nix_candidate_matches(
++                concat!(env!("CUDA_COMPAT_MANIFEST"), "\0").as_ptr().cast(),
++                concat!(env!("CUDA_COMPAT_DRIVER"), "\0").as_ptr().cast(),
++            )
++        };
++        unsafe { *errno = saved };
++        if eligible {
++            // Check for an existing SONAME and search our private RPATH under
++            // glibc's loader lock. This call has to originate in the helper.
++            let driver = unsafe { dlopen(c"libcuda.so.1".as_ptr(), flags) };
++            if !driver.is_null() {
++                return driver;
++            }
++            unsafe { *errno = saved };
++        }
++        ptr::null_mut()
++    }
++
++    #[unsafe(export_name = env!("CUDA_COMPANION_SYMBOL"))]
++    pub unsafe extern "C" fn companion(mut name: *const c_char, flags: c_int) -> Handle {
++        if !name.is_null() {
++            let requested = unsafe { CStr::from_ptr(name) }.to_bytes_with_nul();
++            let mut table: &[u8] = include_bytes!(env!("CUDA_COMPANIONS"));
++            let mut next = || {
++                let end = table.iter().position(|&byte| byte == 0)? + 1;
++                let (field, rest) = table.split_at_checked(end)?;
++                table = rest;
++                Some(field)
++            };
++            while let (Some(alias), Some(path)) = (next(), next()) {
++                if alias == requested {
++                    name = path.as_ptr().cast();
++                    break;
++                }
++            }
++        }
++        unsafe { become dlopen(name, flags) }
++    }
++}
++
++#[cfg(static_cudart)]
++mod provider {
++    use super::*;
++
++    // Only members of the same final ELF can bind this archive symbol.
++    core::arch::global_asm!(concat!(".hidden ", env!("CUDA_LOOKUP_SYMBOL")));
++    unsafe extern "C" {
++        fn dlsym(module: Handle, name: *const c_char) -> *mut c_void;
++        fn dlclose(module: Handle) -> c_int;
++    }
++
++    pub(super) unsafe fn try_driver(flags: c_int) -> Handle {
++        let errno = unsafe { __errno_location() };
++        let saved = unsafe { *errno };
++        // A transient reference lets a foreign process use the static runtime
++        // without acquiring a DT_NEEDED on our helper or its libc.
++        const RTLD_NOW: c_int = 2;
++        let module = unsafe {
++            dlopen(
++                concat!(env!("CUDA_LOOKUP_PATH"), "\0").as_ptr().cast(),
++                RTLD_NOW,
++            )
++        };
++        if !module.is_null() {
++            let symbol = unsafe { dlsym(module, c"nix_cuda_try_driver".as_ptr()) };
++            let mut driver = ptr::null_mut();
++            if !symbol.is_null() {
++                let attempt: unsafe extern "C" fn(c_int) -> Handle =
++                    unsafe { core::mem::transmute(symbol) };
++                driver = unsafe { attempt(flags) };
++            }
++            unsafe { dlclose(module) };
++            if !driver.is_null() {
++                return driver;
++            }
++        }
++        unsafe { *errno = saved };
++        ptr::null_mut()
++    }
++}
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/package.nix b/pkgs/development/cuda-modules/packages/cudaDriverSelector/package.nix
+new file mode 100644
+index 000000000000..1e13633042ae
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/package.nix
+@@ -0,0 +1,97 @@
++{
++  buildPackages,
++  lib,
++  patchelf,
++  rustPlatform,
++  stdenv,
++  hostRoot ? "",
++}:
++
++let
++  hostDirs = import ./host-directories.nix { inherit lib stdenv; };
++  libc = stdenv.cc.libc;
++  lastDefault = if libc.libgcc or null != null then libc.libgcc else lib.getLib libc;
++  target = stdenv.hostPlatform.rust.rustcTarget;
++  # rustc needs an explicit flag to honor stdenv's native stack protector.
++  stackProtector = ''
++    rustHardening=()
++    if [[ " ''${NIX_HARDENING_ENABLE:-} " == *" stackprotector "* ]]; then
++      rustHardening+=(-Zstack-protector=strong)
++    fi
++  '';
++in
++rustPlatform.buildRustPackage {
++  pname = "nix-cuda-driver-selector";
++  version = "1";
++
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [
++      ./Cargo.toml
++      ./Cargo.lock
++      ./src
++    ];
++  };
++  cargoLock.lockFile = ./Cargo.lock;
++  nativeBuildInputs = [ patchelf ];
++  outputs = [
++    "out"
++    "dev"
++  ];
++  env = {
++    NIX_CUDA_STORE_DIR = builtins.storeDir;
++    NIX_CUDA_HOST_ROOT = hostRoot;
++    NIX_CUDA_HOST_DIRS = lib.concatStringsSep "\n" hostDirs;
++    NIX_CUDA_LAST_DEFAULT = "${lastDefault}/lib";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    ${stackProtector}
++    RUSTC_BOOTSTRAP=nix_cuda_policy cargo rustc --offline --release --target ${target} -- \
++      -Zallow-features= "''${rustHardening[@]}"
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm444 target/${target}/release/libnix_cuda_policy.a "$dev/lib/libnix_cuda_policy.a"
++
++    # glibc uses the active loader's libc in the audit namespace. Publish only
++    # the audit ABI and bind all its imports before early startup callbacks.
++    mkdir -p "$out/lib"
++    echo '{ global: la_version; la_objopen; la_objclose; la_objsearch; local: *; };' > exports
++    NIX_DONT_SET_RPATH=1 $CC -shared -Wl,-z,now,-z,defs,--gc-sections,--version-script=exports \
++      -Wl,-u,la_version,-u,la_objopen,-u,la_objclose,-u,la_objsearch "$dev/lib/libnix_cuda_policy.a" \
++      -o "$out/lib/libnix-cuda-audit.so"
++    runHook postInstall
++  '';
++
++  # An LD_AUDIT object must resolve libc from the invoking loader even when
++  # Nix's normal ELF fixup leaves an empty RUNPATH tag.
++  postFixup = ''
++    patchelf --remove-rpath "$out/lib/libnix-cuda-audit.so"
++  '';
++
++  # Compile the no_std leaf objects for the consumer's CPU, including cross builds.
++  passthru.compileObject = buildPackages.writeShellScript "compile-cuda-lookup" ''
++    set -eu
++    export RUSTC_BOOTSTRAP="$1"
++    features=$2
++    shift 2
++    ${stackProtector}
++    exec ${buildPackages.rustc}/bin/rustc --edition=2024 --crate-name="$RUSTC_BOOTSTRAP" \
++      --crate-type=lib --emit=obj --target=${stdenv.hostPlatform.rust.rustcTargetSpec} \
++      -Crelocation-model=pic -Copt-level=2 -Cpanic=abort -Zallow-features="$features" "''${rustHardening[@]}" "$@"
++  '';
++
++  meta = {
++    description = "Select the CUDA user-space driver library during glibc lookup";
++    license = lib.licenses.mit;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    teams = [ lib.teams.cuda ];
++  };
++}
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/allocator.rs b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/allocator.rs
+new file mode 100644
+index 000000000000..7457f4f877cd
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/allocator.rs
+@@ -0,0 +1,27 @@
++use core::{
++    alloc::{GlobalAlloc, Layout},
++    ptr,
++};
++// Use the eagerly bound allocator from the auditor's private glibc namespace.
++struct LoaderAllocator;
++#[global_allocator]
++static ALLOCATOR: LoaderAllocator = LoaderAllocator;
++unsafe impl GlobalAlloc for LoaderAllocator {
++    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        if layout.align() > align_of::<usize>() {
++            return ptr::null_mut();
++        }
++        unsafe { libc::malloc(layout.size()).cast() }
++    }
++    unsafe fn realloc(&self, old: *mut u8, _: Layout, size: usize) -> *mut u8 {
++        unsafe { libc::realloc(old.cast(), size).cast() }
++    }
++    unsafe fn dealloc(&self, p: *mut u8, _: Layout) {
++        unsafe { libc::free(p.cast()) }
++    }
++}
++
++#[panic_handler]
++fn panic(_: &core::panic::PanicInfo) -> ! {
++    unsafe { libc::abort() }
++}
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/host.rs b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/host.rs
+new file mode 100644
+index 000000000000..7db4a6e15042
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/host.rs
+@@ -0,0 +1,139 @@
++use super::{PATH_MAX, io, join_path, policy};
++use alloc::{ffi::CString, vec::Vec};
++use core::{
++    ffi::{CStr, c_char},
++    str,
++};
++use rustix::fs::{self, AtFlags, CWD, Mode, OFlags};
++
++#[derive(Clone, Copy, PartialEq)]
++struct Id(u64, u64, u64);
++fn same(path: &CStr, id: Id) -> bool {
++    fs::statat(CWD, path, AtFlags::empty()).is_ok_and(|m| {
++        Id(
++            fs::major(m.st_dev).into(),
++            fs::minor(m.st_dev).into(),
++            m.st_ino,
++        ) == id
++    })
++}
++// An earlier auditor can substitute a different ELF while glibc keeps the
++// original l_name. The dynamic segment identifies the file actually mapped.
++fn mapped(address: usize) -> Option<Id> {
++    let f = fs::open(
++        c"/proc/self/maps",
++        OFlags::RDONLY | OFlags::CLOEXEC,
++        Mode::empty(),
++    )
++    .ok()?;
++    // All five numeric fields fit in this prefix regardless of pathname length.
++    io::lines(f, 256, true, |line| {
++        let hex = |s| u64::from_str_radix(s, 16).ok();
++        let mut fields = line
++            .split(|&c| c == b' ')
++            .filter(|s| !s.is_empty())
++            .map(|s| str::from_utf8(s).ok());
++        let (low, high) = fields.next()??.split_once('-')?;
++        if !(hex(low)?..hex(high)?).contains(&(address as u64)) {
++            return None;
++        }
++        let (major, minor) = fields.nth(2)??.split_once(':')?;
++        Some(Id(hex(major)?, hex(minor)?, fields.next()??.parse().ok()?))
++    })
++}
++fn dirs() -> impl Iterator<Item = &'static [u8]> {
++    env!("NIX_CUDA_HOST_DIRS")
++        .as_bytes()
++        .split(|&c| c == b'\n')
++        .filter(|d| !d.is_empty())
++}
++pub(crate) fn library(name: &[u8], stem: &[u8]) -> bool {
++    let Some(suffix) = name.strip_prefix(stem) else {
++        return false;
++    };
++    suffix.is_empty()
++        || suffix.strip_prefix(b".").is_some_and(|t| {
++            t.split(|&c| c == b'.')
++                .all(|x| !x.is_empty() && x.iter().all(u8::is_ascii_digit))
++        })
++}
++fn companion(name: &[u8]) -> bool {
++    [
++        b"libnvidia-ptxjitcompiler.so".as_slice(),
++        b"libnvidia-nvvm.so",
++        b"libnvidia-nvvm70.so",
++        b"libnvidia-gpucomp.so",
++        b"libnvidia-tileiras.so",
++        b"libnvcuextend.so",
++        b"libcudadebugger.so",
++    ]
++    .iter()
++    .any(|s| library(name, s))
++}
++pub fn directory(name: &CStr, addr: usize) -> Option<&'static [u8]> {
++    let base = name.to_bytes().rsplit(|&c| c == b'/').next()?;
++    if !library(base, b"libcuda.so") && !companion(base) {
++        return None;
++    }
++    let id = mapped(addr)?;
++    dirs().find(|d| join_path(&[d, b"/", base]).is_some_and(|n| same(n.as_c_str(), id)))
++}
++pub fn marker(name: &CStr, addr: usize) -> Option<CString> {
++    // realpath writes at most PATH_MAX bytes to a caller-provided buffer.
++    // Its successful result is NUL-terminated and borrows this allocation.
++    let mut canonical = Vec::<c_char>::new();
++    canonical.try_reserve_exact(PATH_MAX).ok()?;
++    let result =
++        core::ptr::NonNull::new(unsafe { libc::realpath(name.as_ptr(), canonical.as_mut_ptr()) })?;
++    let name = unsafe { CStr::from_ptr(result.as_ptr()) };
++    let index = join_path(&[
++        policy::output(name.to_bytes())?,
++        b"/nix-support/cuda-driver-selection",
++    ])?;
++    (io::marker(index.as_c_str()) && same(name, mapped(addr)?)).then_some(index)
++}
++fn host_file(path: &CStr) -> bool {
++    let Some(fd) = io::open(path, OFlags::empty(), io::REG) else {
++        return false;
++    };
++    let mut h = [0u8; 64];
++    #[cfg(target_arch = "x86_64")]
++    const MACHINE: u16 = libc::EM_X86_64;
++    #[cfg(target_arch = "aarch64")]
++    const MACHINE: u16 = libc::EM_AARCH64;
++    rustix::io::retry_on_intr(|| rustix::io::read(&fd, &mut h)).ok() == Some(h.len())
++        && h[..6] == *b"\x7fELF\x02\x01"
++        && h[16..18] == libc::ET_DYN.to_le_bytes()
++        && h[18..20] == MACHINE.to_le_bytes()
++}
++pub fn fallback(
++    name: &CStr,
++    caller: Option<&[u8]>,
++    marked: impl FnOnce() -> bool,
++) -> Option<CString> {
++    // Nix glibc lacks the distribution paths. Only its final default search
++    // may be supplemented, after the caller, environment, cache and hwcaps.
++    let base = name
++        .to_bytes()
++        .strip_prefix(concat!(env!("NIX_CUDA_LAST_DEFAULT"), "/").as_bytes())?;
++    let driver = base == b"libcuda.so.1";
++    if driver {
++        if !marked() {
++            return None;
++        }
++    } else if caller.is_none() || !companion(base) {
++        return None;
++    }
++    if io::exists(name) {
++        return None;
++    }
++    let valid = |dir: &[u8]| {
++        let name = join_path(&[dir, b"/", base])?;
++        host_file(name.as_c_str()).then_some(name)
++    };
++    if driver {
++        dirs().find_map(valid)
++    } else {
++        valid(caller?)
++    }
++}
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/io.rs b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/io.rs
+new file mode 100644
+index 000000000000..653c04844aea
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/io.rs
+@@ -0,0 +1,112 @@
++#![forbid(unsafe_code)]
++use alloc::vec::Vec;
++use core::ffi::CStr;
++use rustix::{
++    fd::{AsFd, OwnedFd},
++    fs::{self, Access, AtFlags, CWD, FileType, Mode, OFlags, StatxFlags},
++    io::{self, Errno},
++};
++
++pub const REG: FileType = FileType::RegularFile;
++pub fn kind(fd: impl AsFd, path: &CStr, flags: AtFlags, want: FileType) -> bool {
++    let st = if path.is_empty() {
++        fs::fstat(&fd)
++    } else {
++        fs::statat(&fd, path, flags)
++    };
++    match st {
++        Ok(m) => FileType::from_raw_mode(m.st_mode) == want,
++        // A container may permit just one of the two Linux metadata interfaces.
++        Err(Errno::NOSYS | Errno::PERM | Errno::ACCESS) => {
++            fs::statx(fd, path, flags, StatxFlags::TYPE).is_ok_and(|s| {
++                s.stx_mask & StatxFlags::TYPE.bits() != 0
++                    && FileType::from_raw_mode(s.stx_mode.into()) == want
++            })
++        }
++        _ => false,
++    }
++}
++pub fn open(path: &CStr, flags: OFlags, want: FileType) -> Option<OwnedFd> {
++    let fd = fs::open(
++        path,
++        OFlags::RDONLY | OFlags::CLOEXEC | OFlags::NONBLOCK | OFlags::NOCTTY | flags,
++        Mode::empty(),
++    )
++    .ok()?;
++    kind(&fd, c"", AtFlags::EMPTY_PATH, want).then_some(fd)
++}
++pub fn exists(path: &CStr) -> bool {
++    fs::access(path, Access::EXISTS).is_ok()
++}
++pub fn text(path: &CStr, limit: usize) -> Option<Vec<u8>> {
++    let fd = open(path, OFlags::NOFOLLOW, REG)?;
++    let mut buf = Vec::new();
++    buf.try_reserve_exact(limit).ok()?;
++    while buf.len() < limit {
++        let n =
++            io::retry_on_intr(|| io::read(&fd, rustix::buffer::spare_capacity(&mut buf))).ok()?;
++        if n == 0 {
++            return (!buf.is_empty() && !buf.contains(&0)).then_some(buf);
++        }
++    }
++    None
++}
++// Visit LF-terminated records without collecting the whole file. Indexes must
++// supply a whole pathname; proc maps needs only each record's numeric prefix.
++pub fn lines<T>(
++    fd: OwnedFd,
++    limit: usize,
++    accept_prefix: bool,
++    mut visit: impl FnMut(&[u8]) -> Option<T>,
++) -> Option<T> {
++    let mut chunk = [0u8; 512];
++    let mut line = Vec::new();
++    line.try_reserve_exact(limit).ok()?;
++    let mut too_long = false;
++    loop {
++        let n = io::retry_on_intr(|| io::read(&fd, &mut chunk)).ok()?;
++        if n == 0 {
++            return None;
++        }
++        for &ch in &chunk[..n] {
++            if ch == b'\n' {
++                if (!too_long || accept_prefix)
++                    && !line.contains(&0)
++                    && let Some(v) = visit(&line)
++                {
++                    return Some(v);
++                }
++                line.clear();
++                too_long = false;
++            } else if line.len() < limit {
++                line.push(ch);
++            } else {
++                too_long = true;
++            }
++        }
++    }
++}
++
++macro_rules! host_path {
++    ($suffix:literal) => {
++        CStr::from_bytes_with_nul(concat!(env!("NIX_CUDA_HOST_ROOT"), $suffix, "\0").as_bytes())
++            .unwrap()
++    };
++}
++pub fn kernel() -> Option<[u32; 3]> {
++    // Orin's integrated compute driver needs its own compatibility package.
++    #[cfg(target_arch = "aarch64")]
++    if exists(host_path!("/dev/nvgpu")) || exists(host_path!("/sys/module/nvgpu")) {
++        return None;
++    }
++    open(
++        host_path!("/dev/nvidiactl"),
++        OFlags::empty(),
++        FileType::CharacterDevice,
++    )?;
++    let t = text(host_path!("/sys/module/nvidia/version"), 64)?;
++    super::policy::version(t.strip_suffix(b"\n").unwrap_or(&t), false)
++}
++pub fn marker(path: &CStr) -> bool {
++    kind(CWD, path, AtFlags::SYMLINK_NOFOLLOW, REG)
++}
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/lib.rs b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/lib.rs
+new file mode 100644
+index 000000000000..75f04c2f47ee
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/lib.rs
+@@ -0,0 +1,306 @@
++#![no_std]
++#![deny(unsafe_op_in_unsafe_fn)]
++extern crate alloc;
++use alloc::{ffi::CString, vec::Vec};
++use core::{
++    cell::UnsafeCell,
++    cmp::Reverse,
++    ffi::{CStr, c_char},
++    sync::atomic::{AtomicU8, Ordering},
++};
++use rustix::fs::OFlags;
++#[cfg(not(test))]
++mod allocator;
++mod host;
++mod io;
++mod policy;
++#[cfg(test)]
++mod tests;
++
++// glibc <link.h>. ABI 1 loaders can crash during dlmopen even with no-op
++// audit callbacks. The private lookup helper works independently of auditing.
++const AUDIT_VERSION: u32 = 2;
++const LA_SER_ORIG: u32 = 1;
++const LA_SER_DEFAULT: u32 = 64;
++const PATH_MAX: usize = libc::PATH_MAX as usize;
++
++// Bound the complete Linux pathname and preserve ordinary lookup on ENOMEM.
++fn join_path(parts: &[&[u8]]) -> Option<CString> {
++    let len = parts
++        .iter()
++        .try_fold(1usize, |n, part| n.checked_add(part.len()))?;
++    if len > PATH_MAX {
++        return None;
++    }
++    let mut bytes = Vec::new();
++    bytes.try_reserve_exact(len).ok()?;
++    for part in parts {
++        bytes.extend_from_slice(part);
++    }
++    bytes.push(0);
++    // CString boxes the buffer. Excess capacity would require an infallible shrink.
++    (bytes.capacity() == len).then_some(())?;
++    CString::from_vec_with_nul(bytes).ok()
++}
++
++struct Entry {
++    ns: usize,
++    host: Option<&'static [u8]>,
++    index: Option<CString>,
++    users: usize,
++}
++struct State {
++    entries: Vec<Option<Entry>>,
++    names: Vec<CString>,
++}
++impl State {
++    const EMPTY: Self = Self {
++        entries: Vec::new(),
++        names: Vec::new(),
++    };
++
++    // Odd cookies encode an unmarked namespace; even cookies index live slots.
++    // Vec growth may move entries, so the loader never receives their addresses.
++    fn register(
++        &mut self,
++        ns: usize,
++        host: Option<&'static [u8]>,
++        index: Option<CString>,
++    ) -> Option<usize> {
++        for (i, slot) in self.entries.iter_mut().enumerate() {
++            if let Some(entry) = slot
++                && (entry.ns, entry.host, entry.index.as_deref()) == (ns, host, index.as_deref())
++            {
++                entry.users = entry.users.checked_add(1)?;
++                return Some((i + 1) * 2);
++            }
++        }
++        let i = match self.entries.iter().position(Option::is_none) {
++            Some(i) => i,
++            None => {
++                self.entries.try_reserve(1).ok()?;
++                self.entries.push(None);
++                self.entries.len() - 1
++            }
++        };
++        self.entries[i] = Some(Entry {
++            ns,
++            host,
++            index,
++            users: 1,
++        });
++        Some((i + 1) * 2)
++    }
++    fn close(&mut self, cookie: usize) {
++        if cookie == 0 || cookie & 1 != 0 {
++            return;
++        }
++        let Some(slot) = self.entries.get_mut(cookie / 2 - 1) else {
++            return;
++        };
++        if let Some(entry) = slot {
++            entry.users -= 1;
++            if entry.users == 0 {
++                *slot = None;
++                while self.entries.last().is_some_and(Option::is_none) {
++                    self.entries.pop();
++                }
++                if self.entries.is_empty() {
++                    self.entries = Vec::new();
++                }
++            }
++        }
++    }
++    // Other auditors may retain returned names after the associated maps close.
++    // Moving the Vec handles leaves their owned byte allocations in place.
++    fn keep(&mut self, name: CString) -> Option<*const c_char> {
++        if let Some(saved) = self.names.iter().find(|p| **p == name) {
++            return Some(saved.as_ptr());
++        }
++        self.names.try_reserve(1).ok()?;
++        let p = name.as_ptr();
++        self.names.push(name);
++        Some(p)
++    }
++    fn select(&self, cookie: usize, name: &CStr, stage: u32) -> Option<CString> {
++        let caller = (cookie & 1 == 0)
++            .then(|| self.entries.get(cookie / 2 - 1)?.as_ref())
++            .flatten();
++        let ns = caller.map_or(cookie >> 1, |e| e.ns);
++        let mut indexes = self
++            .entries
++            .iter()
++            .flatten()
++            .filter(|e| e.ns == ns)
++            .filter_map(|e| e.index.as_deref())
++            .peekable();
++        if stage == LA_SER_DEFAULT {
++            return host::fallback(name, caller.and_then(|e| e.host), || {
++                indexes.next().is_some()
++            });
++        }
++        indexes.peek()?;
++        let kernel = io::kernel()?;
++        let mut best = None;
++        for index in indexes {
++            if let Some(fd) = io::open(index, OFlags::NOFOLLOW, io::REG) {
++                io::lines::<()>(fd, PATH_MAX - 1, false, |line| {
++                    let next = join_path(&[line]).and_then(|m| candidate(m.as_c_str(), kernel));
++                    best = best.take().max(next);
++                    None
++                });
++            }
++        }
++        best.map(|(_, Reverse(name))| name)
++    }
++}
++// Prefer the newest eligible driver; equal versions pick the lexically first
++// path independently of registration or index order.
++fn candidate(manifest: &CStr, kernel: [u32; 3]) -> Option<([u32; 3], Reverse<CString>)> {
++    let root = policy::output(manifest.to_bytes())?;
++    if manifest.to_bytes().strip_prefix(root)? != b"/nix-support/nix-cuda-compat" {
++        return None;
++    }
++    let text = io::text(manifest, PATH_MAX + 512)?;
++    let (version, path) = policy::eligible(root, &text, kernel)?;
++    let path = join_path(&[path])?;
++    io::open(path.as_c_str(), OFlags::NOFOLLOW, io::REG)?;
++    Some((version, Reverse(path)))
++}
++
++struct Global {
++    access: AtomicU8,
++    state: UnsafeCell<State>,
++}
++
++impl Global {
++    const fn new() -> Self {
++        Self {
++            access: AtomicU8::new(0),
++            state: UnsafeCell::new(State::EMPTY),
++        }
++    }
++
++    // Normal loads hold glibc's load lock. Process-exit la_objclose can run
++    // outside it. Never wait in a loader callback, including if fork copied a
++    // busy registry. Missing an event disables policy for subsequent callbacks;
++    // previously returned names remain allocated for the life of the process.
++    fn with<T>(&self, f: impl FnOnce(&mut State) -> Option<T>) -> Option<T> {
++        const IDLE: u8 = 0;
++        const BUSY: u8 = 1;
++        const DISABLED: u8 = 2;
++        let previous = self
++            .access
++            .try_update(Ordering::Acquire, Ordering::Relaxed, |state| match state {
++                IDLE => Some(BUSY),
++                BUSY => Some(DISABLED),
++                _ => None,
++            });
++        if previous != Ok(IDLE) {
++            return None;
++        }
++        // Only the successful IDLE -> BUSY transition grants a reference.
++        let result = f(unsafe { &mut *self.state.get() });
++        self.access
++            .compare_exchange(BUSY, IDLE, Ordering::Release, Ordering::Relaxed)
++            .ok()?;
++        result
++    }
++}
++
++// All access goes through with(); its callback cannot return a state borrow.
++unsafe impl Sync for Global {}
++static STATE: Global = Global::new();
++
++#[repr(C)]
++// Public prefix of glibc struct link_map on the two 64-bit CUDA platforms.
++pub struct Map {
++    addr: usize,
++    name: *const c_char,
++    dynamic: *const core::ffi::c_void,
++}
++#[unsafe(no_mangle)]
++pub extern "C" fn la_version(v: u32) -> u32 {
++    if v >= AUDIT_VERSION && unsafe { libc::getauxval(libc::AT_SECURE) } == 0 {
++        AUDIT_VERSION
++    } else {
++        0
++    }
++}
++
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn la_objopen(map: *const Map, ns: usize, cookie: *mut usize) -> u32 {
++    STATE.with(|state| {
++        // glibc supplies a live map and NUL-terminated name for this callback.
++        let map = unsafe { &*map };
++        let name = unsafe { CStr::from_ptr(map.name) };
++        let address = map.dynamic.addr();
++        let host = host::directory(name, address);
++        let executable = if name.is_empty() {
++            // AT_EXECFN identifies the program even when invoking ld.so directly.
++            let p = unsafe { libc::getauxval(libc::AT_EXECFN) } as *const c_char;
++            let path = (!p.is_null()).then(|| unsafe { CStr::from_ptr(p) });
++            path.filter(|s| !s.is_empty()).unwrap_or(c"/proc/self/exe")
++        } else {
++            name
++        };
++        let index = host::marker(executable, address);
++        let registered = match (host, index) {
++            (None, None) => None,
++            (host, index) => state.register(ns, host, index),
++        };
++        unsafe { cookie.write(registered.unwrap_or((ns << 1) | 1)) };
++        Some(())
++    });
++    0
++}
++
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn la_objclose(cookie: *mut usize) -> u32 {
++    STATE.with(|state| {
++        // Clear the cookie under the same guard before its slot can be reused.
++        state.close(unsafe { cookie.replace(0) });
++        Some(())
++    });
++    0
++}
++
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn la_objsearch(
++    name: *const c_char,
++    cookie: *const usize,
++    stage: u32,
++) -> *const c_char {
++    if !matches!(stage, LA_SER_ORIG | LA_SER_DEFAULT) {
++        return name;
++    }
++    let requested = unsafe { CStr::from_ptr(name) };
++    if stage == LA_SER_ORIG && requested != c"libcuda.so.1" {
++        return name;
++    }
++    STATE
++        .with(|state| {
++            let cookie = unsafe { cookie.read() };
++            if cookie == 0 {
++                return None;
++            }
++            let selected = state.select(cookie, requested, stage)?;
++            state.keep(selected)
++        })
++        .unwrap_or(name)
++}
++
++// The late vendor-runtime helper reuses the auditor's policy and file checks.
++// The private symbol is omitted from the auditor's export map.
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn nix_candidate_matches(
++    manifest: *const c_char,
++    expected: *const c_char,
++) -> bool {
++    let Some(kernel) = io::kernel() else {
++        return false;
++    };
++    let manifest = unsafe { CStr::from_ptr(manifest) };
++    let expected = unsafe { CStr::from_ptr(expected) };
++    candidate(manifest, kernel).is_some_and(|(_, Reverse(name))| name.as_c_str() == expected)
++}
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/policy.rs b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/policy.rs
+new file mode 100644
+index 000000000000..5e37a5e37fde
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/policy.rs
+@@ -0,0 +1,52 @@
++#![forbid(unsafe_code)]
++use core::str;
++const STORE: &[u8] = env!("NIX_CUDA_STORE_DIR").as_bytes();
++const PREFIX: &[u8] = b"/compat/libcuda.so.";
++const B32: &[u8] = b"0123456789abcdfghijklmnpqrsvwxyz";
++fn number(bytes: &[u8]) -> Option<u32> {
++    // u32::from_str accepts a leading '+'. The manifest grammar does not.
++    bytes.first()?.is_ascii_digit().then_some(())?;
++    str::from_utf8(bytes).ok()?.parse().ok()
++}
++
++pub(crate) fn version(text: &[u8], patch: bool) -> Option<[u32; 3]> {
++    let mut fields = text.split(|&c| c == b'.');
++    let major = number(fields.next()?)?;
++    let minor = number(fields.next()?)?;
++    let last = match fields.next() {
++        Some(x) => number(x)?,
++        None if !patch => 0,
++        None => return None,
++    };
++    fields.next().is_none().then_some([major, minor, last])
++}
++
++pub(crate) fn output(path: &[u8]) -> Option<&[u8]> {
++    let rest = path.strip_prefix(STORE)?.strip_prefix(b"/")?;
++    let n = rest.iter().position(|&c| c == b'/')?;
++    (n > 33 && rest[32] == b'-' && rest[..32].iter().all(|c| B32.contains(c)))
++        .then(|| &path[..path.len() - (rest.len() - n)])
++}
++
++pub(crate) fn eligible<'a>(
++    root: &[u8],
++    body: &'a [u8],
++    kernel: [u32; 3],
++) -> Option<([u32; 3], &'a [u8])> {
++    let mut lines = body.strip_suffix(b"\n")?.split(|&c| c == b'\n');
++    let candidate = version(lines.next()?, true)?;
++    let branches = lines.next()?;
++    let path = lines.next()?;
++    if lines.next().is_some() || candidate <= kernel || path.len() >= super::PATH_MAX {
++        return None;
++    }
++    let suffix = path.strip_prefix(root)?.strip_prefix(PREFIX)?;
++    if version(suffix, false)? != candidate {
++        return None;
++    }
++    // Validate the whole list even after finding a supported branch.
++    let accepted = branches
++        .split(|&c| c == b' ')
++        .try_fold(false, |seen, x| Some(seen | (number(x)? == kernel[0])))?;
++    accepted.then_some((candidate, path))
++}
+diff --git a/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/tests.rs b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/tests.rs
+new file mode 100644
+index 000000000000..e1a58361a580
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cudaDriverSelector/src/tests.rs
+@@ -0,0 +1,145 @@
++use super::*;
++
++#[test]
++fn version_has_two_or_three_unsigned_decimal_components() {
++    assert_eq!(policy::version(b"620.070.06", true), Some([620, 70, 6]));
++    assert_eq!(policy::version(b"620.70", false), Some([620, 70, 0]));
++    for bad in [
++        b"620.70".as_slice(),
++        b"+620.70.6",
++        b"620.4294967296.6",
++        b"620.70.6.0",
++    ] {
++        assert_eq!(policy::version(bad, true), None);
++    }
++}
++#[test]
++fn malformed_branch_after_a_matching_branch_rejects_provider() {
++    let body = b"620.70.6\n615 broken\n/r/compat/libcuda.so.620.70.06\n";
++    assert!(policy::eligible(b"/r", body, [615, 0, 0]).is_none());
++}
++#[test]
++fn selected_provider_belongs_to_same_output_and_is_strictly_newer() {
++    let body = b"620.70.6\n615 620\n/r/compat/libcuda.so.620.70.06\n";
++    assert_eq!(
++        policy::eligible(b"/r", body, [615, 1, 0]).unwrap().0,
++        [620, 70, 6]
++    );
++    assert!(policy::eligible(b"/r", body, [620, 70, 6]).is_none());
++    assert!(policy::eligible(b"/other", body, [615, 0, 0]).is_none());
++    assert!(policy::eligible(b"/r", &body[..body.len() - 1], [615, 0, 0]).is_none());
++}
++#[test]
++fn filename_suffix_accepts_only_nonempty_decimal_components() {
++    assert!(host::library(b"libcuda.so", b"libcuda.so"));
++    assert!(host::library(b"libcuda.so.1.01", b"libcuda.so"));
++    for name in [
++        b"libcuda.so.".as_slice(),
++        b"libcuda.so.1.",
++        b"libcuda.so..1",
++        b"libcuda.soX",
++        b"libcuda.so.+1",
++    ] {
++        assert!(!host::library(name, b"libcuda.so"));
++    }
++}
++#[test]
++fn composed_names_preserve_raw_bytes_and_enforce_the_c_string_contract() {
++    assert_eq!(
++        join_path(&[b"/lib/", b"\xff"])
++            .unwrap()
++            .as_c_str()
++            .to_bytes(),
++        b"/lib/\xff"
++    );
++    assert!(join_path(&[b"a\0b"]).is_none());
++    assert!(join_path(&[&[1; 4096]]).is_none());
++}
++#[test]
++fn registry_shares_a_key_only_within_its_namespace_and_drops_the_last_owner() {
++    let mut s = State::EMPTY;
++    let mut open = |ns| s.register(ns, None, join_path(&[b"/index"])).unwrap();
++    let a = open(0);
++    let b = open(0);
++    let other = open(7);
++    assert_eq!(a, b);
++    assert_ne!(a, other);
++    s.close(a);
++    assert_eq!(s.entries[a / 2 - 1].as_ref().unwrap().users, 1);
++    s.close(b);
++    assert!(s.entries[a / 2 - 1].is_none());
++    s.close(other);
++    assert_eq!(s.entries.capacity(), 0);
++}
++#[test]
++fn interned_names_retain_their_address_across_table_growth() {
++    let mut s = State::EMPTY;
++    let saved = s.keep(join_path(&[b"first"]).unwrap()).unwrap();
++    for i in 1..=200 {
++        s.keep(join_path(&[&[i]]).unwrap()).unwrap();
++    }
++    assert_eq!(s.keep(join_path(&[b"first"]).unwrap()), Some(saved));
++}
++
++#[test]
++fn overlapping_callbacks_disable_future_lookups_and_preserve_returned_names() {
++    extern crate std;
++    use std::sync::Barrier;
++    let registry = Global::new();
++    let name = registry
++        .with(|s| s.keep(join_path(&[b"/retained"])?))
++        .unwrap();
++    let cookie = registry
++        .with(|s| s.register(0, None, join_path(&[b"/index"])))
++        .unwrap();
++    let rendezvous = Barrier::new(2);
++    std::thread::scope(|scope| {
++        let worker = scope.spawn(|| {
++            registry.with(|_| {
++                rendezvous.wait();
++                rendezvous.wait();
++                Some(())
++            })
++        });
++        rendezvous.wait();
++        assert!(
++            registry
++                .with(|s| {
++                    s.close(cookie);
++                    Some(())
++                })
++                .is_none()
++        );
++        rendezvous.wait();
++        assert!(worker.join().unwrap().is_none());
++    });
++    assert!(registry.with(|_| Some(())).is_none());
++    assert_eq!(unsafe { CStr::from_ptr(name) }, c"/retained");
++}
++
++#[test]
++fn fork_inherits_idle_state_and_fails_open_if_an_owner_did_not_survive() {
++    fn child_access(registry: &Global, expect_access: bool) {
++        // The child takes only the atomic gate and _exit, with no allocation.
++        let pid = unsafe { libc::fork() };
++        assert!(pid >= 0);
++        if pid == 0 {
++            let enabled = registry.with(|_| Some(())).is_some();
++            unsafe { libc::_exit(i32::from(enabled != expect_access)) };
++        }
++        let mut status = 0;
++        assert_eq!(unsafe { libc::waitpid(pid, &mut status, 0) }, pid);
++        assert_eq!(status, 0);
++    }
++    let registry = Global::new();
++    child_access(&registry, true);
++    assert!(
++        registry
++            .with(|_| {
++                child_access(&registry, false);
++                Some(())
++            })
++            .is_some()
++    );
++    assert!(registry.with(|_| Some(())).is_some());
++}
+diff --git a/pkgs/development/cuda-modules/packages/cuda_compat.nix b/pkgs/development/cuda-modules/packages/cuda_compat.nix
+index 1d11788cf548..5cc2c3b71a20 100644
+--- a/pkgs/development/cuda-modules/packages/cuda_compat.nix
++++ b/pkgs/development/cuda-modules/packages/cuda_compat.nix
+@@ -1,4 +1,7 @@
+ {
++  addDriverRunpath,
++  backendStdenv,
++  callPackage,
+   buildRedist,
+   config,
+   lib,
+@@ -6,6 +9,11 @@
+   openssl,
+   stdenv,
+ }:
++let
++  installDriver = callPackage ./cudaDriverSelector/install-driver.nix {
++    redistSystem = backendStdenv.hostRedistSystem;
++  };
++in
+ buildRedist {
+   # Starting with CUDA 13.4, cuda_compat is no longer in the CUDA manifest but in the driver redist.
+   # See ../_cuda/manifests/nvidia-driver/README.md
+@@ -16,6 +24,15 @@ buildRedist {
+   # To avoid that (and troubleshooting why), we just use a single output.
+   outputs = [ "out" ];
+ 
++  # Install the private helper after autoPatchelf has finished with the vendor libraries.
++  postPhases = [ "installCudaDriver" ];
++  installCudaDriver = ''${installDriver} "$out"'';
++
++  # The driver dlopens companion libraries by SONAME. Prefer the matching copies in
++  # this package, then fall back to the host for libraries absent from the archive.
++  dontUseAutoAddDriverRunpath = true;
++  appendRunpaths = [ "${addDriverRunpath.driverLink}/lib" ];
++
+   # libnvidia-pkcs11{-openssl3}.so is only shipped on x86_64-linux
+   buildInputs = lib.optionals stdenv.hostPlatform.isx86_64 [
+     openssl
+@@ -32,7 +49,7 @@ buildRedist {
+   ];
+ 
+   meta = {
+-    description = "Provides minor version forward compatibility for the CUDA runtime";
++    description = "CUDA user-mode driver and companion libraries for forward compatibility";
+     homepage = "https://docs.nvidia.com/deploy/cuda-compatibility";
+     # Keep the license independent of where the archive is fetched from.
+     license = lib.licenses.nvidiaCudaRedist;
