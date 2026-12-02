@@ -1,99 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] opendungeons: drop unneeded patches
-Date: Wed, 02 Dec 2026 18:49:48 +0000
-Message-ID: <596757.patch.e57b634c69d0@nixpkgs.nixlore.dev>
-In-Reply-To: <596757@nixpkgs.nixlore.dev>
-References: <596757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluebubbles: switch dependency on mpv to mpv-unwrapped
+Date: Wed, 02 Dec 2026 18:51:05 +0000
+Message-ID: <596758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596757/commits/e57b634c69d0b3277aff3c07e39bbcd2ef864200
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596758
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/op/opendungeons/cmakepaths.patch | 20 -------------------
- .../op/opendungeons/fix_link_date_time.patch  | 13 ------------
- pkgs/by-name/op/opendungeons/package.nix      |  6 +++---
- 3 files changed, 3 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/by-name/op/opendungeons/cmakepaths.patch
- delete mode 100644 pkgs/by-name/op/opendungeons/fix_link_date_time.patch
+#596480
 
-diff --git a/pkgs/by-name/op/opendungeons/cmakepaths.patch b/pkgs/by-name/op/opendungeons/cmakepaths.patch
-deleted file mode 100644
-index a3e7ba7d6c8d..000000000000
---- a/pkgs/by-name/op/opendungeons/cmakepaths.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index f8ff3c28..b57ee337 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -30,13 +30,13 @@ if(WIN32)
--     set(OD_BIN_PATH ${CMAKE_INSTALL_PREFIX})
-- else()
--     # Set binary and data install locations if we want to use the installer
---    set(OD_BIN_PATH ${CMAKE_INSTALL_PREFIX}/games CACHE PATH "Absolute path to the game binary directory")
--+    set(OD_BIN_PATH ${CMAKE_INSTALL_PREFIX}/bin CACHE PATH "Absolute path to the game binary directory")
--     set(OD_DATA_PATH ${CMAKE_INSTALL_PREFIX}/share/games/${PROJECT_NAME} CACHE PATH "Absolute path to the game data directory")
--     set(OD_SHARE_PATH ${CMAKE_INSTALL_PREFIX}/share CACHE PATH "Absolute path to the shared data directory (desktop file, icons, etc.)")
--     set(OD_MAN_PATH ${OD_SHARE_PATH}/man CACHE PATH "Absolute path to the manpages directory")
--     # Set the plugins.cfg file path to a common but architecture-dependent location.
--     # Because the plugins.cfg Ogre plugins path path may vary depending on the architecture used.
---    set(OD_PLUGINS_CFG_PATH /etc/${PROJECT_NAME} CACHE PATH "Absolute path to the Ogre plugins.cfg file")
--+    set(OD_PLUGINS_CFG_PATH ${CMAKE_INSTALL_PREFIX}/etc/${PROJECT_NAME} CACHE PATH "Absolute path to the Ogre plugins.cfg file")
-- endif()
-- 
-- if(NOT MSVC)
-diff --git a/pkgs/by-name/op/opendungeons/fix_link_date_time.patch b/pkgs/by-name/op/opendungeons/fix_link_date_time.patch
-deleted file mode 100644
-index 884aa9901ba7..000000000000
---- a/pkgs/by-name/op/opendungeons/fix_link_date_time.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index f8ff3c2..689c463 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -538,7 +538,7 @@ endif()
-- #This has to cover the versions not already known by CMake
-- set(Boost_ADDITIONAL_VERSIONS 1.47 1.47.0 1.47.1 1.55.0)
-- 
---set(OD_BOOST_COMPONENTS system filesystem locale program_options thread)
--+set(OD_BOOST_COMPONENTS system date_time filesystem locale program_options thread)
-- 
-- if(BUILD_TESTING AND OD_BUILD_TESTING)
--     set(OD_BOOST_COMPONENTS ${OD_BOOST_COMPONENTS} unit_test_framework)
-diff --git a/pkgs/by-name/op/opendungeons/package.nix b/pkgs/by-name/op/opendungeons/package.nix
-index bb3f4a8b2bbf..0a5c47d9c2ee 100644
---- a/pkgs/by-name/op/opendungeons/package.nix
-+++ b/pkgs/by-name/op/opendungeons/package.nix
-@@ -45,8 +45,6 @@ stdenv.mkDerivation {
-   };
- 
-   patches = [
--    ./cmakepaths.patch
--    ./fix_link_date_time.patch
-     # fix crashes when starting another game without quitting
-     # https://github.com/paroj/OpenDungeons/pull/1
-     ./fix-minimap-crashes.patch
-@@ -56,7 +54,7 @@ stdenv.mkDerivation {
-     ./support-macos.patch
-   ];
- 
--  # source/utils/StackTraceUnix.cpp:122:2: error: #error Unsupported architecture.
-+  # the crash handler only supports x86, elsewhere it returns and the crash repeats forever
-   postPatch =
-     lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
-       cp source/utils/StackTrace{Stub,Unix}.cpp
-@@ -89,6 +87,8 @@ stdenv.mkDerivation {
-   ];
- 
-   cmakeFlags = [
-+    (lib.cmakeFeature "OD_BIN_PATH" "${placeholder "out"}/bin")
-+    (lib.cmakeFeature "OD_PLUGINS_CFG_PATH" "${placeholder "out"}/etc/opendungeons")
-     (lib.cmakeBool "OD_TREAT_WARNINGS_AS_ERRORS" false)
-   ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596758
+base-commit: 503c8bf26f0b699de909b6f224e6aa37e4ddf9d7
