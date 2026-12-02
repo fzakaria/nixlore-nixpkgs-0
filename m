@@ -1,51 +1,35 @@
-From: "BenZuckier" <BenZuckier@users.noreply.github.com>
+From: "BenZuckier" <ben@anterior.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add BenZuckier
-Date: Wed, 02 Dec 2026 23:07:23 +0000
-Message-ID: <596845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add BenZuckier
+Date: Wed, 02 Dec 2026 23:07:24 +0000
+Message-ID: <596845.patch.953caf6a4067@nixpkgs.nixlore.dev>
+In-Reply-To: <596845@nixpkgs.nixlore.dev>
+References: <596845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596845/commits/953caf6a40670e9426c54a2772a5a0b4e39756ab
 X-GitHub-Login: BenZuckier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add BenZuckier to maintainers list
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596845
-base-commit: 676ac2a966195329fb3e6dc325fc65c61927570a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8d1d1d1d88fb..b2948a323207 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3758,6 +3758,12 @@
+     github = "benwis";
+     githubId = 6953353;
+   };
++  BenZuckier = {
++    name = "Ben Zuckier";
++    email = "git@benzuckier.com";
++    github = "BenZuckier";
++    githubId = 39951657;
++  };
+   bepri = {
+     email = "imani.pelton@canonical.com";
+     github = "bepri";
