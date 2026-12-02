@@ -1,166 +1,26 @@
-From: =?utf-8?q?Jes=C3=BAs_Pav=C3=B3n_Abi=C3=A1n?= <correo@jesuspavonabian.es>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/espeakup: init module
-Date: Wed, 02 Dec 2026 13:44:39 +0000
-Message-ID: <596609.patch.48ed2f4fbeac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/espeakup: init module
+Date: Wed, 02 Dec 2026 13:45:22 +0000
+Message-ID: <596609.r6151985425@nixpkgs.nixlore.dev>
 In-Reply-To: <596609@nixpkgs.nixlore.dev>
 References: <596609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596609/commits/48ed2f4fbeaca2abb12d4ad336037b82d3574a35
-X-GitHub-Login: jpavonabian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596609#pullrequestreview-6151985425
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01CwBvX1xyoLfy4PFpWPJS5i
----
- .../manual/release-notes/rl-2705.section.md   |  2 +-
- nixos/modules/module-list.nix                 |  1 +
- .../services/accessibility/espeakup.nix       | 55 +++++++++++++++++++
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/espeakup.nix                      | 35 ++++++++++++
- 5 files changed, 93 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/accessibility/espeakup.nix
- create mode 100644 nixos/tests/espeakup.nix
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 7e91cbffa5eb..588c53cb8e70 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -10,7 +10,7 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- Create the first release note entry in this section!
-+- [espeakup](https://github.com/linux-speakup/espeakup), a connector between the in-kernel Speakup console screen reader and espeak-ng, giving spoken output on the virtual consoles. Available as [services.espeakup](#opt-services.espeakup.enable).
- 
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 60de0e6262b4..767e4fb19b65 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -446,6 +446,7 @@
-   ./security/systemd-confinement.nix
-   ./security/tpm2.nix
-   ./security/wrappers/default.nix
-+  ./services/accessibility/espeakup.nix
-   ./services/accessibility/orca.nix
-   ./services/accessibility/speechd.nix
-   ./services/admin/docuum.nix
-diff --git a/nixos/modules/services/accessibility/espeakup.nix b/nixos/modules/services/accessibility/espeakup.nix
-new file mode 100644
-index 000000000000..07db4320cfbb
---- /dev/null
-+++ b/nixos/modules/services/accessibility/espeakup.nix
-@@ -0,0 +1,55 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.espeakup;
-+  inherit (lib)
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    types
-+    ;
-+in
-+{
-+  options.services.espeakup = {
-+    enable = mkEnableOption "the espeakup console screen reader (Speakup with espeak-ng)";
-+
-+    package = mkPackageOption pkgs "espeakup" { };
-+
-+    defaultVoice = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      example = "es";
-+      description = ''
-+        espeak-ng voice used at startup, as accepted by
-+        {command}`espeak-ng --voices`. When `null`, espeakup uses the
-+        espeak-ng default voice.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    # Load the Speakup software synthesizer driver that espeakup talks to.
-+    # This replaces the upstream unit's `ExecStartPre=modprobe speakup_soft`,
-+    # which is cleared below because `modprobe` is not in systemd's search path.
-+    boot.kernelModules = [ "speakup_soft" ];
-+
-+    systemd.packages = [ cfg.package ];
-+
-+    systemd.services.espeakup = {
-+      # `systemd.packages` ignores the `[Install]` section of upstream units.
-+      wantedBy = [ "sound.target" ];
-+      serviceConfig.ExecStartPre = [ "" ];
-+      # The upstream unit passes `--default-voice=''${default_voice}`.
-+      environment = mkIf (cfg.defaultVoice != null) {
-+        default_voice = cfg.defaultVoice;
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ jpavonabian ];
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 279c554b701e..2c511fdb2f58 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -631,6 +631,7 @@ in
-   espanso = import ./espanso.nix {
-     inherit lib runTest;
-   };
-+  espeakup = runTest ./espeakup.nix;
-   esphome = runTest ./esphome.nix;
-   etc = pkgsLinux.callPackage ../modules/system/etc/test.nix { inherit evalMinimalConfig; };
-   etcd = import ./etcd/default.nix { inherit pkgs runTest; };
-diff --git a/nixos/tests/espeakup.nix b/nixos/tests/espeakup.nix
-new file mode 100644
-index 000000000000..5fd08e6cb7c9
---- /dev/null
-+++ b/nixos/tests/espeakup.nix
-@@ -0,0 +1,35 @@
-+{ lib, ... }:
-+{
-+  name = "espeakup";
-+  meta.maintainers = with lib.maintainers; [ jpavonabian ];
-+
-+  nodes.machine = {
-+    services.espeakup = {
-+      enable = true;
-+      defaultVoice = "es";
-+    };
-+
-+    # espeak-ng needs an ALSA device to open. A dummy sound card also makes
-+    # udev activate sound.target, which pulls in espeakup.service.
-+    boot.kernelModules = [ "snd-dummy" ];
-+  };
-+
-+  testScript = ''
-+    import datetime as dt
-+
-+    machine.wait_for_unit("multi-user.target")
-+
-+    with subtest("speakup kernel side is loaded"):
-+        machine.succeed("lsmod | grep -q '^speakup_soft'")
-+        machine.succeed("test -c /dev/softsynth")
-+
-+    with subtest("espeakup is running and attached to speakup"):
-+        machine.wait_for_unit("espeakup.service")
-+        pid = machine.succeed("systemctl show -P MainPID espeakup.service").strip()
-+        # espeakup prefers the Unicode device and falls back to the plain one.
-+        machine.wait_until_succeeds(f"readlink /proc/{pid}/fd/* | grep -qE '^/dev/softsynthu?$'", timeout=dt.timedelta(seconds=30))
-+
-+    with subtest("defaultVoice is passed to espeakup"):
-+        machine.succeed(f"tr '\\0' ' ' < /proc/{pid}/cmdline | grep -q -- '--default-voice=es'")
-+  '';
-+}
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
