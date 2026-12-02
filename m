@@ -1,17 +1,21 @@
-From: "quinnputer" <quinnputer@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lolcode: 0.11.2 -> 1.3
-Date: Wed, 02 Dec 2026 16:16:30 +0000
-Message-ID: <596217.c7351702649@nixpkgs.nixlore.dev>
-In-Reply-To: <596217@nixpkgs.nixlore.dev>
-References: <596217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tsidp: add advertiseTags/loginServer options
+Date: Wed, 02 Dec 2026 16:40:30 +0000
+Message-ID: <596336.c7352299743@nixpkgs.nixlore.dev>
+In-Reply-To: <596336@nixpkgs.nixlore.dev>
+References: <596336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596217#issuecomment-7351702649
-X-GitHub-Login: quinnputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596336#issuecomment-7352299743
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made the changes you requested. Also got rid of the cmake patch since it's not needed anymore for this version.
+>The login-server option is already validated in the upstream source code, and allows http:// urls
 
-The version now prints `v0.10.5` which seems to be a [mistake in the code](https://github.com/justinmeza/lci/blob/v1.3/main.c#L154). Do we do anything about this or just leave it as is?
+Ok but that will only fire at activation time, not during evaluation. Checking for https:// or http:// prefix will block incorrect configuration at evaluation time
+
+>Is an assertion better or should it be a strMatching rule on the option type?
+
+strMatching is fine, as long as incorrect values get rejected at evaluation
