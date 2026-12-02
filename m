@@ -1,21 +1,36 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mutter: fix segfault in `meta_wayland_init_egl`
-Date: Wed, 02 Dec 2026 22:08:09 +0000
-Message-ID: <596802.r6159889276@nixpkgs.nixlore.dev>
-In-Reply-To: <596802@nixpkgs.nixlore.dev>
-References: <596802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta41 -> 4.0.0.beta42
+Date: Wed, 02 Dec 2026 22:09:01 +0000
+Message-ID: <596817.c7360293037@nixpkgs.nixlore.dev>
+In-Reply-To: <596817@nixpkgs.nixlore.dev>
+References: <596817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596802#pullrequestreview-6159889276
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596817#issuecomment-7360293037
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-- Change should be acceptable for the release
-- Verified that `mutter{,.tests}` and `nixosTests.gnome` build on `x86_64-linux`
-- Writing this from NixOS 26.11 running mutter with this patch applied
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Command: `nixpkgs-review pr 596817`
+Commit: `935c8aceed02cd6590909550b677f1cfae153b27`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.flash-attn-4
+- python313Packages.flash-attn-4
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.flash-attn-4
+- python314Packages.flash-attn-4
