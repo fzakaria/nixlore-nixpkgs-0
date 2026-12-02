@@ -1,56 +1,24 @@
-From: "poz" <poz@poz.pet>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factplusplus: fix naming conflict with C++ concepts
-Date: Wed, 02 Dec 2026 18:40:07 +0000
-Message-ID: <596750.patch.1ee8d5781255@nixpkgs.nixlore.dev>
-In-Reply-To: <596750@nixpkgs.nixlore.dev>
-References: <596750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] sub-store-frontend: 2.34.3 -> 2.34.6
+Date: Wed, 02 Dec 2026 18:42:45 +0000
+Message-ID: <596751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596750/commits/1ee8d57812552b3e3c8d0f94f6c2f5985174b294
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596751
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factplusplus/fix-concepts.patch | 15 +++++++++++++++
- pkgs/by-name/fa/factplusplus/package.nix        |  4 ++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/fa/factplusplus/fix-concepts.patch
+Bot-based backport to `release-26.11`, triggered by a label in #596566.
 
-diff --git a/pkgs/by-name/fa/factplusplus/fix-concepts.patch b/pkgs/by-name/fa/factplusplus/fix-concepts.patch
-new file mode 100644
-index 000000000000..14eacf05c64e
---- /dev/null
-+++ b/pkgs/by-name/fa/factplusplus/fix-concepts.patch
-@@ -0,0 +1,15 @@
-+diff --git a/Kernel/tOntologyPrinterLISP.h b/Kernel/tOntologyPrinterLISP.h2
-+index 6a113b1..d71dc3b 100644
-+--- a/Kernel/tOntologyPrinterLISP.h
-++++ b/Kernel/tOntologyPrinterLISP.h2
-+@@ -68,8 +68,8 @@ public:		// visitor interface
-+ 			return;
-+ 		const TDLExpression* decl = axiom.getDeclaration();
-+ 		// print only declarations for non-constant entities, ignore datatypes
-+-		if (const TDLConceptName* concept = dynamic_cast<const TDLConceptName*>(decl))
-+-			o << "(defprimconcept " << concept->getName() << ")\n";
-++		if (const TDLConceptName* concept_name = dynamic_cast<const TDLConceptName*>(decl))
-++			o << "(defprimconcept " << concept_name->getName() << ")\n";
-+ 		else if (const TDLIndividualName* individual = dynamic_cast<const TDLIndividualName*>(decl))
-+ 			o << "(defindividual " << individual->getName() << ")\n";
-+ 		else if (const TDLObjectRoleName* objectRole = dynamic_cast<const TDLObjectRoleName*>(decl))
-diff --git a/pkgs/by-name/fa/factplusplus/package.nix b/pkgs/by-name/fa/factplusplus/package.nix
-index 93a118680489..3db185140205 100644
---- a/pkgs/by-name/fa/factplusplus/package.nix
-+++ b/pkgs/by-name/fa/factplusplus/package.nix
-@@ -16,6 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-wzK1QJsNN0Q73NM+vjaE/vLuGf8J1Zu5ZPAkZNiKnME=";
-   };
- 
-+  patches = [
-+    ./fix-concepts.patch
-+  ];
-+
-   buildInputs = [ jdk ];
- 
-   configurePhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596751
+base-commit: d4cdb952a82475bbc026f5a6736b45407a4defee
