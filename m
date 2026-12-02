@@ -1,15 +1,15 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp, pyarrow: 24.0.0 -> 26.0.1
-Date: Mon, 30 Nov 2026 20:28:06 +0000
-Message-ID: <592017.c7290966342@nixpkgs.nixlore.dev>
-In-Reply-To: <592017@nixpkgs.nixlore.dev>
-References: <592017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-aitum-stream-suite: init at 1.2.6
+Date: Wed, 02 Dec 2026 10:45:38 +0000
+Message-ID: <591999.c7342940795@nixpkgs.nixlore.dev>
+In-Reply-To: <591999@nixpkgs.nixlore.dev>
+References: <591999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592017#issuecomment-7290966342
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591999#issuecomment-7342940795
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Changes done.
+alright, I think what I'll do is clean up and update the other two plugins instead. it looks like they're supposed to be disabled by this plugin if they're ever detected anyway. so we'll leave them for now :)
