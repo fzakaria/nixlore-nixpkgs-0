@@ -1,22 +1,22 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packetbeat MySQL protocol parser out-of-bounds read
-Date: Wed, 02 Dec 2026 14:30:35 +0000
-Message-ID: <596631@nixpkgs.nixlore.dev>
+Subject: Filebeat Uncontrolled Resource Consumption
+Date: Wed, 02 Dec 2026 14:30:44 +0000
+Message-ID: <596632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596632
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3768)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3769)
 
-## [CVE-2026-141219](https://tracker.security.nixos.org/suggestions/by-id/82570) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-141219))
+## [CVE-2026-139907](https://tracker.security.nixos.org/suggestions/by-id/82544) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-139907))
 
-**6.5 MEDIUM** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Adjacent (A)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
@@ -24,7 +24,7 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality (C): None (N)
 - Integrity (I): None (N)
 - Availability (A): High (H)
-- Modified Attack Vector (MAV): Adjacent (A)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
@@ -33,27 +33,31 @@ Content-Transfer-Encoding: 8bit
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**Packetbeat MySQL protocol parser out-of-bounds read**
-An issue was discovered in the Packetbeat MySQL protocol parser. Specially crafted network traffic can cause an out-of-bounds read in the parser, leading to a repeatable process panic and a denial of service.
+**Filebeat Uncontrolled Resource Consumption**
+An uncontrolled resource consumption vulnerability was identified in the Filebeat http_endpoint input component. When HMAC validation is configured and the maximum body size is not explicitly restricted, a user-supplied input is processed without size limitations. A specially crafted payload can cause the product to exhaust available memory, resulting in a denial of service.
 
 ### References
 
-- https://discuss.elastic.co/t/392136 (`vendor-advisory`)
+- https://discuss.elastic.co/t/392149 (`vendor-advisory`)
 
 ## Affected packages
 
-- `packetbeat` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+packetbeat+in%3Atitle))
+- `filebeat` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+filebeat+in%3Atitle))
   - 7.17.27@master
   - 7.17.27@release-26.05
   - 7.17.27@release-26.11
-- `packetbeat7` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+packetbeat7+in%3Atitle))
+- `filebeat7` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+filebeat7+in%3Atitle))
   - 7.17.27@master
   - 7.17.27@release-26.05
   - 7.17.27@release-26.11
+- `filebeat8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+filebeat8+in%3Atitle))
+  - 8.19.26@master
+  - 8.19.17@release-26.05
+  - 8.19.24@release-26.11
 
 ## Affected package maintainers
 
-@basvandijk, @dfithian
+@srhb, @basvandijk, @dfithian
 
 # Next steps
 
@@ -61,4 +65,4 @@ An issue was discovered in the Packetbeat MySQL protocol parser. Specially craft
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596631
+GitHub: https://github.com/NixOS/nixpkgs/issues/596632
