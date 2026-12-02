@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.paperless-ngx-erechnung: 0.1.4 -> 0.1.5
-Date: Wed, 02 Dec 2026 12:06:24 +0000
-Message-ID: <596575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.paperless-ngx-erechnung: 0.1.4 -> 0.1.5
+Date: Wed, 02 Dec 2026 12:06:25 +0000
+Message-ID: <596575.patch.e636c47a939c@nixpkgs.nixlore.dev>
+In-Reply-To: <596575@nixpkgs.nixlore.dev>
+References: <596575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596575/commits/e636c47a939c253be127397ad3ac8f0822e24d53
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596218.
+Diff: https://github.com/bitbetterde/paperless-ngx-erechnung/compare/v0.1.4...v0.1.5
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/bitbetterde/paperless-ngx-erechnung/releases/tag/v0.1.5
+(cherry picked from commit 58b508548972a5de24b7e3cfc5a3848cf6e958d7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596575
-base-commit: ddb397fda8b255035d717e1d2b9170f57a8edfc7
+ .../python-modules/paperless-ngx-erechnung/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/paperless-ngx-erechnung/default.nix b/pkgs/development/python-modules/paperless-ngx-erechnung/default.nix
+index cd473e47a49e..fa2f8dd43f08 100644
+--- a/pkgs/development/python-modules/paperless-ngx-erechnung/default.nix
++++ b/pkgs/development/python-modules/paperless-ngx-erechnung/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "paperless-ngx-erechnung";
+-  version = "0.1.4";
++  version = "0.1.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bitbetterde";
+     repo = "paperless-ngx-erechnung";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ArQwZlAYOtlSdGzSanRo4tCT1DKrGaL/PLEJsWYRMq4=";
++    hash = "sha256-disuK/UcJKMaGcFPjApjCG/V0EDFMYjQKHm7MlZfJ9Q=";
+   };
+ 
+   postPatch = ''
