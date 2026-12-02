@@ -1,30 +1,50 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "r1w1s1" <r1w1s1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.24 -> 3.3.25
-Date: Fri, 11 Dec 2026 05:20:42 +0000
-Message-ID: <600615.c7610861904@nixpkgs.nixlore.dev>
-In-Reply-To: <600615@nixpkgs.nixlore.dev>
-References: <600615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmono, openmono-nerd, openmono-kinky: init at 1.001
+Date: Wed, 02 Dec 2026 21:23:14 +0000
+Message-ID: <596814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600615#issuecomment-7610861904
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596814
+X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202212314.IG8IjlNIMy4pJDZxEt-DJgCdOCnEjvto5XDew9B1K50@z>
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 600615`
-Commit: [`6516df52500f710ded8207b8d8079813a68f695f`](https://github.com/NixOS/nixpkgs/commit/6516df52500f710ded8207b8d8079813a68f695f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6516df52500f710ded8207b8d8079813a68f695f..pull/600615/head))
-Merge: [`a11c9707730aa2120eb1938e194e4d2656daaafb`](https://github.com/NixOS/nixpkgs/commit/a11c9707730aa2120eb1938e194e4d2656daaafb)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48718859748/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- etherpad-lite
+GitHub: https://github.com/NixOS/nixpkgs/pull/596814
+base-commit: bddd6ef3c226d7d4047216b2a0c4261f97d2ac71
