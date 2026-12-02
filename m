@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.galois: 0.4.11 -> 0.4.12
-Date: Wed, 02 Dec 2026 20:29:05 +0000
-Message-ID: <596584.merged.1796243345@nixpkgs.nixlore.dev>
-In-Reply-To: <596584@nixpkgs.nixlore.dev>
-References: <596584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2026.11.0 -> 2026.11.2
+Date: Wed, 02 Dec 2026 20:42:33 +0000
+Message-ID: <596610.merged.1796244153@nixpkgs.nixlore.dev>
+In-Reply-To: <596610@nixpkgs.nixlore.dev>
+References: <596610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596584
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596610
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34964463e5c90a62b59644bb0c9e1d7d8ebf4426.
+Merged into master as f57849b907a76f51b04fea027959a1906478f9db.
