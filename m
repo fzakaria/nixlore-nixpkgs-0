@@ -1,13 +1,13 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "adryd325" <adryd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inkscape: Fix crash when dragging items in the layers menu
-Date: Wed, 02 Dec 2026 17:45:15 +0000
-Message-ID: <594368.rc4773551177@nixpkgs.nixlore.dev>
-In-Reply-To: <594368.patch.debdce962c80@nixpkgs.nixlore.dev>
-References: <594368@nixpkgs.nixlore.dev> <594368.patch.debdce962c80@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 20:05:58 +0000
+Message-ID: <594368.rc4775284003@nixpkgs.nixlore.dev>
+In-Reply-To: <594368.rc4773551177@nixpkgs.nixlore.dev>
+References: <594368@nixpkgs.nixlore.dev> <594368.rc4773551177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594368#discussion_r4773551177
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594368#discussion_r4775284003
+X-GitHub-Login: adryd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://gitlab.com/inkscape/inkscape/-/merge_requests/7996
 > +    ./fix-drag-crash.patch
 
-Instead of adding the patch as a file, can you please try to use to use `fetchpatch2` with something like the following argument: `excludes = [ ".gitlab-ci.yml" ];`?
+sure!
