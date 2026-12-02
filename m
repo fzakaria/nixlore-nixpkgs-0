@@ -1,32 +1,30 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: expand cmakeFlags array in preBuild
-Date: Wed, 02 Dec 2026 13:56:31 +0000
-Message-ID: <596611.patch.ea7ecb9ae7f7@nixpkgs.nixlore.dev>
-In-Reply-To: <596611@nixpkgs.nixlore.dev>
-References: <596611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmedge: 0.17.1 -> 0.18.1
+Date: Wed, 02 Dec 2026 14:01:09 +0000
+Message-ID: <596582.c7347846614@nixpkgs.nixlore.dev>
+In-Reply-To: <596582@nixpkgs.nixlore.dev>
+References: <596582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596611/commits/ea7ecb9ae7f766b19041ab0a366144949796907c
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596582#issuecomment-7347846614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini 4 Hydrogen)
----
- pkgs/by-name/ol/ollama/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@ilkecan wants to merge this PR.
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 9b962ee34f7b..c0c410eaa885 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -309,7 +309,7 @@ goBuild (finalAttrs: {
-         -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
-         -DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP="$TMPDIR/llama-cpp-src" \
-         -DOLLAMA_MLX_BACKENDS="" \
--        $cmakeFlags \
-+        "''${cmakeFlags[@]}" \
-         ${cmakeFlagsCudaArchitectures} \
-         ${cmakeFlagsRocmTargets} \
-         ${cmakeFlagsBackend}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ilkecan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ilkecan is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
