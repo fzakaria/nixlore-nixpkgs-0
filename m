@@ -1,27 +1,15 @@
-From: "fractuscontext" <fractuscontext@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fex-dlls: init at 2612
-Date: Wed, 02 Dec 2026 09:27:06 +0000
-Message-ID: <596488.c7340916431@nixpkgs.nixlore.dev>
-In-Reply-To: <596488@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apify-fingerprint-datapoints: 0.16.0 -> 0.17.0
+Date: Wed, 02 Dec 2026 09:28:19 +0000
+Message-ID: <596485.merged.1796203699@nixpkgs.nixlore.dev>
+In-Reply-To: <596485@nixpkgs.nixlore.dev>
+References: <596485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7340916431
-X-GitHub-Login: fractuscontext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596485
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 596488`
-Commit: `ba5d3c2150a41ddd60b8dfb49810866e9df4040c`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- fex-dlls
+Merged into master as a29614f1d473a241205b4e9774014a74e937a0b1.
