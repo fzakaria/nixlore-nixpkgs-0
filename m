@@ -1,47 +1,51 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "mk3z" <mk3z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pelican: fix build
+Subject: [PATCH 0/1] cross-seed: 6.13.7 -> 6.13.9
 Date: Wed, 02 Dec 2026 11:27:23 +0000
-Message-ID: <596561.patch.c66550fbae4b@nixpkgs.nixlore.dev>
-In-Reply-To: <596561@nixpkgs.nixlore.dev>
-References: <596561@nixpkgs.nixlore.dev>
+Message-ID: <596562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596561/commits/c66550fbae4bb2f5f247bcc2d9dd09cb75190b4b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596562
+X-GitHub-Login: mk3z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6b4b9f9705fa72f293e1da9dfb33b54c280830e)
----
- pkgs/development/python-modules/pelican/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+This PR also switches nodejs 22 for the nixpkgs default nodejs version (https://github.com/NixOS/nixpkgs/issues/581880). The bug which required using 22 in the first place has been fixed: https://github.com/cross-seed/cross-seed/issues/1174.
 
-diff --git a/pkgs/development/python-modules/pelican/default.nix b/pkgs/development/python-modules/pelican/default.nix
-index cbc0e084b606..aa11e694dbc5 100644
---- a/pkgs/development/python-modules/pelican/default.nix
-+++ b/pkgs/development/python-modules/pelican/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   pdm-backend,
-@@ -51,6 +52,15 @@ buildPythonPackage (finalAttrs: {
-     '';
-   };
- 
-+  patches = [
-+    # Fixes incompatibility with pandoc >= 3.10.1.
-+    (fetchpatch {
-+      name = "pelican-pandoc-3.x.patch";
-+      url = "https://github.com/getpelican/pelican/commit/fe9cb7513700dd664e07f466fd9b85272ef2d09f.diff";
-+      hash = "sha256-mECvTOpwLcD2VWH8N8YTvJOMncNHSxeG1v1XMZbfdnQ=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pelican/tests/test_pelican.py \
-       --replace-fail "\"git\"" "'${git}/bin/git'"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596562
+base-commit: 6973014962f323b20755e68d7f9c6f2581ccd383
