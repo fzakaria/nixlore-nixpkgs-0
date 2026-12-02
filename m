@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.bcrypt: 5.0.0 -> 5.1.0
-Date: Wed, 02 Dec 2026 18:58:47 +0000
-Message-ID: <596715.closed.1796237927@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 18:58:50 +0000
+Message-ID: <596715.reopened.1796237930@nixpkgs.nixlore.dev>
 In-Reply-To: <596715@nixpkgs.nixlore.dev>
 References: <596715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
