@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: 0.22.0 -> 0.22.1
-Date: Wed, 02 Dec 2026 09:45:43 +0000
-Message-ID: <596477.c7341446888@nixpkgs.nixlore.dev>
-In-Reply-To: <596477@nixpkgs.nixlore.dev>
-References: <596477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: unbreak packages on darwin (5/8)
+Date: Wed, 02 Dec 2026 09:48:57 +0000
+Message-ID: <596391.r6148401826@nixpkgs.nixlore.dev>
+In-Reply-To: <596391@nixpkgs.nixlore.dev>
+References: <596391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596477#issuecomment-7341446888
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596391#pullrequestreview-6148401826
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #596522
+Approved.
+
+Reviewed-by: 6543 <6543@users.noreply.github.com>
