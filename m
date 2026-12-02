@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] sing-box: 1.14.6 -> 1.14.7
-Date: Wed, 02 Dec 2026 04:03:18 +0000
-Message-ID: <596412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] jx: unbreak on darwin
+Date: Wed, 02 Dec 2026 04:03:19 +0000
+Message-ID: <596411.patch.e1597acbe496@nixpkgs.nixlore.dev>
+In-Reply-To: <596411@nixpkgs.nixlore.dev>
+References: <596411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596412
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596411/commits/e1597acbe496822f3d262f8dc31f36611ae8d903
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596396.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Crush:copilot/gemini-4-neon
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596412
-base-commit: b0ff88b3c7c0a5589f7b1af9e32aee49c993424f
+ pkgs/by-name/jx/jx/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/jx/jx/package.nix b/pkgs/by-name/jx/jx/package.nix
+index 2176a461e2a7..ff0ec36687a1 100644
+--- a/pkgs/by-name/jx/jx/package.nix
++++ b/pkgs/by-name/jx/jx/package.nix
+@@ -1,5 +1,4 @@
+ {
+-  stdenv,
+   buildGo126Module,
+   fetchFromGitHub,
+   lib,
+@@ -42,7 +41,6 @@ buildGo126Module rec {
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+-    broken = stdenv.hostPlatform.isDarwin;
+     description = "Command line tool for installing and using Jenkins X";
+     mainProgram = "jx";
+     homepage = "https://jenkins-x.io";
