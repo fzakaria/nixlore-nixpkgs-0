@@ -1,19 +1,25 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "0x48piraj" <0x48piraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cef-binary: patch ANGLE libraries only before CEF 152
-Date: Sat, 28 Nov 2026 15:48:49 +0000
-Message-ID: <571896.c7241754750@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 03:44:59 +0000
+Message-ID: <571896.c7334200348@nixpkgs.nixlore.dev>
 In-Reply-To: <571896@nixpkgs.nixlore.dev>
 References: <571896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571896#issuecomment-7241754750
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571896#issuecomment-7334200348
+X-GitHub-Login: 0x48piraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PSA: We should ship only [supported versions](https://chromiumembedded.github.io/cef/branches_and_building.html#current-release-branches-supported) of CEF. Shipping unsupported versions of Chromium is a security nightmare. Please don't do this. The only currently supported stable release branches are 150 and 156. Applications that use other versions should move away from them as soon as possible. Pinning CEF only worsens this situation and shouldn't be encouraged imo because it requires keeping track of multiple CEF versions in different places. We already have a bunch of ancient CEF versions floating around due to this.
+Thanks @ilkecan and @thunze. I dropped the CEF 156 bump from this PR so it only makes `withAngleLibs` work. The bump moves to a follow-up PR together with readest and the question of which supported branch to ship.
 
-So if we update to CEF 156, which would be great because that's a currently supported version of CEF, we really shouldn't hold back individual applications to CEF versions that haven't received security updates in months. For software that uses CEF via Rust bindings, I would suggest to either try to update that software to a version that uses a supported version of CEF, to patch out the version check (I've found this to work surprisingly well), or to patch the application lockfile and/or source such that the bindings require a supported version of CEF (and contact upstream about this).
+Changes since the last push:
 
-(Ideally, we would introduce versioned attributes similar to what is done for Electron (or only support the LTS version) and make individual applications use these, so that they always stay up to date on their CEF versions and don't end up on outdated and therefore pretty much guaranteed-vulnerable versions of Chromium. But of course, this would require proper maintenance of CEF.)
+* The `withAngleLibs` default now comes from `finalAttrs.version`. Packages that switch CEF through `overrideAttrs` get the right default (karere in #592630 and dorion in #579758).
+* The cutoff stays at 152. The default cef-binary is still 151.x here and its output stays the same as on master.
+* Rebased onto current master. The obs-studio commit now says OBS is on CEF 7871.
+
+Updated the PR description with the tests and all.
+
+I also took out the `update.sh` change that picks the highest stable version instead of the first one in `index.json`. I can bring it back here if its preferred in this PR, personally I think it goes well with the bump follow-up PR _(happy to make)_.
