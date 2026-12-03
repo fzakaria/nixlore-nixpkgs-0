@@ -1,19 +1,19 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-app-lab: init at 0.12.0
-Date: Thu, 03 Dec 2026 16:34:10 +0000
-Message-ID: <596291.r6174027837@nixpkgs.nixlore.dev>
-In-Reply-To: <596291@nixpkgs.nixlore.dev>
-References: <596291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.115 -> 1.1.0
+Date: Thu, 03 Dec 2026 16:58:16 +0000
+Message-ID: <596203.r6174443156@nixpkgs.nixlore.dev>
+In-Reply-To: <596203@nixpkgs.nixlore.dev>
+References: <596203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596291#pullrequestreview-6174027837
-X-GitHub-Login: FraioVeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596203#pullrequestreview-6174443156
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works for me, thank you for the contribution :)
+I tested the 1.0.0 rev of this PR, not 1.1.0 yet, but assuming this still builds, LGTM
 
-Reviewed-by: FraioVeio <FraioVeio@users.noreply.github.com>
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
