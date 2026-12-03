@@ -1,108 +1,15 @@
-From: "Matteo Bonesoli" <snifex@phnxdev.eu>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hare: 0.26.0.1 -> 0.26.3
-Date: Thu, 03 Dec 2026 08:48:58 +0000
-Message-ID: <596992.patch.897530a6c865@nixpkgs.nixlore.dev>
-In-Reply-To: <596992@nixpkgs.nixlore.dev>
-References: <596992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "doc/release-notes: add release dates"
+Date: Thu, 03 Dec 2026 08:51:01 +0000
+Message-ID: <596985.merged.1796287861@nixpkgs.nixlore.dev>
+In-Reply-To: <596985@nixpkgs.nixlore.dev>
+References: <596985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596992/commits/897530a6c865f9dbf70fdc91876b81f90ae2e4c9
-X-GitHub-Login: snifexx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596985
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ha/hare/002-dont-build-haredoc.patch      | 36 ++++++++++---------
- pkgs/by-name/ha/hare/package.nix              |  4 +--
- 2 files changed, 22 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/by-name/ha/hare/002-dont-build-haredoc.patch b/pkgs/by-name/ha/hare/002-dont-build-haredoc.patch
-index 2c5428f0679b..c9c94a5f64c0 100644
---- a/pkgs/by-name/ha/hare/002-dont-build-haredoc.patch
-+++ b/pkgs/by-name/ha/hare/002-dont-build-haredoc.patch
-@@ -1,34 +1,38 @@
--diff --git i/Makefile w/Makefile
--index d1f50f5e..d60e93f6 100644
----- i/Makefile
--+++ w/Makefile
--@@ -5,7 +5,7 @@ all:
-+diff --git a/Makefile b/Makefile
-+index 9f8ef704..823ab5f1 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -4,8 +4,7 @@ all:
-+ 
-  include config.mk
-  include makefiles/$(PLATFORM).$(ARCH).mk
-- 
-+-
- -all: $(BINOUT)/hare-configured $(BINOUT)/haredoc docs
--+all: $(BINOUT)/hare-configured docs
-++all: $(BINOUT)/hare-configured  docs
-  
-  HARE_DEFINES = \
-  	-D PLATFORM:str='"$(PLATFORM)"' \
--@@ -82,14 +82,12 @@ docs: \
-+@@ -81,17 +80,15 @@ docs: \
-+ 	docs/hare-build.1 \
-  	docs/hare-cache.1 \
-  	docs/hare-deps.1 \
-- 	docs/hare-tool.1 \
- -	docs/haredoc.1 \
-  	docs/hare-run.1 \
-  	docs/hare-test.1 \
-+ 	docs/hare-tool.1 \
-+ 	docs/hare-version.1 \
- -	docs/haredoc.5 \
-- 	docs/hare-module.5
-+ 	docs/hare-module.5 \
-+ 	docs/hare.ini.5
-  
---MAN1 = hare hare-build hare-cache hare-deps haredoc hare-run hare-test hare-tool
---MAN5 = haredoc hare-module
--+MAN1 = hare hare-build hare-cache hare-deps hare-run hare-test hare-tool
--+MAN5 = hare-module
-+-MAN1 = hare hare-build hare-cache hare-deps haredoc hare-run hare-test hare-tool hare-version
-+-MAN5 = haredoc hare-module hare.ini
-++MAN1 = hare hare-build hare-cache hare-deps hare-run hare-test hare-tool hare-version
-++MAN5 = hare-module hare.ini
-  
-  bootstrap:
-  	@BINOUT=$(BINOUT) ./scripts/genbootstrap
--@@ -110,7 +108,6 @@ install-cmd: all $(BINOUT)/hare-configured
-+@@ -112,7 +109,6 @@ install-cmd: all $(BINOUT)/hare-configured
-  		'$(DESTDIR)$(BINDIR)' '$(DESTDIR)$(MANDIR)/man1' \
-  		'$(DESTDIR)$(BINDIR)' '$(DESTDIR)$(MANDIR)/man5'
-  	install -m755 '$(BINOUT)/hare-configured' '$(DESTDIR)$(BINDIR)/hare'
-@@ -36,7 +40,7 @@ index d1f50f5e..d60e93f6 100644
-  	for i in $(MAN1); do install -m644 docs/$$i.1 '$(DESTDIR)$(MANDIR)'/man1/$$i.1; done
-  	for i in $(MAN5); do install -m644 docs/$$i.5 '$(DESTDIR)$(MANDIR)'/man5/$$i.5; done
-  
--@@ -121,7 +118,6 @@ install-mods:
-+@@ -123,7 +119,6 @@ install-mods:
-  
-  uninstall:
-  	rm -- '$(DESTDIR)$(BINDIR)/hare'
-diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
-index a6220e54711f..b613cd1b3cbd 100644
---- a/pkgs/by-name/ha/hare/package.nix
-+++ b/pkgs/by-name/ha/hare/package.nix
-@@ -80,7 +80,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hare";
--  version = "0.26.0.1";
-+  version = "0.26.3";
- 
-   outputs = [
-     "out"
-@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "~sircmpwn";
-     repo = "hare";
-     tag = finalAttrs.version;
--    hash = "sha256-ypu3GXO2hTGg26l0+FUzEMK/+HiylJIWQxe9UbhKXz4=";
-+    hash = "sha256-Me5LIUheduqnGyWplneMygnBPt31vIKyaJtGweIOD+w=";
-   };
- 
-   patches = [
+Merged into master as ebce95d7ffd79e925b425063d9dcd175bd395f1f.
