@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] aider-chat: backport fix for CVE-2026-138386
-Date: Thu, 03 Dec 2026 02:57:15 +0000
-Message-ID: <596897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aider-chat: backport fix for CVE-2026-138386
+Date: Thu, 03 Dec 2026 02:57:16 +0000
+Message-ID: <596897.patch.4bbe4991d027@nixpkgs.nixlore.dev>
+In-Reply-To: <596897@nixpkgs.nixlore.dev>
+References: <596897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596897/commits/4bbe4991d02784dad3c7e2ee29a90bfaeb99bc93
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596444.
+Backport Aider-AI/aider#5957 so EOF and empty input cannot authorize model-suggested shell commands. Default to declining file creation and edits to files outside the chat as well.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes #596269.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude-Code:GPT-6.2
+Assisted-by: Claude-Code:GLM-5.4
+(cherry picked from commit b65023077fe7bae4fe3c22b9047f5d5401e166e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596897
-base-commit: 91d3071c1cd86a71c6bb6bbaf805731dcb00a95e
+ pkgs/by-name/ai/aider-chat/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+index e22ce009e76b..1431405aaf55 100644
+--- a/pkgs/by-name/ai/aider-chat/package.nix
++++ b/pkgs/by-name/ai/aider-chat/package.nix
+@@ -177,6 +177,13 @@ let
+       # Map newer litellm exceptions so test_litellm_exceptions (_load(strict=True)) passes;
+       # upstream tracks a non-strict fallback in https://github.com/Aider-AI/aider/pull/5945
+       ./add-litellm-exceptions.patch
++
++      # https://github.com/Aider-AI/aider/pull/5957
++      (fetchpatch {
++        name = "CVE-2026-138386.patch";
++        url = "https://github.com/Aider-AI/aider/commit/c46d68f03f46e910eca71ba8d52a38a6a722fdb7.patch";
++        hash = "sha256-jZZTb3XKn1rtEtDyPG6VYeQPbz0DL9geRTvAvcTFVhY=";
++      })
+     ];
+ 
+     disabledTestPaths = [
