@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] emerge: 2.8.9 -> 3.0.8
-Date: Wed, 02 Dec 2026 14:27:41 +0000
-Message-ID: <589464.rc4771086005@nixpkgs.nixlore.dev>
-In-Reply-To: <589464.patch.4c6194dae8a8@nixpkgs.nixlore.dev>
-References: <589464@nixpkgs.nixlore.dev> <589464.patch.4c6194dae8a8@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 08:02:37 +0000
+Message-ID: <589464.rc4781602511@nixpkgs.nixlore.dev>
+In-Reply-To: <589464.rc4771086005@nixpkgs.nixlore.dev>
+References: <589464@nixpkgs.nixlore.dev> <589464.rc4771086005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464#discussion_r4771086005
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464#discussion_r4781602511
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    apple-sdk_26
 > +  ];
 
-Is this specific sdk needed or does the default work?
+It is needed, errors with `(an SDK for macOS 15.5 or newer is required)` with default.
