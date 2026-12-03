@@ -1,27 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hvt: 0.2.1 -> 0.3.0
-Date: Thu, 03 Dec 2026 17:35:57 +0000
-Message-ID: <597127.c7386766902@nixpkgs.nixlore.dev>
-In-Reply-To: <597127@nixpkgs.nixlore.dev>
-References: <597127@nixpkgs.nixlore.dev>
+Subject: ghidra: cannot find JDK 25+
+Date: Thu, 03 Dec 2026 17:36:12 +0000
+Message-ID: <597130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597127#issuecomment-7386766902
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597130
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (27.05)
 
-Command: `nixpkgs-review pr 597127`
-Commit: `9c076c48394d13eed90ab1a30983cdd661fe8d69`
+### Describe the bug
+
+running ghidra gives:
+
+```
+******************************************************************
+JDK 25+ (64-bit) could not be found and must be manually chosen!
+******************************************************************
+```
+
+### Steps to reproduce
+
+run ghidra
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+ghidra runs
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.15, NixOS, 27.05 (Axolotl), 27.05.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `"nixos"`
+ - channels(shui): `"nixgl, nixpkgs"`
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- hvt
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/597130
