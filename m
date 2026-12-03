@@ -1,26 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/release-notes: add release dates
-Date: Thu, 03 Dec 2026 08:15:45 +0000
-Message-ID: <596970.r6165940637@nixpkgs.nixlore.dev>
-In-Reply-To: <596970@nixpkgs.nixlore.dev>
-References: <596970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-events: init at 0.71
+Date: Thu, 03 Dec 2026 08:17:20 +0000
+Message-ID: <596960.c7372069191@nixpkgs.nixlore.dev>
+In-Reply-To: <596960@nixpkgs.nixlore.dev>
+References: <596960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596970#pullrequestreview-6165940637
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596960#issuecomment-7372069191
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 275894e523d80320fef51573ed595ce8dbda2ed0 → 57cfeb34e4f58ab86336e2eb00edda023ac991e1
+```sh
+npb -s x86_64-linux --base 275894e523d80320fef51573ed595ce8dbda2ed0 --head 6b70d204de0d00e673ecea4854453b7cffe8e0e4 --patch 6b70d204de0d00e673ecea4854453b7cffe8e0e4...57cfeb34e4f58ab86336e2eb00edda023ac991e1
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+### `x86_64-linux`
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+➖ → ✅ · 1 package
+- `keycloakPlugins.keycloak-events`
