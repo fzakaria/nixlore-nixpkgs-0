@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] llhttp: 9.4.4 -> 9.5.0
-Date: Thu, 03 Dec 2026 14:00:45 +0000
-Message-ID: <597063.c7380745213@nixpkgs.nixlore.dev>
-In-Reply-To: <597063@nixpkgs.nixlore.dev>
-References: <597063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] llhttp: 9.4.4 -> 9.5.0
+Date: Thu, 03 Dec 2026 14:00:46 +0000
+Message-ID: <597064.c7380745681@nixpkgs.nixlore.dev>
+In-Reply-To: <597064@nixpkgs.nixlore.dev>
+References: <597064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597063#issuecomment-7380745213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597064#issuecomment-7380745681
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: aduh95 is a maintainer of all touched packages on the staging-26.05 branch.
+- :white_check_mark: aduh95 is a maintainer of all touched packages on the staging-26.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.11) for merge (#306934)
