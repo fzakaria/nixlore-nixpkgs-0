@@ -1,10 +1,12 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-leptos: 0.3.11 -> 0.3.13, add update script
-Date: Thu, 03 Dec 2026 08:14:32 +0000
-Message-ID: <596969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-leptos: 0.3.11 -> 0.3.13
+Date: Thu, 03 Dec 2026 08:14:33 +0000
+Message-ID: <596969.patch.673df0bcb339@nixpkgs.nixlore.dev>
+In-Reply-To: <596969@nixpkgs.nixlore.dev>
+References: <596969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596969/commits/673df0bcb33908e0d29607b43e2ff8ec41109d0e
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/leptos-rs/cargo-leptos/compare/v0.3.11...v0.3.13
 
 Changelog: https://github.com/leptos-rs/cargo-leptos/releases/tag/v0.3.13
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596969
-base-commit: 275894e523d80320fef51573ed595ce8dbda2ed0
+ pkgs/by-name/ca/cargo-leptos/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-leptos/package.nix b/pkgs/by-name/ca/cargo-leptos/package.nix
+index 5dbbe3cc84b1..a2587fcc1ec8 100644
+--- a/pkgs/by-name/ca/cargo-leptos/package.nix
++++ b/pkgs/by-name/ca/cargo-leptos/package.nix
+@@ -5,23 +5,27 @@
+   rustPlatform,
+   pkg-config,
+   openssl,
++  aws-lc,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-leptos";
+-  version = "0.3.11";
++  version = "0.3.13";
+ 
+   src = fetchFromGitHub {
+     owner = "leptos-rs";
+     repo = "cargo-leptos";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-UxiV9nahz3Ir49pNr9hDC9FBikkeUHp7L4Rv9Cz8K4Q=";
++    hash = "sha256-6GGfy6zaWBGSDu/BIpPSUfy3QottSjf5iXdra9TNvTQ=";
+   };
+ 
+-  cargoHash = "sha256-DHx9AdntHObn5cQCGE1U0pXcLI4E7tz4Z1S2HIrxTqQ=";
++  cargoHash = "sha256-LDD7C1QrCDG63+HnyMYa7cpBszhdJkj+PoccgVkBZr8=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    openssl
++    aws-lc
++  ];
+ 
+   env = {
+     OPENSSL_NO_VENDOR = 1;
