@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqliteschema: declare optional dependencies
-Date: Sat, 28 Nov 2026 19:22:10 +0000
-Message-ID: <582559.merged.1795893730@nixpkgs.nixlore.dev>
-In-Reply-To: <582559@nixpkgs.nixlore.dev>
-References: <582559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luanti: 5.17.0 -> 5.18.0
+Date: Thu, 03 Dec 2026 07:51:09 +0000
+Message-ID: <582579.c7371507564@nixpkgs.nixlore.dev>
+In-Reply-To: <582579@nixpkgs.nixlore.dev>
+References: <582579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582559
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582579#issuecomment-7371507564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61bd54a95a2de5e8be89667b9b1cc2e9c62b7d2f.
+Successfully created backport PR for `release-26.05`:
+- #596945
