@@ -1,54 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plugdata: 0.9.3-2 -> 0.9.4-test1
-Date: Thu, 03 Dec 2026 20:24:27 +0000
-Message-ID: <597196.patch.34095785ea1a@nixpkgs.nixlore.dev>
-In-Reply-To: <597196@nixpkgs.nixlore.dev>
-References: <597196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] joker: 1.5.8 -> 1.10.0
+Date: Thu, 03 Dec 2026 20:24:49 +0000
+Message-ID: <597197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597196/commits/34095785ea1a456376e826900172666da22a47f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597197
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plugdata/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Bumps joker to mitigate #580530.
 
-diff --git a/pkgs/by-name/pl/plugdata/package.nix b/pkgs/by-name/pl/plugdata/package.nix
-index 4c98030d3bfb..8a2960cc8ca3 100644
---- a/pkgs/by-name/pl/plugdata/package.nix
-+++ b/pkgs/by-name/pl/plugdata/package.nix
-@@ -33,13 +33,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plugdata";
--  version = "0.9.3-2";
-+  version = "0.9.4-test1";
- 
-   src = fetchFromGitHub {
-     owner = "plugdata-team";
-     repo = "plugdata";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V08xlc14JZZgmXb4Dernnt9vxWDd5l/GHMzolnmCK8Y=";
-+    hash = "sha256-naypAUAKCtvw/UPpk2yUcrB3AbvzQ+CuedzVw23InEA=";
-     fetchSubmodules = true;
-   };
- 
-@@ -86,15 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   patches = [
--    # fiddle~.c prevents building with gcc15. Upstream puredata has fixed this issue,
--    # but downstream vendored Plugdata has not implemented the patch yet.
--    # This backports the patch.
--    (fetchpatch2 {
--      url = "https://github.com/pure-data/pure-data/commit/95e4105bc1044cbbcbbbcc369480a77c298d7475.patch";
--      hash = "sha256-siwtizmlAS6fTOE1t+VvDKm1F14YquVlt2QAOKOGX2c=";
--      stripLen = 1;
--      extraPrefix = "Libraries/pure-data/";
--    })
-   ];
- 
-   postPatch = ''
+Also enables nix-upgrade-script.
+
+Made with the help of an LLM.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597197
+base-commit: c8620e8a2bd21e3361a06625084c6af807f2d9d0
