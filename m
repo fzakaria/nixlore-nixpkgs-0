@@ -1,51 +1,57 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.thunderbird: init
-Date: Thu, 03 Dec 2026 01:12:02 +0000
-Message-ID: <596874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.thunderbird: init
+Date: Thu, 03 Dec 2026 01:12:03 +0000
+Message-ID: <596874.patch.547f7c39fa76@nixpkgs.nixlore.dev>
+In-Reply-To: <596874@nixpkgs.nixlore.dev>
+References: <596874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596874/commits/547f7c39fa766de8a46bbc5d3dbf78d7d34fc3d6
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a basic test starting the app. We can later add scenarios that would test mail delivery, if needed.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex, GPT-6.2-Astra medium
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596874
-base-commit: e697f725b417d647e96012f22b5008390acc0650
+ nixos/tests/all-tests.nix   |  1 +
+ nixos/tests/thunderbird.nix | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 nixos/tests/thunderbird.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 07b421b81806..c0a0318b6c5a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1909,6 +1909,7 @@ in
+   test-containers-bittorrent = runTest ./test-containers-bittorrent.nix;
+   thanos = runTest ./thanos.nix;
+   thelounge = runTest ./thelounge.nix;
++  thunderbird = runTest ./thunderbird.nix;
+   tiddlywiki = runTest ./tiddlywiki.nix;
+   tigervnc = handleTest ./tigervnc.nix { };
+   tika = runTest ./tika.nix;
+diff --git a/nixos/tests/thunderbird.nix b/nixos/tests/thunderbird.nix
+new file mode 100644
+index 000000000000..8f92e24249d8
+--- /dev/null
++++ b/nixos/tests/thunderbird.nix
+@@ -0,0 +1,18 @@
++{
++  name = "thunderbird";
++
++  containers.machine = {
++    imports = [ ./common/x11.nix ];
++    programs.thunderbird.enable = true;
++  };
++
++  enableOCR = true;
++
++  testScript = ''
++    machine.wait_for_x()
++    machine.succeed("thunderbird >&2 &")
++    machine.wait_for_window("Thunderbird")
++    machine.wait_for_text("Add your email address")
++    machine.screenshot("startup")
++  '';
++}
