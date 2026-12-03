@@ -1,17 +1,33 @@
-From: "tcoenraad" <tcoenraad@users.noreply.github.com>
+From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.83.2 -> 0.84.1
-Date: Wed, 02 Dec 2026 03:58:58 +0000
-Message-ID: <589389.c7334434855@nixpkgs.nixlore.dev>
-In-Reply-To: <589389@nixpkgs.nixlore.dev>
-References: <589389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: fix mouse input being dropped on X11
+Date: Thu, 03 Dec 2026 11:53:43 +0000
+Message-ID: <589424.rc4784262970@nixpkgs.nixlore.dev>
+In-Reply-To: <589424.rc4731132353@nixpkgs.nixlore.dev>
+References: <589424@nixpkgs.nixlore.dev> <589424.rc4731132353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589389#issuecomment-7334434855
-X-GitHub-Login: tcoenraad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589424#discussion_r4784262970
+X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR got closed by an accidental force-push of a history-less commit, sorry for the noise. Leaving the update to #595954 (r-ryantm, 0.83.2 -> 0.84.0); master already has 0.83.2 via #591047.
+> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+> @@ -159,6 +159,13 @@ flutter329.buildFlutterApplication rec {
+> [...]
+>    ];
+>  
+> +  # Since 1.5.0 the vendored libxdo-sys is replaced by libs/libxdo-sys-stub,
+> +  # which dlopen()s libxdo at runtime, so nothing links it and its directory
+> +  # never reaches the loader's search path. Every xdo call then fails silently
+> +  # and all mouse input is dropped. buildDartApplication's fixup hook exists for
+> +  # exactly this case and adds these to the wrapper's LD_LIBRARY_PATH.
+> +  runtimeDependencies = [ xdotool ];
 
-FYI for that PR: 0.84.1 is out with two management fixes only; go.mod/go.sum and the pnpm lockfile are unchanged, so bumping it only needs the new src hash (sha256-M1ATAwUM9JAXXzX8zjlfOs4r7cIto287rXYOgoWnxkM=). I also checked the 0.84.0 CLI flag/env changes against the NixOS module: no module changes are needed.
+`LD_LIBRARY_PATH=$(nix-build '<nixpkgs>' -A xdotool --no-out-link)/lib rustdesk` fixes the problem.
+```diff
++  postFixup = (oA.postFixup or "") + ''
++    wrapProgram $out/bin/rustdesk \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ xdotool ]}"
++  '';
+```
