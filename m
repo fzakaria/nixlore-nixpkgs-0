@@ -1,42 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nova-password: 0.5.11 -> 0.5.12
-Date: Thu, 03 Dec 2026 16:42:52 +0000
-Message-ID: <597108.patch.3771575389e0@nixpkgs.nixlore.dev>
-In-Reply-To: <597108@nixpkgs.nixlore.dev>
-References: <597108@nixpkgs.nixlore.dev>
+Subject: plezy: build but fails to run with sqlite error
+Date: Thu, 03 Dec 2026 16:44:53 +0000
+Message-ID: <597109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597108/commits/3771575389e0f220faa8ea9eb741183e92338a3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597109
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nova-password/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/no/nova-password/package.nix b/pkgs/by-name/no/nova-password/package.nix
-index edf02bcf0117..308e9213c7d6 100644
---- a/pkgs/by-name/no/nova-password/package.nix
-+++ b/pkgs/by-name/no/nova-password/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nova-password";
--  version = "0.5.11";
-+  version = "0.5.12";
- 
-   src = fetchFromGitHub {
-     owner = "sapcc";
-     repo = "nova-password";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qWpZChgND4M4x1L0/38DSeJyJ0jKkDttzfWzAukROgo=";
-+    hash = "sha256-imVRFs5ldo5Dkmq//BKz5W3stwLfeTmasWxx8B/SoO8=";
-   };
- 
--  vendorHash = "sha256-s0Abw8lCL3hzil+m/K6CZqVNycnP669Uhv4l4nkMSfc=";
-+  vendorHash = "sha256-slxpYkCnCEas8PicfOkFE/mO2DdlOzLlV82G1Wi0Kyw=";
- 
-   meta = {
-     description = "Decrypt the admin password generated for the VM in OpenStack";
+- Unstable (27.05)
+
+### Describe the bug
+
+When running the `plezy` package the app launches but fails with error:
+
+```
+[I]  Startup phase: phase=dart_main elapsedMs=0
+[I]  Startup phase: phase=runApp elapsedMs=0
+[I]  Startup phase: phase=first_frame elapsedMs=11
+[I]  Startup phase: phase=database_open_started elapsedMs=71
+[E]  Startup initialization failed: [database] DriftRemoteException: Invalid argument(s): Couldn't resolve native function 'sqlite3_initialize' in 'package:sqlite3/src/ffi/libsqlite3.g.dart' : Failed to load dynamic library 'libsqlite3.so': Failed to load dynamic library 'libsqlite3.so': libsqlite3.so: cannot open shared object file: No such file or directory.
+```
+
+
+### Steps to reproduce
+
+run `nix run nixpkgs#plezy`
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+app runs without error
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[I]  Startup phase: phase=dart_main elapsedMs=0
+[I]  Startup phase: phase=runApp elapsedMs=0
+[I]  Startup phase: phase=first_frame elapsedMs=11
+[I]  Startup phase: phase=database_open_started elapsedMs=71
+[E]  Startup initialization failed: [database] DriftRemoteException: Invalid argument(s): Couldn't resolve native function 'sqlite3_initialize' in 'package:sqlite3/src/ffi/libsqlite3.g.dart' : Failed to load dynamic library 'libsqlite3.so': Failed to load dynamic library 'libsqlite3.so': libsqlite3.so: cannot open shared object file: No such file or directory.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.5, Guix System, noversion, nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.32.8`
+ - nixpkgs: `not found`
+
+
+### Notify maintainers
+
+@mio-aotearoa @MiniHarinn @BatteredBunny
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/597109
