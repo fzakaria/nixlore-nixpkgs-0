@@ -1,21 +1,30 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "0rgl" <0rgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ns-3: propagated pythonEnv prevents devShells custom Python envs from working properly
-Date: Thu, 03 Dec 2026 09:41:12 +0000
-Message-ID: <595801.c7374060533@nixpkgs.nixlore.dev>
-In-Reply-To: <595801@nixpkgs.nixlore.dev>
-References: <595801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nordend: init at 0.15.1
+Date: Thu, 03 Dec 2026 13:32:38 +0000
+Message-ID: <597060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595801#issuecomment-7374060533
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060
+X-GitHub-Login: 0rgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203133238.VUZsDjO5kcFDvbcw3SGMl5nhGp4yca8LrBsSoW-1Pk4@z>
 
-maybe pythonEnv can be removed fromn the propagatedBuildInputs since it is passed on via CMake. I haven't used ns-3 in years but I think it was done this way to expose the bindings via python.
+### Description
 
-> As a workaround we can swap the order of the packages in the shell.nix
+Adds [Nordend](https://github.com/0rgl/nordend-fm) 0.15.1, a fast, native C++20 Wayland file manager (GLES 3.00, no GTK/Qt/GLib) designed for photographers and large directories, with raw/DNG/TIFF/JXL/WebP previews, Quick Look, `xdg-desktop-portal` file chooser, archive browsing, batch rename, and a built-in Disk Usage analyzer.
 
-This is the workaround I use for when this happens (and it does happen with several packages). 
+- Packaged in `pkgs/by-name/no/nordend/package.nix` following `finalAttrs` and `strictDeps = true`.
+- Includes `passthru.updateScript = nix-update-script { };`.
+- Upstream CI builds and tests the Nix package on every push (`nix` job).
 
-If you find a better way feel free to submit a PR and ping me.
+### Things done
+
+- [x] Tested via upstream Nix CI on `x86_64-linux`
+- [x] Verified `fetchFromGitHub` SRI hash against `v0.15.1` tag
+- [x] Formatted according to nixpkgs conventions
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597060
+base-commit: 7d26b50821033c791dc15ad0072477eaf9ad7563
