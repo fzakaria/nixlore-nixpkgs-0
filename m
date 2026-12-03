@@ -1,27 +1,15 @@
-From: "telometto" <telometto@users.noreply.github.com>
+From: "akcjsajzak" <akcjsajzak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter-unattended-wayland: init at 1.5.0
-Date: Wed, 02 Dec 2026 21:45:35 +0000
-Message-ID: <561724.rc4776517348@nixpkgs.nixlore.dev>
-In-Reply-To: <561724.rc4768625228@nixpkgs.nixlore.dev>
-References: <561724@nixpkgs.nixlore.dev> <561724.rc4768625228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netexec: fix broken ldap protocol
+Date: Thu, 03 Dec 2026 20:36:29 +0000
+Message-ID: <561993.c7391503050@nixpkgs.nixlore.dev>
+In-Reply-To: <561993@nixpkgs.nixlore.dev>
+References: <561993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#discussion_r4776517348
-X-GitHub-Login: telometto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561993#issuecomment-7391503050
+X-GitHub-Login: akcjsajzak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libdrmtap/package.nix b/pkgs/by-name/li/libdrmtap/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  pname = "libdrmtap";
-> +  version = "0.5.8";
-> +
-> +  src = fetchFromGitHub {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}-source";
-> +    owner = "rustdesk-org";
-> +    repo = "libdrmtap";
-> +    # Keep in sync with LIBDRMTAP_SHA_PINNED in RustDesk's build.py.
-
-Thank you for taking the time to review this. I have implemented the changes: rustdesk now exposes `libdrmtap` through `passthru` and `libdrmtap` inherits its version, revision, and hash.
+Can someone merge this please?
