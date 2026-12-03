@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcraft: 0.19.1 -> 0.20.0
-Date: Thu, 03 Dec 2026 22:53:28 +0000
-Message-ID: <597145.merged.1796338408@nixpkgs.nixlore.dev>
-In-Reply-To: <597145@nixpkgs.nixlore.dev>
-References: <597145@nixpkgs.nixlore.dev>
+Subject: Re: plezy: build but fails to run with sqlite error
+Date: Thu, 03 Dec 2026 22:54:54 +0000
+Message-ID: <597109.closed.1796338494@nixpkgs.nixlore.dev>
+In-Reply-To: <597109@nixpkgs.nixlore.dev>
+References: <597109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597145
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597109
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c080dff26383a545645bbde1439aa93bbcdad0a0.
+Closed as a duplicate.
