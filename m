@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdupes: 1.31.1 -> 1.31.3
-Date: Thu, 03 Dec 2026 20:39:13 +0000
-Message-ID: <594401.merged.1796330353@nixpkgs.nixlore.dev>
-In-Reply-To: <594401@nixpkgs.nixlore.dev>
-References: <594401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elan: 4.3.0 -> 4.4.0
+Date: Thu, 03 Dec 2026 20:41:44 +0000
+Message-ID: <594387.merged.1796330504@nixpkgs.nixlore.dev>
+In-Reply-To: <594387@nixpkgs.nixlore.dev>
+References: <594387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594387
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a1ae8a47aaf8246653b71dff24228a239d832b0.
+Merged into master as 5981e2acc56cc11150cbd0a61da232778667ce27.
