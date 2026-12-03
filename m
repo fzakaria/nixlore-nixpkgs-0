@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libslirp: 4.9.7 -> 4.9.8
-Date: Thu, 03 Dec 2026 14:45:15 +0000
-Message-ID: <597075.patch.42f7ab9f210c@nixpkgs.nixlore.dev>
-In-Reply-To: <597075@nixpkgs.nixlore.dev>
-References: <597075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] didder: Fix unreproducible build
+Date: Thu, 03 Dec 2026 14:45:21 +0000
+Message-ID: <597073.c7381977219@nixpkgs.nixlore.dev>
+In-Reply-To: <597073@nixpkgs.nixlore.dev>
+References: <597073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597075/commits/42f7ab9f210c810d77a3081cb3936ff2e6a7f9ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597073#issuecomment-7381977219
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libslirp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
-index 77d410f234b6..e5224e1a8d39 100644
---- a/pkgs/by-name/li/libslirp/package.nix
-+++ b/pkgs/by-name/li/libslirp/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libslirp";
--  version = "4.9.7";
-+  version = "4.9.8";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "slirp";
-     repo = "libslirp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pgqZ2bToa6GvUhrql7b/+jxO20vvduFsSYciXztU9F4=";
-+    hash = "sha256-NfJyZlPSj0F8RxGNp/yDRXgAiHG1M7PYMKYQ7dmL18I=";
-   };
- 
-   __structuredAttrs = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597073`
+Commit: `a811c991b20eca637f389e077e4152408489a5ad`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- didder
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- didder
