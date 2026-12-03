@@ -1,13 +1,13 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] git: properly skip gettext on musl
-Date: Thu, 03 Dec 2026 09:50:06 +0000
-Message-ID: <569476.rc4782809053@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 16:10:32 +0000
+Message-ID: <569476.rc4787614261@nixpkgs.nixlore.dev>
 In-Reply-To: <569476.rc4773045495@nixpkgs.nixlore.dev>
 References: <569476@nixpkgs.nixlore.dev> <569476.rc4773045495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569476#discussion_r4782809053
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569476#discussion_r4787614261
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,8 +23,6 @@ Content-Transfer-Encoding: 8bit
 >      "NO_GETTEXT=YesPlease"
 >    ]
 
-*That* being said, I've just done some testing and I think `NO_SYS_POLL_H=1` is no longer relevant at all for building git with musl.
+I would appreciate if you want to push that change! Been a hectic day today...
 
-I've only tried that in a cross-compilation scenario – I don't have a setup to easily test native musl compilation – but it seems plausible that we can drop that flag entirely.
-
-If we do, that should definitely be a separate commit, since that's a different change in behaviour and I'd want to be able to separate the two changes in `git bisect` or similar. But I do think it'd be fine to have that change as part of this PR.
+That said, about dropping `NO_SYS_POLL_H=1`, I run a musl-native setup on one of my devices, and can double-check tomorrow, to be sure. Splitting that change into a separate commit also sounds reasonable!
