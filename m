@@ -1,33 +1,38 @@
-From: "dvdkon" <dvdkon@users.noreply.github.com>
+From: "0rgl" <0rgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The `hardeningDisable` environment variable does nothing
-Date: Sat, 31 Aug 2024 09:49:38 +0000
-Message-ID: <101979.c2322846044@nixpkgs.nixlore.dev>
-In-Reply-To: <101979@nixpkgs.nixlore.dev>
-References: <101979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nordend: init at 0.16.0
+Date: Thu, 03 Dec 2026 13:32:38 +0000
+Message-ID: <597060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101979#issuecomment-2322846044
-X-GitHub-Login: dvdkon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060
+X-GitHub-Login: 0rgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203133238.2waVgtWgA0O8BUHC-Q6nYCGYw4Nqr78Ep6cHgj4g-cc@z>
 
-I was able to disable gcc hardening in a nix shell by setting an empty `NIX_HARDENING_ENABLE` environment variable.
+[Nordend](https://github.com/0rgl/nordend-fm) 0.16.0, a fast and safe native C++20 Wayland file manager (GLES 3.00, no GTK/Qt/GLib) designed for photographers and large directories, with raw/DNG/TIFF/JXL/WebP previews, Quick Look, `xdg-desktop-portal` file chooser, archive browsing, split view, batch rename, and a built-in disk usage analyzer.
 
-```
-$ env NIX_HARDENING_ENABLE= NIX_DEBUG=1 gcc
-HARDENING: disabled flags: pie pic fortify3 format zerocallusedregs stackprotector fortify strictoverflow trivialautovarinit
-extra flags before to /nix/store/llmjvk4i2yncv8xqdvs4382wr3kgdmvp-gcc-13.2.0/bin/gcc:
-  ''
-original flags to /nix/store/llmjvk4i2yncv8xqdvs4382wr3kgdmvp-gcc-13.2.0/bin/gcc:
-  ''
-extra flags after to /nix/store/llmjvk4i2yncv8xqdvs4382wr3kgdmvp-gcc-13.2.0/bin/gcc:
-  -B/nix/store/dbcw19dshdwnxdv5q2g6wldj6syyvq7l-glibc-2.39-52/lib/
-  -idirafter
-  /nix/store/0c5jp9d9h9818arr6s21xibgjl1ybql0-glibc-2.39-52-dev/include
-  -idirafter
-  /nix/store/llmjvk4i2yncv8xqdvs4382wr3kgdmvp-gcc-13.2.0/lib/gcc/x86_64-unknown-linux-gnu/13.2.0/include-fixed
-  -B/nix/store/p44qan69linp3ii0xrviypsw2j4qdcp2-gcc-13.2.0-lib/lib
-  -B/nix/store/r73z9i18vbjcph7k2f3isrysxzx6sqjx-gcc-wrapper-13.2.0/bin/
-  -frandom-seed=i2wn0hajba
-```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597060
+base-commit: c2f54eeae15967b51473f54550c287151d3a4a11
