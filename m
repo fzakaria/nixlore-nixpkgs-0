@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxelar: 0.7.0 -> 0.8.0
-Date: Thu, 03 Dec 2026 09:27:20 +0000
-Message-ID: <596870.r6166929707@nixpkgs.nixlore.dev>
-In-Reply-To: <596870@nixpkgs.nixlore.dev>
-References: <596870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.5.12 -> 6.5.13
+Date: Thu, 03 Dec 2026 09:27:40 +0000
+Message-ID: <596860.r6166935252@nixpkgs.nixlore.dev>
+In-Reply-To: <596860@nixpkgs.nixlore.dev>
+References: <596860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596870#pullrequestreview-6166929707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596860#pullrequestreview-6166935252
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
