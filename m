@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] llhttp: 9.4.4 -> 9.5.0
-Date: Thu, 03 Dec 2026 13:48:24 +0000
-Message-ID: <597064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llhttp: 9.4.4 -> 9.5.0
+Date: Thu, 03 Dec 2026 13:48:25 +0000
+Message-ID: <597064.patch.1c3a844cd741@nixpkgs.nixlore.dev>
+In-Reply-To: <597064@nixpkgs.nixlore.dev>
+References: <597064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597064/commits/1c3a844cd741f43d1392b00ee80c974d58f37f48
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #597051.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8e7b2a73b511ef94e0aec282728b58e8c28dbf24)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597064
-base-commit: 2999c208cb8a0d951b79488f8b08bbc4c3a725a7
+ pkgs/by-name/ll/llhttp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
+index 7962cab0bbbe..71712e45a41d 100644
+--- a/pkgs/by-name/ll/llhttp/package.nix
++++ b/pkgs/by-name/ll/llhttp/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "llhttp";
+-  version = "9.4.4";
++  version = "9.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nodejs";
+     repo = "llhttp";
+     tag = "release/v${finalAttrs.version}";
+-    hash = "sha256-ZJVC37wbsZ7DbqtiaQqe1EVYTsR7tNxXUQT5L8rbACo=";
++    hash = "sha256-5wLmxEb7Ow+Se02Y3RHegQMhOSsMfpHGoH0XwqJaJRk=";
+   };
+ 
+   outputs = [
