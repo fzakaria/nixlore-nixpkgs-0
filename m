@@ -1,51 +1,42 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <vincent.haupert@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ragenix: 2025.03.09 -> 2026.12.03
-Date: Thu, 03 Dec 2026 20:52:08 +0000
-Message-ID: <597205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ragenix: 2025.03.09 -> 2026.12.03
+Date: Thu, 03 Dec 2026 20:52:09 +0000
+Message-ID: <597205.patch.f6fc5416d15a@nixpkgs.nixlore.dev>
+In-Reply-To: <597205@nixpkgs.nixlore.dev>
+References: <597205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597205/commits/f6fc5416d15abdbfb893370e065db8846df22b2a
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds native post-quantum (`age1pq1`) recipients and identities.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597205
-base-commit: 832d9adb3aab2ba4ec8c11863c71cc482c8a4f88
+ pkgs/by-name/ra/ragenix/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/ragenix/package.nix b/pkgs/by-name/ra/ragenix/package.nix
+index 538771fa0b74..03a07febf06e 100644
+--- a/pkgs/by-name/ra/ragenix/package.nix
++++ b/pkgs/by-name/ra/ragenix/package.nix
+@@ -7,16 +7,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ragenix";
+-  version = "2025.03.09";
++  version = "2026.12.03";
+ 
+   src = fetchFromGitHub {
+     owner = "yaxitech";
+     repo = "ragenix";
+     tag = finalAttrs.version;
+-    hash = "sha256-iQf1WdNxaApOFHIx4RLMRZ4f8g+8Xp0Z1/E/Mz2rLxY=";
++    hash = "sha256-NaRpoXujMm4is3ixIBKMg7uBmQj/qXHeZt4jXAO8+Uo=";
+   };
+ 
+-  cargoHash = "sha256-aM7kjyJJ8h4Yd1k2FTE8Vk/ezAXcCbfdAPxuNewptNQ=";
++  cargoHash = "sha256-W7y8uACqOjRQXYFikFImk3eQNJNvhOlyMA1COVU5Uyk=";
+ 
+   env.RAGENIX_NIX_BIN_PATH = lib.getExe nix;
+ 
