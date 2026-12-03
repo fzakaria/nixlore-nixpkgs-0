@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-remote-codecommit: 1.17 -> 1.18
-Date: Thu, 03 Dec 2026 22:14:00 +0000
-Message-ID: <597220.r6179533230@nixpkgs.nixlore.dev>
-In-Reply-To: <597220@nixpkgs.nixlore.dev>
-References: <597220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-serialization-json: 1.18.0 -> 1.19.0
+Date: Thu, 03 Dec 2026 22:14:46 +0000
+Message-ID: <597171.r6179542947@nixpkgs.nixlore.dev>
+In-Reply-To: <597171@nixpkgs.nixlore.dev>
+References: <597171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597220#pullrequestreview-6179533230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597171#pullrequestreview-6179542947
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
