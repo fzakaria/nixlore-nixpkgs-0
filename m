@@ -1,33 +1,24 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cwtch: fix src download
-Date: Thu, 03 Dec 2026 15:26:32 +0000
-Message-ID: <597087.patch.3c553714b0c7@nixpkgs.nixlore.dev>
-In-Reply-To: <597087@nixpkgs.nixlore.dev>
-References: <597087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/greetd: start a session without shadow's login PAM service
+Date: Thu, 03 Dec 2026 15:29:38 +0000
+Message-ID: <597088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597087/commits/3c553714b0c753fbe3f15b364c6aa58aa6d892f0
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597088
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous URL was producing 403 errors, so switch to the one
-documented at https://git.openprivacy.ca/cwtch.im/autobindings/
----
- pkgs/by-name/cw/cwtch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #587932.
 
-diff --git a/pkgs/by-name/cw/cwtch/package.nix b/pkgs/by-name/cw/cwtch/package.nix
-index 3d08e39bcd6a..c875fc3d63cf 100644
---- a/pkgs/by-name/cw/cwtch/package.nix
-+++ b/pkgs/by-name/cw/cwtch/package.nix
-@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
-   version = "0.3.1";
-   # This Gitea instance has archive downloads disabled, so: fetchgit
-   src = fetchgit {
--    url = "https://git.openprivacy.ca/cwtch.im/autobindings.git";
-+    url = "https://git.openprivacy.ca/cwtch.im/autobindings";
-     rev = "v${finalAttrs.version}";
-     hash = "sha256-2cxCLn3yDIsMkZzWVzBSTYHAoqifVCdMs2ygSGe3Ggw=";
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597088
+base-commit: be522f3701481b6534947df32139c4b64e623ac4
