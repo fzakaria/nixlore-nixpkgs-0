@@ -1,17 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fex-dlls: init at 2612
-Date: Thu, 03 Dec 2026 15:45:07 +0000
-Message-ID: <596488.c7383672205@nixpkgs.nixlore.dev>
-In-Reply-To: <596488@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-aitum-multistream: 1.0.7 -> 1.0.10
+Date: Thu, 03 Dec 2026 16:38:11 +0000
+Message-ID: <596554.r6174097142@nixpkgs.nixlore.dev>
+In-Reply-To: <596554@nixpkgs.nixlore.dev>
+References: <596554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7383672205
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596554#pullrequestreview-6174097142
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wanted to give a quick update on my review. I’ve gone down a rabbit hole of adding ARM64EC as a cross-compilation target to Nixpkgs. I should be opening a PR for that later today.
+Approved.
 
-Feel free to ping me to review.
+Looks good!
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
