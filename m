@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] highscore-genesis-plus-gx: init at 0-unstable-2026-11-16
-Date: Thu, 03 Dec 2026 17:17:04 +0000
-Message-ID: <597118.patch.e567c887c419@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] highscore-picodrive: init at 0-unstable-2026-11-25
+Date: Thu, 03 Dec 2026 17:17:05 +0000
+Message-ID: <597118.patch.ced82c464f3e@nixpkgs.nixlore.dev>
 In-Reply-To: <597118@nixpkgs.nixlore.dev>
 References: <597118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597118/commits/e567c887c41973f8d21812f278aa4b40afcba339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597118/commits/ced82c464f3e7f7348f4def45f581ab0876c3b2d
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../hi/highscore-genesis-plus-gx/package.nix  | 64 +++++++++++++++++++
+ .../hi/highscore-picodrive/package.nix        | 61 +++++++++++++++++++
  pkgs/by-name/hi/highscore/package.nix         |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/hi/highscore-genesis-plus-gx/package.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/hi/highscore-picodrive/package.nix
 
-diff --git a/pkgs/by-name/hi/highscore-genesis-plus-gx/package.nix b/pkgs/by-name/hi/highscore-genesis-plus-gx/package.nix
+diff --git a/pkgs/by-name/hi/highscore-picodrive/package.nix b/pkgs/by-name/hi/highscore-picodrive/package.nix
 new file mode 100644
-index 000000000000..4bd9573e792e
+index 000000000000..eb954e84766c
 --- /dev/null
-+++ b/pkgs/by-name/hi/highscore-genesis-plus-gx/package.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/by-name/hi/highscore-picodrive/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  stdenv,
@@ -33,26 +33,25 @@ index 000000000000..4bd9573e792e
 +  ninja,
 +  pkg-config,
 +  libhighscore,
-+  flac,
 +  libchdr,
 +  libvorbis,
 +  zlib,
-+  zstd,
 +  unstableGitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "highscore-genesis-plus-gx";
-+  version = "0-unstable-2026-11-16";
++  pname = "highscore-picodrive";
++  version = "0-unstable-2026-11-25";
 +
 +  src = fetchFromGitHub {
 +    owner = "highscore-emu";
-+    repo = "Genesis-Plus-GX";
-+    rev = "633b735bd52fb6d9cef4c146dc8fee3bcbab2454";
-+    hash = "sha256-5czhWPmbb84ZNRLakq//kj1RjY3tCdksI6Gp3XmhW1s=";
++    repo = "picodrive";
++    rev = "9fd2733c8bba7038ce4580d40f4bc24790bce87d";
++    hash = "sha256-pCaCDkjU/GapgT+uBzeBflMA2MyASzvY5h/Y9D2PkBE=";
++    fetchSubmodules = true;
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/highscore";
++  sourceRoot = "${finalAttrs.src.name}/platform/highscore";
 +
 +  postPatch = ''
 +    substituteInPlace meson.build \
@@ -71,11 +70,9 @@ index 000000000000..4bd9573e792e
 +
 +  buildInputs = [
 +    libhighscore
-+    flac
 +    libchdr
 +    libvorbis
 +    zlib
-+    zstd
 +  ];
 +
 +  passthru.updateScript = unstableGitUpdater {
@@ -83,29 +80,29 @@ index 000000000000..4bd9573e792e
 +  };
 +
 +  meta = {
-+    description = "Port of Genesis Plus GX to Highscore";
-+    homepage = "https://github.com/highscore-emu/Genesis-Plus-GX";
++    description = "Port of PicoDrive to Highscore";
++    homepage = "https://github.com/highscore-emu/picodrive";
 +    license = lib.licenses.unfreeRedistributable; # Non-commercial
 +    inherit (libhighscore.meta) maintainers platforms;
 +  };
 +})
 diff --git a/pkgs/by-name/hi/highscore/package.nix b/pkgs/by-name/hi/highscore/package.nix
-index 14da2d46f4cd..ac08a63899d7 100644
+index ac08a63899d7..5ea3a2367697 100644
 --- a/pkgs/by-name/hi/highscore/package.nix
 +++ b/pkgs/by-name/hi/highscore/package.nix
-@@ -8,6 +8,7 @@
-   gst_all_1,
-   highscore-unwrapped,
-   highscore-bsnes,
-+  highscore-genesis-plus-gx,
-   highscore-mednafen,
+@@ -13,6 +13,7 @@
    highscore-mgba,
    highscore-mupen64plus,
-@@ -20,6 +21,7 @@
-   # Allow users to override
-   cores ? builtins.filter (p: p.meta.available) [
-     highscore-bsnes
-+    highscore-genesis-plus-gx
-     highscore-mednafen
+   highscore-nestopia,
++  highscore-picodrive,
+   highscore-prosystem,
+   highscore-sameboy,
+   highscore-stella,
+@@ -26,6 +27,7 @@
      highscore-mgba
      highscore-mupen64plus
+     highscore-nestopia
++    highscore-picodrive
+     highscore-prosystem
+     highscore-sameboy
+     highscore-stella
