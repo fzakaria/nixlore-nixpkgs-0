@@ -1,42 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.soco: 0.32.2 -> 0.32.5
-Date: Thu, 03 Dec 2026 01:25:56 +0000
-Message-ID: <596878.patch.59c306ea23d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.sofar-modbus: 0.25.3 -> 0.32.0
+Date: Thu, 03 Dec 2026 01:25:57 +0000
+Message-ID: <596878.patch.baa7e701aa25@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/59c306ea23d4e36e8251c0772726736f99499760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/baa7e701aa25c1145cabe9b9071e7b96fafab1de
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SoCo/SoCo/compare/v0.32.2...v0.32.5
+Diff: https://github.com/darkrain-nl/sofar-modbus/compare/0.25.3...0.32.0
 
-Changelog: https://github.com/SoCo/SoCo/releases/tag/v0.32.5
+Changelog: https://github.com/darkrain-nl/sofar-modbus/releases/tag/0.32.0
 ---
- pkgs/development/python-modules/soco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sofar-modbus/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
-index 9237b8ee7faf..d8ea3afac6d2 100644
---- a/pkgs/development/python-modules/soco/default.nix
-+++ b/pkgs/development/python-modules/soco/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/sofar-modbus/default.nix b/pkgs/development/python-modules/sofar-modbus/default.nix
+index 980d707f0836..db7ef7a8daca 100644
+--- a/pkgs/development/python-modules/sofar-modbus/default.nix
++++ b/pkgs/development/python-modules/sofar-modbus/default.nix
+@@ -7,18 +7,19 @@
+   pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytestCheckHook,
++  syrupy,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "soco";
--  version = "0.32.2";
-+  version = "0.32.5";
+   pname = "sofar-modbus";
+-  version = "0.25.3";
++  version = "0.32.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "SoCo";
-     repo = "SoCo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m7THP4vlQm2x2N+BxyZ0GOFCEzW/SZu4WZrfgNhnHyk=";
-+    hash = "sha256-PPJ+//Olr2ZCtH6L6sCqCw5qCKtmkbYm3K7gJuSTHlg=";
+     owner = "darkrain-nl";
+     repo = "sofar-modbus";
+     tag = finalAttrs.version;
+-    hash = "sha256-yd2ZHxVfxbtduMdgIHaj39juA9nA87G4pdRlLTojev8=";
++    hash = "sha256-4E1FpNZNBevcQzR+t3/jEbOUVy2h6+0MtNayHOnyfN8=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+@@ -37,6 +38,7 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook
++    syrupy
+   ];
+ 
+   pythonImportsCheck = [
