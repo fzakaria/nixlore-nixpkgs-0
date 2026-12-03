@@ -1,46 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: prefer P-384 over X25519 and P-256
-Date: Thu, 03 Dec 2026 16:50:07 +0000
-Message-ID: <597111.patch.aeb32216f4f8@nixpkgs.nixlore.dev>
-In-Reply-To: <597111@nixpkgs.nixlore.dev>
-References: <597111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lockbook: 26.10.30 -> 26.11.26
+Date: Thu, 03 Dec 2026 16:52:59 +0000
+Message-ID: <597112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597111/commits/aeb32216f4f88185c60a8f7375a4f52ac94c888d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mozilla just issued this statement with guidance that we should follow
-on the server side, too.
+Bot-based backport to `release-26.05`, triggered by a label in #595618.
 
-> We will continue to prefer X25519MLKEM768 where possible, but promote
-> the use of the stronger P-384 elliptic curve ahead of X25519 and P-256
-> where hybrid PQ is unavailable.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-They also say
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> We’ll be reconfiguring the key shares Firefox offers.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-which means they'll send a P-384 key share, which we should prefer to
-reduce round-trip time.
-
-https://blog.mozilla.org/en/mozilla/post-quantum-transition/
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index f858f5c926b6..9cff45b1df2d 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -245,7 +245,7 @@ let
-             ${optionalString cfg.recommendedTlsSettings ''
-               # Consider https://configurator.tlsref.org/#server=nginx&config=intermediate as the lower bound
- 
--              ssl_conf_command Groups "X25519MLKEM768:X25519:P-256:P-384";
-+              ssl_conf_command Groups "X25519MLKEM768:P-384:X25519:P-256";
- 
-               # Allow clients to choose the most performant ciphersuite from our safe allowlist
-               # https://github.com/mozilla/server-side-tls/issues/260
+GitHub: https://github.com/NixOS/nixpkgs/pull/597112
+base-commit: 67c5f057399c36dbca6ecea38e67e8a680c3397a
