@@ -1,40 +1,40 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/42] fancy-cat: libz -> zlib
-Date: Thu, 03 Dec 2026 15:31:31 +0000
-Message-ID: <597089.patch.cf5cb27d3c8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/42] git-absorb: libz -> zlib
+Date: Thu, 03 Dec 2026 15:31:32 +0000
+Message-ID: <597089.patch.9c1896068366@nixpkgs.nixlore.dev>
 In-Reply-To: <597089@nixpkgs.nixlore.dev>
 References: <597089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089/commits/cf5cb27d3c8a5e326c6243ba6166cccd868102fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089/commits/9c1896068366fd5098df9db3798b2793e5bff390
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fancy-cat/package.nix | 4 ++--
+ pkgs/by-name/gi/git-absorb/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fancy-cat/package.nix b/pkgs/by-name/fa/fancy-cat/package.nix
-index 104774161b6a..ec2a4e5c8ec4 100644
---- a/pkgs/by-name/fa/fancy-cat/package.nix
-+++ b/pkgs/by-name/fa/fancy-cat/package.nix
-@@ -7,7 +7,7 @@
-   jbig2dec,
-   lib,
-   libjpeg,
+diff --git a/pkgs/by-name/gi/git-absorb/package.nix b/pkgs/by-name/gi/git-absorb/package.nix
+index b61532a43bd2..571c7f35ac36 100644
+--- a/pkgs/by-name/gi/git-absorb/package.nix
++++ b/pkgs/by-name/gi/git-absorb/package.nix
+@@ -9,7 +9,7 @@
+   which,
+   pkg-config,
+   libgit2,
 -  libz,
 +  zlib,
-   mujs,
-   mupdf,
-   openjpeg,
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     openjpeg
-     gumbo
-     mujs
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [
+     libgit2
 -    libz
 +    zlib
    ];
  
-   dontSetZigDefaultFlags = true;
+   postInstall = ''
