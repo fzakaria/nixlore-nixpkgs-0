@@ -1,27 +1,15 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-duo: 10.4.0 -> 10.5.0
-Date: Thu, 03 Dec 2026 17:08:27 +0000
-Message-ID: <595302.c7386025994@nixpkgs.nixlore.dev>
-In-Reply-To: <595302@nixpkgs.nixlore.dev>
-References: <595302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ztags: 1.0.1-unstable-2026-04-23 -> 1.0.3
+Date: Thu, 03 Dec 2026 17:21:47 +0000
+Message-ID: <595363.c7386386900@nixpkgs.nixlore.dev>
+In-Reply-To: <595363@nixpkgs.nixlore.dev>
+References: <595363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595302#issuecomment-7386025994
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595363#issuecomment-7386386900
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595302`
-Commit: `63af44f97a994dc5ef615fa6c4e178eb7bae762a`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- gitlab-duo
+hmm, this is not the first instance. Please setup `Assisted-by`
