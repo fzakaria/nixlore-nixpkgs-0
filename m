@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_110{,-bin}: 1.10.12 -> 1.10.14
-Date: Mon, 30 Nov 2026 11:55:07 +0000
-Message-ID: <582143.merged.1796039707@nixpkgs.nixlore.dev>
-In-Reply-To: <582143@nixpkgs.nixlore.dev>
-References: <582143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelf: 0.15.2 -> 0.19.3
+Date: Thu, 03 Dec 2026 23:33:32 +0000
+Message-ID: <582116.c7395706452@nixpkgs.nixlore.dev>
+In-Reply-To: <582116@nixpkgs.nixlore.dev>
+References: <582116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582143
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582116#issuecomment-7395706452
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9362ea8af3bea8d034f095a1039a63462147caf.
+Is there anything blocking this from being merged? 
+0.19.3 fixed a bunch of annoying issues, so it would be nice to see it in unstable sooner
