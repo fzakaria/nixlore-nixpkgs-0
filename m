@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jalali-core: 1.0.0 -> 1.0.1
-Date: Thu, 03 Dec 2026 10:43:26 +0000
-Message-ID: <597021.patch.48d4c8eb8b05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.jalali-core: migrate to finalAttrs
+Date: Thu, 03 Dec 2026 10:43:27 +0000
+Message-ID: <597021.patch.539d9db2f1a7@nixpkgs.nixlore.dev>
 In-Reply-To: <597021@nixpkgs.nixlore.dev>
 References: <597021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597021/commits/48d4c8eb8b057390456d6cf3e6517d630b353e21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597021/commits/539d9db2f1a7860247ff449751011be32d1c6f26
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jalali-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jalali-core/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jalali-core/default.nix b/pkgs/development/python-modules/jalali-core/default.nix
-index f2b95dc93843..5c2afe781839 100644
+index 5c2afe781839..fdd9d00dfcb6 100644
 --- a/pkgs/development/python-modules/jalali-core/default.nix
 +++ b/pkgs/development/python-modules/jalali-core/default.nix
-@@ -7,13 +7,13 @@
+@@ -5,14 +5,14 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "jalali-core";
--  version = "1.0.0";
-+  version = "1.0.1";
+   version = "1.0.1";
    pyproject = true;
  
    src = fetchPypi {
      pname = "jalali_core";
-     inherit version;
--    hash = "sha256-9Ch8cMYwMj3PCjqybfkFuk1FHiMKwfZbO7L3d5eJSis=";
-+    hash = "sha256-mA6NlIXhiPXUOWxYbotvgekmr2/u8jJa9C8+BynEa+M=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-mA6NlIXhiPXUOWxYbotvgekmr2/u8jJa9C8+BynEa+M=";
    };
  
-   build-system = [ setuptools ];
+@@ -29,4 +29,4 @@ buildPythonPackage rec {
+     license = lib.licenses.lgpl2Only;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
