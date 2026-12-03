@@ -1,52 +1,33 @@
-From: "Ericky14" <Ericky14@users.noreply.github.com>
+From: "Ericky Dos Santos" <ericky_k_y@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/common-config: enable LEDS_BRIGHTNESS_HW_CHANGED
-Date: Thu, 03 Dec 2026 15:55:29 +0000
-Message-ID: <597095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/common-config: enable LEDS_BRIGHTNESS_HW_CHANGED
+Date: Thu, 03 Dec 2026 15:55:30 +0000
+Message-ID: <597095.patch.2083978a17ef@nixpkgs.nixlore.dev>
+In-Reply-To: <597095@nixpkgs.nixlore.dev>
+References: <597095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597095/commits/2083978a17ef2de7ddcff7c9593d5a0df44d1b7f
 X-GitHub-Login: Ericky14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Laptops with firmware-handled keyboard backlight keys never report the change to userspace without this
-Arch and Fedora enable it
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597095
-base-commit: 1a106abc89ae7b51f2279b6cd542ed9bad58c1f9
+ pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 28234dc605b5..78e819501280 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1299,6 +1299,9 @@ let
+ 
+         KEYBOARD_APPLESPI = lib.mkIf stdenv.hostPlatform.isx86 module;
+ 
++        # Expose brightness_hw_changed for LEDs changed by firmware, e.g. keyboard backlight hotkeys
++        LEDS_BRIGHTNESS_HW_CHANGED = yes;
++
+         KEXEC_FILE = option yes;
+         KEXEC_JUMP = option yes;
+         KEXEC_HANDOVER = whenAtLeast "6.16" (option yes);
