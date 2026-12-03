@@ -1,27 +1,46 @@
-From: "vlasp" <vlasp@users.noreply.github.com>
+From: "Uneeb Sajjad" <usajjad5@utexas.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin-ffmpeg: backport display matrix preservation fix
-Date: Thu, 03 Dec 2026 14:02:05 +0000
-Message-ID: <597067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-ffmpeg: backport display matrix preservation fix
+Date: Thu, 03 Dec 2026 14:02:06 +0000
+Message-ID: <597067.patch.4da152eb9244@nixpkgs.nixlore.dev>
+In-Reply-To: <597067@nixpkgs.nixlore.dev>
+References: <597067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597067/commits/4da152eb9244d71f909ce7e62f7c4fc692f27a2d
 X-GitHub-Login: vlasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jellyfin-ffmpeg 8.x drops the display matrix (rotation metadata) when decoding with `-noautorotate`, so rotated phone videos come out sideways. This affects Immich's hardware-decode transcoding for VA-API and QSV (immich-app/immich#33049, jellyfin/jellyfin-ffmpeg#805). Upstream fixed it in jellyfin/jellyfin-ffmpeg#806 (backporting FFmpeg commits 631ac6d and 79d5bd6), but it isn't in a release yet. This applies that patch until the next version bump.
-
-**Tested** on x86_64-linux (Intel UHD 630, VA-API) with an iPhone video stored at 1232×656 with −90° rotation, using `-hwaccel vaapi -noautorotate … scale_vaapi … h264_vaapi`:
-- before: output 1352×720 with **no** rotation, so it plays sideways
-- after: output 1352×720 with **−90°** rotation, so it plays upright
-
-Backport to release-26.11 requested, since Immich users on 26.11 are affected.
-
-## Things done
-- Built on platform: x86_64-linux (against nixos-26.11; this package is identical on master)
-- Tested the patched ffmpeg with Immich's VA-API hardware-decode command line (above)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597067
-base-commit: 60b0e9b47256a75be59276a980d97f222abafe73
+ pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+index 68868dbdedaa..fd09a7288ff4 100644
+--- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
++++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+@@ -1,6 +1,7 @@
+ {
+   ffmpeg_8-full,
+   fetchFromGitHub,
++  fetchurl,
+   lib,
+ }:
+ 
+@@ -30,6 +31,15 @@ in
+   (old: {
+     pname = "jellyfin-ffmpeg";
+ 
++    patches = (old.patches or [ ]) ++ [
++      # Backport jellyfin/jellyfin-ffmpeg#806 (merged, not yet released): keep the display matrix
++      # (rotation) through the filter graph with -noautorotate. Remove on the next version bump.
++      (fetchurl {
++        url = "https://github.com/jellyfin/jellyfin-ffmpeg/raw/64bf9db0fcc51454f129eb6f8d817ad43f476695/debian/patches/0107-backport-fixes-to-preserve-display-matrix-in-filter-graph.patch";
++        hash = "sha256-NbCjHoLk2r39+Gg/z3xQoqrsKaCpe8Wpc60kuDIR/1g=";
++      })
++    ];
++
+     configureFlags = old.configureFlags ++ [
+       "--extra-version=Jellyfin"
+     ];
