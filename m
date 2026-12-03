@@ -1,108 +1,53 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.pyicloud: 2026.10.1 -> 2026.11.2
-Date: Thu, 03 Dec 2026 01:25:27 +0000
-Message-ID: <596878.patch.eda49046ba32@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.hueble: use finalAttrs
+Date: Thu, 03 Dec 2026 01:25:28 +0000
+Message-ID: <596878.patch.b462b5a1346e@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/eda49046ba32159a9eaedbc0b36cad59e6661fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/b462b5a1346e9f15ba041acabe17aa1cc8a63d82
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timlaing/pyicloud/compare/2026.10.1...2026.11.2
-
-Changelog: https://github.com/timlaing/pyicloud/releases/tag/2026.11.2
 ---
- .../python-modules/pyicloud/default.nix       | 34 +++++++++++++++----
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/hueble/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
-index 9541c55e4e4d..3d6e8ad3072c 100644
---- a/pkgs/development/python-modules/pyicloud/default.nix
-+++ b/pkgs/development/python-modules/pyicloud/default.nix
-@@ -8,10 +8,11 @@
-   fido2,
-   keyring,
-   keyrings-alt,
-+  mcp,
-   protobuf,
-   pydantic,
-+  pytest-asyncio,
-   pytest-socket,
--  pytest-timeout,
-   pytestCheckHook,
-   pythonAtLeast,
-   requests,
-@@ -23,20 +24,26 @@
-   typer,
-   typing-extensions,
-   tzlocal,
-+  urllib3,
+diff --git a/pkgs/development/python-modules/hueble/default.nix b/pkgs/development/python-modules/hueble/default.nix
+index a9c19516c38b..e01fc52bb07d 100644
+--- a/pkgs/development/python-modules/hueble/default.nix
++++ b/pkgs/development/python-modules/hueble/default.nix
+@@ -12,7 +12,7 @@
+   stdenv,
  }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "pyicloud";
--  version = "2026.10.1";
-+  version = "2026.11.2";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "hueble";
+   version = "2.4.1";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "timlaing";
-     repo = "pyicloud";
-     tag = finalAttrs.version;
--    hash = "sha256-Bzv7wSCeB8h+V1TJMFjT3r972PghR5MNupoqf2rWPG4=";
-+    hash = "sha256-zAyitxluJcpumGPNhpnFoMpkJet+yfq+609WboKMKF4=";
+     owner = "flip-dots";
+     repo = "HueBLE";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-+d81XiZ5Ue8XO/SuztD6GMx3WHsCbOfr2XPfDsdY5Ss=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail ', "--timeout=2"' ""
-+  '';
-+
-   build-system = [
-     setuptools
-     setuptools-scm
-@@ -57,22 +64,37 @@ buildPythonPackage (finalAttrs: {
-     tzlocal
+@@ -43,10 +43,10 @@ buildPythonPackage rec {
    ];
  
--  pythonRelaxDeps = [ "tzlocal" ];
-+  pythonRelaxDeps = [
-+    "pydantic"
-+    "tzlocal"
-+  ];
- 
-   optional-dependencies = {
-+    all = lib.concatAttrValues (lib.removeAttrs finalAttrs.passthru.optional-dependencies [ "all" ]);
-     cli = [
-       click
-       rich
-       typer
-     ];
-+    mcp = [
-+      mcp
-+      urllib3
-+    ];
+   meta = {
+-    changelog = "https://github.com/flip-dots/HueBLE/blob/${src.tag}/CHANGELOG.rst";
++    changelog = "https://github.com/flip-dots/HueBLE/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     description = "Python module for controlling Bluetooth Philips Hue lights";
+     homepage = "https://github.com/flip-dots/HueBLE";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.dotlambda ];
    };
- 
-   nativeCheckInputs = [
-+    pytest-asyncio
-     pytest-socket
--    pytest-timeout
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+  ++ finalAttrs.passthru.optional-dependencies.all;
-+
-+  disabledTestPaths = [
-+    # requires directory owned by root
-+    #     pyicloud.services.mail.exceptions.UnsafeSyncStorage: Mail state requires trusted parent directories
-+    "tests/test_mail_sync_cli.py"
-+    "tests/test_mail_sync_storage.py"
-+  ];
- 
-   pythonImportsCheck = [ "pyicloud" ];
- 
+-}
++})
