@@ -1,73 +1,51 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pika: 1.3.2 -> 1.5.1
-Date: Thu, 03 Dec 2026 22:07:45 +0000
-Message-ID: <597203.c7393780178@nixpkgs.nixlore.dev>
-In-Reply-To: <597203@nixpkgs.nixlore.dev>
-References: <597203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.rubicon-objc: 0.5.3 -> 0.6.0
+Date: Thu, 03 Dec 2026 22:08:25 +0000
+Message-ID: <597229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597203#issuecomment-7393780178
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597229
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Assisted-by: Claude Code (claude-opus-5-5)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review`
-Commit: `1febdfaf37a053c028d22076dd2109c9ab4a9c1c`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- fittrackee
-
-  ✅ 37 packages built:
-
-- errands
-- calendar-cli
-- canaille
-- etesync-dav
-- open-web-calendar
-- plann
-- gtg
-- clockenstein
-- python313Packages.dramatiq
-- python313Packages.dramatiq-abort
-- python313Packages.fedora-messaging
-- python313Packages.periodiq
-- python313Packages.pika
-- python313Packages.pika-pool
-- python313Packages.radicale-infcloud
-- python313Packages.dramatiq-eager-broker
-- python313Packages.flask-dramatiq
-- python314Packages.caldav
-- python314Packages.dramatiq
-- python314Packages.dramatiq-abort
-- python314Packages.dramatiq-eager-broker
-- python314Packages.fedora-messaging
-- python314Packages.flask-dramatiq
-- python314Packages.periodiq
-- python314Packages.pika
-- python314Packages.pika-pool
-- python314Packages.radicale-infcloud
-- python313Packages.weblate-schemas
-- python314Packages.weblate-schemas
-- radicale
-- python313Packages.caldav
-- tests.home-assistant-components.caldav
-- authentik
-- python314Packages.swh-scheduler
-- swh
-- python313Packages.swh-scheduler
-- weblate
-
-`fittrackee` did not fail on pika: all 3846 of its tests passed, and the build failed afterwards when `pg_ctl` timed out stopping the test PostgreSQL server (`pg_ctl: server does not shut down`) while the machine was busy with parallel builds. It reaches pika only through `dramatiq` and uses dramatiq's Redis broker. I did not rebuild it on its own.
-
-The review ran on the bump commit; the later `add updateScript` commit does not change any build output.
-
-Assisted by Claude Code (Claude Opus 5.5).
+GitHub: https://github.com/NixOS/nixpkgs/pull/597229
+base-commit: d38b6bb954de65055ceb4b89b4b5c2e6ab8314bd
