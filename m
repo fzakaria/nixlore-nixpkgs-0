@@ -1,12 +1,12 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] openafs: Avoid `with`
-Date: Thu, 03 Dec 2026 21:05:35 +0000
-Message-ID: <597211.patch.e759739b2f6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] openafs: Add passthru.tests
+Date: Thu, 03 Dec 2026 21:05:36 +0000
+Message-ID: <597211.patch.ee8baa6a7a83@nixpkgs.nixlore.dev>
 In-Reply-To: <597211@nixpkgs.nixlore.dev>
 References: <597211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597211/commits/e759739b2f6d06f49c0596230cec982b5d136bbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597211/commits/ee8baa6a7a83412e33e2987bcc0c417e3adb4a29
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- pkgs/by-name/op/openafs/module.nix  | 6 +++---
- pkgs/by-name/op/openafs/package.nix | 5 +++--
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/op/openafs/module.nix  | 3 +++
+ pkgs/by-name/op/openafs/package.nix | 3 +++
+ 2 files changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/op/openafs/module.nix b/pkgs/by-name/op/openafs/module.nix
-index b64d4688c274..3b761791c7f4 100644
+index 3b761791c7f4..8a7bd25d22a7 100644
 --- a/pkgs/by-name/op/openafs/module.nix
 +++ b/pkgs/by-name/op/openafs/module.nix
-@@ -67,9 +67,9 @@ stdenv.mkDerivation {
-     homepage = "https://www.openafs.org";
-     license = lib.licenses.ipl10;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [
--      andersk
--      spacefrogg
-+    maintainers = [
-+      lib.maintainers.andersk
-+      lib.maintainers.spacefrogg
-     ];
-   };
- }
-diff --git a/pkgs/by-name/op/openafs/package.nix b/pkgs/by-name/op/openafs/package.nix
-index 76f915356a7c..d056fd12e559 100644
---- a/pkgs/by-name/op/openafs/package.nix
-+++ b/pkgs/by-name/op/openafs/package.nix
-@@ -24,8 +24,9 @@
-   tsm-client, # Tivoli Storage Manager Backup Client from IBM
+@@ -11,6 +11,7 @@
+   perl,
+   libtool_2,
+   libkrb5,
++  nixosTests,
  }:
  
--with (import ./srcs.nix { inherit fetchurl; });
--
-+let
-+  inherit (import ./srcs.nix { inherit fetchurl; }) version srcs;
-+in
- stdenv.mkDerivation {
-   pname = "openafs";
-   inherit version;
+ let
+@@ -62,6 +63,8 @@ stdenv.mkDerivation {
+     xz -f ${modDestDir}/libafs.ko
+   '';
+ 
++  passthru.tests = { inherit (nixosTests) openafs; };
++
+   meta = {
+     description = "Open AFS client kernel module";
+     homepage = "https://www.openafs.org";
+diff --git a/pkgs/by-name/op/openafs/package.nix b/pkgs/by-name/op/openafs/package.nix
+index d056fd12e559..9280dd17cfce 100644
+--- a/pkgs/by-name/op/openafs/package.nix
++++ b/pkgs/by-name/op/openafs/package.nix
+@@ -15,6 +15,7 @@
+   docbook_xsl,
+   docbook_xml_dtd_43,
+   libtool_2,
++  nixosTests,
+   withDevdoc ? false,
+   doxygen,
+   dblatex, # Extra developer documentation
+@@ -134,6 +135,8 @@ stdenv.mkDerivation {
+ 
+   passthru.cellservdb = callPackage ./cellservdb.nix { };
+ 
++  passthru.tests = { inherit (nixosTests) openafs; };
++
+   meta = {
+     outputsToInstall = [
+       "out"
