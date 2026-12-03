@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.llama-cpp-python: 0.3.37 -> 0.3.38
-Date: Thu, 03 Dec 2026 02:36:01 +0000
-Message-ID: <596891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.llama-cpp-python: 0.3.37 -> 0.3.38
+Date: Thu, 03 Dec 2026 02:36:02 +0000
+Message-ID: <596891.patch.9336208711e4@nixpkgs.nixlore.dev>
+In-Reply-To: <596891@nixpkgs.nixlore.dev>
+References: <596891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596891/commits/9336208711e48a33813689e6ab4c400bdd591c33
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596426.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f703b80aafcd8a228270be99e0006dffe8cb3d59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596891
-base-commit: 91d3071c1cd86a71c6bb6bbaf805731dcb00a95e
+ pkgs/development/python-modules/llama-cpp-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+index f9acaba16d0c..2a7cebc568c8 100644
+--- a/pkgs/development/python-modules/llama-cpp-python/default.nix
++++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
+@@ -36,14 +36,14 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "llama-cpp-python";
+-  version = "0.3.37";
++  version = "0.3.38";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "abetlen";
+     repo = "llama-cpp-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bc86MT/5fwpX/sSVyZ0oA0SMDEikvTCgacnj0Bm+UAE=";
++    hash = "sha256-XjJ+loqUxYi+v+TSKVA9s98wF8wiNWbJmGodzVMgLCo=";
+     fetchSubmodules = true;
+   };
+ 
