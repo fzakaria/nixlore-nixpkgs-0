@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.iamdata: 0.1.202612021 -> 0.1.202612031
-Date: Thu, 03 Dec 2026 07:51:24 +0000
-Message-ID: <596946.patch.fc552a64a1f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.tencentcloud-sdk-python: 3.1.219 -> 3.1.220
+Date: Thu, 03 Dec 2026 07:51:25 +0000
+Message-ID: <596946.patch.38b7dbc45961@nixpkgs.nixlore.dev>
 In-Reply-To: <596946@nixpkgs.nixlore.dev>
 References: <596946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596946/commits/fc552a64a1f43c14f64003c4a8d7706efc6d9bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596946/commits/38b7dbc459617743b012aa0bd3da2df6f5f1bde3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612021...v0.1.202612031
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.219...3.1.220
 
-Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612031
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.220/CHANGELOG.md
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 05a75d75110f..959bb8fff299 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+index dcf7fe8e4fef..e8166e934f51 100644
+--- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
++++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202612021";
-+  version = "0.1.202612031";
+   pname = "tencentcloud-sdk-python";
+-  version = "3.1.219";
++  version = "3.1.220";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "act-security-labs";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WjzGGtUkLfz9jjmfIZs7mcy37re/JGRv+qP6ZphkjTw=";
-+    hash = "sha256-bHqXrwj0uMXJT2/TFS/GM/vKaYETuHhyiorlRbXKQGE=";
+     owner = "TencentCloud";
+     repo = "tencentcloud-sdk-python";
+     tag = finalAttrs.version;
+-    hash = "sha256-nq0eiQ1acv8JY1tHyHsgRxn1rgp4S1eYuvi2VNCKLw4=";
++    hash = "sha256-jcu52uB0QhRZ3BYmaFz95FOIAqaXsmUiNjO32jrtY9o=";
    };
  
-   __darwinAllowLocalNetworking = true;
+   build-system = [ setuptools ];
