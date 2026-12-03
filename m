@@ -1,15 +1,17 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mihomosh: init at 2.3.2
-Date: Thu, 03 Dec 2026 04:50:32 +0000
-Message-ID: <596909.c7368099948@nixpkgs.nixlore.dev>
-In-Reply-To: <596909@nixpkgs.nixlore.dev>
-References: <596909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.20.2 -> 2.20.3
+Date: Thu, 03 Dec 2026 04:51:06 +0000
+Message-ID: <596910.r6163879109@nixpkgs.nixlore.dev>
+In-Reply-To: <596910@nixpkgs.nixlore.dev>
+References: <596910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596909#issuecomment-7368099948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596910#pullrequestreview-6163879109
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-k fixed that
+Approved.
+
+Reviewed-by: NikoPit <NikoPit@users.noreply.github.com>
