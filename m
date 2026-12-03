@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] komikku: 51.4.0 -> 51.5.0
-Date: Thu, 03 Dec 2026 23:20:39 +0000
-Message-ID: <597202.c7395421488@nixpkgs.nixlore.dev>
-In-Reply-To: <597202@nixpkgs.nixlore.dev>
-References: <597202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] komikku: 51.4.0 -> 51.5.0
+Date: Thu, 03 Dec 2026 23:20:41 +0000
+Message-ID: <597204.c7395422203@nixpkgs.nixlore.dev>
+In-Reply-To: <597204@nixpkgs.nixlore.dev>
+References: <597204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597202#issuecomment-7395421488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597204#issuecomment-7395422203
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Gliczy is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: Gliczy is a maintainer of all touched packages on the release-26.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
