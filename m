@@ -1,66 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.plexwebsocket: 0.0.14 -> 0.1.0
-Date: Thu, 03 Dec 2026 01:25:18 +0000
-Message-ID: <596878.patch.0b08a981b1b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.epaper-dithering: 6.1.1 -> 7.1.0
+Date: Thu, 03 Dec 2026 01:25:19 +0000
+Message-ID: <596878.patch.27e4489170cb@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/0b08a981b1b70206de7520c6dc5af59e4d9f3832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/27e4489170cb5064a89bd2e0b3851691c014d33e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jjlawren/python-plexwebsocket/compare/v0.0.14...v0.1.0
+Diff: https://github.com/OpenDisplay/epaper-dithering/compare/epaper-dithering-v6.1.1...epaper-dithering-v7.1.0
 
-Changelog: https://github.com/jjlawren/python-plexwebsocket/releases/tag/v0.1.0
+Changelog: https://github.com/OpenDisplay/epaper-dithering/releases/tag/epaper-dithering-v7.1.0
 ---
- .../python-modules/plexwebsocket/default.nix  | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ .../development/python-modules/epaper-dithering/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plexwebsocket/default.nix b/pkgs/development/python-modules/plexwebsocket/default.nix
-index 5bed5b7d3eb0..5610686524ef 100644
---- a/pkgs/development/python-modules/plexwebsocket/default.nix
-+++ b/pkgs/development/python-modules/plexwebsocket/default.nix
-@@ -3,24 +3,34 @@
-   aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pytestCheckHook,
-+  uv-build,
- }:
+diff --git a/pkgs/development/python-modules/epaper-dithering/default.nix b/pkgs/development/python-modules/epaper-dithering/default.nix
+index abf3209b79c8..a7d228a778d7 100644
+--- a/pkgs/development/python-modules/epaper-dithering/default.nix
++++ b/pkgs/development/python-modules/epaper-dithering/default.nix
+@@ -10,14 +10,14 @@
  
- buildPythonPackage rec {
-   pname = "plexwebsocket";
--  version = "0.0.14";
--  format = "setuptools";
-+  version = "0.1.0";
-+  pyproject = true;
+ buildPythonPackage (finalAttrs: {
+   pname = "epaper-dithering";
+-  version = "6.1.1";
++  version = "7.1.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jjlawren";
-     repo = "python-plexwebsocket";
-     tag = "v${version}";
--    hash = "sha256-gT9RWpaR33ROs6ttjH2joNPi99Ng94Tp/R9eZY1eGZk=";
-+    hash = "sha256-ni42nrJgGBRCKVxBOn0T85UNiube5kdNP3kQtjpHADE=";
+     owner = "OpenDisplay";
+     repo = "epaper-dithering";
+     tag = "epaper-dithering-v${finalAttrs.version}";
+-    hash = "sha256-rKf8sM9F0qk2sw7HHyUo0A68ttIBlXeXNThts4BFSRo=";
++    hash = "sha256-rjrwTHST7tNHjED3QDSWwMKJ+RKBse30cMkXPclbTSA=";
    };
  
--  propagatedBuildInputs = [ aiohttp ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.9,<0.14' uv_build
-+  '';
+   sourceRoot = "${finalAttrs.src.name}/packages/python";
+@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-KjG9DDx3zngJKkTvfGfeAdSQ6unEBfvy3xdc/Xg2mFs=";
++    hash = "sha256-OOAs29RbCTCP4SD3SH6ymy6XtnyCZxLQVEU3vTunS04=";
+   };
  
--  # Package does not include tests
--  doCheck = false;
-+  build-system = [ uv-build ];
-+
-+  dependencies = [ aiohttp ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "plexwebsocket" ];
- 
+   nativeBuildInputs = [
