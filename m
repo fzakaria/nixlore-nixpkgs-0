@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] qr-backup: use graphicsmagick-imagemagick-compat, drop reference to pkgs
-Date: Thu, 03 Dec 2026 06:57:13 +0000
-Message-ID: <593832.merged.1796281033@nixpkgs.nixlore.dev>
-In-Reply-To: <593832@nixpkgs.nixlore.dev>
-References: <593832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] substitute: enable strictDeps, structuredAttrs, remove deprecated code
+Date: Thu, 03 Dec 2026 15:47:27 +0000
+Message-ID: <593818.c7383737351@nixpkgs.nixlore.dev>
+In-Reply-To: <593818@nixpkgs.nixlore.dev>
+References: <593818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593832
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#issuecomment-7383737351
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as fbe73d705cb3d6daecba92393baddfa51e833870.
+Only two call sites remain in nixpkgs: `binutils-unwrapped_2_38` (~which hopefully [can be removed soon altogether](https://github.com/NixOS/nixpkgs/pull/576066#issuecomment-7309324852)~ https://github.com/NixOS/nixpkgs/pull/598638), and `nixos/modules/system/boot/systemd/coredump.nix`, which does not allow for the form `@...@` in its current state.
