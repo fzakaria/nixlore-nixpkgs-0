@@ -1,19 +1,24 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {calyx,riseup}-vpn: fix src hash mismatch
-Date: Thu, 03 Dec 2026 16:07:20 +0000
-Message-ID: <597083.r6173545590@nixpkgs.nixlore.dev>
-In-Reply-To: <597083@nixpkgs.nixlore.dev>
-References: <597083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] gelly: 1.14.0 -> 2.1.0
+Date: Thu, 03 Dec 2026 16:08:34 +0000
+Message-ID: <597100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597083#pullrequestreview-6173545590
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #575880.
 
-LGTM, thanks!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597100
+base-commit: c819d600fd966969a4e3d5d6541737cfdbd7831a
