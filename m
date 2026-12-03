@@ -1,51 +1,52 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] vencord: change to pnpm 12; vencord: 1.15.16 -> 1.15.20
-Date: Thu, 03 Dec 2026 17:28:15 +0000
-Message-ID: <597126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vencord: change to pnpm 12
+Date: Thu, 03 Dec 2026 17:28:16 +0000
+Message-ID: <597126.patch.468cd7d4c745@nixpkgs.nixlore.dev>
+In-Reply-To: <597126@nixpkgs.nixlore.dev>
+References: <597126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597126/commits/468cd7d4c745e8de1a43a826e4b1c747ef03ac43
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/585658, https://github.com/NixOS/nixpkgs/pull/585973 and https://github.com/NixOS/nixpkgs/pull/594260.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit cdc81bd370f9a27c692aa12d52f94bbea3264623)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597126
-base-commit: 67c5f057399c36dbca6ecea38e67e8a680c3397a
+ pkgs/by-name/ve/vencord/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index e8e8702928ca..896e36aebae8 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -6,7 +6,7 @@
+   lib,
+   nix-update,
+   nodejs,
+-  pnpm_11,
++  pnpm_12,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   stdenv,
+@@ -18,7 +18,7 @@
+   buildWebExtension ? false,
+ }:
+ let
+-  pnpm = pnpm_11;
++  pnpm = pnpm_12;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+@@ -37,8 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       ;
+     inherit pnpm;
+-    fetcherVersion = 4;
+-    hash = "sha256-HS8uZNepvDefjrsG3buVLFCVv7sHvazcwdpcT3EQ/78=";
++    fetcherVersion = 5;
++    hash = "sha256-A+Lzd7LSCkC7Ia7uvxcXG1NsfjlXWIi8FqQ+DeCZafU=";
+   };
+ 
+   nativeBuildInputs = [
