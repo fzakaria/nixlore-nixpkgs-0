@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.angr
-Date: Thu, 03 Dec 2026 09:36:03 +0000
-Message-ID: <596060.closed.1796290563@nixpkgs.nixlore.dev>
-In-Reply-To: <596060@nixpkgs.nixlore.dev>
-References: <596060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdk-ciel: add checks
+Date: Thu, 03 Dec 2026 13:02:31 +0000
+Message-ID: <596102.c7379224981@nixpkgs.nixlore.dev>
+In-Reply-To: <596102@nixpkgs.nixlore.dev>
+References: <596102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596060
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596102#issuecomment-7379224981
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#592082 is now merged. Unfortunately a plain rebase isn't enough, because GitHub merges without a conflict but pythonRelaxDeps would then be defined twice. Please drop the line.
