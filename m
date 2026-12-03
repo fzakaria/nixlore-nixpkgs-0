@@ -1,41 +1,27 @@
-From: "EvilBoi123" <EvilBoi123@users.noreply.github.com>
+From: "vlasp" <vlasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: fix msp430 to use -Os instead of -O2 during cross compilation
-Date: Thu, 03 Dec 2026 10:42:02 +0000
-Message-ID: <597015.c7375632756@nixpkgs.nixlore.dev>
-In-Reply-To: <597015@nixpkgs.nixlore.dev>
-References: <597015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin-ffmpeg: backport display matrix preservation fix
+Date: Thu, 03 Dec 2026 14:02:05 +0000
+Message-ID: <597067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597015#issuecomment-7375632756
-X-GitHub-Login: EvilBoi123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597067
+X-GitHub-Login: vlasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs on msp430 alone:
-```
-nix-repl> pkgsCross.msp430.stdenv.cc.cc.EXTRA_FLAGS_FOR_TARGET
-"-Os -idirafter /nix/store/k721py5l3rc7aqgwan759rypp666z827-msp430-newlib-4.6.0.20260123/msp430-elf/include -B/nix/store/k721py5l3rc7aqgwan759rypp666z827-msp430-newlib-4.6.0.20260123/msp430-elf/lib"
-```
-nixpkgs on other architecture:
-```
-nix-repl> pkgsCross.aarch64-multiplatform.stdenv.cc.cc.EXTRA_FLAGS_FOR_TARGET
-"-O2 -idirafter /nix/store/7sggxn9f5fd9dc65inkfdx6i141bjayp-glibc-aarch64-unknown-linux-gnu-2.44-57-dev/include -B/nix/store/5rmxdm6q3hnhafqijkzwpkwji117x0id-glibc-aarch64-unknown-linux-gnu-2.44-57/lib"
-```
-test C files for msp430:
-```
-cancel@nixos ~> cat msp430.c
-#include <stdio.h>
-#include <string.h>
+jellyfin-ffmpeg 8.x drops the display matrix (rotation metadata) when decoding with `-noautorotate`, so rotated phone videos come out sideways. This affects Immich's hardware-decode transcoding for VA-API and QSV (immich-app/immich#33049, jellyfin/jellyfin-ffmpeg#805). Upstream fixed it in jellyfin/jellyfin-ffmpeg#806 (backporting FFmpeg commits 631ac6d and 79d5bd6), but it isn't in a release yet. This applies that patch until the next version bump.
 
-int main(void) {
-    char buf[32];
-    strcpy(buf, "hello msp430");
-    printf("%s\n", buf);
-    return 0;
-}
-cancel@nixos ~> result/bin/msp430-elf-gcc -msim msp430.c -o blink.elf
-/nix/store/a2656b98pd0ramgz6vgjsi6h719gq511-msp430-elf-binutils-2.46/bin/msp430-elf-ld.bfd: warning: blink.elf has a LOAD segment with RWX permissions
-cancel@nixos ~> file blink.elf
-blink.elf: ELF 32-bit LSB executable, TI msp430, version 1 (embedded), statically linked, with debug_info, not stripped
-```
+**Tested** on x86_64-linux (Intel UHD 630, VA-API) with an iPhone video stored at 1232×656 with −90° rotation, using `-hwaccel vaapi -noautorotate … scale_vaapi … h264_vaapi`:
+- before: output 1352×720 with **no** rotation, so it plays sideways
+- after: output 1352×720 with **−90°** rotation, so it plays upright
+
+Backport to release-26.11 requested, since Immich users on 26.11 are affected.
+
+## Things done
+- Built on platform: x86_64-linux (against nixos-26.11; this package is identical on master)
+- Tested the patched ffmpeg with Immich's VA-API hardware-decode command line (above)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597067
+base-commit: 60b0e9b47256a75be59276a980d97f222abafe73
