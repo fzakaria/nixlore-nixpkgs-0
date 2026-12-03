@@ -1,43 +1,53 @@
-From: "K900" <me@0upti.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs_2_4: 2.4.4 -> 2.4.5
-Date: Thu, 03 Dec 2026 21:42:51 +0000
-Message-ID: <597221.patch.d35c46353b75@nixpkgs.nixlore.dev>
-In-Reply-To: <597221@nixpkgs.nixlore.dev>
-References: <597221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.flightradar24: 2.7.0 -> 2.8.0
+Date: Thu, 03 Dec 2026 21:43:51 +0000
+Message-ID: <597222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597221/commits/d35c46353b75fc8cbf242ac8b0b539433749c572
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597222
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally.
----
- pkgs/os-specific/linux/zfs/2_4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/AlexandrErohin/home-assistant-flightradar24/compare/v2.7.0...v2.8.0
 
-diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
-index b3f4ea1291a5..65dcd62ce85c 100644
---- a/pkgs/os-specific/linux/zfs/2_4.nix
-+++ b/pkgs/os-specific/linux/zfs/2_4.nix
-@@ -12,10 +12,10 @@ callPackage ./generic.nix args {
-   kernelModuleAttribute = "zfs_2_4";
- 
-   kernelMinSupportedMajorMinor = "4.18";
--  kernelMaxSupportedMajorMinor = "7.2";
-+  kernelMaxSupportedMajorMinor = "7.3";
- 
-   # this package should point to the latest release.
--  version = "2.4.4";
-+  version = "2.4.5";
- 
-   # if adding a patch here, check if it also needs to be applied to zfs_unstable
-   extraPatches = [ ];
-@@ -32,5 +32,5 @@ callPackage ./generic.nix args {
-     amarshall
-   ];
- 
--  hash = "sha256-ZgfHTPsNoeDq6GKP4Xiti7Keis3vIZLDaTGQjgCItIc=";
-+  hash = "sha256-rKMz08ypffHFvbgcCWW8SYW+xotu65tZ6g1fai4XFu0=";
- }
+Changelog: https://github.com/AlexandrErohin/home-assistant-flightradar24/releases/tag/v2.8.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597222
+base-commit: 68f2c7ff38faed89774608616675693858dfa50b
