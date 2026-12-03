@@ -1,18 +1,22 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "fractuscontext" <fractuscontext@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex-dlls: init at 2612
-Date: Thu, 03 Dec 2026 15:45:07 +0000
-Message-ID: <596488.c7383672205@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 23:51:34 +0000
+Message-ID: <596488.c7396079303@nixpkgs.nixlore.dev>
 In-Reply-To: <596488@nixpkgs.nixlore.dev>
 References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7383672205
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7396079303
+X-GitHub-Login: fractuscontext
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203154507.z8I06z4kjTTzmJjlCbSuvQAWIaurl9u1nEPhYCZtN7U@z>
+Message-ID: <20261203235134.clhCSB1C3IX8Qai2JJUwypKHfA9R8LRNpnk8L3sowyo@z>
 
-> I wanted to give a quick update on my review. I’ve gone down a rabbit hole of adding ARM64EC as a cross-compilation target to Nixpkgs. I should be opening a PR for that later today.
 
-Feel free to ping me to review.
+> With ARM64EC as a cross-compilation target, the runtimes stuff can be dropped because we can build a sysroot out of the target’s stdenv. Most of the `postPatch` can be dropped as well because everything is laid out or configured the way Clang expects it to be. I’ve also confirmed it allows building on aarch64-linux.
+
+
+> My hope is that this might also let us use LLVM from Nixpkgs to build Wine instead of relying on llvm-mingw’s binaries.
+
+Nice, I’ll clean up this pkg if upstream is merged
