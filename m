@@ -1,43 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.systembridgeconnector: 5.20.0 -> 5.32.1
-Date: Thu, 03 Dec 2026 01:26:01 +0000
-Message-ID: <596878.patch.29f2f5dd1f40@nixpkgs.nixlore.dev>
-In-Reply-To: <596878@nixpkgs.nixlore.dev>
-References: <596878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pstree: 2.39 -> 2.40; lower priority below psmisc
+Date: Thu, 03 Dec 2026 01:27:22 +0000
+Message-ID: <596879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/29f2f5dd1f40e9a37732b10bccf19144be8bec46
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596879
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timmo001/system-bridge/compare/5.20.0...5.32.1
+Upstream moved to github 4 years ago (and hasn't released a new version since
+then). No significant changes, in changelog or diff.
 
-Changelog: https://github.com/timmo001/system-bridge/releases/tag/5.32.1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/systembridgeconnector/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/systembridgeconnector/default.nix b/pkgs/development/python-modules/systembridgeconnector/default.nix
-index 8b1438166019..916344dab59c 100644
---- a/pkgs/development/python-modules/systembridgeconnector/default.nix
-+++ b/pkgs/development/python-modules/systembridgeconnector/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "systembridgeconnector";
--  version = "5.20.0";
-+  version = "5.32.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "timmo001";
-     repo = "system-bridge";
-     tag = version;
--    hash = "sha256-Cm03PEl99dMhljOvvb7ziXMrsaqsNMVKgvtOUVBBf/E=";
-+    hash = "sha256-E5TbDUU48gp/+zG0uQtWJAQNsYwKdyn4gmqgQLwlaz8=";
-   };
- 
-   sourceRoot = "${src.name}/connector/python";
+GitHub: https://github.com/NixOS/nixpkgs/pull/596879
+base-commit: 153288a90e9228f67da0724445dd0eff35570892
