@@ -1,35 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zap: 2.17.0 -> 2.17.1
-Date: Thu, 03 Dec 2026 21:20:08 +0000
-Message-ID: <597214.patch.55eeafcc12be@nixpkgs.nixlore.dev>
-In-Reply-To: <597214@nixpkgs.nixlore.dev>
-References: <597214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra: 0-unstable-2026-11-24 -> 0-unstable-2026-12-03
+Date: Thu, 03 Dec 2026 21:21:36 +0000
+Message-ID: <597210.c7392667254@nixpkgs.nixlore.dev>
+In-Reply-To: <597210@nixpkgs.nixlore.dev>
+References: <597210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597214/commits/55eeafcc12be0a240f3a587d93fea3fe97b8a41e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597210#issuecomment-7392667254
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/za/zap/package.nix b/pkgs/by-name/za/zap/package.nix
-index 83af16ef821f..3f2715533b39 100644
---- a/pkgs/by-name/za/zap/package.nix
-+++ b/pkgs/by-name/za/zap/package.nix
-@@ -11,10 +11,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zap";
--  version = "2.17.0";
-+  version = "2.17.1";
-   src = fetchurl {
-     url = "https://github.com/zaproxy/zaproxy/releases/download/v${finalAttrs.version}/ZAP_${finalAttrs.version}_Linux.tar.gz";
--    hash = "sha256-7+eZqqNifbaDtD8AycIQrqC3XADMjwoPBDTRK7Pd3lo=";
-+    hash = "sha256-Qi71QkwpGm7XFUiU6D3z9Ob7rVEUZcDOrw/Eew6ySlg=";
-   };
- 
-   desktopItems = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597210 --tests`
+Commit: `ddeedd19d0c5be757b561b1accba3172ad31f5cb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- hydra.tests.hydra (hydra-ws.tests.hydra, hydra-evaluator.tests.hydra, hydra-queue-runner.tests.hydra, hydra-ad-hoc.tests.hydra)
+
+  ✅ 6 packages built:
+
+- hydra-builder
+- hydra-queue-runner
+- hydra-evaluator
+- hydra-ws
+- hydra-ad-hoc
+- hydra
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- hydra.tests.hydra (hydra-ws.tests.hydra, hydra-evaluator.tests.hydra, hydra-ad-hoc.tests.hydra, hydra-queue-runner.tests.hydra)
+
+  ✅ 6 packages built:
+
+- hydra-builder
+- hydra-ad-hoc
+- hydra-queue-runner
+- hydra-evaluator
+- hydra-ws
+- hydra
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- hydra-builder
