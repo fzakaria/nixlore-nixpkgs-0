@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "parth" <parth@mehrotra.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] lockbook: 26.10.30 -> 26.11.26
-Date: Thu, 03 Dec 2026 16:52:59 +0000
-Message-ID: <597112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lockbook: 26.10.30 -> 26.11.26
+Date: Thu, 03 Dec 2026 16:53:00 +0000
+Message-ID: <597112.patch.6f076cf20ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <597112@nixpkgs.nixlore.dev>
+References: <597112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597112/commits/6f076cf20ed477f6fb8723a6803b35e7dbee32db
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #595618.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 886de4c9fee6f1f96c817defcad10e4b4a3774eb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597112
-base-commit: 67c5f057399c36dbca6ecea38e67e8a680c3397a
+ pkgs/by-name/lo/lockbook/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
+index e609b08a42bc..0900a63432fd 100644
+--- a/pkgs/by-name/lo/lockbook/package.nix
++++ b/pkgs/by-name/lo/lockbook/package.nix
+@@ -12,16 +12,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lockbook";
+-  version = "26.10.30";
++  version = "26.11.26";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = finalAttrs.version;
+-    hash = "sha256-97zEZcZocX/NkeNx1gg9ZDyhKUd0eqZ+NGohAjPccJk=";
++    hash = "sha256-eo0TjFGoW+4894qEwWaT3wYHt+nn8+vk6TUaDwpxOHw=";
+   };
+ 
+-  cargoHash = "sha256-8WuXXfFff6+Fu2xeR4QYClHUgXaO6uIZqE+0sTwF+VI=";
++  cargoHash = "sha256-lJRtyUhCM+Q1FN0MeB/vAcoiba75vjlT+DutzvHq15w=";
+ 
+   doCheck = false; # there are no cli tests
+   cargoBuildFlags = [
