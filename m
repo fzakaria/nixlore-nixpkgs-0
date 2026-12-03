@@ -1,17 +1,17 @@
-From: "Librist-org" <Librist-org@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amule and clementine: Missing program icons
-Date: Sat, 21 Nov 2026 18:25:31 +0000
-Message-ID: <434169.c7067244729@nixpkgs.nixlore.dev>
-In-Reply-To: <434169@nixpkgs.nixlore.dev>
-References: <434169@nixpkgs.nixlore.dev>
+Subject: Re: nixos/regreet: Warns about rename when not using `greetd.regreet`
+Date: Thu, 03 Dec 2026 13:28:47 +0000
+Message-ID: <434362.c7379876375@nixpkgs.nixlore.dev>
+In-Reply-To: <434362@nixpkgs.nixlore.dev>
+References: <434362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434169#issuecomment-7067244729
-X-GitHub-Login: Librist-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434362#issuecomment-7379876375
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem has been fixed for `proton-vpn`!
+> https://github.com/NixOS/nixpkgs/pull/431787 needs to be merged to silence that warning.
 
-Still an issue for `amule` and `clementine`.
+The PR was merged.  Is this still an issue?
