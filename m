@@ -1,42 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.aiohue: 4.9.0 -> 4.9.3
-Date: Thu, 03 Dec 2026 01:24:32 +0000
-Message-ID: <596878.patch.b0a2cf41f2de@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.aioipp: 0.21.1 -> 0.21.2
+Date: Thu, 03 Dec 2026 01:24:33 +0000
+Message-ID: <596878.patch.7037a2727666@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/b0a2cf41f2de9c62cf645795807246918b4e3150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/7037a2727666432718866997d2f4912b0ff03061
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aiohue/compare/4.9.0...4.9.3
+Diff: https://github.com/brianegge/aioipp/compare/0.21.1...0.21.2
 
-Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.9.3
+Changelog: https://github.com/brianegge/aioipp/releases/tag/0.21.2
 ---
- pkgs/development/python-modules/aiohue/default.nix | 4 ++--
+ pkgs/development/python-modules/aioipp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index 911d0d182b78..b84aea1acf6c 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/aioipp/default.nix b/pkgs/development/python-modules/aioipp/default.nix
+index d832fccc0252..04a2d860755c 100644
+--- a/pkgs/development/python-modules/aioipp/default.nix
++++ b/pkgs/development/python-modules/aioipp/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiohue";
--  version = "4.9.0";
-+  version = "4.9.3";
+   pname = "aioipp";
+-  version = "0.21.1";
++  version = "0.21.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "aiohue";
+   disabled = pythonOlder "3.14";
+@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "brianegge";
+     repo = "aioipp";
      tag = finalAttrs.version;
--    hash = "sha256-AZQzt/JoCvGtz4AR7afI4k1BFrYjmq5Vp+NFbxzED9c=";
-+    hash = "sha256-sNWNs6tqNrVlojPt8YtMDYRMuh5td0D7Co1zEAKnLAQ=";
+-    hash = "sha256-jqOSUYHbf/TonO5fHO+Cy99wIiRxmjRUb+PlQMN9/88=";
++    hash = "sha256-9a6qPRSn8NEk7QF/nWWiku2rh053AqHbbD/aRMYFPAM=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ pyprojectVersionPatchHook ];
