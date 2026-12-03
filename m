@@ -1,17 +1,17 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: firefox-esr-140-unwrapped
-Date: Thu, 03 Dec 2026 12:46:21 +0000
-Message-ID: <595119.c7378812337@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 12:53:32 +0000
+Message-ID: <595119.c7378998160@nixpkgs.nixlore.dev>
 In-Reply-To: <595119@nixpkgs.nixlore.dev>
 References: <595119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595119#issuecomment-7378812337
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595119#issuecomment-7378998160
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe we can do the same as in unstable/26.11 and use the binary firefox version instead (https://github.com/NixOS/nixpkgs/pull/572466)?
+This can probably get easily fixed by tweaking the condition on `nss` version 7b6a31f7924e62a76444cc8da6e62341b0e1f91a
 
-It was also shortly discussed there in the comments and maybe @Mynacol, @vcunat, @tomodachi94 have some opinion on that.
+EDIT: actually, the reference above does that.
