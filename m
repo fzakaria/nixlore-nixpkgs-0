@@ -1,27 +1,38 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "0rgl" <0rgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ser2net: 4.6.10 -> 4.6.11
-Date: Thu, 10 Dec 2026 19:43:10 +0000
-Message-ID: <600260.c7598248621@nixpkgs.nixlore.dev>
-In-Reply-To: <600260@nixpkgs.nixlore.dev>
-References: <600260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nordend: init at 0.16.0
+Date: Thu, 03 Dec 2026 13:32:38 +0000
+Message-ID: <597060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600260#issuecomment-7598248621
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060
+X-GitHub-Login: 0rgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203133238.JQrllBTaZIZXzijm7XVScBc5jHtGVjvpuppoAaMmyoA@z>
 
-## `nixpkgs-review` result
+[Nordend](https://github.com/0rgl/nordend-fm) 0.16.0, a fast and safe native C++20 Wayland file manager (GLES 3.00, no GTK/Qt/GLib) designed for photographers and large directories, with raw/DNG/TIFF/JXL/WebP previews, Quick Look, `xdg-desktop-portal` file chooser, archive browsing, split view, batch rename, and a built-in disk usage analyzer.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 600260`
-Commit: `def460d2cfe16b9e8aac47638f6ad2bfbd8dd6d1`
+- [z ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [z ] Follows the [automation/AI policy].
+- Built on platform:
+  - [z ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [z ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ser2net
+GitHub: https://github.com/NixOS/nixpkgs/pull/597060
+base-commit: c2f54eeae15967b51473f54550c287151d3a4a11
