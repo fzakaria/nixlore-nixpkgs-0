@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pretix: 2026.9.3 -> 2026.10.0
-Date: Thu, 03 Dec 2026 23:02:42 +0000
-Message-ID: <597248.patch.a3464bc1a4c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pretix.plugins.zugferd: 2.6.4 -> 2.7.0
+Date: Thu, 03 Dec 2026 23:02:43 +0000
+Message-ID: <597248.patch.8987c5430f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <597248@nixpkgs.nixlore.dev>
 References: <597248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597248/commits/a3464bc1a4c17d58fae4abbba0808a3b84d3cb5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597248/commits/8987c5430f6fa853ea9372f2fd945dd6816230b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pretix.eu/about/en/blog/20261130-release-2026-10-0/
+https://github.com/pretix/pretix-zugferd/compare/v2.6.4...v2.7.0
 ---
- pkgs/by-name/pr/pretix/package.nix | 4 ++--
+ pkgs/by-name/pr/pretix/plugins/zugferd/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 7d91b4d104c8..813fd6d9d275 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -41,14 +41,14 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "pretix";
--  version = "2026.9.3";
-+  version = "2026.10.0";
+diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
+index 5712895131d3..80de7834e202 100644
+--- a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
++++ b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pretix-zugferd";
+-  version = "2.6.4";
++  version = "2.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretix";
-     repo = "pretix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2SJKD695fdhX8caMonId+YshfCnyJohxEPOAy2yRjqI=";
-+    hash = "sha256-WT/t8J5mGSMlrxkxWnZXbJUApqGqbQyUnt/aPzsHcy4=";
+     repo = "pretix-zugferd";
+     rev = "v${version}";
+-    hash = "sha256-qNCyI7sqHC+eqeSLeeyLUIoI/JOmv/i4tsacMzceKa0=";
++    hash = "sha256-wIiFFusudeLUQXQleZxBuEBf7l9dTqNroTKgPDeB2zQ=";
    };
  
-   patches = [
+   postPatch = ''
