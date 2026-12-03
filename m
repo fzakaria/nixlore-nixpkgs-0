@@ -1,27 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.92.0 -> 1.92.4
-Date: Thu, 03 Dec 2026 08:43:15 +0000
-Message-ID: <596966.c7372648900@nixpkgs.nixlore.dev>
-In-Reply-To: <596966@nixpkgs.nixlore.dev>
-References: <596966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] partclone: 0.3.55 -> 0.3.56
+Date: Thu, 03 Dec 2026 08:43:29 +0000
+Message-ID: <596991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596966#issuecomment-7372648900
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596991
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update __partclone__ from 0.3.55 to 0.3.56.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Built locally with `nix-build -A partclone` and verified `./result/bin/partclone.chkimg --version`.
 
-Command: `nixpkgs-review pr 596966`
-Commit: `6ba603363bd28f7c19549f5355b36dc7326557cb`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- nerva
+GitHub: https://github.com/NixOS/nixpkgs/pull/596991
+base-commit: 9a42285c33efb6fb8e0bd8296f729ef16c53fce6
