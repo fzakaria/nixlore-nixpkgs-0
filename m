@@ -1,49 +1,81 @@
-From: "cktiel" <cktiel@users.noreply.github.com>
+From: "cktiel" <tiel@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bms-to-osu: use dotnet 10
-Date: Thu, 03 Dec 2026 08:15:15 +0000
-Message-ID: <596971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bms-to-osu: use dotnet 10
+Date: Thu, 03 Dec 2026 08:15:16 +0000
+Message-ID: <596971.patch.16fcd4dab1ca@nixpkgs.nixlore.dev>
+In-Reply-To: <596971@nixpkgs.nixlore.dev>
+References: <596971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596971/commits/16fcd4dab1ca7ad46767b0440770e5d43532a0bd
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#593430
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596971
-base-commit: 9a42285c33efb6fb8e0bd8296f729ef16c53fce6
+ pkgs/by-name/bm/bms-to-osu/deps.json   | 15 ---------------
+ pkgs/by-name/bm/bms-to-osu/package.nix | 13 +++++++++++++
+ 2 files changed, 13 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/bm/bms-to-osu/deps.json b/pkgs/by-name/bm/bms-to-osu/deps.json
+index 567b37a938f6..42879dfaf8f5 100644
+--- a/pkgs/by-name/bm/bms-to-osu/deps.json
++++ b/pkgs/by-name/bm/bms-to-osu/deps.json
+@@ -54,26 +54,11 @@
+     "version": "0.17.1",
+     "hash": "sha256-sVuArQwL2dzytCei2fhCNg1Bcm4vntPb+PpXStk3rqM="
+   },
+-  {
+-    "pname": "System.Diagnostics.DiagnosticSource",
+-    "version": "6.0.0",
+-    "hash": "sha256-RY9uWSPdK2fgSwlj1OHBGBVo3ZvGQgBJNzAsS5OGMWc="
+-  },
+-  {
+-    "pname": "System.Runtime.CompilerServices.Unsafe",
+-    "version": "6.0.0",
+-    "hash": "sha256-bEG1PnDp7uKYz/OgLOWs3RWwQSVYm+AnPwVmAmcgp2I="
+-  },
+   {
+     "pname": "System.Text.Encoding.CodePages",
+     "version": "6.0.0",
+     "hash": "sha256-nGc2A6XYnwqGcq8rfgTRjGr+voISxNe/76k2K36coj4="
+   },
+-  {
+-    "pname": "System.ValueTuple",
+-    "version": "4.5.0",
+-    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
+-  },
+   {
+     "pname": "Terminal.Gui",
+     "version": "1.7.2",
+diff --git a/pkgs/by-name/bm/bms-to-osu/package.nix b/pkgs/by-name/bm/bms-to-osu/package.nix
+index 457eaa17e51d..d52e6ebb1097 100644
+--- a/pkgs/by-name/bm/bms-to-osu/package.nix
++++ b/pkgs/by-name/bm/bms-to-osu/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildDotnetModule,
++  dotnetCorePackages,
+   ncurses,
+   ffmpeg,
+ }:
+@@ -17,6 +18,18 @@ buildDotnetModule {
+     hash = "sha256-JaehaKjV2fGyH6hAKwoo0t2B+hRWOjpQoIJpZq8J8C8=";
+   };
+ 
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++
++  patchPhase = ''
++    substituteInPlace BmsToOsu/BmsToOsu.csproj \
++      --replace-fail net8.0 net10
++  '';
++
++  dotnetFlags = [
++    "-p:TargetFramework=net10.0"
++  ];
++
+   makeWrapperArgs = [
+     "--suffix"
+     "PATH"
