@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flamerobin: 0.9.14 -> 0.9.15
-Date: Thu, 03 Dec 2026 20:21:12 +0000
-Message-ID: <593287.c7391101074@nixpkgs.nixlore.dev>
-In-Reply-To: <593287@nixpkgs.nixlore.dev>
-References: <593287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyclonedds: 11.0.1 -> 11.1.0
+Date: Thu, 03 Dec 2026 20:21:27 +0000
+Message-ID: <593263.merged.1796329287@nixpkgs.nixlore.dev>
+In-Reply-To: <593263@nixpkgs.nixlore.dev>
+References: <593263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593287#issuecomment-7391101074
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593263
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597195
+Merged into master as ac262952a3d95a9c602de3b9b327ddd8f9db3bfd.
