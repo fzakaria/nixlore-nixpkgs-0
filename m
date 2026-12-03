@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click: build offline documentation
-Date: Wed, 02 Dec 2026 20:36:42 +0000
-Message-ID: <588407.merged.1796243802@nixpkgs.nixlore.dev>
-In-Reply-To: <588407@nixpkgs.nixlore.dev>
-References: <588407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiowithings: 3.1.6 -> 4.0.1
+Date: Thu, 03 Dec 2026 04:35:13 +0000
+Message-ID: <588444.c7367813961@nixpkgs.nixlore.dev>
+In-Reply-To: <588444@nixpkgs.nixlore.dev>
+References: <588444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588444#issuecomment-7367813961
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bb2e142c41a7edbd1efe05c789fbc53d496917a.
+Superseded by #596878
