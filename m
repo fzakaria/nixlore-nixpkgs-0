@@ -1,24 +1,29 @@
-From: "snifexx" <snifexx@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hare: 0.26.0.1 -> 0.26.3; harec: 0.26.0 -> 0.26.3
-Date: Thu, 03 Dec 2026 08:59:39 +0000
-Message-ID: <596992.c7373024130@nixpkgs.nixlore.dev>
-In-Reply-To: <596992@nixpkgs.nixlore.dev>
-References: <596992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-vpc20160428: 7.4.0 -> 7.4.2
+Date: Thu, 03 Dec 2026 09:01:16 +0000
+Message-ID: <596996.c7373061255@nixpkgs.nixlore.dev>
+In-Reply-To: <596996@nixpkgs.nixlore.dev>
+References: <596996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596992#issuecomment-7373024130
-X-GitHub-Login: snifexx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596996#issuecomment-7373061255
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the packages that do not build with these changes are the following:
-- bonsai: @uninsane
-- hare-lsp: @sikmir
-- hare-update
-- hareThirdParty.hare-ev: @uninsane
-- hareThirdParty.hare-http: @sikmir 
-- himitsu: @auchter
-- treecat: @onemoresuza 
+## `nixpkgs-review` result
 
-I pinged their maintainers here to get their opinion on what I asked earlier.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596996`
+Commit: `9b17f1856c0b094d3324e73601445775a3bda1e7`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.alibabacloud-vpc20160428
+- python313Packages.alibabacloud-vpc20160428
+- prowler
