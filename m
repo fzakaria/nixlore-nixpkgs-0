@@ -1,60 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.pylast: 7.0.2 -> 7.3.0
-Date: Thu, 03 Dec 2026 01:25:31 +0000
-Message-ID: <596878.patch.ec97ba352111@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.pymetno: 0.13.0 -> 0.14.0
+Date: Thu, 03 Dec 2026 01:25:32 +0000
+Message-ID: <596878.patch.b90478a14c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/ec97ba352111e16815aa2dfae4f572670ef657ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/b90478a14c8e301212efb4fcd66cb072d40d7e6a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pylast/pylast/compare/7.0.2...7.3.0
+Diff: https://github.com/Danielhiversen/PyMetno/compare/0.13.0...0.14.0
 
-Changelog: https://github.com/pylast/pylast/releases/tag/7.3.0
+Changelog: https://github.com/Danielhiversen/pyMetno/releases/tag/0.14.0
 ---
- pkgs/development/python-modules/pylast/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pymetno/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 27157b779cc4..836d9b4c72ac 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -5,7 +5,7 @@
-   flaky,
-   hatch-vcs,
-   hatchling,
--  httpx,
-+  httpx2,
-   pytest-random-order,
-   pytest-recording,
-   pytestCheckHook,
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/pymetno/default.nix b/pkgs/development/python-modules/pymetno/default.nix
+index ed2da81a1f8c..cf0255ff2313 100644
+--- a/pkgs/development/python-modules/pymetno/default.nix
++++ b/pkgs/development/python-modules/pymetno/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "pylast";
--  version = "7.0.2";
-+  version = "7.3.0";
-   pyproject = true;
+   pname = "pymetno";
+-  version = "0.13.0";
++  version = "0.14.0";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "pylast";
-     repo = "pylast";
+     owner = "Danielhiversen";
+     repo = "PyMetno";
      tag = version;
--    hash = "sha256-NA49V9s4k0l0icoiKVjxTAdhC+MuNgbbeImAjzGB8Xo=";
-+    hash = "sha256-ohs5aSm+sssBN6ubnkiP5kBm/oU/ZSdFImUYgy9mX7s=";
+-    hash = "sha256-0QODCJmGxgSKsTbsq4jsoP3cTy/0y6hq63j36bj7Dvo=";
++    hash = "sha256-ewLvA0nyrsmcR5JcdUKHqaf7eHM86sV/wzgpzGuW0LE=";
    };
  
-   build-system = [
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     hatchling
-   ];
- 
--  dependencies = [ httpx ];
-+  dependencies = [ httpx2 ];
- 
-   nativeCheckInputs = [
-     flaky
+   propagatedBuildInputs = [
