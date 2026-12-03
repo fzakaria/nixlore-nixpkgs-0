@@ -1,31 +1,67 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {calyx,riseup}-vpn: fix src hash mismatch
-Date: Thu, 03 Dec 2026 15:16:09 +0000
-Message-ID: <597083.c7382852288@nixpkgs.nixlore.dev>
-In-Reply-To: <597083@nixpkgs.nixlore.dev>
-References: <597083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rambox: sync desktop file with the one shipped in the AppImage
+Date: Thu, 03 Dec 2026 15:20:35 +0000
+Message-ID: <597084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597083#issuecomment-7382852288
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597084
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 478c8314389ef60a6286b825d8ab363ab62f73bd → 2fcfef77c0c54731a37a1624953f45d41deec883
-```sh
-npb -s x86_64-linux --base 478c8314389ef60a6286b825d8ab363ab62f73bd --head 2fcfef77c0c54731a37a1624953f45d41deec883
+Supersedes a part of https://github.com/NixOS/nixpkgs/pull/246852
+
+This is the desktop file from the AppImage
+`Terminal=false` is the default so it's not needed
 ```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+[Desktop Entry]
+Name=Rambox
+Exec=AppRun --no-sandbox %U
+Terminal=false
+Type=Application
+Icon=rambox
+StartupWMClass=rambox
+X-AppImage-Version=3.2.0
+Categories=Network;
+Encoding=UTF-8
+MimeType=x-scheme-handler/rambox;
+Comment=Workspace manager
+```
+## Things done
 
-### `x86_64-linux`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-✅ → ✅ · 2 packages
-- `calyx-vpn`
-- `riseup-vpn`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597084
+base-commit: bc6458dfbe62e2edfde0518d8d139761c34e83f8
