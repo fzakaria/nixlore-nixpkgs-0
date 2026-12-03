@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.compressed-tensors: 0.18.0 -> 0.20.1
-Date: Wed, 02 Dec 2026 22:21:01 +0000
-Message-ID: <593310.c7360570000@nixpkgs.nixlore.dev>
-In-Reply-To: <593310@nixpkgs.nixlore.dev>
-References: <593310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/prometheus-exporter-borgmatic: allow to specify package
+Date: Thu, 03 Dec 2026 13:15:20 +0000
+Message-ID: <593284.r6170510315@nixpkgs.nixlore.dev>
+In-Reply-To: <593284@nixpkgs.nixlore.dev>
+References: <593284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593310#issuecomment-7360570000
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593284#pullrequestreview-6170510315
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #596833
+Approved.
+
+Reviewed-by: weriomat <weriomat@users.noreply.github.com>
