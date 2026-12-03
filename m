@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] zfs_2_4: 2.4.4 -> 2.4.5
-Date: Thu, 03 Dec 2026 23:34:37 +0000
-Message-ID: <597258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs_2_4: 2.4.4 -> 2.4.5
+Date: Thu, 03 Dec 2026 23:34:38 +0000
+Message-ID: <597258.patch.379dd002b492@nixpkgs.nixlore.dev>
+In-Reply-To: <597258@nixpkgs.nixlore.dev>
+References: <597258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597258/commits/379dd002b492fa9f22837b9b251d9257d78f02b9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597221.
+Finally.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d35c46353b75fc8cbf242ac8b0b539433749c572)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597258
-base-commit: f3fa71b172ffefdc789974de944f3fdf255cce80
+ pkgs/os-specific/linux/zfs/2_4.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
+index b3f4ea1291a5..65dcd62ce85c 100644
+--- a/pkgs/os-specific/linux/zfs/2_4.nix
++++ b/pkgs/os-specific/linux/zfs/2_4.nix
+@@ -12,10 +12,10 @@ callPackage ./generic.nix args {
+   kernelModuleAttribute = "zfs_2_4";
+ 
+   kernelMinSupportedMajorMinor = "4.18";
+-  kernelMaxSupportedMajorMinor = "7.2";
++  kernelMaxSupportedMajorMinor = "7.3";
+ 
+   # this package should point to the latest release.
+-  version = "2.4.4";
++  version = "2.4.5";
+ 
+   # if adding a patch here, check if it also needs to be applied to zfs_unstable
+   extraPatches = [ ];
+@@ -32,5 +32,5 @@ callPackage ./generic.nix args {
+     amarshall
+   ];
+ 
+-  hash = "sha256-ZgfHTPsNoeDq6GKP4Xiti7Keis3vIZLDaTGQjgCItIc=";
++  hash = "sha256-rKMz08ypffHFvbgcCWW8SYW+xotu65tZ6g1fai4XFu0=";
+ }
