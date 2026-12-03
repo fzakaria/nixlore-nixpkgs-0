@@ -1,84 +1,91 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "LQR471814" <LQR471814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: linuxPackages.kernel on i686-linux
-Date: Thu, 03 Dec 2026 18:09:08 +0000
-Message-ID: <597152@nixpkgs.nixlore.dev>
+Subject: Build failure: river-bedload
+Date: Thu, 03 Dec 2026 18:13:19 +0000
+Message-ID: <597153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597152
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597153
+X-GitHub-Login: LQR471814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (27.05)
+- Stable (26.11)
 
 ### Steps to reproduce
 
-- Check out nixpkgs `773a579514717a3f0df2048bdea02163d5c7e0f7` (current `master`)
-- `nix-build -A pkgsi686Linux.linuxPackages.kernel`
+1. `environment.systemPackages = [ pkgs.river-bedload ];`
+2. Rebuild NixOS.
+3. Build should fail.
 
 ### Can Hydra reproduce this build failure?
 
-Hydra doesn’t try to build the package.
+Yes, Hydra can reproduce this build failure.
 
 ### Link to Hydra build job
 
-_No response_
+https://hydra.nixos.org/build/356034343
 
 ### Relevant log output
 
 ```console
-warning: unused option: ACPI_FPDT
-warning: unused option: ACPI_HMAT
-warning: unused option: CRC32_SELFTEST
-warning: unused option: CRYPTO_TEST
-warning: unused option: EXT3_FS_POSIX_ACL
-warning: unused option: EXT3_FS_SECURITY
-warning: unused option: HVC_XEN
-warning: unused option: HVC_XEN_FRONTEND
-warning: unused option: KEXEC_FILE
-warning: unused option: KEXEC_HANDOVER
-warning: unused option: NUMA
-warning: unused option: NUMA_BALANCING
-warning: unused option: PCI_XEN
-warning: unused option: POWER_RESET_GPIO
-warning: unused option: POWER_RESET_GPIO_RESTART
-warning: unused option: RCU_LAZY
-warning: unused option: SWIOTLB_XEN
-error: unused option: TCP_AO
-warning: unused option: XEN
-warning: unused option: XEN_BACKEND
-warning: unused option: XEN_BALLOON
-warning: unused option: XEN_BALLOON_MEMORY_HOTPLUG
-warning: unused option: XEN_DOM0
-warning: unused option: XEN_EFI
-warning: unused option: XEN_HAVE_PVMMU
-warning: unused option: XEN_MCE_LOG
-warning: unused option: XEN_PVH
-warning: unused option: XEN_PVHVM
-warning: unused option: XEN_SAVE_RESTORE
-warning: unused option: XEN_SYS_HYPERVISOR
-error: build of '/nix/store/ir4ky4x1ndpwlb5gxzrm5ik7yzqrq6nk-linux-config-6.18.66.drv' on 'ssh://nixer@server.net.int' failed: Cannot build '/nix/store/ir4ky4x1ndpwlb5gxzrm5ik7yzqrq6nk-linux-config-6.18.66.drv'.
+Running phase: unpackPhase
+unpacking source archive /nix/store/f1mkwlg5hrnvp55908cc4qcv1lhwxp10-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+zig build flags: -j2 --system /nix/store/kg9ncs4akj1gpm3qw1yhqb1kwiagwqi6-zig-packages -Dcpu=baseline --release=safe
+NO_COLOR=1 pkg-config --variable=pkgdatadir wayland-scanner
+NO_COLOR=1 pkg-config --variable=pkgdatadir wayland-protocols
+/nix/store/pd4ismdz0hp7x53a661pxgy70ipsmamy-zig-0.15.2/bin/zig build-exe -Mroot=/nix/store/kg9ncs4akj1gpm3qw1yhqb1kwiagwqi6-zig-packages/wayland-0.4.0-lQa1khbMAQAsLS2eBR7M5lofyEGPIbu2iFDmoz8lPC27/src/scanner.zig --cache-dir .zig-cache --global-cache-dir /build/.zig-global-cache --name zig-wayland-scanner --zig-lib-dir /nix/store/pd4ismdz0hp7x53a661pxgy70ipsmamy-zig-0.15.2/lib/zig/ --listen=-
+install -C /build/source/doc/river-bedload.1 /build/source/zig-out/share/man/man1/river-bedload.1
+install -C /build/source/completion/zsh/_river_bedload /build/source/zig-out/share/zsh/site-functions/_river_bedload
+./.zig-cache/o/0c839d0aaa616e2369b7f97db78afe4d/zig-wayland-scanner -o /build/source/.zig-cache/o/5b01816b752adbd061d6a036adb63413/wayland.zig -i //nix/store/584i3ib8b2wspv3w2mmf0bk3nmg94dac-wayland-scanner-1.26.0/share/wayland/wayland.xml -i /build/source/protocol/river-status-unstable-v1.xml -g wl_compositor 4 -g wl_shm 1 -g wl_output 4 -g wl_seat 5 -g zriver_status_manager_v1 4
+NO_COLOR=1 pkg-config --list-all
+NO_COLOR=1 pkg-config wayland-client --cflags --libs
+/nix/store/pd4ismdz0hp7x53a661pxgy70ipsmamy-zig-0.15.2/bin/zig build-exe -I/nix/store/1cm311091j9jd7s02cd0nis25bh14d5f-wayland-1.26.0-dev/include -L/nix/store/z9jhqv2y25ghybrk0h53fbavcmf1gxna-wayland-1.26.0/lib -lwayland-client -lm -OReleaseSafe -target native-native -mcpu baseline --dep build_options --dep wayland --dep flags -Mroot=/build/source/src/main.zig -Mbuild_options=.zig-cache/c/3c276673eda87f315675390113cb274d/options.zig -Mwayland=.zig-cache/o/5b01816b752adbd061d6a036adb63413/wayland.zig -Mflags=/build/source/common/flags.zig -lc --cache-dir .zig-cache --global-cache-dir /build/.zig-global-cache --name river-bedload --zig-lib-dir /nix/store/pd4ismdz0hp7x53a661pxgy70ipsmamy-zig-0.15.2/lib/zig/ -fno-PIE --listen=-
+install
++- install river-bedload
+   +- compile exe river-bedload ReleaseSafe native-native 2 errors
+.zig-cache/o/5b01816b752adbd061d6a036adb63413/wayland.zig:2407:48: error: use of undeclared identifier 'Error'
+            pub fn postError(_shm: *Shm, _err: Error, _message: [*:0]const u8) void {
+                                               ^~~~~
+.zig-cache/o/5b01816b752adbd061d6a036adb63413/wayland.zig:2481:57: error: use of undeclared identifier 'Error'
+            pub fn postError(_shm_pool: *ShmPool, _err: Error, _message: [*:0]const u8) void {
+                                                        ^~~~~
+error: the following command failed with 2 compilation errors:
+/nix/store/pd4ismdz0hp7x53a661pxgy70ipsmamy-zig-0.15.2/bin/zig build-exe -I/nix/store/1cm311091j9jd7s02cd0nis25bh14d5f-wayland-1.26.0-dev/include -L/nix/store/z9jhqv2y25ghybrk0h53fbavcmf1gxna-wayland-1.26.0/lib -lwayland-client -lm -OReleaseSafe -target native-native -mcpu baseline --dep build_options --dep wayland --dep flags -Mroot=/build/source/src/main.zig -Mbuild_options=.zig-cache/c/3c276673eda87f315675390113cb274d/options.zig -Mwayland=.zig-cache/o/5b01816b752adbd061d6a036adb63413/wayland.zig -Mflags=/build/source/common/flags.zig -lc --cache-dir .zig-cache --global-cache-dir /build/.zig-global-cache --name river-bedload --zig-lib-dir /nix/store/pd4ismdz0hp7x53a661pxgy70ipsmamy-zig-0.15.2/lib/zig/ -fno-PIE --listen=-
+
+Build Summary: 5/8 steps succeeded; 1 failed
+install transitive failure
++- install river-bedload transitive failure
+   +- compile exe river-bedload ReleaseSafe native-native 2 errors
+
+error: the following build command failed with exit code 1:
+.zig-cache/o/be89f2216b8941885403b6981a5bd3d2/build /nix/store/pd4ismdz0hp7x53a661pxgy70ipsmamy-zig-0.15.2/bin/zig /nix/store/pd4ismdz0hp7x53a661pxgy70ipsmamy-zig-0.15.2/lib/zig /build/source .zig-cache /build/.zig-global-cache --seed 0x37e7a1b9 -Z2e4fea7bebe12979 -j2 --system -Dcpu=baseline --release=safe --verbose
 ```
 
 ### Additional context
 
-The same issue occurs on 26.11, but not 26.05.
+_No response_
 
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.18.65, NixOS, 27.05 (Axolotl), 27.05.20261201.dirty`
+ - host os: `Linux 6.18.60, NixOS, 26.05 (Yarara), 26.05.20261105.c56a87d`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/d5zb85hrkdhnzdcxlr49rmy7v0vyrf26-source`
+ - version: `nix-env (Determinate Nix 3.24.2) 2.35.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/qbr8hmkwvspln5nbs1qch660cfba6a1z-source`
 
 ### Notify maintainers
 
-@thoughtpolice @alyssais @K900 @Ma27 @zowoq @balsoft @andir @pyrox0 
+@adamcstephens 
 
 ---
 
@@ -100,4 +107,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/597152
+GitHub: https://github.com/NixOS/nixpkgs/issues/597153
