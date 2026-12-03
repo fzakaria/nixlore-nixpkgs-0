@@ -1,108 +1,53 @@
-From: "Frank Vasquez" <frank.vasquez@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/greetd: start a session without shadow's login PAM service
-Date: Thu, 03 Dec 2026 15:29:39 +0000
-Message-ID: <597088.patch.84e693212425@nixpkgs.nixlore.dev>
-In-Reply-To: <597088@nixpkgs.nixlore.dev>
-References: <597088@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/42] libz: drop
+Date: Thu, 03 Dec 2026 15:31:21 +0000
+Message-ID: <597089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597088/commits/84e6932124259a9a3203d4b81b301cdc8231dc36
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #526154 the greetd PAM service only delegates to the login
-service, which is defined by the shadow module. With
-security.shadow.enable = false there is no login service, so
-pam_acct_mgmt fails with PERM_DENIED and nixosTests.greetd-no-shadow
-has failed since. Only delegate when shadow is enabled, and otherwise
-use the default rules with startSession.
+## Things done
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit 25676723f96ed63b2adc4d0e8208c1c9538c29bb)
+This is a fork of zlib, not the real zlib. This is confusing as many packages will request "libz", and this is named libz. This fork is not maintained well, and probably has unpatched vulnerabilities.
+
+On backport will be switched to a warning alias to zlib.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../services/display-managers/greetd.nix      | 70 ++++++++++---------
- 1 file changed, 37 insertions(+), 33 deletions(-)
-
-diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
-index 2f5746911cd1..89f3ec243fc6 100644
---- a/nixos/modules/services/display-managers/greetd.nix
-+++ b/nixos/modules/services/display-managers/greetd.nix
-@@ -76,39 +76,43 @@ in
-     services.greetd.settings.terminal.vt = 1;
-     services.greetd.settings.default_session.user = lib.mkDefault "greeter";
- 
--    security.pam.services.greetd = {
--      useDefaultRules = false;
--      rules = {
--        auth = utils.pam.autoOrderRules [
--          {
--            name = "login";
--            control = "substack";
--            modulePath = "login";
--          }
--        ];
--        account = utils.pam.autoOrderRules [
--          {
--            name = "login";
--            control = "include";
--            modulePath = "login";
--          }
--        ];
--        password = utils.pam.autoOrderRules [
--          {
--            name = "login";
--            control = "substack";
--            modulePath = "login";
--          }
--        ];
--        session = utils.pam.autoOrderRules [
--          {
--            name = "login";
--            control = "include";
--            modulePath = "login";
--          }
--        ];
--      };
--    };
-+    security.pam.services.greetd = lib.mkMerge [
-+      (lib.mkIf config.security.shadow.enable {
-+        useDefaultRules = false;
-+        rules = {
-+          auth = utils.pam.autoOrderRules [
-+            {
-+              name = "login";
-+              control = "substack";
-+              modulePath = "login";
-+            }
-+          ];
-+          account = utils.pam.autoOrderRules [
-+            {
-+              name = "login";
-+              control = "include";
-+              modulePath = "login";
-+            }
-+          ];
-+          password = utils.pam.autoOrderRules [
-+            {
-+              name = "login";
-+              control = "substack";
-+              modulePath = "login";
-+            }
-+          ];
-+          session = utils.pam.autoOrderRules [
-+            {
-+              name = "login";
-+              control = "include";
-+              modulePath = "login";
-+            }
-+          ];
-+        };
-+      })
-+      # The login PAM service is defined by the shadow module.
-+      (lib.mkIf (!config.security.shadow.enable) { startSession = true; })
-+    ];
- 
-     # This prevents nixos-rebuild from killing greetd by activating getty again
-     systemd.services."autovt@${tty}".enable = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/597089
+base-commit: 1f0c353875e97c2c0af5e7fbd6e2161c32ef9082
