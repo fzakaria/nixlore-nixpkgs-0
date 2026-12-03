@@ -1,34 +1,15 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 2.4.21 -> 2.5.0
-Date: Thu, 03 Dec 2026 14:15:02 +0000
-Message-ID: <596689.r6171493090@nixpkgs.nixlore.dev>
-In-Reply-To: <596689@nixpkgs.nixlore.dev>
-References: <596689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dartHooks.dartFixupHook: fix LD_LIBRARY_PATH quoting
+Date: Thu, 03 Dec 2026 14:40:01 +0000
+Message-ID: <596702.c7381827392@nixpkgs.nixlore.dev>
+In-Reply-To: <596702@nixpkgs.nixlore.dev>
+References: <596702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596689#pullrequestreview-6171493090
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596702#issuecomment-7381827392
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 596689`
-
-Commit: `1b601b829723fefc35792534021504497f444954`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- kotlin
-- pkl
-- hk
-
-Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
+Thanks for the fix, but apparently I caused an additional type of breakage - https://github.com/NixOS/nixpkgs/pull/597053/ has this fix plus the others.
