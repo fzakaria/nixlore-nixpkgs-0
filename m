@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libslirp: 4.9.7 -> 4.9.8
-Date: Thu, 03 Dec 2026 19:49:05 +0000
-Message-ID: <597075.c7390279846@nixpkgs.nixlore.dev>
-In-Reply-To: <597075@nixpkgs.nixlore.dev>
-References: <597075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fx: add donationPage
+Date: Thu, 03 Dec 2026 19:51:34 +0000
+Message-ID: <597142.merged.1796327494@nixpkgs.nixlore.dev>
+In-Reply-To: <597142@nixpkgs.nixlore.dev>
+References: <597142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597075#issuecomment-7390279846
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597142
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://gitlab.freedesktop.org/slirp/libslirp/-/compare/v4.9.7...v4.9.8
-
-Changes are very minimal, looks very safe to merge.
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 6f211ee45b6466ae35c32990e2ada03c39dd2cf2.
