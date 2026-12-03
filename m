@@ -1,53 +1,32 @@
 From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] omniroute: 3.8.54 -> 3.8.54-hotfix.1
-Date: Thu, 03 Dec 2026 23:13:15 +0000
-Message-ID: <597252.patch.1af5943e7347@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] omniroute: update changelog url
+Date: Thu, 03 Dec 2026 23:13:16 +0000
+Message-ID: <597252.patch.678901e6f3ab@nixpkgs.nixlore.dev>
 In-Reply-To: <597252@nixpkgs.nixlore.dev>
 References: <597252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597252/commits/1af5943e73470cca1c7b939e2f12ccfc70c6f2ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597252/commits/678901e6f3ab72804fd7ad7d6e490365c09e3615
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only change according to changelog:
-fix(antigravity): stop excluding every Gemini 4 model on accounts without Argon. Google retired Gemini 3.8 Flash on 2026-12-01, and 3.8.54 excluded all `gemini-4*` models on accounts without Argon, which left those Antigravity accounts with no usable model. Only the legacy pair is excluded now, and an operator's own exclusions survive refreshes.
-
-Diff: https://github.com/cheaper-inference/OmniRoute/compare/v3.8.54...v3.8.54-hotfix.1
+The repo was renamed/moved some while ago, also change the changelog URL.
 ---
- pkgs/by-name/om/omniroute/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/om/omniroute/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/om/omniroute/package.nix b/pkgs/by-name/om/omniroute/package.nix
-index 5604adcef8fa..99da79e8e208 100644
+index 99da79e8e208..f0e44e5f9fdb 100644
 --- a/pkgs/by-name/om/omniroute/package.nix
 +++ b/pkgs/by-name/om/omniroute/package.nix
-@@ -20,7 +20,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "omniroute";
--  version = "3.8.54";
-+  version = "3.8.54-hotfix.1";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
-     owner = "cheaper-inference";
-     repo = "OmniRoute";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KDxELGSEZx33UPTykC2Fh5t3BAvrcCoSWwEiA1qEuvc=";
-+    hash = "sha256-HQ3T9D36Ln7uhqI+3Ne7ltUzA7SIRAowVg1Nk71Touc=";
-   };
- 
-   patches = [
-@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
-   ];
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-j4FY5YaIN+PqI1BurtfI5DRdQif3tKIsTpthOo+7A/Q=";
-+  npmDepsHash = "sha256-d2vCtoU8RF3ctDsE6i3WgJSSVVfkAKNT8xRsrQOQ8A8=";
- 
-   env = {
-     # Prevent onnxruntime-node to download GPU support files
+@@ -112,7 +112,7 @@ buildNpmPackage (finalAttrs: {
+   meta = {
+     description = "AI gateway supporting 300+ providers";
+     homepage = "https://omniroute.online/";
+-    changelog = "https://github.com/diegosouzapw/OmniRoute/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/cheaper-inference/OmniRoute/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ mynacol ];
+     mainProgram = "omniroute";
