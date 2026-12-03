@@ -1,44 +1,62 @@
-From: "Subhrajyoti Sen" <subhrajyoti12@gmail.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotlin-native: 2.4.21 -> 2.5.0
-Date: Thu, 03 Dec 2026 14:57:44 +0000
-Message-ID: <597079.patch.6d1b3845e57a@nixpkgs.nixlore.dev>
-In-Reply-To: <597079@nixpkgs.nixlore.dev>
-References: <597079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] vscode: 1.148.0 -> 1.149.0
+Date: Thu, 03 Dec 2026 15:04:28 +0000
+Message-ID: <597080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597079/commits/6d1b3845e57a334d448ba2482878e45800317c31
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597080
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kotlin-native/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Backport https://github.com/NixOS/nixpkgs/pull/596581 to release-26.11:
 
-diff --git a/pkgs/by-name/ko/kotlin-native/package.nix b/pkgs/by-name/ko/kotlin-native/package.nix
-index a1fb48d4a85c..89614e0587cd 100644
---- a/pkgs/by-name/ko/kotlin-native/package.nix
-+++ b/pkgs/by-name/ko/kotlin-native/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kotlin-native";
--  version = "2.4.21";
-+  version = "2.5.0";
- 
-   src =
-     let
-@@ -26,9 +26,9 @@ stdenv.mkDerivation rec {
-       getHash =
-         arch:
-         {
--          "macos-aarch64" = "sha256-v07bUm2R4X0IYhAvaSUFJdeI55AR+GwsZDYnSa3yYK4=";
--          "macos-x86_64" = "sha256-dBeZ8WOtJA9/5U+uUzRJDFqKj8qbnp05SV20l7Txdjw=";
--          "linux-x86_64" = "sha256-STXYyNqQotKo/1HafSwmTA1gJuHTWo8WniGNkgmWVng=";
-+          "macos-aarch64" = "sha256-cMXp/QZ7P2h6ufF2hCs1OXLL1nWUXPLtSh8pjCERLRk=";
-+          "macos-x86_64" = "sha256-ABnfxLMtY8E5KqJkrtIlPB4ML7CSFvjizCabv7i7SbU=";
-+          "linux-x86_64" = "sha256-H0VgNZIhHwvVwj0x+YRmJd5LwWpox8UAEeLhqCeCwlM=";
-         }
-         .${arch};
-     in
+ Had to resolve a merge conflict because [the automatic backport of @nixpkgs-ci (bot) to release-26.11 failed.](https://github.com/NixOS/nixpkgs/pull/596581#issuecomment-7371576411).
+That was because I think https://github.com/NixOS/nixpkgs/commit/e4d4c28121ee40a942c26352bce0b80751c740b1 changed `longName` and `rev` was too near for git.
+
+ See here: https://github.com/NixOS/nixpkgs/commit/e4d4c28121ee40a942c26352bce0b80751c740b1#diff-f9d6b16d5e4f485ab53a0d7c4c3320e3821f820040a14fc3ca092ae16b9d5e7dL54
+
+> Update Visual Studio Code from 1.148.0 to 1.149.0.
+
+> Updates hashes and version for vscode.
+
+> Changelog: https://code.visualstudio.com/updates/v1_149 (cherry picked from commit 28138a79fdc867c5e617aaed1454f038e649aecb)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] binary file, in `./results/vscode-x86_64-linux/bin/code`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597080
+base-commit: be522f3701481b6534947df32139c4b64e623ac4
