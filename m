@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.arabic-reshaper: 3.0.1 -> 3.1.0
-Date: Thu, 03 Dec 2026 23:02:41 +0000
-Message-ID: <597248.patch.8e09688fdbe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pretix: 2026.9.3 -> 2026.10.0
+Date: Thu, 03 Dec 2026 23:02:42 +0000
+Message-ID: <597248.patch.a3464bc1a4c1@nixpkgs.nixlore.dev>
 In-Reply-To: <597248@nixpkgs.nixlore.dev>
 References: <597248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597248/commits/8e09688fdbe13be3a73c88ddd6404cf21814ae0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597248/commits/a3464bc1a4c17d58fae4abbba0808a3b84d3cb5a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mpcabd/python-arabic-reshaper/releases/tag/v3.1.0
+https://pretix.eu/about/en/blog/20261130-release-2026-10-0/
 ---
- pkgs/development/python-modules/arabic-reshaper/default.nix | 4 ++--
+ pkgs/by-name/pr/pretix/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arabic-reshaper/default.nix b/pkgs/development/python-modules/arabic-reshaper/default.nix
-index 5213f48992e5..cac8a4789ebe 100644
---- a/pkgs/development/python-modules/arabic-reshaper/default.nix
-+++ b/pkgs/development/python-modules/arabic-reshaper/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "arabic-reshaper";
--  version = "3.0.1";
-+  version = "3.1.0";
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 7d91b4d104c8..813fd6d9d275 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -41,14 +41,14 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "pretix";
+-  version = "2026.9.3";
++  version = "2026.10.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mpcabd";
-     repo = "python-arabic-reshaper";
+     owner = "pretix";
+     repo = "pretix";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-6i/YcYod341bg9tThZRwvaFRbtU/LxCeirq0yzmMuBI=";
-+    hash = "sha256-IyxhwJOpTzOHK70DaZbEcpF6r/YesZt9cJsC2J2XV7Q=";
+-    hash = "sha256-2SJKD695fdhX8caMonId+YshfCnyJohxEPOAy2yRjqI=";
++    hash = "sha256-WT/t8J5mGSMlrxkxWnZXbJUApqGqbQyUnt/aPzsHcy4=";
    };
  
-   build-system = [ hatchling ];
+   patches = [
