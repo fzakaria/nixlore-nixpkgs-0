@@ -1,53 +1,43 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] atuin: 18.24.8 -> 18.26.0
-Date: Thu, 03 Dec 2026 21:43:52 +0000
-Message-ID: <597223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] atuin: 18.24.8 -> 18.26.0
+Date: Thu, 03 Dec 2026 21:43:53 +0000
+Message-ID: <597223.patch.b86ac82fdef7@nixpkgs.nixlore.dev>
+In-Reply-To: <597223@nixpkgs.nixlore.dev>
+References: <597223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597223/commits/b86ac82fdef791dd92c0191d029575f1d5db235f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disabled checks and removed all the code. The hope would be to streamline the update process here and lean on the existing nixos tests instead of re-running upstream's rust tests.
-
-Closes #594086
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Diff: https://github.com/atuinsh/atuin/compare/v18.24.8...v18.26.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597223
-base-commit: 68f2c7ff38faed89774608616675693858dfa50b
+ pkgs/by-name/at/atuin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+index 7439fb334c34..c5289b787402 100644
+--- a/pkgs/by-name/at/atuin/package.nix
++++ b/pkgs/by-name/at/atuin/package.nix
+@@ -20,16 +20,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "atuin";
+-  version = "18.24.8";
++  version = "18.26.0";
+ 
+   src = fetchFromGitHub {
+     owner = "atuinsh";
+     repo = "atuin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JOJ/My4/IaAzSX6NJpFfcf9bAEutuRpbjWx7zS/uzRw=";
++    hash = "sha256-M7/+0jVkwD/ojZu84YaktMqvutkN3Xc3BAv6bnDjfQY=";
+   };
+ 
+-  cargoHash = "sha256-+ov43XTWhHJj+/c2XTu3GCXExdg3q+PC4AEqOf2Nun4=";
++  cargoHash = "sha256-VmfU/3mK9uJNr/Gq16YTcw5RHRfWWDnbQvyfyLPbHA8=";
+ 
+   # crates/atuin-common/src/secrets.rs sets a `REDACT_BUDGET` of 250ms for release builds
+   # and 5s (which we increase to 30s here) for debug builds.
