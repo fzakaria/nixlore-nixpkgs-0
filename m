@@ -1,8 +1,8 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] i18next-cli: 1.93.3 -> 1.96.1
-Date: Thu, 03 Dec 2026 21:10:20 +0000
-Message-ID: <596721.closed.1796332220@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 21:10:25 +0000
+Message-ID: <596721.reopened.1796332225@nixpkgs.nixlore.dev>
 In-Reply-To: <596721@nixpkgs.nixlore.dev>
 References: <596721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
