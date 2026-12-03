@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-11-22 -> 0-unstable-2026-12-02
-Date: Thu, 03 Dec 2026 08:06:12 +0000
-Message-ID: <596746.reopened.1796285172@nixpkgs.nixlore.dev>
-In-Reply-To: <596746@nixpkgs.nixlore.dev>
-References: <596746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [26.11] doc: general cleanup to release notes
+Date: Thu, 03 Dec 2026 08:13:36 +0000
+Message-ID: <596738.r6165915047@nixpkgs.nixlore.dev>
+In-Reply-To: <596738@nixpkgs.nixlore.dev>
+References: <596738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596746
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596738#pullrequestreview-6165915047
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
