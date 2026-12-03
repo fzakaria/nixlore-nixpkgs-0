@@ -1,19 +1,16 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 03 Dec 2026 17:46:58 +0000
-Message-ID: <595697.c7387052439@nixpkgs.nixlore.dev>
-In-Reply-To: <595697@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipass: 2026.09.0 -> 2026.11.2
+Date: Thu, 03 Dec 2026 17:46:59 +0000
+Message-ID: <595683.c7387053027@nixpkgs.nixlore.dev>
+In-Reply-To: <595683@nixpkgs.nixlore.dev>
+References: <595683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#issuecomment-7387052439
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595683#issuecomment-7387053027
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just minor nitpicks, looks good.
-
-Applied, thanks!
-
-I also swapped the vendored patch for `fetchpatch`.
+Successfully created backport PR for `release-26.05`:
+- #597138
