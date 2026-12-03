@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-discord: 1.3.1 -> 1.4.0
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-orgs: 0.200 -> 0.202
 Date: Thu, 03 Dec 2026 19:46:10 +0000
-Message-ID: <597180.c7390206282@nixpkgs.nixlore.dev>
-In-Reply-To: <597180@nixpkgs.nixlore.dev>
-References: <597180@nixpkgs.nixlore.dev>
+Message-ID: <597183.c7390206557@nixpkgs.nixlore.dev>
+In-Reply-To: <597183@nixpkgs.nixlore.dev>
+References: <597183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597180#issuecomment-7390206282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597183#issuecomment-7390206557
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
