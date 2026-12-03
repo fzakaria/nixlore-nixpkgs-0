@@ -1,17 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18next-cli: 1.93.3 -> 1.96.1
-Date: Thu, 03 Dec 2026 07:03:40 +0000
-Message-ID: <596721.r6165100043@nixpkgs.nixlore.dev>
-In-Reply-To: <596721@nixpkgs.nixlore.dev>
-References: <596721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] televido: drop
+Date: Thu, 03 Dec 2026 07:18:40 +0000
+Message-ID: <596736.r6165267385@nixpkgs.nixlore.dev>
+In-Reply-To: <596736@nixpkgs.nixlore.dev>
+References: <596736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596721#pullrequestreview-6165100043
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596736#pullrequestreview-6165267385
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pbek <pbek@users.noreply.github.com>
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
