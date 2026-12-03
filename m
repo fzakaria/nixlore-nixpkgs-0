@@ -1,15 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z: init at 1.12
-Date: Thu, 03 Dec 2026 23:26:55 +0000
-Message-ID: <597161.r6180466758@nixpkgs.nixlore.dev>
-In-Reply-To: <597161@nixpkgs.nixlore.dev>
-References: <597161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] komikku: 51.4.0 -> 51.5.0
+Date: Thu, 03 Dec 2026 23:27:33 +0000
+Message-ID: <597204.merged.1796340453@nixpkgs.nixlore.dev>
+In-Reply-To: <597204@nixpkgs.nixlore.dev>
+References: <597204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597161#pullrequestreview-6180466758
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597204
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this maybe add a symlink in `$out/bin/` or something like that?  It's not very accessible hidden away in `$out/share/z/z.sh`.
+Merged into release-26.11 as f3fa71b172ffefdc789974de944f3fdf255cce80.
