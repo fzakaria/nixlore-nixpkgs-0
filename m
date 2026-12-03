@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] libgit2: disable failing Darwin test
-Date: Thu, 03 Dec 2026 00:11:29 +0000
-Message-ID: <596862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgit2: disable failing Darwin test
+Date: Thu, 03 Dec 2026 00:11:30 +0000
+Message-ID: <596862.patch.205116d8db31@nixpkgs.nixlore.dev>
+In-Reply-To: <596862@nixpkgs.nixlore.dev>
+References: <596862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596862/commits/205116d8db31cb127b82d8fba4c70f69d622d8c1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #575809.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 951d897e47460789b629053b88b2aa5e5c427c0b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596862
-base-commit: 617cb044dd37d88c1f29e09375b73862c6e866f4
+ pkgs/by-name/li/libgit2/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
+index 45f9c529e4bf..f05e36ed3068 100644
+--- a/pkgs/by-name/li/libgit2/package.nix
++++ b/pkgs/by-name/li/libgit2/package.nix
+@@ -88,6 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
+     testArgs+=(-xrepo::init::extended_1)
+     testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
+ 
++    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
++      # macOS 27 returns EINVAL where earlier versions returned ENOTEMPTY.
++      testArgs+=(-xcheckout::icase::overwrites_links_for_folders_when_forced)
++    ''}
++
+     (
+       set -x
+       ./libgit2_tests ''${testArgs[@]}
