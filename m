@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildDartApplication: fix regression with broken LD_LIBRARY_PATH of several dart/flutter apps
-Date: Thu, 03 Dec 2026 14:51:07 +0000
-Message-ID: <597053.merged.1796309467@nixpkgs.nixlore.dev>
-In-Reply-To: <597053@nixpkgs.nixlore.dev>
-References: <597053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bms-to-osu: use dotnet 10
+Date: Thu, 03 Dec 2026 14:59:33 +0000
+Message-ID: <596971.merged.1796309973@nixpkgs.nixlore.dev>
+In-Reply-To: <596971@nixpkgs.nixlore.dev>
+References: <596971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597053
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596971
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9c7b85161f93780865eef2a3b1a940c2c418012.
+Merged into master as 0a1669c1a85d24a5723d3e5b8526978c6940227a.
