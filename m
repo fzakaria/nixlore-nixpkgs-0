@@ -1,57 +1,55 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotenberg: 9.11.0 -> 9.11.1
-Date: Thu, 03 Dec 2026 01:23:39 +0000
-Message-ID: <596877.patch.88e86398cd11@nixpkgs.nixlore.dev>
-In-Reply-To: <596877@nixpkgs.nixlore.dev>
-References: <596877@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] home-assistant: 2026.11.3 -> 2026.12.0
+Date: Thu, 03 Dec 2026 01:24:21 +0000
+Message-ID: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596877/commits/88e86398cd11fa762078609db4d44b810dc7416c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4dedaaa37a17b5125b0e8cbbad970baf4af565b0)
----
- pkgs/by-name/go/gotenberg/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/home-assistant/core/compare/2026.11.3...2026.12.0
 
-diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
-index a301e6d9251e..ab274f41f651 100644
---- a/pkgs/by-name/go/gotenberg/package.nix
-+++ b/pkgs/by-name/go/gotenberg/package.nix
-@@ -17,13 +17,13 @@ let
- 
-   lok = buildGoModule (finalAttrs: {
-     pname = "lok";
--    version = "0.0.8";
-+    version = "0.0.9";
- 
-     src = fetchFromGitHub {
-       owner = "gotenberg";
-       repo = "lok";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-a4sn9W40ZCgbinovEKH/zKjw3AwbvXdR45FUxAu+Bwc=";
-+      hash = "sha256-mVXBJEaF2oudK0l+9eKKk/1jkXw2CP1B62ye3EOJ3C4=";
-     };
- 
-     patches = [ ./lok-script-xlb-writable.patch ];
-@@ -44,7 +44,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "gotenberg";
--  version = "9.11.0";
-+  version = "9.11.1";
- 
-   outputs = [
-     "out"
-@@ -55,7 +55,7 @@ buildGoModule (finalAttrs: {
-     owner = "gotenberg";
-     repo = "gotenberg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+b+2peOhkS7pwfG5ZSXI/qUdvmBAQewtJqpYYFpPPcY=";
-+    hash = "sha256-H3mQHTSSGQPKXO3eFtxrCtjVn3WiqH21oXCJIjYDr8Q=";
-   };
- 
-   vendorHash = "sha256-b1fDgU89ab5RXRsbu5gDJCXEcbri3VTa+91PDcYWfz4=";
+Changelog: https://www.home-assistant.io/blog/2026/12/02/release-202612/
+
+Closes #597399 Closes #597033 Closes #596979 Closes #595930 Closes #593615 Closes #592820 Closes #592688 Closes #592472 Closes #592386 Closes #592093 Closes #591864 Closes #591182 Closes #590360 Closes #590180 Closes #589527
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596878
+base-commit: 1b75a1979c367762d5c8e440f6cf2a7ce1333399
