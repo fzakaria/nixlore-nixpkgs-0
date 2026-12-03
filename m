@@ -1,29 +1,29 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/33] meshtastic-web: remove myself from maintainership
-Date: Thu, 03 Dec 2026 22:08:32 +0000
-Message-ID: <597230.patch.56e9d14d0d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/33] meshtasticd: remove myself from maintainership
+Date: Thu, 03 Dec 2026 22:08:33 +0000
+Message-ID: <597230.patch.c34591c11020@nixpkgs.nixlore.dev>
 In-Reply-To: <597230@nixpkgs.nixlore.dev>
 References: <597230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597230/commits/56e9d14d0d028df0576f76097eb3d0e87dcf1011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597230/commits/c34591c11020f13f53957ed57d3b8211c6585717
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meshtastic-web/package.nix | 2 +-
+ pkgs/by-name/me/meshtasticd/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/me/meshtastic-web/package.nix b/pkgs/by-name/me/meshtastic-web/package.nix
-index e9a2cfed3289..543be4b86155 100644
---- a/pkgs/by-name/me/meshtastic-web/package.nix
-+++ b/pkgs/by-name/me/meshtastic-web/package.nix
-@@ -76,6 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/meshtastic/web";
+diff --git a/pkgs/by-name/me/meshtasticd/package.nix b/pkgs/by-name/me/meshtasticd/package.nix
+index 12989bbd41e7..296dcca0eddf 100644
+--- a/pkgs/by-name/me/meshtasticd/package.nix
++++ b/pkgs/by-name/me/meshtasticd/package.nix
+@@ -162,6 +162,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "meshtasticd";
      license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.all;
+     platforms = lib.platforms.linux;
 -    maintainers = with lib.maintainers; [ drupol ];
 +    maintainers = [ ];
    };
