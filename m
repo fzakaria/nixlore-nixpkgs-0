@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] corectrl: 1.5.2 -> 1.5.3
-Date: Thu, 03 Dec 2026 18:47:03 +0000
-Message-ID: <597166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corectrl: 1.5.2 -> 1.5.3
+Date: Thu, 03 Dec 2026 18:47:04 +0000
+Message-ID: <597166.patch.4e60861168e9@nixpkgs.nixlore.dev>
+In-Reply-To: <597166@nixpkgs.nixlore.dev>
+References: <597166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597166/commits/4e60861168e9b87977753d34c4f7087f7fe13977
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595020.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 62b1385d2d22efb42148d683f8ee3da73f1f8c07)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597166
-base-commit: 44a08430d84cf49c58964ab1f12d7b467639ade1
+ pkgs/by-name/co/corectrl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/corectrl/package.nix b/pkgs/by-name/co/corectrl/package.nix
+index 47f1de296664..912cddfcc5ca 100644
+--- a/pkgs/by-name/co/corectrl/package.nix
++++ b/pkgs/by-name/co/corectrl/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "corectrl";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   src = fetchFromGitLab {
+     owner = "corectrl";
+     repo = "corectrl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qZIHFSWxxmXCr5tyhEVaAfn25WyMVki2E0VgzOE8O3w=";
++    hash = "sha256-+ccZBH6WfBh6OUyuq4gLB+EiDkdVd/wFbCtCnH3EWOI=";
+   };
+ 
+   nativeBuildInputs = [
