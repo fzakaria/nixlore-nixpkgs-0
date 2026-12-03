@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] llhttp: 9.4.4 -> 9.5.0
-Date: Thu, 03 Dec 2026 14:00:46 +0000
-Message-ID: <597064.c7380745681@nixpkgs.nixlore.dev>
-In-Reply-To: <597064@nixpkgs.nixlore.dev>
-References: <597064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sgt-puzzles: add darwin support
+Date: Thu, 03 Dec 2026 14:02:32 +0000
+Message-ID: <597065.c7380794064@nixpkgs.nixlore.dev>
+In-Reply-To: <597065@nixpkgs.nixlore.dev>
+References: <597065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597064#issuecomment-7380745681
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597065#issuecomment-7380794064
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: aduh95 is a maintainer of all touched packages on the staging-26.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.11) for merge (#306934)
+https://github.com/user-attachments/assets/576ff73a-27bb-4cab-bdb2-564ebca6e3a5
+https://github.com/user-attachments/assets/8026c633-6fbb-4856-9a09-19e0a63226ba
+https://github.com/user-attachments/assets/125e52dd-ed91-46c2-8c02-9d3faefacfac
