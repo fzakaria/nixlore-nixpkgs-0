@@ -1,52 +1,31 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pstree: 2.39 -> 2.40; lower priority below psmisc
-Date: Thu, 03 Dec 2026 01:27:22 +0000
-Message-ID: <596879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pstree: lower priority below psmisc
+Date: Thu, 03 Dec 2026 01:27:23 +0000
+Message-ID: <596879.patch.c5f6ec441754@nixpkgs.nixlore.dev>
+In-Reply-To: <596879@nixpkgs.nixlore.dev>
+References: <596879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596879/commits/c5f6ec441754c4308dde2c2d8525e8f8d6c09540
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream moved to github 4 years ago (and hasn't released a new version since
-then). No significant changes, in changelog or diff.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596879
-base-commit: 153288a90e9228f67da0724445dd0eff35570892
+ pkgs/by-name/ps/pstree/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ps/pstree/package.nix b/pkgs/by-name/ps/pstree/package.nix
+index de1f07c2ea9f..c95232211241 100644
+--- a/pkgs/by-name/ps/pstree/package.nix
++++ b/pkgs/by-name/ps/pstree/package.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2;
+     maintainers = [ lib.maintainers.booxter ];
+     platforms = lib.platforms.unix;
+-    priority = 5; # Lower than psmisc also providing pstree on Linux platforms
++    priority = 10; # Prefer psmisc, which also provides pstree on Linux.
+     mainProgram = "pstree";
+   };
+ }
