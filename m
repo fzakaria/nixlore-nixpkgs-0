@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iets: init at 0.3.0
-Date: Thu, 03 Dec 2026 10:22:36 +0000
-Message-ID: <597008.rc4783215721@nixpkgs.nixlore.dev>
-In-Reply-To: <597008.rc4783159884@nixpkgs.nixlore.dev>
-References: <597008@nixpkgs.nixlore.dev> <597008.rc4783159884@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 10:22:53 +0000
+Message-ID: <597008.r6167851154@nixpkgs.nixlore.dev>
+In-Reply-To: <597008@nixpkgs.nixlore.dev>
+References: <597008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597008#discussion_r4783215721
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597008#pullrequestreview-6167851154
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ie/iets/package.nix b/pkgs/by-name/ie/iets/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Fast Nix evaluator and remote-build client in Rust";
-> +    homepage = "https://github.com/numtide/iets";
-> +    changelog = "https://github.com/numtide/iets/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.lgpl21Only;
-> +    maintainers = with lib.maintainers; [ GaetanLepage ];
+Approved.
 
-Done!
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
