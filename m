@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "airone01" <airone01@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] docker_25: bump docker-containerd version
-Date: Thu, 03 Dec 2026 17:03:53 +0000
-Message-ID: <597115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker_25: bump docker-containerd version
+Date: Thu, 03 Dec 2026 17:03:54 +0000
+Message-ID: <597115.patch.34b54ea90c90@nixpkgs.nixlore.dev>
+In-Reply-To: <597115@nixpkgs.nixlore.dev>
+References: <597115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597115/commits/34b54ea90c909ebfa5d8066eaab0010073ed7910
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593071.
+This patches a build failure caused by an unknown reference to an
+assembly symbol on aarch64-linux.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: airone01 <airone01@proton.me>
+(cherry picked from commit cc6d5f8d687d7f9e079ddfd61397a12c43e8b90a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597115
-base-commit: 44a08430d84cf49c58964ab1f12d7b467639ade1
+ pkgs/applications/virtualization/docker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index b7f22dcac4a4..49604425f324 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -432,8 +432,8 @@ in
+       mobyHash = "sha256-St5yLoxo8QUTu7PjNcblS/EzZm98T189RPl1y+pAyHA=";
+       runcRev = "v1.2.5";
+       runcHash = "sha256-J/QmOZxYnMPpzm87HhPTkYdt+fN+yeSUu2sv6aUeTY4=";
+-      containerdRev = "v1.7.27";
+-      containerdHash = "sha256-H94EHnfW2Z59KcHcbfJn+BipyZiNUvHe50G5EXbrIps=";
++      containerdRev = "v1.7.36";
++      containerdHash = "sha256-nV3mkZ59Zm59XgEWL7U1B2fPdvNB51TGgvcrVMdQNuI";
+       tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
+       tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
+     };
