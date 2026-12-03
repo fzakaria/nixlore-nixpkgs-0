@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] libz: drop
-Date: Thu, 03 Dec 2026 20:49:57 +0000
-Message-ID: <597089.c7391869581@nixpkgs.nixlore.dev>
-In-Reply-To: <597089@nixpkgs.nixlore.dev>
-References: <597089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] tailscale: 1.104.7 -> 1.106.3
+Date: Thu, 03 Dec 2026 20:53:38 +0000
+Message-ID: <597119.r6178356769@nixpkgs.nixlore.dev>
+In-Reply-To: <597119@nixpkgs.nixlore.dev>
+References: <597119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089#issuecomment-7391869581
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597119#pullrequestreview-6178356769
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased since another PR was merged that removed libz from libppd. The previous nixpkgs-review run still applies.
+Approved.
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
