@@ -1,28 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust/hooks: remap build dir to /build on Darwin
-Date: Thu, 03 Dec 2026 21:04:55 +0000
-Message-ID: <561970.rc4791477415@nixpkgs.nixlore.dev>
-In-Reply-To: <561970.patch.d177f79145f4@nixpkgs.nixlore.dev>
-References: <561970@nixpkgs.nixlore.dev> <561970.patch.d177f79145f4@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 22:53:40 +0000
+Message-ID: <561970.c7394830430@nixpkgs.nixlore.dev>
+In-Reply-To: <561970@nixpkgs.nixlore.dev>
+References: <561970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561970#discussion_r4791477415
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561970#issuecomment-7394830430
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/test/default.nix b/pkgs/build-support/rust/hooks/test/default.nix
-> @@ -26,6 +26,37 @@
-> [...]
-> +      rustPlatform.cargoSetupHook
-> +      cargo
-> +    ];
-> +    buildPhase = ''
-> +      runHook preBuild
-> +      remapFlag="--remap-path-prefix=$NIX_BUILD_TOP=/build"
-> +      ${
-> +        if stdenv.buildPlatform.isDarwin then
-
-also linux without sandbox need this
-also windows need this
+im with winter here, i think this is the wrong shape of approach. cargo 1.101 will have a trim-paths option in the profile, and i think that's (along with rustc's new remap scope features) a much better fit for what we're going for here. we should do that on all platforms instead. i plan to prototype that once the release is out.
