@@ -1,39 +1,51 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "doc/release-notes: add release dates"
-Date: Thu, 03 Dec 2026 08:37:28 +0000
-Message-ID: <596985.patch.4d9b74e6c3fc@nixpkgs.nixlore.dev>
-In-Reply-To: <596985@nixpkgs.nixlore.dev>
-References: <596985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyschlage: 2026.9.0 -> 2026.11.2
+Date: Thu, 03 Dec 2026 08:37:45 +0000
+Message-ID: <596986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596985/commits/4d9b74e6c3fc7ab77d0a0fbaabb09d77154a61a1
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596986
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2611.section.md              | 2 +-
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/dknowles2/pyschlage/releases/tag/2026.11.2
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 9b7ac8333c7b..30bf2b55d0a2 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -1,4 +1,4 @@
--# Nixpkgs 26.11 ("Zokor", 2026.12/03) {#sec-nixpkgs-release-26.11}
-+# Nixpkgs 26.11 ("Zokor", 2026.11/??) {#sec-nixpkgs-release-26.11}
- 
- ## Highlights {#sec-nixpkgs-release-26.11-highlights}
- 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 1661cc9e8369..1deed92ace20 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -1,4 +1,4 @@
--# Release 26.11 ("Zokor", 2026.12/03) {#sec-release-26.11}
-+# Release 26.11 ("Zokor", 2026.11/??) {#sec-release-26.11}
- 
- ## Highlights {#sec-release-26.11-highlights}
- 
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596986
+base-commit: 9a42285c33efb6fb8e0bd8296f729ef16c53fce6
