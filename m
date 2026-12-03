@@ -1,15 +1,21 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.22.0 -> 2.22.1
-Date: Thu, 03 Dec 2026 18:21:37 +0000
-Message-ID: <596515.merged.1796322097@nixpkgs.nixlore.dev>
-In-Reply-To: <596515@nixpkgs.nixlore.dev>
-References: <596515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.5.11 -> 0.6.0
+Date: Thu, 03 Dec 2026 18:25:42 +0000
+Message-ID: <596548.r6175929770@nixpkgs.nixlore.dev>
+In-Reply-To: <596548@nixpkgs.nixlore.dev>
+References: <596548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596515
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596548#pullrequestreview-6175929770
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8459cdb81e5427659ddb13f0fcc3d008579858f3.
+Approved.
+
+- Diff LGTM
+- Verified that the package builds on `x86_64-linux`
+- Verified basic functionality of the `prek` binary on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
