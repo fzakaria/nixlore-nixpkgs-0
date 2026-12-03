@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ns-3: propagated pythonEnv prevents devShells custom Python envs from working properly
-Date: Thu, 03 Dec 2026 14:17:48 +0000
-Message-ID: <595801.c7381210191@nixpkgs.nixlore.dev>
-In-Reply-To: <595801@nixpkgs.nixlore.dev>
-References: <595801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawarich: fix reproducibility
+Date: Thu, 03 Dec 2026 16:42:05 +0000
+Message-ID: <595768.merged.1796316125@nixpkgs.nixlore.dev>
+In-Reply-To: <595768@nixpkgs.nixlore.dev>
+References: <595768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595801#issuecomment-7381210191
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595768
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-improvements are welcome but do it as separate PRs to make it easier to review/merge. Priority on the version bump. And if you want to become maintainer replace me, I dont use ns-3 anymore and very unlikely to do it in the future, it's best to have as a contact point someone more uptodate with the software.
+Merged into master as 1be8ed8c3621692e07e738e1a9d31ca62dba2e53.
