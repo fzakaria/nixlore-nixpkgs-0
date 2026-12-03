@@ -1,15 +1,19 @@
 From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] buildstream: 2.8.1 -> 2.8.2
-Date: Thu, 03 Dec 2026 16:29:58 +0000
-Message-ID: <596882.c7384940301@nixpkgs.nixlore.dev>
-In-Reply-To: <596882@nixpkgs.nixlore.dev>
-References: <596882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croaring: 5.5.5 -> 5.6.0
+Date: Thu, 03 Dec 2026 16:30:48 +0000
+Message-ID: <596901.r6173969344@nixpkgs.nixlore.dev>
+In-Reply-To: <596901@nixpkgs.nixlore.dev>
+References: <596901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596882#issuecomment-7384940301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596901#pullrequestreview-6173969344
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Regular update, should be OK to go. I see no build failures in the MR description from @r-ryantm, so anticipate no breakage to the best of my knowledge.
+
+Reviewed-by: shymega <shymega@users.noreply.github.com>
