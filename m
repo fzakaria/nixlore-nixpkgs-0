@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] docker-credential-gcr: 2.2.2 -> 2.2.3
-Date: Thu, 03 Dec 2026 08:18:24 +0000
-Message-ID: <596974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-credential-gcr: 2.2.2 -> 2.2.3
+Date: Thu, 03 Dec 2026 08:18:25 +0000
+Message-ID: <596974.patch.267f8ffbefb1@nixpkgs.nixlore.dev>
+In-Reply-To: <596974@nixpkgs.nixlore.dev>
+References: <596974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596974/commits/267f8ffbefb1fdcdcc4532871750bb5eae6b6444
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596932.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c823ec1ee2cfb59bed4718058cab8986cd44c6dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596974
-base-commit: efb3b077a911fc4a0bb191089f7aca13c30c178c
+ pkgs/by-name/do/docker-credential-gcr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/do/docker-credential-gcr/package.nix b/pkgs/by-name/do/docker-credential-gcr/package.nix
+index 0fc19f73c3db..1b4b771c961e 100644
+--- a/pkgs/by-name/do/docker-credential-gcr/package.nix
++++ b/pkgs/by-name/do/docker-credential-gcr/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "docker-credential-gcr";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "GoogleCloudPlatform";
+     repo = "docker-credential-gcr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-o8A5RTcUJ4TBVNxu6QFb+y6dnMTv3mWzSQypAywvito=";
++    hash = "sha256-Ffr0Isxqgb2LcRJys8lFBzewKJ7z/ABTfucYitj0H/8=";
+   };
+ 
+   postPatch = ''
