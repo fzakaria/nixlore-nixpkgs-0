@@ -1,32 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] methane: add iedame to maintainers
-Date: Thu, 03 Dec 2026 20:59:23 +0000
-Message-ID: <597208.patch.34e97f104c04@nixpkgs.nixlore.dev>
-In-Reply-To: <597208@nixpkgs.nixlore.dev>
-References: <597208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] traccar: 6.17.0 -> 6.18.0
+Date: Thu, 03 Dec 2026 21:03:01 +0000
+Message-ID: <597209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597208/commits/34e97f104c048769613f9c9b1cc0837a6855d33a
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/me/methane/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #596852.
 
-diff --git a/pkgs/by-name/me/methane/package.nix b/pkgs/by-name/me/methane/package.nix
-index 856730638872..e2b004730301 100644
---- a/pkgs/by-name/me/methane/package.nix
-+++ b/pkgs/by-name/me/methane/package.nix
-@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/rombust/methane";
-     changelog = "https://github.com/rombust/methane/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iedame ];
-     mainProgram = "methane";
-     platforms = lib.platforms.linux;
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597209
+base-commit: e40f80e3740a8603fd712357fd040f804f6e35fc
