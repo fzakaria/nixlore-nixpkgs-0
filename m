@@ -1,17 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] ghc: 9.12.5-rc4 -> 9.12.5-rc5
-Date: Thu, 03 Dec 2026 08:48:42 +0000
-Message-ID: <596158.c7372775212@nixpkgs.nixlore.dev>
-In-Reply-To: <596158@nixpkgs.nixlore.dev>
-References: <596158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netboxPlugins.netbox-vcenter-server: init at 0.9.3
+Date: Thu, 03 Dec 2026 11:50:53 +0000
+Message-ID: <596159.rc4784233212@nixpkgs.nixlore.dev>
+In-Reply-To: <596159.rc4773594802@nixpkgs.nixlore.dev>
+References: <596159@nixpkgs.nixlore.dev> <596159.rc4773594802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596158#issuecomment-7372775212
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596159#discussion_r4784233212
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could create a situation where master is behind release-26.11
+> diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-vcenter-server/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-vcenter-server/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  python,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "netbox-vcenter-server";
+> +  version = "0.9.3";
+> +
+> +  pyproject = true;
 
-We could also cherry-pick the bump to rc5 to unstable staging already.
+Yeah, I noticed that too (that plugins do build but don't work).
+The plugins I am submitting are 1:1 code that I have running (and ofc working) in a live instance of the most recent netbox. Maybe I could add that to the PR description.
