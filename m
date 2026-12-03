@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.104.7 -> 1.106.3
-Date: Thu, 03 Dec 2026 17:03:45 +0000
-Message-ID: <596873.c7385898391@nixpkgs.nixlore.dev>
-In-Reply-To: <596873@nixpkgs.nixlore.dev>
-References: <596873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.263.0 -> 1.264.0
+Date: Thu, 03 Dec 2026 17:07:49 +0000
+Message-ID: <596888.c7386008729@nixpkgs.nixlore.dev>
+In-Reply-To: <596888@nixpkgs.nixlore.dev>
+References: <596888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596873#issuecomment-7385898391
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596888#issuecomment-7386008729
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`go-ipn` failure seems to probably be flaky under load(ran it again alone and it passed), and the `go-tsnet` failure is an upstream test issue that was fixed with https://github.com/tailscale/tailscale/pull/22635 , which wasn't in this release. Good to merge imo.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596888 --package wasm-tools`
+Commit: `d3c7c30003b27f5c4201f318fa209451a5c0e666`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- wasm-tools
