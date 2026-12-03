@@ -1,114 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hydra: re-use cargoDeps accross all packages
+Subject: =?utf-8?q?[PATCH_00/13]_openafs:_1.8.16.1_=E2=86=92_1.8.17,_packaging_cle?= =?utf-8?q?anup?=
 Date: Thu, 03 Dec 2026 21:05:27 +0000
-Message-ID: <597210.patch.ddeedd19d0c5@nixpkgs.nixlore.dev>
-In-Reply-To: <597210@nixpkgs.nixlore.dev>
-References: <597210@nixpkgs.nixlore.dev>
+Message-ID: <597211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597210/commits/ddeedd19d0c5be757b561b1accba3172ad31f5cb
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597211
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydra-ad-hoc/package.nix       | 2 +-
- pkgs/by-name/hy/hydra-builder/package.nix      | 2 +-
- pkgs/by-name/hy/hydra-evaluator/package.nix    | 2 +-
- pkgs/by-name/hy/hydra-queue-runner/package.nix | 2 +-
- pkgs/by-name/hy/hydra-ws/package.nix           | 2 +-
- pkgs/by-name/hy/hydra/package.nix              | 8 ++++++++
- 6 files changed, 13 insertions(+), 5 deletions(-)
+Upgrade OpenAFS from 1.8.16.1 to 1.8.17.
 
-diff --git a/pkgs/by-name/hy/hydra-ad-hoc/package.nix b/pkgs/by-name/hy/hydra-ad-hoc/package.nix
-index c607b00ba870..088dbb2699a8 100644
---- a/pkgs/by-name/hy/hydra-ad-hoc/package.nix
-+++ b/pkgs/by-name/hy/hydra-ad-hoc/package.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (hydra) version src;
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-1hBknwIWH2dDgnsbjOPZYwa/IHieYaOmq5J0KKPnNhE=";
-+  inherit (hydra) cargoDeps;
- 
-   cargoBuildFlags = [
-     "--package"
-diff --git a/pkgs/by-name/hy/hydra-builder/package.nix b/pkgs/by-name/hy/hydra-builder/package.nix
-index 808a7c31dd53..b8aafc67331a 100644
---- a/pkgs/by-name/hy/hydra-builder/package.nix
-+++ b/pkgs/by-name/hy/hydra-builder/package.nix
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (hydra) version src;
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-1hBknwIWH2dDgnsbjOPZYwa/IHieYaOmq5J0KKPnNhE=";
-+  inherit (hydra) cargoDeps;
- 
-   cargoBuildFlags = [
-     "--package"
-diff --git a/pkgs/by-name/hy/hydra-evaluator/package.nix b/pkgs/by-name/hy/hydra-evaluator/package.nix
-index 3bca52ed3545..8b8db3f79f3e 100644
---- a/pkgs/by-name/hy/hydra-evaluator/package.nix
-+++ b/pkgs/by-name/hy/hydra-evaluator/package.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (hydra) version src;
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-1hBknwIWH2dDgnsbjOPZYwa/IHieYaOmq5J0KKPnNhE=";
-+  inherit (hydra) cargoDeps;
- 
-   cargoBuildFlags = [
-     "--package"
-diff --git a/pkgs/by-name/hy/hydra-queue-runner/package.nix b/pkgs/by-name/hy/hydra-queue-runner/package.nix
-index 79739fdbdf4a..b157d544d652 100644
---- a/pkgs/by-name/hy/hydra-queue-runner/package.nix
-+++ b/pkgs/by-name/hy/hydra-queue-runner/package.nix
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (hydra) version src;
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-1hBknwIWH2dDgnsbjOPZYwa/IHieYaOmq5J0KKPnNhE=";
-+  inherit (hydra) cargoDeps;
- 
-   cargoBuildFlags = [
-     "--package"
-diff --git a/pkgs/by-name/hy/hydra-ws/package.nix b/pkgs/by-name/hy/hydra-ws/package.nix
-index 1b8694b2468a..59f2a0f8c915 100644
---- a/pkgs/by-name/hy/hydra-ws/package.nix
-+++ b/pkgs/by-name/hy/hydra-ws/package.nix
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (hydra) version src;
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-1hBknwIWH2dDgnsbjOPZYwa/IHieYaOmq5J0KKPnNhE=";
-+  inherit (hydra) cargoDeps;
- 
-   cargoBuildFlags = [
-     "--package"
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index d35994e537f7..ebec0c9e97fe 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -7,6 +7,7 @@
-   nix-eval-jobs,
-   nixosTests,
-   perlPackages,
-+  rustPlatform,
-   buildEnv,
-   unstableGitUpdater,
- 
-@@ -252,6 +253,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     inherit hydraPrograms nix-perl perlDeps;
-+    # Shared by the Rust components built from the same source:
-+    # hydra-{ad-hoc,builder,evaluator,queue-runner,ws}
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-+      inherit (finalAttrs) src;
-+      name = "hydra-${finalAttrs.version}";
-+      hash = "sha256-ARCmDCIEPfZhgL2NOHHdRr6x8q8UWAPvMxW1d5TKJ3E=";
-+    };
-     nix = nixComponents.nix-cli;
-     tests = { inherit (nixosTests) hydra; };
-     updateScript = unstableGitUpdater { };
+- https://lists.openafs.org/pipermail/openafs-announce/2026/000562.html
+- https://www.openafs.org/dl/openafs/1.8.17/RELNOTES-1.8.17
+- https://www.openafs.org/dl/openafs/1.8.17/ChangeLog
+
+Clean up the package, and add myself as a maintainer (I was previously only listed in `module.nix`).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597211
+base-commit: b9260326d2f773273150db13edf3ee2fba564694
