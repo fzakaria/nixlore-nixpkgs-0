@@ -1,45 +1,24 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-branchless: libz -> zlib
-Date: Thu, 03 Dec 2026 16:03:24 +0000
-Message-ID: <597098.patch.c279b542c7f3@nixpkgs.nixlore.dev>
-In-Reply-To: <597098@nixpkgs.nixlore.dev>
-References: <597098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] forgejo-runner: 13.2.2 -> 13.3.0
+Date: Thu, 03 Dec 2026 16:05:07 +0000
+Message-ID: <597099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597098/commits/c279b542c7f3873c4b2953a852d431f50298d93d
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-branchless/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #596404.
 
-diff --git a/pkgs/by-name/gi/git-branchless/package.nix b/pkgs/by-name/gi/git-branchless/package.nix
-index 9176f5389bb9..4a49ec599d22 100644
---- a/pkgs/by-name/gi/git-branchless/package.nix
-+++ b/pkgs/by-name/gi/git-branchless/package.nix
-@@ -7,10 +7,10 @@
-   pkg-config,
-   rustPlatform,
-   libgit2,
--  libz,
-   sqlite,
-   stdenv,
-   versionCheckHook,
-+  zlib,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -38,9 +38,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     ncurses
-     libgit2
--    libz
-     openssl
-     sqlite
-+    zlib
-   ];
- 
-   postInstall = lib.optionalString (with stdenv; buildPlatform.canExecute hostPlatform) ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597099
+base-commit: c819d600fd966969a4e3d5d6541737cfdbd7831a
