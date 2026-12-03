@@ -1,8 +1,8 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro.bsnes: 0-unstable-2026-11-06 -> 0-unstable-2026-11-25
-Date: Thu, 03 Dec 2026 08:59:48 +0000
-Message-ID: <596704.closed.1796288388@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 08:59:52 +0000
+Message-ID: <596704.reopened.1796288392@nixpkgs.nixlore.dev>
 In-Reply-To: <596704@nixpkgs.nixlore.dev>
 References: <596704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
