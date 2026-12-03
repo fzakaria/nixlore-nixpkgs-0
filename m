@@ -1,20 +1,51 @@
-From: "Max-42" <Max-42@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode: 1.146.0 -> 1.149.0
-Date: Thu, 03 Dec 2026 15:57:44 +0000
-Message-ID: <597092.c7384023330@nixpkgs.nixlore.dev>
-In-Reply-To: <597092@nixpkgs.nixlore.dev>
-References: <597092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] detect-secrets: fix src hash mismatch
+Date: Thu, 03 Dec 2026 15:58:48 +0000
+Message-ID: <597097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597092#issuecomment-7384023330
-X-GitHub-Login: Max-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597097
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In reply to [https://github.com/NixOS/nixpkgs/pull/597092#pullrequestreview-6173136338](https://github.com/NixOS/nixpkgs/pull/597092#pullrequestreview-6173136338):
+Remove `leaveDotGit`, which is presumably the cause of the hash mismatch, as it's very difficult to make the `.git` directory deterministic.  Instead, run `git init` immediately before running tests, so the test suite is running in a git repository as it expects.
 
-I skipped the commits from PR [https://github.com/NixOS/nixpkgs/pull/589900](https://github.com/NixOS/nixpkgs/pull/589900) and [https://github.com/NixOS/nixpkgs/pull/593055](https://github.com/NixOS/nixpkgs/pull/593055) because:
+## Things done
 
-master and 26.11(-beta) have dropped x86_64-darwin, so I would have had to fix that for every commit in between.
-Resolving each conflict and adding x86_64-darwin back separately would be rather pointless and tedious work.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597097
+base-commit: d55bcb9870a41c014c250eee92d5bb45066f2910
