@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clpeak: 3.0.4 -> 3.1.0
-Date: Thu, 03 Dec 2026 20:34:30 +0000
-Message-ID: <594019.c7391450917@nixpkgs.nixlore.dev>
-In-Reply-To: <594019@nixpkgs.nixlore.dev>
-References: <594019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.5.5 -> 0.5.19
+Date: Thu, 03 Dec 2026 20:34:39 +0000
+Message-ID: <594036.c7391454360@nixpkgs.nixlore.dev>
+In-Reply-To: <594036@nixpkgs.nixlore.dev>
+References: <594036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594019#issuecomment-7391450917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594036#issuecomment-7391454360
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594019`
-Commit: `4b70097ef23cb3a63c4e9493a1e302486482c341`
+Command: `nixpkgs-review pr 594036`
+Commit: `2053118d84cb116b0672e63e0dfa3fb6956eba3f`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- clpeak
+- flyctl
