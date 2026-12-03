@@ -1,30 +1,33 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/33] rs-reticulum: remove myself from maintainership
-Date: Thu, 03 Dec 2026 22:08:44 +0000
-Message-ID: <597230.patch.12d59bf46656@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/33] sideband: remove myself from maintainership
+Date: Thu, 03 Dec 2026 22:08:45 +0000
+Message-ID: <597230.patch.e6556170955d@nixpkgs.nixlore.dev>
 In-Reply-To: <597230@nixpkgs.nixlore.dev>
 References: <597230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597230/commits/12d59bf46656581e8e806bf6c5a7cf9a97115a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597230/commits/e6556170955d1a417551dfd3321d05d8156bc140
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rs/rs-reticulum/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/si/sideband/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rs-reticulum/package.nix b/pkgs/by-name/rs/rs-reticulum/package.nix
-index 104f2d2924de..4a3d9cf0942a 100644
---- a/pkgs/by-name/rs/rs-reticulum/package.nix
-+++ b/pkgs/by-name/rs/rs-reticulum/package.nix
-@@ -56,6 +56,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Rust implementation of the Reticulum networking stack";
-     homepage = "https://github.com/ratspeak/rsReticulum";
-     license = lib.licenses.reticulum;
--    maintainers = with lib.maintainers; [ drupol ];
+diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
+index 2aabc311110d..1250c31707de 100644
+--- a/pkgs/by-name/si/sideband/package.nix
++++ b/pkgs/by-name/si/sideband/package.nix
+@@ -74,9 +74,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
+     description = "LXMF client allowing you to communicate with people or LXMF-compatible systems over Reticulum networks";
+     homepage = "https://github.com/markqvist/Sideband";
+     license = lib.licenses.cc-by-nc-sa-40;
+-    maintainers = with lib.maintainers; [
+-      drupol
+-    ];
 +    maintainers = [ ];
+     mainProgram = "sideband";
    };
  })
