@@ -1,42 +1,66 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.bluetti-modbus: 0.52.0 -> 0.79.0
-Date: Thu, 03 Dec 2026 01:24:45 +0000
-Message-ID: <596878.patch.ae8c58b35837@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.brother: 6.2.0 -> 7.0.0
+Date: Thu, 03 Dec 2026 01:24:46 +0000
+Message-ID: <596878.patch.88ae88d204cc@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/ae8c58b35837115c57153ce438fd99f1d2215849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/88ae88d204ccfbc2e0ae01c41b785ee41e56309a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bluetti-community/bluetti-modbus/compare/0.52.0...0.79.0
+Diff: https://github.com/bieniu/brother/compare/6.2.0...7.0.0
 
-Changelog: https://github.com/bluetti-community/bluetti-modbus/releases/tag/0.79.0
+Changelog: https://github.com/bieniu/brother/releases/tag/7.0.0
 ---
- pkgs/development/python-modules/bluetti-modbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/brother/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetti-modbus/default.nix b/pkgs/development/python-modules/bluetti-modbus/default.nix
-index 98c453763966..8251add97c8f 100644
---- a/pkgs/development/python-modules/bluetti-modbus/default.nix
-+++ b/pkgs/development/python-modules/bluetti-modbus/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
+index 3bc6f6d4753a..fe905afe9172 100644
+--- a/pkgs/development/python-modules/brother/default.nix
++++ b/pkgs/development/python-modules/brother/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   freezegun,
+   dacite,
++  pyasn1,
+   pyprojectVersionPatchHook,
+   pysnmp,
+   pytest-asyncio,
+@@ -12,11 +13,12 @@
+   pythonOlder,
+   setuptools,
+   syrupy,
++  tenacity,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "bluetti-modbus";
--  version = "0.52.0";
-+  version = "0.79.0";
+ buildPythonPackage rec {
+   pname = "brother";
+-  version = "6.2.0";
++  version = "7.0.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "bluetti-community";
-     repo = "bluetti-modbus";
-     tag = finalAttrs.version;
--    hash = "sha256-A8A9LsqFcVRav1ANXVDuaOB0R15vn+ADexR+cwuTt2c=";
-+    hash = "sha256-rvIpSsGhYUBcAFgGfJvuscLzI5w/dERTcDecDGVgEMY=";
+   disabled = pythonOlder "3.12";
+@@ -25,7 +27,7 @@ buildPythonPackage rec {
+     owner = "bieniu";
+     repo = "brother";
+     tag = version;
+-    hash = "sha256-VMdKcm8XUqNL3W02G9fclBUYkNKHQQb1bq1ZhpiRYs8=";
++    hash = "sha256-m+4WdqAMcaTigQDtsuidb20oAClB6ogyTXHhih8/il0=";
    };
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+   nativeBuildInputs = [
+@@ -36,7 +38,9 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     dacite
++    pyasn1
+     pysnmp
++    tenacity
+   ];
+ 
+   nativeCheckInputs = [
