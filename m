@@ -1,17 +1,16 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splayer-next: 1.2.0 -> 1.2.1
-Date: Thu, 03 Dec 2026 07:55:19 +0000
-Message-ID: <596378.r6165678374@nixpkgs.nixlore.dev>
-In-Reply-To: <596378@nixpkgs.nixlore.dev>
-References: <596378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sope: 5.12.12 -> 5.12.14
+Date: Thu, 03 Dec 2026 08:04:39 +0000
+Message-ID: <596221.c7371792081@nixpkgs.nixlore.dev>
+In-Reply-To: <596221@nixpkgs.nixlore.dev>
+References: <596221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596378#pullrequestreview-6165678374
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596221#issuecomment-7371792081
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #596953
