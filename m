@@ -1,43 +1,55 @@
 From: "Kenji Berthold" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] cosmic-initial-setup: remove openssl
-Date: Thu, 03 Dec 2026 15:20:59 +0000
-Message-ID: <597085.patch.e40d5546e89d@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] cosmic-player: remove obsolete dependencies
+Date: Thu, 03 Dec 2026 15:21:00 +0000
+Message-ID: <597085.patch.9a65503dab1a@nixpkgs.nixlore.dev>
 In-Reply-To: <597085@nixpkgs.nixlore.dev>
 References: <597085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597085/commits/e40d5546e89dd682ef3ed0f4b49441f6af23a849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597085/commits/9a65503dab1aa9bb653eedea8cf006c325fdc882
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of the same `openssl` -> `aws-lc-rs` migration.
-
-Part of: #508830
 ---
- pkgs/by-name/co/cosmic-initial-setup/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/co/cosmic-player/package.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-index c7286c8b2fd0..78d36e7c0556 100644
---- a/pkgs/by-name/co/cosmic-initial-setup/package.nix
-+++ b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-@@ -8,7 +8,6 @@
-   killall,
+diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
+index 921dfcc6613f..e13bd2a39970 100644
+--- a/pkgs/by-name/co/cosmic-player/package.nix
++++ b/pkgs/by-name/co/cosmic-player/package.nix
+@@ -10,12 +10,8 @@
    libcosmicAppHook,
-   libinput,
--  openssl,
-   udev,
-   zstd,
+   just,
+   pkg-config,
+-  alsa-lib,
+-  ffmpeg,
+   glib,
+   gst_all_1,
+-  libglvnd,
+-  libgbm,
+   nix-update-script,
    nixosTests,
-@@ -61,9 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ }:
+@@ -43,19 +39,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     just
+     pkg-config
+     libcosmicAppHook
+-    rustPlatform.bindgenHook
+   ];
  
    buildInputs = [
-     aws-lc
--    killall
-     libinput
--    openssl
-     udev
-     zstd
+-    alsa-lib
+-    ffmpeg
+     glib
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+     gst_all_1.gst-plugins-bad
+-    libgbm
+-    libglvnd
    ];
+ 
+   dontUseJustBuild = true;
