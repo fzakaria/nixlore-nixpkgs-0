@@ -1,42 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.pyaprilaire: 0.9.1 -> 0.10.0
-Date: Thu, 03 Dec 2026 01:25:21 +0000
-Message-ID: <596878.patch.537e62d11809@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.pycasperglow: 1.2.0 -> 1.3.0
+Date: Thu, 03 Dec 2026 01:25:22 +0000
+Message-ID: <596878.patch.cdec24c4c983@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/537e62d118092b3b217df1130d126fc0d423a3af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/cdec24c4c983767034b808b8a435a3c54046c417
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chamberlain2007/pyaprilaire/compare/0.9.1...0.10.0
+Diff: https://github.com/mikeodr/pycasperglow/compare/v1.2.0...v1.3.0
 
-Changelog: https://github.com/chamberlain2007/pyaprilaire/releases/tag/0.10.0
+Changelog: https://github.com/mikeodr/pycasperglow/releases/tag/v1.3.0
 ---
- pkgs/development/python-modules/pyaprilaire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pycasperglow/default.nix            | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyaprilaire/default.nix b/pkgs/development/python-modules/pyaprilaire/default.nix
-index 35cc563b3776..ada2ff69f2de 100644
---- a/pkgs/development/python-modules/pyaprilaire/default.nix
-+++ b/pkgs/development/python-modules/pyaprilaire/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/pycasperglow/default.nix b/pkgs/development/python-modules/pycasperglow/default.nix
+index ddc0ca637937..b703cdbb4dc7 100644
+--- a/pkgs/development/python-modules/pycasperglow/default.nix
++++ b/pkgs/development/python-modules/pycasperglow/default.nix
+@@ -7,21 +7,25 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   setuptools,
++  setuptools-scm,
+ }:
  
- buildPythonPackage rec {
-   pname = "pyaprilaire";
--  version = "0.9.1";
-+  version = "0.10.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pycasperglow";
+-  version = "1.2.0";
++  version = "1.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "chamberlain2007";
-     repo = "pyaprilaire";
-     tag = version;
--    hash = "sha256-5f/vo8aDQ0HVKXW/yiNYyH3zFnwvP5kv0ZEglvB5quo=";
-+    hash = "sha256-jh2P8LVmXDYVzQ15meC6OQIXa0D2RrsKL7+Pt5up2ro=";
+     owner = "mikeodr";
+     repo = "pycasperglow";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sLjEo8GSGBtx0GDAHQZad5ePQAwzChdmBE5TU+ebuFI=";
++    hash = "sha256-/P9dBdC6WCrjqIkucMynJJQz9kwOpe/On7TOdgmusss=";
    };
  
-   build-system = [ setuptools ];
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+     bleak
