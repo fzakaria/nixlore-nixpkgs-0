@@ -1,55 +1,24 @@
-From: "Sergei Zimmerman" <sergei@zimmerman.foo>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] security-wrappers: build with -static-pie
-Date: Thu, 03 Dec 2026 22:26:18 +0000
-Message-ID: <597236.patch.c457657aa081@nixpkgs.nixlore.dev>
-In-Reply-To: <597236@nixpkgs.nixlore.dev>
-References: <597236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] function-runner: 9.2.3 -> 9.2.4
+Date: Thu, 03 Dec 2026 22:26:40 +0000
+Message-ID: <597237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597236/commits/c457657aa0812d2d323202c7bc289553d8f2cc99
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a hack, but not that hacky. Until we get static-pie
-enabled by default throughout nixpkgs, this is probably the one
-place that matters most for typical nixos systems (although some would
-rather see wrappers disappear entirely, but this is still an improvement
-for most use-cases):
+Bot-based backport to `release-26.11`, triggered by a label in #597135.
 
-bin/security-wrapper: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, not stripped
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/security/wrappers/wrapper.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-index 1d809ab6c9da..69b55e77fe0d 100644
---- a/nixos/modules/security/wrappers/wrapper.nix
-+++ b/nixos/modules/security/wrappers/wrapper.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   stdenv,
-   unsecvars,
-   linuxHeaders,
-@@ -28,8 +29,15 @@ stdenv.mkDerivation {
-       ]
-   );
-   dontStrip = debug;
--  installPhase = ''
--    mkdir -p $out/bin
--    $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
--  '';
-+  installPhase =
-+    lib.optionalString (stdenv.hostPlatform.isStatic) ''
-+      # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is done,
-+      # hack in static-pie for ASLR. -static is typically appended to in makeStaticBinaries
-+      # adapter, so override it entirely.
-+      export NIX_CFLAGS_LINK="-static-pie"
-+    ''
-+    + ''
-+      mkdir -p $out/bin
-+      $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
-+    '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/597237
+base-commit: eadf230d85367db8090232146a028ddc35ffa766
