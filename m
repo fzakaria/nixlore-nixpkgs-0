@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spiffe-helper: 0.12.3 -> 0.12.4
-Date: Thu, 03 Dec 2026 21:37:41 +0000
-Message-ID: <597029.r6179049822@nixpkgs.nixlore.dev>
-In-Reply-To: <597029@nixpkgs.nixlore.dev>
-References: <597029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reframe: 1.21.0 -> 1.21.1
+Date: Thu, 03 Dec 2026 21:40:22 +0000
+Message-ID: <596977.r6179085927@nixpkgs.nixlore.dev>
+In-Reply-To: <596977@nixpkgs.nixlore.dev>
+References: <596977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597029#pullrequestreview-6179049822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596977#pullrequestreview-6179085927
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
