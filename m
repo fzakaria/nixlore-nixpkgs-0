@@ -1,15 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] corectrl: 1.5.2 -> 1.5.3
-Date: Thu, 03 Dec 2026 18:46:36 +0000
-Message-ID: <595020.merged.1796323596@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 18:47:05 +0000
+Message-ID: <595020.c7388671370@nixpkgs.nixlore.dev>
 In-Reply-To: <595020@nixpkgs.nixlore.dev>
 References: <595020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595020
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595020#issuecomment-7388671370
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 041df65eeee5a5b69fa7706309a43aef33c1338d.
+Successfully created backport PR for `release-26.11`:
+- #597166
