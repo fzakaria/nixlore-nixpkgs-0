@@ -1,50 +1,114 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/ISSUE_TEMPLATE: Mark 26.11 stable
-Date: Thu, 03 Dec 2026 09:42:55 +0000
-Message-ID: <597006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/ISSUE_TEMPLATE: Mark 26.11 stable
+Date: Thu, 03 Dec 2026 09:42:56 +0000
+Message-ID: <597006.patch.bc9382a466c5@nixpkgs.nixlore.dev>
+In-Reply-To: <597006@nixpkgs.nixlore.dev>
+References: <597006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597006/commits/bc9382a466c59fcf976b956457bf407398595cee
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597006
-base-commit: 66be7af433b5b7c1f3f0dbc1af73491111140e76
+ .github/ISSUE_TEMPLATE/01_bug_report.yml        | 4 ++--
+ .github/ISSUE_TEMPLATE/02_bug_report_darwin.yml | 4 ++--
+ .github/ISSUE_TEMPLATE/03_bug_report_nixos.yml  | 4 ++--
+ .github/ISSUE_TEMPLATE/04_build_failure.yml     | 4 ++--
+ .github/ISSUE_TEMPLATE/05_update_request.yml    | 4 ++--
+ .github/ISSUE_TEMPLATE/06_module_request.yml    | 4 ++--
+ 6 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+index 0be982667c64..afe79c62de1b 100644
+--- a/.github/ISSUE_TEMPLATE/01_bug_report.yml
++++ b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+@@ -36,8 +36,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (27.05)"
+-        - "- Beta (26.11)"
+-        - "- Stable (26.05)"
++        - "- Stable (26.11)"
++        - "- Previous Stable (26.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml b/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
+index 8b30d1e109e2..114b77bc1276 100644
+--- a/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
++++ b/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
+@@ -36,8 +36,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (27.05)"
+-        - "- Beta (26.11)"
+-        - "- Stable (26.05)"
++        - "- Stable (26.11)"
++        - "- Previous Stable (26.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml b/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
+index ab335a192326..794092f12040 100644
+--- a/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
++++ b/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
+@@ -36,8 +36,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (27.05)"
+-        - "- Beta (26.11)"
+-        - "- Stable (26.05)"
++        - "- Stable (26.11)"
++        - "- Previous Stable (26.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/04_build_failure.yml b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+index b9db28fca685..7c90360fc034 100644
+--- a/.github/ISSUE_TEMPLATE/04_build_failure.yml
++++ b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+@@ -38,8 +38,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (27.05)"
+-        - "- Beta (26.11)"
+-        - "- Stable (26.05)"
++        - "- Stable (26.11)"
++        - "- Previous Stable (26.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/05_update_request.yml b/.github/ISSUE_TEMPLATE/05_update_request.yml
+index 54d3c729263c..59b06a32b3f0 100644
+--- a/.github/ISSUE_TEMPLATE/05_update_request.yml
++++ b/.github/ISSUE_TEMPLATE/05_update_request.yml
+@@ -38,8 +38,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (27.05)"
+-        - "- Beta (26.11)"
+-        - "- Stable (26.05)"
++        - "- Stable (26.11)"
++        - "- Previous Stable (26.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/06_module_request.yml b/.github/ISSUE_TEMPLATE/06_module_request.yml
+index 67b3dbcd6932..2b18686b577d 100644
+--- a/.github/ISSUE_TEMPLATE/06_module_request.yml
++++ b/.github/ISSUE_TEMPLATE/06_module_request.yml
+@@ -36,8 +36,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (27.05)"
+-        - "- Beta (26.11)"
+-        - "- Stable (26.05)"
++        - "- Stable (26.11)"
++        - "- Previous Stable (26.05)"
+       default: 0
+     validations:
+       required: true
