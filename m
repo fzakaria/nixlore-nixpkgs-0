@@ -1,65 +1,52 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpclient: 3.2.0 -> 3.7.1
-Date: Thu, 03 Dec 2026 00:44:59 +0000
-Message-ID: <596866.patch.d10c28485ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <596866@nixpkgs.nixlore.dev>
-References: <596866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] fromager: 0.103.0 -> 0.105.0
+Date: Thu, 03 Dec 2026 00:48:20 +0000
+Message-ID: <596867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596866/commits/d10c28485ba275150a5e39f0a4948d94541a658c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596867
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gpauth now also requires gnutls to build.
----
- pkgs/by-name/gp/gpauth/package.nix   | 2 ++
- pkgs/by-name/gp/gpclient/package.nix | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+- **fromager: 0.103.0 -> 0.104.0**
+- **fromager: 0.104.0 -> 0.105.0**
 
-diff --git a/pkgs/by-name/gp/gpauth/package.nix b/pkgs/by-name/gp/gpauth/package.nix
-index b990f4b47de1..0921dd6f0c5b 100644
---- a/pkgs/by-name/gp/gpauth/package.nix
-+++ b/pkgs/by-name/gp/gpauth/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   gpclient,
-   glib-networking,
-+  gnutls,
-   makeBinaryWrapper,
-   openssl,
-   pkg-config,
-@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     wrapGAppsHook3
-   ];
-   buildInputs = [
-+    gnutls
-     openssl
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
-index 3fce0b521533..f4792effbeba 100644
---- a/pkgs/by-name/gp/gpclient/package.nix
-+++ b/pkgs/by-name/gp/gpclient/package.nix
-@@ -63,17 +63,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gpclient";
--  version = "3.2.0";
-+  version = "3.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "yuezk";
-     repo = "GlobalProtect-openconnect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nQl+zXsO+8hxZ+RLPA+hxEX7FhM2GN22Qb1sTFxvPKk=";
-+    hash = "sha256-iqKaXx7INfhlOEz5Boh45CJTsB5fxHkDR7rmpP8FOoI=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-CqcGbfsIMSnCYUwvgC+jXDINJr9zaLHgc8VsOmHT1go=";
-+  cargoHash = "sha256-y+3+O0kW+s9NQmUpIpIIzFXbJ3n6yCUicGwyOVd6Iok=";
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--use-github-releases" ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596867
+base-commit: f1fdab2afde4f1368f1d5bc8b716023c5756816e
