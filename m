@@ -1,89 +1,37 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "foegra" <foegra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: check msedgedriver availability in update script
-Date: Thu, 03 Dec 2026 21:58:39 +0000
-Message-ID: <597226.patch.b11d1c5e3874@nixpkgs.nixlore.dev>
-In-Reply-To: <597226@nixpkgs.nixlore.dev>
-References: <597226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] k3s: replace removed Longhorn Kyverno example with CEL policies
+Date: Thu, 03 Dec 2026 21:59:31 +0000
+Message-ID: <597227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597226/commits/b11d1c5e3874b5e5af655054148f22b67a8e44b3
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597227
+X-GitHub-Login: foegra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/mi/microsoft-edge/update.sh | 29 +++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 6 deletions(-)
+The Longhorn section documented a legacy `kyverno.io/v1` `ClusterPolicy`. Kyverno 1.20.0
+removed the legacy policy engine (kyverno/kyverno#18164, #18265), so that example no longer
+enforces anything - it fails silently, which on NixOS means Longhorn's containers keep the
+wrong `PATH`.
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/update.sh b/pkgs/by-name/mi/microsoft-edge/update.sh
-index 78c9b7ab348b..63d0312f0be5 100755
---- a/pkgs/by-name/mi/microsoft-edge/update.sh
-+++ b/pkgs/by-name/mi/microsoft-edge/update.sh
-@@ -129,7 +129,7 @@ update_linux() {
-             hash convert \
-             --hash-algo sha256 \
-             --to sri \
--            "$(nix-prefetch-url "$download_url" 2>/dev/null)"
-+            "$(nix-prefetch-url "$download_url")"
-     )"
- 
-     sed -i \
-@@ -169,7 +169,7 @@ update_darwin() {
-             hash convert \
-             --hash-algo sha256 \
-             --to sri \
--            "$(nix-prefetch-url "$url" 2>/dev/null)"
-+            "$(nix-prefetch-url "$url")"
-     )"
- 
-     sed -i \
-@@ -187,6 +187,22 @@ update_darwin() {
-     echo "[Nix] Darwin microsoft-edge: $current_version -> $version with hash $new_hash"
- }
- 
-+# The driver archives can be published later than the browser
-+check_msedgedriver() {
-+    local version="$1"
-+    local driver_arch
-+    local url
-+
-+    for driver_arch in mac64_m1 mac64 linux64; do
-+        url="https://msedgedriver.microsoft.com/${version}/edgedriver_${driver_arch}.zip"
-+
-+        if ! curl --silent --show-error --fail --head --output /dev/null "$url"; then
-+            echo "msedgedriver ${version} is not available yet: $url" >&2
-+            exit 1
-+        fi
-+    done
-+}
-+
- update_msedgedriver() {
-     local version="$1"
-     local current_version
-@@ -227,7 +243,7 @@ update_msedgedriver() {
-                 hash convert \
-                 --hash-algo sha256 \
-                 --to sri \
--                "$(nix-prefetch-url --unpack "$url" 2>/dev/null)"
-+                "$(nix-prefetch-url --unpack "$url")"
-         )"
- 
-         hashes["$driver_arch"]="$new_hash"
-@@ -248,11 +264,12 @@ update_msedgedriver() {
-     echo "[Nix] msedgedriver: $current_version -> $version"
- }
- 
--update_linux
--update_darwin
--
- # Linux is the canonical platform for the shared msedgedriver version
- linux_version_info="$(get_linux_version_info)"
- read -r linux_version _ _ <<< "$linux_version_info"
- 
-+check_msedgedriver "$linux_version"
-+
-+update_linux
-+update_darwin
- update_msedgedriver "$linux_version"
+A straight port to a CEL `MutatingPolicy` is not enough: a policy matching exactly `v1/pods`
+gets autogen enabled by default, and autogen rewrites `applyConfiguration` expressions but not
+`jsonPatch` expressions (kyverno/kyverno#18518). The generated controller rule evaluates
+`object.spec.containers` against a Job and fails with `no such key: containers`; because
+`failurePolicy` defaults to `Fail`, the object is denied.
+
+That is not theoretical: this exact port blocked Longhorn's nightly backup Job for 20 days in
+a cluster here (no backups reached object storage between 2026-11-14 and 2026-12-03), with no
+pods, no logs and only a short-lived `FailedCreate` event to show for it.
+
+This replaces the example with two policies - Pods (autogen explicitly disabled) and Jobs
+(pod-template paths) - both with `failurePolicy: Ignore`, and explains why the two must not be
+merged back into one. Verified end to end on k3s + Kyverno 1.20.0 + Longhorn 1.12.2: the backup
+Job is admitted, its pod template carries the `envFrom`, and a full backup cycle completed.
+
+Docs only, no rebuild impact.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597227
+base-commit: 9cd6f0d7688e10bac3f25352c1f45d445298fc1c
