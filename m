@@ -1,55 +1,50 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] joker: 1.5.8 -> 1.10.0
-Date: Thu, 03 Dec 2026 20:24:49 +0000
-Message-ID: <597197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] joker: 1.5.8 -> 1.10.0 (#580530)
+Date: Thu, 03 Dec 2026 20:24:50 +0000
+Message-ID: <597197.patch.cebcb43516ae@nixpkgs.nixlore.dev>
+In-Reply-To: <597197@nixpkgs.nixlore.dev>
+References: <597197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597197/commits/cebcb43516ae9ea1e196f169931d0181b20cf21f
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps joker to mitigate #580530.
-
-Also enables nix-upgrade-script.
-
-Made with the help of an LLM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597197
-base-commit: c8620e8a2bd21e3361a06625084c6af807f2d9d0
+ pkgs/by-name/jo/joker/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/jo/joker/package.nix b/pkgs/by-name/jo/joker/package.nix
+index 1a569a90a1c1..e2fa18d46658 100644
+--- a/pkgs/by-name/jo/joker/package.nix
++++ b/pkgs/by-name/jo/joker/package.nix
+@@ -6,19 +6,23 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "joker";
+-  version = "1.5.8";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${finalAttrs.version}";
+     owner = "candid82";
+     repo = "joker";
+-    sha256 = "sha256-srBJiCqxNGfLZCxVHH6Mjs3Ht7Boy64qmPjr2+l/l1I=";
++    sha256 = "sha256-IiGDfOeKCzBT4z6iYo2Uj8pqJAVD1Fyr0PIv/cETrXQ=";
+   };
+ 
+-  vendorHash = "sha256-yH8QVzliAFZlOvprfdh/ClCWK2/7F96f0yLWvuAhGY8=";
++  vendorHash = "sha256-KR6ESA9xH8bxjSR9rvJuIy4JYmQ3wctYYuK3xu/gTCI=";
+ 
+   doCheck = false;
+ 
++  # goModules inherits preBuild and GOFLAGS=-mod=vendor, so `go generate` would run in vendor
++  # mode before vendor/ exists and fail with "inconsistent vendoring"
++  overrideModAttrs = _: { preBuild = ""; };
++
+   preBuild = ''
+     go generate ./...
+   '';
