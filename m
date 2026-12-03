@@ -1,31 +1,22 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 11.1.1 -> 12.0.0
-Date: Thu, 03 Dec 2026 18:55:48 +0000
-Message-ID: <596117.c7388893714@nixpkgs.nixlore.dev>
-In-Reply-To: <596117@nixpkgs.nixlore.dev>
-References: <596117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] glib-networking: 2.90.0 -> 2.90.1
+Date: Thu, 03 Dec 2026 21:27:21 +0000
+Message-ID: <596109.r6178882690@nixpkgs.nixlore.dev>
+In-Reply-To: <596109@nixpkgs.nixlore.dev>
+References: <596109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596117#issuecomment-7388893714
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596109#pullrequestreview-6178882690
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+- Change should be acceptable for the release
+- After rebasing on the merge base between `release-26.11` and `staging-26.11` (88af1c60b9a66c1d417a788ca2dbdd50f133eba5 at the time of writing):
+  - Verified that `glib-networking` builds on all 3 major platforms
+  - Verified that `glib-networking.tests` build on `x86_64-linux` and `aarch64-linux`
 
-Command: `nixpkgs-review pr 596117`
-Commit: [`657d5509bdd678705dd2233ce6dd1540b72f6c94`](https://github.com/NixOS/nixpkgs/commit/657d5509bdd678705dd2233ce6dd1540b72f6c94) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/657d5509bdd678705dd2233ce6dd1540b72f6c94..pull/596117/head))
-Merge: [`c5bf659ef3a29854f8bb30c7939c63938f183626`](https://github.com/NixOS/nixpkgs/commit/c5bf659ef3a29854f8bb30c7939c63938f183626)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/47167766298/attempts/2
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- prismlauncher
-- prismlauncher-unwrapped
+Reviewed-by: thunze <thunze@users.noreply.github.com>
