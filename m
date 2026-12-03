@@ -1,53 +1,58 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {calyx,riseup}-vpn: fix src hash mismatch
-Date: Thu, 03 Dec 2026 15:15:44 +0000
-Message-ID: <597083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] riseup-vpn: stop building Debian release tarballs
+Date: Thu, 03 Dec 2026 15:15:45 +0000
+Message-ID: <597083.patch.28cbfbc8871f@nixpkgs.nixlore.dev>
+In-Reply-To: <597083@nixpkgs.nixlore.dev>
+References: <597083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597083/commits/28cbfbc8871f642f2498fc1f3b04326be677fb3a
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`riseup-vpn` and `calyx-vpn` fail to build without the Nixpkgs cache due to hash mismatches, per #471498
+By default, the `make vendor` command for riseup-vpn will generate a
+source tarball.  This seems to be intended for the Debian release
+process, and isn't consumed anywhere else in the build/install process,
+so Nixpkgs can skip this unnecessary step.
 
-I'm not certain the problem is the fact that `riseup-vpn.src` uses `leaveDotGit`, but we know `leaveDotGit` makes it difficult to keep fixed output derivations actually fixed, so this PR (a) removes the need for `leaveDotGit` and separately (b) removes `leaveDotGit` itself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This also means the build process no longer needs to depend on git: the
+only reason it was a build dependency previously was the tarball was
+generated using `git archive`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597083
-base-commit: bc6458dfbe62e2edfde0518d8d139761c34e83f8
+ pkgs/by-name/ri/riseup-vpn/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/riseup-vpn/package.nix b/pkgs/by-name/ri/riseup-vpn/package.nix
+index ab500520699f..466114b532c2 100644
+--- a/pkgs/by-name/ri/riseup-vpn/package.nix
++++ b/pkgs/by-name/ri/riseup-vpn/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   replaceVars,
+-  git,
+   fetchFromGitLab,
+   buildGoModule,
+   python3,
+@@ -72,7 +71,6 @@ buildGoModule (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cmake
+-    git
+     pkg-config
+     python3
+     python3Packages.wrapPython
+@@ -113,7 +111,10 @@ buildGoModule (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    make vendor
++    # Build files needed for non-default VPN vendors.
++    # Omit building the distribution tarball: that's part of the Debian
++    # distribution process and isn't needed for Nixpkgs.
++    make -otgz vendor
+ 
+     # TODO: this is a hack that copies the qrc file that should by built by qmlcachegen
+     # qmlcachegen is in qtdeclarative/libexec, but qmake is in qtbase/bin
