@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatch-argparse-manpage: 1.0.3 -> 1.0.4
-Date: Thu, 03 Dec 2026 18:02:43 +0000
-Message-ID: <597148.patch.af99191b0614@nixpkgs.nixlore.dev>
-In-Reply-To: <597148@nixpkgs.nixlore.dev>
-References: <597148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsync-time-backup: init at 1.1.5-unstable-2025-05-27
+Date: Thu, 03 Dec 2026 18:03:25 +0000
+Message-ID: <597149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597148/commits/af99191b06141670256d621f91cb215496dede1e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597149
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fab332dfa5e5894664f0bc342ce44a622cc50ed4)
----
- .../python-modules/hatch-argparse-manpage/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds [rsync-time-backup](https://github.com/laurent22/rsync-time-backup), a Time Machine style backup script built on rsync.
 
-diff --git a/pkgs/development/python-modules/hatch-argparse-manpage/default.nix b/pkgs/development/python-modules/hatch-argparse-manpage/default.nix
-index fb15b0d180b2..32f1b84363b3 100644
---- a/pkgs/development/python-modules/hatch-argparse-manpage/default.nix
-+++ b/pkgs/development/python-modules/hatch-argparse-manpage/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "hatch-argparse-manpage";
--  version = "1.0.3";
-+  version = "1.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "damonlynch";
-     repo = "hatch-argparse-manpage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5ACbZ6XOVPkS1BLryKNtvLFjYylVrUhjsnm4LO5Mrks=";
-+    hash = "sha256-OmZZM9TucKmLiGsAXmQ1iASG/7zvHw1ZU54P0o190Lg=";
-   };
- 
-   build-system = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597149
+base-commit: 582e7acc8d4b1e5dfa7389b06ec8a5fab86523f3
