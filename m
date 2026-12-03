@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] gliden64: 0-unstable-2026-01-25 -> 0-unstable-2026-10-11
-Date: Thu, 03 Dec 2026 17:16:59 +0000
-Message-ID: <597118.patch.30cf0d996b5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] highscore-mupen64plus-rsp-parallel: 0-unstable-2025-02-10 -> 0-unstable-2026-05-13
+Date: Thu, 03 Dec 2026 17:17:00 +0000
+Message-ID: <597118.patch.e36c5e9b6a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <597118@nixpkgs.nixlore.dev>
 References: <597118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597118/commits/30cf0d996b5cdd77e368fd4af01f1e1d9382eb36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597118/commits/e36c5e9b6a2a0b31f6ed41a46cace7fe32d6f1e6
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/gl/gliden64/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../by-name/hi/highscore-mupen64plus-rsp-parallel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/gliden64/package.nix b/pkgs/by-name/gl/gliden64/package.nix
-index 564a632daafd..d6b3ae12494f 100644
---- a/pkgs/by-name/gl/gliden64/package.nix
-+++ b/pkgs/by-name/gl/gliden64/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/hi/highscore-mupen64plus-rsp-parallel/package.nix b/pkgs/by-name/hi/highscore-mupen64plus-rsp-parallel/package.nix
+index 2ddff79f0b5e..873c96203838 100644
+--- a/pkgs/by-name/hi/highscore-mupen64plus-rsp-parallel/package.nix
++++ b/pkgs/by-name/hi/highscore-mupen64plus-rsp-parallel/package.nix
+@@ -11,12 +11,12 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gliden64";
--  version = "0-unstable-2026-01-25";
-+  version = "0-unstable-2026-10-11";
+   pname = "highscore-mupen64plus-rsp-parallel";
+-  version = "0-unstable-2025-02-10";
++  version = "0-unstable-2026-05-13";
  
    src = fetchFromGitHub {
-     owner = "gonetz";
-     repo = "GLideN64";
--    rev = "c8ef81c7d9aede9f67f6ed3d3426c90541f9f13e";
--    hash = "sha256-UQ2sS45sj2v45EZpOtsKXperE8Nf//qtYTYceGaqT5k=";
-+    rev = "a04081ad6a966a9413bea63a55f502e0dc98bb18";
-+    hash = "sha256-LrXbigyLBS/8G7KAFFw/nWvVfusuayLfHV8OqAO6qvw=";
+     owner = "highscore-emu";
+     repo = "parallel-rsp";
+-    rev = "738c95cdb3acdc6340b3047e27d6c256e8bc81a6";
++    rev = "7d06b0da428f39131ef3350d0e1f1f223cb15dc0";
+     hash = "sha256-5Fxs1f9bl2uIahX2ToGILZe2Hu7iewLSND6ntuySd7A=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/src";
