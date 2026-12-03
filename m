@@ -1,15 +1,15 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dopamine: update better-sqlite3 patch to work with newer electron versions
-Date: Tue, 10 Nov 2026 13:17:08 +0000
-Message-ID: <583916.c6768338591@nixpkgs.nixlore.dev>
-In-Reply-To: <583916@nixpkgs.nixlore.dev>
-References: <583916@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_opencode_1.15.10_=E2=86=92_1.19.5?=
+Date: Thu, 03 Dec 2026 19:51:42 +0000
+Message-ID: <583929.closed.1796327502@nixpkgs.nixlore.dev>
+In-Reply-To: <583929@nixpkgs.nixlore.dev>
+References: <583929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583916#issuecomment-6768338591
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583929
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on latest master after https://github.com/NixOS/nixpkgs/pull/582633 merge.
+Closed.
