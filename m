@@ -1,53 +1,31 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] omniroute: 3.8.54 -> 3.8.54-hotfix.1
-Date: Thu, 03 Dec 2026 23:13:13 +0000
-Message-ID: <597252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] omniroute: reduce required RAM during build
+Date: Thu, 03 Dec 2026 23:13:14 +0000
+Message-ID: <597252.patch.2caeb82ca607@nixpkgs.nixlore.dev>
+In-Reply-To: <597252@nixpkgs.nixlore.dev>
+References: <597252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597252/commits/2caeb82ca607f4565eed56f67e7e000411fd458b
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update omniroute with one hotfix for the antigravity provider. Also lowers the required RAM during build by setting `OMNIROUTE_USE_TURBOPACK=0` and updates the changelog URL.
-
-Diff: https://github.com/cheaper-inference/OmniRoute/compare/v3.8.54...v3.8.54-hotfix.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597252
-base-commit: d11b6293eb2d1d43115fcefe0754eb604e080698
+ pkgs/by-name/om/omniroute/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/om/omniroute/package.nix b/pkgs/by-name/om/omniroute/package.nix
+index ae3bb7570f6e..5604adcef8fa 100644
+--- a/pkgs/by-name/om/omniroute/package.nix
++++ b/pkgs/by-name/om/omniroute/package.nix
+@@ -49,6 +49,8 @@ buildNpmPackage (finalAttrs: {
+     ONNXRUNTIME_NODE_INSTALL = "skip";
+     # See the @swc/core patch above
+     SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK = "1";
++    # Reduce required RAM during build
++    OMNIROUTE_USE_TURBOPACK = "0";
+   };
+ 
+   # Prevent bun trying to download binaries
