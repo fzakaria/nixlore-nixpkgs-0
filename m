@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Neargye" <Neargye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] ocamlPackages.ca-certs-nss: 3.121 -> 3.134
-Date: Tue, 01 Dec 2026 08:01:06 +0000
-Message-ID: <593582.merged.1796112066@nixpkgs.nixlore.dev>
-In-Reply-To: <593582@nixpkgs.nixlore.dev>
-References: <593582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-enum: 0.9.8 -> 0.10.0
+Date: Thu, 03 Dec 2026 18:07:20 +0000
+Message-ID: <593595.c7387641539@nixpkgs.nixlore.dev>
+In-Reply-To: <593595@nixpkgs.nixlore.dev>
+References: <593595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593582
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593595#issuecomment-7387641539
+X-GitHub-Login: Neargye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 50890bba9ed7b641a6c69f0560015a1a72ece5d6.
+The Kemai fix is pending in AlexandrePTJ/kemai#143, and shadPS4’s main already includes the fix from shadps4-emu/shadPS4#5781. I have patches for both packaged releases if you’d like to unblock this update before the next upstream releases.
