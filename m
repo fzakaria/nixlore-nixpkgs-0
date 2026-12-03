@@ -1,27 +1,27 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc622Bootstrap: init at 6.2.2
-Date: Thu, 03 Dec 2026 22:48:33 +0000
-Message-ID: <591060.rc4792648303@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 22:51:58 +0000
+Message-ID: <591060.rc4792683063@nixpkgs.nixlore.dev>
 In-Reply-To: <591060.patch.5fcab1db99df@nixpkgs.nixlore.dev>
 References: <591060@nixpkgs.nixlore.dev> <591060.patch.5fcab1db99df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591060#discussion_r4792648303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591060#discussion_r4792683063
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/bootstrap/6.2.2/fixpoint.nix b/pkgs/development/compilers/ghc/bootstrap/6.2.2/fixpoint.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/development/compilers/ghc/bootstrap/6.2.2/inst.nix b/pkgs/development/compilers/ghc/bootstrap/6.2.2/inst.nix
+> @@ -0,0 +1,194 @@
 > [...]
-> +      echo "stage 3 and stage 4 bin/ghc differ: $(cmp -l ${stage3}/bin/ghc ${stage4}/bin/ghc | wc -l) bytes"
-> +    fi
-> +  } > report.txt
-> +  cat report.txt
-> +  [ "$fixdiff" = 0 ] || { echo "no fixed point: stage 5 and stage 4 differ"; exit 1; }
-> +  mkdir "$out"
-> +  cp report.txt "$out/"
-> +''
+> +  inherit (tree) src;
+> +
+> +  postPatch = ''
+> +    patchShebangs .
+> +    for p in ${files}/rts/patches/*.patch ${./rts-compact-x86_64.patch}; do
+> +      msg=$(patch -p1 -N -i "$p" 2>&1) || { echo "$msg"; echo "FAILED: $p"; exit 1; }
+> +      case "$msg" in *fuzz*|*offset*) echo "$msg"; echo "INEXACT: $p"; exit 1 ;; esac
+> +    done
 
-Even this is large enough that it might benefit from a split + replaceVars. Possibly even a `mkDerivation` with `builder = ./builder.sh;`
+Why can't `rts-compact-x86_64.patch` be added to `patches`? If it's that it doesn't apply underneath the other patches, or vice versa, there's nothing stopping you from applying `rts/patches/*.patch` in `prePatch`
