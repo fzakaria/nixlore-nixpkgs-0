@@ -1,31 +1,30 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sgt-puzzles: add iedame to maintainers
-Date: Thu, 03 Dec 2026 13:59:11 +0000
-Message-ID: <597065.patch.d4c97eea366e@nixpkgs.nixlore.dev>
-In-Reply-To: <597065@nixpkgs.nixlore.dev>
-References: <597065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] llhttp: 9.4.4 -> 9.5.0
+Date: Thu, 03 Dec 2026 14:00:45 +0000
+Message-ID: <597063.c7380745213@nixpkgs.nixlore.dev>
+In-Reply-To: <597063@nixpkgs.nixlore.dev>
+References: <597063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597065/commits/d4c97eea366e1ad600cfdee5db2196b90b7de8be
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597063#issuecomment-7380745213
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/sg/sgt-puzzles/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@aduh95 wants to merge this PR.
 
-diff --git a/pkgs/by-name/sg/sgt-puzzles/package.nix b/pkgs/by-name/sg/sgt-puzzles/package.nix
-index 2cf107397d5d..960481e5eee2 100644
---- a/pkgs/by-name/sg/sgt-puzzles/package.nix
-+++ b/pkgs/by-name/sg/sgt-puzzles/package.nix
-@@ -111,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Simon Tatham's portable puzzle collection";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-+      iedame
-       raskin
-       tomfitzhenry
-     ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aduh95 is a maintainer of all touched packages on the staging-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.05) for merge (#306934)
