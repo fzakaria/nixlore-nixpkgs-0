@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {calyx,riseup}-vpn: fix src hash mismatch
-Date: Thu, 03 Dec 2026 16:16:15 +0000
-Message-ID: <597083.c7384555581@nixpkgs.nixlore.dev>
-In-Reply-To: <597083@nixpkgs.nixlore.dev>
-References: <597083@nixpkgs.nixlore.dev>
+Subject: nixosTests.cosmic-autologin: fix flaky test
+Date: Thu, 03 Dec 2026 16:16:35 +0000
+Message-ID: <597103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597083#issuecomment-7384555581
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597103
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m wants to merge this PR.
+The `cosmic-autologin` nixos test has been flaky for a while, the most recent one here: https://github.com/NixOS/nixpkgs/pull/597085#issuecomment-7384120517.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ju1m is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ju1m is a maintainer of all touched packages on the master branch.
+logs:
+```
+16:00:36Z [ERROR] [L:199] The polkit authentication test failed
+16:00:36Z [INFO] [L:213] ================================================================================
+16:00:36Z [INFO] [L:214] Performing test to launch GUI applications
+16:00:36Z [INFO] [L:242] Running: ['cosmic-edit']
+16:00:39Z [INFO] [L:279] The GUI application test for 'cosmic-edit' (com.system76.CosmicEdit) passed
+16:00:39Z [INFO] [L:242] Running: ['cosmic-files']
+16:00:43Z [INFO] [L:279] The GUI application test for 'cosmic-files' (com.system76.CosmicFiles) passed
+16:00:43Z [INFO] [L:242] Running: ['cosmic-player']
+16:00:48Z [INFO] [L:279] The GUI application test for 'cosmic-player' (com.system76.CosmicPlayer) passed
+16:00:48Z [INFO] [L:242] Running: ['cosmic-reader', '/nix/store/hg2qwqk0hab65xdcx4b6lkr4ifj7l6i1-empty-pdf']
+16:00:51Z [INFO] [L:279] The GUI application test for 'cosmic-reader' (com.system76.CosmicReader) passed
+16:00:51Z [INFO] [L:242] Running: ['cosmic-settings']
+16:00:59Z [INFO] [L:279] The GUI application test for 'cosmic-settings' (com.system76.CosmicSettings) passed
+16:00:59Z [INFO] [L:242] Running: ['cosmic-store']
+16:01:02Z [INFO] [L:279] The GUI application test for 'cosmic-store' (com.system76.CosmicStore) passed
+16:01:02Z [INFO] [L:242] Running: ['cosmic-term']
+16:01:05Z [INFO] [L:279] The GUI application test for 'cosmic-term' (com.system76.CosmicTerm) passed
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+[118.53s] cleanup
+[118.53s] (finished: cleanup, in 0.00 seconds)
+```
+
+It seems to be a `polkit` related timing issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/597103
