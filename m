@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.104.7 -> 1.106.3
-Date: Thu, 03 Dec 2026 08:53:16 +0000
-Message-ID: <596873.r6166451420@nixpkgs.nixlore.dev>
-In-Reply-To: <596873@nixpkgs.nixlore.dev>
-References: <596873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.mypy-boto3-*: updates
+Date: Thu, 03 Dec 2026 08:54:57 +0000
+Message-ID: <596949.merged.1796288097@nixpkgs.nixlore.dev>
+In-Reply-To: <596949@nixpkgs.nixlore.dev>
+References: <596949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596873#pullrequestreview-6166451420
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596949
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Merged into master as 8ac4d891b3f39639c0149cd6476c6fcc8b1230eb.
