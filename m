@@ -1,35 +1,24 @@
-From: "highghlow" <highghlow@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kernel/common-config: enable hyperv on i686
-Date: Thu, 03 Dec 2026 18:39:19 +0000
-Message-ID: <597165.patch.4a97e9ae936c@nixpkgs.nixlore.dev>
-In-Reply-To: <597165@nixpkgs.nixlore.dev>
-References: <597165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] corectrl: 1.5.2 -> 1.5.3
+Date: Thu, 03 Dec 2026 18:47:03 +0000
+Message-ID: <597166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597165/commits/4a97e9ae936c862c0607a4ad203a55edb12670ff
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #595020.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index bbada3339efd..133d4a7c4b50 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -572,7 +572,11 @@ let
-       }
-       //
-         lib.optionalAttrs
--          (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")
-+          (
-+            stdenv.hostPlatform.system == "x86_64-linux"
-+            || stdenv.hostPlatform.system == "i686-linux"
-+            || stdenv.hostPlatform.system == "aarch64-linux"
-+          )
-           {
-             # Enable Hyper-V guest stuff
-             HYPERV = whenAtLeast "6.18" yes;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597166
+base-commit: 44a08430d84cf49c58964ab1f12d7b467639ade1
