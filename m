@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.78.0 -> 0.78.1
-Date: Thu, 03 Dec 2026 22:15:08 +0000
-Message-ID: <597172.r6179547687@nixpkgs.nixlore.dev>
-In-Reply-To: <597172@nixpkgs.nixlore.dev>
-References: <597172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statime: 0.4.0 -> 0.5.0
+Date: Thu, 03 Dec 2026 22:16:17 +0000
+Message-ID: <597179.r6179562496@nixpkgs.nixlore.dev>
+In-Reply-To: <597179@nixpkgs.nixlore.dev>
+References: <597179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597172#pullrequestreview-6179547687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597179#pullrequestreview-6179562496
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
