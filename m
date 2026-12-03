@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2026-07-21 -> 0-unstable-2026-10-05
-Date: Thu, 03 Dec 2026 10:47:50 +0000
-Message-ID: <597025.patch.7697ed4331cc@nixpkgs.nixlore.dev>
-In-Reply-To: <597025@nixpkgs.nixlore.dev>
-References: <597025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] clang-uml: 0.6.3 -> 0.7.0
+Date: Thu, 03 Dec 2026 10:49:25 +0000
+Message-ID: <597020.c7375817293@nixpkgs.nixlore.dev>
+In-Reply-To: <597020@nixpkgs.nixlore.dev>
+References: <597020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597025/commits/7697ed4331cc0816361a9aac7813e1d4d63b23c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597020#issuecomment-7375817293
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0672ea5952f8ca3ce1fc348e300656e2e9b206de)
----
- .../hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@hatch01 wants to merge this PR.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
-index 9b76af87d970..8412f33f5f9b 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
-@@ -7,13 +7,13 @@
- 
- mkHyprlandPlugin {
-   pluginName = "hypr-dynamic-cursors";
--  version = "0-unstable-2026-07-21";
-+  version = "0-unstable-2026-10-05";
- 
-   src = fetchFromGitHub {
-     owner = "VirtCode";
-     repo = "hypr-dynamic-cursors";
--    rev = "f5ba36c7622098b53bf62ddb8ddf03b914abbdf8";
--    hash = "sha256-HKzJtEkafkWjTx35spDp6pm1oClN7vIipJ2wwU4ocNY=";
-+    rev = "2a8d0b735328d874a78ca93b2f201649f712a74a";
-+    hash = "sha256-PSt/SRtemvsoGYNFJ7YLiXGxT8EJe3AhmGwt5Vt79aA=";
-   };
- 
-   dontUseCmakeConfigure = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: hatch01 is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
