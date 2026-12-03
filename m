@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iets: init at 0.3.0
-Date: Thu, 03 Dec 2026 10:35:37 +0000
-Message-ID: <597008.rc4783374631@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 10:36:01 +0000
+Message-ID: <597008.rc4783380325@nixpkgs.nixlore.dev>
 In-Reply-To: <597008.rc4783253016@nixpkgs.nixlore.dev>
 References: <597008@nixpkgs.nixlore.dev> <597008.rc4783253016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597008#discussion_r4783374631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597008#discussion_r4783380325
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      GaetanLepage
 > +      Mic92
 
-I guess I should really fix this. I also tripped over this myself.
+also add `zimbatm` while you are at it.
