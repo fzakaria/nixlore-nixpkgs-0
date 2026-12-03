@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] web-ext: 10.8.0 -> 10.9.0
-Date: Thu, 03 Dec 2026 14:55:41 +0000
-Message-ID: <597078.patch.f70c68e98e58@nixpkgs.nixlore.dev>
-In-Reply-To: <597078@nixpkgs.nixlore.dev>
-References: <597078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotlin-native: 2.4.21 -> 2.5.0
+Date: Thu, 03 Dec 2026 14:57:43 +0000
+Message-ID: <597079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597078/commits/f70c68e98e58b019cec4c6d7f0a77b34e74769b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597079
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/web-ext/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/JetBrains/kotlin/releases/tag/v2.5.0
 
-diff --git a/pkgs/by-name/we/web-ext/package.nix b/pkgs/by-name/we/web-ext/package.nix
-index 944697194c1e..d4a34f872c0f 100644
---- a/pkgs/by-name/we/web-ext/package.nix
-+++ b/pkgs/by-name/we/web-ext/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "web-ext";
--  version = "10.8.0";
-+  version = "10.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "web-ext";
-     rev = version;
--    hash = "sha256-GtBl7LNg/f2vSLsVW8/eyvmktyCunt/xq/AIk69XOmw=";
-+    hash = "sha256-b/KmejL08ZgppvDr5K/AMABCoQn6MUW9RZDSA48/CPg=";
-   };
- 
--  npmDepsHash = "sha256-q6F7W8BUAdiagPNiwrZjj48WALuZLItd5TEV6OOCj4s=";
-+  npmDepsHash = "sha256-6Ru+jVIpHlCM0CIdgVqx3uZ7HuFDJxtpd5zne89phAo=";
- 
-   npmBuildFlags = [ "--production" ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597079
+base-commit: c9c7b85161f93780865eef2a3b1a940c2c418012
