@@ -1,42 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anandrajaram21" <anandrajaram21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloakPlugins.keycloak-restrict-client-auth: 26.1.1 -> 26.2.0
-Date: Thu, 03 Dec 2026 05:19:40 +0000
-Message-ID: <596916.patch.0a5be8625cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <596916@nixpkgs.nixlore.dev>
-References: <596916@nixpkgs.nixlore.dev>
+Subject: claude-code: TLS still fails on darwin when NIX_SSL_CERT_FILE is unset (e.g. GUI apps)
+Date: Thu, 03 Dec 2026 05:24:21 +0000
+Message-ID: <596917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596916/commits/0a5be8625cf65d3c95a9a1480f86e0a0e844c158
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596917
+X-GitHub-Login: anandrajaram21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ke/keycloak/keycloak-restrict-client-auth/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-restrict-client-auth/default.nix b/pkgs/by-name/ke/keycloak/keycloak-restrict-client-auth/default.nix
-index fc8ec65000e9..3322ceda54fe 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-restrict-client-auth/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-restrict-client-auth/default.nix
-@@ -7,16 +7,16 @@
- 
- maven.buildMavenPackage (finalAttrs: {
-   pname = "keycloak-restrict-client-auth";
--  version = "26.1.1";
-+  version = "26.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "sventorben";
-     repo = "keycloak-restrict-client-auth";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QqTeR3h4I4G6yNZKgU8gsA9GZVyKRJAXx5Boydor2U8=";
-+    hash = "sha256-cWGMIdv/oYjKAbDGLk7unccDTazIgcF02bBUW/qpu4k=";
-   };
- 
--  mvnHash = "sha256-YmNYCLthi3Lw2N6igF/5fAOWh6kc8lXuqPfisow/7x4=";
-+  mvnHash = "sha256-MK7pJvvViopP2byvRhOxUu0k7X3r7FyfTOCugK6Jlns=";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
+Follow-up to #579204 and #579756.
+
+The darwin wrapper in `pkgs/by-name/cl/claude-code/package.nix` currently sets:
+
+```bash
+export CLAUDE_CODE_CERT_STORE=${CLAUDE_CODE_CERT_STORE-'system'}
+if [ -z "${NODE_EXTRA_CA_CERTS:-}" ] && [ -n "${NIX_SSL_CERT_FILE:-}" ]; then
+  export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
+fi
+```
+
+This fixes terminal shells where Nix sets `NIX_SSL_CERT_FILE`, but still fails whenever `claude` is launched without `NIX_SSL_CERT_FILE` in the environment — which is the default for macOS GUI apps launched via `launchd` (IDEs, agent UIs, editors, etc.) as well as non-login shells.
+
+When `NIX_SSL_CERT_FILE` is unset and `/Library/Keychains/System.keychain` contains any trusted custom CA (for example from `mkcert`, a local dev CA, or a corporate proxy), Claude Code loads only those keychain certificate(s) and omits Apple's built-in roots, causing every HTTPS API request to fail:
+
+```text
+API Error: Unable to connect to API: SSL certificate verification failed (UNABLE_TO_GET_ISSUER_CERT_LOCALLY).
+```
+
+`claude --debug` confirms:
+
+```text
+[DEBUG] CA certs: stores=system, extraCertsPath=undefined
+[DEBUG] CA certs: Loaded 1 system CA certificates
+[DEBUG] mTLS: Creating HTTPS agent with custom certificates
+```
+
+### Steps to reproduce
+
+On `aarch64-darwin` with at least one custom trusted certificate in `/Library/Keychains/System.keychain`:
+
+```sh
+env -u NIX_SSL_CERT_FILE -u NODE_EXTRA_CA_CERTS claude -p "reply ok"
+```
+
+Compare with `NIX_SSL_CERT_FILE` set or `CLAUDE_CODE_CERT_STORE=bundled,system`, both of which succeed.
+
+### Expected behavior
+
+`claude` should verify public TLS certificates on darwin even when invoked without `NIX_SSL_CERT_FILE` (e.g. from GUI apps).
+
+### Suggested fix
+
+While keeping `CLAUDE_CODE_CERT_STORE=system` (per #576509 / #576544 so nixpkgs' `cacert` remains the root of trust), fall back when `NIX_SSL_CERT_FILE` is unset — for example checking `/etc/ssl/certs/ca-certificates.crt` (managed by nix-darwin) and falling back to `${cacert}/etc/ssl/certs/ca-bundle.crt`:
+
+```bash
+if [ -z "${NODE_EXTRA_CA_CERTS:-}" ]; then
+  if [ -n "${NIX_SSL_CERT_FILE:-}" ]; then
+    export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
+  elif [ -r /etc/ssl/certs/ca-certificates.crt ]; then
+    export NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+  else
+    export NODE_EXTRA_CA_CERTS="@cacert@/etc/ssl/certs/ca-bundle.crt"
+  fi
+fi
+```
+
+### Workaround
+
+Add `"CLAUDE_CODE_CERT_STORE": "bundled,system"` (or `"NODE_EXTRA_CA_CERTS": "/etc/ssl/certs/ca-certificates.crt"`) under `env` in `~/.claude/settings.json`.
+
+### Metadata
+
+- system: `aarch64-darwin`
+- package: `claude-code` `2.1.332` (`nixpkgs-unstable`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/596917
