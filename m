@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.python-homewizard-energy: 10.2.0 -> 10.4.1
-Date: Thu, 03 Dec 2026 01:25:43 +0000
-Message-ID: <596878.patch.bd3407c07e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.python-hotspring: 3.1.0 -> 5.0.2
+Date: Thu, 03 Dec 2026 01:25:44 +0000
+Message-ID: <596878.patch.89bc9985b237@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/bd3407c07e102661508d1c924ffc0da8527f383a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/89bc9985b237e4e71a1541c81cb5e293cc59dae8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/homewizard/python-homewizard-energy/compare/v10.2.0...v10.4.1
+Diff: https://github.com/Moustachauve/python-hotspring/compare/v3.1.0...v5.0.2
 
-Changelog: https://github.com/homewizard/python-homewizard-energy/releases/tag/v10.4.1
+Changelog: https://github.com/Moustachauve/python-hotspring/releases/tag/v5.0.2
 ---
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
+ pkgs/development/python-modules/python-hotspring/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index 245f590044e8..4a1695ce2357 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/python-hotspring/default.nix b/pkgs/development/python-modules/python-hotspring/default.nix
+index d3134284acaf..c7a95947fa55 100644
+--- a/pkgs/development/python-modules/python-hotspring/default.nix
++++ b/pkgs/development/python-modules/python-hotspring/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-homewizard-energy";
--  version = "10.2.0";
-+  version = "10.4.1";
+   pname = "python-hotspring";
+-  version = "3.1.0";
++  version = "5.0.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "homewizard";
-     repo = "python-homewizard-energy";
+     owner = "Moustachauve";
+     repo = "python-hotspring";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-d81Jjm/ykmqzFR67xaiwFAWuixrNIwm7jNMpA2rg90s=";
-+    hash = "sha256-APk8iqyIqzzi28BvB41cHWqx7sDYLbx5/UR5+Q+735Q=";
+-    hash = "sha256-nxNoP14fb/kh9IysFUA9kJFLeeryQJiiivmzRezl01Q=";
++    hash = "sha256-fMVy7lBL7Rz0jTn1O3L92cdvVReIjs77Et6fzMlzwYs=";
    };
  
-   postPatch = ''
+   build-system = [ poetry-core ];
