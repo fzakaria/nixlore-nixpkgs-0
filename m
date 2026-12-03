@@ -1,31 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: 11.1.1 -> 12.0.0-pre1
-Date: Thu, 03 Dec 2026 02:05:44 +0000
-Message-ID: <596555.c7365079464@nixpkgs.nixlore.dev>
-In-Reply-To: <596555@nixpkgs.nixlore.dev>
-References: <596555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-aitum-multistream: 1.0.7 -> 1.0.10
+Date: Thu, 03 Dec 2026 02:11:04 +0000
+Message-ID: <596554.rc4778935238@nixpkgs.nixlore.dev>
+In-Reply-To: <596554.rc4777021942@nixpkgs.nixlore.dev>
+References: <596554@nixpkgs.nixlore.dev> <596554.rc4777021942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596555#issuecomment-7365079464
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596554#discussion_r4778935238
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-aitum-multistream/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-aitum-multistream/package.nix
+> @@ -6,22 +6,23 @@
+> [...]
+> +    hash = "sha256-XCJNjfHn2q1GSFi/7ENwuNvwvRPNh0lU2O2v2fbuiDs=";
+>    };
+>  
+> -  # Remove after https://github.com/Aitum/obs-aitum-multistream/pull/15 is released :)
+> -  patches = [ ./obs-aitum-multistream.diff ];
+> -
+>    # Fix FTBFS with Qt >= 6.8
+>    prePatch = ''
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
-
-Command: `nixpkgs-review pr 596555`
-Commit: [`171bb00e9a1ee8589a83753554ec29e925f36c2f`](https://github.com/NixOS/nixpkgs/commit/171bb00e9a1ee8589a83753554ec29e925f36c2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/171bb00e9a1ee8589a83753554ec29e925f36c2f..pull/596555/head))
-Merge: [`43223995b10844e50c6e59046955010d5ca35cac`](https://github.com/NixOS/nixpkgs/commit/43223995b10844e50c6e59046955010d5ca35cac)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47011516202/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- prismlauncher
-- prismlauncher-unwrapped
+oop thanks for catching that !
