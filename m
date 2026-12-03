@@ -1,63 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.pysenz: 1.1.2 -> 1.2.0
-Date: Thu, 03 Dec 2026 01:25:35 +0000
-Message-ID: <596878.patch.62e7d516458a@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.pysmartthings: 4.0.3 -> 4.1.0
+Date: Thu, 03 Dec 2026 01:25:36 +0000
+Message-ID: <596878.patch.f87436702787@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/62e7d516458a773848d5228ea68b223b3c0a801a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/f87436702787f3feb2779ba5f912f9f7893da086
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nordicopen/pysenz/compare/v1.1.2...v1.2.0
+Diff: https://github.com/pySmartThings/pysmartthings/compare/v4.0.3...v4.1.0
 
-Changelog: https://github.com/nordicopen/pysenz/releases/tag/v1.2.0
+Changelog: https://github.com/pySmartThings/pysmartthings/releases/tag/v4.1.0
 ---
- pkgs/development/python-modules/pysenz/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pysmartthings/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysenz/default.nix b/pkgs/development/python-modules/pysenz/default.nix
-index 6ec4dd6657a2..c643e8524147 100644
---- a/pkgs/development/python-modules/pysenz/default.nix
-+++ b/pkgs/development/python-modules/pysenz/default.nix
-@@ -2,28 +2,33 @@
-   authlib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  httpx,
-+  httpx2,
-   lib,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
+index 1b26f3557462..e012c68af53a 100644
+--- a/pkgs/development/python-modules/pysmartthings/default.nix
++++ b/pkgs/development/python-modules/pysmartthings/default.nix
+@@ -18,7 +18,7 @@
  
- buildPythonPackage rec {
-   pname = "pysenz";
--  version = "1.1.2";
-+  version = "1.2.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pysmartthings";
+-  version = "4.0.3";
++  version = "4.1.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "nordicopen";
-     repo = "pysenz";
-     tag = "v${version}";
--    hash = "sha256-jUOIapzoDjfX6nVX4Dcc356uRnQNEu2OQIcm4D3ceh8=";
-+    hash = "sha256-EToES7VlKWy2i2uzWjkHP6JwxH8FYBKheBUf8Y8Oc0I=";
+   disabled = pythonOlder "3.13";
+@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "pySmartThings";
+     repo = "pysmartthings";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CltBrBmyNfCz0Ogpu2/NAZzH6zEk69mhBbanB4h0Abg=";
++    hash = "sha256-8D+Xtd7y105z7+q+3zTXC2anasi2uYZzISOtmweGA6Q=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'setuptools>=84.2.1' setuptools
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     authlib
--    httpx
-+    httpx2
-   ];
- 
-   pythonRelaxDeps = [ "authlib" ];
+   build-system = [ hatchling ];
