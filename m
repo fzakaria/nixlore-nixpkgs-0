@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] materialx: 1.39.5 -> 1.39.6
-Date: Thu, 03 Dec 2026 02:19:41 +0000
-Message-ID: <596890.patch.08308afc4b0b@nixpkgs.nixlore.dev>
-In-Reply-To: <596890@nixpkgs.nixlore.dev>
-References: <596890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.llama-cpp-python: 0.3.37 -> 0.3.38
+Date: Thu, 03 Dec 2026 02:36:01 +0000
+Message-ID: <596891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596890/commits/08308afc4b0bcb2d5e1a2ea2530d2ac61d46c1b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596891
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/materialx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #596426.
 
-diff --git a/pkgs/by-name/ma/materialx/package.nix b/pkgs/by-name/ma/materialx/package.nix
-index dbb9473444bc..d956aec6095b 100644
---- a/pkgs/by-name/ma/materialx/package.nix
-+++ b/pkgs/by-name/ma/materialx/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "materialx";
--  version = "1.39.5";
-+  version = "1.39.6";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "MaterialX";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-7aY1SI5b5hVjvTtucQh6XpkwkhPZWDhsTVYLKM667/k=";
-+    hash = "sha256-R8fO+6XaJGKgFkeBZ4GWO0+UOnPc1UcncT755eqfb1E=";
-   };
- 
-   strictDeps = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596891
+base-commit: 91d3071c1cd86a71c6bb6bbaf805731dcb00a95e
