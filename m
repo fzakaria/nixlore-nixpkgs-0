@@ -1,56 +1,157 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] methane: 2.1.0 -> 3.0.3, adopt
-Date: Thu, 03 Dec 2026 20:59:21 +0000
-Message-ID: <597208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] methane: 2.1.0 -> 3.0.3
+Date: Thu, 03 Dec 2026 20:59:22 +0000
+Message-ID: <597208.patch.2ecdeacbe402@nixpkgs.nixlore.dev>
+In-Reply-To: <597208@nixpkgs.nixlore.dev>
+References: <597208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597208/commits/2ecdeacbe402bb484ce8197e7baffb01d60ec7ba
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/methane/2026-12-02.log
-
-Release: https://github.com/rombust/methane/releases/tag/v3.0.3
-Diff: https://github.com/rombust/Methane/compare/v2.1.0...v3.0.3
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597208
-base-commit: 8210785490d3bb1129573528de07694a3b0e0b07
+ pkgs/by-name/me/methane/package.nix | 99 ++++++++++++++++-------------
+ 1 file changed, 56 insertions(+), 43 deletions(-)
+
+diff --git a/pkgs/by-name/me/methane/package.nix b/pkgs/by-name/me/methane/package.nix
+index 810c583f7950..856730638872 100644
+--- a/pkgs/by-name/me/methane/package.nix
++++ b/pkgs/by-name/me/methane/package.nix
+@@ -2,77 +2,90 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  pkg-config,
+-  SDL2,
+-  SDL2_image,
+-  SDL2_mixer,
+-  fontconfig,
+-  freealut,
+-  libglut,
+-  gettext,
+-  libGL,
+-  libGLU,
+-  openal,
+-  quesoglc,
+-  clanlib,
+-  libxrender,
+-  libmikmod,
+   alsa-lib,
+-  nix-update-script,
++  cmake,
++  copyDesktopItems,
++  libx11,
+   libxinerama,
++  libxrender,
++  makeDesktopItem,
++  vulkan-headers,
++  vulkan-loader,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "methane";
+-  version = "2.1.0";
++  version = "3.0.3";
+ 
+   src = fetchFromGitHub {
+-    repo = "methane";
+     owner = "rombust";
++    repo = "methane";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rByJqkhYsRuv0gTug+vP2qgkRY8TnX+Qx4/MbAmPTOU=";
++    hash = "sha256-1xD8ELUx0qowch9Q4gVP+6HAY8u0SA3io9g6FwPIx/s=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+-    gettext
+-    pkg-config
++    cmake
++    copyDesktopItems
+   ];
+ 
+   buildInputs = [
+-    SDL2
+-    SDL2_image
+-    SDL2_mixer
+-    fontconfig
+-    freealut
+-    libglut
+-    libGL
+-    libGLU
+-    openal
+-    quesoglc
+-    clanlib
+-    libxrender
+-    libxinerama
+-    libmikmod
+     alsa-lib
++    libx11
++    libxinerama
++    libxrender
++    vulkan-headers
++    vulkan-loader
+   ];
+ 
++  # Upstream has no install target
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p $out/bin/ $out/share/methane/ $out/share/docs/
+-    cp methane $out/bin
+-    cp -r resources/* $out/share/methane/.
+-    cp -r docs/* $out/share/docs/.
++
++    install -Dm755 methane -t $out/bin
++    mkdir -p $out/share/methane
++    cp -r ../resources/. $out/share/methane
++
++    for size in 24 48 128 256; do
++      install -Dm644 ../icons/icon''${size}x$size.png \
++        $out/share/icons/hicolor/''${size}x$size/apps/methane.png
++    done
++
+     runHook postInstall
+   '';
+ 
++  # Loaded with dlopen
++  postFixup = ''
++    patchelf --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]} $out/bin/methane
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "methane";
++      exec = "methane";
++      icon = "methane";
++      desktopName = "Super Methane Brothers";
++      comment = finalAttrs.meta.description;
++      categories = [
++        "Game"
++        "ArcadeGame"
++      ];
++    })
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+-    homepage = "https://github.com/rombust/methane";
+     description = "Clone of Taito's Bubble Bobble arcade game released for Amiga in 1993 by Apache Software";
+-    mainProgram = "methane";
+-    license = lib.licenses.gpl2Only;
++    homepage = "https://github.com/rombust/methane";
++    changelog = "https://github.com/rombust/methane/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Plus;
+     maintainers = [ ];
+-    platforms = [ "x86_64-linux" ];
++    mainProgram = "methane";
++    platforms = lib.platforms.linux;
+   };
+ })
