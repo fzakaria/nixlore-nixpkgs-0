@@ -1,12 +1,12 @@
 From: "elysia" <3302843873@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add NikoPit
-Date: Thu, 03 Dec 2026 04:31:05 +0000
-Message-ID: <596909.patch.eead8cdaa496@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mihomosh: init at 2.3.2
+Date: Thu, 03 Dec 2026 04:31:06 +0000
+Message-ID: <596909.patch.a12661b42edd@nixpkgs.nixlore.dev>
 In-Reply-To: <596909@nixpkgs.nixlore.dev>
 References: <596909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596909/commits/eead8cdaa4966541441d91432442001decf26f13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596909/commits/a12661b42edd7c06bf567e0ba4aff324a3d082ab
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/mi/mihomosh/package.nix | 56 ++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/mi/mihomosh/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 110ae4a64860..f442df1bcd03 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21645,6 +21645,11 @@
-     githubId = 70602908;
-     github = "nikolaizombie1";
-   };
-+  NikoPit = {
-+    name = "elysia";
-+    github = "NikoPit";
-+    githubId = 138299204;
+diff --git a/pkgs/by-name/mi/mihomosh/package.nix b/pkgs/by-name/mi/mihomosh/package.nix
+new file mode 100644
+index 000000000000..15106ff728ad
+--- /dev/null
++++ b/pkgs/by-name/mi/mihomosh/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  aws-lc,
++  installShellFiles,
++  pkg-config,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mihomosh";
++  version = "2.3.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "SamuNatsu";
++    repo = "mihomosh";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wjZILa3wGM/pmIS9wGNSdxOvZrOh0rEhRNJcg4oVpTw=";
 +  };
-   nikp123 = {
-     name = "nikp123";
-     email = "nikp123@e.email";
++
++  cargoHash = "sha256-HxF7dpvYwNmsWO1UQDQ9kHnMAbCa09Zh2qC4BujOiBQ=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++
++  buildInputs = [ aws-lc ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd mihomosh \
++      --bash <($out/bin/mihomosh shell-completion bash) \
++      --fish <($out/bin/mihomosh shell-completion fish) \
++      --zsh <($out/bin/mihomosh shell-completion zsh)
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI toolkit for Mihomo";
++    homepage = "https://github.com/SamuNatsu/mihomosh";
++    changelog = "https://github.com/SamuNatsu/mihomosh/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ NikoPit ];
++    mainProgram = "mihomosh";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
