@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tss: 4.2.2 -> 4.2.3
-Date: Thu, 03 Dec 2026 08:11:43 +0000
-Message-ID: <596962.patch.49defc5cda47@nixpkgs.nixlore.dev>
-In-Reply-To: <596962@nixpkgs.nixlore.dev>
-References: <596962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 3.4.11 -> 3.4.14
+Date: Thu, 03 Dec 2026 08:12:37 +0000
+Message-ID: <596963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596962/commits/49defc5cda479bcf7cc99838199d95b53fbd4db3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596963
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tpm2-tss/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/3.4.11...3.4.14
 
-diff --git a/pkgs/by-name/tp/tpm2-tss/package.nix b/pkgs/by-name/tp/tpm2-tss/package.nix
-index 7dec13e4bd44..b395466b65a6 100644
---- a/pkgs/by-name/tp/tpm2-tss/package.nix
-+++ b/pkgs/by-name/tp/tpm2-tss/package.nix
-@@ -30,13 +30,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tpm2-tss";
--  version = "4.2.2";
-+  version = "4.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "tpm2-software";
-     repo = "tpm2-tss";
-     tag = finalAttrs.version;
--    hash = "sha256-+/eAa1yJZlwrkhVyZ4pFklAK1dW6LdbPOZB7XVtJVT0=";
-+    hash = "sha256-+d1HDD+UVM0ULcARJ2E2eBtUYe127CmHN4FAyTh7VT0=";
-   };
- 
-   outputs = [
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.4.14
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596963
+base-commit: 275894e523d80320fef51573ed595ce8dbda2ed0
