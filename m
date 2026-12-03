@@ -1,17 +1,17 @@
 From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc622Bootstrap: support aarch64-linux and riscv64-linux
-Date: Thu, 03 Dec 2026 08:38:33 +0000
-Message-ID: <595759.rc4781982770@nixpkgs.nixlore.dev>
-In-Reply-To: <595759.patch.309b391554d8@nixpkgs.nixlore.dev>
-References: <595759@nixpkgs.nixlore.dev> <595759.patch.309b391554d8@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 08:41:46 +0000
+Message-ID: <595759.rc4782015527@nixpkgs.nixlore.dev>
+In-Reply-To: <595759.rc4781982770@nixpkgs.nixlore.dev>
+References: <595759@nixpkgs.nixlore.dev> <595759.rc4781982770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595759#discussion_r4781982770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595759#discussion_r4782015527
 X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203083833.rMgvjiVcrUG4QozOU4i6XzvL79gvMZ6nb2RA1oNURcM@z>
+Message-ID: <20261203084146.BrHaUBZFBoF7TDflJF8gFrBn0gVwSa8M2gO1Z3DkE_o@z>
 
 > diff --git a/pkgs/development/compilers/ghc/bootstrap/6.2.2/inst.nix b/pkgs/development/compilers/ghc/bootstrap/6.2.2/inst.nix
 > @@ -25,6 +25,15 @@
@@ -25,5 +25,4 @@ Message-ID: <20261203083833.rMgvjiVcrUG4QozOU4i6XzvL79gvMZ6nb2RA1oNURcM@z>
 > +  # heap address
 > +  platformPatches = lib.optionals (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64) [
 
-Have you considered instead using unregisterised GHC for as-of-yet unsupported architectures?
-That would probably be simpler than backporting patches.
+(I can see that the code mentions unregisterised, but I'm not seeing the configure flag I'd expect an unregisterised build to have. Perhaps it *is* unregisterised and the configure script is choosing to do so automatically, because it doesn't recognise the architecture?)
