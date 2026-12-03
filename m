@@ -1,15 +1,17 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wit-bindgen: 0.63.0 -> 0.64.0
-Date: Thu, 03 Dec 2026 17:53:07 +0000
-Message-ID: <597131.c7387224001@nixpkgs.nixlore.dev>
-In-Reply-To: <597131@nixpkgs.nixlore.dev>
-References: <597131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: filter for stable versions in update script
+Date: Thu, 03 Dec 2026 17:53:53 +0000
+Message-ID: <597134.r6175390536@nixpkgs.nixlore.dev>
+In-Reply-To: <597134@nixpkgs.nixlore.dev>
+References: <597134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597131#issuecomment-7387224001
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597134#pullrequestreview-6175390536
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
