@@ -1,13 +1,13 @@
-From: "paveg" <paveg@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textlint-rule-preset-ai-writing: init at 1.6.3
-Date: Wed, 18 Nov 2026 12:43:04 +0000
-Message-ID: <514644.closed.1795005784@nixpkgs.nixlore.dev>
-In-Reply-To: <514644@nixpkgs.nixlore.dev>
-References: <514644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.enocean-async: 0.4.2 -> 0.13.5
+Date: Thu, 03 Dec 2026 04:38:56 +0000
+Message-ID: <514588.closed.1796272736@nixpkgs.nixlore.dev>
+In-Reply-To: <514588@nixpkgs.nixlore.dev>
+References: <514588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514644
-X-GitHub-Login: paveg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514588
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
