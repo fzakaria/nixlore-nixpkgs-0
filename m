@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyoverkiz: 2.3.2 -> 2.3.3
-Date: Thu, 03 Dec 2026 01:32:06 +0000
-Message-ID: <596880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyoverkiz: 2.3.2 -> 2.3.3
+Date: Thu, 03 Dec 2026 01:32:07 +0000
+Message-ID: <596880.patch.64deba31a789@nixpkgs.nixlore.dev>
+In-Reply-To: <596880@nixpkgs.nixlore.dev>
+References: <596880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596880/commits/64deba31a78918c892541324afac21b4ef5abff3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,45 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/iMicknl/python-overkiz-api/compare/v2.3.2...v2.3.3
 
 Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v2.3.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596880
-base-commit: 153288a90e9228f67da0724445dd0eff35570892
+ pkgs/development/python-modules/pyoverkiz/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+index 2fbf2d0d998b..aaa2137e0936 100644
+--- a/pkgs/development/python-modules/pyoverkiz/default.nix
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -8,21 +8,21 @@
+   cattrs,
+   fetchFromGitHub,
+   hatchling,
++  pycognito,
+   pytest-asyncio,
+   pytestCheckHook,
+-  warrant-lite,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyoverkiz";
+-  version = "2.3.2";
++  version = "2.3.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "iMicknl";
+     repo = "python-overkiz-api";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xEp19XOCfMcIU1s26FISC9KCzI5jexAwLzCWJWVOjv0=";
++    hash = "sha256-Kt+YsmOfprwfkD1K3pBwezDYqAWa8IqJWYYFKPml9D8=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
+   optional-dependencies = {
+     nexity = [
+       boto3
+-      warrant-lite
++      pycognito
+     ];
+   };
+ 
