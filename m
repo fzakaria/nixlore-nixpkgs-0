@@ -1,21 +1,21 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.104.7 -> 1.106.3
-Date: Thu, 03 Dec 2026 07:14:49 +0000
-Message-ID: <596873.r6165223570@nixpkgs.nixlore.dev>
-In-Reply-To: <596873@nixpkgs.nixlore.dev>
-References: <596873@nixpkgs.nixlore.dev>
+Subject: Re: Nix-native linux-tkg patch/preset integration for gaming/performance kernels
+Date: Thu, 03 Dec 2026 07:21:01 +0000
+Message-ID: <596912.c7370891103@nixpkgs.nixlore.dev>
+In-Reply-To: <596912@nixpkgs.nixlore.dev>
+References: <596912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596873#pullrequestreview-6165223570
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596912#issuecomment-7370891103
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `linux_zen`, `linux_xanmod`, `linux_lqx`
 
-We're considering backporting age https://github.com/NixOS/nixpkgs/pull/596128, rage https://github.com/NixOS/nixpkgs/pull/596232, and associated plugins due to added PQC support (protection against "harvest now, decrypt later" attacks). 
+`linux_lqx` has been removed, `linux_zen` came very close to being removed as well.
 
-This version of tailscale promotes WireGuard handshakes to [ML-KEM-768](https://csrc.nist.gov/pubs/fips/203/final), so it might be worth backporting this as well.
+@NixOS/linux-kernel isn't going to accept new kernel variants. (I'm a member of the kernel team)
 
-Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
+Honestly there isn't anything you can do that will change that, sorry.
