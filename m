@@ -1,80 +1,59 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 158.0.4370.45 -> 158.0.4370.61
-Date: Thu, 03 Dec 2026 21:51:05 +0000
-Message-ID: <597225.patch.a26a23e04000@nixpkgs.nixlore.dev>
-In-Reply-To: <597225@nixpkgs.nixlore.dev>
-References: <597225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] hydra: 0-unstable-2026-11-24 -> 0-unstable-2026-12-03
+Date: Thu, 03 Dec 2026 21:51:48 +0000
+Message-ID: <597219.c7393404406@nixpkgs.nixlore.dev>
+In-Reply-To: <597219@nixpkgs.nixlore.dev>
+References: <597219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597225/commits/a26a23e0400033531947ed5eec6cd7523eafdcb4
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597219#issuecomment-7393404406
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 10 +++++-----
- pkgs/by-name/ms/msedgedriver/package.nix   |  8 ++++----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 607033e5259d..4341b4568890 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -186,11 +186,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "158.0.4370.45";
-+    version = "158.0.4370.61";
- 
-     src = fetchurl {
-       url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-z/Uajz+GUVrEBqoP3VnPdL01tOWkl/1A/djfkvo0+Rw=";
-+      hash = "sha256-K06cdvv0Ax2YFBGTkSdjo9+df1qoL+jBoQ8/WOGWjt8=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -296,12 +296,12 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "158.0.4370.45";
--    uuid = "bdd51869-d793-45e2-8a16-0b1d75630956";
-+    version = "158.0.4370.61";
-+    uuid = "982946aa-7f5f-4124-a957-c84b783c0f64";
- 
-     src = fetchurl {
-       url = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/${finalAttrs.uuid}/MicrosoftEdge-${finalAttrs.version}.dmg";
--      hash = "sha256-vrB1v7vArRjDZiVaU2MRKDzKKO6dAWt1xODtSAAhaQo=";
-+      hash = "sha256-1YWCyEgxhIRal0JJmscvyIKmOSAUca1WliWEvlaeNlE=";
-     };
- 
-     dontPatch = true;
-diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
-index 587177ec0e3b..8ff7d40f2c6d 100644
---- a/pkgs/by-name/ms/msedgedriver/package.nix
-+++ b/pkgs/by-name/ms/msedgedriver/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "msedgedriver";
--  version = "158.0.4370.45";
-+  version = "158.0.4370.61";
- 
-   src =
-     let
-@@ -28,9 +28,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_${driverArch}.zip";
-       hash =
-         {
--          mac64_m1 = "sha256-0eCdV4Tn+OG5BksxdtEcsinhhBxUDS/U+d1SMzP2SkQ=";
--          mac64 = "sha256-UXcdoRo5ekV/bFwv1+vZBtiafMsMnviTbgjZyZFf7XA=";
--          linux64 = "sha256-e65HWwIHDgF7w88Vz9WrdoTgy2n3FXQhd2cwL8rb/3A=";
-+          mac64_m1 = "sha256-QiTpM9XDvjfxXuaAQsFb4CaVpR4ItJXMCV1wF0DtwLA=";
-+          mac64 = "sha256-zwlP040Zpdw5xpKDPPGZbDRYqcb3drv0Q6qoRYC5P58=";
-+          linux64 = "sha256-CwiPbt/pE6S8AYAIKmc4llJO3mQ6ST/waaAVwkV7z1s=";
-         }
-         .${driverArch};
-       stripRoot = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597219 --tests`
+Commit: `4c8c1641b1f9d35813aec6a50d6034aacb5146c3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- hydra.tests.hydra (hydra-ws.tests.hydra, hydra-evaluator.tests.hydra, hydra-ad-hoc.tests.hydra)
+
+  ✅ 6 packages built:
+
+- hydra-builder
+- hydra-ad-hoc
+- hydra-queue-runner
+- hydra-ws
+- hydra-evaluator
+- hydra
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- hydra.tests.hydra (hydra-queue-runner.tests.hydra, hydra-ws.tests.hydra, hydra-ad-hoc.tests.hydra, hydra-evaluator.tests.hydra)
+
+  ✅ 6 packages built:
+
+- hydra-ws
+- hydra-builder
+- hydra-queue-runner
+- hydra-evaluator
+- hydra-ad-hoc
+- hydra
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- hydra-builder
