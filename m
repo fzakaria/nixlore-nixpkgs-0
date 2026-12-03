@@ -1,57 +1,46 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owmods-cli: fix updateScript
-Date: Thu, 03 Dec 2026 12:17:23 +0000
-Message-ID: <597044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owmods-cli: fix updateScript
+Date: Thu, 03 Dec 2026 12:17:24 +0000
+Message-ID: <597044.patch.1dec7f050e63@nixpkgs.nixlore.dev>
+In-Reply-To: <597044@nixpkgs.nixlore.dev>
+References: <597044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597044/commits/1dec7f050e632592d669cc264998014bcfdb9d1d
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/owmods-cli/2026-11-26.log
-
-Upstream has separate tags for the CLI, GUI and core (cli_v0.16.0, gui_v0.16.0, core_v0.16.0): https://github.com/ow-mods/ow-mod-man/releases
-
-Without a pattern, the script didn't pick the CLI's tag, and the download gave a 404. It now only accepts cli_v tags.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597044
-base-commit: c6ff3633b2bb0e5bb52216899de4130e0dab37b3
+ pkgs/by-name/ow/owmods-cli/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ow/owmods-cli/package.nix b/pkgs/by-name/ow/owmods-cli/package.nix
+index a9e05d8747ab..ec5397c56faf 100644
+--- a/pkgs/by-name/ow/owmods-cli/package.nix
++++ b/pkgs/by-name/ow/owmods-cli/package.nix
+@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ow-mods";
+     repo = "ow-mod-man";
+-    rev = "cli_v${finalAttrs.version}";
++    tag = "cli_v${finalAttrs.version}";
+     hash = "sha256-pl9osDYgCRZGMIp6crIDV1FhzaKO9zFCIGdgZ/O3Ue0=";
+   };
+ 
+@@ -54,7 +54,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     wrapProgram $out/bin/${finalAttrs.meta.mainProgram} --prefix PATH : '${mono}/bin'
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^cli_v(.*)$"
++    ];
++  };
+ 
+   meta = {
+     description = "CLI version of the mod manager for Outer Wilds Mod Loader";
