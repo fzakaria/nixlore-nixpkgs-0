@@ -1,12 +1,12 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iina: 1.5.0 -> 1.5.2
-Date: Thu, 03 Dec 2026 10:26:36 +0000
-Message-ID: <596760.r6167913455@nixpkgs.nixlore.dev>
-In-Reply-To: <596760@nixpkgs.nixlore.dev>
-References: <596760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.39.4 -> 1.40.3
+Date: Thu, 03 Dec 2026 10:27:22 +0000
+Message-ID: <596745.r6167926814@nixpkgs.nixlore.dev>
+In-Reply-To: <596745@nixpkgs.nixlore.dev>
+References: <596745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596760#pullrequestreview-6167913455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596745#pullrequestreview-6167926814
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
