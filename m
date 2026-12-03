@@ -1,15 +1,17 @@
-From: "LQR471814" <LQR471814@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: river-bedload
-Date: Thu, 03 Dec 2026 20:02:02 +0000
-Message-ID: <597153.c7390611742@nixpkgs.nixlore.dev>
-In-Reply-To: <597153@nixpkgs.nixlore.dev>
-References: <597153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] docker_25: bump docker-containerd version
+Date: Thu, 03 Dec 2026 20:03:59 +0000
+Message-ID: <597114.r6177523217@nixpkgs.nixlore.dev>
+In-Reply-To: <597114@nixpkgs.nixlore.dev>
+References: <597114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597153#issuecomment-7390611742
-X-GitHub-Login: LQR471814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597114#pullrequestreview-6177523217
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it. I will try fixing it and publish a PR if I can get it working.
+Approved.
+
+Reviewed-by: airone01 <airone01@users.noreply.github.com>
