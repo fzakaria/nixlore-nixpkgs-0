@@ -1,81 +1,26 @@
-From: "cktiel" <tiel@tuta.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bms-to-osu: use dotnet 10
-Date: Thu, 03 Dec 2026 08:15:16 +0000
-Message-ID: <596971.patch.16fcd4dab1ca@nixpkgs.nixlore.dev>
-In-Reply-To: <596971@nixpkgs.nixlore.dev>
-References: <596971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/release-notes: add release dates
+Date: Thu, 03 Dec 2026 08:15:45 +0000
+Message-ID: <596970.r6165940637@nixpkgs.nixlore.dev>
+In-Reply-To: <596970@nixpkgs.nixlore.dev>
+References: <596970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596971/commits/16fcd4dab1ca7ad46767b0440770e5d43532a0bd
-X-GitHub-Login: cktiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596970#pullrequestreview-6165940637
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bm/bms-to-osu/deps.json   | 15 ---------------
- pkgs/by-name/bm/bms-to-osu/package.nix | 13 +++++++++++++
- 2 files changed, 13 insertions(+), 15 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/bm/bms-to-osu/deps.json b/pkgs/by-name/bm/bms-to-osu/deps.json
-index 567b37a938f6..42879dfaf8f5 100644
---- a/pkgs/by-name/bm/bms-to-osu/deps.json
-+++ b/pkgs/by-name/bm/bms-to-osu/deps.json
-@@ -54,26 +54,11 @@
-     "version": "0.17.1",
-     "hash": "sha256-sVuArQwL2dzytCei2fhCNg1Bcm4vntPb+PpXStk3rqM="
-   },
--  {
--    "pname": "System.Diagnostics.DiagnosticSource",
--    "version": "6.0.0",
--    "hash": "sha256-RY9uWSPdK2fgSwlj1OHBGBVo3ZvGQgBJNzAsS5OGMWc="
--  },
--  {
--    "pname": "System.Runtime.CompilerServices.Unsafe",
--    "version": "6.0.0",
--    "hash": "sha256-bEG1PnDp7uKYz/OgLOWs3RWwQSVYm+AnPwVmAmcgp2I="
--  },
-   {
-     "pname": "System.Text.Encoding.CodePages",
-     "version": "6.0.0",
-     "hash": "sha256-nGc2A6XYnwqGcq8rfgTRjGr+voISxNe/76k2K36coj4="
-   },
--  {
--    "pname": "System.ValueTuple",
--    "version": "4.5.0",
--    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
--  },
-   {
-     "pname": "Terminal.Gui",
-     "version": "1.7.2",
-diff --git a/pkgs/by-name/bm/bms-to-osu/package.nix b/pkgs/by-name/bm/bms-to-osu/package.nix
-index 457eaa17e51d..d52e6ebb1097 100644
---- a/pkgs/by-name/bm/bms-to-osu/package.nix
-+++ b/pkgs/by-name/bm/bms-to-osu/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildDotnetModule,
-+  dotnetCorePackages,
-   ncurses,
-   ffmpeg,
- }:
-@@ -17,6 +18,18 @@ buildDotnetModule {
-     hash = "sha256-JaehaKjV2fGyH6hAKwoo0t2B+hRWOjpQoIJpZq8J8C8=";
-   };
- 
-+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
-+
-+  patchPhase = ''
-+    substituteInPlace BmsToOsu/BmsToOsu.csproj \
-+      --replace-fail net8.0 net10
-+  '';
-+
-+  dotnetFlags = [
-+    "-p:TargetFramework=net10.0"
-+  ];
-+
-   makeWrapperArgs = [
-     "--suffix"
-     "PATH"
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
