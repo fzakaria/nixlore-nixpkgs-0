@@ -1,8 +1,8 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-11-22 -> 0-unstable-2026-12-02
-Date: Thu, 03 Dec 2026 08:06:07 +0000
-Message-ID: <596746.closed.1796285167@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 08:06:12 +0000
+Message-ID: <596746.reopened.1796285172@nixpkgs.nixlore.dev>
 In-Reply-To: <596746@nixpkgs.nixlore.dev>
 References: <596746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
