@@ -1,53 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMozillaMach: fix ESR 140 again
-Date: Thu, 03 Dec 2026 13:04:33 +0000
-Message-ID: <597052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: fix ESR 140 again
+Date: Thu, 03 Dec 2026 13:04:34 +0000
+Message-ID: <597052.patch.9809b00fb72a@nixpkgs.nixlore.dev>
+In-Reply-To: <597052@nixpkgs.nixlore.dev>
+References: <597052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597052/commits/9809b00fb72a8c2bbe6fc046d3cda60d9afde03a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It needs older NSS, apparently, regressed in 7b6a31f7924e62a76444c https://hydra.nixos.org/build/355638739/step/1/log/tail
+It needs older NSS, apparently, regressed in 7b6a31f7924e62a76444c
+https://hydra.nixos.org/build/355638739/step/1/log/tail
 
-Fixes #595119
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x]  Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux &ndash; it was still in cache!
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Not-cherry-picked-because: we don't support ESR 140 in newer nixpkgs branches
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597052
-base-commit: 4779b243c103af23c3a6d1ef39193ab8d2b3ef07
+ pkgs/build-support/build-mozilla-mach/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index 86f8e80ecc9d..607a0de68217 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -92,6 +92,7 @@ in
+   libwebp,
+   nasm,
+   nspr,
++  nss_esr,
+   nss_esr_3_125,
+   nss_latest,
+   onnxruntime,
+@@ -615,7 +616,14 @@ buildStdenv.mkDerivation {
+       pixman
+       xorgproto
+       zlib
+-      (if (lib.versionAtLeast version "154") then nss_latest else nss_esr_3_125)
++      (
++        if (lib.versionAtLeast version "154") then
++          nss_latest
++        else if (lib.versionAtLeast version "144") then
++          nss_esr_3_125
++        else
++          nss_esr
++      )
+     ]
+     ++ lib.optional alsaSupport alsa-lib
+     ++ lib.optional jackSupport libjack2
