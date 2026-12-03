@@ -1,15 +1,17 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.4
-Date: Thu, 03 Dec 2026 09:23:19 +0000
-Message-ID: <567590.c7373586128@nixpkgs.nixlore.dev>
-In-Reply-To: <567590@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 03 Dec 2026 10:01:28 +0000
+Message-ID: <567960.c7374622160@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-7373586128
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-7374622160
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and updated each commit to the newest version. However, merging it to `master` currently would make it immediately broken due to https://github.com/NixOS/nixpkgs/pull/596495#issuecomment-7371899622, therefore the source branch is on top of one commit behind that merge.
+NixOS 26.11 has been released! 🎉 
+
+See [announcement](https://nixos.org/blog/announcements/2026/nixos-2611/) and [Discourse post](https://discourse.nixos.org/t/nixos-26-11-released/81616).
