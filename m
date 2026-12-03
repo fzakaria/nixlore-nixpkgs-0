@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloakPlugins.keycloak-discord: 1.3.1 -> 1.4.0
-Date: Thu, 03 Dec 2026 19:26:36 +0000
-Message-ID: <597180.patch.eb74a7d963df@nixpkgs.nixlore.dev>
-In-Reply-To: <597180@nixpkgs.nixlore.dev>
-References: <597180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colmena: allow `makeHive` without pinning
+Date: Thu, 03 Dec 2026 19:27:40 +0000
+Message-ID: <597178.c7389731457@nixpkgs.nixlore.dev>
+In-Reply-To: <597178@nixpkgs.nixlore.dev>
+References: <597178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597180/commits/eb74a7d963dfcaa5bf48e50aa5ba6f35015c8278
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597178#issuecomment-7389731457
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keycloak/keycloak-discord/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> but i'm not exactly sure if IFD is allowed in passthru or not? (should be fine i think??)
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-index 7ff8bdbc7a19..3d84454b784d 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-@@ -6,16 +6,16 @@
- }:
- maven.buildMavenPackage (finalAttrs: {
-   pname = "keycloak-discord";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "iForged";
-     repo = "keycloak-discord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xTGXETkE5Ct+h3mYbj3VUoQhi5Wx5oZqz3G1uN0pDns=";
-+    hash = "sha256-z9+sHdAMyhTioygaa3Jduq5ZwRmGE/zX+fsO5c5gX5A=";
-   };
- 
--  mvnHash = "sha256-GNLCvYnFXmnU3qGdUE6tDXLUSe8H3p+ABTO5lm5gxfs=";
-+  mvnHash = "sha256-BQ4R9q04KQnE4cPIJWbbCKzg/SSTyKGwZLAgr5wtato=";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
+As long as it's not gonna be built by hydra it's fine.
