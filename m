@@ -1,55 +1,93 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pika: 1.3.2 -> 1.5.1
-Date: Thu, 03 Dec 2026 20:39:49 +0000
-Message-ID: <597203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pika: 1.3.2 -> 1.5.1 (#590375)
+Date: Thu, 03 Dec 2026 20:39:50 +0000
+Message-ID: <597203.patch.1febdfaf37a0@nixpkgs.nixlore.dev>
+In-Reply-To: <597203@nixpkgs.nixlore.dev>
+References: <597203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597203/commits/1febdfaf37a053c028d22076dd2109c9ab4a9c1c
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps pika to v1.5.1.
-
-Did some quick tests with a locally running RabbitMQ server.
-
-Made with the help of an LLM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597203
-base-commit: cda962b750b245f6ed4828dc3e2517df7185fe4b
+ .../python-modules/pika/default.nix           | 42 ++++++++-----------
+ 1 file changed, 18 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
+index 2d01a7e115f6..fc631c53214d 100644
+--- a/pkgs/development/python-modules/pika/default.nix
++++ b/pkgs/development/python-modules/pika/default.nix
+@@ -12,21 +12,23 @@
+   tornado,
+ 
+   # tests
+-  nose2,
+-  mock,
++  packaging,
++  pytest-timeout,
++  pytestCheckHook,
++  typing-extensions,
+ 
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pika";
+-  version = "1.3.2";
++  version = "1.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pika";
+     repo = "pika";
+     tag = version;
+-    hash = "sha256-60Z+y3YXazUghfnOy4e7HzM18iju5m5OEt4I3Wg6ty4=";
++    hash = "sha256-PEQEIQdl1Aztiho6mYLGsA3iZE+6vBOfwYCm8GBhr8g=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -38,29 +40,21 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    nose2
+-    mock
++    packaging
++    pytest-timeout
++    pytestCheckHook
++    typing-extensions
+   ];
+ 
+-  postPatch = ''
+-    # don't stop at first test failure
+-    # don't run acceptance tests because they access the network
+-    # don't report test coverage
+-    substituteInPlace nose2.cfg \
+-      --replace "stop = 1" "stop = 0" \
+-      --replace "tests=tests/unit,tests/acceptance" "tests=tests/unit" \
+-      --replace "with-coverage = 1" "with-coverage = 0"
+-  '';
+-
+-  doCheck = false; # tests require rabbitmq instance, unsure how to skip
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    PIKA_TEST_TLS=true nose2 -v
++  disabledTestPaths = [
++    # needs a running RabbitMQ broker
++    "tests/acceptance"
++    # test upstream's release and benchmark tooling, which needs git
++    "tests/unit/release_sandbox_tests.py"
++    "tests/unit/benchmark_prefilled_drain_tests.py::MaterializeTests"
++  ];
+ 
+-    runHook postCheck
+-  '';
++  pythonImportsCheck = [ "pika" ];
+ 
+   meta = {
+     changelog = "https://github.com/pika/pika/releases/tag/${version}";
