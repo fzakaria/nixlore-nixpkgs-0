@@ -1,15 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.11]_ocamlPackages.{matrix,?= =?utf-8?q?mosaic,toffee}:_0.2.0_=E2=86=92_0.3.0?=
-Date: Thu, 03 Dec 2026 21:00:03 +0000
-Message-ID: <593642.merged.1796331603@nixpkgs.nixlore.dev>
-In-Reply-To: <593642@nixpkgs.nixlore.dev>
-References: <593642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.redhat.vscode-xml: add linux arm and metadata
+Date: Thu, 03 Dec 2026 23:24:09 +0000
+Message-ID: <593672.c7395502746@nixpkgs.nixlore.dev>
+In-Reply-To: <593672@nixpkgs.nixlore.dev>
+References: <593672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593672#issuecomment-7395502746
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as fafd422558a22feebc78ba2d6767df8d5f1086a6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593672`
+Commit: `1ff2971f6c14794586f820ef36291c9f64d318f1`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vscode-extensions.redhat.vscode-xml
