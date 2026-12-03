@@ -1,12 +1,12 @@
 From: "abkein" <abkein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dos2unix: 7.5.5 -> 7.5.7
-Date: Thu, 03 Dec 2026 12:31:44 +0000
-Message-ID: <586113.c7378409334@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 13:39:47 +0000
+Message-ID: <586113.c7380172823@nixpkgs.nixlore.dev>
 In-Reply-To: <586113@nixpkgs.nixlore.dev>
 References: <586113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586113#issuecomment-7378409334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586113#issuecomment-7380172823
 X-GitHub-Login: abkein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586113 --skip-package-regex ^sage`
+Command: `nixpkgs-review pr 586113 --skip-package-regex ^python31[34]Packages\.mip$`
 Commit: `ecfc7be48ff85d9453cf395960b9bc648f0a8cc2`
 
 ---
 ### `x86_64-linux`
 
-  ❌ 2 packages failed to build:
-
-- python313Packages.mip
-- python314Packages.mip
-
-  ✅ 146 packages built:
+  ✅ 148 packages built:
 
 - acltoolkit
 - ad-ldap-enum
@@ -156,6 +151,8 @@ Commit: `ecfc7be48ff85d9453cf395960b9bc648f0a8cc2`
 - rnote
 - rubiks
 - saga
+- sage
+- sageWithDoc
 - sccmhunter
 - scowl
 - smbclient-ng
@@ -175,27 +172,3 @@ Commit: `ecfc7be48ff85d9453cf395960b9bc648f0a8cc2`
 - vicinae
 - wmiexec-pro
 - zxtune
-
----
-
-python313Packages.mip
-<pre>adding &#x27;mip/highs.py&#x27;
-adding &#x27;mip/lists.py&#x27;
-adding &#x27;mip/log.py&#x27;
-adding &#x27;mip/model.py&#x27;
-adding &#x27;mip/ndarray.py&#x27;
-adding &#x27;mip/solver.py&#x27;
-adding &#x27;mip-1.17.6.dist-info/licenses/LICENSE&#x27;
-adding &#x27;mip-1.17.6.dist-info/METADATA&#x27;
-adding &#x27;mip-1.17.6.dist-info/WHEEL&#x27;
-adding &#x27;mip-1.17.6.dist-info/top_level.txt&#x27;
-adding &#x27;mip-1.17.6.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built mip-1.17.6-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for mip-1.17.6-py3-none-any.whl
-  - cbcbox not installed</pre>
