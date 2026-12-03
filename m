@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] komikku: 51.4.0 -> 51.5.0
-Date: Thu, 03 Dec 2026 20:39:06 +0000
-Message-ID: <597202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komikku: 51.4.0 -> 51.5.0
+Date: Thu, 03 Dec 2026 20:39:07 +0000
+Message-ID: <597202.patch.9bf7106e8f38@nixpkgs.nixlore.dev>
+In-Reply-To: <597202@nixpkgs.nixlore.dev>
+References: <597202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597202/commits/9bf7106e8f381f6831691ae0be5527c620c44d05
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #594257.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0074d27d5f56d497c8bdf11d715e44c3ab9dc849)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597202
-base-commit: fc11a332bbf07e63dae2b3c12b70c03dd2bf3cec
+ pkgs/by-name/ko/komikku/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index eb2a0452d9a9..2a4d30c4dc65 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromCodeberg,
++  appstream,
+   blueprint-compiler,
+   desktop-file-utils,
+   gettext,
+@@ -15,27 +16,28 @@
+   librsvg,
+   meson,
+   ninja,
++  nix-update-script,
+   pkg-config,
+   python3,
+   webkitgtk_6_0,
+   webp-pixbuf-loader,
+   wrapGAppsHook4,
+-  nix-update-script,
+ }:
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "komikku";
+-  version = "51.4.0";
++  version = "51.5.0";
+   pyproject = false;
+ 
+   src = fetchFromCodeberg {
+     owner = "valos";
+     repo = "Komikku";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mvEuw/13ahIqxggZkFWQ05EOl3zDGVnMznrr3ORTQ5k=";
++    hash = "sha256-eivAkMSalFGP7OpQUblG/0CT4bUszYcvwMwuz5PCF60=";
+   };
+ 
+   nativeBuildInputs = [
++    appstream
+     blueprint-compiler
+     desktop-file-utils
+     gettext
