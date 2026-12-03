@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: 1.2.1 -> 1.3.0
-Date: Thu, 03 Dec 2026 00:55:18 +0000
-Message-ID: <596512.c7363745501@nixpkgs.nixlore.dev>
-In-Reply-To: <596512@nixpkgs.nixlore.dev>
-References: <596512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: 11.1.1 -> 12.0.0-pre1
+Date: Thu, 03 Dec 2026 02:05:44 +0000
+Message-ID: <596555.c7365079464@nixpkgs.nixlore.dev>
+In-Reply-To: <596555@nixpkgs.nixlore.dev>
+References: <596555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596512#issuecomment-7363745501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596555#issuecomment-7365079464
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #596868
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
+
+Command: `nixpkgs-review pr 596555`
+Commit: [`171bb00e9a1ee8589a83753554ec29e925f36c2f`](https://github.com/NixOS/nixpkgs/commit/171bb00e9a1ee8589a83753554ec29e925f36c2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/171bb00e9a1ee8589a83753554ec29e925f36c2f..pull/596555/head))
+Merge: [`43223995b10844e50c6e59046955010d5ca35cac`](https://github.com/NixOS/nixpkgs/commit/43223995b10844e50c6e59046955010d5ca35cac)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47011516202/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- prismlauncher
+- prismlauncher-unwrapped
