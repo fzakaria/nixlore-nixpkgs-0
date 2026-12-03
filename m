@@ -1,39 +1,41 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] partclone: 0.3.55 -> 0.3.56
-Date: Thu, 03 Dec 2026 08:43:29 +0000
-Message-ID: <596991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] partclone: 0.3.55 -> 0.3.56
+Date: Thu, 03 Dec 2026 08:43:30 +0000
+Message-ID: <596991.patch.af8349bbf879@nixpkgs.nixlore.dev>
+In-Reply-To: <596991@nixpkgs.nixlore.dev>
+References: <596991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596991/commits/af8349bbf879feae2accf476302a4052b199c737
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __partclone__ from 0.3.55 to 0.3.56.
-
-Built locally with `nix-build -A partclone` and verified `./result/bin/partclone.chkimg --version`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+Diff: https://github.com/Thomas-Tsai/partclone/compare/0.3.55...0.3.56
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596991
-base-commit: 9a42285c33efb6fb8e0bd8296f729ef16c53fce6
+ pkgs/by-name/pa/partclone/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/partclone/package.nix b/pkgs/by-name/pa/partclone/package.nix
+index 31a326e7da2d..1d1202ef95e0 100644
+--- a/pkgs/by-name/pa/partclone/package.nix
++++ b/pkgs/by-name/pa/partclone/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "partclone";
+-  version = "0.3.55";
++  version = "0.3.56";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Thomas-Tsai";
+     repo = "partclone";
+     tag = finalAttrs.version;
+-    hash = "sha256-5NGYE2V9+IOlz5+pIicGzBSL3mDcigYJTZCKLYb1VgY=";
++    hash = "sha256-sNEAUspGsbNsKgauqcZWnr88rPNT48taG5USl41bL5g=";
+   };
+ 
+   nativeBuildInputs = [
