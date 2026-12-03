@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.music-assistant-models: 1.1.214 -> 1.1.242
-Date: Thu, 03 Dec 2026 01:25:15 +0000
-Message-ID: <596878.patch.109976f84749@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.nextdns: 5.2.0 -> 5.3.0
+Date: Thu, 03 Dec 2026 01:25:16 +0000
+Message-ID: <596878.patch.7a1bab98f363@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/109976f847494299c258d132c1378eab772033bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/7a1bab98f363bfe72a3924074318fda706b14a60
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/models/compare/1.1.214...1.1.242
+Diff: https://github.com/bieniu/nextdns/compare/5.2.0...5.3.0
 
-Changelog: https://github.com/music-assistant/models/releases/tag/1.1.242
+Changelog: https://github.com/bieniu/nextdns/releases/tag/5.3.0
 ---
- .../python-modules/music-assistant-models/default.nix         | 4 ++--
+ pkgs/development/python-modules/nextdns/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
-index 0bd34294f2af..6e9dbedb5ed0 100644
---- a/pkgs/development/python-modules/music-assistant-models/default.nix
-+++ b/pkgs/development/python-modules/music-assistant-models/default.nix
-@@ -25,14 +25,14 @@ buildPythonPackage (finalAttrs: {
-   pname = "music-assistant-models";
-   # Must be compatible with music-assistant-client package
-   # nixpkgs-update: no auto update
--  version = "1.1.214";
-+  version = "1.1.242";
+diff --git a/pkgs/development/python-modules/nextdns/default.nix b/pkgs/development/python-modules/nextdns/default.nix
+index 8e43f9f3312b..d2bc5ef1921c 100644
+--- a/pkgs/development/python-modules/nextdns/default.nix
++++ b/pkgs/development/python-modules/nextdns/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "nextdns";
+-  version = "5.2.0";
++  version = "5.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "models";
+     owner = "bieniu";
+     repo = "nextdns";
      tag = finalAttrs.version;
--    hash = "sha256-Xs0p6ioIFNFOOHSGOWVB7TBa2MY/U6LvJbejD+Z1EF4=";
-+    hash = "sha256-1oA/+cmMXksSMLd9vgbVmqeHZ1TXny0iY59FcLEEB/0=";
+-    hash = "sha256-Z/t2bqiDOfl6QbKAUPUEawNDB9de9hbkzWbDvhTL1T4=";
++    hash = "sha256-vw2dO2ImReTQeXozODBv9j5Rh+s9NC8i2d4Lpksh0cM=";
    };
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+   build-system = [ setuptools ];
