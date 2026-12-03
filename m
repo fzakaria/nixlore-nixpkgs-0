@@ -1,92 +1,71 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.hap-python: 5.0.0 -> 5.2.0
-Date: Thu, 03 Dec 2026 01:24:59 +0000
-Message-ID: <596878.patch.b5e4c5ea46bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.hass-nabucasa: 2.8.1 -> 2.9.1
+Date: Thu, 03 Dec 2026 01:25:00 +0000
+Message-ID: <596878.patch.561c508b5279@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/b5e4c5ea46bc99b7598d877c010a5d48e3c80d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/561c508b5279521e1db07a3db67728e4955684a3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ikalchev/HAP-python/compare/5.0.0...v5.2.0
+Diff: https://github.com/nabucasa/hass-nabucasa/compare/2.8.1...2.9.1
 
-Changelog: https://github.com/ikalchev/HAP-python/blob/v5.2.0/CHANGELOG.md
+Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/2.9.1
 ---
- .../python-modules/hap-python/default.nix     | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ .../python-modules/hass-nabucasa/default.nix          | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hap-python/default.nix b/pkgs/development/python-modules/hap-python/default.nix
-index 54e5514dc137..34daa53794b0 100644
---- a/pkgs/development/python-modules/hap-python/default.nix
-+++ b/pkgs/development/python-modules/hap-python/default.nix
-@@ -6,7 +6,10 @@
-   cryptography,
-   fetchFromGitHub,
-   h11,
-+  ifaddr,
-   orjson,
-+  pylibsrtp,
-+  pyopenssl,
-   pyqrcode,
-   pytest-asyncio,
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 1a0a4862ede4..20ea09c717be 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -19,6 +19,7 @@
    pytest-timeout,
-@@ -18,14 +21,14 @@
+   pytestCheckHook,
+   pythonOlder,
++  requests,
+   sentence-stream,
+   setuptools,
+   snitun,
+@@ -31,7 +32,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "hap-python";
--  version = "5.0.0";
-+  version = "5.2.0";
+   pname = "hass-nabucasa";
+-  version = "2.8.1";
++  version = "2.9.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "ikalchev";
-     repo = "HAP-python";
--    tag = finalAttrs.version;
--    hash = "sha256-+EhxoO5X/ANGh008WE0sJeBsu8SRnuds3hXGxNWpKnk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ZCsiTps8fjVGV4tRUIN4Ue+opB4B0mRgvmvmm1CzOHQ=";
+   disabled = pythonOlder "3.14";
+@@ -40,7 +41,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
+     tag = finalAttrs.version;
+-    hash = "sha256-awOFbUu2Rh/Fy6BPvUGAt2/+7UodPp0mPwNozWjw9cA=";
++    hash = "sha256-r6p63Mvv5GQHHIFcJA6V5QlqNKnbaHZUT/yNh9fu7d4=";
    };
  
-   build-system = [ setuptools ];
-@@ -35,13 +38,21 @@ buildPythonPackage (finalAttrs: {
-     cryptography
-     h11
-     orjson
-+    pylibsrtp
-     zeroconf
+   postPatch = ''
+@@ -67,6 +68,7 @@ buildPythonPackage (finalAttrs: {
+     josepy
+     pycognito
+     pyjwt
++    requests
+     sentence-stream
+     snitun
+     voluptuous
+@@ -84,6 +86,11 @@ buildPythonPackage (finalAttrs: {
+     xmltodict
    ];
  
--  optional-dependencies.QRCode = [
--    base36
--    pyqrcode
--  ];
-+  optional-dependencies = {
-+    QRCode = [
-+      base36
-+      pyqrcode
-+    ];
-+    Talkback = [ ];
-+    WebRTC = [
-+      ifaddr
-+      pyopenssl
-+    ];
-+  };
++  disabledTests = [
++    # missing snapshot
++    "test_upload_exceptions_while_uploading"
++  ];
++
+   pythonImportsCheck = [ "hass_nabucasa" ];
  
-   nativeCheckInputs = [
-     pytest-asyncio
-@@ -52,11 +63,6 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "pyhap" ];
- 
--  disabledTests = lib.optionals (pythonAtLeast "3.14") [
--    # https://github.com/ikalchev/HAP-python/issues/490
--    "test_start_from_sync"
--  ];
--
    meta = {
-     description = "HomeKit Accessory Protocol implementation";
-     homepage = "https://github.com/ikalchev/HAP-python";
