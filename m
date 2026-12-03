@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.11.3 -> 1.11.4
-Date: Thu, 03 Dec 2026 19:41:21 +0000
-Message-ID: <597054.merged.1796326881@nixpkgs.nixlore.dev>
-In-Reply-To: <597054@nixpkgs.nixlore.dev>
-References: <597054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libppd: use zlib instead of libz
+Date: Thu, 03 Dec 2026 19:45:29 +0000
+Message-ID: <597055.r6177221431@nixpkgs.nixlore.dev>
+In-Reply-To: <597055@nixpkgs.nixlore.dev>
+References: <597055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597055#pullrequestreview-6177221431
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31b4ba9c002e72c2fd0e132fa37374afc986ab74.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
