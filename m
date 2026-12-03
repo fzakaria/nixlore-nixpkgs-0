@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libslirp: 4.9.7 -> 4.9.8
-Date: Thu, 03 Dec 2026 20:07:35 +0000
-Message-ID: <597075.c7390759647@nixpkgs.nixlore.dev>
-In-Reply-To: <597075@nixpkgs.nixlore.dev>
-References: <597075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] vencord: 1.15.17 -> 1.15.20
+Date: Thu, 03 Dec 2026 20:15:04 +0000
+Message-ID: <597120.merged.1796328904@nixpkgs.nixlore.dev>
+In-Reply-To: <597120@nixpkgs.nixlore.dev>
+References: <597120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597075#issuecomment-7390759647
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597120
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.11`:
-- #597191
+Merged into release-26.11 as 76d58236451c4cb640fd028f95e51a69bfc696ab.
