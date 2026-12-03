@@ -1,23 +1,61 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] televido: drop
-Date: Thu, 03 Dec 2026 00:00:12 +0000
-Message-ID: <596736.r6161266309@nixpkgs.nixlore.dev>
-In-Reply-To: <596736@nixpkgs.nixlore.dev>
-References: <596736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] {ungoogled-,}chromium,chromedriver: 158.0.8127.88 -> 158.0.8127.107
+Date: Thu, 03 Dec 2026 00:01:07 +0000
+Message-ID: <596753.r6161275164@nixpkgs.nixlore.dev>
+In-Reply-To: <596753@nixpkgs.nixlore.dev>
+References: <596753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596736#pullrequestreview-6161266309
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596753#pullrequestreview-6161275164
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Can confirm the [build failure](https://hydra.nixos.org/build/354830576), the existence of the depreaction note and that the throw seems to do its job.
+~~~shellSession
+$ nix-build -A stable -A ungoogled nixos/tests/chromium.nix
+/nix/store/5s4c1ahpp6916k0rwphr61yvkjjbff97-vm-test-run-chromium-stable
+/nix/store/40ylhsqqihs0bajj92ny7bma0ir1ifq8-vm-test-run-chromium-ungoogled
+~~~
 
-Thanks for taking care of this!
+## `nixpkgs-review` result
 
-We should either mark it as broken on 26.11 or personally i think propagating this drop to 26.11 also should be okay given that it never worked with 26.11 and marking it as broken is more work. I'll try to get an answer on that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Command: `nixpkgs-review pr 596753`
+Commit: `c1a07d3f00a6d2c0b9ab0171b10ad9659bfe6e34`
+
+---
+### `x86_64-linux`
+
+  ✅ 25 packages built:
+
+- chromedriver
+- chromium
+- decktape
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- google-lighthouse
+- aws-azure-login
+- puppeteer-cli
+- percollate
+- mermaid-filter
+- selendroid
+- authentik
+- selenium-server-standalone
+- flaresolverr
+- undetected-chromedriver
+- single-file-cli
+- vhs
+- gotenberg
+- wayback
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+- repath-studio
+- sitespeed-io
+- sharedown
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
