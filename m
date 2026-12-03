@@ -1,15 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "doc/release-notes: add release dates"
-Date: Thu, 03 Dec 2026 08:51:01 +0000
-Message-ID: <596985.merged.1796287861@nixpkgs.nixlore.dev>
-In-Reply-To: <596985@nixpkgs.nixlore.dev>
-References: <596985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] Revert "doc/release-notes: add release dates"
+Date: Thu, 03 Dec 2026 08:51:39 +0000
+Message-ID: <596993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596985
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebce95d7ffd79e925b425063d9dcd175bd395f1f.
+Bot-based backport to `release-26.11`, triggered by a label in #596985.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596993
+base-commit: a5a86a105b79def6e30bb38c70becadce928b392
