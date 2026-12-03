@@ -1,47 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 14.16.0 -> 14.17.0
-Date: Thu, 03 Dec 2026 08:13:33 +0000
-Message-ID: <596967.patch.56abf0a266b2@nixpkgs.nixlore.dev>
-In-Reply-To: <596967@nixpkgs.nixlore.dev>
-References: <596967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hugo: 0.169.0 -> 0.170.0
+Date: Thu, 03 Dec 2026 08:13:42 +0000
+Message-ID: <596968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596967/commits/56abf0a266b28bfcbe0a5d5026e0fd19fa700818
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/v14.16.0...v14.17.0
+Bot-based backport to `release-26.05`, triggered by a label in #588248.
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v14.17.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index 456ce46a262b..fedf01439c20 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "cnspec";
--  version = "14.16.0";
-+  version = "14.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QNzvF7hh+qY0eXPXrgC5bjnNNpGmJtBIMEnnMeiUOtw=";
-+    hash = "sha256-utd3amwczzLleVu4gLT2yQDhlau6LrehhQlOhRTmJQY=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-YGQpI6I+UMtlykeDBMU5MKKQC7ziz4RG2DyH9Sd8RCg=";
-+  vendorHash = "sha256-8bcTH53y4pal60hKbcyzYMxqJCgweU7SrrzTOKhgMVE=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/596968
+base-commit: e7aaadeea026dbfaab527e66f6c2cdd388579eef
