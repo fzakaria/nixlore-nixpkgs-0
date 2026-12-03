@@ -1,42 +1,91 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.nextdns: 5.2.0 -> 5.3.0
-Date: Thu, 03 Dec 2026 01:25:16 +0000
-Message-ID: <596878.patch.7a1bab98f363@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.nibe: 2.25.0 -> 2.26.0
+Date: Thu, 03 Dec 2026 01:25:17 +0000
+Message-ID: <596878.patch.b69094c801ea@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/7a1bab98f363bfe72a3924074318fda706b14a60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/b69094c801ea50e3a2f2799a256626e2cb3fc2c7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/nextdns/compare/5.2.0...5.3.0
+Diff: https://github.com/yozik04/nibe/compare/2.25.0...2.26.0
 
-Changelog: https://github.com/bieniu/nextdns/releases/tag/5.3.0
+Changelog: https://github.com/yozik04/nibe/releases/tag/2.26.0
 ---
- pkgs/development/python-modules/nextdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/nibe/default.nix           | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nextdns/default.nix b/pkgs/development/python-modules/nextdns/default.nix
-index 8e43f9f3312b..d2bc5ef1921c 100644
---- a/pkgs/development/python-modules/nextdns/default.nix
-+++ b/pkgs/development/python-modules/nextdns/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/nibe/default.nix b/pkgs/development/python-modules/nibe/default.nix
+index 464009883adb..72dee0598b46 100644
+--- a/pkgs/development/python-modules/nibe/default.nix
++++ b/pkgs/development/python-modules/nibe/default.nix
+@@ -1,42 +1,37 @@
+ {
+   lib,
+-  aresponses,
+   async-modbus,
+-  async-timeout,
+   asyncclick,
+   buildPythonPackage,
+   construct,
+-  exceptiongroup,
+   fetchFromGitHub,
+   pandas,
+   pytest-asyncio,
+   pytestCheckHook,
+   python-slugify,
+   setuptools,
++  syrupy,
+   tenacity,
++  textual,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "nextdns";
--  version = "5.2.0";
-+  version = "5.3.0";
+   pname = "nibe";
+-  version = "2.25.0";
++  version = "2.26.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = "nextdns";
+     owner = "yozik04";
+     repo = "nibe";
      tag = finalAttrs.version;
--    hash = "sha256-Z/t2bqiDOfl6QbKAUPUEawNDB9de9hbkzWbDvhTL1T4=";
-+    hash = "sha256-vw2dO2ImReTQeXozODBv9j5Rh+s9NC8i2d4Lpksh0cM=";
+-    hash = "sha256-KilNRw/pO0a/x75yCUic58wyf7AD2sFyax+jk+mdxQc=";
++    hash = "sha256-wsGkpMSiC8sibmHPkg++YUEOnkObhEOeGkJgyaHyZ9M=";
    };
  
+-  pythonRelaxDeps = [ "async-modbus" ];
+-
    build-system = [ setuptools ];
+ 
+   dependencies = [
+     async-modbus
+-    async-timeout
+     construct
+-    exceptiongroup
+     tenacity
+   ];
+ 
+@@ -45,13 +40,16 @@ buildPythonPackage (finalAttrs: {
+       pandas
+       python-slugify
+     ];
+-    cli = [ asyncclick ];
++    cli = [
++      asyncclick
++      textual
++    ];
+   };
+ 
+   nativeCheckInputs = [
+-    aresponses
+     pytest-asyncio
+     pytestCheckHook
++    syrupy
+   ]
+   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
