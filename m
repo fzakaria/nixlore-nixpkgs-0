@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.gql: skip broken tests
-Date: Thu, 03 Dec 2026 08:24:20 +0000
-Message-ID: <596981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gql: skip broken tests
+Date: Thu, 03 Dec 2026 08:24:21 +0000
+Message-ID: <596981.patch.00bd87447dd3@nixpkgs.nixlore.dev>
+In-Reply-To: <596981@nixpkgs.nixlore.dev>
+References: <596981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596981/commits/00bd87447dd39332376e0df947f7d0d32085aa02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #592292.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e34c5113506cc47118e0868ed7baa4b5ea327949)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596981
-base-commit: e7aaadeea026dbfaab527e66f6c2cdd388579eef
+ pkgs/development/python-modules/gql/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/gql/default.nix b/pkgs/development/python-modules/gql/default.nix
+index f08510628fff..2ece9094ad0f 100644
+--- a/pkgs/development/python-modules/gql/default.nix
++++ b/pkgs/development/python-modules/gql/default.nix
+@@ -80,6 +80,12 @@ buildPythonPackage rec {
+     "online"
+   ];
+ 
++  disabledTests = [
++    # broken in 4.0.0 on nixpkgs master, re-evaluate after upgrade
++    "test_get_introspection_query_ast"
++    "test_node_tree_with_loc"
++  ];
++
+   pythonImportsCheck = [ "gql" ];
+ 
+   __darwinAllowLocalNetworking = true;
