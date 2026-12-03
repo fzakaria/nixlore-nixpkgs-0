@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponysay: refactor; add ulysseszhan to maintainers
-Date: Thu, 03 Dec 2026 17:12:02 +0000
-Message-ID: <594908.rc4788447944@nixpkgs.nixlore.dev>
-In-Reply-To: <594908.patch.b0bf748dd97a@nixpkgs.nixlore.dev>
-References: <594908@nixpkgs.nixlore.dev> <594908.patch.b0bf748dd97a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-material-you-colors: 2.2.0 -> 2.3.0
+Date: Thu, 03 Dec 2026 17:19:45 +0000
+Message-ID: <594790.c7386332939@nixpkgs.nixlore.dev>
+In-Reply-To: <594790@nixpkgs.nixlore.dev>
+References: <594790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594908#discussion_r4788447944
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594790#issuecomment-7386332939
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/ponysay/package.nix b/pkgs/by-name/po/ponysay/package.nix
-> @@ -4,50 +4,71 @@
-> [...]
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +
->    meta = {
->      description = "Cowsay reimplementation for ponies";
-> -    homepage = "https://github.com/erkin/ponysay";
-> -    license = lib.licenses.gpl3;
-> -    maintainers = [ ];
-> +    homepage = "https://erkin.party/ponysay/";
+## `nixpkgs-review` result
 
-how can i verify this homepage?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594790`
+Commit: `4d8f9c2d1846f10704df9069ca42529663641af6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- kde-material-you-colors
