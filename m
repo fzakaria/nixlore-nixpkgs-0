@@ -1,51 +1,31 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "thelolcoder2007" <thomas.erents@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] didder: Fix unreproducible build
-Date: Thu, 03 Dec 2026 14:37:37 +0000
-Message-ID: <597073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] didder: Fix unreproducible build
+Date: Thu, 03 Dec 2026 14:37:38 +0000
+Message-ID: <597073.patch.a811c991b20e@nixpkgs.nixlore.dev>
+In-Reply-To: <597073@nixpkgs.nixlore.dev>
+References: <597073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597073/commits/a811c991b20eca637f389e077e4152408489a5ad
 X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #595525
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597073
-base-commit: 305f54b7a3c283af9b7f87afc437a0a08fcee03f
+ pkgs/by-name/di/didder/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/di/didder/package.nix b/pkgs/by-name/di/didder/package.nix
+index a2fea47a8ea8..c118700d050b 100644
+--- a/pkgs/by-name/di/didder/package.nix
++++ b/pkgs/by-name/di/didder/package.nix
+@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
+   nativeBuildInputs = [ pandoc ];
+ 
+   postBuild = ''
+-    make man
++    make man DATE="January 01, 1970"
+   '';
+ 
+   postInstall = ''
