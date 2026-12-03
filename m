@@ -1,46 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexRaw: 1.43.5.11079-b3b13e506 -> 1.43.6.11212-fa660d0cd
-Date: Thu, 03 Dec 2026 11:39:17 +0000
-Message-ID: <597037.patch.edc2e5e91d19@nixpkgs.nixlore.dev>
-In-Reply-To: <597037@nixpkgs.nixlore.dev>
-References: <597037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 161.0-1 -> 161.0.1-1
+Date: Thu, 03 Dec 2026 11:41:25 +0000
+Message-ID: <597011.c7377047162@nixpkgs.nixlore.dev>
+In-Reply-To: <597011@nixpkgs.nixlore.dev>
+References: <597011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597037/commits/edc2e5e91d19f268091d6c16292b1da388de886d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597011#issuecomment-7377047162
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plexRaw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/plexRaw/package.nix b/pkgs/by-name/pl/plexRaw/package.nix
-index 5bf723d0fba8..e57875c97e55 100644
---- a/pkgs/by-name/pl/plexRaw/package.nix
-+++ b/pkgs/by-name/pl/plexRaw/package.nix
-@@ -14,7 +14,7 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.43.5.11079-b3b13e506";
-+  version = "1.43.6.11212-fa660d0cd";
-   pname = "plexmediaserver";
- 
-   # Fetch the source
-@@ -22,12 +22,12 @@ stdenv.mkDerivation rec {
-     if stdenv.hostPlatform.system == "aarch64-linux" then
-       fetchurl {
-         url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
--        sha256 = "05q7403bdxa2fhwagsnjhv3k2gv5xzif8iwb18a49qw6z0bnpwwa";
-+        sha256 = "0w6q1l9wbp0xba629z5d72nx0lri59k3f1qdllv1p8hpx5j3d82w";
-       }
-     else
-       fetchurl {
-         url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
--        sha256 = "01m2hwngl54nfq7gjiplkpp3in0z2iwq4ff4bj96wvg0jwfagsbl";
-+        sha256 = "0rfvw4gk6k78s5q6l0r8vyyd2mhccwk0y4a6gfml3lzrsdjwdz5z";
-       };
-   outputs = [
-     "out"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597011`
+Commit: `9d4df5cdab8ae3b1584985d6e9a22e9da3375362`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librewolf-unwrapped
