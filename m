@@ -1,38 +1,15 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llhttp: 9.4.4 -> 9.5.0
-Date: Thu, 03 Dec 2026 12:56:39 +0000
-Message-ID: <597051.patch.8e7b2a73b511@nixpkgs.nixlore.dev>
-In-Reply-To: <597051@nixpkgs.nixlore.dev>
-References: <597051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.gql: skip broken tests
+Date: Thu, 03 Dec 2026 12:58:46 +0000
+Message-ID: <596981.merged.1796302726@nixpkgs.nixlore.dev>
+In-Reply-To: <596981@nixpkgs.nixlore.dev>
+References: <596981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597051/commits/8e7b2a73b511ef94e0aec282728b58e8c28dbf24
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596981
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llhttp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
-index 7962cab0bbbe..71712e45a41d 100644
---- a/pkgs/by-name/ll/llhttp/package.nix
-+++ b/pkgs/by-name/ll/llhttp/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "llhttp";
--  version = "9.4.4";
-+  version = "9.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "llhttp";
-     tag = "release/v${finalAttrs.version}";
--    hash = "sha256-ZJVC37wbsZ7DbqtiaQqe1EVYTsR7tNxXUQT5L8rbACo=";
-+    hash = "sha256-5wLmxEb7Ow+Se02Y3RHegQMhOSsMfpHGoH0XwqJaJRk=";
-   };
- 
-   outputs = [
+Merged into release-26.05 as 4779b243c103af23c3a6d1ef39193ab8d2b3ef07.
