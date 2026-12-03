@@ -1,15 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bms-to-osu: use dotnet 10
-Date: Thu, 03 Dec 2026 08:43:10 +0000
-Message-ID: <596971.c7372646859@nixpkgs.nixlore.dev>
-In-Reply-To: <596971@nixpkgs.nixlore.dev>
-References: <596971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.92.0 -> 1.92.4
+Date: Thu, 03 Dec 2026 08:43:15 +0000
+Message-ID: <596966.c7372648900@nixpkgs.nixlore.dev>
+In-Reply-To: <596966@nixpkgs.nixlore.dev>
+References: <596966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596971#issuecomment-7372646859
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596966#issuecomment-7372648900
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the package and it looks good. I'll approve once you pushed without the wrong commit.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596966`
+Commit: `6ba603363bd28f7c19549f5355b36dc7326557cb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nerva
