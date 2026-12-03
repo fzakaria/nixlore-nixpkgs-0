@@ -1,53 +1,49 @@
-From: "Josh Asplund" <joshasplund@gmail.com>
+From: "joshuata" <3958801+joshuata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mise: 2026.11.6 -> 2026.12.2
-Date: Thu, 03 Dec 2026 16:25:51 +0000
-Message-ID: <597104.patch.0fa9eb2dc19d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixpkgs: mise: address sandbox test failures
+Date: Thu, 03 Dec 2026 16:25:52 +0000
+Message-ID: <597104.patch.cec174c50c18@nixpkgs.nixlore.dev>
 In-Reply-To: <597104@nixpkgs.nixlore.dev>
 References: <597104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597104/commits/0fa9eb2dc19d138adbdd9f7714db2fe6ef5df5da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597104/commits/cec174c50c187986d64d66d2196c57134f03ee1c
 X-GitHub-Login: joshuata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds skipped test that breaks under nix
+Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>
 ---
- pkgs/by-name/mi/mise/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/mise/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index 22e62f822a80..93d6e7b0dc41 100644
+index 93d6e7b0dc41..286e29106639 100644
 --- a/pkgs/by-name/mi/mise/package.nix
 +++ b/pkgs/by-name/mi/mise/package.nix
-@@ -27,16 +27,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mise";
--  version = "2026.11.6";
-+  version = "2026.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3F3KGCq2HeNRJVGPG9juojmhrPObZM6l0r6lIa54hXg=";
-+    hash = "sha256-p3X7UW/d4jzUqgce7XdpAU6GCRr/18uujXYFqkkJ+Ng=";
-   };
- 
--  cargoHash = "sha256-nN/TdmKrNtQIyVhRzKlYPBEh8yGB1+CZli2fjlO/OTo=";
-+  cargoHash = "sha256-2KtJQ5Jwt+zVUZuMcaljDJuKPApiOlTpyftCDRJ7HWE=";
- 
-   nativeBuildInputs = [
-     cmake
-@@ -165,6 +165,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # runs the completer with PATH=/usr/bin:/bin, which needs awk
+@@ -207,6 +207,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # chmods setuid, which the sandbox refuses
      "--skip"
-     "cli::completion::shell_name_tests::a_run_completer_does_not_evaluate_the_words_it_is_given"
-+    # sandbox writes config that gets interpreted as another registry
+     "system_install::tests::archive_boundary"
++    # ownership checks want every path component up to / owned by root or the
++    # build user, which the sandbox's user namespace does not show
 +    "--skip"
-+    "backend::cargo::native_binstall::tests::cargo_registry_config_sends_the_install_to_cargo"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # shell out to macOS system binaries that the darwin sandbox refuses to exec
++    "plugins::system_plugins::tests::"
++    "--skip"
++    "config::config_file::typed_consent::tests::ownership_checks_each_link_on_the_way"
++    "--skip"
++    "config::config_file::typed_consent::tests::ownership_checks_the_directories_a_link_leads_through"
++    "--skip"
++    "sandbox::landlock::tests::test_network_only_sandbox_keeps_reparenting_an_outer_sandbox_allows"
+   ];
+ 
+   # every test process resets the same fixed $HOME/cwd
+@@ -261,7 +271,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+             for shl in bash fish zsh; do
+               echo "testing $shl"
+-              usage complete-word --shell $shl --file <(mise usage)
++              usage complete-word --shell $shl --file <(mise usage) -- mise ""
+             done
+ 
+             touch $out
