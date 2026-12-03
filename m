@@ -1,40 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chuckya: 0-unstable-2026-12-07 -> 0-unstable-2026-12-08
-Date: Thu, 10 Dec 2026 16:28:49 +0000
-Message-ID: <600404.patch.4b1325b0b7e1@nixpkgs.nixlore.dev>
-In-Reply-To: <600404@nixpkgs.nixlore.dev>
-References: <600404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] garage-ui: init at 0.15.0
+Date: Thu, 03 Dec 2026 23:16:08 +0000
+Message-ID: <597255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600404/commits/4b1325b0b7e1da2427799e4fa4053a7b53b87c11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597255
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203231608.6rAre-6o8flUEyme1frmiodddMFqr1vvn9qMQQxxVTo@z>
+
+## Description
+
+New package `garage-ui` 0.15.0 ([Noooste/garage-ui](https://github.com/Noooste/garage-ui)): a web interface for [Garage](https://garagehq.deuxfleurs.fr/), the S3-compatible object store.
+
+This PR takes over #580190 by @kleinbem. Many thanks for the groundwork!
+
+### Why in addition to the official interface?
+
+Garage has its own web interface. garage-ui, however, offers two things that are missing there:
+- login via OIDC
+- an object browser to view, upload and download the contents of buckets
+
+### Compatibility with Garage v3
+
+I tested garage-ui with `garage_3` (3.0.0-beta1). Bucket details, upload and download fail there. This is reported upstream as Noooste/garage-ui#165.
+
+### My own use
+
+I use garage-ui myself with Garage 2.6.0 and OIDC login via Pocket ID.
+
+### Dependency
+
+This PR contains the commit `maintainers: add tioan` from #595249. It should only be merged after #595249, or the commit is dropped on rebase once #595249 is merged.
+
+### AI use
+
+- @kleinbem created the original package with Claude Code (claude-opus-5-5).
+- I made my changes, the NixOS test and the test runs with Claude Code (Claude Sonnet 5.5). I reviewed the changes and built them myself.
+- I wrote this description in German and had it machine-translated.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR (aarch64-darwin). See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests] (`garage-ui` on x86_64-linux).
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ch/chuckya/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ch/chuckya/package.nix b/pkgs/by-name/ch/chuckya/package.nix
-index 7553fbe0bcff..25b84cc13872 100644
---- a/pkgs/by-name/ch/chuckya/package.nix
-+++ b/pkgs/by-name/ch/chuckya/package.nix
-@@ -14,14 +14,14 @@ let
-   src = fetchFromGitHub {
-     owner = "TheEssem";
-     repo = "mastodon";
--    rev = "61828a5da22bddfeaab0f70612544323946a9c56";
--    hash = "sha256-MjXD1DheYgeneh/XHCVlQ9ea0wjhe3+I/zvLePN4C3k=";
-+    rev = "c13f19b9e197a8227fe8f323878af28073e0f353";
-+    hash = "sha256-xBrSS1fruccud4ygFB/2Lel6w4aP4EE0YQMWuOLQmHs=";
-   };
- in
- 
- (mastodon.override {
-   pname = "chuckya";
--  version = "0-unstable-2026-12-07";
-+  version = "0-unstable-2026-12-08";
- 
-   srcOverride = applyPatches { inherit src patches; };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/597255
+base-commit: 3788b83a83028a651669d594b04f72f4f1feb1a5
