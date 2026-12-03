@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible: 14.6.0 -> 15.0.0
-Date: Thu, 03 Dec 2026 18:22:30 +0000
-Message-ID: <594881.merged.1796322150@nixpkgs.nixlore.dev>
-In-Reply-To: <594881@nixpkgs.nixlore.dev>
-References: <594881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponysay: refactor; add ulysseszhan to maintainers
+Date: Thu, 03 Dec 2026 21:16:33 +0000
+Message-ID: <594908.rc4791612346@nixpkgs.nixlore.dev>
+In-Reply-To: <594908.rc4788447944@nixpkgs.nixlore.dev>
+References: <594908@nixpkgs.nixlore.dev> <594908.rc4788447944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594881
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594908#discussion_r4791612346
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a43dd3724d6c4d0e227262fb1977d3e5509a53d7.
+> diff --git a/pkgs/by-name/po/ponysay/package.nix b/pkgs/by-name/po/ponysay/package.nix
+> @@ -4,50 +4,71 @@
+> [...]
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
+>    meta = {
+>      description = "Cowsay reimplementation for ponies";
+> -    homepage = "https://github.com/erkin/ponysay";
+> -    license = lib.licenses.gpl3;
+> -    maintainers = [ ];
+> +    homepage = "https://erkin.party/ponysay/";
+
+indeed, https://erkin.github.io/ponysay/ does redirect there
