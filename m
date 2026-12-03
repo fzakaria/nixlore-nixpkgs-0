@@ -1,43 +1,49 @@
-From: "Zexin Yuan" <git@yzx9.xyz>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aider-chat: backport fix for CVE-2026-138386
-Date: Thu, 03 Dec 2026 02:57:16 +0000
-Message-ID: <596897.patch.4bbe4991d027@nixpkgs.nixlore.dev>
-In-Reply-To: <596897@nixpkgs.nixlore.dev>
-References: <596897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mlx{,-bin}: 0.32.4 -> 0.32.5
+Date: Thu, 03 Dec 2026 03:06:33 +0000
+Message-ID: <596898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596897/commits/4bbe4991d02784dad3c7e2ee29a90bfaeb99bc93
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596898
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport Aider-AI/aider#5957 so EOF and empty input cannot authorize model-suggested shell commands. Default to declining file creation and edits to files outside the chat as well.
+## Things done
 
-Fixes #596269.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: Claude-Code:GPT-6.2
-Assisted-by: Claude-Code:GLM-5.4
-(cherry picked from commit b65023077fe7bae4fe3c22b9047f5d5401e166e9)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ai/aider-chat/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
-index e22ce009e76b..1431405aaf55 100644
---- a/pkgs/by-name/ai/aider-chat/package.nix
-+++ b/pkgs/by-name/ai/aider-chat/package.nix
-@@ -177,6 +177,13 @@ let
-       # Map newer litellm exceptions so test_litellm_exceptions (_load(strict=True)) passes;
-       # upstream tracks a non-strict fallback in https://github.com/Aider-AI/aider/pull/5945
-       ./add-litellm-exceptions.patch
-+
-+      # https://github.com/Aider-AI/aider/pull/5957
-+      (fetchpatch {
-+        name = "CVE-2026-138386.patch";
-+        url = "https://github.com/Aider-AI/aider/commit/c46d68f03f46e910eca71ba8d52a38a6a722fdb7.patch";
-+        hash = "sha256-jZZTb3XKn1rtEtDyPG6VYeQPbz0DL9geRTvAvcTFVhY=";
-+      })
-     ];
- 
-     disabledTestPaths = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/596898
+base-commit: 7070d376682744ba847d55d62fe7fe250543e191
