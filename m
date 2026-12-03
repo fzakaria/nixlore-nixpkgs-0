@@ -1,30 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.10.2605.37 -> 1.10.2611
-Date: Thu, 03 Dec 2026 11:03:45 +0000
-Message-ID: <596887.c7376158947@nixpkgs.nixlore.dev>
-In-Reply-To: <596887@nixpkgs.nixlore.dev>
-References: <596887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 4.6.10 -> 5.0.0
+Date: Thu, 03 Dec 2026 11:05:40 +0000
+Message-ID: <596904.c7376203747@nixpkgs.nixlore.dev>
+In-Reply-To: <596904@nixpkgs.nixlore.dev>
+References: <596904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596887#issuecomment-7376158947
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596904#issuecomment-7376203747
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Flakebi wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Flakebi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Flakebi is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 596904`
+Commit: [`369c0cb1cf71a922ed0289c650e034e50332bbf4`](https://github.com/NixOS/nixpkgs/commit/369c0cb1cf71a922ed0289c650e034e50332bbf4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/369c0cb1cf71a922ed0289c650e034e50332bbf4..pull/596904/head))
+Merge: [`8fd3a4cc6d990eb422a86ffb66e499216c3ba2c3`](https://github.com/NixOS/nixpkgs/commit/8fd3a4cc6d990eb422a86ffb66e499216c3ba2c3)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47086815133/attempts/1
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/h33p14z0wxb51jjydyd1x7wzk4cbpm38-hfinger-0.2.2-dist \
+  /nix/store/a7nsfxrb4yrmq3h17rp1931fvqzhb5l1-wireshark-cli-5.0.0-dev \
+  /nix/store/cvkq44fjr0x2ig7hbq26n9y8vizl5wmd-hfinger-0.2.2 \
+  /nix/store/f6xhbxgkdr9xpxqaqmic4mjf571vsv16-termshark-2.4.0 \
+  /nix/store/m9yxkaly9zlc5nlrdzsyn92wmi6lla5i-wireshark-cli-5.0.0
+```
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 7 packages failed to build:
+
+- python313Packages.dissect-cobaltstrike
+- python313Packages.pyshark
+- python313Packages.python-roborock
+- python314Packages.dissect-cobaltstrike
+- python314Packages.pyshark
+- python314Packages.python-roborock
+- wireshark
+
+  :white_check_mark: 3 packages built:
+
+- hfinger
+- termshark
+- tshark (wireshark-cli)
