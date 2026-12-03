@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] jetbrains.*: change implicit rename to warning
-Date: Thu, 03 Dec 2026 22:59:34 +0000
-Message-ID: <597239.merged.1796338774@nixpkgs.nixlore.dev>
-In-Reply-To: <597239@nixpkgs.nixlore.dev>
-References: <597239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] komikku: 51.4.0 -> 51.5.0
+Date: Thu, 03 Dec 2026 23:08:10 +0000
+Message-ID: <597204.c7395146552@nixpkgs.nixlore.dev>
+In-Reply-To: <597204@nixpkgs.nixlore.dev>
+References: <597204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597239
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597204#issuecomment-7395146552
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 3abf55be6fa9c01eae3c9b7c78005137cc3e264e.
+@NixOS/nixpkgs-merge-bot merge
