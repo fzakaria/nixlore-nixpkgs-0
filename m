@@ -1,64 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.aiooui: 0.1.9 -> 0.1.11
-Date: Thu, 03 Dec 2026 01:24:37 +0000
-Message-ID: <596878.patch.fac4f1beffd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.aioshelly: 14.0.1 -> 14.7.0
+Date: Thu, 03 Dec 2026 01:24:38 +0000
+Message-ID: <596878.patch.ea902b58872b@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/fac4f1beffd4713709d871861e2661040beb7e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/ea902b58872ba727f1b7f6c29a3c0ac01012aff1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/aiooui/compare/v0.1.9...v0.1.11
+Diff: https://github.com/home-assistant-libs/aioshelly/compare/14.0.1...14.7.0
 
-Changelog: https://github.com/Bluetooth-Devices/aiooui/blob/v0.1.11/CHANGELOG.md
+Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/14.7.0
 ---
- pkgs/development/python-modules/aiooui/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiooui/default.nix b/pkgs/development/python-modules/aiooui/default.nix
-index 5cecd56186b7..326e8f96569e 100644
---- a/pkgs/development/python-modules/aiooui/default.nix
-+++ b/pkgs/development/python-modules/aiooui/default.nix
-@@ -4,34 +4,28 @@
-   fetchFromGitHub,
-   poetry-core,
-   pytest-asyncio,
-+  pytest-codspeed,
-   pytest-cov-stub,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index 9b49ec710304..c4ad3c54c05a 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -18,14 +18,14 @@
  
- buildPythonPackage rec {
-   pname = "aiooui";
--  version = "0.1.9";
-+  version = "0.1.11";
+ buildPythonPackage (finalAttrs: {
+   pname = "aioshelly";
+-  version = "14.0.1";
++  version = "14.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "aiooui";
-     tag = "v${version}";
--    hash = "sha256-tY8/hb3BpxzKM/IB7anfmqGcXK6FmiuoJVxqpFW1Maw=";
-+    hash = "sha256-cHJlKexk20zWGSUbmj7ZEkHwhMWLtSzkOAgf9Y8w7Ng=";
+     owner = "home-assistant-libs";
+     repo = "aioshelly";
+     tag = finalAttrs.version;
+-    hash = "sha256-ZJrHyyYyUycr3R2CgUc/I7GmnnkzIuJBy4x0I/OUP6A=";
++    hash = "sha256-om2Cp8jUYdWqhotpnQ+1kWdlD1oCTnKCbY0B3LjQdnY=";
    };
  
--  postPatch = ''
--    # Remove requirements and build part for the OUI data
--    substituteInPlace pyproject.toml \
--      --replace-fail 'script = "build_oui.py"' "" \
--      --replace-fail ", 'requests', 'aiohttp'" "" \
--      --replace-fail '"setuptools>=65.4.1", ' ""
--  '';
--
-   build-system = [ poetry-core ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-codspeed
-     pytest-cov-stub
-     pytestCheckHook
-   ];
+   build-system = [ setuptools ];
