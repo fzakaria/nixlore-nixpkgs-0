@@ -1,49 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sgt-puzzles: add darwin support
-Date: Thu, 03 Dec 2026 14:10:16 +0000
-Message-ID: <597065.c7381004821@nixpkgs.nixlore.dev>
-In-Reply-To: <597065@nixpkgs.nixlore.dev>
-References: <597065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
+Date: Thu, 03 Dec 2026 14:27:08 +0000
+Message-ID: <597062.rc4786161897@nixpkgs.nixlore.dev>
+In-Reply-To: <597062.patch.c853a0be6c08@nixpkgs.nixlore.dev>
+References: <597062@nixpkgs.nixlore.dev> <597062.patch.c853a0be6c08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597065#issuecomment-7381004821
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r4786161897
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sa/sage/sage-tests.nix b/pkgs/by-name/sa/sage/sage-tests.nix
+> @@ -67,6 +69,6 @@ stdenv.mkDerivation {
+>      export GLIBC_TUNABLES=glibc.malloc.arena_max=4
+>  
+>      echo "Running sage tests with arguments ${timeSpecifier} ${patienceSpecifier} ${testArgs}"
+> -    "sage" -t --timeout=0 --nthreads "$NIX_BUILD_CORES" --optional=sage ${timeSpecifier} ${patienceSpecifier} ${testArgs}
+> +    "sage" -t --timeout=0 --nthreads "$NIX_BUILD_CORES" --random-seed 5 --optional=sage ${timeSpecifier} ${patienceSpecifier} ${testArgs}
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 597065`
-Commit: [`d4c97eea366e1ad600cfdee5db2196b90b7de8be`](https://github.com/NixOS/nixpkgs/commit/d4c97eea366e1ad600cfdee5db2196b90b7de8be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4c97eea366e1ad600cfdee5db2196b90b7de8be..pull/597065/head))
-Merge: [`5e1b0341084230d2c715da10a129226474194675`](https://github.com/NixOS/nixpkgs/commit/5e1b0341084230d2c715da10a129226474194675)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/47121618363/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- sgt-puzzles
-- sgt-puzzles-mobile
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- sgt-puzzles
-- sgt-puzzles-mobile
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- sgt-puzzles
-- sgt-puzzles-mobile
+Let's not do this, please. It's better to disable the test, if it's failing often.
