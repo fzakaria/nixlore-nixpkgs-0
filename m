@@ -1,53 +1,32 @@
-From: "nemonical" <nemonical@users.noreply.github.com>
+From: "nemonical" <admin@nemonical.art>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hyphanet: 1506 -> 1507
-Date: Thu, 03 Dec 2026 23:10:11 +0000
-Message-ID: <597251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hyphanet: 1506 -> 1507
+Date: Thu, 03 Dec 2026 23:10:12 +0000
+Message-ID: <597251.patch.605321955e9b@nixpkgs.nixlore.dev>
+In-Reply-To: <597251@nixpkgs.nixlore.dev>
+References: <597251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597251/commits/605321955e9b0006e26d51236d6e9d8d8e15eaee
 X-GitHub-Login: nemonical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Just bump the version of hyphanet to the latest available build
-
-[changelog](https://www.hyphanet.org/freenet-hyphanet-075-build-1507-fix-probe-routing-plugins-and-upkeep.html)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597251
-base-commit: 2aab1772611e4cbb9bb482ec8fd972f288f3142a
+ pkgs/by-name/hy/hyphanet/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/hy/hyphanet/package.nix b/pkgs/by-name/hy/hyphanet/package.nix
+index 4e05bb32cd3e..6c281ee8bc9c 100644
+--- a/pkgs/by-name/hy/hyphanet/package.nix
++++ b/pkgs/by-name/hy/hyphanet/package.nix
+@@ -14,7 +14,7 @@
+ }:
+ 
+ let
+-  version = "1506";
++  version = "1507";
+   gradle = gradle_8;
+   jdk = jdk_headless;
+ 
