@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.satel-integra: 1.6.0 -> 1.7.1
-Date: Thu, 03 Dec 2026 01:25:55 +0000
-Message-ID: <596878.patch.7b46fecd9cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.soco: 0.32.2 -> 0.32.5
+Date: Thu, 03 Dec 2026 01:25:56 +0000
+Message-ID: <596878.patch.59c306ea23d4@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/7b46fecd9cb34ace8a48d3f9721531f6b8a885df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/59c306ea23d4e36e8251c0772726736f99499760
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/c-soft/satel_integra/compare/1.6.0...1.7.1
+Diff: https://github.com/SoCo/SoCo/compare/v0.32.2...v0.32.5
 
-Changelog: https://github.com/c-soft/satel_integra/releases/tag/1.7.1
+Changelog: https://github.com/SoCo/SoCo/releases/tag/v0.32.5
 ---
- pkgs/development/python-modules/satel-integra/default.nix | 4 ++--
+ pkgs/development/python-modules/soco/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/satel-integra/default.nix b/pkgs/development/python-modules/satel-integra/default.nix
-index 96d59193c0b3..f0fbbfa63c74 100644
---- a/pkgs/development/python-modules/satel-integra/default.nix
-+++ b/pkgs/development/python-modules/satel-integra/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
+index 9237b8ee7faf..d8ea3afac6d2 100644
+--- a/pkgs/development/python-modules/soco/default.nix
++++ b/pkgs/development/python-modules/soco/default.nix
+@@ -18,14 +18,14 @@
  
- buildPythonPackage rec {
-   pname = "satel-integra";
--  version = "1.6.0";
-+  version = "1.7.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "soco";
+-  version = "0.32.2";
++  version = "0.32.5";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "c-soft";
-     repo = "satel_integra";
-     tag = version;
--    hash = "sha256-hJ20ZirZT2zA9iVe9UgdmS3mE5jFCiluzsvcYlSAmUM=";
-+    hash = "sha256-erNkq/azDvgpWmihbArIGJlD7qjWxa/G0L5k+vjPdWw=";
+     owner = "SoCo";
+     repo = "SoCo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-m7THP4vlQm2x2N+BxyZ0GOFCEzW/SZu4WZrfgNhnHyk=";
++    hash = "sha256-PPJ+//Olr2ZCtH6L6sCqCw5qCKtmkbYm3K7gJuSTHlg=";
    };
  
-   build-system = [
+   postPatch = ''
