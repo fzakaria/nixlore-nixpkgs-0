@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vessd" <vessd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llhttp: 9.4.4 -> 9.5.0
-Date: Thu, 03 Dec 2026 13:48:28 +0000
-Message-ID: <597051.c7380418271@nixpkgs.nixlore.dev>
-In-Reply-To: <597051@nixpkgs.nixlore.dev>
-References: <597051@nixpkgs.nixlore.dev>
+Subject: Re: homebank: crash when opening split transaction dialog
+Date: Thu, 03 Dec 2026 14:06:47 +0000
+Message-ID: <597039.c7380908900@nixpkgs.nixlore.dev>
+In-Reply-To: <597039@nixpkgs.nixlore.dev>
+References: <597039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597051#issuecomment-7380418271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597039#issuecomment-7380908900
+X-GitHub-Login: vessd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #597064
+Hello,
+
+I tested the package from PR [#595504](https://github.com/NixOS/nixpkgs/pull/595504), and it works correctly.
+
+Looking forward to the fix being backported to the stable branch!
+
+Thanks!
