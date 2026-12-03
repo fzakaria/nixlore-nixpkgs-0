@@ -1,34 +1,15 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libppd: use zlib instead of libz
-Date: Thu, 03 Dec 2026 14:50:05 +0000
-Message-ID: <597055.c7382111590@nixpkgs.nixlore.dev>
-In-Reply-To: <597055@nixpkgs.nixlore.dev>
-References: <597055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDartApplication: fix regression with broken LD_LIBRARY_PATH of several dart/flutter apps
+Date: Thu, 03 Dec 2026 14:51:07 +0000
+Message-ID: <597053.merged.1796309467@nixpkgs.nixlore.dev>
+In-Reply-To: <597053@nixpkgs.nixlore.dev>
+References: <597053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597055#issuecomment-7382111590
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597053
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597055`
-Commit: `d8047880b1663fbe468101ec35690a358b5336ca`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- cups-browsed
-- cups-filters
-- foomatic-db
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-- libppd
-- ptouch-driver
-- splix
+Merged into master as c9c7b85161f93780865eef2a3b1a940c2c418012.
