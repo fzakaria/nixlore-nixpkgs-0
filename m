@@ -1,53 +1,40 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/42] libz: drop
-Date: Thu, 03 Dec 2026 15:31:21 +0000
-Message-ID: <597089@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/42] anydesk: libz -> zlib
+Date: Thu, 03 Dec 2026 15:31:22 +0000
+Message-ID: <597089.patch.5fa4c8d44b33@nixpkgs.nixlore.dev>
+In-Reply-To: <597089@nixpkgs.nixlore.dev>
+References: <597089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089/commits/5fa4c8d44b3377f97f531517731c7a9011c26a89
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This is a fork of zlib, not the real zlib. This is confusing as many packages will request "libz", and this is named libz. This fork is not maintained well, and probably has unpatched vulnerabilities.
-
-On backport will be switched to a warning alias to zlib.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597089
-base-commit: 1f0c353875e97c2c0af5e7fbd6e2161c32ef9082
+ pkgs/by-name/an/anydesk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/an/anydesk/package.nix b/pkgs/by-name/an/anydesk/package.nix
+index c495bcec2692..e64a822c9fc3 100644
+--- a/pkgs/by-name/an/anydesk/package.nix
++++ b/pkgs/by-name/an/anydesk/package.nix
+@@ -11,7 +11,7 @@
+   gtk3,
+   dbus,
+   harfbuzz,
+-  libz,
++  zlib,
+   libGLU,
+   libGL,
+   pango,
+@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk3
+     dbus
+     harfbuzz
+-    libz
++    zlib
+     stdenv.cc.cc
+     pango
+     libGLU
