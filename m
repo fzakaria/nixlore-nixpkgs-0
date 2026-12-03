@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reframe: 1.21.0 -> 1.21.1
-Date: Thu, 03 Dec 2026 21:40:22 +0000
-Message-ID: <596977.r6179085927@nixpkgs.nixlore.dev>
-In-Reply-To: <596977@nixpkgs.nixlore.dev>
-References: <596977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oic: 1.7.0 -> 1.8.0
+Date: Thu, 03 Dec 2026 21:47:35 +0000
+Message-ID: <597005.merged.1796334455@nixpkgs.nixlore.dev>
+In-Reply-To: <597005@nixpkgs.nixlore.dev>
+References: <597005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596977#pullrequestreview-6179085927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597005
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as d48965c1674e23b7c3093ca75746d76316a3baee.
