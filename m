@@ -1,30 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: 1.30.7 -> 1.31.0
-Date: Thu, 03 Dec 2026 01:43:20 +0000
-Message-ID: <596567.c7364659893@nixpkgs.nixlore.dev>
-In-Reply-To: <596567@nixpkgs.nixlore.dev>
-References: <596567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: allow fetchTags without leaveDotGit
+Date: Thu, 03 Dec 2026 07:12:08 +0000
+Message-ID: <596608.c7370712860@nixpkgs.nixlore.dev>
+In-Reply-To: <596608@nixpkgs.nixlore.dev>
+References: <596608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596567#issuecomment-7364659893
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596608#issuecomment-7370712860
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-Command: `nixpkgs-review pr 596567`
-Commit: [`04d9e0c81da6ce4b54898dbab75850b34c712a75`](https://github.com/NixOS/nixpkgs/commit/04d9e0c81da6ce4b54898dbab75850b34c712a75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04d9e0c81da6ce4b54898dbab75850b34c712a75..pull/596567/head))
-Merge: [`3f3b9f5b59debf8f3796a0f1cd7aa6cdf0bec88c`](https://github.com/NixOS/nixpkgs/commit/3f3b9f5b59debf8f3796a0f1cd7aa6cdf0bec88c)
+Command: `nixpkgs-review pr 596608`
+Commit: [`b382f928081cd7ef98f67d3a1006a736c70fc650`](https://github.com/NixOS/nixpkgs/commit/b382f928081cd7ef98f67d3a1006a736c70fc650) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b382f928081cd7ef98f67d3a1006a736c70fc650..pull/596608/head))
+Merge: [`6428ed100241d64f2fd2e5c6273ef24fc24810b8`](https://github.com/NixOS/nixpkgs/commit/6428ed100241d64f2fd2e5c6273ef24fc24810b8)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47009330671/attempts/1
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/46939629526/attempts/2
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :x: 1 package failed to build:
+- tests.fetchgit.describe-tag-from-rev
 
-- podman-desktop
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tests.fetchgit.describe-tag-from-rev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tests.fetchgit.describe-tag-from-rev
