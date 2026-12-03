@@ -1,36 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.1.2.20261201 -> 1.1.2.20261203
-Date: Thu, 03 Dec 2026 07:59:30 +0000
-Message-ID: <596943.c7371681712@nixpkgs.nixlore.dev>
-In-Reply-To: <596943@nixpkgs.nixlore.dev>
-References: <596943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-credential-gcr: 2.2.2 -> 2.2.3
+Date: Thu, 03 Dec 2026 08:02:53 +0000
+Message-ID: <596932.c7371753538@nixpkgs.nixlore.dev>
+In-Reply-To: <596932@nixpkgs.nixlore.dev>
+References: <596932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596943#issuecomment-7371681712
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596932#issuecomment-7371753538
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 596943`
-Commit: `7b22328917266fa5f15f10272f5f11410fda97e0`
+Command: `nixpkgs-review pr 596932`
+Commit: [`c823ec1ee2cfb59bed4718058cab8986cd44c6dc`](https://github.com/NixOS/nixpkgs/commit/c823ec1ee2cfb59bed4718058cab8986cd44c6dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c823ec1ee2cfb59bed4718058cab8986cd44c6dc..pull/596932/head))
+Merge: [`0218acaa21933ed7391e749d5207183b464684bf`](https://github.com/NixOS/nixpkgs/commit/0218acaa21933ed7391e749d5207183b464684bf)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/47062154368/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 10 packages built:
+- docker-credential-gcr
 
-- python313Packages.publicsuffixlist
-- python314Packages.publicsuffixlist
-- trustymail
-- python314Packages.checkdmarc
-- python313Packages.checkdmarc
-- parsedmarc
-- python313Packages.parsedmarc
-- shelfmark
-- python314Packages.parsedmarc
-- pretalx
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- docker-credential-gcr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- docker-credential-gcr
