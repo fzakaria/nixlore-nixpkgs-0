@@ -1,55 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.angr: 10.0.7 -> 10.0.8
-Date: Thu, 03 Dec 2026 17:47:21 +0000
-Message-ID: <597140.patch.d669bfd43f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] angr-management: 10.0.7 -> 10.0.8
+Date: Thu, 03 Dec 2026 17:47:22 +0000
+Message-ID: <597140.patch.00ab1b0342dc@nixpkgs.nixlore.dev>
 In-Reply-To: <597140@nixpkgs.nixlore.dev>
 References: <597140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597140/commits/d669bfd43f8cac8b3af29800df9f112bebe856e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597140/commits/00ab1b0342dc262ad4b11ad48bf164aea9420eea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/angr/angr-management/releases/tag/v10.0.8
 ---
- pkgs/development/python-modules/angr/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/an/angr-management/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 2f1418a4e1a5..8b472673bd57 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -31,7 +31,6 @@
-   pypcode,
-   pyvex,
-   python,
--  pythonOlder,
-   rich,
-   runCommandCC,
-   rustc,
-@@ -49,21 +48,19 @@
- buildPythonPackage (finalAttrs: {
-   pname = "angr";
+diff --git a/pkgs/by-name/an/angr-management/package.nix b/pkgs/by-name/an/angr-management/package.nix
+index 1beb4651cc3b..23fb40300be9 100644
+--- a/pkgs/by-name/an/angr-management/package.nix
++++ b/pkgs/by-name/an/angr-management/package.nix
+@@ -12,14 +12,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "angr-management";
    # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
+   # nixpkgs-update: no auto update
 -  version = "10.0.7";
 +  version = "10.0.8";
    pyproject = true;
  
--  disabled = pythonOlder "3.12";
--
    src = fetchFromGitHub {
      owner = "angr";
-     repo = "angr";
+     repo = "angr-management";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-/XiRMh60Mji4XKVMKG3lbL87tepR3c553E6BjW78Es8=";
-+    hash = "sha256-xVMxP5wk5niw0z7Z9XV2nMPrq6E1Fqhvdb2veIbcmrQ=";
+-    hash = "sha256-A+JIIF6Gvhx1PqF2mmwDZT6L0UpRcvggsjz0k51y1R0=";
++    hash = "sha256-ynZsGZxyHdIzq4wLwHzmnSNNkOm6SyFvskZF78ITkqM=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-EC14fYJHvRizizv2dPaiCJNUo90ief9ohqozoZweaaw=";
-+    hash = "sha256-99/lRa5ej/p7QGJZNnsAGYb7E9xlCnjjSN6Cfe9BlL0=";
-   };
- 
-   patches = [
+   pythonRelaxDeps = [
