@@ -1,49 +1,31 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notion-app: 7.42.3 -> 7.46.1
-Date: Thu, 03 Dec 2026 21:23:15 +0000
-Message-ID: <597215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notion-app: 7.42.3 -> 7.46.1
+Date: Thu, 03 Dec 2026 21:23:16 +0000
+Message-ID: <597215.patch.aabbb7859314@nixpkgs.nixlore.dev>
+In-Reply-To: <597215@nixpkgs.nixlore.dev>
+References: <597215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597215/commits/aabbb785931465bd134ae0a92783ea23f338040f
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597215
-base-commit: ecf6e88fd551d3100278fd976bf7be202ddd9349
+ pkgs/by-name/no/notion-app/source.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/no/notion-app/source.json b/pkgs/by-name/no/notion-app/source.json
+index 6216a47fc619..81d9cfc208fe 100644
+--- a/pkgs/by-name/no/notion-app/source.json
++++ b/pkgs/by-name/no/notion-app/source.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "7.42.3",
+-  "url": "https://desktop-release.notion-static.com/Notion-arm64-7.42.3.zip",
+-  "hash": "sha512-7UUQq3pMOiTyyiwN0eNIT0L5Yoo+J3DZ1ZMm+IX6vA6n0DtiEYG3iZcQy7lB4PeMghc4VJZdQcrJvX04z61w9Q=="
++  "version": "7.46.1",
++  "url": "https://desktop-release.notion-static.com/Notion-arm64-7.46.1.zip",
++  "hash": "sha512-RhYYB9jMTn3/XJ/WPO8+Hyb3gAvWBHw6Up1bFEHM2pkGBep4x9v2QKZVm/hYwZhA7zwWNaVstZ9eQdnpuB4pfw=="
+ }
