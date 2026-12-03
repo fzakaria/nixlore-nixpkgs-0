@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dwarf-fortress: unusable under niri (intel gpu)
-Date: Thu, 03 Dec 2026 21:58:43 +0000
-Message-ID: <597036.c7393565882@nixpkgs.nixlore.dev>
-In-Reply-To: <597036@nixpkgs.nixlore.dev>
-References: <597036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certdump: 0-unstable-2023-12-25 -> 0-unstable-2026-11-11
+Date: Thu, 03 Dec 2026 22:15:47 +0000
+Message-ID: <596961.merged.1796336147@nixpkgs.nixlore.dev>
+In-Reply-To: <596961@nixpkgs.nixlore.dev>
+References: <596961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597036#issuecomment-7393565882
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596961
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can repro this on a 26.11 desktop. Looking into it...
+Merged into master as ad7c304a792436f6326a2f0d2412ad804ab62a50.
