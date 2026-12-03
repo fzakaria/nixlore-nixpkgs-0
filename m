@@ -1,62 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.hueble: 2.3.0 -> 2.4.1
-Date: Thu, 03 Dec 2026 01:25:06 +0000
-Message-ID: <596878.patch.75c7e5f15b07@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.huum: 0.8.3 -> 0.8.4
+Date: Thu, 03 Dec 2026 01:25:07 +0000
+Message-ID: <596878.patch.99882d4fd64d@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/75c7e5f15b0752d93a41da4ce551eb7e3b8285fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/99882d4fd64dbd22396a3b9cb915f8fd7856fe19
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/flip-dots/HueBLE/compare/v2.3.0...v2.4.1
+Diff: https://github.com/frwickst/pyhuum/compare/0.8.3...0.8.4
 
-Changelog: https://github.com/flip-dots/HueBLE/blob/v2.4.1/CHANGELOG.rst
+Changelog: https://github.com/frwickst/pyhuum/releases/tag/0.8.4
 ---
- pkgs/development/python-modules/hueble/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/huum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hueble/default.nix b/pkgs/development/python-modules/hueble/default.nix
-index 71bb1a2fcd28..a9c19516c38b 100644
---- a/pkgs/development/python-modules/hueble/default.nix
-+++ b/pkgs/development/python-modules/hueble/default.nix
-@@ -5,20 +5,23 @@
-   setuptools,
-   bleak,
-   bleak-retry-connector,
-+  construct,
-+  dbus-fast,
-   pytest-asyncio,
-   pytestCheckHook,
-+  stdenv,
- }:
+diff --git a/pkgs/development/python-modules/huum/default.nix b/pkgs/development/python-modules/huum/default.nix
+index e39c743d82db..1f49351d2c04 100644
+--- a/pkgs/development/python-modules/huum/default.nix
++++ b/pkgs/development/python-modules/huum/default.nix
+@@ -11,14 +11,14 @@
  
- buildPythonPackage rec {
-   pname = "hueble";
--  version = "2.3.0";
-+  version = "2.4.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "huum";
+-  version = "0.8.3";
++  version = "0.8.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "flip-dots";
-     repo = "HueBLE";
-     tag = "v${version}";
--    hash = "sha256-a6lWgcRI+0PvTZ7D2g/c6lbDi+VDUSysjox0032J9qE=";
-+    hash = "sha256-+d81XiZ5Ue8XO/SuztD6GMx3WHsCbOfr2XPfDsdY5Ss=";
+     owner = "frwickst";
+     repo = "pyhuum";
+     tag = finalAttrs.version;
+-    hash = "sha256-f3ijcH9eou1upzBfvXNzrswFVoegSx81JxtlYVSnS6Q=";
++    hash = "sha256-dwHEgqPzqOmn3owzX6deRRSjDNcrjn/cnW9B+HjFdGM=";
    };
  
-   build-system = [ setuptools ];
-@@ -26,6 +29,10 @@ buildPythonPackage rec {
-   dependencies = [
-     bleak
-     bleak-retry-connector
-+    construct
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    dbus-fast
-   ];
- 
-   pythonImportsCheck = [ "HueBLE" ];
+   build-system = [ poetry-core ];
