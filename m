@@ -1,46 +1,50 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailman-web: replace settings deprecated by django-allauth
-Date: Thu, 03 Dec 2026 18:21:26 +0000
-Message-ID: <597160.patch.57026b71699a@nixpkgs.nixlore.dev>
-In-Reply-To: <597160@nixpkgs.nixlore.dev>
-References: <597160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] z: init at 1.12
+Date: Thu, 03 Dec 2026 18:24:14 +0000
+Message-ID: <597161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597160/commits/57026b71699a3621b675d6eae1c248f24f28f3fb
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597161
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport two upstream commits that replace ACCOUNT_AUTHENTICATION_METHOD
-and ACCOUNT_EMAIL_REQUIRED with ACCOUNT_LOGIN_METHODS and
-ACCOUNT_SIGNUP_FIELDS. This silences the deprecation warnings that
-django-allauth >= 65.5 logs on every start of mailman-web.
----
- pkgs/servers/mail/mailman/web.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Adds [z](https://github.com/rupa/z) the original jump around shell script which tracks your most used directories, based on 'frecency'.
+## Things done
 
-diff --git a/pkgs/servers/mail/mailman/web.nix b/pkgs/servers/mail/mailman/web.nix
-index 5a28fb793d83..9ec137c912c8 100644
---- a/pkgs/servers/mail/mailman/web.nix
-+++ b/pkgs/servers/mail/mailman/web.nix
-@@ -28,6 +28,19 @@ buildPythonPackage (finalAttrs: {
-       includes = [ "pyproject.toml" ];
-       hash = "sha256-NcXFXYJe3ve4qAGzOVZv9hBx4MTwxRtIYp1GRD1g0qw=";
-     })
-+    # Replace settings deprecated in django-allauth >= 65.4 and >= 65.5.
-+    (fetchpatch {
-+      name = "allauth-login-methods.patch";
-+      url = "https://gitlab.com/mailman/mailman-web/-/commit/1af9f7c900c310b60ac17ae71e0cbb68ee97c0b9.patch";
-+      includes = [ "mailman_web/settings/mailman.py" ];
-+      hash = "sha256-k1BbqyU5xM+mkCwW6I/8lhrqtKWZCI9K2cCXvoVNsCQ=";
-+    })
-+    (fetchpatch {
-+      name = "allauth-signup-fields.patch";
-+      url = "https://gitlab.com/mailman/mailman-web/-/commit/3713b55989fbf0e5e79a6df64fd41cfdd3353262.patch";
-+      includes = [ "mailman_web/settings/mailman.py" ];
-+      hash = "sha256-4a736FCykzW4G4Gt41ycuyS5PrIfO1l8DMOyxQVpMOA=";
-+    })
-   ];
- 
-   postPatch = ''
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597161
+base-commit: 48607e4902d6efb7fa4fee771363456f6a6ca12b
