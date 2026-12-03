@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.uring:_2.15.1_=E2=86=92_2.15.2?=
-Date: Thu, 03 Dec 2026 20:32:23 +0000
-Message-ID: <593735.c7391394789@nixpkgs.nixlore.dev>
-In-Reply-To: <593735@nixpkgs.nixlore.dev>
-References: <593735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] am2rlauncher: build with .NET 10
+Date: Thu, 03 Dec 2026 23:29:21 +0000
+Message-ID: <593743.merged.1796340561@nixpkgs.nixlore.dev>
+In-Reply-To: <593743@nixpkgs.nixlore.dev>
+References: <593743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593735#issuecomment-7391394789
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593743
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597199
+Merged into master as b45304d958f4f60af9e8fdfbb3abbaa93c131733.
