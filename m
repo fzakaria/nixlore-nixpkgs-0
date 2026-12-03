@@ -1,17 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 03 Dec 2026 17:51:11 +0000
-Message-ID: <595697.r6175345244@nixpkgs.nixlore.dev>
-In-Reply-To: <595697@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ziggity: 0.66.0 -> 0.70.0
+Date: Thu, 03 Dec 2026 18:15:46 +0000
+Message-ID: <595684.merged.1796321746@nixpkgs.nixlore.dev>
+In-Reply-To: <595684@nixpkgs.nixlore.dev>
+References: <595684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#pullrequestreview-6175345244
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595684
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+Merged into master as 89181e7375be4a4bd30ba0b0ca4063f8e716e2fe.
