@@ -1,82 +1,44 @@
-From: "anandrajaram21" <anandrajaram21@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: claude-code: TLS still fails on darwin when NIX_SSL_CERT_FILE is unset (e.g. GUI apps)
-Date: Thu, 03 Dec 2026 05:24:21 +0000
-Message-ID: <596917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ss14-launcher: Add aarch64-darwin support
+Date: Thu, 03 Dec 2026 05:26:45 +0000
+Message-ID: <596841.c7368746969@nixpkgs.nixlore.dev>
+In-Reply-To: <596841@nixpkgs.nixlore.dev>
+References: <596841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596917
-X-GitHub-Login: anandrajaram21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596841#issuecomment-7368746969
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## :white_check_mark: `nixpkgs-review` result
 
-Follow-up to #579204 and #579756.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-The darwin wrapper in `pkgs/by-name/cl/claude-code/package.nix` currently sets:
+Command: `nixpkgs-review pr 596841`
+Commit: [`3cf08a6eb56c5e63c7dc9672235b1ea715179e87`](https://github.com/NixOS/nixpkgs/commit/3cf08a6eb56c5e63c7dc9672235b1ea715179e87) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cf08a6eb56c5e63c7dc9672235b1ea715179e87..pull/596841/head))
+Merge: [`11feda94b5b3b671991c4b0f227dddbb80e49fb0`](https://github.com/NixOS/nixpkgs/commit/11feda94b5b3b671991c4b0f227dddbb80e49fb0)
 
-```bash
-export CLAUDE_CODE_CERT_STORE=${CLAUDE_CODE_CERT_STORE-'system'}
-if [ -z "${NODE_EXTRA_CA_CERTS:-}" ] && [ -n "${NIX_SSL_CERT_FILE:-}" ]; then
-  export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
-fi
-```
-
-This fixes terminal shells where Nix sets `NIX_SSL_CERT_FILE`, but still fails whenever `claude` is launched without `NIX_SSL_CERT_FILE` in the environment — which is the default for macOS GUI apps launched via `launchd` (IDEs, agent UIs, editors, etc.) as well as non-login shells.
-
-When `NIX_SSL_CERT_FILE` is unset and `/Library/Keychains/System.keychain` contains any trusted custom CA (for example from `mkcert`, a local dev CA, or a corporate proxy), Claude Code loads only those keychain certificate(s) and omits Apple's built-in roots, causing every HTTPS API request to fail:
-
-```text
-API Error: Unable to connect to API: SSL certificate verification failed (UNABLE_TO_GET_ISSUER_CERT_LOCALLY).
-```
-
-`claude --debug` confirms:
-
-```text
-[DEBUG] CA certs: stores=system, extraCertsPath=undefined
-[DEBUG] CA certs: Loaded 1 system CA certificates
-[DEBUG] mTLS: Creating HTTPS agent with custom certificates
-```
-
-### Steps to reproduce
-
-On `aarch64-darwin` with at least one custom trusted certificate in `/Library/Keychains/System.keychain`:
-
-```sh
-env -u NIX_SSL_CERT_FILE -u NODE_EXTRA_CA_CERTS claude -p "reply ok"
-```
-
-Compare with `NIX_SSL_CERT_FILE` set or `CLAUDE_CODE_CERT_STORE=bundled,system`, both of which succeed.
-
-### Expected behavior
-
-`claude` should verify public TLS certificates on darwin even when invoked without `NIX_SSL_CERT_FILE` (e.g. from GUI apps).
-
-### Suggested fix
-
-While keeping `CLAUDE_CODE_CERT_STORE=system` (per #576509 / #576544 so nixpkgs' `cacert` remains the root of trust), fall back when `NIX_SSL_CERT_FILE` is unset — for example checking `/etc/ssl/certs/ca-certificates.crt` (managed by nix-darwin) and falling back to `${cacert}/etc/ssl/certs/ca-bundle.crt`:
-
-```bash
-if [ -z "${NODE_EXTRA_CA_CERTS:-}" ]; then
-  if [ -n "${NIX_SSL_CERT_FILE:-}" ]; then
-    export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
-  elif [ -r /etc/ssl/certs/ca-certificates.crt ]; then
-    export NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
-  else
-    export NODE_EXTRA_CA_CERTS="@cacert@/etc/ssl/certs/ca-bundle.crt"
-  fi
-fi
-```
-
-### Workaround
-
-Add `"CLAUDE_CODE_CERT_STORE": "bundled,system"` (or `"NODE_EXTRA_CA_CERTS": "/etc/ssl/certs/ca-certificates.crt"`) under `env` in `~/.claude/settings.json`.
-
-### Metadata
-
-- system: `aarch64-darwin`
-- package: `claude-code` `2.1.332` (`nixpkgs-unstable`)
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46998613582/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596917
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ss14-launcher
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ss14-launcher
