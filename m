@@ -1,17 +1,17 @@
-From: "l0r3v" <l0r3v@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cider-2: fix StartupWMClass and Wayland wrapper flags
-Date: Thu, 03 Dec 2026 09:13:16 +0000
-Message-ID: <595957.r6166732361@nixpkgs.nixlore.dev>
-In-Reply-To: <595957@nixpkgs.nixlore.dev>
-References: <595957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: isolate and clean containers with cgroup v2
+Date: Thu, 03 Dec 2026 10:56:15 +0000
+Message-ID: <595905.c7375984282@nixpkgs.nixlore.dev>
+In-Reply-To: <595905@nixpkgs.nixlore.dev>
+References: <595905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595957#pullrequestreview-6166732361
-X-GitHub-Login: l0r3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595905#issuecomment-7375984282
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks!
 
-Reviewed-by: l0r3v <l0r3v@users.noreply.github.com>
+I'll do my best to give a review in the next few days :)
