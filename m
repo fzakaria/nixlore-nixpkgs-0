@@ -1,40 +1,40 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/42] prometheus-ebpf-exporter: libz -> zlib
-Date: Thu, 03 Dec 2026 15:31:50 +0000
-Message-ID: <597089.patch.9d24ebde762d@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/42] python3Packages.distutils_80: libz -> zlib
+Date: Thu, 03 Dec 2026 15:31:51 +0000
+Message-ID: <597089.patch.48c9604681bf@nixpkgs.nixlore.dev>
 In-Reply-To: <597089@nixpkgs.nixlore.dev>
 References: <597089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089/commits/9d24ebde762d6a79db08790a6de20321f588d570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089/commits/48c9604681bff5b77665a5bbc37310d37ad76efe
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix | 4 ++--
+ pkgs/development/python-modules/distutils/80.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix b/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix
-index 3ae9843f851a..cce6db0954bc 100644
---- a/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix
-@@ -9,7 +9,7 @@
-   libbpf,
-   libelf,
-   libsystemtap,
+diff --git a/pkgs/development/python-modules/distutils/80.nix b/pkgs/development/python-modules/distutils/80.nix
+index 8d9c304afded..d97cf9f977c5 100644
+--- a/pkgs/development/python-modules/distutils/80.nix
++++ b/pkgs/development/python-modules/distutils/80.nix
+@@ -12,7 +12,7 @@
+   jaraco-envs,
+   jaraco-path,
+   jaraco-text,
 -  libz,
 +  zlib,
- }:
+   more-itertools,
+   packaging,
+   path,
+@@ -66,7 +66,7 @@ buildPythonPackage {
  
- # BPF programs must be compiled with Clang
-@@ -35,7 +35,7 @@ buildGoModule.override { stdenv = clangStdenv; } (finalAttrs: {
-     libbpf
-     libelf
-     libsystemtap
+   checkInputs = [
+     # https://github.com/pypa/distutils/blob/5ad8291ff2ad3e43583bc72a4c09299ca6134f09/distutils/tests/test_build_ext.py#L107
 -    libz
 +    zlib
    ];
  
-   env.CGO_LDFLAGS = "-l bpf";
+   # jaraco-path depends ob pyobjc
