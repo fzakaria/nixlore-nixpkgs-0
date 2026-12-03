@@ -1,33 +1,21 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upx: 5.3.0 -> 5.3.1
-Date: Wed, 02 Dec 2026 23:10:25 +0000
-Message-ID: <595903.r6160686161@nixpkgs.nixlore.dev>
-In-Reply-To: <595903@nixpkgs.nixlore.dev>
-References: <595903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream: 2.8.1 -> 2.8.2
+Date: Thu, 03 Dec 2026 00:18:07 +0000
+Message-ID: <595833.r6161447274@nixpkgs.nixlore.dev>
+In-Reply-To: <595833@nixpkgs.nixlore.dev>
+References: <595833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595903#pullrequestreview-6160686161
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595833#pullrequestreview-6161447274
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+The tests didn't pass, but looking at the Matrix room for r-ryantm, it seems to be a bug on the base revision of Nixpkgs used in this PR. I will approve for now, and run the passthru tests locally.
 
-Checked the following:
+This resolves CVEs, so getting this merged is quite important.
 
-- Commit message follows the rules.
-- The upstream changes are checked (changelog or compare link).
-- License still matches the upstream license.
-- The package builds on `x86_64-linux`.
-  ```shell
-  nix-build -A upx https://github.com/r-ryantm/nixpkgs/archive/0c2235c59cfff166e6d026998785f80cc168b1a2.tar.gz
-  ```
-- The binary works.
-  https://github.com/user-attachments/assets/d84a61e5-c92f-4275-a3de-6c06671e53df
-- I also checked `retdec`, because the `nixpkgs-review` run by @r-ryantm says it failed to build. It is true that it fails to build, but it's not about this PR. I also tried the build on `master` (`4de5f8cf50c671b69b2d60881704b0d8fdd10aa9`) and it fails.
-- I also checked `vlang`, because the `nixpkgs-review` run by @yzhou216 says it failed to build. However, it builds successfully for me.
-
-Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
+Reviewed-by: shymega <shymega@users.noreply.github.com>
