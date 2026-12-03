@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kodi: 21.2 -> 22.0
-Date: Thu, 03 Dec 2026 17:40:04 +0000
-Message-ID: <592915.closed.1796319604@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 17:40:06 +0000
+Message-ID: <592915.reopened.1796319606@nixpkgs.nixlore.dev>
 In-Reply-To: <592915@nixpkgs.nixlore.dev>
 References: <592915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
