@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] televido: drop
-Date: Thu, 03 Dec 2026 07:25:50 +0000
-Message-ID: <596736.c7370987422@nixpkgs.nixlore.dev>
-In-Reply-To: <596736@nixpkgs.nixlore.dev>
-References: <596736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] luanti: 5.18.0 -> 5.18.1
+Date: Thu, 03 Dec 2026 07:56:36 +0000
+Message-ID: <596740.merged.1796284596@nixpkgs.nixlore.dev>
+In-Reply-To: <596740@nixpkgs.nixlore.dev>
+References: <596740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596736#issuecomment-7370987422
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596740
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #596937
+Merged into release-26.11 as fda454e18c93c4558fbec6aef81d606a17564949.
