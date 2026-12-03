@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfetch: 0.3.0 -> 0.3.1
-Date: Thu, 03 Dec 2026 01:05:30 +0000
-Message-ID: <596638.c7363939504@nixpkgs.nixlore.dev>
-In-Reply-To: <596638@nixpkgs.nixlore.dev>
-References: <596638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-native: 2.4.21 -> 2.5.0
+Date: Thu, 03 Dec 2026 01:07:04 +0000
+Message-ID: <596684.c7363969740@nixpkgs.nixlore.dev>
+In-Reply-To: <596684@nixpkgs.nixlore.dev>
+References: <596684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596638#issuecomment-7363939504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596684#issuecomment-7363969740
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
 
-Command: `nixpkgs-review pr 596638`
-Commit: [`875cf95b3e4881503635fe6cca5301110f001513`](https://github.com/NixOS/nixpkgs/commit/875cf95b3e4881503635fe6cca5301110f001513) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/875cf95b3e4881503635fe6cca5301110f001513..pull/596638/head))
-Merge: [`a461ad39a1929cf5bc136ac2c585a03df149d0e6`](https://github.com/NixOS/nixpkgs/commit/a461ad39a1929cf5bc136ac2c585a03df149d0e6)
+Command: `nixpkgs-review pr 596684`
+Commit: [`e564b0705c446fc370afe0650c3980820d3d22fd`](https://github.com/NixOS/nixpkgs/commit/e564b0705c446fc370afe0650c3980820d3d22fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e564b0705c446fc370afe0650c3980820d3d22fd..pull/596684/head))
+Merge: [`aa1ceb0a609cf4b49efa8d257ec817b984924574`](https://github.com/NixOS/nixpkgs/commit/aa1ceb0a609cf4b49efa8d257ec817b984924574)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47005736105/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47002728351/attempts/1
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :x: 1 package failed to build:
 
-- rustfetch
+- kotlin-native
