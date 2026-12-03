@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] junixsocket-common: 2.10.1 -> 2.11.1, add updateScript
-Date: Thu, 03 Dec 2026 12:37:04 +0000
-Message-ID: <590461.merged.1796301424@nixpkgs.nixlore.dev>
-In-Reply-To: <590461@nixpkgs.nixlore.dev>
-References: <590461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: ruby 3.4 -> 4.0
+Date: Thu, 03 Dec 2026 17:34:12 +0000
+Message-ID: <590479.c7386721073@nixpkgs.nixlore.dev>
+In-Reply-To: <590479@nixpkgs.nixlore.dev>
+References: <590479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590461
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590479#issuecomment-7386721073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1cf3bd61bed943220f4dfb1bec44da97f555d9f.
+5.0.0 is out, lets update with that instead
