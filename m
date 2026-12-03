@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deckcraft: 0.18.1 -> 0.20.0
-Date: Thu, 03 Dec 2026 22:51:01 +0000
-Message-ID: <597003.merged.1796338261@nixpkgs.nixlore.dev>
-In-Reply-To: <597003@nixpkgs.nixlore.dev>
-References: <597003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rustywind: 0.28.0 -> 0.29.0
+Date: Thu, 03 Dec 2026 22:56:20 +0000
+Message-ID: <596958.c7394887917@nixpkgs.nixlore.dev>
+In-Reply-To: <596958@nixpkgs.nixlore.dev>
+References: <596958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597003
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596958#issuecomment-7394887917
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd65e278522e0254e09a8dcfbfbd5cc30fd338b7.
+@NixOS/nixpkgs-merge-bot merge
