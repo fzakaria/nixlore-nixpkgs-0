@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kernel/common-config: fix build on i686
-Date: Thu, 03 Dec 2026 18:26:56 +0000
-Message-ID: <597158.rc4789460669@nixpkgs.nixlore.dev>
-In-Reply-To: <597158.patch.2229bfc571d5@nixpkgs.nixlore.dev>
-References: <597158@nixpkgs.nixlore.dev> <597158.patch.2229bfc571d5@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 18:27:20 +0000
+Message-ID: <597158.rc4789465533@nixpkgs.nixlore.dev>
+In-Reply-To: <597158.rc4789460669@nixpkgs.nixlore.dev>
+References: <597158@nixpkgs.nixlore.dev> <597158.rc4789460669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597158#discussion_r4789460669
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597158#discussion_r4789465533
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      AMD_PMF_UTIL_SUPPORT = whenAtLeast "7.3" yes;
 > +      AMD_PMF_UTIL_SUPPORT = whenAtLeast "7.3" (option yes);
 
-Why does this fail on i686?
+It does on kernelPackages_latest. I don't know why
