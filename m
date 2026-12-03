@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recon: 1.1.3 -> 1.1.4
-Date: Thu, 03 Dec 2026 17:09:51 +0000
-Message-ID: <595671.merged.1796317791@nixpkgs.nixlore.dev>
-In-Reply-To: <595671@nixpkgs.nixlore.dev>
-References: <595671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchgit: miscellaneous tidying
+Date: Thu, 03 Dec 2026 17:20:10 +0000
+Message-ID: <595660.rc4788568410@nixpkgs.nixlore.dev>
+In-Reply-To: <595660.patch.460abe522f25@nixpkgs.nixlore.dev>
+References: <595660@nixpkgs.nixlore.dev> <595660.patch.460abe522f25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595671
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660#discussion_r4788568410
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 204f65ae9f70a6eece3d4cd8ea50e57810465757.
+> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+> @@ -788,9 +788,29 @@ Additionally, the following optional arguments can be given:
+> [...]
+> +  }
+> +  ```
+> +  :::
+> +
+>  *`postFetch`* (String)
+>  
+> -: Shell code executed after the repository has been fetched successfully.
+> +: Shell code executed after the repository has been fetched successfully and immediately before the output hash is calculated.
+
+```suggestion
+: Shell code executed after the repository has been fetched successfully and immediately before the `.git` directory gets trimmed or deleted.
+```
