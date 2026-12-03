@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: fix invalid pointer conversion errors on Clang 23
-Date: Wed, 02 Dec 2026 23:02:48 +0000
-Message-ID: <592795.merged.1796252568@nixpkgs.nixlore.dev>
-In-Reply-To: <592795@nixpkgs.nixlore.dev>
-References: <592795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioautomower: 3.1.0 -> 3.2.0
+Date: Thu, 03 Dec 2026 04:33:02 +0000
+Message-ID: <592794.c7367772302@nixpkgs.nixlore.dev>
+In-Reply-To: <592794@nixpkgs.nixlore.dev>
+References: <592794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592795
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592794#issuecomment-7367772302
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 28339c9f093f4fce63351a76866fced1e66b1541.
+Superseded by #596878
