@@ -1,15 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawarich: fix reproducibility
-Date: Thu, 03 Dec 2026 16:42:05 +0000
-Message-ID: <595768.merged.1796316125@nixpkgs.nixlore.dev>
-In-Reply-To: <595768@nixpkgs.nixlore.dev>
-References: <595768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 5.30.4 -> 5.77.1
+Date: Thu, 03 Dec 2026 17:19:36 +0000
+Message-ID: <595708.c7386329120@nixpkgs.nixlore.dev>
+In-Reply-To: <595708@nixpkgs.nixlore.dev>
+References: <595708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595768
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595708#issuecomment-7386329120
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1be8ed8c3621692e07e738e1a9d31ca62dba2e53.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595708`
+Commit: `3d4f59fae50c6410295feffd11c0d6b8fddbc828`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- railway
