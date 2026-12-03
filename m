@@ -1,42 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyotgw: 2.2.3 -> 2.3.0
+Subject: [PATCH 1/1] Revert "doc/release-notes: add release dates"
 Date: Thu, 03 Dec 2026 08:37:28 +0000
-Message-ID: <596984.patch.51557ff4a899@nixpkgs.nixlore.dev>
-In-Reply-To: <596984@nixpkgs.nixlore.dev>
-References: <596984@nixpkgs.nixlore.dev>
+Message-ID: <596985.patch.4d9b74e6c3fc@nixpkgs.nixlore.dev>
+In-Reply-To: <596985@nixpkgs.nixlore.dev>
+References: <596985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596984/commits/51557ff4a8993e622417ebf3a9195ab344cd61a5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596985/commits/4d9b74e6c3fc7ab77d0a0fbaabb09d77154a61a1
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mvn23/pyotgw/compare/2.2.3...2.3.0
-
-Changelog: https://github.com/mvn23/pyotgw/blob/2.3.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyotgw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/release-notes/rl-2611.section.md              | 2 +-
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyotgw/default.nix b/pkgs/development/python-modules/pyotgw/default.nix
-index 876644f8719b..8cf889c74394 100644
---- a/pkgs/development/python-modules/pyotgw/default.nix
-+++ b/pkgs/development/python-modules/pyotgw/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 9b7ac8333c7b..30bf2b55d0a2 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -1,4 +1,4 @@
+-# Nixpkgs 26.11 ("Zokor", 2026.12/03) {#sec-nixpkgs-release-26.11}
++# Nixpkgs 26.11 ("Zokor", 2026.11/??) {#sec-nixpkgs-release-26.11}
  
- buildPythonPackage (finalAttrs: {
-   pname = "pyotgw";
--  version = "2.2.3";
-+  version = "2.3.0";
-   pyproject = true;
+ ## Highlights {#sec-nixpkgs-release-26.11-highlights}
  
-   src = fetchFromGitHub {
-     owner = "mvn23";
-     repo = "pyotgw";
-     tag = finalAttrs.version;
--    hash = "sha256-0F+UBIPk+A9z0YJtLVlJAqzMre8GZAio720SCi2dorE=";
-+    hash = "sha256-+e9c8EuBMOoYrepFoUZ/vv9M/H++v8shSqp6Yma3SiY=";
-   };
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 1661cc9e8369..1deed92ace20 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -1,4 +1,4 @@
+-# Release 26.11 ("Zokor", 2026.12/03) {#sec-release-26.11}
++# Release 26.11 ("Zokor", 2026.11/??) {#sec-release-26.11}
  
-   build-system = [ setuptools ];
+ ## Highlights {#sec-release-26.11-highlights}
+ 
