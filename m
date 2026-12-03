@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18next-cli: 1.93.3 -> 1.96.1
-Date: Thu, 03 Dec 2026 08:56:54 +0000
-Message-ID: <596721.c7372961785@nixpkgs.nixlore.dev>
-In-Reply-To: <596721@nixpkgs.nixlore.dev>
-References: <596721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.bsnes: 0-unstable-2026-11-06 -> 0-unstable-2026-11-25
+Date: Thu, 03 Dec 2026 08:59:48 +0000
+Message-ID: <596704.closed.1796288388@nixpkgs.nixlore.dev>
+In-Reply-To: <596704@nixpkgs.nixlore.dev>
+References: <596704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596721#issuecomment-7372961785
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596704
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
