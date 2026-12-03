@@ -1,62 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.python-qube-heatpump: 1.17.0 -> 1.19.0
-Date: Thu, 03 Dec 2026 01:25:48 +0000
-Message-ID: <596878.patch.90609271b1cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.python-roborock: 7.15.2 -> 7.26.1
+Date: Thu, 03 Dec 2026 01:25:49 +0000
+Message-ID: <596878.patch.624f697fdf22@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/90609271b1cc52c83c86c75fb22321f4c9c287f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/624f697fdf226cf011111408f861181820660b89
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MattieGit/python-qube-heatpump/compare/v1.17.0...v1.19.0
+Diff: https://github.com/Python-roborock/python-roborock/compare/v7.15.2...v7.26.1
 
-Changelog: https://github.com/MattieGit/python-qube-heatpump/releases/tag/v1.19.0
+Changelog: https://github.com/Python-roborock/python-roborock/blob/v7.26.1/CHANGELOG.md
 ---
- .../python-modules/python-qube-heatpump/default.nix   | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../python-modules/python-roborock/default.nix        | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-qube-heatpump/default.nix b/pkgs/development/python-modules/python-qube-heatpump/default.nix
-index 25b719a809ef..0439ac9402ff 100644
---- a/pkgs/development/python-modules/python-qube-heatpump/default.nix
-+++ b/pkgs/development/python-modules/python-qube-heatpump/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
--  pymodbus,
-+  modbus-connection,
+diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
+index a93470be1027..818ef652747a 100644
+--- a/pkgs/development/python-modules/python-roborock/default.nix
++++ b/pkgs/development/python-modules/python-roborock/default.nix
+@@ -17,6 +17,7 @@
+   pyrate-limiter,
+   pyshark,
    pytest-asyncio,
-   pytest-mock,
++  pytest-benchmark,
    pytestCheckHook,
-@@ -12,22 +12,23 @@
+   pyyaml,
+   vacuum-map-parser-roborock,
+@@ -28,21 +29,16 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-qube-heatpump";
--  version = "1.17.0";
-+  version = "1.19.0";
+   pname = "python-roborock";
+-  version = "7.15.2";
++  version = "7.26.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "MattieGit";
-     repo = "python-qube-heatpump";
+     owner = "Python-roborock";
+     repo = "python-roborock";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-83eYbL2mS+821f9hDQe/ladPK+ThFawp+Ij7eI8mtng=";
-+    hash = "sha256-tIh7h/B28b0m6NmfyUM4iHnzJ6HfUMDGIlekY9wwZ0o=";
+-    hash = "sha256-9sfmdBws/F1D0tDGVr7YyzK7vr9AYYPJ5nfcrtyduiE=";
++    hash = "sha256-4PHNnlFauzD8SAQ/OYTszAdH5BEjcjFBkavasSr7diI=";
    };
  
+-  pythonRelaxDeps = [
+-    "protobuf"
+-    "pycryptodome"
+-  ];
+-
    build-system = [ hatchling ];
  
    dependencies = [
--    pymodbus
-+    modbus-connection
-     zeroconf
--  ];
-+  ]
-+  ++ modbus-connection.optional-dependencies.tmodbus;
- 
-   nativeCheckInputs = [
+@@ -68,6 +64,7 @@ buildPythonPackage (finalAttrs: {
+     aioresponses
+     freezegun
      pytest-asyncio
++    pytest-benchmark
+     pytestCheckHook
+     syrupy_5
+     writableTmpDirAsHomeHook
