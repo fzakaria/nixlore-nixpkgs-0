@@ -1,19 +1,53 @@
-From: "rdk31" <rdk31@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.homewhiz: 0.5.27 -> 0.5.30
-Date: Thu, 03 Dec 2026 12:53:17 +0000
-Message-ID: <597030.c7378990962@nixpkgs.nixlore.dev>
-In-Reply-To: <597030@nixpkgs.nixlore.dev>
-References: <597030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocqPackages.relation-algebra: init at 1.9.2
+Date: Thu, 03 Dec 2026 12:53:52 +0000
+Message-ID: <597050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597030#issuecomment-7378990962
-X-GitHub-Login: rdk31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597050
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
+And remove unused build inputs
 
-Two small things:
-- Upstream now sets manifest version to 0.0.0 ([PR](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/pull/501)), could you apply a postPatch similar to the one used [here](https://github.com/NixOS/nixpkgs/blob/c1cf3bd61bed943220f4dfb1bec44da97f555d9f/pkgs/servers/home-assistant/custom-components/spook/package.nix#L28)?
-- Upstream [dropped aiohttp from the manifest](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/pull/475), so I think we can also remove it from dependencies.
+Tested: https://github.com/rocq-community/coq-nix-toolbox/pull/548
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597050
+base-commit: 1dcf99563382b6e5cbfc3d62e92f5f7d9e0291f9
