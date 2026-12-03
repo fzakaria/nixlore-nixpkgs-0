@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.snuffleupagus: 0.14.0 -> 0.15.0
-Date: Thu, 03 Dec 2026 22:24:39 +0000
-Message-ID: <597235.patch.78e41b6a298f@nixpkgs.nixlore.dev>
-In-Reply-To: <597235@nixpkgs.nixlore.dev>
-References: <597235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] security-wrappers: build with -static-pie
+Date: Thu, 03 Dec 2026 22:26:17 +0000
+Message-ID: <597236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597235/commits/78e41b6a298f57eb4402f7978d17decd563e54c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597236
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/snuffleupagus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a hack, but not that hacky. Until we get static-pie enabled by default throughout nixpkgs, this is probably the one place that matters most for typical nixos systems (although some would rather see wrappers disappear entirely, but this is still an improvement for most use-cases):
+```
+bin/security-wrapper: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, not stripped
+```
+This is a quick hack I had thought of while spelunking in static-pie shenanigans from https://github.com/NixOS/nixpkgs/pull/515233 which seems to be stalled. So I propose that we go for this, which is probably the most impactful hardening we might have available for pkgsStatic at the moment without the full-static-pie of pkgsStatic.
 
-diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
-index 9fc131c92ec6..8dcc5f7ce2c8 100644
---- a/pkgs/development/php-packages/snuffleupagus/default.nix
-+++ b/pkgs/development/php-packages/snuffleupagus/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPecl (finalAttrs: {
-   pname = "snuffleupagus";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "jvoisin";
-     repo = "snuffleupagus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pSLJsAi6Ex5E8ZeNuIlXSFutBbBMmvYdUzosFNSzqfg=";
-+    hash = "sha256-zliGhlbqIUBMf/ZDzDciXybOQdLC7a3e2ZzGsShYtO4=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597236
+base-commit: b6bad47f872b4441a0600fce2ec9ed4e182a00f6
