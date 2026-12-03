@@ -1,69 +1,61 @@
-From: "Mathys-Gasnier" <mathys35.gasnier@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pug-lsp: init at 0.1.0
-Date: Thu, 03 Dec 2026 11:07:13 +0000
-Message-ID: <597031.patch.fb25e35cb49a@nixpkgs.nixlore.dev>
-In-Reply-To: <597031@nixpkgs.nixlore.dev>
-References: <597031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] olympus-unwrapped: 26.11.14.04 -> 26.12.01.03, fix updateScript
+Date: Thu, 03 Dec 2026 11:11:57 +0000
+Message-ID: <597032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597031/commits/fb25e35cb49afce644ec0371ea059298f54347b4
-X-GitHub-Login: Mathys-Gasnier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597032
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix     |  5 +++++
- pkgs/by-name/pu/pug-lsp/package.nix | 27 +++++++++++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/pu/pug-lsp/package.nix
+Upstream's Azure pipeline builds pull requests as well as branches. The old script took the last successful build from any of them.
+13 of the 38 versions nixpkgs has had were test merges of upstream pull requests.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cb599954b6be..ed401701d1c8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18718,6 +18718,11 @@
-     githubId = 35696151;
-     name = "mathstlouis";
-   };
-+  mathys-gasnier = {
-+    name = "Mathys Gasnier";
-+    github = "Mathys-Gasnier";
-+    githubId = 129096726;
-+  };
-   matklad = {
-     email = "aleksey.kladov@gmail.com";
-     github = "matklad";
-diff --git a/pkgs/by-name/pu/pug-lsp/package.nix b/pkgs/by-name/pu/pug-lsp/package.nix
-new file mode 100644
-index 000000000000..5e76b9d23e51
---- /dev/null
-+++ b/pkgs/by-name/pu/pug-lsp/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule rec {
-+  pname = "pug-lsp";
-+  version = "0.1.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "opa-oz";
-+    repo = "pug-lsp";
-+    rev = "v${version}";
-+    hash = "sha256-H9kw81Y3ZiwV2CcFUwjLHigr6F0pFxKUPIPiM7JQLk4=";
-+  };
-+
-+  vendorHash = "sha256-WQS8yx2g1j30SpBTCIIpbpHiPW4n2XqT4tnJtY9FQxA=";
-+
-+  meta = {
-+    homepage = "https://github.com/opa-oz/pug-lsp";
-+    description = "An implementation of the Language Protocol Server for Pug.js";
-+    license = lib.licenses.mit;
-+    mainProgram = "pug-lsp";
-+    maintainers = with lib.maintainers; [ mathys-gasnier ];
-+  };
-+}
+Example: 26.09.27.01 included [EverestAPI/Olympus#170](https://github.com/EverestAPI/Olympus/pull/170), which is still open.
+nixpkgs rev: https://github.com/NixOS/nixpkgs/blob/c89322c9af308a079f0ff5167fc785f1a48cf6d8/pkgs/by-name/ol/olympus-unwrapped/package.nix#L25-L27
+That commit, a merge of the PR's latest commit: https://github.com/EverestAPI/Olympus/commit/1c0163a5b03708cee1fc5d53d5e9869ad9e14f22
+
+The script now only looks at successful builds of main. It also fails on server errors or missing values.
+The current version on master, 26.11.14.04, does come from main.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597032
+base-commit: 72178486e3b55704064a00a616ee251dc587c78b
