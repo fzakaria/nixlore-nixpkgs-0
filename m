@@ -1,15 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] rustywind: 0.28.0 -> 0.29.0
-Date: Thu, 03 Dec 2026 22:56:27 +0000
-Message-ID: <596959.c7394890449@nixpkgs.nixlore.dev>
-In-Reply-To: <596959@nixpkgs.nixlore.dev>
-References: <596959@nixpkgs.nixlore.dev>
+Subject: Re: dwarf-fortress: unusable under niri (intel gpu)
+Date: Thu, 03 Dec 2026 22:59:09 +0000
+Message-ID: <597036.c7394949246@nixpkgs.nixlore.dev>
+In-Reply-To: <597036@nixpkgs.nixlore.dev>
+References: <597036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596959#issuecomment-7394890449
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597036#issuecomment-7394949246
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I'll look at options, but we may have to revert to make sound work. It looks like 53.17's fmod studio updates caused a pretty severe regression, unfortunately
