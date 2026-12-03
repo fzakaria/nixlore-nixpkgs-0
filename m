@@ -1,53 +1,57 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocqPackages.relation-algebra: init at 1.9.2
-Date: Thu, 03 Dec 2026 12:53:52 +0000
-Message-ID: <597050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.relation-algebra: init at 1.9.2
+Date: Thu, 03 Dec 2026 12:53:53 +0000
+Message-ID: <597050.patch.b1ad34eda2b2@nixpkgs.nixlore.dev>
+In-Reply-To: <597050@nixpkgs.nixlore.dev>
+References: <597050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597050/commits/b1ad34eda2b2ca9e032f8dd3e2b824d5c7770ed6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 And remove unused build inputs
-
-Tested: https://github.com/rocq-community/coq-nix-toolbox/pull/548
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597050
-base-commit: 1dcf99563382b6e5cbfc3d62e92f5f7d9e0291f9
+ pkgs/development/rocq-modules/relation-algebra/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/rocq-modules/relation-algebra/default.nix b/pkgs/development/rocq-modules/relation-algebra/default.nix
+index 1f654f2b4c2f..d89d7390acaf 100644
+--- a/pkgs/development/rocq-modules/relation-algebra/default.nix
++++ b/pkgs/development/rocq-modules/relation-algebra/default.nix
+@@ -3,8 +3,6 @@
+   mkRocqDerivation,
+   rocq-core,
+   stdlib,
+-  aac-tactics,
+-  mathcomp-boot,
+   version ? null,
+ }:
+ 
+@@ -19,6 +17,7 @@ mkRocqDerivation {
+     in
+     with lib.versions;
+     lib.switch rocq-core.rocq-version [
++      (case (isEq "9.3") "1.9.2")
+       (case (isEq "9.2") "1.9.1")
+       (case (isEq "9.2") "1.9.0")
+       (case (range "9.0" "9.2") "1.8.1")
+@@ -37,6 +36,7 @@ mkRocqDerivation {
+ 
+   releaseRev = v: if lib.versions.range "1.7.6" "1.7.9" v then "v.${v}" else "v${v}";
+ 
++  release."1.9.2".hash = "sha256-CXkIQbXsfpnZ43GQ3THZkQcEkwMiTdzdqpdPnbNaj9M=";
+   release."1.9.1".hash = "sha256-SnSEdPajAcIgUzL0VKERXg6i+Lg2yJbNQYoJGNyfVYE=";
+   release."1.9.0".hash = "sha256-VxeyxOhvyZzvJss93IFsoU/k6QinpepFUdIf8PG4V9A=";
+   release."1.8.1".hash = "sha256-pVeoPt8z1StOfFu5ALCAAxKHecxVNTn9dBXt+nL5d2s=";
+@@ -54,8 +54,6 @@ mkRocqDerivation {
+   release."1.7.1".hash = "sha256-WWVMcR6z8rT4wzZPb8SlaVWGe7NC8gScPqawd7bltQA=";
+ 
+   propagatedBuildInputs = [
+-    aac-tactics
+-    mathcomp-boot
+     stdlib
+   ];
+ 
