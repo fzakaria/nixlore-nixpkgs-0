@@ -1,57 +1,40 @@
-From: "palontologist" <palontologist@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nix-native linux-tkg patch/preset integration for gaming/performance kernels
-Date: Thu, 03 Dec 2026 04:47:58 +0000
-Message-ID: <596912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyoverkiz: 2.3.2 -> 2.3.3
+Date: Thu, 03 Dec 2026 04:48:08 +0000
+Message-ID: <596880.c7368058626@nixpkgs.nixlore.dev>
+In-Reply-To: <596880@nixpkgs.nixlore.dev>
+References: <596880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596912
-X-GitHub-Login: palontologist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596880#issuecomment-7368058626
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+## :white_check_mark: `nixpkgs-review` result
 
-I'm proposing a Nix-native way to make linux-tkg's curated gaming/desktop performance patchsets easier to use on NixOS.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-## Context
+Command: `nixpkgs-review pr 596880`
+Commit: [`516697fde72e6ddbe353c620b675e588dd8c95c9`](https://github.com/NixOS/nixpkgs/commit/516697fde72e6ddbe353c620b675e588dd8c95c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/516697fde72e6ddbe353c620b675e588dd8c95c9..pull/596880/head))
+Merge: [`3ae5c9c1a5db9022337f60116ea3f750f27e8579`](https://github.com/NixOS/nixpkgs/commit/3ae5c9c1a5db9022337f60116ea3f750f27e8579)
 
-- linux-tkg: https://github.com/Frogging-Family/linux-tkg
-- nixpkgs request (auto-closed): #287189
-- linux-tkg discussion (Nix-native consumption proposal): https://github.com/Frogging-Family/linux-tkg/discussions/1281
-- External MVP flake I started: `nix-tkg` (resolves linux-tkg patches by kernel major.minor, exposes small presets like `bore`/`eevdf-tkg`, and a minimal NixOS module)
-
-## Problem
-
-linux-tkg provides valuable gaming/perf presets (BORE/EEVDF-related patches, glitched patchsets, config tuning), but it is distributed as an imperative build workflow (`customization.cfg` + install scripts/PKGBUILD). That doesn't fit NixOS' declarative/reproducible model, and there is currently no nixpkgs package or NixOS-native integration.
-
-## Why relevant to nixpkgs/NixOS
-
-NixOS users already use tuned kernels like `linux_zen`, `linux_xanmod`, `linux_lqx`, and sched-ext/scx. linux-tkg adds a curated preset matrix that many gaming/desktop users want, but manually translating its patch selection into `boot.kernelPatches`/`structuredExtraConfig` is fragile and version-sensitive.
-
-## Possible contribution paths
-
-I'd like maintainer guidance on which path is acceptable:
-
-1. **External flake only (preferred to start):** keep `nix-tkg` outside nixpkgs, with CI/Cachix and tested kernel/preset matrix; possibly document the pattern in NixOS docs.
-2. **Nixpkgs kernel variant:** add a `linux_tkg`/preset-based kernel package if there is a committed maintainer and acceptable scope/cache cost.
-3. **Small nixpkgs helpers/docs:** add documentation or small reusable helpers for declaratively consuming third-party kernel patchsets/presets, without vendoring linux-tkg's full workflow.
-
-## MVP details (external)
-
-- Pins linux-tkg as input
-- Resolves patch files from `linux-tkg-patches/<major.minor>/`
-- Exposes presets as Nix-native `kernelPatches` + `structuredExtraConfig`
-- Minimal NixOS module: `boot.nixTkg.enable/preset/kernelPackage`
-- Conservative MVP; no full `customization.cfg` parity
-
-## Questions
-
-- Is a linux-tkg-derived kernel/preset package in scope for nixpkgs, or better kept as an external flake?
-- If external is preferred, is there interest in docs/patterns for third-party kernel patchsets in nixpkgs/NixOS manuals?
-- Any concerns with patch licensing/maintenance expectations? (linux-tkg discussion #887 notes most patches GPL-2.0, Project C GPL-3.0.)
-
-I'd be happy to contribute the scoped piece maintainers prefer.
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/47037440272/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596912
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.pyoverkiz
+- python313Packages.pyoverkiz
+- tests.home-assistant-components.overkiz
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.pyoverkiz
+- python314Packages.pyoverkiz
+- tests.home-assistant-components.overkiz
