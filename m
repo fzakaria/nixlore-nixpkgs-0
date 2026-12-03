@@ -1,21 +1,62 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sis: init at 1.0.1
-Date: Fri, 11 Dec 2026 08:29:53 +0000
-Message-ID: <600240.rc4885143027@nixpkgs.nixlore.dev>
-In-Reply-To: <600240.rc4878121126@nixpkgs.nixlore.dev>
-References: <600240@nixpkgs.nixlore.dev> <600240.rc4878121126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/limine: add installDeviceTree option
+Date: Thu, 03 Dec 2026 09:45:18 +0000
+Message-ID: <597007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240#discussion_r4885143027
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597007
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203094518.u7vtO57dfj1oWyiA9FhCq1Zc9bPse8EJ7Oz3T8rtC74@z>
 
-> diff --git a/pkgs/by-name/si/sis/package.nix b/pkgs/by-name/si/sis/package.nix
-> @@ -0,0 +1,36 @@
-> +{
+Resolves #596803
 
-Well, @evanwporter has a point there. At NixOS, we don’t operate on the assumption that "people will surely realize this isn't a good idea." If you structure a package so that it builds successfully in a non-systemd environment but then remains completely non-functional, you create a problem for the user—one they won't be able to understand. That is not how `nixpkgs` works. The fundamental dogma of Nix is: "if it builds, it works." Your approach violates this dogma, and that is not acceptable. You have exactly two viable options:
-1. Your package fails during the build phase—ideally with an error message such as: "**non-systemd** environment; <package-name> will not work."
-2. Your package fails during the check or test phase, with a similar error message.
+Adds `boot.loader.limine.installDeviceTree`, mirroring `boot.loader.systemd-boot.installDeviceTree` (defaults to true when `hardware.deviceTree.enable` is set and `hardware.deviceTree.name` is non-null).
+
+Each generation records its DTB in the `org.nixos.limine` bootspec extension so generations and specialisations boot with their own blob, while existing systemd-boot generations keep theirs from `org.nixos.systemd-boot`. Both the py installer and limine-install-ng copy DTBs to `/limine/dtbs` and checksum them.
+
+Installer fixes:
+
+* Name installed files after their full path to prevent DTB collisions across kernel updates (kernels and initrds keep their existing names to avoid re-copying).
+* Re-copy non-store files when they change, and fix the py installer writing a duplicate initrd secrets archive that prevented rotated secrets from reaching the ESP (covered by a new `initrdSecrets` test).
+* Fail installation on destination name collisions instead of silently overwriting files.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597007
+base-commit: 9fc0b72917e4f23fa3e8452f1acf37da4479245f
