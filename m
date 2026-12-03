@@ -1,28 +1,31 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: properly skip gettext on musl
-Date: Thu, 03 Dec 2026 16:10:32 +0000
-Message-ID: <569476.rc4787614261@nixpkgs.nixlore.dev>
-In-Reply-To: <569476.rc4773045495@nixpkgs.nixlore.dev>
-References: <569476@nixpkgs.nixlore.dev> <569476.rc4773045495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] contract: fileSecrets
+Date: Thu, 03 Dec 2026 16:47:51 +0000
+Message-ID: <569488.rc4788129059@nixpkgs.nixlore.dev>
+In-Reply-To: <569488.patch.7a689b65a86a@nixpkgs.nixlore.dev>
+References: <569488@nixpkgs.nixlore.dev> <569488.patch.7a689b65a86a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569476#discussion_r4787614261
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488#discussion_r4788129059
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-> @@ -260,12 +261,11 @@ stdenv.mkDerivation (finalAttrs: {
->      "NO_INET_PTON="
->    ]
->    ++ (if stdenv.hostPlatform.isDarwin then [ "NO_APPLE_COMMON_CRYPTO=1" ] else [ "sysconfdir=/etc" ])
-> -  ++ lib.optionals stdenv.hostPlatform.isMusl [
-> +  ++ lib.optionals (!withGettext) [
->      "NO_SYS_POLL_H=1"
->      "NO_GETTEXT=YesPlease"
->    ]
+> diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
+> @@ -0,0 +1,112 @@
+> [...]
+> +Each contract type has an interface module that declares the options `request` and `response`.
+> +The consumer and the provider import the same interface module.
+> +Thus, a consumer can use each provider of the contract type, and does not depend on one specific provider.
+> +
+> +Status: experimental. The interfaces can change.
+> +
+> +This chapter describes how contracts work in general.
+> +The examples use the file secrets contract type `lib.contracts.fileSecrets`, its consumer `services.stash` and its test provider `testing.hardcoded-secret`.
 
-I would appreciate if you want to push that change! Been a hectic day today...
+This is missing a bit of context, it jumps right into the description of what happens. Since this is effectively a tutorial, it needs a minimum of motivation:
 
-That said, about dropping `NO_SYS_POLL_H=1`, I run a musl-native setup on one of my devices, and can double-check tomorrow, to be sure. Splitting that change into a separate commit also sounds reasonable!
+```suggestion
+The examples work through generating and using secrets in services, and use the file secrets contract type `lib.contracts.fileSecrets`, its consumer `services.stash` and its test provider `testing.hardcoded-secret`.
+```
