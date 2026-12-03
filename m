@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.musl64.openssl_4_1
-Date: Wed, 02 Dec 2026 22:58:17 +0000
-Message-ID: <593796.closed.1796252297@nixpkgs.nixlore.dev>
-In-Reply-To: <593796@nixpkgs.nixlore.dev>
-References: <593796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/versitygw: init module
+Date: Thu, 03 Dec 2026 00:51:19 +0000
+Message-ID: <593874.rc4778316018@nixpkgs.nixlore.dev>
+In-Reply-To: <593874.patch.41262e8920e9@nixpkgs.nixlore.dev>
+References: <593874@nixpkgs.nixlore.dev> <593874.patch.41262e8920e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593796
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593874#discussion_r4778316018
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ve/versitygw/test-module.nix b/pkgs/by-name/ve/versitygw/test-module.nix
+
+This is what the nixos test is for.
