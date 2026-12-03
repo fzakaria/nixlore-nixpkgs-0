@@ -1,89 +1,89 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "WilliamSiemons" <WilliamSiemons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] highscore: 0-unstable-2026-02-01 -> 0-unstable-2026-12-02, match upstream's cores
+Subject: Euro-Office Desktop Editors: missing aarch64-linux (ARM64) support in NixOS 26.11
 Date: Thu, 03 Dec 2026 17:39:54 +0000
-Message-ID: <597118.c7386869253@nixpkgs.nixlore.dev>
-In-Reply-To: <597118@nixpkgs.nixlore.dev>
-References: <597118@nixpkgs.nixlore.dev>
+Message-ID: <597133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597118#issuecomment-7386869253
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597133
+X-GitHub-Login: WilliamSiemons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+- Stable (26.11)
 
-Command: `nixpkgs-review pr 597118`
-Commit: [`1875598a02aa4d8065053c976840672830d2069f`](https://github.com/NixOS/nixpkgs/commit/1875598a02aa4d8065053c976840672830d2069f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1875598a02aa4d8065053c976840672830d2069f..pull/597118/head))
-Merge: [`0a2191c756b78aaf49d6fe780f746f23eb3fdf5b`](https://github.com/NixOS/nixpkgs/commit/0a2191c756b78aaf49d6fe780f746f23eb3fdf5b)
+### Describe the bug
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/47160641913/attempts/1
+Euro-Office Desktop Editors cannot be installed on NixOS 26.11 running on ARM64 (aarch64-linux).
+Although upstream provides native Linux ARM64 binaries, the NixOS package only supports x86_64-linux.
+Is there a technical reason for this limitation, and are there plans to add ARM64 support to NixOS 26.11?
+
+My environment: NixOS 26.11 running in Parallels Desktop on Apple Silicon.
+
+### Steps to reproduce
+
+1. Install NixOS 26.11 on an ARM64 system.
+2. Attempt to install the euro-office-desktopeditors package.
+3. Installation fails because the package does not support aarch64-linux.
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+Native ARM64 support for Euro-Office on NixOS 26.11.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+https://github.com/Euro-Office/DesktopEditors/releases
+
+### System metadata
+
+- system: `"aarch64-linux"`
+- host os: `Linux 6.18.66, NixOS, 26.11 (Zokor), 26.11.838.ddb397fda8b2`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.35.6`
+- channels(root): `"nixos-26.11"`
+- nixpkgs: `/nix/store/p7wlmk99il370jvj5iy1v7m4b6ynl3y0-nixos-26.11/nixos`
+
+### Notify maintainers
+
+
+@onny 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- highscore-blastem
-- highscore-desmume
-- highscore-gearsystem
-:white_check_mark: 19 packages built:
-
-- gliden64
-- highscore-bsnes
-- highscore-mednafen
-- highscore-melonds
-- highscore-mgba
-- highscore-genesis-plus-gx
-- highscore-mupen64plus-core
-- highscore-mupen64plus-rsp-hle
-- highscore-mupen64plus-rsp-parallel
-- highscore-mupen64plus-video-parallel
-- highscore-nestopia
-- highscore-picodrive
-- highscore-prosystem
-- highscore-sameboy
-- highscore-stella
-- highscore-mupen64plus
-- libhighscore
-- highscore-unwrapped
-- highscore
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- highscore-desmume
-- highscore-gearsystem
-:white_check_mark: 19 packages built:
-
-- gliden64
-- highscore-bsnes
-- highscore-mednafen
-- highscore-melonds
-- highscore-mgba
-- highscore-genesis-plus-gx
-- highscore-mupen64plus-core
-- highscore-mupen64plus-rsp-hle
-- highscore-mupen64plus-rsp-parallel
-- highscore-mupen64plus-video-parallel
-- highscore-nestopia
-- highscore-picodrive
-- highscore-prosystem
-- highscore-sameboy
-- highscore-stella
-- highscore-mupen64plus
-- libhighscore
-- highscore-unwrapped
-- highscore
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/597133
