@@ -1,63 +1,104 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.pysmhi: 2.1.0 -> 3.0.1
-Date: Thu, 03 Dec 2026 01:25:37 +0000
-Message-ID: <596878.patch.7ff70f1f6d8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.tibs: init at 2.0.2
+Date: Thu, 03 Dec 2026 01:25:38 +0000
+Message-ID: <596878.patch.67042b5b2a5b@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/7ff70f1f6d8e4809fb84c1be51b4e02a93e45f62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/67042b5b2a5bebf42b2e450ea759bd985858299b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gjohansson-ST/pysmhi/compare/2.1.0...3.0.1
-
-Changelog: https://github.com/gjohansson-ST/pysmhi/releases/tag/3.0.1
 ---
- pkgs/development/python-modules/pysmhi/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/tibs/default.nix           | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tibs/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmhi/default.nix b/pkgs/development/python-modules/pysmhi/default.nix
-index 720c4ce0c356..2ecfe9b3a17e 100644
---- a/pkgs/development/python-modules/pysmhi/default.nix
-+++ b/pkgs/development/python-modules/pysmhi/default.nix
-@@ -5,24 +5,26 @@
-   fetchFromGitHub,
-   freezegun,
-   lib,
-+  pillow,
-   poetry-core,
-   pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-+  shapely,
-   syrupy,
- }:
+diff --git a/pkgs/development/python-modules/tibs/default.nix b/pkgs/development/python-modules/tibs/default.nix
+new file mode 100644
+index 000000000000..56e599dbac24
+--- /dev/null
++++ b/pkgs/development/python-modules/tibs/default.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  cargo,
++  pkg-config,
++  rustc,
++  zstd,
++  bitarray,
++  build,
++  hypothesis,
++  pyright,
++  pytestCheckHook,
++  pytest-benchmark,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "tibs";
++  version = "2.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "scott-griffiths";
++    repo = "tibs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TXcB+tUYrC3YGoWMbR2ECsyW7anjrg3ozZFYK662cXw=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-/3WpmJ8DZm9t1cUO7pb2D4nsLgpNDleB3aaSxvvtyQI=";
++  };
++
++  build-system = [
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  buildInputs = [
++    zstd
++  ];
++
++  pythonImportsCheck = [ "tibs" ];
++
++  nativeCheckInputs = [
++    hypothesis
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    "tests/test_benchmarks.py"
++  ];
++
++  meta = {
++    changelog = "https://github.com/scott-griffiths/tibs/releases/tag/${finalAttrs.src.tag}";
++    description = "Sleek Python library for binary data: fast bit arrays, bitfields and bitsets";
++    homepage = "https://github.com/scott-griffiths/tibs";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c759c0f95b1..715fe3d67262 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21158,6 +21158,10 @@ self: super: with self; {
  
- buildPythonPackage (finalAttrs: {
-   pname = "pysmhi";
--  version = "2.1.0";
-+  version = "3.0.1";
-   pyproject = true;
+   tianshou = callPackage ../development/python-modules/tianshou { };
  
-   src = fetchFromGitHub {
-     owner = "gjohansson-ST";
-     repo = "pysmhi";
-     tag = finalAttrs.version;
--    hash = "sha256-QGpheSXmYWLgrIYg98qBgR2R6pFCH1eB0HQPK1T3/qo=";
-+    hash = "sha256-es+FA5rCOu8zTDnoyAY8zFCuogcKs8nDL2tqJR4xgR8=";
-   };
++  tibs = callPackage ../development/python-modules/tibs {
++    inherit (pkgs) zstd;
++  };
++
+   tidalapi = callPackage ../development/python-modules/tidalapi { };
  
-   nativeBuildInputs = [
-@@ -33,6 +35,8 @@ buildPythonPackage (finalAttrs: {
- 
-   dependencies = [
-     aiohttp
-+    pillow
-+    shapely
-   ];
- 
-   pythonImportsCheck = [ "pysmhi" ];
+   tidyexc = callPackage ../development/python-modules/tidyexc { };
