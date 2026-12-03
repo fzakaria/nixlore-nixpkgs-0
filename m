@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] chipass: 2026.09.0 -> 2026.11.2
-Date: Thu, 03 Dec 2026 17:46:55 +0000
-Message-ID: <597138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chipass: 2026.09.0 -> 2026.11.2
+Date: Thu, 03 Dec 2026 17:46:56 +0000
+Message-ID: <597138.patch.d621ceb8a5fc@nixpkgs.nixlore.dev>
+In-Reply-To: <597138@nixpkgs.nixlore.dev>
+References: <597138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597138/commits/d621ceb8a5fc3981582976f99f1043355989a7f1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #595683.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4c1c359941378eb48bcfb3e365ee1a80ca49ec02)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597138
-base-commit: 67c5f057399c36dbca6ecea38e67e8a680c3397a
+ pkgs/by-name/ch/chipass/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chipass/package.nix b/pkgs/by-name/ch/chipass/package.nix
+index aa428b7f09c9..e6460a58b9b9 100644
+--- a/pkgs/by-name/ch/chipass/package.nix
++++ b/pkgs/by-name/ch/chipass/package.nix
+@@ -35,13 +35,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "chipass";
+-  version = "2026.09.0";
++  version = "2026.11.2";
+ 
+   src = fetchFromCodeberg {
+     owner = "ChiPass";
+     repo = "ChiPass";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6nA7NziEgiQolhx5cGdyZZTJ5JcKWz9WQOiJ3JiZ6UQ=";
++    hash = "sha256-eyUoYz/DCCNoCkOAzitgcJMndb/06/jsl0Gu0SOlrnQ=";
+   };
+ 
+   strictDeps = true;
