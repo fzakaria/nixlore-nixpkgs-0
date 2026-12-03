@@ -1,17 +1,17 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc622Bootstrap: support aarch64-linux and riscv64-linux
-Date: Thu, 03 Dec 2026 08:41:46 +0000
-Message-ID: <595759.rc4782015527@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 21:12:11 +0000
+Message-ID: <595759.rc4791560776@nixpkgs.nixlore.dev>
 In-Reply-To: <595759.rc4781982770@nixpkgs.nixlore.dev>
 References: <595759@nixpkgs.nixlore.dev> <595759.rc4781982770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595759#discussion_r4782015527
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595759#discussion_r4791560776
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203084146.BrHaUBZFBoF7TDflJF8gFrBn0gVwSa8M2gO1Z3DkE_o@z>
+Message-ID: <20261203211211.i5_i_B_lwguK68yuQltswKKPhahJ7jmJaxe3tMqkZZU@z>
 
 > diff --git a/pkgs/development/compilers/ghc/bootstrap/6.2.2/inst.nix b/pkgs/development/compilers/ghc/bootstrap/6.2.2/inst.nix
 > @@ -25,6 +25,15 @@
@@ -25,4 +25,6 @@ Message-ID: <20261203084146.BrHaUBZFBoF7TDflJF8gFrBn0gVwSa8M2gO1Z3DkE_o@z>
 > +  # heap address
 > +  platformPatches = lib.optionals (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64) [
 
-(I can see that the code mentions unregisterised, but I'm not seeing the configure flag I'd expect an unregisterised build to have. Perhaps it *is* unregisterised and the configure script is choosing to do so automatically, because it doesn't recognise the architecture?)
+It is unregisterised.  6.2.2 has no configure flag for it: tree.nix configures with `--enable-hc-boot --enable-hc-boot-unregisterised`, and inst.nix sets `GhcUnregisterised = YES` in `mk/build.mk`.
+
+The patches are still needed.  configure stops with "Unrecognised platform" on any architecture missing from its table, and the runtime picks its heap address per architecture in `MBlock.h`.  Without that, the heap comes from an unhinted mmap outside the window the megablock map covers, and `getMBlocks` fails at startup.  Neither is a backport: one copies the x86_64 configure entry, the other extends one `#if`.
