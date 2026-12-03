@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] mvnd: fix darwin build
-Date: Thu, 03 Dec 2026 16:12:12 +0000
-Message-ID: <597102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mvnd: fix darwin build
+Date: Thu, 03 Dec 2026 16:12:13 +0000
+Message-ID: <597102.patch.02bbbd308186@nixpkgs.nixlore.dev>
+In-Reply-To: <597102@nixpkgs.nixlore.dev>
+References: <597102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597102/commits/02bbbd308186e67f653df438bf12749f6f59233b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #587381.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 0e2795e8af84c2b27610ed4a4919ed8e02a925e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597102
-base-commit: c819d600fd966969a4e3d5d6541737cfdbd7831a
+ pkgs/by-name/mv/mvnd/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/mv/mvnd/package.nix b/pkgs/by-name/mv/mvnd/package.nix
+index 3f667a245341..20ef5025f325 100644
+--- a/pkgs/by-name/mv/mvnd/package.nix
++++ b/pkgs/by-name/mv/mvnd/package.nix
+@@ -39,6 +39,10 @@ maven.buildMavenPackage (finalAttrs: {
+     makeWrapper
+   ];
+ 
++  # native-image links against zlib, which graalvm propagates; it only reaches the linker as a host input
++  # (see `buildGraalvmNativeImage`)
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ graalvmPackages.graalvm-ce ];
++
+   mvnDepsParameters = finalAttrs.mvnParameters;
+   mvnParameters = lib.concatStringsSep " " (
+     [
