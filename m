@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] fx: add donationPage
-Date: Thu, 03 Dec 2026 17:49:47 +0000
-Message-ID: <597143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fx: add donationPage
+Date: Thu, 03 Dec 2026 17:49:48 +0000
+Message-ID: <597143.patch.9bfd8d7dc605@nixpkgs.nixlore.dev>
+In-Reply-To: <597143@nixpkgs.nixlore.dev>
+References: <597143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597143/commits/9bfd8d7dc605acf6e5e5e6711679614f6cd0a72c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597110.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 5675c3df6412d288fbe18a05044adf43eb8d7b34)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597143
-base-commit: 44a08430d84cf49c58964ab1f12d7b467639ade1
+ pkgs/by-name/fx/fx/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/fx/fx/package.nix b/pkgs/by-name/fx/fx/package.nix
+index d7f826eb8056..07e46be5fafe 100644
+--- a/pkgs/by-name/fx/fx/package.nix
++++ b/pkgs/by-name/fx/fx/package.nix
+@@ -43,6 +43,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     changelog = "https://github.com/antonmedv/fx/releases/tag/${finalAttrs.src.tag}";
+     description = "Terminal JSON viewer";
++    donationPage = "https://github.com/sponsors/antonmedv";
+     homepage = "https://github.com/antonmedv/fx";
+     license = lib.licenses.mit;
+     mainProgram = "fx";
