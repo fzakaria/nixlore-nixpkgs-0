@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.mypy-boto3-redshift-serverless: 1.44.14 -> 1.44.17
-Date: Thu, 03 Dec 2026 07:52:20 +0000
-Message-ID: <596949.patch.23a1eaa3dfff@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.mypy-boto3-sts: 1.44.7 -> 1.44.17
+Date: Thu, 03 Dec 2026 07:52:21 +0000
+Message-ID: <596949.patch.3478a568bce9@nixpkgs.nixlore.dev>
 In-Reply-To: <596949@nixpkgs.nixlore.dev>
 References: <596949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596949/commits/23a1eaa3dfff7524c8ac9ec3306401219261b81d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596949/commits/3478a568bce96a158944c453b2f135102e19740a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5415667d78d6..4f04302857f2 100644
+index 4f04302857f2..05c892935a18 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1098,8 +1098,8 @@ in
-       "sha256-Xv2IMNTewEKU+ORort8seIq9iaN1rGvoaRhWPEo34u0=";
+@@ -1326,8 +1326,8 @@ in
+       "sha256-WlOyKZoXsncOjsoSVckNkR1xeRf0Ff7NiYYTpyCbs6E=";
  
-   mypy-boto3-redshift-serverless =
--    buildMypyBoto3Package "redshift-serverless" "1.44.14"
--      "sha256-mrZE4dFqy16scGZ52m4OTJkSMTgmzVDdMeXA0FLNauU=";
-+    buildMypyBoto3Package "redshift-serverless" "1.44.17"
-+      "sha256-2J2Wr7etm4Dlu36AzCictxXfdsKaoEx/dKVpGAhTBFI=";
+   mypy-boto3-sts =
+-    buildMypyBoto3Package "sts" "1.44.7"
+-      "sha256-9QmqA/VYaY+O7Jxin5KMHOXsTddFlmiTK72qPrMHZaQ=";
++    buildMypyBoto3Package "sts" "1.44.17"
++      "sha256-Omk1nofDpFH01bxg0OF76+42wcnI3m+OdGuBXc69YtI=";
  
-   mypy-boto3-rekognition =
-     buildMypyBoto3Package "rekognition" "1.44.0"
+   mypy-boto3-support =
+     buildMypyBoto3Package "support" "1.44.6"
