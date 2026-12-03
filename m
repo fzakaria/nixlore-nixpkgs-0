@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] clang-uml: 0.6.3 -> 0.7.0
-Date: Thu, 03 Dec 2026 10:41:55 +0000
-Message-ID: <597020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clang-uml: 0.6.3 -> 0.7.0
+Date: Thu, 03 Dec 2026 10:41:56 +0000
+Message-ID: <597020.patch.b16b872bf5b0@nixpkgs.nixlore.dev>
+In-Reply-To: <597020@nixpkgs.nixlore.dev>
+References: <597020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597020/commits/b16b872bf5b0fcfa431a4218af12a24a61d70017
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597014.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 60801f700413696fb2edce2a95bbca180cbb14bb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597020
-base-commit: f2126c054fad36a13da3c1c7255fe756c5695b58
+ pkgs/by-name/cl/clang-uml/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clang-uml/package.nix b/pkgs/by-name/cl/clang-uml/package.nix
+index 746c96f003a5..7f86bcfa290f 100644
+--- a/pkgs/by-name/cl/clang-uml/package.nix
++++ b/pkgs/by-name/cl/clang-uml/package.nix
+@@ -17,13 +17,13 @@
+ }:
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "clang-uml";
+-  version = "0.6.3";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bkryza";
+     repo = "clang-uml";
+     rev = finalAttrs.version;
+-    hash = "sha256-t0z9VcPkdX9qKt/gA24G50+62Teh4eVF4etd4f6HzoQ=";
++    hash = "sha256-XZ3rk0YssNEc3S+xB0FWlctQqjEPimEIYsF8MOfUd68=";
+   };
+ 
+   patches = [
