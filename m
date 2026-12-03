@@ -1,28 +1,19 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Sighery" <Sighery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netboxPlugins.netbox-vcenter-server: init at 0.9.3
-Date: Thu, 03 Dec 2026 11:50:53 +0000
-Message-ID: <596159.rc4784233212@nixpkgs.nixlore.dev>
-In-Reply-To: <596159.rc4773594802@nixpkgs.nixlore.dev>
-References: <596159@nixpkgs.nixlore.dev> <596159.rc4773594802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age: 1.3.2 -> 1.4.0
+Date: Thu, 03 Dec 2026 16:55:37 +0000
+Message-ID: <596128.r6174400037@nixpkgs.nixlore.dev>
+In-Reply-To: <596128@nixpkgs.nixlore.dev>
+References: <596128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596159#discussion_r4784233212
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596128#pullrequestreview-6174400037
+X-GitHub-Login: Sighery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-vcenter-server/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-vcenter-server/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  python,
-> +}:
-> +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "netbox-vcenter-server";
-> +  version = "0.9.3";
-> +
-> +  pyproject = true;
+Approved.
 
-Yeah, I noticed that too (that plugins do build but don't work).
-The plugins I am submitting are 1:1 code that I have running (and ofc working) in a live instance of the most recent netbox. Maybe I could add that to the PR description.
+Filippo (Age creator) has [hastily written a bit more about the situation](https://words.filippo.io/nsa-advisory/) that prompted him to release this new version and deprecate all classical encryption support immediately. It is based on a [NSA advisory from a few days ago](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) recommending an "immediate transition to post-quantum cryptography". The NSA hasn't come out and explicitly said it, but Filippo's summary reading between the lines is that "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought". With that in mind, I think it's acceptable to merge and backport this, even if some packages break in the meanwhile, and some Age users in stable get caught by the breaking changes.
+
+Reviewed-by: Sighery <Sighery@users.noreply.github.com>
