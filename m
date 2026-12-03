@@ -1,15 +1,15 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grist-core: 1.7.22 -> 1.7.23
-Date: Thu, 03 Dec 2026 00:41:03 +0000
-Message-ID: <596563.c7363469961@nixpkgs.nixlore.dev>
-In-Reply-To: <596563@nixpkgs.nixlore.dev>
-References: <596563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 1.30.7 -> 1.31.0
+Date: Thu, 03 Dec 2026 01:05:05 +0000
+Message-ID: <596567.merged.1796259905@nixpkgs.nixlore.dev>
+In-Reply-To: <596567@nixpkgs.nixlore.dev>
+References: <596567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596563#issuecomment-7363469961
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596567
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok the test build failure is related to https://github.com/NixOS/nixpkgs/issues/596344. The nixos test passes on master when built against 89c1f99f043a
+Merged into master as 3f3b9f5b59debf8f3796a0f1cd7aa6cdf0bec88c.
