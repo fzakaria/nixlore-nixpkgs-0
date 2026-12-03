@@ -1,91 +1,66 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.nibe: 2.25.0 -> 2.26.0
-Date: Thu, 03 Dec 2026 01:25:17 +0000
-Message-ID: <596878.patch.b69094c801ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.plexwebsocket: 0.0.14 -> 0.1.0
+Date: Thu, 03 Dec 2026 01:25:18 +0000
+Message-ID: <596878.patch.0b08a981b1b7@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/b69094c801ea50e3a2f2799a256626e2cb3fc2c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/0b08a981b1b70206de7520c6dc5af59e4d9f3832
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yozik04/nibe/compare/2.25.0...2.26.0
+Diff: https://github.com/jjlawren/python-plexwebsocket/compare/v0.0.14...v0.1.0
 
-Changelog: https://github.com/yozik04/nibe/releases/tag/2.26.0
+Changelog: https://github.com/jjlawren/python-plexwebsocket/releases/tag/v0.1.0
 ---
- .../python-modules/nibe/default.nix           | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ .../python-modules/plexwebsocket/default.nix  | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nibe/default.nix b/pkgs/development/python-modules/nibe/default.nix
-index 464009883adb..72dee0598b46 100644
---- a/pkgs/development/python-modules/nibe/default.nix
-+++ b/pkgs/development/python-modules/nibe/default.nix
-@@ -1,42 +1,37 @@
- {
-   lib,
--  aresponses,
-   async-modbus,
--  async-timeout,
-   asyncclick,
+diff --git a/pkgs/development/python-modules/plexwebsocket/default.nix b/pkgs/development/python-modules/plexwebsocket/default.nix
+index 5bed5b7d3eb0..5610686524ef 100644
+--- a/pkgs/development/python-modules/plexwebsocket/default.nix
++++ b/pkgs/development/python-modules/plexwebsocket/default.nix
+@@ -3,24 +3,34 @@
+   aiohttp,
    buildPythonPackage,
-   construct,
--  exceptiongroup,
    fetchFromGitHub,
-   pandas,
-   pytest-asyncio,
-   pytestCheckHook,
-   python-slugify,
-   setuptools,
-+  syrupy,
-   tenacity,
-+  textual,
++  pytestCheckHook,
++  uv-build,
  }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "nibe";
--  version = "2.25.0";
-+  version = "2.26.0";
-   pyproject = true;
+ buildPythonPackage rec {
+   pname = "plexwebsocket";
+-  version = "0.0.14";
+-  format = "setuptools";
++  version = "0.1.0";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "yozik04";
-     repo = "nibe";
-     tag = finalAttrs.version;
--    hash = "sha256-KilNRw/pO0a/x75yCUic58wyf7AD2sFyax+jk+mdxQc=";
-+    hash = "sha256-wsGkpMSiC8sibmHPkg++YUEOnkObhEOeGkJgyaHyZ9M=";
+     owner = "jjlawren";
+     repo = "python-plexwebsocket";
+     tag = "v${version}";
+-    hash = "sha256-gT9RWpaR33ROs6ttjH2joNPi99Ng94Tp/R9eZY1eGZk=";
++    hash = "sha256-ni42nrJgGBRCKVxBOn0T85UNiube5kdNP3kQtjpHADE=";
    };
  
--  pythonRelaxDeps = [ "async-modbus" ];
--
-   build-system = [ setuptools ];
+-  propagatedBuildInputs = [ aiohttp ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'uv_build>=0.9,<0.14' uv_build
++  '';
  
-   dependencies = [
-     async-modbus
--    async-timeout
-     construct
--    exceptiongroup
-     tenacity
-   ];
+-  # Package does not include tests
+-  doCheck = false;
++  build-system = [ uv-build ];
++
++  dependencies = [ aiohttp ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
  
-@@ -45,13 +40,16 @@ buildPythonPackage (finalAttrs: {
-       pandas
-       python-slugify
-     ];
--    cli = [ asyncclick ];
-+    cli = [
-+      asyncclick
-+      textual
-+    ];
-   };
- 
-   nativeCheckInputs = [
--    aresponses
-     pytest-asyncio
-     pytestCheckHook
-+    syrupy
-   ]
-   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+   pythonImportsCheck = [ "plexwebsocket" ];
  
