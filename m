@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildstream: 2.8.1 -> 2.8.2
-Date: Thu, 03 Dec 2026 01:36:07 +0000
-Message-ID: <596883.patch.67f1cc0e0c50@nixpkgs.nixlore.dev>
-In-Reply-To: <596883@nixpkgs.nixlore.dev>
-References: <596883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyoverkiz: 2.3.2 -> 2.3.3
+Date: Thu, 03 Dec 2026 01:39:08 +0000
+Message-ID: <596880.c7364582632@nixpkgs.nixlore.dev>
+In-Reply-To: <596880@nixpkgs.nixlore.dev>
+References: <596880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596883/commits/67f1cc0e0c5060b56307c2bf0a4d948164bc7918
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596880#issuecomment-7364582632
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4796b513d50205b50ba40e729af98859013b71b0)
----
- pkgs/by-name/bu/buildstream/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
-index a2d31205ff48..124e7abb273b 100644
---- a/pkgs/by-name/bu/buildstream/package.nix
-+++ b/pkgs/by-name/bu/buildstream/package.nix
-@@ -23,14 +23,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "buildstream";
--  version = "2.8.1";
-+  version = "2.8.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "buildstream";
-     tag = finalAttrs.version;
--    hash = "sha256-i46AdbGk/xGZeyh6bxQd1J3L3EH/oIcjX9cJSDscfH0=";
-+    hash = "sha256-gnT2n0IQDB/HEE4ZkPZxedJDhkon7oQebat7BH5vrro=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596880`
+Commit: `516697fde72e6ddbe353c620b675e588dd8c95c9`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.pyoverkiz
+- python313Packages.pyoverkiz
+- tests.home-assistant-components.overkiz
