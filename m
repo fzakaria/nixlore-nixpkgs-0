@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] am2rlauncher: build with .NET 10
-Date: Thu, 03 Dec 2026 23:29:21 +0000
-Message-ID: <593743.merged.1796340561@nixpkgs.nixlore.dev>
-In-Reply-To: <593743@nixpkgs.nixlore.dev>
-References: <593743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ms-vscode.cpptools: fix dependencies for version 1.33.8+
+Date: Thu, 03 Dec 2026 23:30:11 +0000
+Message-ID: <593771.c7395634893@nixpkgs.nixlore.dev>
+In-Reply-To: <593771@nixpkgs.nixlore.dev>
+References: <593771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593743
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593771#issuecomment-7395634893
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b45304d958f4f60af9e8fdfbb3abbaa93c131733.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593771`
+Commit: `2c7df9a1d56a6a652d26018057f6dee481ecaeaf`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vscode-extensions.ms-vscode.cpptools
