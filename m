@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] function-runner: 9.2.3 -> 9.2.4
-Date: Thu, 03 Dec 2026 22:26:40 +0000
-Message-ID: <597237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] function-runner: 9.2.3 -> 9.2.4
+Date: Thu, 03 Dec 2026 22:26:41 +0000
+Message-ID: <597237.patch.b1179bbe8028@nixpkgs.nixlore.dev>
+In-Reply-To: <597237@nixpkgs.nixlore.dev>
+References: <597237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597237/commits/b1179bbe8028f0d5635a4ef17068ca05042f310c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597135.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4ad92793733b6f80e837a475f3be5b83c04e8051)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597237
-base-commit: eadf230d85367db8090232146a028ddc35ffa766
+ pkgs/by-name/fu/function-runner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fu/function-runner/package.nix b/pkgs/by-name/fu/function-runner/package.nix
+index e8f091974d77..f148e42bfe43 100644
+--- a/pkgs/by-name/fu/function-runner/package.nix
++++ b/pkgs/by-name/fu/function-runner/package.nix
+@@ -11,7 +11,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "function-runner";
+-  version = "9.2.3";
++  version = "9.2.4";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "Shopify";
+     repo = "function-runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3oXz9o9riY8P0dAdBMJzRE7FEP3janrfBLLff1J9Lu0=";
++    hash = "sha256-5Xr1JPF4XhoE4SWgQj42UB+I+tagc1/xS1LFTbup7GU=";
+   };
+ 
+-  cargoHash = "sha256-31X0+7RJcpw4O8SZISQpzN/r7OOcrR8XOYlSSQwvxsU=";
++  cargoHash = "sha256-XAPd6tMrd3bBC80rprABxPMol8GJ01OignJq8keBa3E=";
+ 
+   nativeBuildInputs = [
+     pkg-config
