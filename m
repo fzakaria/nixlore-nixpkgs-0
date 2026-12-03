@@ -1,40 +1,49 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rootlesskit: 2.3.6 -> 3.4.0
-Date: Thu, 03 Dec 2026 08:54:47 +0000
-Message-ID: <596997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rootlesskit: 2.3.6 -> 3.4.0
+Date: Thu, 03 Dec 2026 08:54:48 +0000
+Message-ID: <596997.patch.56283c4a155a@nixpkgs.nixlore.dev>
+In-Reply-To: <596997@nixpkgs.nixlore.dev>
+References: <596997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596997/commits/56283c4a155ac4f6a59139ac3c1bbe9d3f8202c0
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __rootlesskit__ from 2.3.6 to 3.4.0.
-
-- Skip `TestSourceIPTransparentBackend/iptables` in `checkFlags` (requires `iptables` and mangle table, unavailable in the sandbox).
-Built locally with `nix-build -A rootlesskit`, verified `./result/bin/rootlesskit --version`, and ran `nix-build -A rootlesskit.tests`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+Diff: https://github.com/rootless-containers/rootlesskit/compare/v2.3.6...v3.4.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596997
-base-commit: 5738f9276b251462792377706d5deba4b72ab97d
+ pkgs/by-name/ro/rootlesskit/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ro/rootlesskit/package.nix b/pkgs/by-name/ro/rootlesskit/package.nix
+index 83a4f3d20d4f..46c36ecba851 100644
+--- a/pkgs/by-name/ro/rootlesskit/package.nix
++++ b/pkgs/by-name/ro/rootlesskit/package.nix
+@@ -8,7 +8,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "rootlesskit";
+-  version = "2.3.6";
++  version = "3.4.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,10 +16,14 @@ buildGoModule (finalAttrs: {
+     owner = "rootless-containers";
+     repo = "rootlesskit";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Y4ZuHddLisLjiftqprDdORDwM9/lSyrinWsMYtUzmco=";
++    hash = "sha256-YOVUj5XuZrkNnCub223bafa873sXrz7wfHvgBOUMvJ8=";
+   };
+ 
+-  vendorHash = "sha256-sEKneHvQjVBido+Z5k1XjW7qWuqGOZQQX9BMX4DGb6M=";
++  vendorHash = "sha256-IY9dj0juFfTXmi+01RY3G+WXi5cO/idcdvSUmWAJ/kY=";
++
++  checkFlags = [
++    "-skip=TestSourceIPTransparentBackend/iptables"
++  ];
+ 
+   passthru = {
+     updateScript = nix-update-script { };
