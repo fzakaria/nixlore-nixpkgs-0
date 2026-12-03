@@ -1,17 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age: 1.3.2 -> 1.4.0
-Date: Thu, 03 Dec 2026 06:18:24 +0000
-Message-ID: <596128.c7369687924@nixpkgs.nixlore.dev>
-In-Reply-To: <596128@nixpkgs.nixlore.dev>
-References: <596128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luanti: 5.18.0 -> 5.18.1
+Date: Thu, 03 Dec 2026 08:05:07 +0000
+Message-ID: <596186.c7371801834@nixpkgs.nixlore.dev>
+In-Reply-To: <596186@nixpkgs.nixlore.dev>
+References: <596186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596128#issuecomment-7369687924
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596186#issuecomment-7371801834
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/str4d/age-plugin-yubikey/releases/tag/v0.6.0
-
-PR from the bot: https://github.com/NixOS/nixpkgs/pull/596923
+Successfully created backport PR for `release-26.05`:
+- #596956
