@@ -1,64 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.solarlog-cli: 0.7.1 -> 0.7.3
-Date: Thu, 03 Dec 2026 01:25:58 +0000
-Message-ID: <596878.patch.6951eb812df5@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.spinev-ble: 0.5.0 -> 0.7.0
+Date: Thu, 03 Dec 2026 01:25:59 +0000
+Message-ID: <596878.patch.3ce9344aab20@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/6951eb812df50c3e2418f414f54b734aa6f77af8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/3ce9344aab20b65750ad54e81b05b02a635f49da
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dontinelli/solarlog_cli/compare/v0.7.1...v0.7.3
+Diff: https://github.com/Dr-Blank/spinev-ble/compare/v0.5.0...v0.7.0
 
-Changelog: https://github.com/dontinelli/solarlog_cli/releases/tag/v0.7.3
+Changelog: https://github.com/Dr-Blank/spinev-ble/releases/tag/v0.7.0
 ---
- .../python-modules/solarlog-cli/default.nix          | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/spinev-ble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/solarlog-cli/default.nix b/pkgs/development/python-modules/solarlog-cli/default.nix
-index eba6fffac044..15fe75508d20 100644
---- a/pkgs/development/python-modules/solarlog-cli/default.nix
-+++ b/pkgs/development/python-modules/solarlog-cli/default.nix
-@@ -7,15 +7,15 @@
-   aiohttp,
-   bcrypt,
-   mashumaro,
--  aioresponses,
--  pytest-aio,
-+  aiointercept,
-+  pytest-asyncio,
-   pytestCheckHook,
-   syrupy,
- }:
+diff --git a/pkgs/development/python-modules/spinev-ble/default.nix b/pkgs/development/python-modules/spinev-ble/default.nix
+index 8b904d06e884..f88e425e1a7a 100644
+--- a/pkgs/development/python-modules/spinev-ble/default.nix
++++ b/pkgs/development/python-modules/spinev-ble/default.nix
+@@ -12,7 +12,7 @@
  
- buildPythonPackage rec {
-   pname = "solarlog-cli";
--  version = "0.7.1";
-+  version = "0.7.3";
+ buildPythonPackage (finalAttrs: {
+   pname = "spinev-ble";
+-  version = "0.5.0";
++  version = "0.7.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "dontinelli";
-     repo = "solarlog_cli";
-     tag = "v${version}";
--    hash = "sha256-sZ3H2x4QkDMjxo50HHEktfdjOwwGqdPr8tiUq6AafS4=";
-+    hash = "sha256-8dL1+Rxh1H5qhgveQqXDO4WErBfsqM9Ho2lvUyk/1ec=";
+   disabled = pythonOlder "3.11";
+@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "Dr-Blank";
+     repo = "spinev-ble";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xQtSoFN5jktW5M+ZIwdRQCcHe4ocLH4YiSogviz4v1E=";
++    hash = "sha256-qHvM82AXY0zqZ53fbb2ZITeoqmhs3z8+D2jHDPGyg+w=";
    };
  
    build-system = [ hatchling ];
-@@ -38,8 +38,8 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "solarlog_cli" ];
- 
-   nativeCheckInputs = [
--    aioresponses
--    pytest-aio
-+    aiointercept
-+    pytest-asyncio
-     pytestCheckHook
-     syrupy
-   ];
