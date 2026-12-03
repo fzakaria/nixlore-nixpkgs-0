@@ -1,51 +1,78 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] velero: 1.18.4 -> 1.19.0
-Date: Thu, 03 Dec 2026 23:29:13 +0000
-Message-ID: <597257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] velero: 1.18.4 -> 1.19.0
+Date: Thu, 03 Dec 2026 23:29:14 +0000
+Message-ID: <597257.patch.11c8ebea1706@nixpkgs.nixlore.dev>
+In-Reply-To: <597257@nixpkgs.nixlore.dev>
+References: <597257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597257/commits/11c8ebea1706a64e0024c4b6fcb228d8b1010e2c
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog https://github.com/velero-io/velero/releases/tag/v1.19.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.2-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597257
-base-commit: d09cef5cd1b4972f32a401f74f018f46d97f576e
+ doc/release-notes/rl-2705.section.md |  4 ++++
+ pkgs/by-name/ve/velero/package.nix   | 15 +++++++--------
+ 2 files changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index b410880e104b..a67bea668ce1 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -21,6 +21,10 @@
+ 
+ - `secretive` has been updated from 3.0.4 to 4.0.0, which requires macOS 15 or later. See the [upstream release notes](https://github.com/maxgoedjen/secretive/releases/tag/v4.0.0).
+ 
++- The `velero` 1.19.0 server skips existing Restic backups during sync and can no longer restore them.
++  If a `BackupStorageLocation` or `VolumeSnapshotLocation` uses `spec.config.credentialsFile`, switch to a Kubernetes Secret referenced by `spec.credential`.
++  See the [upstream release notes](https://github.com/velero-io/velero/releases/tag/v1.19.0#breaking-changes).
++
+ - `nitrotpm-tools` has been updated from 1.1.2 to 2.0.0, which contains several breaking changes:
+   - `nitro-tpm-attest` now needs the kernel resource manager `/dev/tpmrm0`, and `TPM_RESOURCE_MANAGER_DEVICE` sets its path.
+   - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
+diff --git a/pkgs/by-name/ve/velero/package.nix b/pkgs/by-name/ve/velero/package.nix
+index 231bfde7923d..572db2581559 100644
+--- a/pkgs/by-name/ve/velero/package.nix
++++ b/pkgs/by-name/ve/velero/package.nix
+@@ -10,31 +10,30 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "velero";
+-  version = "1.18.4";
++  version = "1.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "velero-io";
+     repo = "velero";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ftFq6F6lHzHDHRFr5Z2t08rL8t8JhrgfedpE8GiYViY=";
++    hash = "sha256-K0maG1STL61ceVRGKTgpDOYNe2s8Ct2dWTk1CobZooo=";
+   };
+ 
+   ldflags = [
+     "-s"
+-    "-X github.com/vmware-tanzu/velero/pkg/buildinfo.Version=v${finalAttrs.version}"
+-    "-X github.com/vmware-tanzu/velero/pkg/buildinfo.ImageRegistry=velero"
+-    "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitTreeState=clean"
+-    "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=none"
++    "-X github.com/velero-io/velero/pkg/buildinfo.Version=v${finalAttrs.version}"
++    "-X github.com/velero-io/velero/pkg/buildinfo.ImageRegistry=velero"
++    "-X github.com/velero-io/velero/pkg/buildinfo.GitTreeState=clean"
++    "-X github.com/velero-io/velero/pkg/buildinfo.GitSHA=none"
+   ];
+ 
+-  vendorHash = "sha256-mi/aiYUzyPpJIaN3XSlN+24fcpF1Lb2gtc7QBV4tyjY=";
++  vendorHash = "sha256-FhHYRbsOc4icID/JDXliVK+Df3dpdClA0YfcrGZK7oE=";
+ 
+   # test/e2e and test/perf need a cluster. pkg/controller needs envtest.
+   excludedPackages = [
+     "issue-template-gen"
+     "release-tools"
+     "v1"
+-    "velero-restic-restore-helper"
+     "test/e2e"
+     "test/perf"
+     "pkg/controller"
