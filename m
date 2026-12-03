@@ -1,44 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cashu-cdk: 0.18.3 -> 0.18.4
-Date: Thu, 03 Dec 2026 20:57:05 +0000
-Message-ID: <597207.patch.5294348f5ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <597207@nixpkgs.nixlore.dev>
-References: <597207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] methane: 2.1.0 -> 3.0.3, adopt
+Date: Thu, 03 Dec 2026 20:59:21 +0000
+Message-ID: <597208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597207/commits/5294348f5ad48091a90ad7e254cb1adb205781b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597208
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cashu-cdk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/methane/2026-12-02.log
 
-diff --git a/pkgs/by-name/ca/cashu-cdk/package.nix b/pkgs/by-name/ca/cashu-cdk/package.nix
-index af89e8ea89f6..183d1e58ee2d 100644
---- a/pkgs/by-name/ca/cashu-cdk/package.nix
-+++ b/pkgs/by-name/ca/cashu-cdk/package.nix
-@@ -16,7 +16,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cashu-cdk";
--  version = "0.18.3";
-+  version = "0.18.4";
- 
-   __structuredAttrs = true;
- 
-@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "cashubtc";
-     repo = "cdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TzMKmLZtuSnjL+tw/nEPMAIxIl3iGJT62fa0w9eG6Cw=";
-+    hash = "sha256-Wh68ptBdgUD9Lyxq0wPQtJDlU1kWv2z207U/P8n2BIo=";
-   };
- 
--  cargoHash = "sha256-IkGOISP+/d3KMbZJJGmjn95yF8kHU5r+I3kNX0T1ppE=";
-+  cargoHash = "sha256-eqPKG3TRy1o/fhHA61m8fZUFLjqmWYsCFJu7gWrZGCw=";
- 
-   cargoBuildFlags = [
-     "--package=cdk-cli"
+Release: https://github.com/rombust/methane/releases/tag/v3.0.3
+Diff: https://github.com/rombust/Methane/compare/v2.1.0...v3.0.3
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597208
+base-commit: 8210785490d3bb1129573528de07694a3b0e0b07
