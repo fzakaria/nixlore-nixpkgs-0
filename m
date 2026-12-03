@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyschlage: 2026.9.0 -> 2026.11.2
-Date: Thu, 03 Dec 2026 08:55:42 +0000
-Message-ID: <596986.c7372934807@nixpkgs.nixlore.dev>
-In-Reply-To: <596986@nixpkgs.nixlore.dev>
-References: <596986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvesync: 3.5.1 -> 3.6.0
+Date: Thu, 03 Dec 2026 08:55:45 +0000
+Message-ID: <596988.c7372935926@nixpkgs.nixlore.dev>
+In-Reply-To: <596988@nixpkgs.nixlore.dev>
+References: <596988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596986#issuecomment-7372934807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596988#issuecomment-7372935926
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,41 +16,41 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 596986`
-Commit: `d8669072d957877793252ed244e0f1ef4d740689`
+Command: `nixpkgs-review pr 596988`
+Commit: `8a6221facbd3116ab8aa1c353d22005713320cee`
 
 ---
 ### `x86_64-linux`
 
   ❌ 1 package failed to build:
 
-- tests.home-assistant-components.schlage
+- tests.home-assistant-components.vesync
 
   ✅ 2 packages built:
 
-- python314Packages.pyschlage
-- python313Packages.pyschlage
+- python313Packages.pyvesync
+- python314Packages.pyvesync
 
 ---
 
-tests.home-assistant-components.schlage
-<pre>E         Use -v to get more diff
-
-got_translation_states = {&#x27;component.schlage.entity.select.auto_lock_time.state.0&#x27;, &#x27;component.schlage.entity.select.auto_lock_time.state.120&#x27;,...ponent.schlage.entity.select.auto_lock_time.state.30&#x27;, &#x27;component.schlage.entity.select.auto_lock_time.state.300&#x27;, ...}
-hass       = &lt;HomeAssistant RUNNING&gt;
-prefix     = &#x27;component.schlage.entity.select.auto_lock_time.state.&#x27;
-translations = {&#x27;component.schlage.entity.binary_sensor.keypad_disabled.name&#x27;: &#x27;Keypad disabled&#x27;, &#x27;component.schlage.entity.select.au...lect.auto_lock_time.state.0&#x27;: &#x27;Disabled&#x27;, &#x27;component.schlage.entity.select.auto_lock_time.state.120&#x27;: &#x27;2 minutes&#x27;, ...}
-want_translation_states = {&#x27;component.schlage.entity.select.auto_lock_time.state.0&#x27;, &#x27;component.schlage.entity.select.auto_lock_time.state.120&#x27;,...ponent.schlage.entity.select.auto_lock_time.state.240&#x27;, &#x27;component.schlage.entity.select.auto_lock_time.state.30&#x27;, ...}
-
-tests/components/schlage/test_select.py:64: AssertionError
+tests.home-assistant-components.vesync
+<pre>2026-12-03 08:55:13.016 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1798 Registered new number.vesync entity: number.humidifier_600s_mist_level
+2026-12-03 08:55:13.016 INFO     MainThread homeassistant.setup:setup.py:389 Setting up select
+2026-12-03 08:55:13.018 INFO     MainThread homeassistant.components.select:entity_platform.py:491 Setting up vesync.select
+2026-12-03 08:55:13.018 INFO     MainThread homeassistant.setup:setup.py:389 Setting up sensor
+2026-12-03 08:55:13.018 INFO     MainThread homeassistant.components.sensor:entity_platform.py:491 Setting up vesync.sensor
+2026-12-03 08:55:13.020 INFO     MainThread homeassistant.setup:setup.py:389 Setting up switch
+2026-12-03 08:55:13.021 INFO     MainThread homeassistant.components.switch:entity_platform.py:491 Setting up vesync.switch
+2026-12-03 08:55:13.021 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1798 Registered new switch.vesync entity: switch.humidifier_600s_display
+2026-12-03 08:55:13.021 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1798 Registered new switch.vesync entity: switch.humidifier_600s_auto_off
+2026-12-03 08:55:13.022 INFO     MainThread homeassistant.setup:setup.py:389 Setting up update
+2026-12-03 08:55:13.023 INFO     MainThread homeassistant.components.update:entity_platform.py:491 Setting up vesync.update
+2026-12-03 08:55:13.023 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1798 Registered new update.vesync entity: update.humidifier_600s_firmware
+2026-12-03 08:55:13.024 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1798 Registered new sensor.vesync entity: sensor.humidifier_600s_humidity
 --------------------------- snapshot report summary ----------------------------
-1 snapshot failed. 11 snapshots passed. 1 snapshot unused.
+1 snapshot failed. 332 snapshots passed. 1 snapshot unused.
 
 Re-run pytest with --snapshot-update to delete unused snapshots.
 =========================== short test summary info ============================
-FAILED tests/components/schlage/test_lock.py::test_get_codes_service_temporary_schedule - ValueError: TemporarySchedule requires naive lock-local datetimes (tzinfo=N...
-FAILED tests/components/schlage/test_lock.py::test_add_code_service_temporary_pin - ValueError: TemporarySchedule requires naive lock-local datetimes (tzinfo=N...
-FAILED tests/components/schlage/test_lock.py::test_add_code_service_temporary_pin_non_utc_timezone - ValueError: TemporarySchedule requires naive lock-local datetimes (tzinfo=N...
-FAILED tests/components/schlage/test_select.py::test_select_attributes - AssertionError: assert [+ received] == [- snapshot]
-FAILED tests/components/schlage/test_select.py::test_auto_lock_time_translations - AssertionError: assert {&#x27;component.s...tate.30&#x27;, ...} == {&#x27;component.s...at...
-========================= 5 failed, 61 passed in 4.73s =========================</pre>
+FAILED tests/components/vesync/test_humidifier.py::test_humidifier_state[Humidifier 600S] - AssertionError: assert [+ received] == [- snapshot]
+======================== 1 failed, 204 passed in 10.62s ========================</pre>
