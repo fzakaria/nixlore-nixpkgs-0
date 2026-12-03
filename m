@@ -1,66 +1,30 @@
-From: "Clara Engler" <cve@cve.cx>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halloy: Support for PQ TLS
-Date: Thu, 03 Dec 2026 10:02:53 +0000
-Message-ID: <597009.patch.7f852658696c@nixpkgs.nixlore.dev>
-In-Reply-To: <597009@nixpkgs.nixlore.dev>
-References: <597009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 161.0-1 -> 161.0.1-1
+Date: Thu, 03 Dec 2026 10:08:24 +0000
+Message-ID: <596999.c7374792465@nixpkgs.nixlore.dev>
+In-Reply-To: <596999@nixpkgs.nixlore.dev>
+References: <596999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597009/commits/7f852658696cc7d75100491607e8f5738373c907
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596999#issuecomment-7374792465
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit backports squidowl/halloy!2623 to the 2026.10 release,
-adding support for X25519MLKEM768 group offered by aws-lc.
+@mBornand wants to merge this PR.
 
-Given the recent advisory, I think it is preferable to get this patch
-it, as Halloy is currently unable to utilize PQ TLS.
----
- pkgs/by-name/ha/halloy/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: mBornand is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
-index dbea6f7c9543..ca7ba72d82d0 100644
---- a/pkgs/by-name/ha/halloy/package.nix
-+++ b/pkgs/by-name/ha/halloy/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   copyDesktopItems,
-   makeDesktopItem,
-   libxkbcommon,
-@@ -19,6 +20,7 @@
-   libxcb,
-   alsa-lib,
-   zstd,
-+  aws-lc,
- 
-   # Halloy comes with native support for a Tor proxy using Arti
-   # https://halloy.chat/configuration/proxy#tor
-@@ -36,7 +38,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-DgyS7uoLxXoH7NkcEohW9xbuWnm6VBbjIODBW3IGSUA=";
-   };
- 
--  cargoHash = "sha256-S/6JHaAbT6aylj9qx40YEiMpN7Am8RFy2EpoYkbaWl4=";
-+  cargoHash = "sha256-5MOITLClNJZv1q9LyjBoljWTebc8EYEbLjEGdvcPSe4=";
-+  cargoPatches = [
-+    (fetchpatch {
-+      url = "https://github.com/cvengler/halloy/commit/5a09e58f0dfe86eeb89e4d08ab18dd0c0b15b073.patch";
-+      hash = "sha256-dRkesvz3dxS5ePJbFU9ihT3Q66N0BeNf5Vy97GytJ2M=";
-+    })
-+  ];
- 
-   buildFeatures = lib.optional withTor "tor";
- 
-@@ -49,6 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     openssl
-     sqlite
-+    aws-lc
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     alsa-lib
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
