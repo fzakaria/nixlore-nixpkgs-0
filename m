@@ -1,32 +1,30 @@
 From: "nemonical" <admin@nemonical.art>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hyphanet: 1506 -> 1507
-Date: Thu, 03 Dec 2026 23:10:12 +0000
-Message-ID: <597251.patch.605321955e9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hyphanet: fix #570114
+Date: Thu, 03 Dec 2026 23:10:13 +0000
+Message-ID: <597251.patch.419f89c222f9@nixpkgs.nixlore.dev>
 In-Reply-To: <597251@nixpkgs.nixlore.dev>
 References: <597251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597251/commits/605321955e9b0006e26d51236d6e9d8d8e15eaee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597251/commits/419f89c222f9f2163ae68501e2b91986bf9ead9a
 X-GitHub-Login: nemonical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just bump the version of hyphanet to the latest available build
 ---
- pkgs/by-name/hy/hyphanet/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/hyphanet.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/hy/hyphanet/package.nix b/pkgs/by-name/hy/hyphanet/package.nix
-index 4e05bb32cd3e..6c281ee8bc9c 100644
---- a/pkgs/by-name/hy/hyphanet/package.nix
-+++ b/pkgs/by-name/hy/hyphanet/package.nix
-@@ -14,7 +14,7 @@
- }:
+diff --git a/nixos/modules/services/networking/hyphanet.nix b/nixos/modules/services/networking/hyphanet.nix
+index 5ba93439c1a1..90441d8abe00 100644
+--- a/nixos/modules/services/networking/hyphanet.nix
++++ b/nixos/modules/services/networking/hyphanet.nix
+@@ -47,6 +47,7 @@ in
+       description = "Hyphanet daemon user";
+       home = varDir;
+       createHome = true;
++      isSystemUser = true;
+     };
  
- let
--  version = "1506";
-+  version = "1507";
-   gradle = gradle_8;
-   jdk = jdk_headless;
- 
+     users.groups.${userName} = { };
