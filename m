@@ -1,38 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.alibabacloud-vpc20160428: 7.4.0 -> 7.4.2
-Date: Thu, 03 Dec 2026 08:54:28 +0000
-Message-ID: <596996.patch.9b17f1856c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <596996@nixpkgs.nixlore.dev>
-References: <596996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rootlesskit: 2.3.6 -> 3.4.0
+Date: Thu, 03 Dec 2026 08:54:47 +0000
+Message-ID: <596997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596996/commits/9b17f1856c0b094d3324e73601445775a3bda1e7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596997
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/alibabacloud-vpc20160428/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update __rootlesskit__ from 2.3.6 to 3.4.0.
 
-diff --git a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-index f752f28401f4..8e2213730ea2 100644
---- a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-vpc20160428";
--  version = "7.4.0";
-+  version = "7.4.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "alibabacloud_vpc20160428";
-     inherit (finalAttrs) version;
--    hash = "sha256-kJNGrBeK4IshqocBxL3upoyLpJzNW2uORgnd9WoBse0=";
-+    hash = "sha256-Iq+WSNQS2XgOEZ+a8ReZGq7Hlx+QXt3JB4UabKXuiBA=";
-   };
- 
-   build-system = [ setuptools ];
+- Skip `TestSourceIPTransparentBackend/iptables` in `checkFlags` (requires `iptables` and mangle table, unavailable in the sandbox).
+Built locally with `nix-build -A rootlesskit`, verified `./result/bin/rootlesskit --version`, and ran `nix-build -A rootlesskit.tests`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596997
+base-commit: 5738f9276b251462792377706d5deba4b72ab97d
