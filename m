@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 161.0-1 -> 161.0.1-1
-Date: Thu, 03 Dec 2026 10:15:06 +0000
-Message-ID: <596999.merged.1796292906@nixpkgs.nixlore.dev>
-In-Reply-To: <596999@nixpkgs.nixlore.dev>
-References: <596999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {openonload,tcpdirect}: 9.0 -> 9.2
+Date: Thu, 03 Dec 2026 10:15:43 +0000
+Message-ID: <597010.c7374975216@nixpkgs.nixlore.dev>
+In-Reply-To: <597010@nixpkgs.nixlore.dev>
+References: <597010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596999
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597010#issuecomment-7374975216
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8f4c5c6c2eb0a014c26633f507cb9fcbec65ecb.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597010`
+Commit: `0867b59201c935be48d804664be66b70804873d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openonload
+- tcpdirect
