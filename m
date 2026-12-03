@@ -1,41 +1,60 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.python-izone: 1.3.12 -> 2.1.2
-Date: Thu, 03 Dec 2026 01:25:45 +0000
-Message-ID: <596878.patch.c22d32227330@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.python-overseerr: 0.9.0 -> 0.10.1
+Date: Thu, 03 Dec 2026 01:25:46 +0000
+Message-ID: <596878.patch.ae71e0e94afa@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/c22d32227330e43cc795a5849cb69335ba0b2b3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/ae71e0e94afa477ac5b8b95d818bf0dd283f5e0d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Swamp-Ig/pizone/compare/v1.3.12...v2.1.2
----
- pkgs/development/python-modules/python-izone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/joostlek/python-overseerr/compare/v0.9.0...v0.10.1
 
-diff --git a/pkgs/development/python-modules/python-izone/default.nix b/pkgs/development/python-modules/python-izone/default.nix
-index 5b7dca352287..b2a45783d9e3 100644
---- a/pkgs/development/python-modules/python-izone/default.nix
-+++ b/pkgs/development/python-modules/python-izone/default.nix
-@@ -14,7 +14,7 @@
+Changelog: https://github.com/joostlek/python-overseerr/releases/tag/v0.10.1
+---
+ .../python-modules/python-overseerr/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-overseerr/default.nix b/pkgs/development/python-modules/python-overseerr/default.nix
+index 8e602deb7f53..82342c4b4ba3 100644
+--- a/pkgs/development/python-modules/python-overseerr/default.nix
++++ b/pkgs/development/python-modules/python-overseerr/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   aiohttp,
+-  aioresponses,
++  aiointercept,
+   buildPythonPackage,
+   fetchFromGitHub,
+   mashumaro,
+@@ -17,14 +17,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-izone";
--  version = "1.3.12";
-+  version = "2.1.2";
+   pname = "python-overseerr";
+-  version = "0.9.0";
++  version = "0.10.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.14";
-@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Swamp-Ig";
-     repo = "pizone";
+   src = fetchFromGitHub {
+     owner = "joostlek";
+     repo = "python-overseerr";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-G4Hx3gXIaASZ6SKC+q3Gowc/JKOmTVC0ACUy+DrZegg=";
-+    hash = "sha256-9ZixVzeXEC6V3XrXRgvan40BWfoZGpC2X+4O98ZsD/U=";
+-    hash = "sha256-9sJWglF1EqwXG0Cj1hOtNE2dYTmxIZoVWHYT5I4RQu0=";
++    hash = "sha256-d2qAz6+ObFBnUOZKLNd+J6iGaedJ+Blf/pEQT7hiM7E=";
    };
  
-   build-system = [
+   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = [
+-    aioresponses
++    aiointercept
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
