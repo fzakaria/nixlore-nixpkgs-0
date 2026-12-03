@@ -1,21 +1,21 @@
-From: "GIP2000" <GIP2000@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluebubbles: 2.1.1 -> 2.1.6
-Date: Tue, 01 Dec 2026 16:21:55 +0000
-Message-ID: <590129.c7317481898@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 12:54:01 +0000
+Message-ID: <590129.r6170197231@nixpkgs.nixlore.dev>
 In-Reply-To: <590129@nixpkgs.nixlore.dev>
 References: <590129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590129#issuecomment-7317481898
-X-GitHub-Login: GIP2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590129#pullrequestreview-6170197231
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zacharyweiss 
+Approved.
 
-is there someone I should @ to get this merged. Or should I just let this sit until a maintainer has enough time. 
+working for me
 
-haven't commited to a package before where the maintainer of the package wasn't also a nixpkgs maintainer before. 
+@GIP2000 since it's been two weeks, you can try asking in the nixpkgs-review-requests matrix channel
 
-just wanted to know what the polite protocol is / balance between awareness and too much noise. Just would prefer not to have to patch this into my config anymore.
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
