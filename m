@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ipu7: update to support "media: i2c: cvs"
-Date: Tue, 01 Dec 2026 23:21:03 +0000
-Message-ID: <579785.rc4762446460@nixpkgs.nixlore.dev>
-In-Reply-To: <579785.patch.4a2d32d301b0@nixpkgs.nixlore.dev>
-References: <579785@nixpkgs.nixlore.dev> <579785.patch.4a2d32d301b0@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 09:30:24 +0000
+Message-ID: <579785.rc4782556715@nixpkgs.nixlore.dev>
+In-Reply-To: <579785.rc4762446460@nixpkgs.nixlore.dev>
+References: <579785@nixpkgs.nixlore.dev> <579785.rc4762446460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579785#discussion_r4762446460
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579785#discussion_r4782556715
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,9 @@ Content-Transfer-Encoding: 8bit
 >      platforms = [ "x86_64-linux" ];
 > +    broken = lib.versionOlder stdenv.cc.libc.version "2.43";
 
-Do we have an older one? 😅
+I was using an overlay on top of 26.05 at that time:
+```
+nix-repl> pkgs.stdenv.cc.libc.version
+"2.42"
+```
+Let me remove this line.
