@@ -1,15 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gotenberg: 9.11.0 -> 9.11.1
-Date: Thu, 03 Dec 2026 07:57:31 +0000
-Message-ID: <596877.merged.1796284651@nixpkgs.nixlore.dev>
-In-Reply-To: <596877@nixpkgs.nixlore.dev>
-References: <596877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.1.2.20261201 -> 1.1.2.20261203
+Date: Thu, 03 Dec 2026 07:59:30 +0000
+Message-ID: <596943.c7371681712@nixpkgs.nixlore.dev>
+In-Reply-To: <596943@nixpkgs.nixlore.dev>
+References: <596943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596877
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596943#issuecomment-7371681712
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 133696defabb4c3a785d489f7ea5e19d167c866b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596943`
+Commit: `7b22328917266fa5f15f10272f5f11410fda97e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- python313Packages.publicsuffixlist
+- python314Packages.publicsuffixlist
+- trustymail
+- python314Packages.checkdmarc
+- python313Packages.checkdmarc
+- parsedmarc
+- python313Packages.parsedmarc
+- shelfmark
+- python314Packages.parsedmarc
+- pretalx
