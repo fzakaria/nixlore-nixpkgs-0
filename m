@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] intel-media-driver: allow disabling unfree code, fix license
-Date: Thu, 03 Dec 2026 12:17:59 +0000
-Message-ID: <596800.merged.1796300279@nixpkgs.nixlore.dev>
-In-Reply-To: <596800@nixpkgs.nixlore.dev>
-References: <596800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] isabelle: 2025-2 -> 2026
+Date: Thu, 03 Dec 2026 12:19:40 +0000
+Message-ID: <596822.rc4784560201@nixpkgs.nixlore.dev>
+In-Reply-To: <596822.patch.98af543d4463@nixpkgs.nixlore.dev>
+References: <596822@nixpkgs.nixlore.dev> <596822.patch.98af543d4463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596800
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#discussion_r4784560201
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as f739bf55fca6463c572fbb1e093bc5e11d96063d.
+> diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+> @@ -60,107 +69,58 @@ let
+> [...]
+> -        postInstall = ''
+> -          mv $out/bin/vampire_rel $out/bin/vampire
+> -        '';
+> -
+> -        cmakeFlags = old.cmakeFlags ++ [
+> -          (lib.cmakeFeature "CMAKE_BUILD_HOL" "On")
+> -        ];
+> -      });
+
+As I noted in #579996, vampire 4.8Ho4Sledgahammer is still being bundled in Isabelle, at least in isabelle2026 for arm linux. 5.1.0 does add HOL support, but I'm not confident that it will provide the same results, and so I'd prefer if we still used the old version.
