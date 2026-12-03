@@ -1,24 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] gotenberg: 9.11.0 -> 9.11.1
-Date: Thu, 03 Dec 2026 01:23:38 +0000
-Message-ID: <596877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotenberg: 9.11.0 -> 9.11.1
+Date: Thu, 03 Dec 2026 01:23:39 +0000
+Message-ID: <596877.patch.88e86398cd11@nixpkgs.nixlore.dev>
+In-Reply-To: <596877@nixpkgs.nixlore.dev>
+References: <596877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596877/commits/88e86398cd11fa762078609db4d44b810dc7416c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596819.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4dedaaa37a17b5125b0e8cbbad970baf4af565b0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596877
-base-commit: 4f49c66e0c9f3ad75a511aa7cfef8bf39057e594
+ pkgs/by-name/go/gotenberg/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
+index a301e6d9251e..ab274f41f651 100644
+--- a/pkgs/by-name/go/gotenberg/package.nix
++++ b/pkgs/by-name/go/gotenberg/package.nix
+@@ -17,13 +17,13 @@ let
+ 
+   lok = buildGoModule (finalAttrs: {
+     pname = "lok";
+-    version = "0.0.8";
++    version = "0.0.9";
+ 
+     src = fetchFromGitHub {
+       owner = "gotenberg";
+       repo = "lok";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-a4sn9W40ZCgbinovEKH/zKjw3AwbvXdR45FUxAu+Bwc=";
++      hash = "sha256-mVXBJEaF2oudK0l+9eKKk/1jkXw2CP1B62ye3EOJ3C4=";
+     };
+ 
+     patches = [ ./lok-script-xlb-writable.patch ];
+@@ -44,7 +44,7 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "gotenberg";
+-  version = "9.11.0";
++  version = "9.11.1";
+ 
+   outputs = [
+     "out"
+@@ -55,7 +55,7 @@ buildGoModule (finalAttrs: {
+     owner = "gotenberg";
+     repo = "gotenberg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+b+2peOhkS7pwfG5ZSXI/qUdvmBAQewtJqpYYFpPPcY=";
++    hash = "sha256-H3mQHTSSGQPKXO3eFtxrCtjVn3WiqH21oXCJIjYDr8Q=";
+   };
+ 
+   vendorHash = "sha256-b1fDgU89ab5RXRsbu5gDJCXEcbri3VTa+91PDcYWfz4=";
