@@ -1,66 +1,77 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.pyrainbird: 6.8.0 -> 6.10.0
-Date: Thu, 03 Dec 2026 01:25:33 +0000
-Message-ID: <596878.patch.cde02c5cd824@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.pyschlage: 2026.9.0 -> 2026.11.2
+Date: Thu, 03 Dec 2026 01:25:34 +0000
+Message-ID: <596878.patch.5bac251ce3a3@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/cde02c5cd82436d9925a9f5c86dc26d797c6fc4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/5bac251ce3a3167fae1609289b89012bde49d0d7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/pyrainbird/compare/6.8.0...6.10.0
+Diff: https://github.com/dknowles2/pyschlage/compare/2026.9.0...2026.11.2
 
-Changelog: https://github.com/allenporter/pyrainbird/releases/tag/6.10.0
+Changelog: https://github.com/dknowles2/pyschlage/releases/tag/2026.11.2
 ---
- pkgs/development/python-modules/pyrainbird/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../python-modules/pyschlage/default.nix            | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrainbird/default.nix b/pkgs/development/python-modules/pyrainbird/default.nix
-index f9362f5d7f82..64dcad6234e2 100644
---- a/pkgs/development/python-modules/pyrainbird/default.nix
-+++ b/pkgs/development/python-modules/pyrainbird/default.nix
-@@ -3,6 +3,7 @@
-   aiohttp,
-   aiohttp-retry,
+diff --git a/pkgs/development/python-modules/pyschlage/default.nix b/pkgs/development/python-modules/pyschlage/default.nix
+index 80f32f15eb7c..5dea326dc459 100644
+--- a/pkgs/development/python-modules/pyschlage/default.nix
++++ b/pkgs/development/python-modules/pyschlage/default.nix
+@@ -1,9 +1,11 @@
+ {
+   lib,
++  aiohttp,
    buildPythonPackage,
-+  cryptography,
    fetchFromGitHub,
-   freezegun,
-   ical,
-@@ -23,22 +24,18 @@
+   pycognito,
+   pytestCheckHook,
++  pytest-asyncio,
+   pytest-timeout,
+   requests,
+   setuptools,
+@@ -12,14 +14,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pyrainbird";
--  version = "6.8.0";
-+  version = "6.10.0";
+ buildPythonPackage rec {
+   pname = "pyschlage";
+-  version = "2026.9.0";
++  version = "2026.11.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "allenporter";
-     repo = "pyrainbird";
-     tag = finalAttrs.version;
--    hash = "sha256-yJ1Sg3gTu/0ACBLd0sAYVfbMR8vNv1a5QzWiSGFoS6c=";
-+    hash = "sha256-2hXe/26IUEAqIyoSc9NUFvaorHyVoqflWX6IUQgHmQM=";
+     owner = "dknowles2";
+     repo = "pyschlage";
+     tag = version;
+-    hash = "sha256-P5YH3v03vWHRkVeOkrfMU/Xy5hPG2sk116/fVZVmsqU=";
++    hash = "sha256-rJjd4ea6RbGElFgCfTXF7SOPJzpHxPp2hYHds9Ec/h0=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
+@@ -28,15 +30,22 @@ buildPythonPackage rec {
+   ];
  
--  pythonRelaxDeps = [
--    "aiohttp"
--  ];
--
    dependencies = [
-     aiohttp
-     aiohttp-retry
-@@ -52,6 +49,7 @@ buildPythonPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
++    aiohttp
+     pycognito
+     requests
+   ];
  
    nativeCheckInputs = [
-+    cryptography
-     freezegun
-     parameterized
-     pytest-aiohttp
+     pytestCheckHook
++    pytest-asyncio
+     pytest-timeout
+   ];
+ 
++  disabledTests = [
++    # relies on a bug in pycognito that has since been fixed
++    "test_check_token_dst_fallback"
++  ];
++
+   pythonImportsCheck = [ "pyschlage" ];
+ 
+   meta = {
