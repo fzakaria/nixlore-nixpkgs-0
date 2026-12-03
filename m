@@ -1,29 +1,50 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Llamato" <Llamato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules/steve: init
-Date: Wed, 09 Dec 2026 22:52:42 +0000
-Message-ID: <594632.rc4864893411@nixpkgs.nixlore.dev>
-In-Reply-To: <594632.patch.af65e81bd8b5@nixpkgs.nixlore.dev>
-References: <594632@nixpkgs.nixlore.dev> <594632.patch.af65e81bd8b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fourmolu: 0.19.0.1 -> 0.21.0.0
+Date: Thu, 03 Dec 2026 22:52:38 +0000
+Message-ID: <597242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594632#discussion_r4864893411
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597242
+X-GitHub-Login: Llamato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/steve.nix b/nixos/modules/services/system/steve.nix
-> @@ -0,0 +1,179 @@
-> [...]
-> +
-> +      (lib.mkIf cfg.enableAutomaticSandboxPathSetup {
-> +        nix.settings.sandbox-paths = [ cfg.device ];
-> +      })
-> +
-> +      (lib.mkIf cfg.enableAutomaticJobserverAdvertisement {
-> +        # As soon as this gets passed, `stdenv/setup.sh` and co. will stop passing -j, see `inJobserver` function.
-> +        nix.envVars.MAKEFLAGS = lib.mkDefault "--jobserver-auth=fifo:${cfg.device}";
+## Things done
+Updated fourmolu to version 0.21.0.0
 
-perhaps a bit of a silly question, we might be misunderstanding, but uh, how does this work? we wanted to use this to test your other stdenv pr, but the derivations aren't picking up on the existence of the jobserver. the line below works fine in the ambient user environment, including control with `stevie`. but we don't quite see how this line would make the env var available to nix builds. this ends up in the nix daemon's systemd service, but aren't those environment variables stripped before it's made available to the nix sandbox?
+- [x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-(it's also possible this is something about our wacky experimental lix setup; we're currently using 2.97.0-dev-c958d3c with auto-allocate-uids, cgroups, experimental rpc, and maybe other things. but even `NIX_REMOTE="" nom-build --option auto-allocate-uids false --no-use-cgroups -A attr` seems not to be working so…. if this does work for you, let us know, and we'll try to figure out what knobs to turn, but at present, we don't see how this should work even in principle.)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597242
+base-commit: dd65e278522e0254e09a8dcfbfbd5cc30fd338b7
