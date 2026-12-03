@@ -1,27 +1,15 @@
-From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonwave: init at 1.4.2
-Date: Tue, 01 Dec 2026 10:32:52 +0000
-Message-ID: <588659.c7308352223@nixpkgs.nixlore.dev>
-In-Reply-To: <588659@nixpkgs.nixlore.dev>
-References: <588659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aemet-opendata: 0.6.4 -> 0.6.5
+Date: Thu, 03 Dec 2026 04:31:45 +0000
+Message-ID: <588662.c7367747727@nixpkgs.nixlore.dev>
+In-Reply-To: <588662@nixpkgs.nixlore.dev>
+References: <588662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588659#issuecomment-7308352223
-X-GitHub-Login: Jerryx0709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588662#issuecomment-7367747727
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588659`
-Commit: `ed534871428add3cca006f4174b808debc59aaf9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- moonwave
+Superseded by #596878
