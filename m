@@ -1,37 +1,34 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plamo-translate: init at 1.2.1
-Date: Wed, 02 Dec 2026 21:15:32 +0000
-Message-ID: <592373.c7359022302@nixpkgs.nixlore.dev>
-In-Reply-To: <592373@nixpkgs.nixlore.dev>
-References: <592373@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 08:19:07 +0000
+Message-ID: <592373.rc4781765453@nixpkgs.nixlore.dev>
+In-Reply-To: <592373.rc4776095654@nixpkgs.nixlore.dev>
+References: <592373@nixpkgs.nixlore.dev> <592373.rc4776095654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592373#issuecomment-7359022302
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592373#discussion_r4781765453
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pl/plamo-translate/package.nix b/pkgs/by-name/pl/plamo-translate/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-55Q9uSTMPWVTDpVzGEk4vZOXB+WlIg2dPSpgZZQx1QI=";
+> +  };
+> +
+> +  build-system = with pythonPackages; [ hatchling ];
+> +
+> +  # Upstream requires mlx-lm < 0.32. With 0.32, only the PLaMo 2 MLX checkpoints fail to load,
+> +  # because their `model_file` now requires trust_remote_code. The default PLaMo 3 models work.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
-
-Command: `nixpkgs-review pr 592373`
-Commit: [`40fbef6560537dad082866cfd3760ba0edbb3933`](https://github.com/NixOS/nixpkgs/commit/40fbef6560537dad082866cfd3760ba0edbb3933) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40fbef6560537dad082866cfd3760ba0edbb3933..pull/592373/head))
-Merge: [`56813b60ba1349ff6000d7867a0c1ec1ade19d9f`](https://github.com/NixOS/nixpkgs/commit/56813b60ba1349ff6000d7867a0c1ec1ade19d9f)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46971956651/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plamo-translate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plamo-translate
+Also, I edited the comment at `disabledTests` because it refers to this comment.
+```diff
+  disabledTests = [
+-   # Loads a PLaMo 2 MLX export, which mlx-lm >= 0.32 refuses (see pythonRelaxDeps)
++   # Uses a PLaMo 2 MLX export, which mlx-lm >= 0.32 can't load (upstream pins mlx-lm < 0.32)
+    "test_standalone_export_matches_corrected_cli_model"
+  ];
+```
