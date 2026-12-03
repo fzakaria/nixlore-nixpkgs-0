@@ -1,25 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c-blosc2: 3.5.0 -> 3.7.0, python3Packages.blosc2: 4.14.1 -> 4.16.0
-Date: Wed, 02 Dec 2026 19:30:03 +0000
-Message-ID: <591727.rc4774823270@nixpkgs.nixlore.dev>
-In-Reply-To: <591727.rc4745432050@nixpkgs.nixlore.dev>
-References: <591727@nixpkgs.nixlore.dev> <591727.rc4745432050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio: support aarch64-darwin
+Date: Thu, 03 Dec 2026 09:12:12 +0000
+Message-ID: <591713.c7373322829@nixpkgs.nixlore.dev>
+In-Reply-To: <591713@nixpkgs.nixlore.dev>
+References: <591713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#discussion_r4774823270
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591713#issuecomment-7373322829
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
-> @@ -81,7 +85,14 @@ buildPythonPackage rec {
->        owner = "Blosc";
->        repo = "minicc";
->        rev = tinyccRev;
-> -      hash = "sha256-qLomeOAw0ipIJOo8/GtBEa1ZsjVtEDlb3/ph7uMcsZk=";
-> +      hash = "sha256-177sul+ZYx5+RSi5uN+tRC4XgyPRDAmT2zWjqmnAxy0=";
-> +    })
-> +    (fetchFromGitHub {
-
-This would require more hacking because the miniexpr build process is designed to directly integrate `yyjson.c`, so at the very least I'd have to intercept the source from the `yyjson` package, at which point we'd not be getting the advantage of any patches we'd tried to apply in nixpkgs.. anyway it's not hacking time I have available to me.
+@moeleak would you be able to fix the issues with this PR? it would be great to get it merged in
