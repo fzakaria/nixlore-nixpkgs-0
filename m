@@ -1,17 +1,27 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] contract: fileSecrets
-Date: Thu, 03 Dec 2026 17:14:32 +0000
-Message-ID: <569488.r6174269576@nixpkgs.nixlore.dev>
-In-Reply-To: <569488@nixpkgs.nixlore.dev>
-References: <569488@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 17:19:43 +0000
+Message-ID: <569488.rc4788562107@nixpkgs.nixlore.dev>
+In-Reply-To: <569488.rc4788270731@nixpkgs.nixlore.dev>
+References: <569488@nixpkgs.nixlore.dev> <569488.rc4788270731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488#pullrequestreview-6174269576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488#discussion_r4788562107
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just reviewed the tutorial. The core of it is good, it starts making sense to me now. But it needs more work on the structure, since (at least IMHO) this is requires quite some fluency with the module system *and* the use case this is trying to promote, so to capture everyone in between it needs careful introduction.
+> diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
+> @@ -0,0 +1,112 @@
+> [...]
+> +A consumer can keep an option without a contract next to the contract option.
+> +For example, `services.stash.passwordFile` takes a plain path.
+> +If the user sets `services.stash.passwordSecret`, the module sets `passwordFile` to `cfg.passwordSecret.response.path` with `lib.mkDefault`.
+> +A consumer can also accept a value with or without a contract in one option, with `types.oneOf [ types.path contractType ]`.
+> +
+> +## Providers {#contracts-providers}
+> +
+> +A provider declares an attribute set of submodules that import the same interface module.
 
-General recommendation: Motivate (ever so minimally) your choice of example, spell out all steps patiently, don't skip anything, and don't conflate use cases.
+You may even want to have a tiny extra section after the main parts that shows how to wire a second consumer.
