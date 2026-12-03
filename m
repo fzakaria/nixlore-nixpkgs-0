@@ -1,43 +1,75 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.aiosendspin: 10.2.2 -> 11.0.0
-Date: Thu, 03 Dec 2026 01:20:42 +0000
-Message-ID: <596876.patch.c9ad4d79d8d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] toothspin: fix aiosendspin 11.0.0 compatibility
+Date: Thu, 03 Dec 2026 01:20:43 +0000
+Message-ID: <596876.patch.21e09d65fc63@nixpkgs.nixlore.dev>
 In-Reply-To: <596876@nixpkgs.nixlore.dev>
 References: <596876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596876/commits/c9ad4d79d8d25e8212d456f701826b5adc3cd719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596876/commits/21e09d65fc633ec2f459d618460e8a3f2aa6b068
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Sendspin/aiosendspin/compare/10.2.2...11.0.0
-
-Changelog: https://github.com/Sendspin/aiosendspin/releases/tag/11.0.0
-(cherry picked from commit 5b728e1ba0122eec06b77e6aaf13fb26e795c24b)
+(cherry picked from commit b6544ae03f8cdccf7e1aaee5edbc24152138c4be)
 ---
- pkgs/development/python-modules/aiosendspin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../by-name/to/toothspin/aiosendspin-11.patch | 35 +++++++++++++++++++
+ pkgs/by-name/to/toothspin/package.nix         |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/to/toothspin/aiosendspin-11.patch
 
-diff --git a/pkgs/development/python-modules/aiosendspin/default.nix b/pkgs/development/python-modules/aiosendspin/default.nix
-index 4fb1b79cad33..7c829cb8bd18 100644
---- a/pkgs/development/python-modules/aiosendspin/default.nix
-+++ b/pkgs/development/python-modules/aiosendspin/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/by-name/to/toothspin/aiosendspin-11.patch b/pkgs/by-name/to/toothspin/aiosendspin-11.patch
+new file mode 100644
+index 000000000000..4e92fc9ccd38
+--- /dev/null
++++ b/pkgs/by-name/to/toothspin/aiosendspin-11.patch
+@@ -0,0 +1,35 @@
++diff --git a/src/toothspin/source.py b/src/toothspin/source.py
++--- a/src/toothspin/source.py
+++++ b/src/toothspin/source.py
++@@ -17,4 +17,3 @@
++ from aiosendspin.models.core import DeviceInfo
++ from aiosendspin.models.player import SupportedAudioFormat
++-from aiosendspin.models.source import ClientHelloSourceFeatures, ClientHelloSourceSupport
++ from aiosendspin.models.types import AudioCodec, GoodbyeReason, Roles, SignalState
++@@ -131,7 +130,4 @@
++             )
++             if self._pin_pairing
++             else None,
++-            source_support=ClientHelloSourceSupport(
++-                features=ClientHelloSourceFeatures(line_sense=True)
++-            ),
++         )
++diff --git a/tests/test_source_integration.py b/tests/test_source_integration.py
++--- a/tests/test_source_integration.py
+++++ b/tests/test_source_integration.py
++@@ -11,6 +11,6 @@
++ from aiosendspin.models.types import SignalState
++ from aiosendspin.noise.keys import Identity, generate_psk, psk_id_for
++-from aiosendspin.noise.trust_store import InMemoryServerPairingStore, PairingPsk
+++from aiosendspin.noise.trust_store import InMemoryServerPairingStore, PairingPsk, StagedPairingPsk
++ from aiosendspin.server.roles.source.events import (
++     SourceSignalChangedEvent,
++     SourceStreamStartedEvent,
++@@ -65,3 +65,6 @@
++     pairing = PairingPsk(psk_id=psk_id_for(psk), psk=psk)
++     await source._store.set_pairing_psk(pairing)  # noqa: SLF001
++-    await server_store.stage_pairing_psk(source.client.identity.peer_id, pairing)
+++    await server_store.stage_pairing_psk(
+++        source.client.identity.peer_id,
+++        StagedPairingPsk(psk_id=pairing.psk_id, psk=pairing.psk),
+++    )
+diff --git a/pkgs/by-name/to/toothspin/package.nix b/pkgs/by-name/to/toothspin/package.nix
+index 5d8c869c8eb3..89d9f9a4bd49 100644
+--- a/pkgs/by-name/to/toothspin/package.nix
++++ b/pkgs/by-name/to/toothspin/package.nix
+@@ -18,6 +18,8 @@ python3Packages.buildPythonApplication rec {
  
- buildPythonPackage (finalAttrs: {
-   pname = "aiosendspin";
--  version = "10.2.2";
-+  version = "11.0.0";
-   pyproject = true;
+   pythonRelaxDeps = [ "aiosendspin" ];
  
-   src = fetchFromGitHub {
-     owner = "Sendspin";
-     repo = "aiosendspin";
-     tag = finalAttrs.version;
--    hash = "sha256-Y8DXmuoQHXA3dtnQVGjp0sQX3R4NYjQVU2JtpsorqRQ=";
-+    hash = "sha256-MOwlHKmB8i4wXHkv+AlWeT61ClfW3uKAadv3W0qMV18=";
-   };
++  patches = [ ./aiosendspin-11.patch ];
++
+   build-system = with python3Packages; [ setuptools ];
  
-   postPatch = ''
+   dependencies = with python3Packages; [
