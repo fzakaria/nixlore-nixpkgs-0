@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] rustywind: 0.28.0 -> 0.29.0
-Date: Thu, 03 Dec 2026 23:11:55 +0000
-Message-ID: <596959.merged.1796339515@nixpkgs.nixlore.dev>
-In-Reply-To: <596959@nixpkgs.nixlore.dev>
-References: <596959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partclone: 0.3.55 -> 0.3.56
+Date: Thu, 03 Dec 2026 23:53:17 +0000
+Message-ID: <596991.c7396113697@nixpkgs.nixlore.dev>
+In-Reply-To: <596991@nixpkgs.nixlore.dev>
+References: <596991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596959
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596991#issuecomment-7396113697
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as e7b64818c9f69a4d102144b8e92899dd812fb1ba.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596991`
+Commit: `af8349bbf879feae2accf476302a4052b199c737`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- partclone
+- unblob
