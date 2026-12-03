@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] picolisp: 24.3.30 -> 26.9.25
-Date: Thu, 03 Dec 2026 21:14:53 +0000
-Message-ID: <588375.c7392497293@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 21:20:45 +0000
+Message-ID: <588375.merged.1796332845@nixpkgs.nixlore.dev>
 In-Reply-To: <588375@nixpkgs.nixlore.dev>
 References: <588375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588375#issuecomment-7392497293
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588375
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588375`
-Commit: `cb12559ac482cd057b19aae75f115a58a5625759`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- picolisp
+Merged into master as 5023072a163a9e4b017c0a23e37d6cf83f552bfd.
