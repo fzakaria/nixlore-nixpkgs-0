@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 18.24.8 -> 18.25.1
-Date: Thu, 03 Dec 2026 07:59:59 +0000
-Message-ID: <594086.c7371691847@nixpkgs.nixlore.dev>
-In-Reply-To: <594086@nixpkgs.nixlore.dev>
-References: <594086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: support removable + variable dual install
+Date: Thu, 03 Dec 2026 11:24:44 +0000
+Message-ID: <594066.r6168792402@nixpkgs.nixlore.dev>
+In-Reply-To: <594066@nixpkgs.nixlore.dev>
+References: <594066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594086#issuecomment-7371691847
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594066#pullrequestreview-6168792402
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They made a new release again, they are releasing faster than we can merge here.
+Need the new ng installer updated too. CC @Moraxyc
