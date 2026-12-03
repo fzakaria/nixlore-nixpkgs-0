@@ -1,192 +1,50 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtw88: install module through modules_install
-Date: Thu, 03 Dec 2026 07:29:56 +0000
-Message-ID: <596938.patch.9ae37fa81ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <596938@nixpkgs.nixlore.dev>
-References: <596938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] obj2tiles: 1.0.13 -> 1.12.0
+Date: Thu, 03 Dec 2026 07:35:12 +0000
+Message-ID: <596939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596938/commits/9ae37fa81ee3842f45fc279c8be0768132c1e9d2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596939
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── kernel
-                └── drivers
-                    └── net
-                        └── wireless
-                            └── realtek
-                                └── rtw88
-                                    ├── rtw_8703b.ko.xz
-                                    ├── rtw_8723cs.ko.xz
-                                    ├── rtw_8723de.ko.xz
-                                    ├── rtw_8723d.ko.xz
-                                    ├── rtw_8723ds.ko.xz
-                                    ├── rtw_8723du.ko.xz
-                                    ├── rtw_8723x.ko.xz
-                                    ├── rtw_8812ae.ko.xz
-                                    ├── rtw_8812a.ko.xz
-                                    ├── rtw_8812au.ko.xz
-                                    ├── rtw_8814ae.ko.xz
-                                    ├── rtw_8814a.ko.xz
-                                    ├── rtw_8814au.ko.xz
-                                    ├── rtw_8821ae.ko.xz
-                                    ├── rtw_8821a.ko.xz
-                                    ├── rtw_8821au.ko.xz
-                                    ├── rtw_8821ce.ko.xz
-                                    ├── rtw_8821c.ko.xz
-                                    ├── rtw_8821cs.ko.xz
-                                    ├── rtw_8821cu.ko.xz
-                                    ├── rtw_8822be.ko.xz
-                                    ├── rtw_8822b.ko.xz
-                                    ├── rtw_8822bs.ko.xz
-                                    ├── rtw_8822bu.ko.xz
-                                    ├── rtw_8822ce.ko.xz
-                                    ├── rtw_8822c.ko.xz
-                                    ├── rtw_8822cs.ko.xz
-                                    ├── rtw_8822cu.ko.xz
-                                    ├── rtw_88xxa.ko.xz
-                                    ├── rtw_core.ko.xz
-                                    ├── rtw_pci.ko.xz
-                                    ├── rtw_sdio.ko.xz
-                                    └── rtw_usb.ko.xz
+Updated, added myself as a maintainer
+#593430
 
-10 directories, 33 files
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── kernel
-                └── drivers
-                    └── net
-                        └── wireless
-                            └── realtek
-                                └── rtw88
-                                    ├── rtw_8703b.ko.cer
-                                    ├── rtw_8703b.ko.xz
-                                    ├── rtw_8723cs.ko.cer
-                                    ├── rtw_8723cs.ko.xz
-                                    ├── rtw_8723de.ko.cer
-                                    ├── rtw_8723de.ko.xz
-                                    ├── rtw_8723d.ko.cer
-                                    ├── rtw_8723d.ko.xz
-                                    ├── rtw_8723ds.ko.cer
-                                    ├── rtw_8723ds.ko.xz
-                                    ├── rtw_8723du.ko.cer
-                                    ├── rtw_8723du.ko.xz
-                                    ├── rtw_8723x.ko.cer
-                                    ├── rtw_8723x.ko.xz
-                                    ├── rtw_8812ae.ko.cer
-                                    ├── rtw_8812ae.ko.xz
-                                    ├── rtw_8812a.ko.cer
-                                    ├── rtw_8812a.ko.xz
-                                    ├── rtw_8812au.ko.cer
-                                    ├── rtw_8812au.ko.xz
-                                    ├── rtw_8814ae.ko.cer
-                                    ├── rtw_8814ae.ko.xz
-                                    ├── rtw_8814a.ko.cer
-                                    ├── rtw_8814a.ko.xz
-                                    ├── rtw_8814au.ko.cer
-                                    ├── rtw_8814au.ko.xz
-                                    ├── rtw_8821ae.ko.cer
-                                    ├── rtw_8821ae.ko.xz
-                                    ├── rtw_8821a.ko.cer
-                                    ├── rtw_8821a.ko.xz
-                                    ├── rtw_8821au.ko.cer
-                                    ├── rtw_8821au.ko.xz
-                                    ├── rtw_8821ce.ko.cer
-                                    ├── rtw_8821ce.ko.xz
-                                    ├── rtw_8821c.ko.cer
-                                    ├── rtw_8821c.ko.xz
-                                    ├── rtw_8821cs.ko.cer
-                                    ├── rtw_8821cs.ko.xz
-                                    ├── rtw_8821cu.ko.cer
-                                    ├── rtw_8821cu.ko.xz
-                                    ├── rtw_8822be.ko.cer
-                                    ├── rtw_8822be.ko.xz
-                                    ├── rtw_8822b.ko.cer
-                                    ├── rtw_8822b.ko.xz
-                                    ├── rtw_8822bs.ko.cer
-                                    ├── rtw_8822bs.ko.xz
-                                    ├── rtw_8822bu.ko.cer
-                                    ├── rtw_8822bu.ko.xz
-                                    ├── rtw_8822ce.ko.cer
-                                    ├── rtw_8822ce.ko.xz
-                                    ├── rtw_8822c.ko.cer
-                                    ├── rtw_8822c.ko.xz
-                                    ├── rtw_8822cs.ko.cer
-                                    ├── rtw_8822cs.ko.xz
-                                    ├── rtw_8822cu.ko.cer
-                                    ├── rtw_8822cu.ko.xz
-                                    ├── rtw_88xxa.ko.cer
-                                    ├── rtw_88xxa.ko.xz
-                                    ├── rtw_core.ko.cer
-                                    ├── rtw_core.ko.xz
-                                    ├── rtw_pci.ko.cer
-                                    ├── rtw_pci.ko.xz
-                                    ├── rtw_sdio.ko.cer
-                                    ├── rtw_sdio.ko.xz
-                                    ├── rtw_usb.ko.cer
-                                    └── rtw_usb.ko.xz
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-10 directories, 66 files
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-(cherry picked from commit 7d0667c45fb2957a235ad5a711e7d42780c4108b)
 ---
- pkgs/os-specific/linux/rtw88/default.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/rtw88/default.nix b/pkgs/os-specific/linux/rtw88/default.nix
-index 9ab37ecad449..07833a24e8aa 100644
---- a/pkgs/os-specific/linux/rtw88/default.nix
-+++ b/pkgs/os-specific/linux/rtw88/default.nix
-@@ -9,6 +9,7 @@
- 
- let
-   modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wireless/realtek/rtw88";
-+  KSRC = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
- in
- stdenv.mkDerivation {
-   pname = "rtw88";
-@@ -22,21 +23,22 @@ stdenv.mkDerivation {
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-   makeFlags = kernelModuleMakeFlags ++ [
--    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "KSRC=${KSRC}"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=kernel/drivers/net/wireless/realtek/rtw88"
-   ];
- 
-   enableParallelBuilding = true;
- 
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p ${modDestDir}
--    find . -name '*.ko' -exec cp --parents {} ${modDestDir} \;
--    find ${modDestDir} -name '*.ko' -exec xz -f {} \;
-+  installTargets = [ "modules_install" ];
- 
--    runHook postInstall
--  '';
-+  installFlags = [
-+    "-C"
-+    "${KSRC}"
-+    "M=$(PWD)"
-+  ];
- 
-   passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/596939
+base-commit: 5e8b8b38f293f7bc3c4df14ce811034ae486e95e
