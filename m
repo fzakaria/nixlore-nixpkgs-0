@@ -1,51 +1,45 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-branchless: libz -> zlib
-Date: Thu, 03 Dec 2026 16:03:23 +0000
-Message-ID: <597098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-branchless: libz -> zlib
+Date: Thu, 03 Dec 2026 16:03:24 +0000
+Message-ID: <597098.patch.c279b542c7f3@nixpkgs.nixlore.dev>
+In-Reply-To: <597098@nixpkgs.nixlore.dev>
+References: <597098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597098/commits/c279b542c7f3873c4b2953a852d431f50298d93d
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libz is borderline a typo-squat. It is not the real zlib package.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597098
-base-commit: 5d696fcc4f8bef620ead9966cd7ca85b1be04eda
+ pkgs/by-name/gi/git-branchless/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-branchless/package.nix b/pkgs/by-name/gi/git-branchless/package.nix
+index 9176f5389bb9..4a49ec599d22 100644
+--- a/pkgs/by-name/gi/git-branchless/package.nix
++++ b/pkgs/by-name/gi/git-branchless/package.nix
+@@ -7,10 +7,10 @@
+   pkg-config,
+   rustPlatform,
+   libgit2,
+-  libz,
+   sqlite,
+   stdenv,
+   versionCheckHook,
++  zlib,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -38,9 +38,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     ncurses
+     libgit2
+-    libz
+     openssl
+     sqlite
++    zlib
+   ];
+ 
+   postInstall = lib.optionalString (with stdenv; buildPlatform.canExecute hostPlatform) ''
