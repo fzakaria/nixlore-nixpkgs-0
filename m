@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] substitute: enable strictDeps, structuredAttrs, remove deprecated code
-Date: Thu, 03 Dec 2026 15:47:27 +0000
-Message-ID: <593818.c7383737351@nixpkgs.nixlore.dev>
-In-Reply-To: <593818@nixpkgs.nixlore.dev>
-References: <593818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] lely-core: Fix build, ignore warning
+Date: Thu, 03 Dec 2026 16:06:41 +0000
+Message-ID: <593795.c7384278236@nixpkgs.nixlore.dev>
+In-Reply-To: <593795@nixpkgs.nixlore.dev>
+References: <593795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#issuecomment-7383737351
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593795#issuecomment-7384278236
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only two call sites remain in nixpkgs: `binutils-unwrapped_2_38` (~which hopefully [can be removed soon altogether](https://github.com/NixOS/nixpkgs/pull/576066#issuecomment-7309324852)~ https://github.com/NixOS/nixpkgs/pull/598638), and `nixos/modules/system/boot/systemd/coredump.nix`, which does not allow for the form `@...@` in its current state.
+bump
