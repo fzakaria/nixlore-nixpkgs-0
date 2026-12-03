@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wit-bindgen: 0.63.0 -> 0.64.0
-Date: Thu, 03 Dec 2026 17:36:24 +0000
-Message-ID: <597131.patch.9e6dd8b4233b@nixpkgs.nixlore.dev>
-In-Reply-To: <597131@nixpkgs.nixlore.dev>
-References: <597131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] prowlarr: 3.0.2.5780 -> 3.1.0.5799
+Date: Thu, 03 Dec 2026 17:37:44 +0000
+Message-ID: <597132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597131/commits/9e6dd8b4233b525eb29fe815174c561322bd719a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597132
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #595233.
 
-diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
-index 8f64968bf10d..1eb75d1625ed 100644
---- a/pkgs/by-name/wi/wit-bindgen/package.nix
-+++ b/pkgs/by-name/wi/wit-bindgen/package.nix
-@@ -6,7 +6,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wit-bindgen";
--  version = "0.63.0";
-+  version = "0.64.0";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "bytecodealliance";
-     repo = "wit-bindgen";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-v//t+HSO1E4cNW2r6GadupDk9UItwq9lTOsLLg+ZKEA=";
-+    hash = "sha256-/ravoRhBN33oUZCXNilSHRA6JVCArAeRXMheIOolaGQ=";
-   };
- 
--  cargoHash = "sha256-1kAH6evj8mc6mPUfKqhe4pT+gTI9DBQPegvxJ1YNsWQ=";
-+  cargoHash = "sha256-VyQTvt4pBTLEyzOvykpRFlrY3554X4cLLfRA7KjvyAY=";
- 
-   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
-   # However, GitHub Actions ensures a proper build.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597132
+base-commit: 44a08430d84cf49c58964ab1f12d7b467639ade1
