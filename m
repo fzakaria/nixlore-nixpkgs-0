@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki-ng: use default ffmpeg
-Date: Thu, 03 Dec 2026 23:52:58 +0000
-Message-ID: <596423.c7396106990@nixpkgs.nixlore.dev>
-In-Reply-To: <596423@nixpkgs.nixlore.dev>
-References: <596423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lichii: init at 457
+Date: Thu, 03 Dec 2026 23:55:52 +0000
+Message-ID: <596440.c7396165672@nixpkgs.nixlore.dev>
+In-Reply-To: <596440@nixpkgs.nixlore.dev>
+References: <596440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596423#issuecomment-7396106990
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596440#issuecomment-7396165672
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+might also be a good idea to add upstream's .desktop file: https://github.com/zortos293/Lichii/blob/nx2/dist/io.github.zortos293.lichii.desktop
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 596423`
-Commit: `8768ffc0f167904d604adece6c01e0f59cc88af4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- chiaki-ng
+you can do that e.g. in `postInstall` not to mess with cmake's default installPhase with `install -Dm 644 $source $destination`
