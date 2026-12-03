@@ -1,29 +1,23 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fasm: migrate to by-name
-Date: Thu, 03 Dec 2026 21:24:38 +0000
-Message-ID: <594204.rc4791715338@nixpkgs.nixlore.dev>
-In-Reply-To: <594204.patch.bb533f6aedab@nixpkgs.nixlore.dev>
-References: <594204@nixpkgs.nixlore.dev> <594204.patch.bb533f6aedab@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 21:30:04 +0000
+Message-ID: <594204.r6178830147@nixpkgs.nixlore.dev>
+In-Reply-To: <594204@nixpkgs.nixlore.dev>
+References: <594204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594204#discussion_r4791715338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594204#pullrequestreview-6178830147
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fasm/package.nix b/pkgs/by-name/fa/fasm/package.nix
-> @@ -1,17 +1,19 @@
-> [...]
-> -  inherit (fasm-bin) version src meta;
-> +pkgsi686Linux.stdenv.mkDerivation {
-> +  inherit (pkgsi686Linux.fasm-bin) version src meta;
->  
->    pname = "fasm";
->  
-> -  nativeBuildInputs = [ fasm-bin ];
-> +  nativeBuildInputs = [ pkgsi686Linux.fasm-bin ];
+Changes requested.
 
-```suggestion
-  nativeBuildInputs = [ fasm-bin ];
-```
+When cross-compiling from x86-64 to i686, this changes the bootstrap assembler from 64-bit to 32-bit, so the builder would need 32-bit support
+
+If we are gonna move this let’s keep the 64-bit bootstrap assembler for this cross-build
+
+---
+
+Please also squash all into a single commit so `fasm` builds at every commit
