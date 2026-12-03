@@ -1,59 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra: 0-unstable-2026-11-24 -> 0-unstable-2026-12-03
-Date: Thu, 03 Dec 2026 21:21:36 +0000
-Message-ID: <597210.c7392667254@nixpkgs.nixlore.dev>
-In-Reply-To: <597210@nixpkgs.nixlore.dev>
-References: <597210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notion-app: 7.42.3 -> 7.46.1
+Date: Thu, 03 Dec 2026 21:23:15 +0000
+Message-ID: <597215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597210#issuecomment-7392667254
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597215
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 597210 --tests`
-Commit: `ddeedd19d0c5be757b561b1accba3172ad31f5cb`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- hydra.tests.hydra (hydra-ws.tests.hydra, hydra-evaluator.tests.hydra, hydra-queue-runner.tests.hydra, hydra-ad-hoc.tests.hydra)
-
-  ✅ 6 packages built:
-
-- hydra-builder
-- hydra-queue-runner
-- hydra-evaluator
-- hydra-ws
-- hydra-ad-hoc
-- hydra
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- hydra.tests.hydra (hydra-ws.tests.hydra, hydra-evaluator.tests.hydra, hydra-ad-hoc.tests.hydra, hydra-queue-runner.tests.hydra)
-
-  ✅ 6 packages built:
-
-- hydra-builder
-- hydra-ad-hoc
-- hydra-queue-runner
-- hydra-evaluator
-- hydra-ws
-- hydra
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- hydra-builder
+GitHub: https://github.com/NixOS/nixpkgs/pull/597215
+base-commit: ecf6e88fd551d3100278fd976bf7be202ddd9349
