@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.midea-local: 15.2.1 -> 15.4.0
-Date: Thu, 03 Dec 2026 01:25:13 +0000
-Message-ID: <596878.patch.906ee66b3a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.music-assistant-client: 1.6.0 -> 1.8.1
+Date: Thu, 03 Dec 2026 01:25:14 +0000
+Message-ID: <596878.patch.ad78ab3d25c6@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/906ee66b3a2683ac211041cfc0eb33648f9b554e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/ad78ab3d25c6c2ff116471178718388ff410ccc0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/midea-lan/midea-local/compare/v15.2.1...v15.4.0
+Diff: https://github.com/music-assistant/client/compare/v1.6.0...v1.8.1
 
-Changelog: https://github.com/midea-lan/midea-local/releases/tag/v15.4.0
+Changelog: https://github.com/music-assistant/client/releases/tag/v1.8.1
 ---
- pkgs/development/python-modules/midea-local/default.nix | 4 ++--
+ .../python-modules/music-assistant-client/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/midea-local/default.nix b/pkgs/development/python-modules/midea-local/default.nix
-index 2c68a1278967..b0c57f4b1b03 100644
---- a/pkgs/development/python-modules/midea-local/default.nix
-+++ b/pkgs/development/python-modules/midea-local/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/music-assistant-client/default.nix b/pkgs/development/python-modules/music-assistant-client/default.nix
+index cccd88896444..05de197c42c7 100644
+--- a/pkgs/development/python-modules/music-assistant-client/default.nix
++++ b/pkgs/development/python-modules/music-assistant-client/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "midea-local";
--  version = "15.2.1";
-+  version = "15.4.0";
+   pname = "music-assistant-client";
+-  version = "1.6.0";
++  version = "1.8.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "midea-lan";
-     repo = "midea-local";
+     owner = "music-assistant";
+     repo = "client";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-rgryUG5uvmGw5j0fZY0dr+4jHLj2qDAbj8CkI+FA7OM=";
-+    hash = "sha256-7ztyoImYJBpmt17IuljjsNa+hunM0rDcJC8ESZrSinE=";
+-    hash = "sha256-BPFx8/G4XfzuOLmssMMhVppmPgKFrdI/R6OKneoToT4=";
++    hash = "sha256-gS0wOI4DvVtZj9KzVzU0Clv7SPn83ujrspW6+BHRKEg=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ pyprojectVersionPatchHook ];
