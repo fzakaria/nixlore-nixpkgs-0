@@ -1,60 +1,53 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.python-overseerr: 0.9.0 -> 0.10.1
-Date: Thu, 03 Dec 2026 01:25:46 +0000
-Message-ID: <596878.patch.ae71e0e94afa@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.python-picnic-api2: 2.0.1 -> 2.0.2
+Date: Thu, 03 Dec 2026 01:25:47 +0000
+Message-ID: <596878.patch.8ebb9e2c1bee@nixpkgs.nixlore.dev>
 In-Reply-To: <596878@nixpkgs.nixlore.dev>
 References: <596878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/ae71e0e94afa477ac5b8b95d818bf0dd283f5e0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596878/commits/8ebb9e2c1bee9c354a7cc601805f7f4d6b41b261
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/joostlek/python-overseerr/compare/v0.9.0...v0.10.1
+Diff: https://github.com/codesalatdev/python-picnic-api/compare/v2.0.1...v2.0.2
 
-Changelog: https://github.com/joostlek/python-overseerr/releases/tag/v0.10.1
+Changelog: https://github.com/codesalatdev/python-picnic-api/releases/tag/v2.0.2
 ---
- .../python-modules/python-overseerr/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/python-picnic-api2/default.nix         | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-overseerr/default.nix b/pkgs/development/python-modules/python-overseerr/default.nix
-index 8e602deb7f53..82342c4b4ba3 100644
---- a/pkgs/development/python-modules/python-overseerr/default.nix
-+++ b/pkgs/development/python-modules/python-overseerr/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   aiohttp,
--  aioresponses,
-+  aiointercept,
-   buildPythonPackage,
-   fetchFromGitHub,
-   mashumaro,
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/python-picnic-api2/default.nix b/pkgs/development/python-modules/python-picnic-api2/default.nix
+index 2fb0f9419bc7..02793fe59755 100644
+--- a/pkgs/development/python-modules/python-picnic-api2/default.nix
++++ b/pkgs/development/python-modules/python-picnic-api2/default.nix
+@@ -12,14 +12,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-overseerr";
--  version = "0.9.0";
-+  version = "0.10.1";
+ buildPythonPackage rec {
+   pname = "python-picnic-api2";
+-  version = "2.0.1";
++  version = "2.0.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "joostlek";
-     repo = "python-overseerr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9sJWglF1EqwXG0Cj1hOtNE2dYTmxIZoVWHYT5I4RQu0=";
-+    hash = "sha256-d2qAz6+ObFBnUOZKLNd+J6iGaedJ+Blf/pEQT7hiM7E=";
+     owner = "codesalatdev";
+     repo = "python-picnic-api";
+     tag = "v${version}";
+-    hash = "sha256-Ft/OEXkiXfsX1Kyi47PzycHk19jEIwYqyG+KP8q8x0I=";
++    hash = "sha256-K/om+IQMz5az9Aix/c0OejercbUHjE7O2sCE/y1mX7g=";
    };
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-   ];
+   postPatch = lib.optionalString (pythonAtLeast "3.14") ''
+@@ -29,6 +29,10 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [
--    aioresponses
-+    aiointercept
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
+   build-system = [ hatchling ];
+ 
++  pythonRelaxDeps = [
++    "pydantic"
++  ];
++
+   dependencies = [
+     pydantic
+     requests
