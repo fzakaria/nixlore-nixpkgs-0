@@ -1,63 +1,55 @@
-From: "Gliczy" <gliczy.h@gmail.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 51.4.0 -> 51.5.0
-Date: Thu, 03 Dec 2026 20:39:07 +0000
-Message-ID: <597202.patch.9bf7106e8f38@nixpkgs.nixlore.dev>
-In-Reply-To: <597202@nixpkgs.nixlore.dev>
-References: <597202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pika: 1.3.2 -> 1.5.1
+Date: Thu, 03 Dec 2026 20:39:49 +0000
+Message-ID: <597203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597202/commits/9bf7106e8f381f6831691ae0be5527c620c44d05
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597203
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0074d27d5f56d497c8bdf11d715e44c3ab9dc849)
----
- pkgs/by-name/ko/komikku/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bumps pika to v1.5.1.
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index eb2a0452d9a9..2a4d30c4dc65 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromCodeberg,
-+  appstream,
-   blueprint-compiler,
-   desktop-file-utils,
-   gettext,
-@@ -15,27 +16,28 @@
-   librsvg,
-   meson,
-   ninja,
-+  nix-update-script,
-   pkg-config,
-   python3,
-   webkitgtk_6_0,
-   webp-pixbuf-loader,
-   wrapGAppsHook4,
--  nix-update-script,
- }:
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "komikku";
--  version = "51.4.0";
-+  version = "51.5.0";
-   pyproject = false;
- 
-   src = fetchFromCodeberg {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mvEuw/13ahIqxggZkFWQ05EOl3zDGVnMznrr3ORTQ5k=";
-+    hash = "sha256-eivAkMSalFGP7OpQUblG/0CT4bUszYcvwMwuz5PCF60=";
-   };
- 
-   nativeBuildInputs = [
-+    appstream
-     blueprint-compiler
-     desktop-file-utils
-     gettext
+Did some quick tests with a locally running RabbitMQ server.
+
+Made with the help of an LLM.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597203
+base-commit: cda962b750b245f6ed4828dc3e2517df7185fe4b
