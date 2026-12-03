@@ -1,53 +1,37 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lk-jwt-service: adopt
-Date: Thu, 03 Dec 2026 21:18:43 +0000
-Message-ID: <597213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rntpts
+Date: Thu, 03 Dec 2026 21:18:44 +0000
+Message-ID: <597213.patch.8d3966d00b75@nixpkgs.nixlore.dev>
+In-Reply-To: <597213@nixpkgs.nixlore.dev>
+References: <597213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597213/commits/8d3966d00b75b5d65ea45ac3c3ceae63e171237d
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this package is not technically orphaned, @kilimnik hasn't been active in nixpkgs since the end of May and barely before that (https://github.com/kilimnik?tab=overview&from=2026-12-01&to=2026-12-03&org=NixOS), despite plenty of review requests for this and other packages (https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+review-requested%3Akilimnik+-reviewed-by%3Akilimnik+created%3A%3E2026-05-31).
-
-In the meantime, there have been multiple security releases as well as breaking changes upstream and in nixpkgs, all of which I handled after the then latest [r-ryantm PR](https://github.com/NixOS/nixpkgs/pull/527590) had been sitting around in a broken state for four months. There is now a new [r-ryantm PR](https://github.com/NixOS/nixpkgs/pull/587090) that has been sitting without maintainer review for three weeks, and I figured I might as well adopt the package so I can handle them directly.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597213
-base-commit: 44e01761c2004c29bab3cdd8d05550359202c034
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cb599954b6be..ada23fb42943 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25787,6 +25787,14 @@
+     name = "Michele Guerini Rocco";
+     keys = [ { fingerprint = "92B2 904F D293 C94D C4C9  3E6B BFBA F4C9 75F7 6450"; } ];
+   };
++  rntpts = {
++    name = "rntpts";
++    github = "rntpts";
++    githubId = 325411005;
++    email = "nix+nixpkgs@rntpts.de";
++    matrix = "@rntpts:synapse.rntpts.de";
++    keys = [ { fingerprint = "EB0A C0B0 F23A 6C7F 7CA5  7945 686D 85F6 0DF5 D14F"; } ];
++  };
+   roastiek = {
+     email = "r.dee.b.b@gmail.com";
+     github = "roastiek";
