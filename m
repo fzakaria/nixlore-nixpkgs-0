@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hareThirdParty.hare-json: 0.26.0.0 -> 0.26.3.0
-Date: Thu, 03 Dec 2026 01:17:12 +0000
-Message-ID: <596875.patch.3a9d202c4178@nixpkgs.nixlore.dev>
-In-Reply-To: <596875@nixpkgs.nixlore.dev>
-References: <596875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.11] music-assistant: 2.10.13 -> 2.10.15
+Date: Thu, 03 Dec 2026 01:20:40 +0000
+Message-ID: <596876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596875/commits/3a9d202c41782960784c1f392c3850a75cc55d5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/hare-third-party/hare-json/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #596792.
 
-diff --git a/pkgs/development/hare-third-party/hare-json/default.nix b/pkgs/development/hare-third-party/hare-json/default.nix
-index 76111cb4e0b2..3a3b167ab6a8 100644
---- a/pkgs/development/hare-third-party/hare-json/default.nix
-+++ b/pkgs/development/hare-third-party/hare-json/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hare-json";
--  version = "0.26.0.0";
-+  version = "0.26.3.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "hare-json";
-     tag = finalAttrs.version;
--    hash = "sha256-vAT10QGFwazM5PYLQpW0ebFGa2sScXWM87jzI+m4/eM=";
-+    hash = "sha256-A7jV567blSRtljeKhwiwf5Veu/oXn6CmRXUCbrap2Ww=";
-   };
- 
-   nativeBuildInputs = [ hareHook ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596876
+base-commit: 4f49c66e0c9f3ad75a511aa7cfef8bf39057e594
