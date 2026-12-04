@@ -1,26 +1,40 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flatlatex: fix build/test on python 3.14
-Date: Fri, 04 Dec 2026 21:36:55 +0000
-Message-ID: <597602.rc4806263227@nixpkgs.nixlore.dev>
-In-Reply-To: <597602.rc4805846404@nixpkgs.nixlore.dev>
-References: <597602@nixpkgs.nixlore.dev> <597602.rc4805846404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.15.12 -> 0.15.14
+Date: Fri, 04 Dec 2026 21:38:31 +0000
+Message-ID: <597614.c7424946565@nixpkgs.nixlore.dev>
+In-Reply-To: <597614@nixpkgs.nixlore.dev>
+References: <597614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597602#discussion_r4806263227
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597614#issuecomment-7424946565
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flatlatex/default.nix b/pkgs/development/python-modules/flatlatex/default.nix
-> @@ -18,7 +18,13 @@ buildPythonPackage rec {
->      hash = "sha256-UXDhvNT8y1K9vf8wCxS2hzBIO8RvaiqJ964rsCTk0Tk=";
->    };
->  
-> -  disabled = pythonAtLeast "3.14";
-> +  patches = [
-> +    # Python 3.14 support: https://github.com/jb-leger/flatlatex/pull/5
-> +    (fetchpatch {
-> +      url = "https://github.com/jb-leger/flatlatex/commit/992dc851a8c95a8e31691cab73b785d0b8bdbc85.patch";
+## :white_check_mark: `nixpkgs-review` result
 
-Amended to use `substituteInPlace`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597614`
+Commit: [`f3a2d3cd2962a3b0889ad817db0e44e1ca9ab46b`](https://github.com/NixOS/nixpkgs/commit/f3a2d3cd2962a3b0889ad817db0e44e1ca9ab46b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f3a2d3cd2962a3b0889ad817db0e44e1ca9ab46b..pull/597614/head))
+Merge: [`4d0c255d27ec4a2a6d3456e5d1995133ef07d8b0`](https://github.com/NixOS/nixpkgs/commit/4d0c255d27ec4a2a6d3456e5d1995133ef07d8b0)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/47423721168/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+- inkycap
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+- inkycap
