@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.vancluever_acme: 3.3.1 -> 3.6.0
-Date: Fri, 04 Dec 2026 21:08:45 +0000
-Message-ID: <597657.patch.544c1f1c81ad@nixpkgs.nixlore.dev>
-In-Reply-To: <597657@nixpkgs.nixlore.dev>
-References: <597657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.snuffleupagus: unbreak on PHP 8.6
+Date: Fri, 04 Dec 2026 21:09:23 +0000
+Message-ID: <597653.c7424307584@nixpkgs.nixlore.dev>
+In-Reply-To: <597653@nixpkgs.nixlore.dev>
+References: <597653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597657/commits/544c1f1c81ad5b65f72d66213f4097d925809924
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597653#issuecomment-7424307584
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d2ecd4142bc4..e8cb89bb6f6c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1435,13 +1435,13 @@
-     "vendorHash": null
-   },
-   "vancluever_acme": {
--    "hash": "sha256-NViHoBxyAxWQEqua7Rvr145h5n07r3kSlhG4Vq8Q0Xs=",
-+    "hash": "sha256-FdJx9diYX5yRkUzLAu2+QUL3AA6drUEH85R91/zNwPc=",
-     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
-     "owner": "vancluever",
-     "repo": "terraform-provider-acme",
--    "rev": "v3.3.1",
-+    "rev": "v3.6.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-DssMO9OCPv7gReq4vc/9fB+ybEfdFJ/yVKYnUhp/ZI0="
-+    "vendorHash": "sha256-I077nHJeqAymp5u7Sl0E0FuNI6HLS/MJPsVmlokA0P4="
-   },
-   "venafi_venafi": {
-     "hash": "sha256-9jKKMtjfeKtjYfas6kSWYpHdn6IQdWyf1C1RJVuREX0=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597653`
+Commit: [`139f5680f9bd76346fc88425f8a8fbf1733892c8`](https://github.com/NixOS/nixpkgs/commit/139f5680f9bd76346fc88425f8a8fbf1733892c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/139f5680f9bd76346fc88425f8a8fbf1733892c8..pull/597653/head))
+Merge: [`dc7c84f1aed698e17dd0797cdd87f8ae5deacfd8`](https://github.com/NixOS/nixpkgs/commit/dc7c84f1aed698e17dd0797cdd87f8ae5deacfd8)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/47424757460/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- php86Extensions.snuffleupagus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- php86Extensions.snuffleupagus
