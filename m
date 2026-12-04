@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.auth0_auth0: 1.63.0 -> 1.64.0
-Date: Fri, 11 Dec 2026 09:42:37 +0000
-Message-ID: <600709.patch.8265891cae49@nixpkgs.nixlore.dev>
-In-Reply-To: <600709@nixpkgs.nixlore.dev>
-References: <600709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] binutils: remove gold
+Date: Fri, 04 Dec 2026 21:11:59 +0000
+Message-ID: <597660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600709/commits/8265891cae4917483093e54b550aaefbf4c427ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597660
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204211159.6w0bmukoLoifcuLBWzfHJVV9qjAgHFCGL5VxohVg860@z>
+
+This removes the gold linker from nixpkgs, which has been deprecated since February 2025. After this is merged we can then update binutils to 2.47 and then also possibly enable `-z pack-relative-relocs` (as gold is the only linker that doesn't support the feature).
+
+Depends on https://github.com/NixOS/nixpkgs/pull/595942
+
+Closes https://github.com/NixOS/nixpkgs/issues/450815
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4f2651c54aa8..64b770e5ee03 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -82,13 +82,13 @@
-     "vendorHash": "sha256-24DTr7E7FRbKbYikL+Xn1hnBR/Q46zhjMMv5T4pXrto="
-   },
-   "auth0_auth0": {
--    "hash": "sha256-/eJhBCgg9AqU96Kw3vmY0P7iDOGjszcU5dx/rE470L8=",
-+    "hash": "sha256-E1fSHAK2A9IQ2O+gvHSGvaqfrfZqEbHzOWdlPCEkiO4=",
-     "homepage": "https://registry.terraform.io/providers/auth0/auth0",
-     "owner": "auth0",
-     "repo": "terraform-provider-auth0",
--    "rev": "v1.63.0",
-+    "rev": "v1.64.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-CiwAJRHVYKvN7PmVhJn4bVYXJOdYzmAYcmhVM3qqPsg="
-+    "vendorHash": "sha256-b0Tnwc5vGrPh9GNU+IAIP6lWyPRG7PNoudxQHu7Ys0I="
-   },
-   "aviatrixsystems_aviatrix": {
-     "hash": "sha256-46djOfAj/5kfeoKLQHbeKefzdGbmlBATR+uN/IaAn8I=",
+GitHub: https://github.com/NixOS/nixpkgs/pull/597660
+base-commit: 566dd9f1a8a34125f7c3697b50f3472411941b59
