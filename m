@@ -1,24 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Fri, 04 Dec 2026 10:47:31 +0000
-Message-ID: <597441.rc4798764824@nixpkgs.nixlore.dev>
-In-Reply-To: <597441.patch.e1a9b2941216@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev> <597441.patch.e1a9b2941216@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 10:49:12 +0000
+Message-ID: <597441.r6187236727@nixpkgs.nixlore.dev>
+In-Reply-To: <597441@nixpkgs.nixlore.dev>
+References: <597441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#discussion_r4798764824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#pullrequestreview-6187236727
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -366,6 +366,10 @@
->      - `security.acme.*.dnsRecursivePropagationCheck` checks propagation through recursive DNS resolvers, which may return cached records until their TTL expires. This option is disabled by default.
->    Users who previously disabled `dnsPropagationCheck` should review which checks they want to disable and configure the corresponding new options. Disabling both preserves the previous behavior.
->  
-> +- `security.acme` changed its default `keyType` from `ec256` to `ec384`. This regenerates all ACME certificates including their keys.
-
-We should say explicitly here that account keys stay at the previous `ec256` to preserve existing accounts. This is however likely to change in an upcoming NixOS release.
-
-We should also list DANE (affected) and CAA pinning (preserved) as examples.
+Great work in such a short time. Some comments:
