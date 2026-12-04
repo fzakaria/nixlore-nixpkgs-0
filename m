@@ -1,45 +1,24 @@
-From: "Woeter" <skippedlead@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinycc: fix libtcc pkg-config output paths
-Date: Fri, 04 Dec 2026 14:35:06 +0000
-Message-ID: <597521.patch.6bfecff625a0@nixpkgs.nixlore.dev>
-In-Reply-To: <597521@nixpkgs.nixlore.dev>
-References: <597521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] {calyx,riseup}-vpn: fix src hash mismatch
+Date: Fri, 04 Dec 2026 14:35:53 +0000
+Message-ID: <597522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597521/commits/6bfecff625a088a212048ae08e27edea0c7a549b
-X-GitHub-Login: woeter69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: ChatGPT (OpenAI GPT-6.2)
----
- pkgs/by-name/ti/tinycc/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #597083.
 
-diff --git a/pkgs/by-name/ti/tinycc/package.nix b/pkgs/by-name/ti/tinycc/package.nix
-index 6bdc2846971e..f38548005acd 100644
---- a/pkgs/by-name/ti/tinycc/package.nix
-+++ b/pkgs/by-name/ti/tinycc/package.nix
-@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
-         ];
-         variables = {
-           prefix = "${placeholder "out"}";
--          includedir = "${placeholder "dev"}/include";
--          libdir = "${placeholder "lib"}/lib";
-+          includedir = "@includedir@";
-+          libdir = "@libdir@";
-         };
-         description = "Tiny C compiler backend";
-       };
-@@ -98,6 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
-     makeFlagsArray+=("TCC_X=i386-win32 x86_64-win32 arm arm64 arm-wince c67 riscv64 arm64-osx")
-   '';
- 
-+  # copyPkgconfigItems will substitute these in the pkg-config file
-+  env.includedir = "${placeholder "dev"}/include";
-+  env.libdir = "${placeholder "lib"}/lib";
-+
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=implicit-int"
-     "-Wno-error=int-conversion"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597522
+base-commit: 7fbcae156cb2f3499f76146561b03a9014d7911d
