@@ -1,46 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-explorer: 0-unstable-2026-11-23 -> 0-unstable-2026-12-01
-Date: Fri, 04 Dec 2026 12:00:51 +0000
-Message-ID: <597474.patch.c1ef14ccfcf6@nixpkgs.nixlore.dev>
-In-Reply-To: <597474@nixpkgs.nixlore.dev>
-References: <597474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] n98-magerun2: 10.1.0 -> 10.2.0
+Date: Fri, 04 Dec 2026 12:03:00 +0000
+Message-ID: <597472.c7410902865@nixpkgs.nixlore.dev>
+In-Reply-To: <597472@nixpkgs.nixlore.dev>
+References: <597472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597474/commits/c1ef14ccfcf666976a4cdec3f3dcb4ca8969f299
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597472#issuecomment-7410902865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-explorer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@piotrkwiecinski wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index 75d1ed523118..9d329ba7e667 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -10,12 +10,12 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-11-23";
-+  version = "0-unstable-2026-12-01";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "90166426ef452298dd2e76b7065fa0a43dea34d1";
-+    rev = "18788fecb722c3cbc6647770489e138ccfefb0ef";
-     nonConeMode = true;
-     sparseCheckout = [
-       "/explorer"
-@@ -23,7 +23,7 @@ buildNpmPackage (finalAttrs: {
-       "/package.json"
-       "/shared"
-     ];
--    hash = "sha256-6piNgPZlpa7vDx9yD4hMACUjjesmODZ5CAirgOaEuQk=";
-+    hash = "sha256-mLc0qWfxoUCdGimWJktEKZ7kJ1nXScF96melRR5WaLc=";
-   };
- 
-   npmDepsHash = "sha256-snCaZtx4PVot+zo7iH8mLBLEzoGEb+wCfpKzoygXzlU=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
