@@ -1,51 +1,53 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <vincent.haupert@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermostLatest: 12.0.2 -> 12.1.0
-Date: Fri, 04 Dec 2026 09:58:58 +0000
-Message-ID: <597443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermostLatest: 12.0.2 -> 12.1.0
+Date: Fri, 04 Dec 2026 09:58:59 +0000
+Message-ID: <597443.patch.87a21e147a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <597443@nixpkgs.nixlore.dev>
+References: <597443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597443/commits/87a21e147a7dd2592c388a53375ab651df74daa4
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream started pinning the exact node and npm versions via `engine-strict`: https://github.com/mattermost/mattermost/pull/38265. Relaxed that by setting `engine-strict=false` in the build flags.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Upstream pins exact node and npm versions via `engine-strict`:
+https://github.com/mattermost/mattermost/pull/38265
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597443
-base-commit: 6994039c4e9ae58f6c0b8b5008c110f7d827280a
+ pkgs/by-name/ma/mattermost/package.nix       | 2 ++
+ pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index 6a3958471c3d..c1b5d5ed6cc1 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -268,6 +268,8 @@ buildMattermost rec {
+       makeCacheWritable = true;
+       forceGitDeps = true;
+ 
++      # Upstream pins exact node and npm versions
++      npmFlags = [ "--engine-strict=false" ];
+       npmRebuildFlags = [ "--ignore-scripts" ];
+ 
+       buildPhase = ''
+diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
+index 93a638f5deb4..c8cf4d4edf02 100644
+--- a/pkgs/by-name/ma/mattermostLatest/package.nix
++++ b/pkgs/by-name/ma/mattermostLatest/package.nix
+@@ -15,10 +15,10 @@ mattermost.override (
+       # and make sure the version regex is up to date here.
+       # Ensure you also check ../mattermost/package.nix for ESR releases.
+       regex = "^v(12\\.[0-9]+\\.[0-9]+)$";
+-      version = "12.0.2";
+-      srcHash = "sha256-4Bp9mTEBSnQ5wQsFlme+EPAxgFAKaSVm8pxbC9B8rXc=";
+-      vendorHash = "sha256-wN2n/dwWkvz4R0KH/ElqfjHadCtDhHt8e4xgWTRnC3k=";
+-      npmDepsHash = "sha256-hx1vW5dovxidAgxQv1vqkR/tQHLzqs7uMxYbB+6w2g8=";
++      version = "12.1.0";
++      srcHash = "sha256-OrzQsLehJC+T7ZsWKk+gyqpFLQ9vkwbX/+yrCjXQpn4=";
++      vendorHash = "sha256-adQf0Of6jyxJU2cmdir4nWEx2wD3C3KIItqDmB5iStk=";
++      npmDepsHash = "sha256-BoeKbcfxFmEvlpM9U/NEk2LCrP/KaG3aCX9sSDpqH1A=";
+       autoUpdate = ./package.nix;
+     };
+   }
