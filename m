@@ -1,53 +1,41 @@
-From: "Skye Soss" <skye@soss.website>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minimal-bootstrap.binutils-static: 2.46 -> 2.46.1
-Date: Fri, 04 Dec 2026 03:01:57 +0000
-Message-ID: <597309.patch.003ef17783ff@nixpkgs.nixlore.dev>
-In-Reply-To: <597309@nixpkgs.nixlore.dev>
-References: <597309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 26.1120.50957 -> 26.1123.101703
+Date: Fri, 04 Dec 2026 03:02:18 +0000
+Message-ID: <597306.c7399619759@nixpkgs.nixlore.dev>
+In-Reply-To: <597306@nixpkgs.nixlore.dev>
+References: <597306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597309/commits/003ef17783ffb347fee9ff3271b5d9c01f7e4af7
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597306#issuecomment-7399619759
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/minimal-bootstrap/binutils/static.nix   | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-index f1390cd0a5e3..e6e70e0eae94 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-@@ -20,18 +20,11 @@
- let
-   inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "binutils-static";
--  # TODO: need to set version to 2.46, but binutils tarball is named as
--  # "2.46.0"
--  # This is due to a mismatch between binutils-with-gold, which is
--  # named as 2.46. The top-level package follows binutils-with-gold,
--  # and the version here is asserted to be older or equal. The version
--  # comparison function from lib considers 2.46.0 to be "newer" than
--  # 2.46.
--  version = "2.46";
-+  version = "2.46.1";
- 
-   src = fetchurl {
--    url = "mirror://gnu/binutils/binutils-${version}.0.tar.xz";
--    hash = "sha256-11qU9Nc+ekCG91E+Z+Q56Pzcu3Jv/mP0ZhdE5iVrLPI=";
-+    url = "mirror://gnu/binutils/binutils-${version}.tar.xz";
-+    hash = "sha256-4SenCcuiTHbeiTbLcIPddo8ozTfrAQSS4vGbcesSlOQ=";
-   };
- 
-   patches = [
-@@ -100,7 +93,7 @@ bash.runCommand "${pname}-${version}"
-   ''
-     # Unpack
-     tar xf ${src}
--    cd binutils-${version}.0
-+    cd binutils-${version}
- 
-     # Patch
-     ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597306 --tests`
+Commit: `f4e9194ba32bc7d9a8dbcc378738f1aeacf0faee`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- chatgpt
