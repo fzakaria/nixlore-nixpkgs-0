@@ -1,15 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.132 -> 3.16.135
-Date: Fri, 04 Dec 2026 15:06:32 +0000
-Message-ID: <597326.merged.1796396792@nixpkgs.nixlore.dev>
-In-Reply-To: <597326@nixpkgs.nixlore.dev>
-References: <597326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mucommander: unbreak on darwin
+Date: Fri, 04 Dec 2026 15:11:25 +0000
+Message-ID: <597343.r6191381961@nixpkgs.nixlore.dev>
+In-Reply-To: <597343@nixpkgs.nixlore.dev>
+References: <597343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597326
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597343#pullrequestreview-6191381961
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52b73befe5db7d858a67f944ff2f89219b8909aa.
+Approved.
+
+Thanks for testing!
+
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>
