@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Noi0103" <Noi0103@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-plz: 0.4.3 -> 0.5.0
-Date: Fri, 04 Dec 2026 13:13:02 +0000
-Message-ID: <597497.patch.6331bd61c8a0@nixpkgs.nixlore.dev>
-In-Reply-To: <597497@nixpkgs.nixlore.dev>
-References: <597497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport staging-26.05] python3Packages.django: 5.2.19 -> 5.2.20, python313Packages.backports-zstd: 1.3.0 -> 1.8.0
+Date: Fri, 04 Dec 2026 13:15:05 +0000
+Message-ID: <597482.c7412604209@nixpkgs.nixlore.dev>
+In-Reply-To: <597482@nixpkgs.nixlore.dev>
+References: <597482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597497/commits/6331bd61c8a02ca163c7891c5fdd8158a5e71cda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597482#issuecomment-7412604209
+X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/release-plz/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/release-plz/package.nix b/pkgs/by-name/re/release-plz/package.nix
-index f3b968b19abf..2d0ddc8ceb8e 100644
---- a/pkgs/by-name/re/release-plz/package.nix
-+++ b/pkgs/by-name/re/release-plz/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "release-plz";
--  version = "0.4.3";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "release-plz";
-     repo = "release-plz";
-     rev = "release-plz-v${finalAttrs.version}";
--    hash = "sha256-lUyhbf4KD9QVUBebgcrfTWkHV4PBxvNZMQlObCU8jwM=";
-+    hash = "sha256-cTFbPcSpWb9dij3wrN1+dO83vJiOpCpkxBC8n3s+7Wo=";
-   };
- 
--  cargoHash = "sha256-wYDAx23ayZCHFTTB3bLHt7ar6FOh+9kIR0WexbvGeyc=";
-+  cargoHash = "sha256-FryCnR3CJyMfAxNQy1gKRXdfZ1SsgC3ttYtW2cmN9Ts=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597482 --package python3Packages.django --package python3Packages.pytest-django --package python3Packages.django-sql-utils --package python313Packages.backports-zstd --package python3Packages.openapi-core --package python3Packages.django-configurations --package python3Packages.backports-zstd`
+Commit: `24313405ce4f4178dfb296787e854d79dd003c22`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python3Packages.backports-zstd
+- python3Packages.django-sql-utils
+- python3Packages.openapi-core
+- python3Packages.pytest-django
+- python3Packages.django
+- python3Packages.django-configurations
