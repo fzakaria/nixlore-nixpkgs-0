@@ -1,348 +1,540 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] liberaforms: init at 4.11.2
-Date: Fri, 04 Dec 2026 13:46:04 +0000
-Message-ID: <597506.patch.ddaec4788cb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/liberaforms: init
+Date: Fri, 04 Dec 2026 13:46:05 +0000
+Message-ID: <597506.patch.ead871a4a675@nixpkgs.nixlore.dev>
 In-Reply-To: <597506@nixpkgs.nixlore.dev>
 References: <597506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597506/commits/ddaec4788cb8962da26d8110ec613843a1fcebcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597506/commits/ead871a4a67584ef007ca857c2eeea6cf8777468
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: phanirithvij <phanirithvij2000@gmail.com>
-Co-authored-by: Sizhe Zhao <prc.zhao@outlook.com>
 Co-authored-by: eljamm <fedi.jamoussi@protonmail.ch>
-(cherry picked from commit dcc83a57185f3ffb596da35f5886a3b8d6f6ec18)
+(cherry picked from commit cc4c28a24e9745a9990d93227bde20dac6b34f90)
 ---
- pkgs/by-name/li/liberaforms/cache-dir.patch   |  17 ++
- pkgs/by-name/li/liberaforms/package.nix       | 155 ++++++++++++++++++
- pkgs/by-name/li/liberaforms/sqlalchemy2.patch | 100 +++++++++++
- .../li/liberaforms/writable-brand-dir.patch   |  23 +++
- 4 files changed, 295 insertions(+)
- create mode 100644 pkgs/by-name/li/liberaforms/cache-dir.patch
- create mode 100644 pkgs/by-name/li/liberaforms/package.nix
- create mode 100644 pkgs/by-name/li/liberaforms/sqlalchemy2.patch
- create mode 100644 pkgs/by-name/li/liberaforms/writable-brand-dir.patch
+ .../manual/release-notes/rl-2705.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../networking/liberaforms/default.nix        | 154 +++++++++++++
+ .../networking/liberaforms/reverse-proxy.nix  | 111 ++++++++++
+ .../networking/liberaforms/settings.nix       | 205 ++++++++++++++++++
+ 5 files changed, 473 insertions(+)
+ create mode 100644 nixos/modules/services/networking/liberaforms/default.nix
+ create mode 100644 nixos/modules/services/networking/liberaforms/reverse-proxy.nix
+ create mode 100644 nixos/modules/services/networking/liberaforms/settings.nix
 
-diff --git a/pkgs/by-name/li/liberaforms/cache-dir.patch b/pkgs/by-name/li/liberaforms/cache-dir.patch
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 3b7a3b31f544..bbcc0fac0dd8 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -12,6 +12,8 @@
+ 
+ - Create the first release note entry in this section!
+ 
++- [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
++
+ ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d5a46a87f30d..78fb03b7e722 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1331,6 +1331,7 @@
+   ./services/networking/krill.nix
+   ./services/networking/lambdabot.nix
+   ./services/networking/legit.nix
++  ./services/networking/liberaforms
+   ./services/networking/libreqos.nix
+   ./services/networking/libreswan.nix
+   ./services/networking/livekit-ingress.nix
+diff --git a/nixos/modules/services/networking/liberaforms/default.nix b/nixos/modules/services/networking/liberaforms/default.nix
 new file mode 100644
-index 000000000000..3c7d45e9dde3
+index 000000000000..c9e9a59c3c1c
 --- /dev/null
-+++ b/pkgs/by-name/li/liberaforms/cache-dir.patch
-@@ -0,0 +1,17 @@
-+# Allow Flask-Assets to write compiled static assets to CACHE_DIRECTORY.
-+# Nix store paths are read-only, but Flask-Assets needs a writable dir
-+# for cache/compiled assets at runtime.
-+--- a/liberaforms/__init__.py
-++++ b/liberaforms/__init__.py
-+@@ -88,6 +88,11 @@
-+ 
-+     assets = AssetsEnvironment(app)
-+     assets.url_expire = True
-++    if os.getenv("CACHE_DIRECTORY") is not None:
-++        assets.load_path = [
-++            os.path.abspath(os.path.join(os.path.dirname(__file__), "static"))
-++        ]
-++        assets.directory = os.path.join(os.getenv("CACHE_DIRECTORY"), "static")
-+     assets.register('backend_css', backend_css)
-+     assets.register('frontend_css', frontend_css)
-+     assets.register('landing_css', landing_css)
-diff --git a/pkgs/by-name/li/liberaforms/package.nix b/pkgs/by-name/li/liberaforms/package.nix
-new file mode 100644
-index 000000000000..8ec94b2f1ff0
---- /dev/null
-+++ b/pkgs/by-name/li/liberaforms/package.nix
-@@ -0,0 +1,155 @@
++++ b/nixos/modules/services/networking/liberaforms/default.nix
+@@ -0,0 +1,154 @@
 +{
++  config,
 +  lib,
-+  python3Packages,
-+  fetchFromCodeberg,
-+
-+  makeBinaryWrapper,
-+  moreutils,
-+  dart-sass,
-+  postgresql,
-+  libxml2,
-+  libxslt,
-+
-+  # tests
-+  postgresqlTestHook,
++  pkgs,
++  ...
 +}:
 +
-+python3Packages.buildPythonPackage (finalAttrs: {
-+  pname = "liberaforms";
-+  version = "4.11.2";
-+  pyproject = false;
++let
++  cfg = config.services.liberaforms;
 +
-+  src = fetchFromCodeberg {
-+    owner = "LiberaForms";
-+    repo = "server";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ArcvChxTYZ5E0BlAFjO4RF0qnCCY4WwYFJh+/sg+3Ic=";
++  format = pkgs.formats.pythonVars { };
++  settingsFile = format.generate "dotenv" cfg.settings;
++
++  stateDir = "/var/lib/liberaforms";
++in
++
++{
++  imports = [
++    ./reverse-proxy.nix
++  ];
++
++  options.services.liberaforms = {
++    enable = lib.mkEnableOption "LiberaForms";
++    package = lib.mkPackageOption pkgs "liberaforms" { };
++
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 8000;
++      description = "Liberaforms service port.";
++    };
++
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Open the ports in the firewall";
++    };
++
++    secrets = {
++      keyFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.externalPath;
++        default = null;
++        example = "/run/keys/liberaforms-secret-key";
++        description = ''
++          File containing the secret key for session management and CSRF protection.
++          Generate with: python3 -c 'import secrets; print(secrets.token_hex(32))'.
++        '';
++      };
++
++      cryptoFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.externalPath;
++        default = null;
++        example = "/run/keys/liberaforms-crypto-key";
++        description = ''
++          Encryption key for form data. Required if E2EE_MODE is not DISABLED.
++          Generate with: liberaforms-flask cryptokey create
++        '';
++      };
++    };
++
++    settings = lib.mkOption {
++      type = lib.types.submodule (lib.modules.importApply ./settings.nix { inherit format; });
++      default = { };
++      description = ''
++        Configuration for LiberaForms, which will be passed as environment variables.
++        See <https://codeberg.org/LiberaForms/server/src/branch/main/dotenv.example>.
++      '';
++    };
 +  };
 +
-+  patches = [
-+    ./cache-dir.patch
-+    ./sqlalchemy2.patch
-+    ./writable-brand-dir.patch
-+  ];
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.secrets.keyFile != null;
++        message = "`services.liberaforms.secrets.keyFile` must be set to a file containing the secret key.";
++      }
++      {
++        assertion = !(cfg.settings ? SECRET_KEY);
++        message = "Use `services.liberaforms.secrets.keyFile`, instead.";
++      }
++      {
++        assertion = !(cfg.settings ? CRYPTO_KEY);
++        message = "Use `services.liberaforms.secrets.cryptoFile`, instead.";
++      }
++    ];
 +
-+  postPatch = ''
-+    sed -i liberaforms/config/config.py \
-+      -e '/SQLALCHEMY_DATABASE_URI =/s|= .\+|= "postgresql+psycopg2://"|'
++    systemd.services.liberaforms = {
++      description = "LiberaForms";
++      wantedBy = [ "multi-user.target" ];
++      requires = [ "postgresql.target" ];
++      after = [
++        "network.target"
++        "postgresql.target"
++      ];
++      environment = {
++        PGHOST = "/run/postgresql";
++        PGDATABASE = "liberaforms";
++        ENV_FILE = settingsFile;
++        UPLOADS_DIR = "${stateDir}/uploads";
++      };
++      serviceConfig = {
++        User = "liberaforms";
++        Group = "liberaforms";
++        Restart = "on-failure";
++        RestartSec = 5;
++        CacheDirectory = "liberaforms";
++        LogsDirectory = "liberaforms";
++        StateDirectory = "liberaforms";
++        WorkingDirectory = stateDir;
++        LoadCredential = [
++          "secret-key:${cfg.secrets.keyFile}"
++        ]
++        ++ lib.optional (cfg.secrets.cryptoFile != null) "crypto-key:${cfg.secrets.cryptoFile}";
++      };
++      unitConfig = {
++        StartLimitBurst = 5;
++        StartLimitInterval = 100;
++      };
++      path = [ cfg.package ];
++      script = ''
++        export SECRET_KEY="$(<"$CREDENTIALS_DIRECTORY/secret-key")"
 +
-+    substituteInPlace liberaforms/config/config.py \
-+      --replace-fail "UPLOADS_DIR = os.path.join(ROOT_DIR, 'uploads')" \
-+                     "UPLOADS_DIR = os.getenv('UPLOADS_DIR', os.path.join(ROOT_DIR, 'uploads'))"
++        ${lib.optionalString (cfg.secrets.cryptoFile != null) ''
++          export CRYPTO_KEY="$(<"$CREDENTIALS_DIRECTORY/crypto-key")"
++        ''}
 +
-+    substituteInPlace liberaforms/commands/database.py \
-+      --replace-fail "Migrate(app, db)" \
-+                     "Migrate(app, db, directory=os.environ.get('MIGRATIONS_DIR', 'migrations'))"
-+  '';
++        liberaforms-flask database upgrade
++        exec liberaforms --bind "127.0.0.1:${toString cfg.port}"
++      '';
++    };
 +
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
++    services.postgresql = {
++      enable = true;
++      ensureUsers = [
++        {
++          name = "liberaforms";
++          ensureDBOwnership = true;
++        }
++      ];
++      ensureDatabases = [ "liberaforms" ];
++    };
 +
-+  dependencies = with python3Packages; [
-+    bleach
-+    cairosvg
-+    cryptography
-+    data-password-entropy
-+    email-validator
-+    feedgen
-+    flask
-+    flask-assets
-+    flask-babel
-+    flask-limiter
-+    flask-login
-+    flask-marshmallow
-+    flask-migrate
-+    flask-session
-+    flask-sqlalchemy
-+    flask-wtf
-+    gunicorn
-+    ldap3
-+    lxml
-+    markdown
-+    marshmallow-sqlalchemy
-+    minio
-+    passlib
-+    pillow
-+    prometheus-client
-+    psycopg2
-+    pyjwt
-+    pypng
-+    pyqrcode
-+    python-magic
-+    unicodecsv
-+    unidecode
-+  ];
++    users = {
++      users.liberaforms = {
++        isSystemUser = true;
++        group = "liberaforms";
++      };
++      groups.liberaforms = { };
++    };
 +
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    dart-sass
-+    moreutils # chronic
-+    postgresql
-+    libxml2
-+    libxslt
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/liberaforms
-+    cp -r . $out/share/liberaforms
-+
-+    mkdir -p $out/bin
-+    makeWrapper ${python3Packages.python.interpreter} $out/bin/liberaforms \
-+      --prefix PYTHONPATH : "$out/share/liberaforms:$PYTHONPATH" \
-+      --add-flags '-m gunicorn liberaforms:create_app()'
-+    makeWrapper ${lib.getExe python3Packages.flask} $out/bin/liberaforms-flask \
-+      --prefix PYTHONPATH : "$out/share/liberaforms:$PYTHONPATH" \
-+      --set MIGRATIONS_DIR "$out/share/liberaforms/migrations" \
-+      --add-flags '--app liberaforms:create_app()'
-+
-+    runHook postInstall
-+  '';
-+
-+  doCheck = true;
-+
-+  nativeCheckInputs = [
-+    postgresql
-+    postgresqlTestHook
-+  ]
-+  ++ (with python3Packages; [
-+    beautifulsoup4
-+    deepdiff
-+    factory-boy
-+    faker
-+    polib
-+    pytest-dotenv
-+    pytestCheckHook
-+    requests
-+  ]);
-+
-+  # Run pytest on the installed version. A running postgres database server is needed.
-+  preCheck = ''
-+    export LANG=C.UTF-8
-+    export PGUSER=db_user
-+    export postgresqlEnableTCP=1
-+    pushd tests
-+    cp test.ini.example test.ini
-+  '';
-+
-+  meta = {
-+    description = "Ethical form software";
-+    homepage = "https://liberaforms.org";
-+    donationPage = "https://opencollective.com/liberaforms";
-+    downloadPage = "https://codeberg.org/LiberaForms/server/tags";
-+    changelog = "https://codeberg.org/LiberaForms/server/releases/tag/${finalAttrs.src.tag}";
-+    mainProgram = "liberaforms";
-+    license = lib.licenses.agpl3Plus;
-+    platforms = lib.platforms.all;
-+    teams = with lib.teams; [ ngi ];
++    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall && !cfg.reverseProxy.enable) [
++      cfg.port
++    ];
 +  };
-+})
-diff --git a/pkgs/by-name/li/liberaforms/sqlalchemy2.patch b/pkgs/by-name/li/liberaforms/sqlalchemy2.patch
++}
+diff --git a/nixos/modules/services/networking/liberaforms/reverse-proxy.nix b/nixos/modules/services/networking/liberaforms/reverse-proxy.nix
 new file mode 100644
-index 000000000000..066653d72bff
+index 000000000000..eb9508f430f2
 --- /dev/null
-+++ b/pkgs/by-name/li/liberaforms/sqlalchemy2.patch
-@@ -0,0 +1,100 @@
-+# Update deprecated SQLAlchemy API calls for 2.0 compatibility:
-+# - db.engine.execute() -> db.session.scalar()
-+# - case() syntax fix (remove square brackets)
-+# - autoload=True removed (use autoload_with= instead)
-+--- a/liberaforms/models/user.py
-++++ b/liberaforms/models/user.py
-+@@ -538,7 +538,7 @@
-+         count = select(func.count()). \
-+                 select_from(Answer). \
-+                 where(Answer.author_id == self.id)
-+-        return db.engine.execute(count).scalar()
-++        return db.session.scalar(count)
-+ 
-+     def get_form_app_language(self, label=False, as_dict=False) -> str | dict:
-+         language = self.preferences['form-app-language']
-+--- a/liberaforms/views/data_display/filters.py
-++++ b/liberaforms/views/data_display/filters.py
-+@@ -126,11 +126,11 @@
-+         self.is_public = select(
-+                 Form.id.label('form_id'),
-+                 case(
-+-                    [(and_(
-++                    (and_(
-+                         Form.enabled == True,
-+                         *Form.is_available__alchemy(Form.id)
-+                       ), True
-+-                    )],
-++                    ),
-+                     else_=False
-+                 ).label('is_public')
-+             ).select_from(FormUser) \
-+@@ -162,7 +162,7 @@
-+             self.is_author = select(
-+                 Form.id.label('form_id'),
-+                 case(
-+-                    [((Form.author_id == self.user_id), True)],
-++                    ((Form.author_id == self.user_id), True),
-+                     else_=False
-+                 ).label('is_author')
-+             ).subquery()
-+@@ -242,7 +242,7 @@
-+                     where(FormUser.user_id == user_id)
-+         else:
-+             count = select(func.count()).select_from(Form)
-+-        return db.engine.execute(count).scalar()
-++        return db.session.scalar(count)
-+ 
-+     def paginate(self, page: int=0):
-+         offset, limit = _get_offset_limit(page, self.get_count(self.user_id))
-+@@ -309,7 +309,7 @@
-+         self.is_enabled = select(
-+             User.id.label('user_id'),
-+             case(
-+-                [(User.is_enabled__sqlalchemy(), True)],
-++                (User.is_enabled__sqlalchemy(), True),
-+                 else_=False
-+             ).label('is_enabled')
-+         ).select_from(User).subquery()
-+@@ -383,7 +383,7 @@
-+         count = select(func.count()).select_from(User)
-+         if current_app.config['TESTING']:
-+             count = count.where(not_fixtures())
-+-        return db.engine.execute(count).scalar()
-++        return db.session.scalar(count)
-+ 
-+     def paginate(self, page: int=0):
-+         offset, limit = _get_offset_limit(page, self.get_count())
-+--- a/migrations/versions/5055e28842d0_.py
-++++ b/migrations/versions/5055e28842d0_.py
-+@@ -137,8 +137,8 @@
-+     if inspector.get_unique_constraints("consents"):
-+         op.drop_constraint('consents_site_id_key', 'consents', type_='unique')
-+ 
-+-    consents_table = Table("consents", sa.MetaData(), autoload=True, autoload_with=inspector)
-+-    formconsents_table = Table("form_consents", sa.MetaData(), autoload=True, autoload_with=inspector)
-++    consents_table = Table("consents", sa.MetaData(), autoload_with=inspector)
-++    formconsents_table = Table("form_consents", sa.MetaData(), autoload_with=inspector)
-+     site = session.query(Site).first()
-+     language = site.language if site else "en"
-+     organization = {
-+@@ -247,7 +247,7 @@
-+     session.commit()
-+ 
-+     answers = session.query(Answer).with_entities(Answer.id, Answer.form_id, Answer.data)
-+-    answers_table = Table("answers", sa.MetaData(), autoload=True, autoload_with=inspector)
-++    answers_table = Table("answers", sa.MetaData(), autoload_with=inspector)
-+     for answer in answers:
-+         if "DPL" in answer.data.keys():
-+             answer_consent = session.query(FormConsent) \
-+--- a/migrations/versions/6f0e2b9e9db3_.py
-++++ b/migrations/versions/6f0e2b9e9db3_.py
-+@@ -210,7 +210,7 @@
-+         # change contact_info column type
-+         contact_info = {"enabled": True, "languages": {site.language: site.contact_info}}
-+         inspector = inspect(session.connection())
-+-        site_table = Table("site", sa.MetaData(), autoload=True, autoload_with=inspector)
-++        site_table = Table("site", sa.MetaData(), autoload_with=inspector)
-+         op.execute(site_table.update()
-+                              .where(site_table.c.id == site.id)
-+                              .values({'contact_info_new': contact_info}))
-diff --git a/pkgs/by-name/li/liberaforms/writable-brand-dir.patch b/pkgs/by-name/li/liberaforms/writable-brand-dir.patch
++++ b/nixos/modules/services/networking/liberaforms/reverse-proxy.nix
+@@ -0,0 +1,111 @@
++{
++  config,
++  lib,
++  ...
++}:
++
++let
++  cfg = config.services.liberaforms;
++  stateDir = "/var/lib/liberaforms";
++in
++
++{
++  options.services.liberaforms = {
++    reverseProxy = {
++      enable = lib.mkEnableOption "a HTTP reverse proxy for LiberaForms";
++
++      host = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
++        default = null;
++        example = "liberaforms.localdomain";
++        description = ''
++          The fully qualified domain name to bind to. Sets `services.liberaforms.settings.BASE_URL`.
++
++          This is required when using `services.liberaforms.reverseProxy.enable = true`.
++        '';
++      };
++      ssl = lib.mkOption {
++        type = lib.types.nullOr lib.types.bool;
++        default = null;
++        example = true;
++        description = ''
++          Whether to enable SSL for the reverse proxy.
++
++          This is required when using `services.liberaforms.reverseProxy.enable = true`.
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf (cfg.enable && cfg.reverseProxy.enable) {
++    assertions = [
++      {
++        assertion = (cfg.reverseProxy.host != null) && (cfg.reverseProxy.ssl != null);
++        message = ''
++          `services.liberaforms.reverseProxy.enable` requires `services.liberaforms.reverseProxy.host` and `services.liberaforms.reverseProxy.ssl` to be set.
++        '';
++      }
++    ];
++
++    services.liberaforms.settings.BASE_URL = lib.mkDefault "${
++      if cfg.reverseProxy.ssl then "https" else "http"
++    }://${cfg.reverseProxy.host}";
++
++    # See:
++    # https://codeberg.org/LiberaForms/server/src/branch/main/docs/nginx.example
++    services.nginx = {
++      enable = true;
++
++      virtualHosts.${cfg.reverseProxy.host} = {
++        enableACME = lib.mkDefault cfg.reverseProxy.ssl;
++        forceSSL = lib.mkDefault cfg.reverseProxy.ssl;
++
++        extraConfig = ''
++          add_header Referrer-Policy "origin-when-cross-origin";
++          add_header X-Content-Type-Options nosniff;
++
++          client_max_body_size 2m;
++        '';
++
++        locations = {
++          "/" = {
++            recommendedProxySettings = true;
++            proxyPass = "http://127.0.0.1:${toString cfg.port}";
++            extraConfig = ''
++              proxy_pass_header server;
++              if ($request_uri !~ "/embed") {
++                 add_header Referrer-Policy "origin-when-cross-origin";
++                 add_header X-Content-Type-Options nosniff;
++                 add_header X-Frame-Options "SAMEORIGIN";
++              }
++            '';
++          };
++          "/static/" = {
++            alias = "${cfg.package}/share/liberaforms/liberaforms/static/";
++          };
++          "= /favicon.ico" = {
++            alias = "${stateDir}/uploads/media/brand/favicon.ico";
++          };
++          "= /logo.png" = {
++            alias = "${stateDir}/uploads/media/brand/logo.png";
++          };
++          "/file/media/" = {
++            alias = "${stateDir}/uploads/media/";
++          };
++          "/metrics" = {
++            return = 404;
++          };
++        };
++      };
++    };
++
++    security.acme = lib.mkIf cfg.reverseProxy.ssl {
++      acceptTerms = lib.mkDefault true;
++      defaults.email = lib.mkDefault cfg.settings.ROOT_USER;
++    };
++
++    users.groups.liberaforms.members = [
++      config.services.nginx.user
++    ];
++  };
++}
+diff --git a/nixos/modules/services/networking/liberaforms/settings.nix b/nixos/modules/services/networking/liberaforms/settings.nix
 new file mode 100644
-index 000000000000..03791289229f
+index 000000000000..cb2f07d3c8ba
 --- /dev/null
-+++ b/pkgs/by-name/li/liberaforms/writable-brand-dir.patch
-@@ -0,0 +1,23 @@
-+# Make brand directory writable at runtime for migrations.
-+# Nix store paths are read-only by default, but the brand dir
-+# needs write access during setup/migrations.
-+--- a/liberaforms/config/setup.py
-++++ b/liberaforms/config/setup.py
-+@@ -7,6 +7,7 @@ This file is part of LiberaForms.
-+ 
-+ import os
-+ import shutil
-++import stat
-+ from pathlib import Path
-+ 
-+ def ensure_directories(app):
-+@@ -22,6 +23,9 @@ def ensure_directories(app):
-+             os.path.join(app.config['ASSETS_DIR'], 'brand'),
-+             os.path.join(uploads_dir, app.config['BRAND_DIR'])
-+         )
-++        # migrations/versions/6f0e2b9e9db3_.py
-++        for root, _, _ in os.walk(brand_dir):
-++            os.chmod(root, os.stat(root).st_mode | stat.S_IWUSR)
-+ 
-+     avatar_dir = os.path.join(uploads_dir, app.config['AVATAR_DIR'])
-+     if not os.path.isdir(avatar_dir):
++++ b/nixos/modules/services/networking/liberaforms/settings.nix
+@@ -0,0 +1,205 @@
++{ format }:
++
++{
++  lib,
++  ...
++}:
++{
++  freeformType = format.type;
++
++  options = {
++    BASE_URL = lib.mkOption {
++      type = lib.types.str;
++      example = "https://mydomain.com";
++      description = "Base URL for the LiberaForms instance.";
++    };
++
++    ROOT_USER = lib.mkOption {
++      type = lib.types.str;
++      example = "admin@example.com";
++      description = "Email address of the root/admin user.";
++    };
++
++    DEFAULT_LANGUAGE = lib.mkOption {
++      type = lib.types.enum [
++        "ca-ES"
++        "cs-CZ"
++        "de-DE"
++        "en-US"
++        "es-ES"
++        "eu-ES"
++        "fr-FR"
++        "gl-ES"
++        "ru-RU"
++        "ta-IN"
++        "uk-UA"
++        "zh-CN"
++      ];
++      default = "en-US";
++      description = "Default language for the interface.";
++    };
++
++    TMP_DIR = lib.mkOption {
++      type = lib.types.str;
++      default = "/var/cache/liberaforms";
++      description = "Temporary directory for file operations.";
++    };
++
++    E2EE_MODE = lib.mkOption {
++      type = lib.types.enum [
++        "DISABLED"
++        "AVAILABLE"
++        "ENABLED_BY_DEFAULT"
++        "REQUIRED"
++      ];
++      default = "AVAILABLE";
++      description = ''
++        End-to-End Encryption mode for forms.
++
++        - **DISABLED**: E2EE not available
++        - **AVAILABLE**: Users may enable E2EE per form
++        - **ENABLED_BY_DEFAULT**: E2EE enabled by default, users may decline
++        - **REQUIRED**: E2EE required, unencrypted forms cannot be created
++      '';
++    };
++
++    TOKEN_EXPIRATION = lib.mkOption {
++      type = lib.types.int;
++      default = 604800;
++      example = 86400;
++      description = ''
++        Maximum valid age for password resets and invitations, in seconds.
++        86400 = 24h, 604800 = 7 days.
++      '';
++    };
++
++    SECONDS_TO_POST = lib.mkOption {
++      type = lib.types.int;
++      default = 20;
++      description = ''
++        Client-side spam prevention.
++        Forms submitted before this many seconds must wait. Set to 0 to disable.
++      '';
++    };
++
++    SESSION_TYPE = lib.mkOption {
++      type = lib.types.enum [
++        "filesystem"
++        "memcached"
++        "sqlalchemy"
++      ];
++      default = "filesystem";
++      description = ''
++        Session storage backend.
++        Using 'filesystem' is good for most installations, while 'sqlalchemy' is good for development and smaller installations.
++        Using 'memcached' is good for larger installations, but requires a Memcached server.
++      '';
++    };
++
++    ENABLE_CONFIRMATION_EMAIL = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Enable confirmation emails for form submissions.";
++    };
++
++    ENABLE_UPLOADS = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      description = "Enable file uploads on forms.";
++    };
++
++    ENABLE_REMOTE_STORAGE = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Enable remote storage (S3-compatible) for uploads.";
++    };
++
++    TOTAL_UPLOADS_LIMIT = lib.mkOption {
++      type = lib.types.str;
++      default = "1 GB";
++      description = "Total storage limit for all uploads combined.";
++    };
++
++    DEFAULT_USER_UPLOADS_LIMIT = lib.mkOption {
++      type = lib.types.str;
++      default = "50 MB";
++      description = "Default storage limit per user.";
++    };
++
++    MAX_MEDIA_SIZE = lib.mkOption {
++      type = lib.types.int;
++      default = 512000;
++      description = "Maximum media file size in bytes (512000 = 500 KiB).";
++    };
++
++    MAX_ATTACHMENT_SIZE = lib.mkOption {
++      type = lib.types.int;
++      default = 1572864;
++      description = "Maximum attachment file size in bytes (1572864 = 1.5 MiB).";
++    };
++
++    LOG_DIR = lib.mkOption {
++      type = lib.types.str;
++      default = "/var/log/liberaforms";
++      description = "Directory where logs will be saved.";
++    };
++
++    DEFAULT_TIMEZONE = lib.mkOption {
++      type = lib.types.str;
++      default = "Europe/Madrid";
++      description = ''
++        Default timezone.
++        See [assets/timezones.txt](https://codeberg.org/LiberaForms/server/src/branch/main/assets/timezones.txt) for valid options.
++      '';
++    };
++
++    ENABLE_RSS_FEED = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Enable RSS feed for public forms.";
++    };
++
++    ENABLE_PROMETHEUS_METRICS = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Enable Prometheus /metrics endpoint for monitoring.";
++    };
++
++    FLASK_CONFIG = lib.mkOption {
++      type = lib.types.enum [
++        "production"
++        "development"
++      ];
++      default = "production";
++      description = "Flask application configuration mode.";
++    };
++
++    FLASK_DEBUG = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Enable Flask debug mode.";
++    };
++
++    LOG_LEVEL = lib.mkOption {
++      type = lib.types.enum [
++        "CRITICAL"
++        "ERROR"
++        "WARNING"
++        "INFO"
++        "DEBUG"
++      ];
++      default = "INFO";
++      description = ''
++        Logging level.
++
++        CRITICAL:50 <- ERROR:40 <- WARNING:30 <- INFO:20 <- DEBUG:10.
++      '';
++    };
++
++    LOG_SERVER_PORT = lib.mkOption {
++      type = lib.types.int;
++      default = 9000;
++      description = "Port for the log server.";
++    };
++  };
++}
