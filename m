@@ -1,41 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dehylton" <dehylton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 2.2.6 -> 2.2.8
-Date: Thu, 10 Dec 2026 20:23:53 +0000
-Message-ID: <600406.c7599340404@nixpkgs.nixlore.dev>
-In-Reply-To: <600406@nixpkgs.nixlore.dev>
-References: <600406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/nixos: fix postgres version in manual text
+Date: Fri, 04 Dec 2026 20:51:41 +0000
+Message-ID: <597648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600406#issuecomment-7599340404
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597648
+X-GitHub-Login: dehylton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204205141.gU7rlUyMPTQlTL1RSOqRimEjHH0Fpkbvd-rplaWT7aw@z>
 
-## `nixpkgs-review` result
+Amend description to match PostgreSQL version in the configuration example. The configuration code example showed v18, but the description of the example showed v14. This change merely makes the two version references match.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 600406`
-Commit: `28f4c0452625324f73925dcb278c31f0314d4794`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cherry-studio
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- cherry-studio
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- cherry-studio
+GitHub: https://github.com/NixOS/nixpkgs/pull/597648
+base-commit: 4246885e2ead69bb4dcad400fe27efc3ea3b2b4d
