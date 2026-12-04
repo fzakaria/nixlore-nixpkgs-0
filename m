@@ -1,27 +1,27 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
-Date: Fri, 04 Dec 2026 23:44:14 +0000
-Message-ID: <597271.rc4807378919@nixpkgs.nixlore.dev>
-In-Reply-To: <597271.patch.c40b95e5bb84@nixpkgs.nixlore.dev>
-References: <597271@nixpkgs.nixlore.dev> <597271.patch.c40b95e5bb84@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 23:51:04 +0000
+Message-ID: <597271.rc4807431414@nixpkgs.nixlore.dev>
+In-Reply-To: <597271.rc4798864296@nixpkgs.nixlore.dev>
+References: <597271@nixpkgs.nixlore.dev> <597271.rc4798864296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4807378919
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4807431414
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matrix/lk-jwt-service.nix b/nixos/tests/matrix/lk-jwt-service.nix
-> @@ -5,21 +5,68 @@
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -6,38 +6,103 @@
 > [...]
-> +      keyFileContent = builtins.toFile "lk-jwt-service-key" "f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE";
-> +
-> +      # example as config from upstream documentation
-> +      appserviceConfig = builtins.toFile "lk-jwt-service.json" (
-> +        builtins.toJSON {
-> +          id = "lk-jwt-service";
-> +          as_token = "<random token 1>";
-> +          hs_token = "<random token 2>";
+> +  importCredentialsEnv = mapAttrs (_name: value: "%d/${value}") importCredentials;
+>  in
+>  {
+> -  meta.maintainers = [ lib.maintainers.quadradical ];
+> +  meta.maintainers = with lib.maintainers; [
+> +    quadradical
+> +    rntpts
+> +  ];
 
-Yes, these literal strings work.
+That's fine, but can you remove me please, I am aiming to not be using lk-jwt-service soon, this PR will probably be the last review I do.
