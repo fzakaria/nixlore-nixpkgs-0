@@ -1,98 +1,80 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.eigenpy: add accelerate & suitesparse support, fix testing
-Date: Fri, 04 Dec 2026 16:37:25 +0000
-Message-ID: <597560.patch.78a9cab6ee25@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.eigenpy: add testers.hasCmakeConfigModules
+Date: Fri, 04 Dec 2026 16:37:26 +0000
+Message-ID: <597560.patch.87ae8922898b@nixpkgs.nixlore.dev>
 In-Reply-To: <597560@nixpkgs.nixlore.dev>
 References: <597560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597560/commits/78a9cab6ee25ac5e31c4c2746f6b3b7c3a847bb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597560/commits/87ae8922898b2c993fb5d61cc025affcaaef8078
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stack-of-tasks/eigenpy/compare/v3.13.0...v3.14.0
-
-Changelog: https://github.com/stack-of-tasks/eigenpy/releases/tag/v3.14.0
 ---
- .../python-modules/eigenpy/default.nix        | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ .../python-modules/eigenpy/default.nix        | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index a020a0048afc..827613d23f6c 100644
+index 827613d23f6c..3cbe1d254a82 100644
 --- a/pkgs/development/python-modules/eigenpy/default.nix
 +++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
+@@ -6,9 +6,6 @@
    fontconfig,
-+  stdenv,
+   stdenv,
  
-   # nativeBuildInputs
-   scipy,
-@@ -11,12 +12,15 @@
+-  # nativeBuildInputs
+-  scipy,
+-
    # buildInputs
    boost,
    jrl-cmakemodules,
-+  suitesparse,
- 
-   # propagatedBuildInputs
+@@ -18,6 +15,10 @@
    eigen,
    numpy,
--}:
  
-+  # options
-+  withCholmod ? false,
-+}:
- buildPythonPackage (finalAttrs: {
-   pname = "eigenpy";
-   version = "3.14.0";
-@@ -36,34 +40,36 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
--    "-DINSTALL_DOCUMENTATION=ON"
--    "-DBUILD_TESTING=ON"
--    "-DBUILD_TESTING_SCIPY=ON"
-+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doInstallCheck)
-+    (lib.cmakeBool "BUILD_TESTING_SCIPY" finalAttrs.finalPackage.doInstallCheck)
-+    (lib.cmakeBool "BUILD_WITH_CHOLMOD_SUPPORT" withCholmod)
-+    (lib.cmakeBool "BUILD_WITH_ACCELERATE_SUPPORT" stdenv.hostPlatform.isDarwin)
-   ];
- 
-   # Fontconfig error: Cannot load default config file: No such file: (null)
-   env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
- 
--  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs ++ [
--    scipy
--  ];
-+  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
++  # checks
++  scipy,
++  testers,
++
+   # options
+   withCholmod ? false,
+ }:
+@@ -52,12 +53,12 @@ buildPythonPackage (finalAttrs: {
+   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
  
    buildInputs = [
-     boost
+-    boost
      jrl-cmakemodules
--  ];
-+  ]
-+  ++ lib.optional withCholmod suitesparse;
+   ]
+   ++ lib.optional withCholmod suitesparse;
  
    propagatedBuildInputs = [
++    boost
      eigen
      numpy
    ];
+@@ -68,7 +69,14 @@ buildPythonPackage (finalAttrs: {
+     scipy
+   ];
  
--  preInstallCheck = ''
--    make test
--  '';
--
-   pythonImportsCheck = [ "eigenpy" ];
+-  passthru = { inherit withCholmod; };
++  passthru = {
++    inherit withCholmod;
++    tests = {
++      cmake-config = testers.hasCmakeConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++    };
++  };
  
-+  checkInputs = [
-+    scipy
-+  ];
-+
-+  passthru = { inherit withCholmod; };
-+
    meta = {
      description = "Bindings between Numpy and Eigen using Boost.Python";
-     homepage = "https://github.com/stack-of-tasks/eigenpy";
+@@ -80,5 +88,6 @@ buildPythonPackage (finalAttrs: {
+       wegank
+     ];
+     platforms = lib.platforms.unix;
++    cmakeConfigModules = [ "eigenpy" ];
+   };
+ })
