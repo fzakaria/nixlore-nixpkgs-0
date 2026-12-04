@@ -1,25 +1,96 @@
-From: "0x48piraj" <0x48piraj@users.noreply.github.com>
+From: "Llamato" <Llamato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cef-binary: patch ANGLE libraries only before CEF 152
-Date: Wed, 02 Dec 2026 03:44:59 +0000
-Message-ID: <571896.c7334200348@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 00:46:24 +0000
+Message-ID: <571896.c7397145235@nixpkgs.nixlore.dev>
 In-Reply-To: <571896@nixpkgs.nixlore.dev>
 References: <571896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571896#issuecomment-7334200348
-X-GitHub-Login: 0x48piraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571896#issuecomment-7397145235
+X-GitHub-Login: Llamato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ilkecan and @thunze. I dropped the CEF 156 bump from this PR so it only makes `withAngleLibs` work. The bump moves to a follow-up PR together with readest and the question of which supported branch to ship.
+## `nixpkgs-review` result
 
-Changes since the last push:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-* The `withAngleLibs` default now comes from `finalAttrs.version`. Packages that switch CEF through `overrideAttrs` get the right default (karere in #592630 and dorion in #579758).
-* The cutoff stays at 152. The default cef-binary is still 151.x here and its output stays the same as on master.
-* Rebased onto current master. The obs-studio commit now says OBS is on CEF 7871.
+Command: `nixpkgs-review pr 571896`
+Commit: `ca8357c9d7d37b18aee126839628ecbbd82427dd`
 
-Updated the PR description with the tests and all.
+---
+### `x86_64-linux`
 
-I also took out the `update.sh` change that picks the highest stable version instead of the first one in `index.json`. I can bring it back here if its preferred in this PR, personally I think it goes well with the bump follow-up PR _(happy to make)_.
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- intellij-idea-oss
+- pycharm-oss
+
+  :white_check_mark: 65 packages built:
+
+- bolt-launcher
+- cef-binary
+- deadlock-mod-manager-cef
+- graphite
+- jetbrains.jcef
+- jetbrains.jcef-21
+- jetbrains.jdk
+- jetbrains.jdk-21
+- linux-wallpaperengine
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.distroav
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-advanced-masks
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-bilibili-stream
+- obs-studio-plugins.obs-browser-transition
+- obs-studio-plugins.obs-color-monitor
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-dir-watch-media
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-markdown
+- obs-studio-plugins.obs-media-controls
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-plugin-countdown
+- obs-studio-plugins.obs-recursion-effect
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-rgb-levels
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-scene-as-transition
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-stroke-glow-shadow
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-vnc
+- obs-studio-plugins.obs-wayland-hotkeys
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.pixel-art
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- readest
