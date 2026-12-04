@@ -1,540 +1,298 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/liberaforms: init
-Date: Fri, 04 Dec 2026 13:46:05 +0000
-Message-ID: <597506.patch.ead871a4a675@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.liberaforms: init
+Date: Fri, 04 Dec 2026 13:46:06 +0000
+Message-ID: <597506.patch.02b2aa22f30b@nixpkgs.nixlore.dev>
 In-Reply-To: <597506@nixpkgs.nixlore.dev>
 References: <597506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597506/commits/ead871a4a67584ef007ca857c2eeea6cf8777468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597506/commits/02b2aa22f30b3a1f53344c5d86e2f44e09ef662c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: eljamm <fedi.jamoussi@protonmail.ch>
-(cherry picked from commit cc4c28a24e9745a9990d93227bde20dac6b34f90)
+(cherry picked from commit 107849d55e2c18ba46adc72babf82e87546c5a86)
 ---
- .../manual/release-notes/rl-2705.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../networking/liberaforms/default.nix        | 154 +++++++++++++
- .../networking/liberaforms/reverse-proxy.nix  | 111 ++++++++++
- .../networking/liberaforms/settings.nix       | 205 ++++++++++++++++++
- 5 files changed, 473 insertions(+)
- create mode 100644 nixos/modules/services/networking/liberaforms/default.nix
- create mode 100644 nixos/modules/services/networking/liberaforms/reverse-proxy.nix
- create mode 100644 nixos/modules/services/networking/liberaforms/settings.nix
+ .../networking/liberaforms/default.nix        | 85 +++++++++++++---
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/liberaforms.nix                   | 97 +++++++++++++++++++
+ pkgs/by-name/li/liberaforms/package.nix       |  5 +
+ 4 files changed, 177 insertions(+), 11 deletions(-)
+ create mode 100644 nixos/tests/liberaforms.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 3b7a3b31f544..bbcc0fac0dd8 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -12,6 +12,8 @@
- 
- - Create the first release note entry in this section!
- 
-+- [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
-+
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d5a46a87f30d..78fb03b7e722 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1331,6 +1331,7 @@
-   ./services/networking/krill.nix
-   ./services/networking/lambdabot.nix
-   ./services/networking/legit.nix
-+  ./services/networking/liberaforms
-   ./services/networking/libreqos.nix
-   ./services/networking/libreswan.nix
-   ./services/networking/livekit-ingress.nix
 diff --git a/nixos/modules/services/networking/liberaforms/default.nix b/nixos/modules/services/networking/liberaforms/default.nix
-new file mode 100644
-index 000000000000..c9e9a59c3c1c
---- /dev/null
+index c9e9a59c3c1c..f92b3c697171 100644
+--- a/nixos/modules/services/networking/liberaforms/default.nix
 +++ b/nixos/modules/services/networking/liberaforms/default.nix
-@@ -0,0 +1,154 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.liberaforms;
-+
-+  format = pkgs.formats.pythonVars { };
-+  settingsFile = format.generate "dotenv" cfg.settings;
-+
-+  stateDir = "/var/lib/liberaforms";
-+in
-+
-+{
-+  imports = [
-+    ./reverse-proxy.nix
-+  ];
-+
-+  options.services.liberaforms = {
-+    enable = lib.mkEnableOption "LiberaForms";
-+    package = lib.mkPackageOption pkgs "liberaforms" { };
-+
-+    port = lib.mkOption {
-+      type = lib.types.port;
-+      default = 8000;
-+      description = "Liberaforms service port.";
-+    };
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Open the ports in the firewall";
-+    };
-+
-+    secrets = {
-+      keyFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.externalPath;
-+        default = null;
-+        example = "/run/keys/liberaforms-secret-key";
+@@ -35,6 +35,54 @@ in
+       description = "Open the ports in the firewall";
+     };
+ 
++    database = {
++      createLocally = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
 +        description = ''
-+          File containing the secret key for session management and CSRF protection.
-+          Generate with: python3 -c 'import secrets; print(secrets.token_hex(32))'.
++          Whether to create the PostgreSQL database and user locally.
++          Disable this when using an external PostgreSQL server.
 +        '';
 +      };
-+
-+      cryptoFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.externalPath;
-+        default = null;
-+        example = "/run/keys/liberaforms-crypto-key";
-+        description = ''
-+          Encryption key for form data. Required if E2EE_MODE is not DISABLED.
-+          Generate with: liberaforms-flask cryptokey create
-+        '';
-+      };
-+    };
-+
-+    settings = lib.mkOption {
-+      type = lib.types.submodule (lib.modules.importApply ./settings.nix { inherit format; });
-+      default = { };
-+      description = ''
-+        Configuration for LiberaForms, which will be passed as environment variables.
-+        See <https://codeberg.org/LiberaForms/server/src/branch/main/dotenv.example>.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.secrets.keyFile != null;
-+        message = "`services.liberaforms.secrets.keyFile` must be set to a file containing the secret key.";
-+      }
-+      {
-+        assertion = !(cfg.settings ? SECRET_KEY);
-+        message = "Use `services.liberaforms.secrets.keyFile`, instead.";
-+      }
-+      {
-+        assertion = !(cfg.settings ? CRYPTO_KEY);
-+        message = "Use `services.liberaforms.secrets.cryptoFile`, instead.";
-+      }
-+    ];
-+
-+    systemd.services.liberaforms = {
-+      description = "LiberaForms";
-+      wantedBy = [ "multi-user.target" ];
-+      requires = [ "postgresql.target" ];
-+      after = [
-+        "network.target"
-+        "postgresql.target"
-+      ];
-+      environment = {
-+        PGHOST = "/run/postgresql";
-+        PGDATABASE = "liberaforms";
-+        ENV_FILE = settingsFile;
-+        UPLOADS_DIR = "${stateDir}/uploads";
-+      };
-+      serviceConfig = {
-+        User = "liberaforms";
-+        Group = "liberaforms";
-+        Restart = "on-failure";
-+        RestartSec = 5;
-+        CacheDirectory = "liberaforms";
-+        LogsDirectory = "liberaforms";
-+        StateDirectory = "liberaforms";
-+        WorkingDirectory = stateDir;
-+        LoadCredential = [
-+          "secret-key:${cfg.secrets.keyFile}"
-+        ]
-+        ++ lib.optional (cfg.secrets.cryptoFile != null) "crypto-key:${cfg.secrets.cryptoFile}";
-+      };
-+      unitConfig = {
-+        StartLimitBurst = 5;
-+        StartLimitInterval = 100;
-+      };
-+      path = [ cfg.package ];
-+      script = ''
-+        export SECRET_KEY="$(<"$CREDENTIALS_DIRECTORY/secret-key")"
-+
-+        ${lib.optionalString (cfg.secrets.cryptoFile != null) ''
-+          export CRYPTO_KEY="$(<"$CREDENTIALS_DIRECTORY/crypto-key")"
-+        ''}
-+
-+        liberaforms-flask database upgrade
-+        exec liberaforms --bind "127.0.0.1:${toString cfg.port}"
-+      '';
-+    };
-+
-+    services.postgresql = {
-+      enable = true;
-+      ensureUsers = [
-+        {
-+          name = "liberaforms";
-+          ensureDBOwnership = true;
-+        }
-+      ];
-+      ensureDatabases = [ "liberaforms" ];
-+    };
-+
-+    users = {
-+      users.liberaforms = {
-+        isSystemUser = true;
-+        group = "liberaforms";
-+      };
-+      groups.liberaforms = { };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall && !cfg.reverseProxy.enable) [
-+      cfg.port
-+    ];
-+  };
-+}
-diff --git a/nixos/modules/services/networking/liberaforms/reverse-proxy.nix b/nixos/modules/services/networking/liberaforms/reverse-proxy.nix
-new file mode 100644
-index 000000000000..eb9508f430f2
---- /dev/null
-+++ b/nixos/modules/services/networking/liberaforms/reverse-proxy.nix
-@@ -0,0 +1,111 @@
-+{
-+  config,
-+  lib,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.liberaforms;
-+  stateDir = "/var/lib/liberaforms";
-+in
-+
-+{
-+  options.services.liberaforms = {
-+    reverseProxy = {
-+      enable = lib.mkEnableOption "a HTTP reverse proxy for LiberaForms";
 +
 +      host = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = null;
-+        example = "liberaforms.localdomain";
-+        description = ''
-+          The fully qualified domain name to bind to. Sets `services.liberaforms.settings.BASE_URL`.
-+
-+          This is required when using `services.liberaforms.reverseProxy.enable = true`.
-+        '';
++        type = lib.types.str;
++        default = "/run/postgresql";
++        example = "db.example.com";
++        description = "Database host address or Unix socket directory.";
 +      };
-+      ssl = lib.mkOption {
-+        type = lib.types.nullOr lib.types.bool;
-+        default = null;
-+        example = true;
-+        description = ''
-+          Whether to enable SSL for the reverse proxy.
 +
-+          This is required when using `services.liberaforms.reverseProxy.enable = true`.
++      port = lib.mkOption {
++        type = lib.types.nullOr lib.types.port;
++        default = null;
++        example = 5432;
++        description = "Database port.";
++      };
++
++      name = lib.mkOption {
++        type = lib.types.str;
++        default = "liberaforms";
++        description = "Database name.";
++      };
++
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "liberaforms";
++        description = "Database user.";
++      };
++
++      passwordFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.externalPath;
++        default = null;
++        example = "/run/keys/liberaforms-db-password";
++        description = ''
++          File containing the password for `database.user`.
++          Not required when `database.createLocally` is enabled,
++          because local connections use peer authentication over the Unix socket.
 +        '';
 +      };
 +    };
-+  };
 +
-+  config = lib.mkIf (cfg.enable && cfg.reverseProxy.enable) {
-+    assertions = [
+     secrets = {
+       keyFile = lib.mkOption {
+         type = lib.types.nullOr lib.types.externalPath;
+@@ -81,21 +129,31 @@ in
+         assertion = !(cfg.settings ? CRYPTO_KEY);
+         message = "Use `services.liberaforms.secrets.cryptoFile`, instead.";
+       }
 +      {
-+        assertion = (cfg.reverseProxy.host != null) && (cfg.reverseProxy.ssl != null);
++        assertion = !(cfg.database.createLocally && (cfg.database.user != "liberaforms"));
 +        message = ''
-+          `services.liberaforms.reverseProxy.enable` requires `services.liberaforms.reverseProxy.host` and `services.liberaforms.reverseProxy.ssl` to be set.
++          `services.liberaforms.database.user` must be "liberaforms" when
++          `services.liberaforms.database.createLocally` is enabled,
++          because local connections use peer authentication.
 +        '';
 +      }
-+    ];
+     ];
+ 
+     systemd.services.liberaforms = {
+       description = "LiberaForms";
+       wantedBy = [ "multi-user.target" ];
+-      requires = [ "postgresql.target" ];
+-      after = [
+-        "network.target"
+-        "postgresql.target"
+-      ];
++      requires = lib.optional cfg.database.createLocally "postgresql.target";
++      after = [ "network.target" ] ++ lib.optional cfg.database.createLocally "postgresql.target";
+       environment = {
+-        PGHOST = "/run/postgresql";
+-        PGDATABASE = "liberaforms";
+         ENV_FILE = settingsFile;
+         UPLOADS_DIR = "${stateDir}/uploads";
 +
-+    services.liberaforms.settings.BASE_URL = lib.mkDefault "${
-+      if cfg.reverseProxy.ssl then "https" else "http"
-+    }://${cfg.reverseProxy.host}";
++        PGDATABASE = cfg.database.name;
++        PGHOST = cfg.database.host;
++        PGUSER = cfg.database.user;
++      }
++      // lib.optionalAttrs (cfg.database.port != null) {
++        PGPORT = toString cfg.database.port;
+       };
+       serviceConfig = {
+         User = "liberaforms";
+@@ -109,7 +167,8 @@ in
+         LoadCredential = [
+           "secret-key:${cfg.secrets.keyFile}"
+         ]
+-        ++ lib.optional (cfg.secrets.cryptoFile != null) "crypto-key:${cfg.secrets.cryptoFile}";
++        ++ lib.optional (cfg.secrets.cryptoFile != null) "crypto-key:${cfg.secrets.cryptoFile}"
++        ++ lib.optional (cfg.database.passwordFile != null) "db-password:${cfg.database.passwordFile}";
+       };
+       unitConfig = {
+         StartLimitBurst = 5;
+@@ -123,20 +182,24 @@ in
+           export CRYPTO_KEY="$(<"$CREDENTIALS_DIRECTORY/crypto-key")"
+         ''}
+ 
++        ${lib.optionalString (cfg.database.passwordFile != null) ''
++          export PGPASSWORD="$(<"$CREDENTIALS_DIRECTORY/db-password")"
++        ''}
 +
-+    # See:
-+    # https://codeberg.org/LiberaForms/server/src/branch/main/docs/nginx.example
-+    services.nginx = {
-+      enable = true;
-+
-+      virtualHosts.${cfg.reverseProxy.host} = {
-+        enableACME = lib.mkDefault cfg.reverseProxy.ssl;
-+        forceSSL = lib.mkDefault cfg.reverseProxy.ssl;
-+
-+        extraConfig = ''
-+          add_header Referrer-Policy "origin-when-cross-origin";
-+          add_header X-Content-Type-Options nosniff;
-+
-+          client_max_body_size 2m;
-+        '';
-+
-+        locations = {
-+          "/" = {
-+            recommendedProxySettings = true;
-+            proxyPass = "http://127.0.0.1:${toString cfg.port}";
-+            extraConfig = ''
-+              proxy_pass_header server;
-+              if ($request_uri !~ "/embed") {
-+                 add_header Referrer-Policy "origin-when-cross-origin";
-+                 add_header X-Content-Type-Options nosniff;
-+                 add_header X-Frame-Options "SAMEORIGIN";
-+              }
-+            '';
-+          };
-+          "/static/" = {
-+            alias = "${cfg.package}/share/liberaforms/liberaforms/static/";
-+          };
-+          "= /favicon.ico" = {
-+            alias = "${stateDir}/uploads/media/brand/favicon.ico";
-+          };
-+          "= /logo.png" = {
-+            alias = "${stateDir}/uploads/media/brand/logo.png";
-+          };
-+          "/file/media/" = {
-+            alias = "${stateDir}/uploads/media/";
-+          };
-+          "/metrics" = {
-+            return = 404;
-+          };
-+        };
-+      };
-+    };
-+
-+    security.acme = lib.mkIf cfg.reverseProxy.ssl {
-+      acceptTerms = lib.mkDefault true;
-+      defaults.email = lib.mkDefault cfg.settings.ROOT_USER;
-+    };
-+
-+    users.groups.liberaforms.members = [
-+      config.services.nginx.user
-+    ];
-+  };
-+}
-diff --git a/nixos/modules/services/networking/liberaforms/settings.nix b/nixos/modules/services/networking/liberaforms/settings.nix
+         liberaforms-flask database upgrade
+         exec liberaforms --bind "127.0.0.1:${toString cfg.port}"
+       '';
+     };
+ 
+-    services.postgresql = {
++    services.postgresql = lib.mkIf cfg.database.createLocally {
+       enable = true;
+       ensureUsers = [
+         {
+-          name = "liberaforms";
++          name = cfg.database.user;
+           ensureDBOwnership = true;
+         }
+       ];
+-      ensureDatabases = [ "liberaforms" ];
++      ensureDatabases = [ cfg.database.name ];
+     };
+ 
+     users = {
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0d1929e25c92..91ba0dbf5512 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1030,6 +1030,7 @@ in
+   lemurs-wayland-script = runTest ./lemurs/lemurs-wayland-script.nix;
+   lemurs-xorg = runTest ./lemurs/lemurs-xorg.nix;
+   lemurs-xorg-script = runTest ./lemurs/lemurs-xorg-script.nix;
++  liberaforms = runTest ./liberaforms.nix;
+   libinput = runTest ./libinput.nix;
+   librechat = runTest ./librechat.nix;
+   librenms = runTest ./librenms.nix;
+diff --git a/nixos/tests/liberaforms.nix b/nixos/tests/liberaforms.nix
 new file mode 100644
-index 000000000000..cb2f07d3c8ba
+index 000000000000..18408384659d
 --- /dev/null
-+++ b/nixos/modules/services/networking/liberaforms/settings.nix
-@@ -0,0 +1,205 @@
-+{ format }:
-+
++++ b/nixos/tests/liberaforms.nix
+@@ -0,0 +1,97 @@
 +{
 +  lib,
 +  ...
 +}:
++
 +{
-+  freeformType = format.type;
++  name = "liberaforms";
++  meta.maintainers = lib.teams.ngi.members;
 +
-+  options = {
-+    BASE_URL = lib.mkOption {
-+      type = lib.types.str;
-+      example = "https://mydomain.com";
-+      description = "Base URL for the LiberaForms instance.";
-+    };
++  nodes = {
++    machine =
++      { pkgs, ... }:
++      {
++        imports = [
++          {
++            services.liberaforms = {
++              enable = true;
++              openFirewall = true;
 +
-+    ROOT_USER = lib.mkOption {
-+      type = lib.types.str;
-+      example = "admin@example.com";
-+      description = "Email address of the root/admin user.";
-+    };
++              reverseProxy = {
++                enable = true;
++                ssl = false;
++                host = "liberaforms.test";
++              };
 +
-+    DEFAULT_LANGUAGE = lib.mkOption {
-+      type = lib.types.enum [
-+        "ca-ES"
-+        "cs-CZ"
-+        "de-DE"
-+        "en-US"
-+        "es-ES"
-+        "eu-ES"
-+        "fr-FR"
-+        "gl-ES"
-+        "ru-RU"
-+        "ta-IN"
-+        "uk-UA"
-+        "zh-CN"
-+      ];
-+      default = "en-US";
-+      description = "Default language for the interface.";
-+    };
++              secrets.keyFile = "/etc/liberaforms-secret";
 +
-+    TMP_DIR = lib.mkOption {
-+      type = lib.types.str;
-+      default = "/var/cache/liberaforms";
-+      description = "Temporary directory for file operations.";
-+    };
++              settings = {
++                ROOT_USER = "ngi@nixos.org";
++                SESSION_TYPE = "filesystem";
++                TOKEN_EXPIRATION = 604800;
++                DEFAULT_TIMEZONE = "Asia/Shanghai";
++                TOTAL_UPLOADS_LIMIT = "1 GB";
++                DEFAULT_USER_UPLOADS_LIMIT = "50 MB";
++                ENABLE_REMOTE_STORAGE = false;
++                MAX_MEDIA_SIZE = 512000;
++                MAX_ATTACHMENT_SIZE = 1572864;
++                ENABLE_PROMETHEUS_METRICS = false;
++                ENABLE_RSS_FEED = false;
++                DEFAULT_LANGUAGE = "en-US";
++              };
++            };
 +
-+    E2EE_MODE = lib.mkOption {
-+      type = lib.types.enum [
-+        "DISABLED"
-+        "AVAILABLE"
-+        "ENABLED_BY_DEFAULT"
-+        "REQUIRED"
-+      ];
-+      default = "AVAILABLE";
-+      description = ''
-+        End-to-End Encryption mode for forms.
++            networking.extraHosts = ''
++              127.0.0.1 liberaforms.test
++            '';
++          }
++        ];
 +
-+        - **DISABLED**: E2EE not available
-+        - **AVAILABLE**: Users may enable E2EE per form
-+        - **ENABLED_BY_DEFAULT**: E2EE enabled by default, users may decline
-+        - **REQUIRED**: E2EE required, unencrypted forms cannot be created
-+      '';
-+    };
-+
-+    TOKEN_EXPIRATION = lib.mkOption {
-+      type = lib.types.int;
-+      default = 604800;
-+      example = 86400;
-+      description = ''
-+        Maximum valid age for password resets and invitations, in seconds.
-+        86400 = 24h, 604800 = 7 days.
-+      '';
-+    };
-+
-+    SECONDS_TO_POST = lib.mkOption {
-+      type = lib.types.int;
-+      default = 20;
-+      description = ''
-+        Client-side spam prevention.
-+        Forms submitted before this many seconds must wait. Set to 0 to disable.
-+      '';
-+    };
-+
-+    SESSION_TYPE = lib.mkOption {
-+      type = lib.types.enum [
-+        "filesystem"
-+        "memcached"
-+        "sqlalchemy"
-+      ];
-+      default = "filesystem";
-+      description = ''
-+        Session storage backend.
-+        Using 'filesystem' is good for most installations, while 'sqlalchemy' is good for development and smaller installations.
-+        Using 'memcached' is good for larger installations, but requires a Memcached server.
-+      '';
-+    };
-+
-+    ENABLE_CONFIRMATION_EMAIL = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable confirmation emails for form submissions.";
-+    };
-+
-+    ENABLE_UPLOADS = lib.mkOption {
-+      type = lib.types.bool;
-+      default = true;
-+      description = "Enable file uploads on forms.";
-+    };
-+
-+    ENABLE_REMOTE_STORAGE = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable remote storage (S3-compatible) for uploads.";
-+    };
-+
-+    TOTAL_UPLOADS_LIMIT = lib.mkOption {
-+      type = lib.types.str;
-+      default = "1 GB";
-+      description = "Total storage limit for all uploads combined.";
-+    };
-+
-+    DEFAULT_USER_UPLOADS_LIMIT = lib.mkOption {
-+      type = lib.types.str;
-+      default = "50 MB";
-+      description = "Default storage limit per user.";
-+    };
-+
-+    MAX_MEDIA_SIZE = lib.mkOption {
-+      type = lib.types.int;
-+      default = 512000;
-+      description = "Maximum media file size in bytes (512000 = 500 KiB).";
-+    };
-+
-+    MAX_ATTACHMENT_SIZE = lib.mkOption {
-+      type = lib.types.int;
-+      default = 1572864;
-+      description = "Maximum attachment file size in bytes (1572864 = 1.5 MiB).";
-+    };
-+
-+    LOG_DIR = lib.mkOption {
-+      type = lib.types.str;
-+      default = "/var/log/liberaforms";
-+      description = "Directory where logs will be saved.";
-+    };
-+
-+    DEFAULT_TIMEZONE = lib.mkOption {
-+      type = lib.types.str;
-+      default = "Europe/Madrid";
-+      description = ''
-+        Default timezone.
-+        See [assets/timezones.txt](https://codeberg.org/LiberaForms/server/src/branch/main/assets/timezones.txt) for valid options.
-+      '';
-+    };
-+
-+    ENABLE_RSS_FEED = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable RSS feed for public forms.";
-+    };
-+
-+    ENABLE_PROMETHEUS_METRICS = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable Prometheus /metrics endpoint for monitoring.";
-+    };
-+
-+    FLASK_CONFIG = lib.mkOption {
-+      type = lib.types.enum [
-+        "production"
-+        "development"
-+      ];
-+      default = "production";
-+      description = "Flask application configuration mode.";
-+    };
-+
-+    FLASK_DEBUG = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable Flask debug mode.";
-+    };
-+
-+    LOG_LEVEL = lib.mkOption {
-+      type = lib.types.enum [
-+        "CRITICAL"
-+        "ERROR"
-+        "WARNING"
-+        "INFO"
-+        "DEBUG"
-+      ];
-+      default = "INFO";
-+      description = ''
-+        Logging level.
-+
-+        CRITICAL:50 <- ERROR:40 <- WARNING:30 <- INFO:20 <- DEBUG:10.
-+      '';
-+    };
-+
-+    LOG_SERVER_PORT = lib.mkOption {
-+      type = lib.types.int;
-+      default = 9000;
-+      description = "Port for the log server.";
-+    };
++        # WARN: Don't use this module in production as it will copy the secret
++        # to the world-readable Nix store.
++        environment.etc."liberaforms-secret".text = "a_secret_key";
++      };
 +  };
++
++  testScript =
++    { nodes, ... }:
++    let
++      cfg = nodes.machine.services.liberaforms;
++    in
++    # python
++    ''
++      start_all()
++      machine.wait_for_unit("multi-user.target")
++
++      machine.wait_for_unit("liberaforms.service")
++      machine.wait_until_succeeds("curl --fail http://0.0.0.0:${toString cfg.port}/")
++
++      machine.wait_for_unit("nginx.service")
++      machine.wait_until_succeeds(
++          "curl --fail --resolve liberaforms.test:80:127.0.0.1 ${cfg.settings.BASE_URL}"
++      )
++      machine.succeed(
++          "curl -sI --resolve liberaforms.test:80:127.0.0.1 ${cfg.settings.BASE_URL}"
++          " | grep -qi 'x-frame-options: SAMEORIGIN'"
++      )
++    '';
++
++  # Debug interactively with:
++  # - nix run -f . nixosTests.liberaforms.driverInteractive -L
++  # - run_tests()
++  interactive.sshBackdoor.enable = true;
++  interactive.nodes.machine =
++    { config, ... }:
++    let
++      cfg = config.services.liberaforms;
++    in
++    {
++      virtualisation.forwardPorts = [
++        {
++          from = "host";
++          host.port = cfg.port;
++          guest.port = if cfg.reverseProxy.enable then 80 else cfg.port;
++        }
++      ];
++    };
 +}
+diff --git a/pkgs/by-name/li/liberaforms/package.nix b/pkgs/by-name/li/liberaforms/package.nix
+index 8ec94b2f1ff0..2cbbaf075468 100644
+--- a/pkgs/by-name/li/liberaforms/package.nix
++++ b/pkgs/by-name/li/liberaforms/package.nix
+@@ -11,6 +11,7 @@
+   libxslt,
+ 
+   # tests
++  nixosTests,
+   postgresqlTestHook,
+ }:
+ 
+@@ -141,6 +142,10 @@ python3Packages.buildPythonPackage (finalAttrs: {
+     cp test.ini.example test.ini
+   '';
+ 
++  passthru = {
++    tests = nixosTests.liberaforms;
++  };
++
+   meta = {
+     description = "Ethical form software";
+     homepage = "https://liberaforms.org";
