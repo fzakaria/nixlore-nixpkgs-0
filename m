@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stackit-objectstorage: 1.8.0 -> 1.9.0
-Date: Fri, 04 Dec 2026 16:35:33 +0000
-Message-ID: <597555.c7417658382@nixpkgs.nixlore.dev>
-In-Reply-To: <597555@nixpkgs.nixlore.dev>
-References: <597555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vba-next: 0-unstable-2026-08-31 -> 0-unstable-2026-11-26
+Date: Fri, 04 Dec 2026 16:40:16 +0000
+Message-ID: <597476.merged.1796402416@nixpkgs.nixlore.dev>
+In-Reply-To: <597476@nixpkgs.nixlore.dev>
+References: <597476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597555#issuecomment-7417658382
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597476
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597555`
-Commit: `01ccb93c61149c580bd43a98754b319c9d391e02`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.stackit-objectstorage
-- python313Packages.stackit-objectstorage
-- prowler
+Merged into master as 6b6723f37bcc52c55bbf1423594404af72b231d9.
