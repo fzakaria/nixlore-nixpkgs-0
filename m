@@ -1,15 +1,15 @@
-From: "nicopap" <nicopap@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: remove stale RUSTONIG_SYSTEM_LIBONIG
-Date: Tue, 01 Dec 2026 08:21:30 +0000
-Message-ID: <560941.c7305211954@nixpkgs.nixlore.dev>
-In-Reply-To: <560941@nixpkgs.nixlore.dev>
-References: <560941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zellijPlugins.room: init at 1.2.1
+Date: Fri, 04 Dec 2026 16:35:08 +0000
+Message-ID: <560732.c7417647847@nixpkgs.nixlore.dev>
+In-Reply-To: <560732@nixpkgs.nixlore.dev>
+References: <560732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560941#issuecomment-7305211954
-X-GitHub-Login: nicopap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560732#issuecomment-7417647847
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A followup PR could also remove the `libgit2` dependency. [Broot doesn't use `git2` since `1.60.0`](https://github.com/Canop/broot/releases/tag/v1.60.0).
+@matthiasbeyer could you merge this please?
