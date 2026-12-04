@@ -1,88 +1,80 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] herdr-core: 0.1.22 -> 0.1.23
-Date: Fri, 04 Dec 2026 22:14:33 +0000
-Message-ID: <597691.patch.b9853d02fa88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] herdr-desktop: 0.1.18 -> 0.1.20
+Date: Fri, 04 Dec 2026 22:14:34 +0000
+Message-ID: <597691.patch.9e7c155cdc25@nixpkgs.nixlore.dev>
 In-Reply-To: <597691@nixpkgs.nixlore.dev>
 References: <597691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597691/commits/b9853d02fa880ac96a3c99a45796076c6aeba21c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597691/commits/9e7c155cdc2528e5919fd764aa793d84f34ad79a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/herdrdev/herdr-core/compare/v0.1.22...v0.1.23
+Diff: https://github.com/herdrdev/herdr-app/compare/v0.1.18...v0.1.20
+
+Changelog: https://github.com/herdrdev/herdr-app/blob/v0.1.20/CHANGELOG.md
 
 Assisted-By: OpenAI GPT-6.2 Sol in omp/19.4.0
 ---
- pkgs/by-name/he/herdr-core/package.nix | 27 +++++++++++++++-----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ pkgs/by-name/he/herdr-desktop/package.nix | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/he/herdr-core/package.nix b/pkgs/by-name/he/herdr-core/package.nix
-index f5694acc1f08..e6253c42dd41 100644
---- a/pkgs/by-name/he/herdr-core/package.nix
-+++ b/pkgs/by-name/he/herdr-core/package.nix
-@@ -23,7 +23,7 @@
- }:
+diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
+index c482875c8986..7afef5be6a35 100644
+--- a/pkgs/by-name/he/herdr-desktop/package.nix
++++ b/pkgs/by-name/he/herdr-desktop/package.nix
+@@ -22,6 +22,7 @@
+   dejavu_fonts,
+   bash,
+   curl,
++  coreutils,
+   git,
+   writableTmpDirAsHomeHook,
+   xdg-utils,
+@@ -40,7 +41,7 @@ let
+ in
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "herdr-core";
--  version = "0.1.22";
-+  version = "0.1.23";
+   pname = "herdr-desktop";
+-  version = "0.1.18";
++  version = "0.1.20";
  
    __structuredAttrs = true;
  
-@@ -32,10 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "herdr-core";
+@@ -49,10 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "herdr-app";
      tag = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-di4jTvmZrMnXCMBli18HCAAKmC23VaydWL1to87y2Ms=";
-+    hash = "sha256-WIVxDba9IIr4sjIxJLrMcz2fAwVrvG6BWJgsSL6vJnM=";
+-    hash = "sha256-DZ1Fa0dvv+oFabF5aeTlg2BErtnhqPi65jU01IkeIic=";
++    hash = "sha256-8W9n2DqsIWNDKSKEl9UyW1g81nLw/O4UgGqODqffLk0=";
    };
  
--  cargoHash = "sha256-TeKSnj/87ABBPpiiU52p1XCTzkq0KueGSS4UJzdDbmY=";
-+  cargoHash = "sha256-vZqzquKU41j3NeEGdzJc/EvTSaz/JDXiHFRlQ9nE0Ls=";
+-  cargoHash = "sha256-VvCvQEnkS1ocY6+kRukd4DTiYA99aSA6c4KZmphz24g=";
++  cargoHash = "sha256-ppyJ74xOUZKgyooWfIycTFKfdXcWMFebrvklCYjLw3I=";
  
    # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
    # Zig reads its root certificates from the system keychains, which the
-@@ -114,11 +114,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         --replace-fail 'run("sha256sum"' 'run("${lib.getExe' coreutils "sha256sum"}"' \
-         --replace-fail '_ => "tar".into()' '_ => "${lib.getExe' libarchive "bsdtar"}".into()'
- 
--      # A first start over SSH reads the login environment by having the
--      # login shell run /usr/bin/env, which the sandbox lacks.
--      substituteInPlace crates/herdr-core/src/platform/linux_login.rs \
--        --replace-fail '/usr/bin/env -0' '${lib.getExe' coreutils "env"} -0'
--
-       # To set up a machine with the same OS and CPU, hc copies its own
-       # binary there. This binary loads its libraries from /nix/store and
-       # calls the tools pinned above, so the copy fails on any machine that
-@@ -134,15 +129,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       substituteInPlace crates/herdr-core/src/remote/tests.rs \
-         --replace-fail 'std::path::PathBuf::from(format!("/var/tmp/hc-poll-{}"' 'crate::test_tmp().join(format!("hc-poll-{}"'
- 
--      # The login environment tests use /bin/bash as the login shell.
-+      # Login profiles in the tests need tools even when the login PATH
-+      # points to system directories outside the sandbox.
-       substituteInPlace crates/herdr-core/tests/login_environment.rs \
--        --replace-fail '"/bin/bash"' '"${lib.getExe bash}"'
-+        --replace-fail '"/bin/bash"' '"${lib.getExe bash}"' \
-+        --replace-fail 'sleep 30\n' '${lib.getExe' coreutils "sleep"} 30\n' \
-+        --replace-fail 'sleep 60 &' '${lib.getExe' coreutils "sleep"} 60 &' \
-+        --replace-fail 'head -c 4194304' '${lib.getExe' coreutils "head"} -c 4194304' \
-+        --replace-fail 'touch \"$HOME/overrun\"' '${lib.getExe' coreutils "touch"} \"$HOME/overrun\"'
+@@ -177,6 +178,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
+     # The tests put their scratch data in /var/tmp, which the sandbox lacks.
+     export HERDR_TEST_TMPDIR=$TMPDIR
 +
-+      substituteInPlace crates/herdr-core/tests/resume.rs \
-+        --replace-fail '"/bin/bash"' '"${lib.getExe bash}"' \
-+        --replace-fail "export PATH='{}':" "export PATH='{}':${remoteBin}:"
- 
-       # The fake ssh in the tests gives the other machine PATH=/usr/bin:/bin,
-       # which the sandbox lacks.
-       substituteInPlace crates/herdr-core/tests/common/mod.rs \
-         --replace-fail ':/usr/bin:/bin ' ':${remoteBin} ' \
--        --replace-fail 'PATH=/usr/bin:/bin ' 'PATH=${remoteBin} '
-+        --replace-fail 'PATH=/usr/bin:/bin ' 'PATH=${remoteBin} ' \
-+        --replace-fail 'HC_SESSION=test HC_SETTLE_MS=0' 'SHELL=${lib.getExe bash} HC_SESSION=test HC_SETTLE_MS=0'
- 
-       # The installer tests run install.sh with /usr/bin:/bin as PATH to hide
-       # any installed hc; the sandbox lacks both directories.
++    # The build filesystem rejects raw-byte filenames.
++    substituteInPlace src/links.rs \
++      --replace-fail 'crate::test_tmp().join(format!("herdr-link-non-utf8-' \
++        'std::path::Path::new("/dev/shm").join(format!("herdr-link-non-utf8-'
++
++    # The sandbox lacks a default od and does not support setting user xattrs.
++    substituteInPlace src/wsl/find-core.sh \
++      --replace-fail 'command -p od' '${lib.getExe' coreutils "od"}'
++    substituteInPlace src/wsl.rs \
++      --replace-fail 'assert_eq!(set, 0, "{}", std::io::Error::last_os_error());' \
++        'if set != 0 { assert_eq!(std::io::Error::last_os_error().raw_os_error(), Some(libc::EOPNOTSUPP)); }' \
++      --replace-fail 'assert_eq!(read, xattr.len() as isize, "{}", std::io::Error::last_os_error());' \
++        'if set == 0 { assert_eq!(read, xattr.len() as isize, "{}", std::io::Error::last_os_error());' \
++      --replace-fail 'assert_eq!(&copied, xattr);' 'assert_eq!(&copied, xattr); }'
++
+     export VK_DRIVER_FILES=${mesa}/share/vulkan/icd.d/lvp_icd.${stdenv.hostPlatform.parsed.cpu.name}.json
+     export LD_LIBRARY_PATH=${lib.makeLibraryPath dlopenLibs}
+     # The pixel tests also lay out text, and the sandbox has no fonts.
