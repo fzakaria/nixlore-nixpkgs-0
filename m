@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctx7: 0.12.2 -> 0.13.1
-Date: Fri, 04 Dec 2026 07:40:07 +0000
-Message-ID: <597386.patch.18825f04d0cf@nixpkgs.nixlore.dev>
-In-Reply-To: <597386@nixpkgs.nixlore.dev>
-References: <597386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastexcel: 0.21.0 -> 0.22.0
+Date: Fri, 04 Dec 2026 07:41:37 +0000
+Message-ID: <597374.c7404971910@nixpkgs.nixlore.dev>
+In-Reply-To: <597374@nixpkgs.nixlore.dev>
+References: <597374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597386/commits/18825f04d0cfbd37bc2eb586a20cdb848ad0520f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597374#issuecomment-7404971910
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ct/ctx7/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ct/ctx7/package.nix b/pkgs/by-name/ct/ctx7/package.nix
-index aabf9c697f1d..4d8762acce89 100644
---- a/pkgs/by-name/ct/ctx7/package.nix
-+++ b/pkgs/by-name/ct/ctx7/package.nix
-@@ -17,7 +17,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ctx7";
--  version = "0.12.2";
-+  version = "0.13.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upstash";
-     repo = "context7";
-     tag = "${finalAttrs.pname}@${finalAttrs.version}";
--    hash = "sha256-5xcJ2MXa0K5PFWJpB6EooMFk3k+EpIslcFWu4WUQb38=";
-+    hash = "sha256-73TS4SEp6iQjCeUns0llqgk0Wa+amZI56pxooCFZ9KQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597374`
+Commit: `6683ed1ff531572ae0bb3b319992dbaadeabfa84`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.fastexcel
+- python313Packages.fastexcel
+- python313Packages.kagglehub
+- python314Packages.kagglehub
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.fastexcel
+- python313Packages.fastexcel
+- python314Packages.kagglehub
+- python313Packages.kagglehub
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python314Packages.fastexcel
+- python313Packages.fastexcel
+- python313Packages.kagglehub
+- python314Packages.kagglehub
