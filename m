@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zzbaron" <zzbarona@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rpcs3: build against llvm_22
-Date: Fri, 04 Dec 2026 23:47:18 +0000
-Message-ID: <597722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpcs3: build against llvm_22
+Date: Fri, 04 Dec 2026 23:47:19 +0000
+Message-ID: <597722.patch.307380e9eb3b@nixpkgs.nixlore.dev>
+In-Reply-To: <597722@nixpkgs.nixlore.dev>
+References: <597722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597722/commits/307380e9eb3b718fa3cf49ddf9e2d0462d6416be
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596944.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1dc7846ebcc152368578d12ac9547b120d3460aa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597722
-base-commit: 487edc2dcee40240484eecb05fd84b128951a9d8
+ pkgs/by-name/rp/rpcs3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
+index 2bdbafbab5af..b8e8a905b1a9 100644
+--- a/pkgs/by-name/rp/rpcs3/package.nix
++++ b/pkgs/by-name/rp/rpcs3/package.nix
+@@ -21,7 +21,7 @@
+   python3,
+   pugixml,
+   protobuf_33,
+-  llvm,
++  llvm_22,
+   cubeb,
+   opencv,
+   enableDiscordRpc ? false,
+@@ -135,7 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pugixml
+     sdl3
+     protobuf_33
+-    llvm
++    llvm_22
+     libsm
+     opencv.cxxdev
+     cubeb
