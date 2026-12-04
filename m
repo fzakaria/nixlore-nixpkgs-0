@@ -1,44 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wakitzinho" <wakitzinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: 2.5.12 -> 2.5.13
-Date: Fri, 04 Dec 2026 13:33:13 +0000
-Message-ID: <597504.patch.880d141f89f6@nixpkgs.nixlore.dev>
-In-Reply-To: <597504@nixpkgs.nixlore.dev>
-References: <597504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] rufix: init at 0.2.0
+Date: Fri, 04 Dec 2026 13:34:22 +0000
+Message-ID: <597505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597504/commits/880d141f89f63db8f6f38ebe5210bd2fc06db3ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597505
+X-GitHub-Login: wakitzinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index 4c259909ac72..b3c4e7c6043b 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -9,7 +9,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
--  version = "2.5.12";
-+  version = "2.5.13";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -18,10 +18,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     tag = finalAttrs.version;
--    hash = "sha256-AibXoazv1d79ORKF4CERMz0LauTxO2wAGohDd1szz5U=";
-+    hash = "sha256-4pmSkrEa4YdIyNuxfY1umt1QKYqpQX3O7ZUEqH1f6ws=";
-   };
- 
--  npmDepsHash = "sha256-qR2DmvaflGcsACy4Jb91SY2XBB4HlCJOTG1iUHTSHUc=";
-+  npmDepsHash = "sha256-zwTMcKE9H6uQYtBhsPgjoi00NQ4rzj2o3DRtVI3OQbo=";
- 
-   patches = [
-     # Fixes the permissions of the database being not set correctly
+Adds [Rufix](https://github.com/LarpEnterprises/rufix) 0.2.0, a clean-room Linux Rufus-like bootable Windows USB creator with a built-in unattended setup generator and a GPUI desktop app. Packages both `rufix` (CLI/core) and `rufix-gui` from the release tag `v0.2.0`.
+
+## Things to note
+
+- The GUI is a workspace member, so the derivation builds with `--workspace` and installs `rufix-gui` from Cargo's target directory (`cargoInstallHook` only installs the root crate).
+- Both binaries are wrapped with the external disk/ISO tools they exec at runtime (`util-linux`, `dosfstools`, `ntfs3g`, `wimlib`, `p7zip`, `cdrtools`, `ms-sys`, `syslinux`, `grub2`, …). GPUI's lazily `dlopen`ed Wayland/Vulkan libraries are added to `LD_LIBRARY_PATH`.
+- The desktop entry and hicolor icons from the upstream packaging directory are installed.
+- Hardware and QEMU/ram-disk tests are `#[ignore]` upstream; the normal workspace tests (including the ISO/WIM ones using `mkisofs`, `7z` and `wimlib-imagex`) pass in the Nix build.
+- Added myself (`wakitzinho`) as maintainer and a `nix-update-script` passthru for future version bumps.
+
+## Local verification
+
+- `nix build --file <nixpkgs> rufix` builds and runs all tests successfully.
+- `nix fmt pkgs/by-name/ru/rufix/package.nix` is clean.
+- `versionCheckHook` install check passes; `rufix --version`, `hash` and `wue` smoke tests pass from the built output.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597505
+base-commit: 689c56e526d0cd33863257001e253b05b4faa247
