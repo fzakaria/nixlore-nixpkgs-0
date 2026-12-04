@@ -1,46 +1,53 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/bot: remove obsolete code
-Date: Fri, 04 Dec 2026 17:08:10 +0000
-Message-ID: <597568.patch.680102243476@nixpkgs.nixlore.dev>
-In-Reply-To: <597568@nixpkgs.nixlore.dev>
-References: <597568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjfx*: do not force strictDeps/structuredAttrs to be false
+Date: Fri, 04 Dec 2026 17:13:26 +0000
+Message-ID: <597569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597568/commits/6801022434765cd05160904b2f4a94a96233aa5b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597569
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes a 404 error now.
+Instead, set them to true for the new version, but leave them undefined for the old ones. Otherwise this interferes needlessly with {strictDeps,structuredAttrs}ByDefault and testing in that area.
 
-Fixes https://github.com/NixOS/nixpkgs/actions/runs/47380194675
+Should be zero rebuilds for the standard nixpkgs config.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- ci/github-script/bot.ts | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
-
-diff --git a/ci/github-script/bot.ts b/ci/github-script/bot.ts
-index 729bcb83abc5..b4b4a2b7aa31 100644
---- a/ci/github-script/bot.ts
-+++ b/ci/github-script/bot.ts
-@@ -351,19 +351,7 @@ export default async ({
-           exclude_pull_requests: true,
-           head_sha: pull_request.head.sha,
-         })
--      ).data.workflow_runs[0] ??
--      // TODO: Remove this after 2026-02-01, at which point all pr.yml artifacts will have expired.
--      (
--        await github.rest.actions.listWorkflowRuns({
--          ...context.repo,
--          // In older PRs, we need pr.yml instead of pull-request-target.yml.
--          workflow_id: 'pr.yml',
--          event: 'pull_request_target',
--          exclude_pull_requests: true,
--          head_sha: pull_request.head.sha,
--        })
--      ).data.workflow_runs[0] ??
--      {}
-+      ).data.workflow_runs[0] ?? {}
- 
-     // Newer PRs might not have run Eval to completion, yet.
-     // Older PRs might not have an eval.yml workflow, yet.
+GitHub: https://github.com/NixOS/nixpkgs/pull/597569
+base-commit: 39a7dcc6a236fb560c159dcd016198785cc47cae
