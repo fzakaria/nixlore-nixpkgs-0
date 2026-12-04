@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2026-11-20 -> 0-unstable-2026-11-27
-Date: Fri, 04 Dec 2026 19:50:32 +0000
-Message-ID: <597567.c7422460529@nixpkgs.nixlore.dev>
-In-Reply-To: <597567@nixpkgs.nixlore.dev>
-References: <597567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2026-11-07 -> 0-unstable-2026-12-04
+Date: Fri, 04 Dec 2026 19:50:33 +0000
+Message-ID: <597603.c7422460870@nixpkgs.nixlore.dev>
+In-Reply-To: <597603@nixpkgs.nixlore.dev>
+References: <597603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597567#issuecomment-7422460529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597603#issuecomment-7422460870
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
