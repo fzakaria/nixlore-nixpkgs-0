@@ -1,17 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spandsp: enable __structuredAttrs, modernize
-Date: Fri, 04 Dec 2026 22:27:14 +0000
-Message-ID: <597682.c7425953484@nixpkgs.nixlore.dev>
-In-Reply-To: <597682@nixpkgs.nixlore.dev>
-References: <597682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] colmena: modernize
+Date: Fri, 04 Dec 2026 22:27:40 +0000
+Message-ID: <597701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597682#issuecomment-7425953484
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597701
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe a spandsp4 is needed https://github.com/freeswitch/spandsp/commit/8f1e1646bdec99eac5fd2cd92c35563f736b9b89
+Bot-based backport to `release-26.05`, triggered by a label in #534742.
 
-And it is spandsp 0.0.6 which is the cause of this many rebuilds.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597701
+base-commit: d47fa7549937d7609ce7d810153b92ca947e1567
