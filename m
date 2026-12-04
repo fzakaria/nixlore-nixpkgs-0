@@ -1,39 +1,45 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudflared: 2026.11.1 -> 2026.12.0
-Date: Fri, 04 Dec 2026 08:28:22 +0000
-Message-ID: <597413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflared: 2026.11.1 -> 2026.12.0
+Date: Fri, 04 Dec 2026 08:28:23 +0000
+Message-ID: <597413.patch.221a8f13248a@nixpkgs.nixlore.dev>
+In-Reply-To: <597413@nixpkgs.nixlore.dev>
+References: <597413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597413/commits/221a8f13248a30992be68d6ca9680975ed3a0ce7
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __cloudflared__ from 2026.11.1 to 2026.12.0.
+Diff: https://github.com/cloudflare/cloudflared/compare/2026.11.1...2026.12.0
 
-Built locally with `nix-build -A cloudflared` and verified `./result/bin/cloudflared --version`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+Changelog: https://raw.githubusercontent.com/cloudflare/cloudflared/refs/tags/2026.12.0/RELEASE_NOTES
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597413
-base-commit: 20420d811935a8c0201795a0d5019ac00ad3a925
+ pkgs/by-name/cl/cloudflared/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
+index 42fba47b03ab..c8d6de29ab31 100644
+--- a/pkgs/by-name/cl/cloudflared/package.nix
++++ b/pkgs/by-name/cl/cloudflared/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cloudflared";
+-  version = "2026.11.1";
++  version = "2026.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cloudflared";
+     tag = finalAttrs.version;
+-    hash = "sha256-8QtcFT7H+pNrphkp0dM6RnVahLiOlvLv5A8C4jowdJQ=";
++    hash = "sha256-06z8iVUYyfOAkdmeqoQ2ZAmG48mk9meQ6HcSM0BXtwQ=";
+   };
+ 
+-  vendorHash = "sha256-F6uCv7vxiRx7AZRqK37b4QG++JnEMez6yhM1qjipxdQ=";
++  vendorHash = "sha256-8iIdMCwcVZBdSEZOJDkFTZ5kDNS5ikzxinRZyIqRCkE=";
+ 
+   ldflags = [
+     "-s"
