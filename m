@@ -1,124 +1,51 @@
-From: "0rgl" <30941756+0rgl@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nordend: init at 0.14.0
-Date: Thu, 03 Dec 2026 13:32:39 +0000
-Message-ID: <597060.patch.bdde68b9b54c@nixpkgs.nixlore.dev>
-In-Reply-To: <597060@nixpkgs.nixlore.dev>
-References: <597060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freecad: 1.1.4 -> 26.3
+Date: Fri, 04 Dec 2026 00:43:56 +0000
+Message-ID: <597281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060/commits/bdde68b9b54ce691564db360bb703f3529e81d94
-X-GitHub-Login: 0rgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597281
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nordend/package.nix | 99 +++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/no/nordend/package.nix
+Updated FreeCAD to version 26.3
 
-diff --git a/pkgs/by-name/no/nordend/package.nix b/pkgs/by-name/no/nordend/package.nix
-new file mode 100644
-index 000000000000..7e2f149d698c
---- /dev/null
-+++ b/pkgs/by-name/no/nordend/package.nix
-@@ -0,0 +1,99 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  gettext,
-+  ninja,
-+  pkg-config,
-+  makeWrapper,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  libGL,
-+  libxkbcommon,
-+  harfbuzz,
-+  freetype,
-+  fontconfig,
-+  tomlplusplus,
-+  libwebp,
-+  libjxl,
-+  lcms2,
-+  pcre2,
-+  zlib,
-+  sdbus-cpp_2,
-+  doctest,
-+  shared-mime-info,
-+  hicolor-icon-theme,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nordend";
-+  version = "0.14.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "0rgl";
-+    repo = "nordend-fm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-pWB65svugIOE4CidIWbcgTduIEI6S3HzRGI/yb1M15g=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    gettext
-+    ninja
-+    pkg-config
-+    wayland-scanner
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    wayland-scanner
-+    libGL
-+    libxkbcommon
-+    harfbuzz
-+    freetype
-+    fontconfig
-+    tomlplusplus
-+    libwebp
-+    libjxl
-+    lcms2
-+    pcre2
-+    zlib
-+    sdbus-cpp_2
-+  ];
-+
-+  checkInputs = [
-+    doctest
-+    shared-mime-info
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "NORDEND_WERROR" false)
-+    (lib.cmakeBool "NORDEND_BUILD_TESTS" true)
-+  ];
-+
-+  doCheck = true;
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/nordend \
-+      --suffix XDG_DATA_DIRS : ${shared-mime-info}/share:${hicolor-icon-theme}/share
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast, native file manager for Wayland, made for photographers";
-+    homepage = "https://github.com/0rgl/nordend-fm";
-+    changelog = "https://github.com/0rgl/nordend-fm/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "nordend";
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597281
+base-commit: af5de446211a07d71a9ab71c530d7abdb912b907
