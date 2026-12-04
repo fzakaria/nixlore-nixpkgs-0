@@ -1,21 +1,15 @@
-From: "utopiatopia" <utopiatopia@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-editor: 31.9.0 -> 31.11.0
-Date: Thu, 03 Dec 2026 23:45:08 +0000
-Message-ID: <596017.r6180662356@nixpkgs.nixlore.dev>
-In-Reply-To: <596017@nixpkgs.nixlore.dev>
-References: <596017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
+Date: Fri, 04 Dec 2026 00:25:40 +0000
+Message-ID: <595331.c7396766744@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596017#pullrequestreview-6180662356
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7396766744
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on `aarch64-{linux,darwin}` and LGTM.
-
-As a note, please leave simple `version` and `hash` updates to `r-ryantm`. I do appreciate the time you took to update `auto-editor`, however leaving it to `r-ryantm` allows maintainers to merge it without waiting for a committer.
-
-Reviewed-by: utopiatopia <utopiatopia@users.noreply.github.com>
+Two more rust libraries, one without a license, and bunch more patches...
