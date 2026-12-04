@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] [Backport release-26.11] libz: drop
-Date: Fri, 04 Dec 2026 02:13:29 +0000
-Message-ID: <597288.closed.1796350409@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 02:13:32 +0000
+Message-ID: <597288.reopened.1796350412@nixpkgs.nixlore.dev>
 In-Reply-To: <597288@nixpkgs.nixlore.dev>
 References: <597288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
