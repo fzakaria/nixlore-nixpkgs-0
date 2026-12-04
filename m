@@ -1,27 +1,40 @@
-From: "nihaals" <nihaals@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rex-terminal, rex-server, rex-terminfo: init
-Date: Fri, 04 Dec 2026 10:48:34 +0000
-Message-ID: <597185.rc4798775806@nixpkgs.nixlore.dev>
-In-Reply-To: <597185.rc4790737302@nixpkgs.nixlore.dev>
-References: <597185@nixpkgs.nixlore.dev> <597185.rc4790737302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.snuffleupagus: 0.14.0 -> 0.15.0
+Date: Fri, 04 Dec 2026 11:09:04 +0000
+Message-ID: <597235.c7409703040@nixpkgs.nixlore.dev>
+In-Reply-To: <597235@nixpkgs.nixlore.dev>
+References: <597235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597185#discussion_r4798775806
-X-GitHub-Login: nihaals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597235#issuecomment-7409703040
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rex-server/package.nix b/pkgs/by-name/re/rex-server/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +  nativeBuildInputs = lib.optional isZip unzip ++ lib.optional isLinux patchelf;
-> +  # Keep stdenv's generated attributes out of the flat archive's source root
-> +  sourceRoot = ".";
-> +  preUnpack = ''
-> +    mkdir source
-> +    cd source
-> +  '';
-> +
+## :white_check_mark: `nixpkgs-review` result
 
-I also added a test to ensure PAM can load by trying to start a login server. Not sure if that's necessary for a nixpkgs package but it was helpful when testing stripping.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597235`
+Commit: [`78e41b6a298f57eb4402f7978d17decd563e54c9`](https://github.com/NixOS/nixpkgs/commit/78e41b6a298f57eb4402f7978d17decd563e54c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78e41b6a298f57eb4402f7978d17decd563e54c9..pull/597235/head))
+Merge: [`4842e965b324880db64fdff481f074394fb8797f`](https://github.com/NixOS/nixpkgs/commit/4842e965b324880db64fdff481f074394fb8797f)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/47322206345/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- phpExtensions.snuffleupagus (php85Extensions.snuffleupagus)
+- php84Extensions.snuffleupagus
+- php83Extensions.snuffleupagus
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- phpExtensions.snuffleupagus (php85Extensions.snuffleupagus)
+- php83Extensions.snuffleupagus
+- php84Extensions.snuffleupagus
