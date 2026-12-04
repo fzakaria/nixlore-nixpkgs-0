@@ -1,15 +1,17 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ollama: 0.6.3 -> 0.6.4
-Date: Fri, 04 Dec 2026 18:21:58 +0000
-Message-ID: <596496.c7420304509@nixpkgs.nixlore.dev>
-In-Reply-To: <596496@nixpkgs.nixlore.dev>
-References: <596496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex-dlls: init at 2612
+Date: Fri, 04 Dec 2026 21:27:27 +0000
+Message-ID: <596488.c7424706164@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596496#issuecomment-7420304509
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7424706164
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Die Änderungen sehen logisch aus für mich, nix-review will 18gib download, das breche ich ab. Version 0.6.5 ist draußen.
+If we need to use LLVM 23, I can hardcode it in the llvm-ming toolchain package. It’s better that Wine works correctly than to avoid building another LLVM in Nixpkgs. Anyway, LLVM 23 should already be built and cached for Rust. The way LLVM is packaged means we only rebuild the target-specific libraries. Clang and LLVM itself are simply re-wrapped for the new target.
+
+Once https://github.com/NixOS/nixpkgs/pull/597544 is merged, I will open the PR to switch Wine to building with our own LLVM packages. That work is done and waiting. One of the delays for that PR was making sure everything built and worked.
