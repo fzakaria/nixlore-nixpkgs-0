@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] python312Packages.coconut: 3.2.0 -> 3.3.1
-Date: Fri, 04 Dec 2026 05:03:26 +0000
-Message-ID: <597339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.cpyparsing: 2.4.7.2.4.3 -> 2.4.7.2.4.4
+Date: Fri, 04 Dec 2026 05:03:27 +0000
+Message-ID: <597339.patch.43a052c4b598@nixpkgs.nixlore.dev>
+In-Reply-To: <597339@nixpkgs.nixlore.dev>
+References: <597339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597339/commits/43a052c4b598fc71d626fb6057843b1c3f79e3b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596737.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/evhub/cpyparsing/releases/tag/v2.4.7.2.4.4
+(cherry picked from commit 29f30e16e66e5525ec9840288efeea87b9142f81)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597339
-base-commit: a8cc5a6ae2a6630106b23c7861eab8b1bd9acc42
+ pkgs/development/python-modules/cpyparsing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cpyparsing/default.nix b/pkgs/development/python-modules/cpyparsing/default.nix
+index 270a1e765961..c02c51f1f3e7 100644
+--- a/pkgs/development/python-modules/cpyparsing/default.nix
++++ b/pkgs/development/python-modules/cpyparsing/default.nix
+@@ -10,12 +10,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "cpyparsing";
+-  version = "2.4.7.2.4.3";
++  version = "2.4.7.2.4.4";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-5pSZ+fhMiUIe1kLAvlyyfmcKWxtO2m0h9kQY2LrxOjg=";
++    hash = "sha256-NymuetfjYzg1NjjNlHWAslAQ92RsqLjo1fXFZXceSsc=";
+   };
+ 
+   nativeBuildInputs = [
