@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.arpscan_tracker: 2.2.2 -> 2.3.0
-Date: Mon, 30 Nov 2026 16:36:57 +0000
-Message-ID: <590205.merged.1796056617@nixpkgs.nixlore.dev>
-In-Reply-To: <590205@nixpkgs.nixlore.dev>
-References: <590205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qspeakers: 1.8.6 -> 1.8.7
+Date: Fri, 04 Dec 2026 13:42:17 +0000
+Message-ID: <590185.merged.1796391737@nixpkgs.nixlore.dev>
+In-Reply-To: <590185@nixpkgs.nixlore.dev>
+References: <590185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590205
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590185
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18dbe7067e0e60cd7a4e3964570bc05dab6d54a5.
+Merged into master as 7e9b4f5499bcbf8fae0c16c1022b412b814ef104.
