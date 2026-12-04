@@ -1,17 +1,53 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-small: add ncdu
-Date: Fri, 04 Dec 2026 19:59:31 +0000
-Message-ID: <597623.c7422670310@nixpkgs.nixlore.dev>
-In-Reply-To: <597623@nixpkgs.nixlore.dev>
-References: <597623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: use `ssl_encrypted_hello_key` for Angie
+Date: Fri, 04 Dec 2026 20:06:16 +0000
+Message-ID: <597628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597623#issuecomment-7422670310
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597628
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't really a good fit for the -small channel (in my opinion). All the other built -small packages are generally essential runtimes/tools to get a working system, or needed for working with NixOS configurations. This is just some utility that shows disk usage. 
+Uses `ssl_encrypted_hello_key` for ECH when using Angie (NGINX Fork) webserver, as they use that configuration option to set the ECH key.
 
-It should be fine to pull from the last full unstable rather than small if you do not want to build it. -small is generally used for getting security patches faster, and this isn't really a security-sensitive tool. The fact that it requires building Clang is also not great as it would mean slowing the time to -small being advanced.
+Related: https://github.com/webserver-llc/angie/issues/168
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597628
+base-commit: a5b684ce6f5c761f6a5b07399051177663d89771
