@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yjymosheng" <yjymosheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.220 -> 3.1.221
-Date: Fri, 04 Dec 2026 08:22:10 +0000
-Message-ID: <597389.merged.1796372530@nixpkgs.nixlore.dev>
-In-Reply-To: <597389@nixpkgs.nixlore.dev>
-References: <597389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocs: add missing qtscxml dependency
+Date: Fri, 04 Dec 2026 08:22:36 +0000
+Message-ID: <597403.c7405852410@nixpkgs.nixlore.dev>
+In-Reply-To: <597403@nixpkgs.nixlore.dev>
+References: <597403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597389
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597403#issuecomment-7405852410
+X-GitHub-Login: yjymosheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de067375fcd6acae714f0230b83e428c36013324.
+By the way ,  so to speak, tracing it back—uh—the issues exposed by adding this dependency, I think, are more serious: its `icon` can’t be displayed properly. Uh, because of some mechanism in src, this might be an upstream issue, but I don’t know whether I should submit it upstream or make a patch fix here.
