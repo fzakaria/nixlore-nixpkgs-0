@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luxio: restrict meta.platforms to linux
-Date: Fri, 04 Dec 2026 13:26:25 +0000
-Message-ID: <597362.merged.1796390785@nixpkgs.nixlore.dev>
-In-Reply-To: <597362@nixpkgs.nixlore.dev>
-References: <597362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] zfs_2_4: 2.4.4 -> 2.4.5
+Date: Fri, 04 Dec 2026 13:32:07 +0000
+Message-ID: <597258.c7413019820@nixpkgs.nixlore.dev>
+In-Reply-To: <597258@nixpkgs.nixlore.dev>
+References: <597258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597362
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597258#issuecomment-7413019820
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 226b009bde369f65570b5f736bb996ca053b80e0.
+Want me to throw those on Big Computer?
