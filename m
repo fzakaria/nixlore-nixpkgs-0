@@ -1,53 +1,47 @@
-From: "brambuijs" <brambuijs@users.noreply.github.com>
+From: "Bram Buijs" <140517853+brambuijs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netbird: honour per-client ui.enable
-Date: Fri, 04 Dec 2026 15:37:32 +0000
-Message-ID: <597545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netbird: honour per-client ui.enable
+Date: Fri, 04 Dec 2026 15:37:33 +0000
+Message-ID: <597545.patch.b52182fea405@nixpkgs.nixlore.dev>
+In-Reply-To: <597545@nixpkgs.nixlore.dev>
+References: <597545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597545/commits/b52182fea405780dbb4115a8e279f9bc247fbc70
 X-GitHub-Login: brambuijs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+The wrapper derivation inside the client submodule tests `cfg.ui.enable`,
+which is the top-level `services.netbird.ui.enable`, so the per-client
+option is defined and documented but never read. Setting
+`services.netbird.clients.<name>.ui.enable = false` has no effect.
 
-The wrapper derivation inside the client submodule tests `cfg.ui.enable`, which is the top-level `services.netbird.ui.enable`:
+Its default is `nixosConfig.services.netbird.ui.enable`, so reading the
+client's own value preserves existing behaviour and makes the option work.
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/netbird.nix#L331
+Verified with two clients and the top-level flag on:
 
-`cfg` there is `config.services.netbird`, not the client. The per-client option is defined and documented as
+  before   aan -> netbird-aan netbird-ui-aan
+           uit -> netbird-uit netbird-ui-uit
+  after    aan -> netbird-aan netbird-ui-aan
+           uit -> netbird-uit
 
-> Controls presence of `netbird-ui` wrapper for this NetBird client.
-
-but it is never read, so `services.netbird.clients.<name>.ui.enable = false` does nothing. It reads as a working switch, which is how I lost an afternoon to it: the option value flips to `false` on every host and the system derivation does not change.
-
-## Fix
-
-One line: read `client.ui.enable` instead. `client` is `config` of the submodule (bound at line 140), and the option already defaults to `nixosConfig.services.netbird.ui.enable`, so existing configurations keep their current behaviour and the option starts working.
-
-## Verification
-
-Two clients, top-level `services.netbird.ui.enable = true`, `clients.aan.ui.enable = true` and `clients.uit.ui.enable = false`, listing each client's `wrapper`:
-
-| | `clients.aan.wrapper/bin` | `clients.uit.wrapper/bin` |
-|---|---|---|
-| before | `netbird-aan` `netbird-ui-aan` | `netbird-uit` **`netbird-ui-uit`** |
-| after | `netbird-aan` `netbird-ui-aan` | `netbird-uit` |
-
-So the per-client option now takes effect and a client that does not set it still follows the top-level flag.
-
-Also checked on a real host: with `clients.<name>.ui.enable = false` the system derivation was byte-identical before and after, and only setting the top-level flag changed it. That is the workaround this makes unnecessary.
-
-## Why it matters beyond cosmetics
-
-A hardened client restricts its daemon socket to its own group (`RuntimeDirectoryMode = 0750`). For a directory user (FreeIPA/LDAP) who is in no local group, the tray icon cannot reach the socket and reports a permission error next to a perfectly working mesh. Being able to turn it off per client is the documented way out, and it did not work.
-
-### Things done
-- [x] Built and ran the affected module on `x86_64-linux`
-- [x] Compared `clients.<name>.wrapper` contents before and after
-- [x] Checked that a client without `ui.enable` still follows the top-level default
-
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597545
-base-commit: 3fa1e47a3713cc2024c93823db10ce57e4163810
+ nixos/modules/services/networking/netbird.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+index 1142a216ed4f..4a8f0b702e75 100644
+--- a/nixos/modules/services/networking/netbird.nix
++++ b/nixos/modules/services/networking/netbird.nix
+@@ -328,7 +328,7 @@ in
+                         makeWrapper ${lib.getExe cfg.package} "$out/bin/${mkBin "netbird"}" \
+                           ${escapeShellArgs makeWrapperArgs}
+                       ''
+-                      (optionalString cfg.ui.enable ''
++                      (optionalString client.ui.enable ''
+                         # netbird-ui doesn't support envvars
+                         makeWrapper ${lib.getExe cfg.ui.package} "$out/bin/${mkBin "netbird-ui"}" \
+                           --add-flags '--daemon-addr=${client.environment.NB_DAEMON_ADDR}'
