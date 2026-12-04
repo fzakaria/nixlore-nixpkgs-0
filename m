@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AhegaHOE" <AhegaHOE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalingo: 1.52.0 -> 1.53.0
-Date: Fri, 04 Dec 2026 19:19:27 +0000
-Message-ID: <597615.patch.7ea02e87f42b@nixpkgs.nixlore.dev>
-In-Reply-To: <597615@nixpkgs.nixlore.dev>
-References: <597615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kotlin-debug-adapter: init at 0.4.4
+Date: Fri, 04 Dec 2026 19:19:55 +0000
+Message-ID: <597616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597615/commits/7ea02e87f42b649104c580dbd329354db2253ace
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597616
+X-GitHub-Login: AhegaHOE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scalingo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added package [`kotlin-debug-adapter`](https://github.com/fwcd/kotlin-debug-adapter): a debug adapter for Kotlin.
 
-diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-index 28111f9db840..be98b27aad3f 100644
---- a/pkgs/by-name/sc/scalingo/package.nix
-+++ b/pkgs/by-name/sc/scalingo/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "scalingo";
--  version = "1.52.0";
-+  version = "1.53.0";
- 
-   src = fetchFromGitHub {
-     owner = "scalingo";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-1AMXMt7Bs5Nxm8ajwa3QSPHH+1BoOvPQurjlva/VA2A=";
-+    hash = "sha256-MM2H7hUuYCdl0be1Bij5KemM+MvXnQSuOKxCMyD3LE8=";
-   };
- 
-   vendorHash = null;
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597616
+base-commit: c67007dcdae679c0986ec9485976d5c10d6edc69
