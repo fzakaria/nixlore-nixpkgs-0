@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodi: add cecSupport flag that defaults to true
-Date: Fri, 04 Dec 2026 21:22:10 +0000
-Message-ID: <597141.c7424591240@nixpkgs.nixlore.dev>
-In-Reply-To: <597141@nixpkgs.nixlore.dev>
-References: <597141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri: Drop aliases & throws
+Date: Fri, 04 Dec 2026 21:27:35 +0000
+Message-ID: <597144.merged.1796419655@nixpkgs.nixlore.dev>
+In-Reply-To: <597144@nixpkgs.nixlore.dev>
+References: <597144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597141#issuecomment-7424591240
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597144
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick review and merge!
+Merged into master as 4cbe27478dd995146da432059562c04341e7f1cf.
