@@ -1,17 +1,23 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib.systems: add ARM64EC MinGW and i686 LLVM MinGW
-Date: Fri, 04 Dec 2026 21:05:51 +0000
-Message-ID: <597544.rc4805958422@nixpkgs.nixlore.dev>
-In-Reply-To: <597544.rc4803681683@nixpkgs.nixlore.dev>
-References: <597544@nixpkgs.nixlore.dev> <597544.rc4803681683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipcalc: 1.2.0 -> 1.2.1
+Date: Fri, 04 Dec 2026 21:06:16 +0000
+Message-ID: <597495.r6196814407@nixpkgs.nixlore.dev>
+In-Reply-To: <597495@nixpkgs.nixlore.dev>
+References: <597495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544#discussion_r4805958422
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597495#pullrequestreview-6196814407
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+Changes requested.
 
-Only ARM64EC was broken. I don’t know if it’s an LLVM bug or a quirk of the way we put together our LLVM builds, but this fixes it.
+```
+- Geographic information comes from the DB-IP Lite databases instead of
+  the outdated GeoLite2 ones; the databases can be set at build time with
+  the maxminddb_location_country, maxminddb_location_city and
+  maxminddb_location_asn meson options.
+
+```
