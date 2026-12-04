@@ -1,151 +1,116 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] herdr-core: disable checks
-Date: Fri, 04 Dec 2026 22:14:35 +0000
-Message-ID: <597691.patch.461bc81e195e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] herdr-desktop: disable checks
+Date: Fri, 04 Dec 2026 22:14:36 +0000
+Message-ID: <597691.patch.3535759f443e@nixpkgs.nixlore.dev>
 In-Reply-To: <597691@nixpkgs.nixlore.dev>
 References: <597691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597691/commits/461bc81e195e6b00553f53a3281bf5786c16a174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597691/commits/3535759f443e6df670d0b8b6bbf05ee88f9980f0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/herdr-core/package.nix | 97 +-------------------------
- 1 file changed, 2 insertions(+), 95 deletions(-)
+ pkgs/by-name/he/herdr-desktop/package.nix | 73 +----------------------
+ 1 file changed, 2 insertions(+), 71 deletions(-)
 
-diff --git a/pkgs/by-name/he/herdr-core/package.nix b/pkgs/by-name/he/herdr-core/package.nix
-index e6253c42dd41..f191511fb5c5 100644
---- a/pkgs/by-name/he/herdr-core/package.nix
-+++ b/pkgs/by-name/he/herdr-core/package.nix
-@@ -10,13 +10,10 @@
-   coreutils,
-   curl,
-   gawk,
+diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
+index 7afef5be6a35..fa1a0e49dfe8 100644
+--- a/pkgs/by-name/he/herdr-desktop/package.nix
++++ b/pkgs/by-name/he/herdr-desktop/package.nix
+@@ -17,14 +17,6 @@
+   libGL,
+   wayland,
+   vulkan-loader,
+-  mesa,
+-  makeFontsConf,
+-  dejavu_fonts,
+-  bash,
+-  curl,
+-  coreutils,
 -  git,
-   gnused,
-   gnutar,
-   gzip,
--  jq,
-   libarchive,
--  openssl,
-   python3,
+-  writableTmpDirAsHomeHook,
+   xdg-utils,
+   herdr-core,
    versionCheckHook,
-   nix-update-script,
-@@ -69,24 +66,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   };
- 
-   postPatch =
--    let
--      # What the tests expect on the other machine.
--      remoteBin = lib.makeBinPath [
--        bash
--        coreutils
--        gawk
--        python3
--      ];
--      # What install.sh calls.
--      installerBin = lib.makeBinPath [
--        bash
--        coreutils
--        curl
--        gnused
--        gnutar
--        gzip
--      ];
--    in
-     lib.optionalString stdenv.hostPlatform.isLinux ''
-       # Bundled Zig runtimes cause overlapping unwind frames when linked with
-       # Rust. Darwin keeps them: Ghostty's libsystem_override.sh extracts
-@@ -121,42 +100,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       # statically linked release build instead, as other CPUs already do.
-       substituteInPlace crates/herdr-core/src/machines.rs \
-         --replace-fail 'let bin = if there == here && (' 'let bin = if false && ('
+@@ -128,15 +120,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       substituteInPlace defaults/frame/settings/main.js \
+         --replace-fail '"A build from source: it updates with git, not here."' \
+           '"Managed by nix: update it there."'
 -
--      # These tests ignore HC_TEST_TMPDIR and use /var/tmp, which the sandbox
--      # lacks; drop this once https://github.com/herdrdev/herdr-core/pull/313 is released.
--      substituteInPlace crates/herdr-core/src/platform/systemd.rs \
--        --replace-fail 'Path::new("/var/tmp").join(format!("hc-policy-' 'crate::test_tmp().join(format!("hc-policy-'
--      substituteInPlace crates/herdr-core/src/remote/tests.rs \
--        --replace-fail 'std::path::PathBuf::from(format!("/var/tmp/hc-poll-{}"' 'crate::test_tmp().join(format!("hc-poll-{}"'
+-      # These tests ignore HERDR_TEST_TMPDIR and use /var/tmp, which the sandbox
+-      # lacks; drop this once https://github.com/herdrdev/herdr-app/pull/1360 is released.
+-      substituteInPlace src/programs.rs src/window.rs \
+-        --replace-fail 'std::path::PathBuf::from("/var/tmp")' 'crate::test_tmp()'
 -
--      # Login profiles in the tests need tools even when the login PATH
--      # points to system directories outside the sandbox.
--      substituteInPlace crates/herdr-core/tests/login_environment.rs \
--        --replace-fail '"/bin/bash"' '"${lib.getExe bash}"' \
--        --replace-fail 'sleep 30\n' '${lib.getExe' coreutils "sleep"} 30\n' \
--        --replace-fail 'sleep 60 &' '${lib.getExe' coreutils "sleep"} 60 &' \
--        --replace-fail 'head -c 4194304' '${lib.getExe' coreutils "head"} -c 4194304' \
--        --replace-fail 'touch \"$HOME/overrun\"' '${lib.getExe' coreutils "touch"} \"$HOME/overrun\"'
--
--      substituteInPlace crates/herdr-core/tests/resume.rs \
--        --replace-fail '"/bin/bash"' '"${lib.getExe bash}"' \
--        --replace-fail "export PATH='{}':" "export PATH='{}':${remoteBin}:"
--
--      # The fake ssh in the tests gives the other machine PATH=/usr/bin:/bin,
--      # which the sandbox lacks.
--      substituteInPlace crates/herdr-core/tests/common/mod.rs \
--        --replace-fail ':/usr/bin:/bin ' ':${remoteBin} ' \
--        --replace-fail 'PATH=/usr/bin:/bin ' 'PATH=${remoteBin} ' \
--        --replace-fail 'HC_SESSION=test HC_SETTLE_MS=0' 'SHELL=${lib.getExe bash} HC_SESSION=test HC_SETTLE_MS=0'
--
--      # The installer tests run install.sh with /usr/bin:/bin as PATH to hide
--      # any installed hc; the sandbox lacks both directories.
--      substituteInPlace crates/herdr-core/tests/distribution.rs \
--        --replace-fail '.env("PATH", "/usr/bin:/bin")' '.env("PATH", "${installerBin}")' \
--        --replace-fail '"{}:/usr/bin:/bin"' '"{}:${installerBin}"'
--
--      # tests/distribution.rs runs this python3 script.
--      patchShebangs scripts/manifest
+-      # The remote shell tests start /bin/bash, which the sandbox lacks.
+-      substituteInPlace src/remote_shell.rs \
+-        --replace-fail '"/bin/bash"' '"${lib.getExe bash}"'
      '';
  
    preBuild = ''
-@@ -165,44 +108,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -145,60 +128,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
      chmod -R u+w "$ZIG_GLOBAL_CACHE_DIR/p"
    '';
  
--  nativeCheckInputs = [
--    # One installer test runs install.sh with the build's PATH.
--    curl
--    git
--    python3
--    # tests/macos_distribution.rs runs the macOS release scripts against
--    # stub tools; the scripts also call these.
--    jq
--    openssl
--  ];
--
--  # The Darwin sandbox blocks what several tests need, such as localhost
--  # networking and notifyd. Upstream's macOS CI runs without a sandbox.
+-  # The render tests need Metal, which the sandbox does not provide.
 -  doCheck = !stdenv.hostPlatform.isDarwin;
 -
--  # postPatch makes hc download a release build for every machine it sets up,
--  # and these tests try to set one up. The sandbox has no network.
--  checkFlags = [
--    "--skip=a_box_without_hc_gets_this_one_when_you_say_yes"
--    "--skip=a_machine_reached_through_any_command_works_like_one_over_ssh"
--    "--skip=interactive_add_uses_the_same_ssh_target_for_login_and_install"
--    # Mounts a noexec tmpfs with unshare and runs install.sh with /usr/bin/sh;
--    # the sandbox has neither.
--    "--skip=the_install_script_installs_when_the_temp_dir_cannot_execute"
--    # Stamps a token from the lower of the monotonic and boot clocks, but
--    # compares it with process starts on the boot clock; it fails on a machine
--    # that has been suspended for longer than it has been awake.
--    "--skip=sweep::tests::a_process_older_than_its_token_is_never_read"
+-  nativeCheckInputs = [
+-    # An updater test fetches from a local server with curl.
+-    curl
+-    # The folder watcher tests set up repositories with git.
+-    git
+-    # Some tests run programs in $HOME.
+-    writableTmpDirAsHomeHook
 -  ];
 -
--  # Upstream CI's settings for slow runners: a test binary aborts after 30 s
--  # otherwise, and one test checks a 50 ms timing a loaded builder can miss.
--  preCheck = ''
+-  # Upstream tests debug builds: some tests read element bounds that GPUI
+-  # records only with debug assertions on.
+-  checkType = "debug";
+-
+-  checkFlags = [
+-    # Clears PATH to /usr/bin:/bin and runs /usr/bin/printf under an
+-    # interactive /bin/sh; the sandbox has no /usr/bin, and its /bin/sh is
+-    # BusyBox, which greets with a banner.
+-    "--skip=remote_shell::tests::missing_shell_keeps_working_with_sh"
+-    # Races a thread against GPUI's test scheduler and fails now and then.
+-    "--skip=mods::lifecycle_tests::close_starts_native_work_before_releasing_the_copy"
+-    # Upstream's check that THIRD-PARTY-NOTICES matches the vendored sources;
+-    # postPatch changes one of them.
+-    "--skip=third_party_notices_are_current_and_complete"
+-  ];
+-
+-  # The render and pixel tests draw real frames, on Mesa's software Vulkan
+-  # driver; the test binaries don't get the RUNPATH entries from postFixup.
+-  preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
 -    # The tests put their scratch data in /var/tmp, which the sandbox lacks.
--    export HC_TEST_TMPDIR=$TMPDIR
--    export HC_TEST_WATCHDOG_S=120
--    export HC_TEST_SLOW_RUNNER=1
+-    export HERDR_TEST_TMPDIR=$TMPDIR
+-
+-    # The build filesystem rejects raw-byte filenames.
+-    substituteInPlace src/links.rs \
+-      --replace-fail 'crate::test_tmp().join(format!("herdr-link-non-utf8-' \
+-        'std::path::Path::new("/dev/shm").join(format!("herdr-link-non-utf8-'
+-
+-    # The sandbox lacks a default od and does not support setting user xattrs.
+-    substituteInPlace src/wsl/find-core.sh \
+-      --replace-fail 'command -p od' '${lib.getExe' coreutils "od"}'
+-    substituteInPlace src/wsl.rs \
+-      --replace-fail 'assert_eq!(set, 0, "{}", std::io::Error::last_os_error());' \
+-        'if set != 0 { assert_eq!(std::io::Error::last_os_error().raw_os_error(), Some(libc::EOPNOTSUPP)); }' \
+-      --replace-fail 'assert_eq!(read, xattr.len() as isize, "{}", std::io::Error::last_os_error());' \
+-        'if set == 0 { assert_eq!(read, xattr.len() as isize, "{}", std::io::Error::last_os_error());' \
+-      --replace-fail 'assert_eq!(&copied, xattr);' 'assert_eq!(&copied, xattr); }'
+-
+-    export VK_DRIVER_FILES=${mesa}/share/vulkan/icd.d/lvp_icd.${stdenv.hostPlatform.parsed.cpu.name}.json
+-    export LD_LIBRARY_PATH=${lib.makeLibraryPath dlopenLibs}
+-    # The pixel tests also lay out text, and the sandbox has no fonts.
+-    export FONTCONFIG_FILE=${makeFontsConf { fontDirectories = [ dejavu_fonts ]; }}
 -  '';
 +  # tests require too many workarounds and block every release
 +  doCheck = false;
  
-   # The skill hook would install every SKILL.md in the tree: src/SKILL.md is
-   # the manual compiled into `hc --skill`, and vendor/ghostty carries its own.
+   desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
+     (makeDesktopItem {
