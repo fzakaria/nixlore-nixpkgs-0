@@ -1,40 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] burpsuite: 2026.10.1 -> 2026.11.3
-Date: Fri, 04 Dec 2026 23:37:45 +0000
-Message-ID: <597719.patch.f9b9c7213d7e@nixpkgs.nixlore.dev>
-In-Reply-To: <597719@nixpkgs.nixlore.dev>
-References: <597719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart_1: 1.2.2 -> 1.2.3; stalwart_1: fix cargo feature resolution failure with fdb; stalwart_1.webui: 2.1.2 -> 2.1.3
+Date: Fri, 04 Dec 2026 23:41:25 +0000
+Message-ID: <597705.c7427363164@nixpkgs.nixlore.dev>
+In-Reply-To: <597705@nixpkgs.nixlore.dev>
+References: <597705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597719/commits/f9b9c7213d7eaf899c72b9e661f7efd4e2228cea
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597705#issuecomment-7427363164
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/burpsuite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
-index db0d8e706afc..11d030db5542 100644
---- a/pkgs/by-name/bu/burpsuite/package.nix
-+++ b/pkgs/by-name/bu/burpsuite/package.nix
-@@ -17,7 +17,7 @@ assert lib.assertMsg (
- 
- let
-   pname = "burpsuite";
--  version = "2026.10.1";
-+  version = "2026.11.3";
- 
-   src = fetchurl {
-     name = "burpsuite.jar";
-@@ -26,7 +26,7 @@ let
-       "https://portswigger.net/burp/releases/download?product=desktop&version=${version}&type=Jar"
-       "https://web.archive.org/web/https://portswigger.net/burp/releases/download?product=desktop&version=${version}&type=Jar"
-     ];
--    hash = "sha256-6KsIZTexZDuRygnS/CpsPgiouuDIUoB5fFyex2UGw8U=";
-+    hash = "sha256-IoTXM3vA0/EYkJQZdyCvaKAT2qtknALaR2VZrywcrsI=";
-   };
- 
-   description = "Integrated platform for performing security testing of web applications";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597705 --additional-package stalwart_1.webui`
+Commit: `220d26cf20b6340999ff494a25dcb193bd6128b8`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- stalwart_1
+- stalwart_1.webui
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- stalwart_1
+- stalwart_1.webui
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- stalwart_1
+- stalwart_1.webui
