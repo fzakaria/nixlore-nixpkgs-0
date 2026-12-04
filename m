@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: 1.52.0 -> 1.53.0
-Date: Fri, 04 Dec 2026 20:57:25 +0000
-Message-ID: <597615.merged.1796417845@nixpkgs.nixlore.dev>
-In-Reply-To: <597615@nixpkgs.nixlore.dev>
-References: <597615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runpodctl: 3.1.1 -> 3.1.2
+Date: Fri, 04 Dec 2026 20:57:59 +0000
+Message-ID: <597617.r6196712447@nixpkgs.nixlore.dev>
+In-Reply-To: <597617@nixpkgs.nixlore.dev>
+References: <597617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597615
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597617#pullrequestreview-6196712447
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cd8385b5a290d69f8a4d7ffd1c196cbe7ee1110.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
