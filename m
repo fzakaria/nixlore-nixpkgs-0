@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel/common-config: fix build on i686
-Date: Fri, 04 Dec 2026 08:56:48 +0000
-Message-ID: <597165.c7406632492@nixpkgs.nixlore.dev>
-In-Reply-To: <597165@nixpkgs.nixlore.dev>
-References: <597165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldap-manager: 1.8.1 -> 1.9.0
+Date: Fri, 04 Dec 2026 08:59:54 +0000
+Message-ID: <597193.r6186178915@nixpkgs.nixlore.dev>
+In-Reply-To: <597193@nixpkgs.nixlore.dev>
+References: <597193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597165#issuecomment-7406632492
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597193#pullrequestreview-6186178915
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can target staging-nixos.
+Approved.
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
