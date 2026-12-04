@@ -1,17 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] umami: 3.5.0 -> 3.5.1
-Date: Fri, 04 Dec 2026 00:31:40 +0000
-Message-ID: <597266.r6181153904@nixpkgs.nixlore.dev>
-In-Reply-To: <597266@nixpkgs.nixlore.dev>
-References: <597266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 2.5.9 -> 2.6.1
+Date: Fri, 04 Dec 2026 00:31:58 +0000
+Message-ID: <597264.c7396885833@nixpkgs.nixlore.dev>
+In-Reply-To: <597264@nixpkgs.nixlore.dev>
+References: <597264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597266#pullrequestreview-6181153904
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597264#issuecomment-7396885833
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597264`
+Commit: `1a858a3adef37c7a730240354ad776b7cd3cfc21`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- faugus-launcher
