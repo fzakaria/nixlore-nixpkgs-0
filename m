@@ -1,79 +1,30 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 1.1.0 -> 1.1.1
-Date: Fri, 04 Dec 2026 10:25:48 +0000
-Message-ID: <597429.c7408704323@nixpkgs.nixlore.dev>
-In-Reply-To: <597429@nixpkgs.nixlore.dev>
-References: <597429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx7: 0.12.2 -> 0.13.1
+Date: Fri, 04 Dec 2026 10:26:58 +0000
+Message-ID: <597386.c7408730944@nixpkgs.nixlore.dev>
+In-Reply-To: <597386@nixpkgs.nixlore.dev>
+References: <597386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597429#issuecomment-7408704323
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597386#issuecomment-7408730944
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@arunoruto wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 597429`
-Commit: `4e8fb7ec6c3a95ccc65b25cf193af99e23d96366`
-
----
-### `x86_64-linux`
-
-  ✅ 53 packages built:
-
-- llama-cpp
-- llama-cpp-rocm
-- llama-cpp-cuda
-- llama-cpp-vulkan
-- llama-cpp-sycl
-- ollaya
-- escrotum
-- ffmpeg-full (ffmpeg_9-full)
-- peek
-- python314Packages.moderngl-window
-- python314Packages.pyglet
-- python313Packages.moderngl-window
-- imagination
-- ffmpeg_8-full
-- python313Packages.pytmx
-- restream
-- python314Packages.pytmx
-- handbrake
-- hyprwhspr-rs
-- galene-stt
-- whisper-cpp
-- whisper-cpp-vulkan
-- tone
-- vicinae
-- giph
-- ffcast
-- tdarr
-- wlr-layout-ui
-- python314Packages.pyrender
-- ramalama
-- python314Packages.manim
-- midivisualizer
-- manim
-- oven-media-engine
-- python313Packages.pyglet
-- python314Packages.manimgl
-- kdePackages.kdenlive
-- plamo-translate
-- python313Packages.pyrender
-- python313Packages.gdsfactory
-- manim-slides
-- git-sim
-- python313Packages.manim
-- python313Packages.manimgl
-- python314Packages.vmas
-- displaycal
-- auto-editor
-- rofi-screenshot
-- printrun
-- szurubooru.server
-- digikam
-- python313Packages.vmas
-- liquidsoap
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
