@@ -1,36 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: 10.1.0 -> 10.2.0
+Subject: [PATCH 0/1] python3Packages.pypalazzetti: 0.2.0 -> 0.2.1
 Date: Fri, 04 Dec 2026 11:11:43 +0000
-Message-ID: <597457.c7409764220@nixpkgs.nixlore.dev>
-In-Reply-To: <597457@nixpkgs.nixlore.dev>
-References: <597457@nixpkgs.nixlore.dev>
+Message-ID: <597465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597457#issuecomment-7409764220
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/dotvav/py-palazzetti-api/compare/v0.2.0...v0.2.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Changelog: https://github.com/dotvav/py-palazzetti-api/blob/refs/tags/v0.2.1/CHANGELOG.md
 
-Command: `nixpkgs-review pr 597457`
-Commit: [`2d2c1e04bb65a5560d54b937797285f9fe3287fd`](https://github.com/NixOS/nixpkgs/commit/2d2c1e04bb65a5560d54b937797285f9fe3287fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d2c1e04bb65a5560d54b937797285f9fe3287fd..pull/597457/head))
-Merge: [`7a9df319e089b40ce6d726a1e9d23f93ecf8a11b`](https://github.com/NixOS/nixpkgs/commit/7a9df319e089b40ce6d726a1e9d23f93ecf8a11b)
+## Things done
 
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/47322551962/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- n98-magerun2
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- n98-magerun2
+GitHub: https://github.com/NixOS/nixpkgs/pull/597465
+base-commit: 0324824d391a4e41433870897588d2e97cd8b812
