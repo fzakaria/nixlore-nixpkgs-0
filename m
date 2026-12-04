@@ -1,31 +1,53 @@
-From: "kinnrai" <me@kinnrai.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stats: fix missing English localization
-Date: Fri, 04 Dec 2026 10:09:11 +0000
-Message-ID: <597448.patch.42beedae9c0d@nixpkgs.nixlore.dev>
-In-Reply-To: <597448@nixpkgs.nixlore.dev>
-References: <597448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.44.0 -> 0.45.0
+Date: Fri, 04 Dec 2026 10:10:47 +0000
+Message-ID: <597404.c7408345733@nixpkgs.nixlore.dev>
+In-Reply-To: <597404@nixpkgs.nixlore.dev>
+References: <597404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597448/commits/42beedae9c0dc6259921e7776745a45c28c3f36f
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597404#issuecomment-7408345733
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stats/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 254d5510d36f..0fd0fbc627e1 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -318,7 +318,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "Stats/Supporting Files/Assets.xcassets"
- 
-     # Copy localization files
--    find "Stats/Supporting Files" -name '*.lproj' -type d -exec cp -r {} "$app/Contents/Resources/" \;
-+    find "Stats/Supporting Files" -maxdepth 1 -name '*.lproj' -type d -exec cp -r {} "$app/Contents/Resources/" \;
- 
-     # Copy module config plists into each framework's Resources
-     for mod in ${lib.concatStringsSep " " modules}; do
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597404`
+Commit: `806f874a7e49970e65c148ba924e9e391b5ed72c`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.rerun-notebook
+- rerun
+- python314Packages.rerun-sdk
+- python313Packages.rerun-notebook
+- python313Packages.rerun-sdk
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- rerun
+- python313Packages.rerun-notebook
+- python314Packages.rerun-notebook
+- python313Packages.rerun-sdk
+- python314Packages.rerun-sdk
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- python313Packages.rerun-notebook
+- rerun
+- python314Packages.rerun-notebook
+- python313Packages.rerun-sdk
+- python314Packages.rerun-sdk
