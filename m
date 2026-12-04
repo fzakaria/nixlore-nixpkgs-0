@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-dash-n-grab: 0.9.6 -> 0.10.0
+Subject: [PATCH 0/1] [Backport release-26.11] gh: 2.106.0 -> 2.106.1
 Date: Fri, 04 Dec 2026 03:03:41 +0000
-Message-ID: <597311.patch.fc119b5d7f77@nixpkgs.nixlore.dev>
-In-Reply-To: <597311@nixpkgs.nixlore.dev>
-References: <597311@nixpkgs.nixlore.dev>
+Message-ID: <597312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597311/commits/fc119b5d7f7727e100587a515474c0437de95ab5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-dash-n-grab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #597307.
 
-diff --git a/pkgs/by-name/gr/grafana-dash-n-grab/package.nix b/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-index 12afd9a44c8b..69cf2a0ffb39 100644
---- a/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-+++ b/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana-dash-n-grab";
--  version = "0.9.6";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${finalAttrs.version}";
-     owner = "esnet";
-     repo = "gdg";
--    sha256 = "sha256-4OIiP67TLyxglW/i0ttlmE03lORMrv6MCBbKfS6qm04=";
-+    sha256 = "sha256-5pJ9mpQg8F4U+ojsXlazreuLlmSs0Gxg/mBnr9+9OsQ=";
-   };
- 
--  vendorHash = "sha256-QScLdWYiFaWpnXVZpbUAOvY//6qCAOR/k8fvQwLg8Gw=";
-+  vendorHash = "sha256-RQWq1L/JaayO9bxkeJF2AqtnDiSn8bMnCJOlEw6yO9o=";
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597312
+base-commit: 17cc20566b8ae3a5e3229dc16c43b3990b3335ab
