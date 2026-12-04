@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.11] pretix: 2026.9.3 -> 2026.10.0
-Date: Fri, 04 Dec 2026 00:06:43 +0000
-Message-ID: <597254.merged.1796342803@nixpkgs.nixlore.dev>
-In-Reply-To: <597254@nixpkgs.nixlore.dev>
-References: <597254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.4.1 -> 19.4.2
+Date: Fri, 04 Dec 2026 00:07:35 +0000
+Message-ID: <597262.c7396402144@nixpkgs.nixlore.dev>
+In-Reply-To: <597262@nixpkgs.nixlore.dev>
+References: <597262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597254
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597262#issuecomment-7396402144
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 575e013e9699f6a503c12277bdc5fffcc3c02fe0.
+mine is running as well yeah
