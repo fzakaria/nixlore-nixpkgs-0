@@ -1,15 +1,15 @@
-From: "itsfolf" <itsfolf@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.*: add platform required FFM library to LD_LIBRARY_PATH
-Date: Thu, 03 Dec 2026 22:18:48 +0000
-Message-ID: <592196.c7394035239@nixpkgs.nixlore.dev>
-In-Reply-To: <592196@nixpkgs.nixlore.dev>
-References: <592196@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lldpd
+Date: Fri, 04 Dec 2026 15:16:55 +0000
+Message-ID: <592148.c7415616492@nixpkgs.nixlore.dev>
+In-Reply-To: <592148@nixpkgs.nixlore.dev>
+References: <592148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592196#issuecomment-7394035239
-X-GitHub-Login: itsfolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592148#issuecomment-7415616492
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also working for datagrip
+https://hydra.nixos.org/build/354743761
