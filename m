@@ -1,51 +1,41 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pgschema: 2.0.0 -> 1.14.1, 1.14.1 -> 1.15.0
-Date: Fri, 04 Dec 2026 16:55:00 +0000
-Message-ID: <597566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "pgschema: 1.14.1 -> 2.0.0 (#597510)"
+Date: Fri, 04 Dec 2026 16:55:01 +0000
+Message-ID: <597566.patch.9d15eeb72ea2@nixpkgs.nixlore.dev>
+In-Reply-To: <597566@nixpkgs.nixlore.dev>
+References: <597566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597566/commits/9d15eeb72ea2318bf14b7541a06f1904315d4152
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverts commit for 2.0.0, as it is a prerelease, 1.15.0 is already available.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This reverts commit d93969aae4fdb231300dbb683016a742ed3542c4, reversing
+changes made to 6b6723f37bcc52c55bbf1423594404af72b231d9.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597566
-base-commit: af5de446211a07d71a9ab71c530d7abdb912b907
+ pkgs/by-name/pg/pgschema/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pg/pgschema/package.nix b/pkgs/by-name/pg/pgschema/package.nix
+index 666945aadb0b..3cb3fa1842eb 100644
+--- a/pkgs/by-name/pg/pgschema/package.nix
++++ b/pkgs/by-name/pg/pgschema/package.nix
+@@ -10,14 +10,14 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "pgschema";
+-  version = "2.0.0";
++  version = "1.14.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pgplex";
+     repo = "pgschema";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9NSGNBak14UpGlQqYl8hdQaQthxF9GrcIOOeNZ0xkfs=";
++    hash = "sha256-shpZ13DHHqJkpLcj1+ME5FluLKEN1TnPNRxP4Mpe1lI=";
+   };
+ 
+   # Adapted from $src/nix/pgschema.nix
