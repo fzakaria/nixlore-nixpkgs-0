@@ -1,27 +1,15 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmod: enable signature inspection
-Date: Thu, 03 Dec 2026 18:54:13 +0000
-Message-ID: <592642.c7388852537@nixpkgs.nixlore.dev>
-In-Reply-To: <592642@nixpkgs.nixlore.dev>
-References: <592642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hueble: 2.3.0 -> 2.4.1
+Date: Fri, 04 Dec 2026 02:23:30 +0000
+Message-ID: <592730.closed.1796351010@nixpkgs.nixlore.dev>
+In-Reply-To: <592730@nixpkgs.nixlore.dev>
+References: <592730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592642#issuecomment-7388852537
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592730
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592642 --package kmod`
-Commit: `4152e1cb36010caeb5aaf385ad77977a0a503fd2`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- kmod
+Closed without merging.
