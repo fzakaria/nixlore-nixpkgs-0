@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] megasync: 6.7.0.3 -> 6.7.1.0
-Date: Fri, 04 Dec 2026 12:42:29 +0000
-Message-ID: <597484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megasync: 6.7.0.3 -> 6.7.1.0
+Date: Fri, 04 Dec 2026 12:42:30 +0000
+Message-ID: <597484.patch.42e2928b2d8d@nixpkgs.nixlore.dev>
+In-Reply-To: <597484@nixpkgs.nixlore.dev>
+References: <597484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597484/commits/42e2928b2d8d19fbd311fa1a2da53c7813caf23c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594931.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 22944e14cec4c8e75f4a0fc3c228ad9a3fae2ca3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597484
-base-commit: c21435e90a134402356210a9d845264b1fa4fc67
+ pkgs/by-name/me/megasync/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/megasync/package.nix b/pkgs/by-name/me/megasync/package.nix
+index 962b47761ee6..bfb5e4b8f531 100644
+--- a/pkgs/by-name/me/megasync/package.nix
++++ b/pkgs/by-name/me/megasync/package.nix
+@@ -34,13 +34,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "megasync";
+-  version = "6.7.0.3";
++  version = "6.7.1.0";
+ 
+   src = fetchFromGitHub rec {
+     owner = "meganz";
+     repo = "MEGAsync";
+     tag = "v${finalAttrs.version}_Linux";
+-    hash = "sha256-LYrE/pLug6P34tko39whHi7RdMOcnTSgQVHVGvs+8Fc=";
++    hash = "sha256-dd0XA3ro8TIlY3B6S8zTExytQchIY/KhAT8rG18WVL8=";
+     fetchSubmodules = false; # DesignTokensImporter cannot be fetched, see #1010 in github:meganz/megasync
+     leaveDotGit = true;
+     postFetch = ''
