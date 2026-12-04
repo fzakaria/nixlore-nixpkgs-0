@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.euporie: relax timg
-Date: Fri, 04 Dec 2026 22:22:59 +0000
-Message-ID: <597698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.euporie: relax timg
+Date: Fri, 04 Dec 2026 22:23:00 +0000
+Message-ID: <597698.patch.34ec796860c4@nixpkgs.nixlore.dev>
+In-Reply-To: <597698@nixpkgs.nixlore.dev>
+References: <597698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597698/commits/34ec796860c4c092c7f53170285e79aa6f1f3f5f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #590751.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 06423b28d2cdd318074e3102fb575375c13e3548)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597698
-base-commit: e9fd5e515c917b982cba5b73c08b1b6dc5b513f8
+ pkgs/development/python-modules/euporie/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/euporie/default.nix b/pkgs/development/python-modules/euporie/default.nix
+index 63382991d858..50b1fbedcfa0 100644
+--- a/pkgs/development/python-modules/euporie/default.nix
++++ b/pkgs/development/python-modules/euporie/default.nix
+@@ -63,6 +63,7 @@ buildPythonPackage (finalAttrs: {
+     "markdown-it-py"
+     "mdit-py-plugins"
+     "platformdirs"
++    "timg"
+     "universal-pathlib"
+   ];
+   dependencies = [
