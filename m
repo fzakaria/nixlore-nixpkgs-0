@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdonoughe" <mdonoughe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 29.9.3 -> 29.10.1
-Date: Thu, 03 Dec 2026 17:25:26 +0000
-Message-ID: <592116.c7386483801@nixpkgs.nixlore.dev>
-In-Reply-To: <592116@nixpkgs.nixlore.dev>
-References: <592116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esphome: add sh to wrapper path
+Date: Fri, 04 Dec 2026 06:01:05 +0000
+Message-ID: <592099.c7402983045@nixpkgs.nixlore.dev>
+In-Reply-To: <592099@nixpkgs.nixlore.dev>
+References: <592099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592116#issuecomment-7386483801
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592099#issuecomment-7402983045
+X-GitHub-Login: mdonoughe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597124
+Did this get missed for 26.11?
