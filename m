@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibiman: 0.19.5 -> 0.19.6
-Date: Fri, 04 Dec 2026 13:01:37 +0000
-Message-ID: <591233.merged.1796389297@nixpkgs.nixlore.dev>
-In-Reply-To: <591233@nixpkgs.nixlore.dev>
-References: <591233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
+Date: Fri, 04 Dec 2026 15:19:34 +0000
+Message-ID: <591265.c7415683688@nixpkgs.nixlore.dev>
+In-Reply-To: <591265@nixpkgs.nixlore.dev>
+References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591233
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265#issuecomment-7415683688
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd93dedd851b2c1f169077077241c6b395c7cf98.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/will-there-be-a-haskell-updates-branch-merge-soon/81650/2
