@@ -1,15 +1,19 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zfs_2.4.4_=E2=86=92_2.4.5?=
-Date: Fri, 04 Dec 2026 14:32:30 +0000
-Message-ID: <597440.closed.1796394750@nixpkgs.nixlore.dev>
-In-Reply-To: <597440@nixpkgs.nixlore.dev>
-References: <597440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.19.4 -> 4.19.5
+Date: Fri, 04 Dec 2026 14:36:29 +0000
+Message-ID: <597406.r6190821247@nixpkgs.nixlore.dev>
+In-Reply-To: <597406@nixpkgs.nixlore.dev>
+References: <597406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597440
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597406#pullrequestreview-6190821247
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Simple update authored by the maintainer. No further maintainers listed. Seems good Thanks :)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
