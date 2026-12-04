@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejson2env: 2.0.9 -> 2.0.10
-Date: Fri, 04 Dec 2026 20:35:33 +0000
-Message-ID: <597391.merged.1796416533@nixpkgs.nixlore.dev>
-In-Reply-To: <597391@nixpkgs.nixlore.dev>
-References: <597391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libgphoto2, mtools, passt, sane-backends: enable strictDeps
+Date: Fri, 04 Dec 2026 20:37:38 +0000
+Message-ID: <597400.c7423585018@nixpkgs.nixlore.dev>
+In-Reply-To: <597400@nixpkgs.nixlore.dev>
+References: <597400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597391
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597400#issuecomment-7423585018
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2426bdc1b3fd593a0e6be35a05fee5677a3d40a6.
+I think `separateDebugInfo = true` adds these and `nix store make-content-addressed` doesn't replace it with a content-addressed value
+
+edit: related issue:
+- #151475
