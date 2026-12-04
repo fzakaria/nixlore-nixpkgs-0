@@ -1,30 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regctl: 0.11.7 -> 0.12.0
-Date: Fri, 04 Dec 2026 09:06:34 +0000
-Message-ID: <597320.c7406848617@nixpkgs.nixlore.dev>
-In-Reply-To: <597320@nixpkgs.nixlore.dev>
-References: <597320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl: stabilize source hash across tag changes
+Date: Fri, 04 Dec 2026 09:16:40 +0000
+Message-ID: <597291.r6186403106@nixpkgs.nixlore.dev>
+In-Reply-To: <597291@nixpkgs.nixlore.dev>
+References: <597291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597320#issuecomment-7406848617
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597291#pullrequestreview-6186403106
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
-
-Command: `nixpkgs-review pr 597320`
-Commit: [`93ac75f281f7dec145e234e6dfccae0063b3f02a`](https://github.com/NixOS/nixpkgs/commit/93ac75f281f7dec145e234e6dfccae0063b3f02a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93ac75f281f7dec145e234e6dfccae0063b3f02a..pull/597320/head))
-Merge: [`ed6aae5a79bae5bebcdbb4275b278900088f5ffe`](https://github.com/NixOS/nixpkgs/commit/ed6aae5a79bae5bebcdbb4275b278900088f5ffe)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47299960181/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- regbot (regclient, regctl, regsync)
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
