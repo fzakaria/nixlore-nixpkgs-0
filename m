@@ -1,33 +1,38 @@
-From: "rake5k" <rake5k@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] linuxPackages.hid-fanatecff: 0.2.3 -> 0.3.0
-Date: Fri, 04 Dec 2026 23:23:58 +0000
-Message-ID: <597714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linuxPackages.hid-fanatecff: 0.2.3 -> 0.3.0
+Date: Fri, 04 Dec 2026 23:23:59 +0000
+Message-ID: <597714.patch.bade2d14c4bb@nixpkgs.nixlore.dev>
+In-Reply-To: <597714@nixpkgs.nixlore.dev>
+References: <597714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597714/commits/bade2d14c4bb1fe80b0cee3a7790370dd20c7056
 X-GitHub-Login: rake5k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces the automatic update by [nixpkgs-update](https://github.com/NixOS/nixpkgs-update) in #596839, since the driver contains breaking changes and needs some more work, as described in the release note: https://github.com/gotzl/hid-fanatecff/releases/tag/0.3.0.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597714
-base-commit: b237391bcbfec7267cfbe0f63d810ad56d7e2665
+ pkgs/os-specific/linux/hid-fanatecff/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/hid-fanatecff/default.nix b/pkgs/os-specific/linux/hid-fanatecff/default.nix
+index d368e6954102..eaac49e70b4d 100644
+--- a/pkgs/os-specific/linux/hid-fanatecff/default.nix
++++ b/pkgs/os-specific/linux/hid-fanatecff/default.nix
+@@ -14,13 +14,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hid-fanatecff";
+-  version = "0.2.3";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gotzl";
+     repo = "hid-fanatecff";
+     tag = finalAttrs.version;
+-    hash = "sha256-lJ+Pn1OLgZK+T1dsV1mwzAwJJgsouFFwDH7bFUD1SGI=";
++    hash = "sha256-J8ZCwP8L+Vfpi8UMGhu/pNHmPRbJUxbBUGhHIC3Aw5E=";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
