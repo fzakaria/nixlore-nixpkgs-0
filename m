@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mobsenpai" <work.velocity806@passinbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/rog-control-center: fix autoStart desktop file path for asusctl 6.5.0
-Date: Fri, 04 Dec 2026 18:13:52 +0000
-Message-ID: <597597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rog-control-center: fix autoStart desktop file path for asusctl 6.5.0
+Date: Fri, 04 Dec 2026 18:13:53 +0000
+Message-ID: <597597.patch.992f1e0b72c5@nixpkgs.nixlore.dev>
+In-Reply-To: <597597@nixpkgs.nixlore.dev>
+References: <597597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597597/commits/992f1e0b72c5f7d337ff196e9429ee0c108bb90b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597582.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6c1007a3fe7816945f5dc080445cde26ea1042b1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597597
-base-commit: 8dd7505ed5a27694a5bc9cd3250749a91402b87c
+ nixos/modules/programs/rog-control-center.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/rog-control-center.nix b/nixos/modules/programs/rog-control-center.nix
+index 60d3a84cbc45..3c7f3d41f465 100644
+--- a/nixos/modules/programs/rog-control-center.nix
++++ b/nixos/modules/programs/rog-control-center.nix
+@@ -26,7 +26,7 @@ in
+       pkgs.asusctl
+       (lib.mkIf cfg.autoStart (
+         pkgs.makeAutostartItem {
+-          name = "rog-control-center";
++          name = "org.opengamingcollective.rog-control-center";
+           package = pkgs.asusctl;
+         }
+       ))
