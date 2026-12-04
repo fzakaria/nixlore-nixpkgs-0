@@ -1,42 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypalazzetti: 0.2.0 -> 0.2.1
-Date: Fri, 04 Dec 2026 11:11:44 +0000
-Message-ID: <597465.patch.e27f382f8c6e@nixpkgs.nixlore.dev>
-In-Reply-To: <597465@nixpkgs.nixlore.dev>
-References: <597465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.msgraph-sdk: 1.66.0 -> 1.67.0
+Date: Fri, 04 Dec 2026 11:12:01 +0000
+Message-ID: <597466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597465/commits/e27f382f8c6e99a019ef32ac1af551945f263acf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597466
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dotvav/py-palazzetti-api/compare/v0.2.0...v0.2.1
+Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/v1.66.0...v1.67.0
 
-Changelog: https://github.com/dotvav/py-palazzetti-api/blob/refs/tags/v0.2.1/CHANGELOG.md
+Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.67.0/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/pypalazzetti/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypalazzetti/default.nix b/pkgs/development/python-modules/pypalazzetti/default.nix
-index 28f1ba975741..4bc74835ebea 100644
---- a/pkgs/development/python-modules/pypalazzetti/default.nix
-+++ b/pkgs/development/python-modules/pypalazzetti/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pypalazzetti";
--  version = "0.2.0";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dotvav";
-     repo = "py-palazzetti-api";
-     tag = "v${version}";
--    hash = "sha256-CCgXpiv85TtQcCcbzhlxJAf6xCts6LdpO+bDO9/vnI0=";
-+    hash = "sha256-t4mTCJZny6FkG1Mz6lKJqJf95yhNq9u6BGSZX/679ls=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/597466
+base-commit: 0324824d391a4e41433870897588d2e97cd8b812
