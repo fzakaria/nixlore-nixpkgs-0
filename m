@@ -1,94 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] emerge: 2.8.9 -> 3.0.8
-Date: Thu, 03 Dec 2026 08:30:53 +0000
-Message-ID: <589464.c7372373549@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 14:08:38 +0000
+Message-ID: <589464.r6190400833@nixpkgs.nixlore.dev>
 In-Reply-To: <589464@nixpkgs.nixlore.dev>
 References: <589464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464#issuecomment-7372373549
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464#pullrequestreview-6190400833
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589464 --additional-package python3Packages.emerge.tests`
-Commit: `982f46debdb83ec69eaf048ce5b69156b889436c`
-
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- python3Packages.emerge.tests.full
-- python3Packages.emerge.tests.first-simulation
-- python3Packages.emerge.tests.resonant-cavity
-
-  ✅ 12 packages built:
-
-- python313Packages.corvid-solver
-- python313Packages.emcad
-- python313Packages.emsutil
-- python313Packages.scikit-umfpack
-- python313Packages.sparta-solver
-- python314Packages.corvid-solver
-- python313Packages.emerge
-- python314Packages.emcad
-- python314Packages.emsutil
-- python314Packages.scikit-umfpack
-- python314Packages.sparta-solver
-- python314Packages.emerge
-
----
-### `aarch64-linux`
-
-  ✅ 3 tests built:
-
-- python3Packages.emerge.tests.full
-- python3Packages.emerge.tests.resonant-cavity
-- python3Packages.emerge.tests.first-simulation
-
-  ✅ 12 packages built:
-
-- python313Packages.corvid-solver
-- python313Packages.emcad
-- python313Packages.emsutil
-- python313Packages.scikit-umfpack
-- python313Packages.sparta-solver
-- python314Packages.corvid-solver
-- python314Packages.emcad
-- python313Packages.emerge
-- python314Packages.emsutil
-- python314Packages.scikit-umfpack
-- python314Packages.sparta-solver
-- python314Packages.emerge
-
----
-### `aarch64-darwin`
-
-  ✅ 3 tests built:
-
-- python3Packages.emerge.tests.full
-- python3Packages.emerge.tests.first-simulation
-- python3Packages.emerge.tests.resonant-cavity
-
-  ✅ 14 packages built:
-
-- python313Packages.corvid-solver
-- python313Packages.emcad
-- python313Packages.emerge-aasds
-- python313Packages.emsutil
-- python313Packages.scikit-umfpack
-- python313Packages.sparta-solver
-- python314Packages.corvid-solver
-- python313Packages.emerge
-- python314Packages.emcad
-- python314Packages.emerge-aasds
-- python314Packages.emsutil
-- python314Packages.scikit-umfpack
-- python314Packages.sparta-solver
-- python314Packages.emerge
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
