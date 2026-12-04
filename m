@@ -1,124 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.keras: 3.15.1 -> 3.16.0
-Date: Fri, 04 Dec 2026 08:23:10 +0000
-Message-ID: <597409.patch.4b90baa8bf17@nixpkgs.nixlore.dev>
-In-Reply-To: <597409@nixpkgs.nixlore.dev>
-References: <597409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openimageio: enable strictDeps and structuredAttrs
+Date: Fri, 04 Dec 2026 08:25:13 +0000
+Message-ID: <597410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597409/commits/4b90baa8bf1758640cc08889723cbb8ae7f08e77
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597410
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/keras-team/keras/compare/v3.15.1...v3.16.0
 
-Changelog: https://github.com/keras-team/keras/releases/tag/v3.16.0
+## Things done
 
-Assisted-by: Claude Code (claude-opus-5-5)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/keras/default.nix          | 49 +++----------------
- 1 file changed, 6 insertions(+), 43 deletions(-)
-
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index b01f20d6f0eb..5e420fd7e7bd 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -26,10 +26,12 @@
- 
-   # tests
-   dm-tree,
-+  grain,
-   jax,
-   pandas,
-   pydot,
-   pytestCheckHook,
-+  tensorboardx,
-   tf-keras,
-   torch,
-   writableTmpDirAsHomeHook,
-@@ -37,14 +39,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "keras";
--  version = "3.15.1";
-+  version = "3.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "keras-team";
-     repo = "keras";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Q4hs2pejoDambRp+HBqceO10XAqs+CTGO23QC1+kPBA=";
-+    hash = "sha256-63coSP3vDiqqhKabsgpA1BkiyApVulqUuouRwkRj0ew=";
-   };
- 
-   build-system = [
-@@ -75,48 +77,18 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     dm-tree
-+    grain
-     jax
-     pandas
-     pydot
-     pytestCheckHook
-+    tensorboardx
-     tf-keras
-     torch
-     writableTmpDirAsHomeHook
-   ];
- 
-   disabledTests = [
--    # Require unpackaged `grain`
--    "test_basics_grain"
--    "test_fit_with_data_adapter_grain_dataloader"
--    "test_fit_with_data_adapter_grain_dataset"
--    "test_fit_with_data_adapter_grain_dataset_with_len"
--    "test_image_dataset_from_directory_binary_grain"
--    "test_image_dataset_from_directory_color_modes_grain"
--    "test_image_dataset_from_directory_crop_to_aspect_ratio_grain"
--    "test_image_dataset_from_directory_follow_links_grain"
--    "test_image_dataset_from_directory_manual_labels_grain"
--    "test_image_dataset_from_directory_multiclass_grain"
--    "test_image_dataset_from_directory_no_labels_grain"
--    "test_image_dataset_from_directory_not_batched_grain"
--    "test_image_dataset_from_directory_pad_to_aspect_ratio_grain"
--    "test_image_dataset_from_directory_shuffle_grain"
--    "test_image_dataset_from_directory_validation_split_grain"
--    "test_no_targets_grain"
--    "test_not_batched_grain"
--    "test_sample_count_grain"
--    "test_sampling_rate_grain"
--    "test_sequence_stride_grain"
--    "test_shuffle_grain"
--    "test_start_and_end_index_grain"
--    "test_text_dataset_from_directory_binary_grain"
--    "test_text_dataset_from_directory_follow_links_grain"
--    "test_text_dataset_from_directory_manual_labels_grain"
--    "test_text_dataset_from_directory_multiclass_grain"
--    "test_text_dataset_from_directory_not_batched_grain"
--    "test_text_dataset_from_directory_standalone_grain"
--    "test_text_dataset_from_directory_validation_split_grain"
--    "test_timeseries_regression_grain"
--
-     # Tries to install the package in the sandbox
-     "test_keras_imports"
- 
-@@ -144,15 +116,6 @@ buildPythonPackage (finalAttrs: {
-     # ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 3 and 2 dimensional instead
-     "keras/src/ops/numpy_test.py::NumpyTwoInputOpsCorrectnessTest::test_cross"
- 
--    # Require unpackaged `grain`
--    "keras/src/layers/preprocessing/data_layer_test.py"
--    "keras/src/layers/preprocessing/discretization_test.py"
--    "keras/src/layers/preprocessing/image_preprocessing/resizing_test.py"
--    "keras/src/layers/preprocessing/rescaling_test.py"
--    "keras/src/layers/preprocessing/string_lookup_test.py"
--    "keras/src/layers/preprocessing/text_vectorization_test.py"
--    "keras/src/trainers/data_adapters/grain_dataset_adapter_test.py"
--
-     # These tests succeed when run individually, but crash within the full test suite:
-     # ImportError: /nix/store/4bw0x7j3wfbh6i8x3plmzknrdwdzwfla-abseil-cpp-20240722.1/lib/libabsl_cord_internal.so.2407.0.0:
-     # undefined symbol: _ZN4absl12lts_2024072216strings_internal13StringifySink6AppendESt17basic_string_viewIcSt11char_traitsIcEE
+GitHub: https://github.com/NixOS/nixpkgs/pull/597410
+base-commit: 9cf837d940c75cf59e5f0d1100db77ca89ae9bfd
