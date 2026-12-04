@@ -1,19 +1,23 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
-Date: Fri, 04 Dec 2026 16:49:14 +0000
-Message-ID: <595488.rc4802862513@nixpkgs.nixlore.dev>
-In-Reply-To: <595488.patch.4da5e0890b85@nixpkgs.nixlore.dev>
-References: <595488@nixpkgs.nixlore.dev> <595488.patch.4da5e0890b85@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 16:52:13 +0000
+Message-ID: <595488.r6193032892@nixpkgs.nixlore.dev>
+In-Reply-To: <595488@nixpkgs.nixlore.dev>
+References: <595488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#discussion_r4802862513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#pullrequestreview-6193032892
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/w3m.nix b/nixos/tests/w3m.nix
+Approved.
 
-nit: the NixOS test commit message doesn't follow the convention.
+LGTM, a few nits.
 
-`nixos/test/w3m: init` -> `nixos/tests/w3m: init`, that's the prefix used for tests in the history.
+Tested with `nixpkgs-review --tests` on x86_64-linux: `w3m`, `w3m.tests.version` and `w3m.tests.w3m` build and pass ✔️
+
+Thanks for adding this module!
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
