@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] {calyx,riseup}-vpn: fix src hash mismatch
-Date: Fri, 04 Dec 2026 14:35:53 +0000
-Message-ID: <597522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] riseup-vpn: stop building Debian release tarballs
+Date: Fri, 04 Dec 2026 14:35:54 +0000
+Message-ID: <597522.patch.ca5330c659b6@nixpkgs.nixlore.dev>
+In-Reply-To: <597522@nixpkgs.nixlore.dev>
+References: <597522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597522/commits/ca5330c659b62d49faaf77e421324d229fda9a0c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597083.
+By default, the `make vendor` command for riseup-vpn will generate a
+source tarball.  This seems to be intended for the Debian release
+process, and isn't consumed anywhere else in the build/install process,
+so Nixpkgs can skip this unnecessary step.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This also means the build process no longer needs to depend on git: the
+only reason it was a build dependency previously was the tarball was
+generated using `git archive`.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 28cbfbc8871f642f2498fc1f3b04326be677fb3a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597522
-base-commit: 7fbcae156cb2f3499f76146561b03a9014d7911d
+ pkgs/by-name/ri/riseup-vpn/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/riseup-vpn/package.nix b/pkgs/by-name/ri/riseup-vpn/package.nix
+index ab500520699f..466114b532c2 100644
+--- a/pkgs/by-name/ri/riseup-vpn/package.nix
++++ b/pkgs/by-name/ri/riseup-vpn/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   replaceVars,
+-  git,
+   fetchFromGitLab,
+   buildGoModule,
+   python3,
+@@ -72,7 +71,6 @@ buildGoModule (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cmake
+-    git
+     pkg-config
+     python3
+     python3Packages.wrapPython
+@@ -113,7 +111,10 @@ buildGoModule (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    make vendor
++    # Build files needed for non-default VPN vendors.
++    # Omit building the distribution tarball: that's part of the Debian
++    # distribution process and isn't needed for Nixpkgs.
++    make -otgz vendor
+ 
+     # TODO: this is a hack that copies the qrc file that should by built by qmlcachegen
+     # qmlcachegen is in qtdeclarative/libexec, but qmake is in qtbase/bin
