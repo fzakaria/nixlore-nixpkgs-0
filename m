@@ -1,26 +1,29 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
-Date: Fri, 04 Dec 2026 16:45:32 +0000
-Message-ID: <595266.rc4802818186@nixpkgs.nixlore.dev>
-In-Reply-To: <595266.rc4743300924@nixpkgs.nixlore.dev>
-References: <595266@nixpkgs.nixlore.dev> <595266.rc4743300924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita-unwrapped: 6.0.4.1 -> 6.0.5.1
+Date: Fri, 04 Dec 2026 20:13:43 +0000
+Message-ID: <595316.c7423002316@nixpkgs.nixlore.dev>
+In-Reply-To: <595316@nixpkgs.nixlore.dev>
+References: <595316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4802818186
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595316#issuecomment-7423002316
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-> @@ -40,7 +40,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      # Launch4j does not publish the Linux workdir artifact selected on aarch64.
->      # Nixpkgs only needs the cross-platform jar, so remove the Windows exe task.
->      ./remove-launch4j.patch
-> -  ];
-> +  ]
-> +  # the app bundle plugin looks up /usr/libexec/java_home when applied on macOS,
-> +  # nixpkgs only builds the jar
-> +  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ ./remove-macappbundle.patch ];
+## `nixpkgs-review` result
 
-Got it, thanks a bunch for all the info here. I'll try to run this on my macOS machine soon [tm]
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595316`
+Commit: `5664ffccf5a7bda058f9858cca37855227f059a1`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- krita-unwrapped
+- krita-plugin-gmic
+- krita
