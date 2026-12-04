@@ -1,99 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.django*: add cpe and purl identifiers
-Date: Fri, 04 Dec 2026 12:34:57 +0000
-Message-ID: <597482.patch.ef3d7ab80f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.django: 5.2.19 -> 5.2.20
+Date: Fri, 04 Dec 2026 12:34:58 +0000
+Message-ID: <597482.patch.24313405ce4f@nixpkgs.nixlore.dev>
 In-Reply-To: <597482@nixpkgs.nixlore.dev>
 References: <597482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597482/commits/ef3d7ab80f6c6ab4f01e732095c9f7befb9f004d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597482/commits/24313405ce4f4178dfb296787e854d79dd003c22
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d6614ba99bab322b0272f001403ea179df286e4)
+https://docs.djangoproject.com/en/5.2/releases/5.2.20/
+https://www.djangoproject.com/weblog/2026/dec/02/security-releases/
+
+Fixes:
+CVE-2026-115868, CVE-2026-125673, CVE-2026-119642, CVE-2026-127929,
+CVE-2026-132809, CVE-2026-132092
+
+(cherry picked from commit 1508f7feffc07b80ee503812dba92b6ea76e69dd)
 ---
- pkgs/development/python-modules/django/5.nix | 22 +++++++++++++++-----
- pkgs/development/python-modules/django/6.nix | 12 +++++++++++
- 2 files changed, 29 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/django/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index d979c252125d..bd4e459df862 100644
+index bd4e459df862..52a95aa11a26 100644
 --- a/pkgs/development/python-modules/django/5.nix
 +++ b/pkgs/development/python-modules/django/5.nix
-@@ -39,7 +39,7 @@
-   tzdata,
- }:
+@@ -41,14 +41,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "django";
-   version = "5.2.19";
+-  version = "5.2.19";
++  version = "5.2.20";
    pyproject = true;
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "django";
      repo = "django";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-XnSmncUWLnWLGRCvWC1AsBfNJnxg2dLnv5asLGXV3c0=";
+     tag = finalAttrs.version;
+-    hash = "sha256-XnSmncUWLnWLGRCvWC1AsBfNJnxg2dLnv5asLGXV3c0=";
++    hash = "sha256-NRkroj/OrCG9e3hysvdLkw+CPyeF74/cWtxxgE7lbmY=";
    };
  
-@@ -107,7 +107,7 @@ buildPythonPackage rec {
-     tblib
-     tzdata
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   preCheck = ''
-     # make sure the installed library gets imported
-@@ -136,10 +136,22 @@ buildPythonPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
--    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor version}/releases/${version}/";
-+    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor finalAttrs.version}/releases/${finalAttrs.version}/";
-     description = "High-level Python Web framework that encourages rapid development and clean, pragmatic design";
-     homepage = "https://www.djangoproject.com";
-+    identifiers = {
-+      cpeParts = {
-+        inherit (finalAttrs) version;
-+        product = "django";
-+        update = "*";
-+        vendor = "djangoproject";
-+      };
-+      purlParts = {
-+        type = "pypi";
-+        spec = "django@${finalAttrs.version}";
-+      };
-+    };
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
-diff --git a/pkgs/development/python-modules/django/6.nix b/pkgs/development/python-modules/django/6.nix
-index eb48e7ad7ec5..36634e110195 100644
---- a/pkgs/development/python-modules/django/6.nix
-+++ b/pkgs/development/python-modules/django/6.nix
-@@ -144,6 +144,18 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor finalAttrs.version}/releases/${finalAttrs.version}/";
-     description = "High-level Python Web framework that encourages rapid development and clean, pragmatic design";
-     homepage = "https://www.djangoproject.com";
-+    identifiers = {
-+      cpeParts = {
-+        inherit (finalAttrs) version;
-+        product = "django";
-+        update = "*";
-+        vendor = "djangoproject";
-+      };
-+      purlParts = {
-+        type = "pypi";
-+        spec = "django@${finalAttrs.version}";
-+      };
-+    };
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ hexa ];
-   };
+   patches = [
