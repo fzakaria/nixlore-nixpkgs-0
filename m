@@ -1,27 +1,15 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wayvr: 26.8.0 -> 26.12.0
-Date: Fri, 04 Dec 2026 05:08:29 +0000
-Message-ID: <596920.c7402046402@nixpkgs.nixlore.dev>
-In-Reply-To: <596920@nixpkgs.nixlore.dev>
-References: <596920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] python3Packages.compressed-tensors: 0.18.0 -> 0.20.1
+Date: Fri, 04 Dec 2026 08:05:30 +0000
+Message-ID: <596833.merged.1796371530@nixpkgs.nixlore.dev>
+In-Reply-To: <596833@nixpkgs.nixlore.dev>
+References: <596833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596920#issuecomment-7402046402
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596833
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 596920`
-Commit: `e1f6acbd50e19a838c6448d2466adf223315cb24`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wayvr
+Merged into release-26.11 as 2f739dc356b619e0672548e85c21e2f506bea16d.
