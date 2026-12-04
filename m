@@ -1,55 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.3.18 -> 2.3.19
-Date: Fri, 04 Dec 2026 22:44:49 +0000
-Message-ID: <597700.c7426292022@nixpkgs.nixlore.dev>
-In-Reply-To: <597700@nixpkgs.nixlore.dev>
-References: <597700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.flatlatex: fix build/test on python 3.14
+Date: Fri, 04 Dec 2026 22:45:40 +0000
+Message-ID: <597708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597700#issuecomment-7426292022
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597708
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #597602.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 597700`
-Commit: `dd3ad3009642d417be4b18674fa9e5339ad36029`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 29 packages built:
-
-- python313Packages.fastgit
-- python313Packages.fastcore
-- python314Packages.apswutils
-- python314Packages.execnb
-- python314Packages.fastcore
-- python313Packages.execnb
-- python314Packages.fastgit
-- python314Packages.fastlite
-- ghdorker
-- python314Packages.fastspec
-- python314Packages.fasttransform
-- python314Packages.fasttransport
-- python314Packages.ghapi
-- python313Packages.fasttransform
-- python313Packages.fasttransport
-- python313Packages.fastspec
-- python313Packages.ghapi
-- python314Packages.nbdev
-- python313Packages.apswutils
-- python313Packages.fastlite
-- python313Packages.nbdev
-- python314Packages.python-fasthtml
-- python314Packages.fastprogress
-- python314Packages.fastdownload
-- python313Packages.python-fasthtml
-- python313Packages.fastprogress
-- python313Packages.fastdownload
-- python314Packages.fastai
-- python313Packages.fastai
+GitHub: https://github.com/NixOS/nixpkgs/pull/597708
+base-commit: 0b1a1c4f6f1685d901c22bd7aa3cd5a35d938ece
