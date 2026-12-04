@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciipat: fix version and update script
-Date: Thu, 03 Dec 2026 23:53:31 +0000
-Message-ID: <595669.merged.1796342011@nixpkgs.nixlore.dev>
-In-Reply-To: <595669@nixpkgs.nixlore.dev>
-References: <595669@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dhcpcd: bridge with `useDHCP = true` gets no lease when `networking.useDHCP = true`
+Date: Fri, 04 Dec 2026 14:32:29 +0000
+Message-ID: <595565.c7414485741@nixpkgs.nixlore.dev>
+In-Reply-To: <595565@nixpkgs.nixlore.dev>
+References: <595565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595669
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595565#issuecomment-7414485741
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33efa88b9f0368897d77a5d69e9908da2f47d2be.
+dhcpcd seems to be working as intended: it will only configure physical interfaces unless they are explicitly added to dhcpcd.conf.
+
+I guess we could make `networking.interfaces.*.useDHCP = true` generate a `"interface <interface>"` line. It's technically a breaking change but I doubt anyone would be doing this for interfaces they don't want DHCP on.
+
+The only problem is that `interface <ifname>` starts a block, so it must be placed carefully to not change the meaning of the `networking.dhcpcd.extraConfig`.
