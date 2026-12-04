@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] openresty: remove thoughtpolice and lblasc as maintainers
-Date: Fri, 04 Dec 2026 02:08:37 +0000
-Message-ID: <597297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openresty: remove thoughtpolice and lblasc as maintainers
+Date: Fri, 04 Dec 2026 02:08:38 +0000
+Message-ID: <597297.patch.50fe6288e193@nixpkgs.nixlore.dev>
+In-Reply-To: <597297@nixpkgs.nixlore.dev>
+References: <597297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597297/commits/50fe6288e193110a2efb7f46fd95dedeff71965a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595067.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f3f28de2d5e6cd348e99f6b7111d1a1dcb85e200)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597297
-base-commit: 53fb98d8aa5abd217b0bb550af129920e2809a41
+ pkgs/servers/http/openresty/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index 438d24a43fd4..1796331b7856 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -113,9 +113,6 @@ callPackage ../nginx/generic.nix args rec {
+     homepage = "https://openresty.org";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [
+-      thoughtpolice
+-      lblasc
+-    ];
++    maintainers = [ ];
+   };
+ }
