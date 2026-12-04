@@ -1,49 +1,39 @@
-From: "Bqrry4" <Bqrry4@users.noreply.github.com>
+From: "bqrry4" <alexandru.panish@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] finit: 5.0-unstable rev 8451c40 -> 5.0-unstable rev 8fc4cf8
-Date: Fri, 04 Dec 2026 10:30:39 +0000
-Message-ID: <597452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] finit: 5.0-unstable rev 8451c40 -> 5.0-unstable rev 8fc4cf8
+Date: Fri, 04 Dec 2026 10:30:40 +0000
+Message-ID: <597452.patch.46e9e3033b85@nixpkgs.nixlore.dev>
+In-Reply-To: <597452@nixpkgs.nixlore.dev>
+References: <597452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597452/commits/46e9e3033b85830ce3e0a46c13f2af8c36d4db1e
 X-GitHub-Login: Bqrry4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597452
-base-commit: 6994039c4e9ae58f6c0b8b5008c110f7d827280a
+ pkgs/by-name/fi/finit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fi/finit/package.nix b/pkgs/by-name/fi/finit/package.nix
+index 01657c01a236..abc5149cfff2 100644
+--- a/pkgs/by-name/fi/finit/package.nix
++++ b/pkgs/by-name/fi/finit/package.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "finit";
+-  version = "5.0-unstable-2026-11-14";
++  version = "5.0-unstable-2026-11-23";
+ 
+   src = fetchFromGitHub {
+     owner = "finit-project";
+     repo = "finit";
+-    rev = "8451c4087aeb8a51d9d1c896f85f3b933a6188a6";
+-    hash = "sha256-FreDQtKemQxGbn+yvfsS8iwrpGYwQm4zIgU0Wzy21lc=";
++    rev = "8fc4cf8b4bac636633cceb5980ad3946ea96bc8c";
++    hash = "sha256-5fLpFAjqgTt0eRaTjGp0tsXjayDj4B8I2Du4MSH7Cuo=";
+   };
+ 
+   postPatch = ''
