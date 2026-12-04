@@ -1,23 +1,25 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fasm: migrate to by-name
-Date: Thu, 03 Dec 2026 21:30:04 +0000
-Message-ID: <594204.r6178830147@nixpkgs.nixlore.dev>
-In-Reply-To: <594204@nixpkgs.nixlore.dev>
-References: <594204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.grapecity.gc-excelviewer: 4.2.66 -> 4.2.67
+Date: Fri, 04 Dec 2026 05:28:57 +0000
+Message-ID: <594225.r6183895110@nixpkgs.nixlore.dev>
+In-Reply-To: <594225@nixpkgs.nixlore.dev>
+References: <594225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594204#pullrequestreview-6178830147
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594225#pullrequestreview-6183895110
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-When cross-compiling from x86-64 to i686, this changes the bootstrap assembler from 64-bit to 32-bit, so the builder would need 32-bit support
+- [x] Diff only touches version and hash of vscode-extensions.grapecity.gc-excelviewer (4.2.66 -> 4.2.67)
+- [x] Hash matches: prefetched the VSIX from the Marketplace vspackage URL for 4.2.67 and got the same hash
+- [x] Marketplace API lists 4.2.67 as the latest version of grapecity.gc-excelviewer, and the VSIX package.json says version 4.2.67, publisher GrapeCity
+- [x] Built with nixpkgs-review on x86_64-linux: 1 package built, vscode-extensions.grapecity.gc-excelviewer
+- [x] nixfmt --check passes on the changed file
 
-If we are gonna move this let’s keep the 64-bit bootstrap assembler for this cross-build
+@NixOS/nixpkgs-merge-bot merge
 
----
-
-Please also squash all into a single commit so `fasm` builds at every commit
+Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
