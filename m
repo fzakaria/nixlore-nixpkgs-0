@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xviewer: 3.4.19 -> 3.4.20
+Subject: [PATCH 1/1] titus: 1.2.9 -> 1.3.1
 Date: Fri, 04 Dec 2026 09:00:34 +0000
-Message-ID: <597422.patch.6c0ccb640a1d@nixpkgs.nixlore.dev>
-In-Reply-To: <597422@nixpkgs.nixlore.dev>
-References: <597422@nixpkgs.nixlore.dev>
+Message-ID: <597423.patch.34b4b9bd9300@nixpkgs.nixlore.dev>
+In-Reply-To: <597423@nixpkgs.nixlore.dev>
+References: <597423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597422/commits/6c0ccb640a1dcb0771fc662de311d337f5bd8c49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597423/commits/34b4b9bd9300e831472cab17a536dde9ac0f7830
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xv/xviewer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/praetorian-inc/titus/compare/v1.2.9...v1.3.1
 
-diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
-index a5060fa90ee7..1634261597ea 100644
---- a/pkgs/by-name/xv/xviewer/package.nix
-+++ b/pkgs/by-name/xv/xviewer/package.nix
-@@ -34,13 +34,13 @@
+Changelog: https://github.com/praetorian-inc/titus/releases/tag/v1.3.1
+---
+ pkgs/by-name/ti/titus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ti/titus/package.nix b/pkgs/by-name/ti/titus/package.nix
+index caa917ff7cfb..a873307be82f 100644
+--- a/pkgs/by-name/ti/titus/package.nix
++++ b/pkgs/by-name/ti/titus/package.nix
+@@ -10,7 +10,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xviewer";
--  version = "3.4.19";
-+  version = "3.4.20";
+ buildGoModule (finalAttrs: {
+   pname = "titus";
+-  version = "1.2.9";
++  version = "1.3.1";
  
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "xviewer";
-     rev = finalAttrs.version;
--    hash = "sha256-lwXfhB3yPt2oxSbnmfXbgXLbfEKru6QYpheS42m8H3s=";
-+    hash = "sha256-UrRMKfgegHKSjTrpiNLuAsP0X/s60bIm9qUGPE7IQ6Q=";
+   __structuredAttrs = true;
+   __darwinAllowLocalNetworking = true;
+@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
+     owner = "praetorian-inc";
+     repo = "titus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Z8flufvaUI+eA9PpYJihE3afZX1ZmvcnV9LORWVeNHc=";
++    hash = "sha256-FwGTjXq5VGBCdOOuY4GQK/IC348zSzrVf/LyM60IgK0=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-1kJeOd9laPbGBQP4hDKg5t4rVy0NqUG4QZj9LupV7+c=";
++  vendorHash = "sha256-CSJSOjBR6cZf2/ZczkFZDO8v3mO4AMArRasJLTt1yTM=";
+ 
+   ldflags = [
+     "-s"
