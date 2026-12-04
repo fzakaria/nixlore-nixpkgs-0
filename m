@@ -1,46 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sord: add pkgConfigModules/testMetaPkgConfig
-Date: Fri, 04 Dec 2026 14:36:42 +0000
-Message-ID: <597523.patch.5b4d9c696bef@nixpkgs.nixlore.dev>
-In-Reply-To: <597523@nixpkgs.nixlore.dev>
-References: <597523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] {calyx,riseup}-vpn: fix src hash mismatch
+Date: Fri, 04 Dec 2026 14:36:48 +0000
+Message-ID: <597522.c7414593973@nixpkgs.nixlore.dev>
+In-Reply-To: <597522@nixpkgs.nixlore.dev>
+References: <597522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597523/commits/5b4d9c696befa7790b3bda00e2427ecdc533cda3
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597522#issuecomment-7414593973
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sord/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/so/sord/package.nix b/pkgs/by-name/so/sord/package.nix
-index 1f8a24440707..b49a378d8b84 100644
---- a/pkgs/by-name/so/sord/package.nix
-+++ b/pkgs/by-name/so/sord/package.nix
-@@ -10,6 +10,7 @@
-   python3,
-   serd,
-   zix,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -45,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   __structuredAttrs = true;
- 
-   doCheck = true;
-@@ -58,5 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "sord-0" ];
-   };
- })
+@NixOS/nixpkgs-merge-bot merge
