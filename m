@@ -1,23 +1,21 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] libz: drop
-Date: Fri, 04 Dec 2026 00:46:31 +0000
-Message-ID: <597089.rc4793687215@nixpkgs.nixlore.dev>
-In-Reply-To: <597089.rc4791520545@nixpkgs.nixlore.dev>
-References: <597089@nixpkgs.nixlore.dev> <597089.rc4791520545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: add cecSupport flag that defaults to true
+Date: Fri, 04 Dec 2026 00:53:22 +0000
+Message-ID: <597141.r6181332612@nixpkgs.nixlore.dev>
+In-Reply-To: <597141@nixpkgs.nixlore.dev>
+References: <597141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089#discussion_r4793687215
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597141#pullrequestreview-6181332612
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-bazel/package.nix b/pkgs/by-name/ca/cargo-bazel/package.nix
-> @@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      hash = "sha256-KWcxZxzDbiBfBpr37M6HoqHMCYXq6sTVxU9KR3PIiJc=";
->    };
->  
-> -  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libz;
-> +  buildInputs = lib.optional stdenv.hostPlatform.isDarwin zlib;
+Approved.
 
-And thanks for the detailed analysis.
+i didn't realize `lirc` path wasn't valid anymore
+
+thanks!
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
