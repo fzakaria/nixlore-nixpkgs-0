@@ -1,20 +1,15 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Fri, 04 Dec 2026 21:50:52 +0000
-Message-ID: <597441.r6197067959@nixpkgs.nixlore.dev>
-In-Reply-To: <597441@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhs: 0.12.1 -> 2.0.0
+Date: Fri, 04 Dec 2026 22:01:59 +0000
+Message-ID: <597449.c7425440763@nixpkgs.nixlore.dev>
+In-Reply-To: <597449@nixpkgs.nixlore.dev>
+References: <597449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#pullrequestreview-6197067959
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597449#issuecomment-7425440763
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Just nits. Looks good to me.
-Thanks for working on this!
-
-Reviewed-by: ThinkChaos <ThinkChaos@users.noreply.github.com>
+Superseded by #597677
