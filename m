@@ -1,26 +1,27 @@
-From: "dehylton" <dehylton@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/nixos: fix postgres version in manual text
-Date: Fri, 04 Dec 2026 20:51:41 +0000
-Message-ID: <597648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/nixos: fix postgres version in manual text
+Date: Fri, 04 Dec 2026 20:52:41 +0000
+Message-ID: <597648.r6196643005@nixpkgs.nixlore.dev>
+In-Reply-To: <597648@nixpkgs.nixlore.dev>
+References: <597648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597648
-X-GitHub-Login: dehylton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597648#pullrequestreview-6196643005
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204205141.gU7rlUyMPTQlTL1RSOqRimEjHH0Fpkbvd-rplaWT7aw@z>
+Message-ID: <20261204205241.U5oHd_0l0_pG6Gi7Dccsh8tbt84TsO5wOH5oTCjnDSk@z>
 
-Amend description to match PostgreSQL version in the configuration example. The configuration code example showed v18, but the description of the example showed v14. This change merely makes the two version references match.
+Thanks for contributing to the documentation.
 
-## Things done
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/597648
-base-commit: 4246885e2ead69bb4dcad400fe27efc3ea3b2b4d
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
