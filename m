@@ -1,66 +1,43 @@
 From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] _1password-gui: updateScript.supportedFeatures = [ "commit" ]
-Date: Fri, 04 Dec 2026 18:44:58 +0000
-Message-ID: <597604.patch.ebfaacf68dc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] _1password-gui: 8.12.46 -> 8.12.48 (darwin only)
+Date: Fri, 04 Dec 2026 18:44:59 +0000
+Message-ID: <597604.patch.46375bf8bea3@nixpkgs.nixlore.dev>
 In-Reply-To: <597604@nixpkgs.nixlore.dev>
 References: <597604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597604/commits/ebfaacf68dc78fb0e5b6396e064600b870bee43b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597604/commits/46375bf8bea3dca8eb0e921120ade11d5166461f
 X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the explicit "commit" supported feature declaration
-`maintainers/scripts/update.py` will write its own commit message.
-
-For cases where upstream only updates one OS, `update.sh`'s "($os only)"
-appendage to `newVersion` was ignored.
-
-This was missed since the beginning, neither I nor my reviewers caught
-it.
-
-But to our _defense_ this wasn't a particularly easy to find feature.
-
-```
-% git worktree add .backyonder 049594d9c417
-Preparing worktree (detached HEAD 049594d9c417)
-Updating files: 100% (48849/48849), done.
-HEAD is now at 049594d9c417 _1password-gui: update.sh improvements
-% rg -Flt nix 'supportedFeatures = [ "commit" ]' .backyonder | wc -l
-12
-```
 ---
- pkgs/by-name/_1/_1password-gui/darwin.nix | 5 ++++-
- pkgs/by-name/_1/_1password-gui/linux.nix  | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/_1/_1password-gui/sources.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/_1/_1password-gui/darwin.nix b/pkgs/by-name/_1/_1password-gui/darwin.nix
-index 7c2f24f98be4..f9d1fe913cd9 100644
---- a/pkgs/by-name/_1/_1password-gui/darwin.nix
-+++ b/pkgs/by-name/_1/_1password-gui/darwin.nix
-@@ -31,5 +31,8 @@ stdenv.mkDerivation {
-   # 1Password is notarized.
-   dontFixup = true;
- 
--  passthru.updateScript = ./update.sh;
-+  passthru.updateScript = {
-+    command = [ ./update.sh ];
-+    supportedFeatures = [ "commit" ];
-+  };
- }
-diff --git a/pkgs/by-name/_1/_1password-gui/linux.nix b/pkgs/by-name/_1/_1password-gui/linux.nix
-index fabc9108ca5b..732c2b8f07a4 100644
---- a/pkgs/by-name/_1/_1password-gui/linux.nix
-+++ b/pkgs/by-name/_1/_1password-gui/linux.nix
-@@ -157,5 +157,8 @@ stdenv.mkDerivation {
-       --add-flags "\''${NIXOS_OZONE_WL:+--ozone-platform-hint=auto}"
-   '';
- 
--  passthru.updateScript = ./update.sh;
-+  passthru.updateScript = {
-+    command = [ ./update.sh ];
-+    supportedFeatures = [ "commit" ];
-+  };
- }
+diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
+index 4a01a30e7333..26d774d656d4 100644
+--- a/pkgs/by-name/_1/_1password-gui/sources.json
++++ b/pkgs/by-name/_1/_1password-gui/sources.json
+@@ -14,15 +14,15 @@
+       }
+     },
+     "darwin": {
+-      "version": "8.12.46",
++      "version": "8.12.48",
+       "sources": {
+         "x86_64": {
+-          "url": "https://downloads.1password.com/mac/1Password-8.12.46-x86_64.zip",
+-          "hash": "sha256-heuFNLJowSlovBrr50f+hqug7gfirB1ZEWbWTsZt10U="
++          "url": "https://downloads.1password.com/mac/1Password-8.12.48-x86_64.zip",
++          "hash": "sha256-fyCyrArprTdAc1PL39OGKrS9euM/GrZPraqwKv6EH9w="
+         },
+         "aarch64": {
+-          "url": "https://downloads.1password.com/mac/1Password-8.12.46-aarch64.zip",
+-          "hash": "sha256-f0TuyualJAl0i6Xta5TWs4OUn2KOLMzT0eR5j6MEYfw="
++          "url": "https://downloads.1password.com/mac/1Password-8.12.48-aarch64.zip",
++          "hash": "sha256-x8X1aaBIc9MrdB2C0BAWTu9eONDJLiC1ON3DLJbcStI="
+         }
+       }
+     }
