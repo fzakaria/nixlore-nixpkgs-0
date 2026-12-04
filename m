@@ -1,37 +1,31 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] llvmPackages.clang: fix Darwin stdenv definition
-Date: Fri, 04 Dec 2026 15:37:17 +0000
-Message-ID: <597544.patch.abb21d62d957@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] llvmPackages.libunwind: respect `enableShared` when targeting Windows
+Date: Fri, 04 Dec 2026 15:37:18 +0000
+Message-ID: <597544.patch.31fc0f101965@nixpkgs.nixlore.dev>
 In-Reply-To: <597544@nixpkgs.nixlore.dev>
 References: <597544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544/commits/abb21d62d95712e101561135642a1d3a2d42ba8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544/commits/31fc0f10196586b1c7b21311b19d5f65eb101b68
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This implements the FIXME. It’s needed to cross-compile compiler-rt from
-Darwin.
 ---
- pkgs/development/compilers/llvm/common/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/llvm/common/libunwind/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 43d99dcc1c47..8dfd106ceb38 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -319,10 +319,8 @@ makeScopeWithSplicing' {
-       clangWithLibcAndBasicRtAndLibcxx = wrapCCWith rec {
-         cc = self.clang-unwrapped;
-         # This is used to build compiler-rt. Make sure to use the system libc++ on Darwin.
--        #
--        # FIXME: This should almost certainly use
--        # `stdenv.targetPlatform` and `targetPackages.darwin.libcxx`.
--        libcxx = if stdenv.hostPlatform.isDarwin then darwin.libcxx else targetLlvmPackages.libcxx;
-+        libcxx =
-+          if stdenv.targetPlatform.isDarwin then targetPackages.darwin.libcxx else targetLlvmPackages.libcxx;
-         bintools = bintools';
-         extraPackages = [
-           targetLlvmPackages.compiler-rt-no-libc
+diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+index e4c1ee1c3c9b..85213c55a14b 100644
+--- a/pkgs/development/compilers/llvm/common/libunwind/default.nix
++++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ln -s $out/lib/libunwind.so $out/lib/libgcc_s.so.1
+     ''
+     + lib.optionalString (doFakeLibgcc && stdenv.hostPlatform.isWindows) ''
+-      ln -s $out/lib/libunwind.dll.a $out/lib/libgcc_s.dll.a
++      ln -s $out/lib/libunwind${lib.optionalString enableShared ".dll"}.a $out/lib/libgcc_s${lib.optionalString enableShared ".dll"}.a
+     '';
+ 
+   __structuredAttrs = true;
