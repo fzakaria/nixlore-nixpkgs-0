@@ -1,30 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: 8.1.18 -> 8.1.20
-Date: Thu, 10 Dec 2026 06:16:56 +0000
-Message-ID: <600169.c7577130912@nixpkgs.nixlore.dev>
-In-Reply-To: <600169@nixpkgs.nixlore.dev>
-References: <600169@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
+Date: Fri, 04 Dec 2026 11:43:49 +0000
+Message-ID: <597473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600169#issuecomment-7577130912
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204114349.HdLkqwPCI0dPaIaku4GRY7H87RE36-5KR-DZyEt-FYM@z>
 
-@Moraxyc wants to merge this PR.
+This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+##### Helpful links
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597473
+base-commit: 1614d0cd9b435203f039b8d1921822b12c703fed
