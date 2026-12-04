@@ -1,56 +1,244 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
-Date: Fri, 04 Dec 2026 00:13:48 +0000
-Message-ID: <597271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lk-jwt-service: migrate to rfc42-style options
+Date: Fri, 04 Dec 2026 00:13:49 +0000
+Message-ID: <597271.patch.c40b95e5bb84@nixpkgs.nixlore.dev>
+In-Reply-To: <597271@nixpkgs.nixlore.dev>
+References: <597271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271/commits/c40b95e5bb840ce0265f25527abb7e38ea462926
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reworks the lk-jwt-service module to allow specifying arbitrary config options in the spirit of RFC 42.
-
-Also prepares the test for future package versions that will require appservice mode.
-
-Replacement for https://github.com/NixOS/nixpkgs/pull/548367
-Closes https://github.com/NixOS/nixpkgs/pull/576264
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597271
-base-commit: a83b1930c9ab26be6862e17fa4c1ed3f6dbb8a16
+ .../manual/release-notes/rl-2705.section.md   |  2 +
+ .../services/matrix/lk-jwt-service.nix        | 92 +++++++++++++------
+ nixos/tests/matrix/lk-jwt-service.nix         | 52 ++++++++---
+ 3 files changed, 108 insertions(+), 38 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 805eb4ed11e9..7c3582d5c380 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -44,4 +44,6 @@
+ 
+ - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
+ 
++- `services.lk-jwt-service` was updated to accept environment variables using RFC42-style `services.lk-jwt-service.environment` for regular config and `services.lk-jwt-service.credentials` for secret files. Existing configurations will continue working and warn on the replaced options.
++
+ - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
+diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+index 6adc0465e9df..d665b12dcac7 100644
+--- a/nixos/modules/services/matrix/lk-jwt-service.nix
++++ b/nixos/modules/services/matrix/lk-jwt-service.nix
+@@ -6,38 +6,78 @@
+ }:
+ let
+   cfg = config.services.lk-jwt-service;
++
++  credentialsLoad = lib.filterAttrs (_: lib.hasPrefix "/") cfg.credentials;
++  credentialsImport = lib.filterAttrs (_: v: !(lib.hasPrefix "/" v)) cfg.credentials;
++
++  LoadCredential = lib.mapAttrsToList (name: value: "${name}:${value}") credentialsLoad;
++  ImportCredential = lib.attrValues credentialsImport;
++  credentialsEnvLoad = lib.mapAttrs (name: _value: "%d/${name}") credentialsLoad;
++  credentialsEnvImport = lib.mapAttrs (_name: value: "%d/${value}") credentialsImport;
+ in
+ {
+-  meta.maintainers = [ lib.maintainers.quadradical ];
++  meta.maintainers = with lib.maintainers; [ rntpts ];
++
++  # TODO: drop for 27.11
++  imports = [
++    (lib.mkChangedOptionModule
++      [ "services" "lk-jwt-service" "port" ]
++      [ "services" "lk-jwt-service" "environment" "LIVEKIT_JWT_BIND" ]
++      (config: ":${toString config.services.lk-jwt-service.port}")
++    )
++    (lib.mkRenamedOptionModule
++      [ "services" "lk-jwt-service" "keyFile" ]
++      [ "services" "lk-jwt-service" "credentials" "LIVEKIT_KEY_FILE" ]
++    )
++    (lib.mkRenamedOptionModule
++      [ "services" "lk-jwt-service" "livekitUrl" ]
++      [ "services" "lk-jwt-service" "environment" "LIVEKIT_URL" ]
++    )
++  ];
++
+   options.services.lk-jwt-service = {
+     enable = lib.mkEnableOption "lk-jwt-service";
++
+     package = lib.mkPackageOption pkgs "lk-jwt-service" { };
+ 
+-    livekitUrl = lib.mkOption {
+-      type = lib.types.strMatching "^wss?://.*";
+-      example = "wss://example.com/livekit/sfu";
++    environment = lib.mkOption {
++      type = lib.types.submodule { freeformType = lib.types.attrsOf lib.types.str; };
++      default = { };
+       description = ''
+-        The public websocket URL for livekit.
+-        The proto needs to be either  `wss://` (recommended) or `ws://` (insecure).
++        Environment variables for configuring lk-jwt-service.
++        The values in this option will end up in the world-readable nix store. For secret values use the `_FILE` alternatives and specify them using `credentials` or use `environmentFile`.
++        Variables in `credentials` take precedence over ones here.
++
++        See <https://github.com/element-hq/lk-jwt-service/blob/main/docs/configuration.md> for available variables.
+       '';
+     };
+ 
+-    keyFile = lib.mkOption {
+-      type = lib.types.path;
++    credentials = lib.mkOption {
++      type = lib.types.submodule { freeformType = lib.types.attrsOf lib.types.str; };
++      default = { };
++      example = {
++        LIVEKIT_KEY_FILE = "lk-jwt-service.livekit-key";
++        LIVEKIT_AS_REGISTRATION_FILE = "/run/secrets/lk-jwt-service_as_registration";
++      };
+       description = ''
+-        Path to a file containing the credential mapping (`<keyname>: <secret>`) to access LiveKit.
++        Environment variables for configuring lk-jwt-service.
++        The values here will be interpreted as systemd credentials and passed through LoadCredential if they start with a '/' or ImportCredential otherwise, allowing for encrypted credentials.
++        Variables specified here take precedence over ones in `environment`.
+ 
+-        Example:
+-        `lk-jwt-service: f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE`
+-
+-        For more information, see <https://github.com/element-hq/lk-jwt-service#configuration>.
++        See <https://github.com/element-hq/lk-jwt-service/blob/main/docs/configuration.md> for available variables.
+       '';
+     };
+ 
+-    port = lib.mkOption {
+-      type = lib.types.port;
+-      default = 8080;
+-      description = "Port that lk-jwt-service should listen on.";
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr (lib.types.pathWith { inStore = false; });
++      default = null;
++      example = "/run/secrets/lk-jwt-service.env";
++      description = ''
++        Path to a file containing environment variables for lk-jwt-service. This file does not need to be accessible to the service user.
++        This can be used as an alternative to `credentials` to specify secret values or the load the entire configuration impurely.
++
++        See <https://github.com/element-hq/lk-jwt-service/blob/main/docs/configuration.md> for available variables.
++      '';
+     };
+   };
+ 
+@@ -46,16 +86,13 @@ in
+       description = "Minimal service to issue LiveKit JWTs for MatrixRTC";
+       documentation = [ "https://github.com/element-hq/lk-jwt-service" ];
+       wantedBy = [ "multi-user.target" ];
+-      wants = [ "network-online.target" ];
+-      after = [ "network-online.target" ];
+-      environment = {
+-        LIVEKIT_URL = cfg.livekitUrl;
+-        LIVEKIT_JWT_BIND = ":${toString cfg.port}";
+-        LIVEKIT_KEY_FILE = "/run/credentials/lk-jwt-service.service/livekit-secrets";
+-      };
++
++      environment = cfg.environment // credentialsEnvLoad // credentialsEnvImport;
+ 
+       serviceConfig = {
+-        LoadCredential = [ "livekit-secrets:${cfg.keyFile}" ];
++        inherit LoadCredential ImportCredential;
++        EnvironmentFile = cfg.environmentFile;
++
+         ExecStart = lib.getExe cfg.package;
+         DynamicUser = true;
+         LockPersonality = true;
+@@ -66,12 +103,15 @@ in
+         ProtectKernelLogs = true;
+         ProtectKernelModules = true;
+         ProtectKernelTunables = true;
++        ProtectProc = "invisible";
+         PrivateDevices = true;
+         PrivateMounts = true;
+         PrivateUsers = true;
++        CapabilityBoundingSet = "";
+         RestrictAddressFamilies = [
+           "AF_INET"
+           "AF_INET6"
++          "AF_UNIX"
+         ];
+         RestrictNamespaces = true;
+         RestrictRealtime = true;
+@@ -84,7 +124,7 @@ in
+         ];
+         Restart = "on-failure";
+         RestartSec = 5;
+-        UMask = "077";
++        UMask = "0077";
+       };
+     };
+   };
+diff --git a/nixos/tests/matrix/lk-jwt-service.nix b/nixos/tests/matrix/lk-jwt-service.nix
+index 924b32025040..4d6f8414c7cd 100644
+--- a/nixos/tests/matrix/lk-jwt-service.nix
++++ b/nixos/tests/matrix/lk-jwt-service.nix
+@@ -5,21 +5,49 @@
+ }:
+ {
+   name = "lk-jwt-service";
+-  meta.maintainers = [ lib.maintainers.quadradical ];
++  meta.maintainers = with lib.maintainers; [ rntpts ];
+ 
+-  nodes.machine = { config, ... }: {
+-    services.lk-jwt-service = {
+-      enable = true;
+-      keyFile = pkgs.writers.writeYAML "keys.yaml" {
+-        key = "f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE";
++  nodes.machine =
++    let
++      keyFileContent = builtins.toFile "lk-jwt-service-key" "f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE";
++
++      # minimal as config, just enough for this service to parse
++      appserviceConfig = builtins.toFile "lk-jwt-service.json" (
++        builtins.toJSON {
++          as_token = "<random token 1>";
++          hs_token = "<random token 2>";
++        }
++      );
++    in
++    { config, ... }: {
++      systemd.services.setupConfigFiles = {
++        requiredBy = [ "lk-jwt-service.service" ];
++        before = [ "lk-jwt-service.service" ];
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
++          ExecStart = "${lib.getExe' pkgs.coreutils "cp"} ${keyFileContent} /etc/credstore/lk-jwt-service.key";
++          UMask = "0077"; # to test loading via credentials works
++        };
+       };
+-      livekitUrl = "wss://127.0.0.1:8100";
+-      port = 8000;
+-    };
+-    systemd.services.lk-jwt-service.environment.LIVEKIT_FULL_ACCESS_HOMESERVERS = "*";
+ 
+-    environment.systemPackages = [ config.services.lk-jwt-service.package ];
+-  };
++      services.lk-jwt-service = {
++        enable = true;
++        environment = {
++          LIVEKIT_JWT_BIND = ":8000";
++          LIVEKIT_HS_SERVER_NAME = "matrix.example.org";
++          LIVEKIT_FULL_ACCESS_HOMESERVERS = "matrix.example.org";
++          LIVEKIT_URL = "wss://127.0.0.1:8100";
++          LIVEKIT_KEY = "lk-jwt-service";
++        };
++        credentials = {
++          LIVEKIT_SECRET_FROM_FILE = "lk-jwt-service.key";
++          LIVEKIT_AS_REGISTRATION_FILE = appserviceConfig;
++        };
++      };
++
++      environment.systemPackages = [ config.services.lk-jwt-service.package ];
++    };
+ 
+   testScript = ''
+     machine.wait_for_unit("lk-jwt-service.service")
