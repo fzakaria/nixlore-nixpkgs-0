@@ -1,49 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: use fusermount3
-Date: Fri, 04 Dec 2026 16:44:35 +0000
-Message-ID: <597562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: use fusermount3
+Date: Fri, 04 Dec 2026 16:44:36 +0000
+Message-ID: <597562.patch.4d8a4a21a091@nixpkgs.nixlore.dev>
+In-Reply-To: <597562@nixpkgs.nixlore.dev>
+References: <597562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597562/commits/4d8a4a21a091aa5669c1235788a380470088329f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597562
-base-commit: 993317911c5e3d2a38cf434524a28ac5bdcee2c7
+ pkgs/by-name/re/restic/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/re/restic/package.nix b/pkgs/by-name/re/restic/package.nix
+index 6a4fc37a419a..b9cf7f13b8af 100644
+--- a/pkgs/by-name/re/restic/package.nix
++++ b/pkgs/by-name/re/restic/package.nix
+@@ -54,6 +54,14 @@ buildGoModule (finalAttrs: {
+     rm cmd/restic/cmd_mount_integration_test.go
+   '';
+ 
++  postConfigure = ''
++    substituteInPlace vendor/github.com/anacrolix/fuse/mount_linux.go \
++                      vendor/github.com/anacrolix/fuse/unmount_linux.go \
++      --replace-fail '"fusermount"' '"fusermount3"'
++    substituteInPlace vendor/github.com/anacrolix/fuse/mount_linux.go \
++      --replace-fail '`fusermount: ' '`fusermount3: '
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/restic \
+       --prefix PATH : "${
