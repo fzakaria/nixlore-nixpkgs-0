@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] home-assistant-custom-components.fmd: init at 1.2.2
-Date: Fri, 04 Dec 2026 17:42:38 +0000
-Message-ID: <594902.rc4803511701@nixpkgs.nixlore.dev>
-In-Reply-To: <594902.patch.047cc29e6b78@nixpkgs.nixlore.dev>
-References: <594902@nixpkgs.nixlore.dev> <594902.patch.047cc29e6b78@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 17:47:41 +0000
+Message-ID: <594902.rc4803571653@nixpkgs.nixlore.dev>
+In-Reply-To: <594902.rc4803511701@nixpkgs.nixlore.dev>
+References: <594902@nixpkgs.nixlore.dev> <594902.rc4803511701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594902#discussion_r4803511701
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594902#discussion_r4803571653
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    #  https://github.com/devinslick/home-assistant-fmd/pull/55
 > +    (fetchpatch {
 
-Can we update to 1.2.2 instead?
+Oh, I thought I'd done that already ^^'
+
+Updated 👍
