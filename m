@@ -1,49 +1,38 @@
-From: "AiEmStylix" <AiEmStylix@users.noreply.github.com>
+From: "v0idn1x" <anhduongfa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxwm: 0.12.0 -> 0.13.0
-Date: Fri, 04 Dec 2026 02:39:23 +0000
-Message-ID: <597303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Bump oxwm version to 0.13.0 and update hash
+Date: Fri, 04 Dec 2026 02:39:24 +0000
+Message-ID: <597303.patch.3faefe3950f7@nixpkgs.nixlore.dev>
+In-Reply-To: <597303@nixpkgs.nixlore.dev>
+References: <597303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597303/commits/3faefe3950f724844d096289cd6938f2af4dccbf
 X-GitHub-Login: AiEmStylix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597303
-base-commit: ce774e9c8c417344480abcbc9d7e025893683cad
+ pkgs/by-name/ox/oxwm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ox/oxwm/package.nix b/pkgs/by-name/ox/oxwm/package.nix
+index aa3d944000aa..d1e5a66e6175 100644
+--- a/pkgs/by-name/ox/oxwm/package.nix
++++ b/pkgs/by-name/ox/oxwm/package.nix
+@@ -15,13 +15,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "oxwm";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tonybanters";
+     repo = "oxwm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-N0uKA51AR0YFUcp6MdIiJS5HtHobSaDdXPRrMEOCSEM=";
++    hash = "sha256-PnEF4Qus7h0Wyr9U8mhQ83uWxfz6VUZ99I1YJgjUK6w=";
+   };
+ 
+   deps = callPackage ./build.zig.zon.nix { };
