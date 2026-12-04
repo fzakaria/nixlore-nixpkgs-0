@@ -1,49 +1,39 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvpl: enable strictDeps and structuredAttrs
-Date: Fri, 04 Dec 2026 08:28:19 +0000
-Message-ID: <597412.patch.fbfb30b41c8a@nixpkgs.nixlore.dev>
-In-Reply-To: <597412@nixpkgs.nixlore.dev>
-References: <597412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflared: 2026.11.1 -> 2026.12.0
+Date: Fri, 04 Dec 2026 08:28:22 +0000
+Message-ID: <597413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597412/commits/fbfb30b41c8abc1a7fe173b3ec64ae29feacbae5
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597413
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libvpl/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Update __cloudflared__ from 2026.11.1 to 2026.12.0.
 
-diff --git a/pkgs/by-name/li/libvpl/package.nix b/pkgs/by-name/li/libvpl/package.nix
-index d977947a9df3..6043bfabde61 100644
---- a/pkgs/by-name/li/libvpl/package.nix
-+++ b/pkgs/by-name/li/libvpl/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   replaceVars,
-   addDriverRunpath,
-+  bashNonInteractive,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,11 +20,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-TbneMexrGShBE83WRCHvECucG2/eYMtljwb3yvCTP7k=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-   ];
- 
-+  buildInputs = [
-+    bashNonInteractive
-+  ];
-+
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
+Built locally with `nix-build -A cloudflared` and verified `./result/bin/cloudflared --version`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597413
+base-commit: 20420d811935a8c0201795a0d5019ac00ad3a925
