@@ -1,55 +1,16 @@
-From: "Sergei Zimmerman" <sergei@zimmerman.foo>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] security-wrappers: build with -static-pie
-Date: Fri, 04 Dec 2026 11:44:38 +0000
-Message-ID: <597473.patch.c457657aa081@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] Merge master into staging-next
+Date: Fri, 04 Dec 2026 11:44:39 +0000
+Message-ID: <597473.patch.bca06b8bdf22@nixpkgs.nixlore.dev>
 In-Reply-To: <597473@nixpkgs.nixlore.dev>
 References: <597473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473/commits/c457657aa0812d2d323202c7bc289553d8f2cc99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473/commits/bca06b8bdf22ce3ed9478cfda260d539c4ead3be
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204114439.5K0uFyUjaArYKTDMZs0lmXY5PF17Q24G6Y2yoyh7YSw@z>
 
-This is a hack, but not that hacky. Until we get static-pie
-enabled by default throughout nixpkgs, this is probably the one
-place that matters most for typical nixos systems (although some would
-rather see wrappers disappear entirely, but this is still an improvement
-for most use-cases):
-
-bin/security-wrapper: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, not stripped
----
- nixos/modules/security/wrappers/wrapper.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-index 1d809ab6c9da..69b55e77fe0d 100644
---- a/nixos/modules/security/wrappers/wrapper.nix
-+++ b/nixos/modules/security/wrappers/wrapper.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   stdenv,
-   unsecvars,
-   linuxHeaders,
-@@ -28,8 +29,15 @@ stdenv.mkDerivation {
-       ]
-   );
-   dontStrip = debug;
--  installPhase = ''
--    mkdir -p $out/bin
--    $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
--  '';
-+  installPhase =
-+    lib.optionalString (stdenv.hostPlatform.isStatic) ''
-+      # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is done,
-+      # hack in static-pie for ASLR. -static is typically appended to in makeStaticBinaries
-+      # adapter, so override it entirely.
-+      export NIX_CFLAGS_LINK="-static-pie"
-+    ''
-+    + ''
-+      mkdir -p $out/bin
-+      $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
-+    '';
- }
+[nixlore: commit bca06b8bdf22ce3ed9478cfda260d539c4ead3be is a merge and has no patch of its own.]
