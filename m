@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] traccar: 6.17.0 -> 6.18.0
-Date: Fri, 04 Dec 2026 06:30:32 +0000
-Message-ID: <597209.merged.1796365832@nixpkgs.nixlore.dev>
-In-Reply-To: <597209@nixpkgs.nixlore.dev>
-References: <597209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel/common-config: fix build on i686
+Date: Fri, 04 Dec 2026 06:32:37 +0000
+Message-ID: <597165.r6184504023@nixpkgs.nixlore.dev>
+In-Reply-To: <597165@nixpkgs.nixlore.dev>
+References: <597165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597165#pullrequestreview-6184504023
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 9522f267478c871ab3c1ec2433016443d8d22f6b.
+The PR's base branch is set to `master`, but this PR causes 1797 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
