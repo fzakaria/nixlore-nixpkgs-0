@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttl: 0.24.1 -> 0.26.0
-Date: Fri, 04 Dec 2026 21:12:20 +0000
-Message-ID: <596251.c7424376261@nixpkgs.nixlore.dev>
-In-Reply-To: <596251@nixpkgs.nixlore.dev>
-References: <596251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: build from source instead of .jar files
+Date: Fri, 04 Dec 2026 21:33:43 +0000
+Message-ID: <596297.rc4806233114@nixpkgs.nixlore.dev>
+In-Reply-To: <596297.patch.a2478c2c9f8e@nixpkgs.nixlore.dev>
+References: <596297@nixpkgs.nixlore.dev> <596297.patch.a2478c2c9f8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596251#issuecomment-7424376261
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596297#discussion_r4806233114
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597661
+> diff --git a/pkgs/by-name/jo/josm/fix-build-details.diff b/pkgs/by-name/jo/josm/fix-build-details.diff
+> @@ -0,0 +1,32 @@
+> [...]
+> +-Revision: ${version.entry.commit.revision}
+> +-Build-Date: ${build.tstamp}
+> +-</echo>
+> +-        <echo unless:set="releasebuild" file="${resources.dir}/REVISION" append="true">
+> +-        Is-Local-Build: true
+> ++Revision: INSERT_VERSION_HERE
+> ++Build-Date: INSERT_TIMESTAMP_HERE
+> ++Build-Name: NIXPKGS
+
+you can use `replaceVars` for this :)
