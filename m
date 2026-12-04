@@ -1,17 +1,15 @@
-From: "sydneymeyer" <sydneymeyer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/security/acme: default keyType policy
-Date: Fri, 04 Dec 2026 22:32:04 +0000
-Message-ID: <597512.c7426048692@nixpkgs.nixlore.dev>
-In-Reply-To: <597512@nixpkgs.nixlore.dev>
-References: <597512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.sonos-card: 10.11.2 -> 10.12.0
+Date: Fri, 04 Dec 2026 22:37:06 +0000
+Message-ID: <597543.merged.1796423826@nixpkgs.nixlore.dev>
+In-Reply-To: <597543@nixpkgs.nixlore.dev>
+References: <597543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597512#issuecomment-7426048692
-X-GitHub-Login: sydneymeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597543
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Furthermore, i appears that "nixos/tests/acme/http01-builtin.nix" tests against lego's default of "ec384" instead of the modules default of "ec256".
-
-https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/acme/http01-builtin.nix#L97
+Merged into master as e1d9f84f5cd17b810cbb04b3652563399ee169e5.
