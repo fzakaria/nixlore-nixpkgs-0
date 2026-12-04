@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] render-cli: 2.38.0 -> 2.41.1
-Date: Fri, 04 Dec 2026 14:30:24 +0000
-Message-ID: <597515.patch.adfc14697d96@nixpkgs.nixlore.dev>
-In-Reply-To: <597515@nixpkgs.nixlore.dev>
-References: <597515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ell: enable strictDeps, enable structuredAttrs, modernize
+Date: Fri, 04 Dec 2026 14:31:08 +0000
+Message-ID: <597516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597515/commits/adfc14697d961d8d24bf055e19684e9e44283ce4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597516
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/render-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No change in CA hashes of the outputs (when cherry-picked onto master and separateDebugInfo disabled, since that breaks CA).
 
-diff --git a/pkgs/by-name/re/render-cli/package.nix b/pkgs/by-name/re/render-cli/package.nix
-index 44395a3498e6..41c1c4c29f77 100644
---- a/pkgs/by-name/re/render-cli/package.nix
-+++ b/pkgs/by-name/re/render-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "render-cli";
--  version = "2.38.0";
-+  version = "2.41.1";
- 
-   src = fetchFromGitHub {
-     owner = "render-oss";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-NUFuqXCz1kHWiBJ/5eXXkKmHsM5QzbanI7RyN/OXA1k=";
-+    hash = "sha256-mZp2+IP21xzhmvrJd2/Y+ZdUb8dKN+rxEPIgpUacxYM=";
-   };
- 
--  vendorHash = "sha256-mZph3zL/07xns7eRoRB/G2j0RRrRSmttVlJqp9hUhXw=";
-+  vendorHash = "sha256-Bo+8sWLZFbmeGnd/M3jA9rmK2xpGrxl1BlvTsvXT+Pc=";
- 
-   # Tests require network access
-   doCheck = false;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597516
+base-commit: 00fc1a552fb6c233fb4cf8bf256f180935851a85
