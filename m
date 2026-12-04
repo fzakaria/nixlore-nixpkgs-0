@@ -1,15 +1,19 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "ItsAzM8" <ItsAzM8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kani: init at 0.68.0-unstable-2026-10-12
-Date: Fri, 04 Dec 2026 01:46:38 +0000
-Message-ID: <596902.c7398214419@nixpkgs.nixlore.dev>
-In-Reply-To: <596902@nixpkgs.nixlore.dev>
-References: <596902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_580: fix fabricmanager hash
+Date: Fri, 04 Dec 2026 02:32:22 +0000
+Message-ID: <596941.c7399052206@nixpkgs.nixlore.dev>
+In-Reply-To: <596941@nixpkgs.nixlore.dev>
+References: <596941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596902#issuecomment-7398214419
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596941#issuecomment-7399052206
+X-GitHub-Login: ItsAzM8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker Formally verify Nix\iets?
++1 on this. Has occured for me.
+
+This also happened during the 26.05 release. I would imagine that because fabricmanager isn't being built in hydra, that's why this isn't getting caught in the release cycles.
+
+Can we get this to at least get evaluated in hydra so it gets caught?
