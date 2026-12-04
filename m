@@ -1,115 +1,24 @@
-From: "frahz" <me@frahz.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] single-file-cli: 1.1.49 -> 2.32.0
-Date: Fri, 04 Dec 2026 20:30:42 +0000
-Message-ID: <597638.patch.36fa83536f3a@nixpkgs.nixlore.dev>
-In-Reply-To: <597638@nixpkgs.nixlore.dev>
-References: <597638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.snuffleupagus: 0.14.0 -> 0.15.0
+Date: Fri, 04 Dec 2026 20:31:23 +0000
+Message-ID: <597639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638/commits/36fa83536f3acf57bb60ee29eab405a078b0a760
-X-GitHub-Login: frahz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2705.section.md        |  2 +
- pkgs/by-name/si/single-file-cli/package.nix | 47 ++++++++++++---------
- 2 files changed, 30 insertions(+), 19 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #597235.
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 1398cd082f29..ba9c5eb9cb5c 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -30,6 +30,8 @@
-   If a `BackupStorageLocation` or `VolumeSnapshotLocation` uses `spec.config.credentialsFile`, switch to a Kubernetes Secret referenced by `spec.credential`.
-   See the [upstream release notes](https://github.com/velero-io/velero/releases/tag/v1.19.0#breaking-changes).
- 
-+- `single-file-cli` has been updated from 1.1.49 to 2.32.0. See the [upstream releases](https://github.com/gildas-lormeau/single-file-cli/releases) for changes to command-line options and browser support.
-+
- - `nitrotpm-tools` has been updated from 1.1.2 to 2.0.0, which contains several breaking changes:
-   - `nitro-tpm-attest` now needs the kernel resource manager `/dev/tpmrm0`, and `TPM_RESOURCE_MANAGER_DEVICE` sets its path.
-   - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
-diff --git a/pkgs/by-name/si/single-file-cli/package.nix b/pkgs/by-name/si/single-file-cli/package.nix
-index 541fd9bdd95c..a7c485a1844f 100644
---- a/pkgs/by-name/si/single-file-cli/package.nix
-+++ b/pkgs/by-name/si/single-file-cli/package.nix
-@@ -5,50 +5,59 @@
-   fetchFromGitHub,
-   chromium,
-   python3,
-+  nix-update-script,
- }:
--buildNpmPackage {
-+
-+buildNpmPackage (finalAttrs: {
-   pname = "single-file-cli";
--  version = "1.1.49";
-+  version = "2.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "gildas-lormeau";
-     repo = "single-file-cli";
--    rev = "af0f6f119edd8bf82bce3860fa55cfad869ac874";
--    hash = "sha256-5pozqrIIanoLF4eugLxPRsUaoUYJurliovFFBYO/mC4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Hc0abrkpCUdtC4rWxYxYh7VlHVo+mtG8SUEs+opEBgY=";
-   };
--  npmDepsHash = "sha256-wiBpWw9nb/pWVGIc4Vl/IxxR5ic0LzLMMr3WxRNvYdM=";
-+  npmDepsHash = "sha256-dcKuirWtccVQs6hUq99nj1HZt0zgCPjxeESl1V/cZE8=";
- 
--  nativeCheckInputs = [ chromium ];
--  doCheck = stdenv.hostPlatform.isLinux;
-+  dontNpmBuild = true;
- 
--  postBuild = ''
--    patchShebangs ./single-file
--  '';
-+  nativeCheckInputs = [
-+    chromium
-+    python3
-+  ];
-+  doCheck = stdenv.hostPlatform.isLinux;
- 
-   checkPhase = ''
-     runHook preCheck
- 
--    ${python3}/bin/python -m http.server --bind 127.0.0.1 &
-+    python -m http.server --bind 127.0.0.1 &
-     pid=$!
-+    trap 'kill "$pid"; wait "$pid" || true' EXIT
- 
--    ./single-file \
-+    node single-file-node.js \
-       --browser-headless \
--      --browser-executable-path chromium-browser\
--      http://127.0.0.1:8000
-+      --browser-executable-path "$(command -v chromium-browser)" \
-+      http://127.0.0.1:8000 output.html
- 
--    grep -F 'Page saved with SingleFile' 'Directory listing for'*.html
-+    grep -F 'Page saved with SingleFile' output.html
-+    grep -F 'Directory listing for' output.html
- 
--    kill $pid
--    wait
-+    kill "$pid"
-+    wait "$pid" || true
-+    trap - EXIT
- 
-     runHook postCheck
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "CLI tool for saving a faithful copy of a complete web page in a single HTML file";
-     homepage = "https://github.com/gildas-lormeau/single-file-cli";
--    license = lib.licenses.agpl3Only;
-+    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [ n8henrie ];
-     mainProgram = "single-file";
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597639
+base-commit: 01318390c0b6d26528e46718b56a909ae42583c9
