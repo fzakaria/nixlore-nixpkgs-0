@@ -1,96 +1,51 @@
-From: "Muddyblack" <70057554+Muddyblack@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tidesi-cli: init at 4.0.0
-Date: Tue, 20 Oct 2026 11:43:29 +0000
-Message-ID: <576364.patch.91096336bb98@nixpkgs.nixlore.dev>
-In-Reply-To: <576364@nixpkgs.nixlore.dev>
-References: <576364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.langchain-fireworks: relax dependency on openai
+Date: Fri, 04 Dec 2026 19:35:11 +0000
+Message-ID: <597622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576364/commits/91096336bb98f6a1f6be0bf7bd8f3aaec1108494
-X-GitHub-Login: Muddyblack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597622
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-sonnet-5-5)
----
- pkgs/by-name/ti/tidesi-cli/package.nix | 70 ++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/ti/tidesi-cli/package.nix
+Upstream pins openai to latest at time of release and openai is on a fast rolling release. This blocks automatic updates unless the dependency is relaxed.
 
-diff --git a/pkgs/by-name/ti/tidesi-cli/package.nix b/pkgs/by-name/ti/tidesi-cli/package.nix
-new file mode 100644
-index 000000000000..e771645243de
---- /dev/null
-+++ b/pkgs/by-name/ti/tidesi-cli/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  bash,
-+  fetchFromGitHub,
-+  python3,
-+  libsecret,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "tidesi-cli";
-+  version = "4.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Muddyblack";
-+    repo = "tidesi";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0pKW+8WyGFoSx2MfbS6+0VhfYjm5gUyfRAWYayVpuhk=";
-+  };
-+
-+  # strictDeps: patchShebangs only rewrites `#!/usr/bin/env bash` to an
-+  # interpreter that is a runtime input.
-+  buildInputs = [ bash ];
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    dest=$out/share/tidesi
-+    mkdir -p "$dest" "$out/bin"
-+    cp -r backend "$dest/backend"
-+    find "$dest" \( -name '__pycache__' -o -name '*.pyc' \) -prune -exec rm -rf {} +
-+
-+    substituteInPlace "$dest/backend/sh/python-interp.sh" \
-+      --replace-fail 'PY_DEFAULT="python3"' \
-+                     'PY_DEFAULT="${lib.getExe python3}"'
-+    substituteInPlace "$dest/backend/tidesi/providers/antigravity_remote.py" \
-+      --replace-fail 'SECRET_TOOL = "secret-tool"' \
-+                     'SECRET_TOOL = "${lib.getExe' libsecret "secret-tool"}"'
-+
-+    # The launchers resolve symlinks to find the tidesi package beside them.
-+    ln -s "$dest/backend/sh/tidesi-cli" "$out/bin/tidesi-cli"
-+    ln -s "$dest/backend/sh/get-ai-usage" "$out/bin/get-ai-usage"
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/tidesi-cli --help > /dev/null
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal frontend of tideSI: provider limits as a table or a status-bar line";
-+    homepage = "https://github.com/Muddyblack/tidesi";
-+    changelog = "https://github.com/Muddyblack/tidesi/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "tidesi-cli";
-+    maintainers = [ lib.maintainers.muddyblack ];
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597622
+base-commit: c67007dcdae679c0986ec9485976d5c10d6edc69
