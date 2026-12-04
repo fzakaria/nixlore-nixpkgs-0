@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-iam-authenticator: 0.7.24 -> 0.7.25
-Date: Fri, 04 Dec 2026 21:48:28 +0000
-Message-ID: <597680.patch.a4f58e0f1315@nixpkgs.nixlore.dev>
-In-Reply-To: <597680@nixpkgs.nixlore.dev>
-References: <597680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] kstars: 3.8.5 -> 3.8.6
+Date: Fri, 04 Dec 2026 21:49:59 +0000
+Message-ID: <597664.c7425196832@nixpkgs.nixlore.dev>
+In-Reply-To: <597664@nixpkgs.nixlore.dev>
+References: <597664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597680/commits/a4f58e0f131589a7c36a5fd5ecbf64f1fcbe059f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597664#issuecomment-7425196832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-iam-authenticator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@returntoreality wants to merge this PR.
 
-diff --git a/pkgs/by-name/aw/aws-iam-authenticator/package.nix b/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-index 0e5cd533fc56..069e41bdec30 100644
---- a/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-+++ b/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "aws-iam-authenticator";
--  version = "0.7.24";
-+  version = "0.7.25";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "aws-iam-authenticator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-14tVf3QxJ0S3oCaeoMgoBu0JbvPtd1O0qkz/wQ2U7AE=";
-+    hash = "sha256-5Lj+HrS89JMFrn5XWlCN/4lu2Q8NIU6wSs2vAu4qiGc=";
-   };
- 
--  vendorHash = "sha256-21m9sywBT/6XOrmjMfh6mSMEr2+y99XSE0jACIn6dbQ=";
-+  vendorHash = "sha256-YbWCIbqgrmLO0O2WdTbP//xvcIytDcRl0fyyZHdmnPY=";
-   env.GOWORK = "off";
- 
-   ldflags =
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: returntoreality is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
