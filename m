@@ -1,47 +1,36 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ispc: enable strictDeps
-Date: Fri, 04 Dec 2026 08:31:23 +0000
-Message-ID: <597414.patch.585e12b0c91d@nixpkgs.nixlore.dev>
-In-Reply-To: <597414@nixpkgs.nixlore.dev>
-References: <597414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] udp2raw: 20230206.0 -> 20261129.0
+Date: Fri, 04 Dec 2026 08:33:34 +0000
+Message-ID: <597411.c7406095391@nixpkgs.nixlore.dev>
+In-Reply-To: <597411@nixpkgs.nixlore.dev>
+References: <597411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597414/commits/585e12b0c91d2f93bf47c0412301197bffc7d1d1
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597411#issuecomment-7406095391
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/ispc/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/is/ispc/package.nix b/pkgs/by-name/is/ispc/package.nix
-index bce39635535d..b60650b09eff 100644
---- a/pkgs/by-name/is/ispc/package.nix
-+++ b/pkgs/by-name/is/ispc/package.nix
-@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-tomhhT1pxpEkoO1om7OcnxuqQIYIySqinCxnfth3Rh4";
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     cmake
-     which
-@@ -40,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-     flex
-     python3
-     llvmPackages.libllvm.dev
--    onetbb
-   ];
- 
-   buildInputs = with llvmPackages; [
-@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libclang
-     openmp
-     ncurses
-+    onetbb
-   ];
- 
-   postPatch =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597411`
+Commit: [`ca71ca2dc5165b6dc47530684cd64cc232dbaaec`](https://github.com/NixOS/nixpkgs/commit/ca71ca2dc5165b6dc47530684cd64cc232dbaaec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca71ca2dc5165b6dc47530684cd64cc232dbaaec..pull/597411/head))
+Merge: [`5433e3df739cd8d8c0fe70cebb67609d586a8afa`](https://github.com/NixOS/nixpkgs/commit/5433e3df739cd8d8c0fe70cebb67609d586a8afa)
+
+Triggered by @chvp (42220376)
+Logs: https://github.com/chvp/nixpkgs-review-gha/actions/runs/47297739840/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- udp2raw
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- udp2raw
