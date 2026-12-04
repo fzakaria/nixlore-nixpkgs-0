@@ -1,21 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: 21.2 -> 22.0
-Date: Thu, 26 Nov 2026 06:41:07 +0000
-Message-ID: <450717.c7184677654@nixpkgs.nixlore.dev>
-In-Reply-To: <450717@nixpkgs.nixlore.dev>
-References: <450717@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: removing deprecated gold linker from binutils
+Date: Fri, 04 Dec 2026 21:46:41 +0000
+Message-ID: <450815.c7425126682@nixpkgs.nixlore.dev>
+In-Reply-To: <450815@nixpkgs.nixlore.dev>
+References: <450815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450717#issuecomment-7184677654
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450815#issuecomment-7425126682
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> btw i am entirely rewriting kodi packaging "from scratch", based on the years of maintenance experience
-
-Oh, good to know! While working on this, I noticed a few yaks I wanted to shave, I'll hold off on that =)
-
-> more to come... but i hope i could include you in some testing at some point!
-
-Happy to help out!
+I was able to get https://github.com/NixOS/nixpkgs/pull/595943 and https://github.com/NixOS/nixpkgs/pull/596401 merged, so there's just https://github.com/NixOS/nixpkgs/pull/595942 left before we can remove gold (in https://github.com/NixOS/nixpkgs/pull/597660).
