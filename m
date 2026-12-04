@@ -1,36 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.euporie: relax timg
-Date: Fri, 04 Dec 2026 22:29:53 +0000
-Message-ID: <597698.c7426004711@nixpkgs.nixlore.dev>
-In-Reply-To: <597698@nixpkgs.nixlore.dev>
-References: <597698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 1.5.37 -> 1.6.42
+Date: Fri, 04 Dec 2026 22:32:04 +0000
+Message-ID: <597671.c7426048734@nixpkgs.nixlore.dev>
+In-Reply-To: <597671@nixpkgs.nixlore.dev>
+References: <597671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597698#issuecomment-7426004711
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597671#issuecomment-7426048734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@jamesward wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jamesward is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 597698`
-Commit: [`34ec796860c4c092c7f53170285e79aa6f1f3f5f`](https://github.com/NixOS/nixpkgs/commit/34ec796860c4c092c7f53170285e79aa6f1f3f5f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34ec796860c4c092c7f53170285e79aa6f1f3f5f..pull/597698/head))
-Merge: [`6bcf0678e372f9815c94f258c7c9768ece26cc69`](https://github.com/NixOS/nixpkgs/commit/6bcf0678e372f9815c94f258c7c9768ece26cc69)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/47438308701/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- python313Packages.euporie
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- python313Packages.euporie
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
