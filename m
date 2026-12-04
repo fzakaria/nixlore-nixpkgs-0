@@ -1,53 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.coconut: 3.2.0 -> 3.3.1
-Date: Fri, 04 Dec 2026 05:03:28 +0000
-Message-ID: <597339.patch.96555d863139@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] coconut: use python313
+Date: Fri, 04 Dec 2026 05:03:29 +0000
+Message-ID: <597339.patch.9f08ea4e8826@nixpkgs.nixlore.dev>
 In-Reply-To: <597339@nixpkgs.nixlore.dev>
 References: <597339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597339/commits/96555d863139a7c538d9fc555ec7a09dde38ee4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597339/commits/9f08ea4e882679d049df705ff6e5eb9e331b3d9a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/evhub/coconut/compare/v3.2.0...v3.3.1
-
-Changelog: https://github.com/evhub/coconut/releases/tag/v3.3.1
-(cherry picked from commit f8560a9da3f041e99e995e74f40367dd5e2dea86)
+(cherry picked from commit 0b925fcfdbd86f6d4fdcd2cc7ac54b20d77df062)
 ---
- pkgs/development/python-modules/coconut/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
-index 8f0e5c129ab4..27e1419669ea 100644
---- a/pkgs/development/python-modules/coconut/default.nix
-+++ b/pkgs/development/python-modules/coconut/default.nix
-@@ -20,21 +20,21 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0191d4a9eb87..9cce570b706a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1295,7 +1295,7 @@ with pkgs;
  
- buildPythonPackage rec {
-   pname = "coconut";
--  version = "3.2.0";
-+  version = "3.3.1";
-   pyproject = true;
+   fedora-backgrounds = recurseIntoAttrs (callPackage ../data/misc/fedora-backgrounds { });
  
-   src = fetchFromGitHub {
-     owner = "evhub";
-     repo = "coconut";
-     tag = "v${version}";
--    hash = "sha256-3L5n0nOE8NMXw2tPWjxDCWnHH94yecdnjQ+GBsxt08c=";
-+    hash = "sha256-OluLd1kGZCo6oNlCnvKxBM7YpK09kDMVq0ZiWoGTANE=";
-   };
+-  coconut = with python312Packages; toPythonApplication coconut;
++  coconut = with python313Packages; toPythonApplication coconut;
  
--  disabled = pythonAtLeast "3.13";
-+  disabled = pythonAtLeast "3.14";
+   corsair = with python3Packages; toPythonApplication corsair-scan;
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     anyio
-     async-generator
-     cpyparsing
