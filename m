@@ -1,49 +1,75 @@
-From: "Sped0n" <Sped0n@users.noreply.github.com>
+From: "Sped0n" <hi@sped0n.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diun: 4.33.1 -> 4.34.0
-Date: Fri, 04 Dec 2026 06:39:05 +0000
-Message-ID: <597364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diun: 4.33.1 -> 4.34.0
+Date: Fri, 04 Dec 2026 06:39:06 +0000
+Message-ID: <597364.patch.8fa9f15e70a0@nixpkgs.nixlore.dev>
+In-Reply-To: <597364@nixpkgs.nixlore.dev>
+References: <597364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597364/commits/8fa9f15e70a0698702cbf2c1e95b5718b6ef882e
 X-GitHub-Login: Sped0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Sped0n <hi@sped0n.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597364
-base-commit: 06d944b07b783f93fec59526c4056e0a8e6fafbb
+ pkgs/by-name/di/diun/package.nix | 29 ++++++++---------------------
+ 1 file changed, 8 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/di/diun/package.nix b/pkgs/by-name/di/diun/package.nix
+index 4bfc83147b16..45bdb2bd3230 100644
+--- a/pkgs/by-name/di/diun/package.nix
++++ b/pkgs/by-name/di/diun/package.nix
+@@ -1,20 +1,20 @@
+ {
+   lib,
+-  buildGo126Module,
++  buildGo127Module,
+   fetchFromGitHub,
+   nix-update-script,
+   versionCheckHook,
+ }:
+-# https://github.com/crazy-max/diun/blob/9ea9ffdfe144834c7ac88d9873cfcfc06970b0df/Dockerfile#L3
+-buildGo126Module (finalAttrs: {
++# https://github.com/crazy-max/diun/blob/ea870be0b9838e6388e4662855dad6bf28ca07f1/Dockerfile#L3
++buildGo127Module (finalAttrs: {
+   pname = "diun";
+-  version = "4.33.1";
++  version = "4.34.0";
+ 
+   src = fetchFromGitHub {
+     owner = "crazy-max";
+     repo = "diun";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jEA5zPrnDwkY3QWt/0BTmMExFsACXgaRBiSjLyZBf9M=";
++    hash = "sha256-5mQ5yP3UihgswGaqvbuxmNYI76puIpMfnIB5VRby+4w=";
+   };
+   vendorHash = null;
+ 
+@@ -31,22 +31,9 @@ buildGo126Module (finalAttrs: {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  checkFlags =
+-    let
+-      # these tests require a network connection
+-      skippedTests = [
+-        "TestTags"
+-        "TestTagsWithDigest"
+-        "TestCompareDigest"
+-        "TestManifest"
+-        "TestManifestMultiUpdatedPlatform"
+-        "TestManifestMultiNotUpdatedPlatform"
+-        "TestManifestVariant"
+-        "TestManifestTaggedDigest"
+-        "TestManifestTaggedDigestUnknownTag"
+-      ];
+-    in
+-    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++  # these tests require the integration build tag and external services
++  excludedPackages = [ "test/integration" ];
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
