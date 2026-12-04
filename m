@@ -1,33 +1,34 @@
-From: "wakitzinho" <wakitzinho@users.noreply.github.com>
+From: "wakitzinho" <236054335+wakitzinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] rufix: init at 0.2.0
-Date: Fri, 04 Dec 2026 13:34:22 +0000
-Message-ID: <597505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] maintainers: add wakitzinho
+Date: Fri, 04 Dec 2026 13:34:23 +0000
+Message-ID: <597505.patch.e5cbbb6f5040@nixpkgs.nixlore.dev>
+In-Reply-To: <597505@nixpkgs.nixlore.dev>
+References: <597505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597505/commits/e5cbbb6f5040e8b4d359ea1e404094b14158e397
 X-GitHub-Login: wakitzinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Adds [Rufix](https://github.com/LarpEnterprises/rufix) 0.2.0, a clean-room Linux Rufus-like bootable Windows USB creator with a built-in unattended setup generator and a GPUI desktop app. Packages both `rufix` (CLI/core) and `rufix-gui` from the release tag `v0.2.0`.
-
-## Things to note
-
-- The GUI is a workspace member, so the derivation builds with `--workspace` and installs `rufix-gui` from Cargo's target directory (`cargoInstallHook` only installs the root crate).
-- Both binaries are wrapped with the external disk/ISO tools they exec at runtime (`util-linux`, `dosfstools`, `ntfs3g`, `wimlib`, `p7zip`, `cdrtools`, `ms-sys`, `syslinux`, `grub2`, …). GPUI's lazily `dlopen`ed Wayland/Vulkan libraries are added to `LD_LIBRARY_PATH`.
-- The desktop entry and hicolor icons from the upstream packaging directory are installed.
-- Hardware and QEMU/ram-disk tests are `#[ignore]` upstream; the normal workspace tests (including the ISO/WIM ones using `mkisofs`, `7z` and `wimlib-imagex`) pass in the Nix build.
-- Added myself (`wakitzinho`) as maintainer and a `nix-update-script` passthru for future version bumps.
-
-## Local verification
-
-- `nix build --file <nixpkgs> rufix` builds and runs all tests successfully.
-- `nix fmt pkgs/by-name/ru/rufix/package.nix` is clean.
-- `versionCheckHook` install check passes; `rufix --version`, `hash` and `wue` smoke tests pass from the built output.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597505
-base-commit: 689c56e526d0cd33863257001e253b05b4faa247
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8ea20ae31b76..24c87e3faf59 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -32001,6 +32001,11 @@
+     githubId = 2338339;
+     keys = [ { fingerprint = "47F7 009E 3AE3 1DA7 988E  12E1 8C9B 0A8F C0C0 D862"; } ];
+   };
++  wakitzinho = {
++    name = "wakitzinho";
++    github = "wakitzinho";
++    githubId = 236054335;
++  };
+   wamirez = {
+     email = "wamirez@protonmail.com";
+     matrix = "@wamirez:matrix.org";
