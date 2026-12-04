@@ -1,46 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sdl2-compat: add cmakeConfigModules/hasCmakeConfigModules
-Date: Fri, 04 Dec 2026 14:43:10 +0000
-Message-ID: <597525.patch.7ed069a00f52@nixpkgs.nixlore.dev>
-In-Reply-To: <597525@nixpkgs.nixlore.dev>
-References: <597525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] rocketchat-desktop: 4.19.4 -> 4.19.5
+Date: Fri, 04 Dec 2026 14:43:51 +0000
+Message-ID: <597526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597525/commits/7ed069a00f525e21d5e085e69ba4b64745b1796a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597526
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl2-compat/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #597406.
 
-diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
-index 702bae7be199..9685a643e7dd 100644
---- a/pkgs/by-name/sd/sdl2-compat/package.nix
-+++ b/pkgs/by-name/sd/sdl2-compat/package.nix
-@@ -88,7 +88,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = {
--      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
- 
-       inherit
-         sdl12-compat
-@@ -129,5 +134,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "sdl2-compat"
-       "sdl2"
-     ];
-+    cmakeConfigModules = [
-+      "SDL2"
-+      "sdl2"
-+    ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597526
+base-commit: 7fbcae156cb2f3499f76146561b03a9014d7911d
