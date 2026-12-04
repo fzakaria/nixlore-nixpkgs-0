@@ -1,46 +1,35 @@
-From: "AhegaHOE" <AhegaHOE@users.noreply.github.com>
+From: "AhegaHOE" <ahegahoe+nixpkgs@hiyamacity.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kotlin-debug-adapter: init at 0.4.4
-Date: Fri, 04 Dec 2026 19:19:55 +0000
-Message-ID: <597616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add AhegaHOE
+Date: Fri, 04 Dec 2026 19:19:56 +0000
+Message-ID: <597616.patch.7d57bc2b223c@nixpkgs.nixlore.dev>
+In-Reply-To: <597616@nixpkgs.nixlore.dev>
+References: <597616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597616/commits/7d57bc2b223cb120d269c4b554ff2bb25fdbd688
 X-GitHub-Login: AhegaHOE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added package [`kotlin-debug-adapter`](https://github.com/fwcd/kotlin-debug-adapter): a debug adapter for Kotlin.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597616
-base-commit: c67007dcdae679c0986ec9485976d5c10d6edc69
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08ab82e12bda..600d2d9b538c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -969,6 +969,12 @@
+     githubId = 207841739;
+     name = "Savchenko Dmitriy";
+   };
++  AhegaHOE = {
++    email = "ahegahoe+nixpkgs@hiyamacity.de";
++    github = "AhegaHOE";
++    githubId = 73001005;
++    name = "AhegaHOE";
++  };
+   ahirner = {
+     email = "a.hirner+nixpkgs@gmail.com";
+     github = "ahirner";
