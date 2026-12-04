@@ -1,38 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.1.2.20261203 -> 1.1.2.20261204
-Date: Fri, 04 Dec 2026 07:53:26 +0000
-Message-ID: <597388.patch.c3aa62c3fb8c@nixpkgs.nixlore.dev>
-In-Reply-To: <597388@nixpkgs.nixlore.dev>
-References: <597388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastexcel: 0.21.0 -> 0.22.0
+Date: Fri, 04 Dec 2026 07:53:34 +0000
+Message-ID: <597374.r6185360373@nixpkgs.nixlore.dev>
+In-Reply-To: <597374@nixpkgs.nixlore.dev>
+References: <597374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597388/commits/c3aa62c3fb8cccfa94c72725645d2564ca4951a0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597374#pullrequestreview-6185360373
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.1.2.20261204-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 05b2d857d139..0ce3fb878d51 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "publicsuffixlist";
--  version = "1.1.2.20261203";
-+  version = "1.1.2.20261204";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-NjwmLpdB3pj3cAmDb/FFfhMQEyJPTjLqyLXs2dBW3gY=";
-+    hash = "sha256-7X/z5q0o+dIMD7eIrf2HF2TbSXP4lpSI6LCbC0tZmCA=";
-   };
- 
-   postPatch = ''
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
