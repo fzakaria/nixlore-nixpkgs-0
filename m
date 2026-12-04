@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openrc: init at 0.64.0; nixos/modular-services: make backend switchable; nixos/modular-services: add OpenRC consumer; nixos/tests: added openrc
-Date: Fri, 04 Dec 2026 17:34:06 +0000
-Message-ID: <597017.rc4803400771@nixpkgs.nixlore.dev>
-In-Reply-To: <597017@nixpkgs.nixlore.dev>
-References: <597017@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 17:49:55 +0000
+Message-ID: <597017.rc4803600106@nixpkgs.nixlore.dev>
+In-Reply-To: <597017.rc4803400771@nixpkgs.nixlore.dev>
+References: <597017@nixpkgs.nixlore.dev> <597017.rc4803400771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597017#discussion_r4803400771
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597017#discussion_r4803600106
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +  };
 
-Considering that these are the *system* modular services (as in pid 1), this option kind of suggests that you could pick a different init system for NixOS.
-While surely that gets some people excited, I don't think NixOS is quite ready for that kind of change, and I can't tell from your commit messages or documentation whether that is a goal at all.
-
-How should I expect this to work?
+For each service manager one wishes to run, a separate set of files and entries must be created so that the service manager knows how to manage its services. This is standard practice. The backend switch itself merely ensures that the backend can be swapped out. How a service sets up its scripts is governed by the corresponding backend declaration located in `/nixos/system/service/BACKENDNAME/`. Since the corresponding scripts for the assigned services are created only for the selected backend, ultimately only that specific service manager can manage them. It is not possible to manage all services with it. For that to happen, OpenRC, for example, would need to be integrated much more deeply into the NixOS system architecture—and that is something I don’t feel ready to take on just yet.
