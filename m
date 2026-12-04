@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fluxer-bin: init at 0.0.8
-Date: Sun, 22 Nov 2026 13:48:37 +0000
-Message-ID: <490554.closed.1795355317@nixpkgs.nixlore.dev>
-In-Reply-To: <490554@nixpkgs.nixlore.dev>
-References: <490554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usbguard: add ruleFolder option
+Date: Fri, 04 Dec 2026 09:10:47 +0000
+Message-ID: <490182.c7406957159@nixpkgs.nixlore.dev>
+In-Reply-To: <490182@nixpkgs.nixlore.dev>
+References: <490182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490554
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490182#issuecomment-7406957159
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8118
