@@ -1,22 +1,24 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Fri, 04 Dec 2026 16:25:50 +0000
-Message-ID: <597441.rc4802571615@nixpkgs.nixlore.dev>
-In-Reply-To: <597441.rc4798764824@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev> <597441.rc4798764824@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 16:37:34 +0000
+Message-ID: <597441.rc4802720069@nixpkgs.nixlore.dev>
+In-Reply-To: <597441.patch.e1a9b2941216@nixpkgs.nixlore.dev>
+References: <597441@nixpkgs.nixlore.dev> <597441.patch.e1a9b2941216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#discussion_r4802571615
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#discussion_r4802720069
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -366,6 +366,10 @@
+> @@ -366,6 +366,12 @@
 >      - `security.acme.*.dnsRecursivePropagationCheck` checks propagation through recursive DNS resolvers, which may return cached records until their TTL expires. This option is disabled by default.
 >    Users who previously disabled `dnsPropagationCheck` should review which checks they want to disable and configure the corresponding new options. Disabling both preserves the previous behavior.
 >  
-> +- `security.acme` changed its default `keyType` from `ec256` to `ec384`. This regenerates all ACME certificates including their keys.
+> +- `security.acme` now has a separate option `security.acme.*.accountKeyType` for the key type used for the ACME account instead of reusing `seurity.acme.*.keyType`. If you modified `security.acme.*.keyType`, please also change `security.acme.*.accountKeyType` to keep using the same ACME account.
 
-Added a few lines.
+```suggestion
+- `security.acme.*.accountKeyType` is now a separate option that specifies the key type used for the ACME account, rather than reusing `seurity.acme.*.keyType`. If you previously modified `security.acme.*.keyType`, you should also  set `security.acme.*.accountKeyType` to the same value to ensure that the existing ACME account continues to be used.
+```
