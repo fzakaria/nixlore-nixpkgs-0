@@ -1,27 +1,15 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.8.9
-Date: Fri, 04 Dec 2026 03:42:13 +0000
-Message-ID: <595960.c7400360864@nixpkgs.nixlore.dev>
-In-Reply-To: <595960@nixpkgs.nixlore.dev>
-References: <595960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veloren: use mold over ld.gold
+Date: Fri, 04 Dec 2026 13:10:50 +0000
+Message-ID: <595943.merged.1796389850@nixpkgs.nixlore.dev>
+In-Reply-To: <595943@nixpkgs.nixlore.dev>
+References: <595943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#issuecomment-7400360864
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595943
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595960`
-Commit: `61b4beb7d33b86275db34dc34672c7c310c6c6fe`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- rift-wm
+Merged into master as a54d33fe798b61f059c54149f36ad437b32ec8f5.
