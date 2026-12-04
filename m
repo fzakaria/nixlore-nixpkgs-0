@@ -1,30 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Bqrry4" <Bqrry4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stats: 3.0.21 -> 3.1.2, fix missing English localization
-Date: Fri, 04 Dec 2026 10:29:44 +0000
-Message-ID: <597448.c7408796364@nixpkgs.nixlore.dev>
-In-Reply-To: <597448@nixpkgs.nixlore.dev>
-References: <597448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] finit: 5.0-unstable rev 8451c40 -> 5.0-unstable rev 8fc4cf8
+Date: Fri, 04 Dec 2026 10:30:39 +0000
+Message-ID: <597452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597448#issuecomment-7408796364
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597452
+X-GitHub-Login: Bqrry4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 597448`
-Commit: [`99b65cab4f9c86377a9a5a9ee4f1f7ab92cba868`](https://github.com/NixOS/nixpkgs/commit/99b65cab4f9c86377a9a5a9ee4f1f7ab92cba868) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99b65cab4f9c86377a9a5a9ee4f1f7ab92cba868..pull/597448/head))
-Merge: [`af214473cab562ea4baa5535c40ee485639934fd`](https://github.com/NixOS/nixpkgs/commit/af214473cab562ea4baa5535c40ee485639934fd)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @kinnrai (72676584)
-Logs: https://github.com/kinnrai/nixpkgs-review-gha/actions/runs/47314452458/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- stats
+GitHub: https://github.com/NixOS/nixpkgs/pull/597452
+base-commit: 6994039c4e9ae58f6c0b8b5008c110f7d827280a
