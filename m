@@ -1,20 +1,27 @@
-From: "r1w1s1" <r1w1s1@users.noreply.github.com>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openmono, openmono-nerd, openmono-kinky: init at 1.001
-Date: Fri, 04 Dec 2026 12:22:43 +0000
-Message-ID: <596814.c7411360388@nixpkgs.nixlore.dev>
-In-Reply-To: <596814@nixpkgs.nixlore.dev>
-References: <596814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.evisum: 2.0.16 -> 2.0.19
+Date: Fri, 04 Dec 2026 14:20:02 +0000
+Message-ID: <596811.c7414172621@nixpkgs.nixlore.dev>
+In-Reply-To: <596811@nixpkgs.nixlore.dev>
+References: <596811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596814#issuecomment-7411360388
-X-GitHub-Login: r1w1s1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596811#issuecomment-7414172621
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nit (non-blocking): consider adding `passthru.updateScript` with `nix-update-script` + `--subpackage` so `r-ryantm` can bump all three `openmono` packages together in a single PR:
-> 
-> * Docs: [Automatic package updates](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates)
-> * Example: [`pkgs/by-name/pl/plemoljp/package.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pl/plemoljp/package.nix)
+## `nixpkgs-review` result
 
-Thanks for the suggestion!!!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596811`
+Commit: `42c064332888836d1e3b8c076ade0f17d6bb5c34`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- enlightenment.evisum
