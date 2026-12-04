@@ -1,21 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodi: add cecSupport flag that defaults to true
-Date: Fri, 04 Dec 2026 00:53:22 +0000
-Message-ID: <597141.r6181332612@nixpkgs.nixlore.dev>
-In-Reply-To: <597141@nixpkgs.nixlore.dev>
-References: <597141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] libz: drop
+Date: Fri, 04 Dec 2026 01:05:14 +0000
+Message-ID: <597089.merged.1796346314@nixpkgs.nixlore.dev>
+In-Reply-To: <597089@nixpkgs.nixlore.dev>
+References: <597089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597141#pullrequestreview-6181332612
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597089
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-i didn't realize `lirc` path wasn't valid anymore
-
-thanks!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Merged into master as 37747f1410a2595ddfd554640583182a8bc8d96e.
