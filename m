@@ -1,34 +1,36 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pob-redux: init at 0.9.2
-Date: Sun, 29 Nov 2026 14:08:34 +0000
-Message-ID: <595048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
+Date: Fri, 04 Dec 2026 00:13:48 +0000
+Message-ID: <597271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595048
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129140834.WeDGMsP3OrpcyU-zODOS8GtOIIjr1d05rZAORtISN0U@z>
+Message-ID: <20261204001348.BzLroyhIjsofKCgzS3hp4RHj7RbotxLJx2r9EhipZyM@z>
 
-Fetching both sources for Path of Building 1 & 2 through Nix as it does some wacky patchery internally before building.
-Sync jobs prepare the assets and lua engine files for distribution.
+Reworks the lk-jwt-service module to allow specifying arbitrary config options in the spirit of RFC 42.
 
-Should in theory also work on darwin but I do not know the required dependencies for that platform.
+Also prepares the test for future package versions that will require appservice mode.
+
+Replacement for https://github.com/NixOS/nixpkgs/pull/548367
+Closes https://github.com/NixOS/nixpkgs/pull/576264
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -51,5 +53,5 @@ Should in theory also work on darwin but I do not know the required dependencies
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595048
-base-commit: 28feef363ce7107e17674afff7262255435136df
+GitHub: https://github.com/NixOS/nixpkgs/pull/597271
+base-commit: ef9be39c81eb7973d6f04b79f4e2ab9d0f72393b
