@@ -1,38 +1,34 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciftilib: unbreak on darwin
-Date: Fri, 04 Dec 2026 05:33:52 +0000
-Message-ID: <597342.c7402509925@nixpkgs.nixlore.dev>
-In-Reply-To: <597342@nixpkgs.nixlore.dev>
-References: <597342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] linuxPackages.aws-neuronx: fix makeFlags passing with structuredAttrs
+Date: Fri, 04 Dec 2026 05:35:45 +0000
+Message-ID: <597279.c7402542696@nixpkgs.nixlore.dev>
+In-Reply-To: <597279@nixpkgs.nixlore.dev>
+References: <597279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597342#issuecomment-7402509925
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597279#issuecomment-7402542696
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 597342 --build-args='--show-trace --verbose'`
-Commit: [`16730509e3328919513cac97801ff8a77a6fbaf2`](https://github.com/NixOS/nixpkgs/commit/16730509e3328919513cac97801ff8a77a6fbaf2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16730509e3328919513cac97801ff8a77a6fbaf2..pull/597342/head))
-Merge: [`a97e349a5fbfc874f3ca8576f0d23e573ef240a6`](https://github.com/NixOS/nixpkgs/commit/a97e349a5fbfc874f3ca8576f0d23e573ef240a6)
-
-Triggered by @DaVinci42 (4347318)
-Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/47274049026/attempts/1
+Command: `nixpkgs-review pr 597279`
+Commit: `3c656eeeb0031679f16db94836d1d3c3f7806f75`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+  ✅ 8 packages built:
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- ciftilib
+- linuxKernel.packages.linux_6_12.aws-neuronx
+- linuxKernel.packages.linux_6_6.aws-neuronx
+- linuxPackages_xanmod_stable.aws-neuronx (linuxKernel.packages.linux_xanmod_latest.aws-neuronx, linuxPackages_xanmod_latest.aws-neuronx, linuxKernel.packages.linux_xanmod_stable.aws-neuronx)
+- linuxPackages_xanmod.aws-neuronx (linuxKernel.packages.linux_xanmod.aws-neuronx)
+- linuxPackages.aws-neuronx (linuxKernel.packages.linux_6_18.aws-neuronx)
+- linuxPackages_latest.aws-neuronx (linuxKernel.packages.linux_7_3.aws-neuronx)
+- linuxKernel.packages.linux_6_1.aws-neuronx
+- linuxPackages_zen.aws-neuronx (linuxKernel.packages.linux_zen.aws-neuronx)
