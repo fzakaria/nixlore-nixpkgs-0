@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cimg: 4.0.8 -> 4.1.0
-Date: Fri, 04 Dec 2026 07:06:30 +0000
-Message-ID: <597372.patch.6047ed1c2bdb@nixpkgs.nixlore.dev>
-In-Reply-To: <597372@nixpkgs.nixlore.dev>
-References: <597372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qbittorrent-api: 2026.10.1 -> 2026.11.0
+Date: Fri, 04 Dec 2026 07:14:24 +0000
+Message-ID: <597365.c7404436479@nixpkgs.nixlore.dev>
+In-Reply-To: <597365@nixpkgs.nixlore.dev>
+References: <597365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597372/commits/6047ed1c2bdb3968a6897728fd1c4bbc8f91a69d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597365#issuecomment-7404436479
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cimg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/cimg/package.nix b/pkgs/by-name/ci/cimg/package.nix
-index 74449e06d34e..6382ceda1625 100644
---- a/pkgs/by-name/ci/cimg/package.nix
-+++ b/pkgs/by-name/ci/cimg/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cimg";
--  version = "4.0.8";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "GreycLab";
-     repo = "CImg";
-     tag = "v.${finalAttrs.version}";
--    hash = "sha256-FzogMwBI/CEgC/94ca3pkvWoJmP4u/Sslytw9xykmD8=";
-+    hash = "sha256-vzVSlvTS840weJWJEmNfSFfbDpvwJqVliCv6HcP8AdA=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597365`
+Commit: `6f6f046585e6f7c273406d8d358a438b60be6fef`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- flexget
+- nemorosa
+- python313Packages.qbittorrent-api
+- python314Packages.qbittorrent-api
+- qbit-manage
+- shelfmark
+- smoked-salmon
+- tests.home-assistant-components.qbittorrent
