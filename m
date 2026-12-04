@@ -1,28 +1,27 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: use mkEnableOption for nixos options that manually do basically the same
-Date: Thu, 03 Dec 2026 13:17:13 +0000
-Message-ID: <587816.c7379588136@nixpkgs.nixlore.dev>
-In-Reply-To: <587816@nixpkgs.nixlore.dev>
-References: <587816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paxtest: fix build and mprotect tests on aarch64-linux
+Date: Fri, 04 Dec 2026 23:39:52 +0000
+Message-ID: <587788.rc4807336587@nixpkgs.nixlore.dev>
+In-Reply-To: <587788.patch.593c76382dea@nixpkgs.nixlore.dev>
+References: <587788@nixpkgs.nixlore.dev> <587788.patch.593c76382dea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587816#issuecomment-7379588136
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587788#discussion_r4807336587
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is the treewide commit convention written down somewhere, i couldn't find it :see_no_evil: 
-> 
-> I basically just took the `nixos/README.md` commit conventions a bit liberally for my commit messages:
-> > - Format the commit messages in the following way:
-> > 
-> >   ```
-> >   nixos/(module): (init module | add setting | refactor | etc)
-> > 
-> >   (Motivation for change. Link to release notes. Additional information.)
-> >   ```
+> diff --git a/pkgs/by-name/pa/paxtest/package.nix b/pkgs/by-name/pa/paxtest/package.nix
+> @@ -20,10 +20,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      substituteInPlace src/Makefile.psm \
+>        --replace-fail 'chmod 755 ../$@' 'chmod 755 $@'
+> +
+> +    # aarch64 falls back to the x86 `ret` shellcode (SIGILL)
+> +    substituteInPlace src/shellcode.h \
+> +      --replace-fail '#elif defined(__arm__) && !defined(__arch64__)' '#elif defined(__aarch64__)
+> +    #define SHELLCODE_RETURN "\xc0\x03\x5f\xd6"
+> +    #elif defined(__arm__) && !defined(__arch64__)'
 
-
-
-Just replace the nixos/* with tree wide and make the message slightly more descriptive that it's about options
+should this be submitted as a patch upstream?
