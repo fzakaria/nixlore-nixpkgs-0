@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.looptime: disable failing time-based tests on all platforms
-Date: Thu, 03 Dec 2026 23:22:11 +0000
-Message-ID: <593891.c7395456069@nixpkgs.nixlore.dev>
-In-Reply-To: <593891@nixpkgs.nixlore.dev>
-References: <593891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wootility: add darwin support; wootility: 5.4.2 -> 5.4.3; wootility: add debtquity as maintainer
+Date: Fri, 04 Dec 2026 21:03:18 +0000
+Message-ID: <593907.rc4805932302@nixpkgs.nixlore.dev>
+In-Reply-To: <593907.patch.929237dce9f4@nixpkgs.nixlore.dev>
+References: <593907@nixpkgs.nixlore.dev> <593907.patch.929237dce9f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593891#issuecomment-7395456069
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593907#discussion_r4805932302
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597256
+> diff --git a/pkgs/by-name/wo/wootility/update.sh b/pkgs/by-name/wo/wootility/update.sh
+
+I don't really like parsing a webpage for this. The original worked on a machine readable file and there is a feed as well for mac at least:
+wootility-updates.ams3.cdn.digitaloceanspaces.com/wootility-mac/latest-mac.yml
