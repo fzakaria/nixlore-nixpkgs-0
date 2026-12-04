@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?W=C3=B6lfchen?= <w-lfchen@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] obsidian: pin electron to 43
-Date: Fri, 04 Dec 2026 12:31:43 +0000
-Message-ID: <597480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: pin electron to 43
+Date: Fri, 04 Dec 2026 12:31:44 +0000
+Message-ID: <597480.patch.2f3d173e5420@nixpkgs.nixlore.dev>
+In-Reply-To: <597480@nixpkgs.nixlore.dev>
+References: <597480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597480/commits/2f3d173e5420734fb020bad8910a25ae49130d3e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595024.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 666150690a0432eee7d47f7abb1234f658c4af7c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597480
-base-commit: c21435e90a134402356210a9d845264b1fa4fc67
+ pkgs/by-name/ob/obsidian/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+index 6825518e27cc..f48d06fdad22 100644
+--- a/pkgs/by-name/ob/obsidian/package.nix
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -3,7 +3,7 @@
+   fetchurl,
+   lib,
+   makeWrapper,
+-  electron,
++  electron_43, # TODO: remove when electron 43 is eol; check whether nixos/nixpkgs#594743 regresses
+   makeDesktopItem,
+   imagemagick,
+   asar,
+@@ -100,7 +100,7 @@ let
+         --replace-fail "supportFetchAPI: true," "supportFetchAPI: true, corsEnabled: true,"
+       asar pack app-src resources/app.asar
+ 
+-      makeWrapper ${electron}/bin/electron $out/bin/obsidian \
++      makeWrapper ${electron_43}/bin/electron $out/bin/obsidian \
+         --add-flags $out/share/obsidian/app.asar \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-wayland-ime=true --wayland-text-input-version=3}}" \
+         --add-flags ${lib.escapeShellArg commandLineArgs}
