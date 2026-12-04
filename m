@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-xapp: 1.1.3 -> 1.2.3
-Date: Wed, 02 Dec 2026 14:11:28 +0000
-Message-ID: <579870.closed.1796220688@nixpkgs.nixlore.dev>
-In-Reply-To: <579870@nixpkgs.nixlore.dev>
-References: <579870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: drop, rustdesk-flutter: rename to rustdesk, libsciter: drop
+Date: Fri, 04 Dec 2026 19:31:17 +0000
+Message-ID: <579827.c7421999762@nixpkgs.nixlore.dev>
+In-Reply-To: <579827@nixpkgs.nixlore.dev>
+References: <579827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579870
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579827#issuecomment-7421999762
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I do not think this is a PR that should be backported since it is a break.
