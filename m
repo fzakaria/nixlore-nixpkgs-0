@@ -1,15 +1,27 @@
-From: "proski" <proski@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages.nanoemoji: 0.15.9 -> 0.16.0
-Date: Fri, 04 Dec 2026 06:14:06 +0000
-Message-ID: <566004.closed.1796364846@nixpkgs.nixlore.dev>
-In-Reply-To: <566004@nixpkgs.nixlore.dev>
-References: <566004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] titus: init at 1.2.9
+Date: Fri, 04 Dec 2026 08:35:23 +0000
+Message-ID: <565565.c7406140306@nixpkgs.nixlore.dev>
+In-Reply-To: <565565@nixpkgs.nixlore.dev>
+References: <565565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566004
-X-GitHub-Login: proski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565565#issuecomment-7406140306
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565565`
+Commit: `ad78e5dbb452b893ec2c51c4b89e011631f0540a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- titus
