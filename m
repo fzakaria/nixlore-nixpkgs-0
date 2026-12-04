@@ -1,41 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfding: 1.15.0 -> 1.15.1
-Date: Fri, 04 Dec 2026 18:04:06 +0000
-Message-ID: <597446.c7419866667@nixpkgs.nixlore.dev>
-In-Reply-To: <597446@nixpkgs.nixlore.dev>
-References: <597446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stats: 3.0.21 -> 3.1.2, fix missing English localization
+Date: Fri, 04 Dec 2026 18:15:29 +0000
+Message-ID: <597448.r6194320455@nixpkgs.nixlore.dev>
+In-Reply-To: <597448@nixpkgs.nixlore.dev>
+References: <597448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597446#issuecomment-7419866667
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597448#pullrequestreview-6194320455
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+Built and tested this on my M1 mac, everything worked as expected
 
-Command: `nixpkgs-review pr 597446 -p pdfding -p pdfding.passthru.tests.basic -p pdfding.passthru.tests.postgres`
-Commit: [`e97d6cafc5522390b5cf95f8d837a0d4bf27558a`](https://github.com/NixOS/nixpkgs/commit/e97d6cafc5522390b5cf95f8d837a0d4bf27558a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e97d6cafc5522390b5cf95f8d837a0d4bf27558a..pull/597446/head))
-Merge: [`a0e75f539550210d133327f0f20bf59ec216fca5`](https://github.com/NixOS/nixpkgs/commit/a0e75f539550210d133327f0f20bf59ec216fca5)
+One small thing that would be nice to fix while we're here:
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/47391366635/attempts/1
+first run setup shows `welcome_message` instead of the welcome text. I reproduced it with 3.0.21 too, so it isn't a regression from this PR
 
----
-### `x86_64-linux`
+The recursive `.lproj` copy picks up the `en.xcloc` export and overwrites the real English strings
 
-  :white_check_mark: 3 packages built:
+Could we add `-maxdepth 1` to that `find` so it only copies the top-level localization directories?
 
-- pdfding
-- pdfding.passthru.tests.basic
-- pdfding.passthru.tests.postgres
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- pdfding
-- pdfding.passthru.tests.basic
-- pdfding.passthru.tests.postgres
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
