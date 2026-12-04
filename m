@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "asumbek" <asumbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fleeting-plugin-aws: 1.3.2 -> 1.4.0
-Date: Fri, 04 Dec 2026 05:51:51 +0000
-Message-ID: <597357.patch.318c414d6f54@nixpkgs.nixlore.dev>
-In-Reply-To: <597357@nixpkgs.nixlore.dev>
-References: <597357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cosmic-*_1.11.0_=E2=86=92_1.12.0?=
+Date: Fri, 04 Dec 2026 05:57:23 +0000
+Message-ID: <597358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597357/commits/318c414d6f54d9329f47f591daa60124ae66d6ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597358
+X-GitHub-Login: asumbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fleeting-plugin-aws/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fl/fleeting-plugin-aws/package.nix b/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
-index e7b29119b45c..23947999a461 100644
---- a/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
-+++ b/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fleeting-plugin-aws";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org/fleeting/plugins";
-     repo = "aws";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qpWqoycF8VOHpW8Wz+W0fSL4XdDvIiVcu9NNOyuCkrA=";
-+    hash = "sha256-XMkEvVvH9E82lpvAmityNE8kZSjzU9iYcTe28xgT6Ao=";
-   };
- 
--  vendorHash = "sha256-Cr0vOb2Hs+Wvrgsoapns2QtgPu+MdhI8fWC/UPHTHZU=";
-+  vendorHash = "sha256-j2yIcEJ2+0G+W7RELYUYBPz+7pQr6lrOwl0bCRqIhXw=";
- 
-   # Needed for "fleeting-plugin-aws -version" to not show "dev".
-   #
+- Unstable (27.05)
+
+### Package name
+
+cosmic-*
+
+### Upstream version
+
+1.12.0
+
+### Nixpkgs version
+
+1.11.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@alyssais @nyabinary @HeitorAugustoLN @Pandapip1 @a-kenji @drakon64 @thefossguy
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/597358
