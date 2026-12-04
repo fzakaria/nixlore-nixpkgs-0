@@ -1,52 +1,52 @@
-From: "elysia" <3302843873@qq.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: fix darwin CA fallback without a shell environment
-Date: Fri, 04 Dec 2026 07:19:28 +0000
-Message-ID: <597377.patch.8c8f55ffc071@nixpkgs.nixlore.dev>
-In-Reply-To: <597377@nixpkgs.nixlore.dev>
-References: <597377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apptainer: 1.5.5 -> 1.6.0
+Date: Fri, 04 Dec 2026 07:19:30 +0000
+Message-ID: <597378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597377/commits/8c8f55ffc071a0e998c8255c8407b5def731cfe0
-X-GitHub-Login: NikoPit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597378
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
----
- pkgs/by-name/cl/claude-code/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Diff: https://github.com/apptainer/apptainer/compare/v1.5.5...v1.6.0
+Changelog: https://github.com/apptainer/apptainer/blob/v1.6.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index eff29ae15f31..b3b6ccb491c4 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -12,6 +12,7 @@
-   procps,
-   ripgrep,
-   bubblewrap,
-+  cacert,
-   socat,
-   zstd,
-   versionCheckHook,
-@@ -60,11 +61,17 @@ stdenv.mkDerivation (finalAttrs: {
-       --set USE_BUILTIN_RIPGREP 0 \
-       --set-default CLAUDE_CODE_CERT_STORE system \
-       ${
--        # darwin reads from the keychain but not the provided roots from there. default to re-using nix's certs
-+        # Darwin's system store omits built-in roots. Also provide Nix's CA bundle without a shell environment.
-         lib.optionalString stdenv.hostPlatform.isDarwin ''
-           --run ${lib.escapeShellArg ''
--            if [ -z "''${NODE_EXTRA_CA_CERTS:-}" ] && [ -n "''${NIX_SSL_CERT_FILE:-}" ]; then
--              export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
-+            if [ -z "''${NODE_EXTRA_CA_CERTS:-}" ]; then
-+              if [ -n "''${NIX_SSL_CERT_FILE:-}" ]; then
-+                export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
-+              elif [ -r /etc/ssl/certs/ca-certificates.crt ]; then
-+                export NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
-+              else
-+                export NODE_EXTRA_CA_CERTS="${cacert}/etc/ssl/certs/ca-bundle.crt"
-+              fi
-             fi
-           ''} \
-         ''
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597378
+base-commit: f032e769377b7e44c37c5e32d4a2ef84006ce235
