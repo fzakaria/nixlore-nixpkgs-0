@@ -1,52 +1,66 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] _1password-gui: 8.12.46 -> 8.12.48 (darwin only)
-Date: Fri, 04 Dec 2026 18:44:57 +0000
-Message-ID: <597604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] _1password-gui: updateScript.supportedFeatures = [ "commit" ]
+Date: Fri, 04 Dec 2026 18:44:58 +0000
+Message-ID: <597604.patch.ebfaacf68dc7@nixpkgs.nixlore.dev>
+In-Reply-To: <597604@nixpkgs.nixlore.dev>
+References: <597604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597604/commits/ebfaacf68dc78fb0e5b6396e064600b870bee43b
 X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **_1password-gui: updateScript.supportedFeatures = [ "commit" ]**
-- **_1password-gui: 8.12.46 -> 8.12.48 (darwin only)**
+Without the explicit "commit" supported feature declaration
+`maintainers/scripts/update.py` will write its own commit message.
 
-## Things done
+For cases where upstream only updates one OS, `update.sh`'s "($os only)"
+appendage to `newVersion` was ignored.
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+This was missed since the beginning, neither I nor my reviewers caught
+it.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+But to our _defense_ this wasn't a particularly easy to find feature.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+```
+% git worktree add .backyonder 049594d9c417
+Preparing worktree (detached HEAD 049594d9c417)
+Updating files: 100% (48849/48849), done.
+HEAD is now at 049594d9c417 _1password-gui: update.sh improvements
+% rg -Flt nix 'supportedFeatures = [ "commit" ]' .backyonder | wc -l
+12
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597604
-base-commit: 44e064c2e9b25ccc28cfcc7d059e12d6447719a2
+ pkgs/by-name/_1/_1password-gui/darwin.nix | 5 ++++-
+ pkgs/by-name/_1/_1password-gui/linux.nix  | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/_1/_1password-gui/darwin.nix b/pkgs/by-name/_1/_1password-gui/darwin.nix
+index 7c2f24f98be4..f9d1fe913cd9 100644
+--- a/pkgs/by-name/_1/_1password-gui/darwin.nix
++++ b/pkgs/by-name/_1/_1password-gui/darwin.nix
+@@ -31,5 +31,8 @@ stdenv.mkDerivation {
+   # 1Password is notarized.
+   dontFixup = true;
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru.updateScript = {
++    command = [ ./update.sh ];
++    supportedFeatures = [ "commit" ];
++  };
+ }
+diff --git a/pkgs/by-name/_1/_1password-gui/linux.nix b/pkgs/by-name/_1/_1password-gui/linux.nix
+index fabc9108ca5b..732c2b8f07a4 100644
+--- a/pkgs/by-name/_1/_1password-gui/linux.nix
++++ b/pkgs/by-name/_1/_1password-gui/linux.nix
+@@ -157,5 +157,8 @@ stdenv.mkDerivation {
+       --add-flags "\''${NIXOS_OZONE_WL:+--ozone-platform-hint=auto}"
+   '';
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru.updateScript = {
++    command = [ ./update.sh ];
++    supportedFeatures = [ "commit" ];
++  };
+ }
