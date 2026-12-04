@@ -1,49 +1,53 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrdp: 0.10.6.1 -> 0.10.7
-Date: Fri, 04 Dec 2026 15:24:38 +0000
-Message-ID: <597542.patch.6be43a9981c9@nixpkgs.nixlore.dev>
-In-Reply-To: <597542@nixpkgs.nixlore.dev>
-References: <597542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.sonos-card: 10.11.2 -> 10.12.0
+Date: Fri, 04 Dec 2026 15:25:05 +0000
+Message-ID: <597543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597542/commits/6be43a9981c977aaadc167e83510a52c5ee988c4
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597543
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.7
----
- pkgs/by-name/xr/xrdp/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Diff: https://github.com/punxaphil/custom-sonos-card/compare/v10.11.2...v10.12.0
 
-diff --git a/pkgs/by-name/xr/xrdp/package.nix b/pkgs/by-name/xr/xrdp/package.nix
-index 52a826b1dd8e..d4359b519521 100644
---- a/pkgs/by-name/xr/xrdp/package.nix
-+++ b/pkgs/by-name/xr/xrdp/package.nix
-@@ -78,7 +78,7 @@ let
- 
-   xrdp = stdenv.mkDerivation rec {
-     pname = "xrdp";
--    version = "0.10.6.1";
-+    version = "0.10.7";
- 
-     src = applyPatches {
-       inherit version;
-@@ -89,7 +89,7 @@ let
-         repo = "xrdp";
-         rev = "v${version}";
-         fetchSubmodules = true;
--        hash = "sha256-yvPgIgM2NxAp9unlm+XVMGqpbHKsTKn33k6RvscdymU=";
-+        hash = "sha256-VL+Ds/wnBRtN/EoQ7mvFc6sAM1qEuRPVIQHWTNCeXA4=";
-       };
-     };
- 
-@@ -156,7 +156,6 @@ let
-       cp $src/keygen/openssl.conf $out/share/xrdp/openssl.conf
- 
-       substituteInPlace $out/etc/xrdp/sesman.ini --replace-fail /etc/xrdp/pulse $out/etc/xrdp/pulse
--      substituteInPlace $out/etc/xrdp/sesman.ini --replace-fail '#SessionSockdirGroup=xrdp' 'SessionSockdirGroup=xrdp'
- 
-       # remove all session types except Xorg (they are not supported by this setup)
-       perl -i -ne 'print unless /\[(X11rdp|Xvnc|console|vnc-any|sesman-any|rdp-any|neutrinordp-any)\]/ .. /^$/' $out/etc/xrdp/xrdp.ini
+Changelog: https://github.com/punxaphil/custom-sonos-card/releases/tag/v10.12.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597543
+base-commit: 1bd4520c8a42396003de0464d5105e0f1cae7f35
