@@ -1,20 +1,27 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel/common-config: fix build on i686
-Date: Fri, 04 Dec 2026 12:23:40 +0000
-Message-ID: <597165.c7411380756@nixpkgs.nixlore.dev>
-In-Reply-To: <597165@nixpkgs.nixlore.dev>
-References: <597165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update ghc914 attribute to ghc-9.14.2
+Date: Fri, 04 Dec 2026 12:33:47 +0000
+Message-ID: <597156.rc4799846460@nixpkgs.nixlore.dev>
+In-Reply-To: <597156.rc4799163092@nixpkgs.nixlore.dev>
+References: <597156@nixpkgs.nixlore.dev> <597156.rc4799163092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597165#issuecomment-7411380756
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597156#discussion_r4799846460
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Outdated* Update: this change makes it go past the config and kernel compilation stages, but after that I get:
-```
-root module: hv_storvsc
-modprobe: FATAL: Module hv_storvsc not found in directory /nix/store/p7g241m1sz87nxamgcwxhxdmr86v3w4l-linux-7.3.7-modules/lib/modules/7.3.7
-```
-While trying to build an installer image for i686
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+> @@ -84,17 +84,30 @@ with haskellLib;
+> [...]
+> +      ]
+> +      (
+> +        appendPatches [
+> +          # Adapt to the ActivationAnn/Activation changes in GHC 9.14.2
+> +          # https://github.com/alanz/ghc-exactprint/pull/146
+> +          (pkgs.fetchpatch {
+> +            name = "ghc-exactprint-ghc-9.14.2.patch";
+> +            url = "https://github.com/alanz/ghc-exactprint/commit/b952abe53adb0d0fbf1333cb6f9dc3a2abe67a6c.patch";
+
+I see that `ghc-exactprint-1.14.4.0` is already on Hackage, I'll try a package set update so that we can drop the patch entirely.
