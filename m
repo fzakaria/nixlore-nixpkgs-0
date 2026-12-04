@@ -1,15 +1,42 @@
-From: "nightconcept" <nightconcept@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 2.2.3 -> 2.2.4
-Date: Fri, 04 Dec 2026 18:24:46 +0000
-Message-ID: <597454.c7420373428@nixpkgs.nixlore.dev>
-In-Reply-To: <597454@nixpkgs.nixlore.dev>
-References: <597454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: 1.15.0 -> 1.15.1
+Date: Fri, 04 Dec 2026 18:28:34 +0000
+Message-ID: <597446.c7420464561@nixpkgs.nixlore.dev>
+In-Reply-To: <597446@nixpkgs.nixlore.dev>
+References: <597446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597454#issuecomment-7420373428
-X-GitHub-Login: nightconcept
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597446#issuecomment-7420464561
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+
+Command: `nixpkgs-review pr 597446 -a pdfding.passthru.tests.e2e`
+Commit: [`e97d6cafc5522390b5cf95f8d837a0d4bf27558a`](https://github.com/NixOS/nixpkgs/commit/e97d6cafc5522390b5cf95f8d837a0d4bf27558a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e97d6cafc5522390b5cf95f8d837a0d4bf27558a..pull/597446/head))
+Merge: [`a0e75f539550210d133327f0f20bf59ec216fca5`](https://github.com/NixOS/nixpkgs/commit/a0e75f539550210d133327f0f20bf59ec216fca5)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/47391326511/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pdfding
+- pdfding.passthru.tests.e2e
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pdfding.passthru.tests.e2e
+
+  :white_check_mark: 1 package built:
+
+- pdfding
