@@ -1,36 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torchrl: disable flaky tests
-Date: Fri, 04 Dec 2026 07:17:50 +0000
-Message-ID: <597376.patch.8c5c7da8247e@nixpkgs.nixlore.dev>
-In-Reply-To: <597376@nixpkgs.nixlore.dev>
-References: <597376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.334 -> 2.1.336
+Date: Fri, 04 Dec 2026 07:18:46 +0000
+Message-ID: <597371.c7404525841@nixpkgs.nixlore.dev>
+In-Reply-To: <597371@nixpkgs.nixlore.dev>
+References: <597371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597376/commits/8c5c7da8247e957df1a3f13cadd90cb461fa9098
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597371#issuecomment-7404525841
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/development/python-modules/torchrl/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index db51936c9184..e8e0b1d594f8 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -355,6 +355,12 @@ buildPythonPackage (finalAttrs: {
-     # (in other words, a sandbox issue)
-     "test/services/test_python_executor_service.py::TestPythonExecutorService::test_service_execution"
- 
-+    # Flaky: ray.exceptions.OutOfMemoryError: worker(s) were killed due to the node running low
-+    # on memory (depends on the load of the build machine)
-+    "test/services/test_python_executor_service.py::TestPythonExecutorService::test_multiple_executions"
-+    "test/test_inference_server.py::TestRayTransport"
-+    "test/test_loggers.py::TestRayLogger::test_csv_logger_returns_ray_logger"
-+
-     # Very slow, timing out under load
-     "test/test_distributed.py::TestSyncCollector"
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597371`
+Commit: [`90bd7e03fd9a83e1aed96a799bca2de3d9576468`](https://github.com/NixOS/nixpkgs/commit/90bd7e03fd9a83e1aed96a799bca2de3d9576468) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90bd7e03fd9a83e1aed96a799bca2de3d9576468..pull/597371/head))
+Merge: [`dce7978d98422a4cbab9dbc2143fe5345c0b0110`](https://github.com/NixOS/nixpkgs/commit/dce7978d98422a4cbab9dbc2143fe5345c0b0110)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/47287304301/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-agent-acp
+- claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
