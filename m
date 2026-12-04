@@ -1,44 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bign-handheld-thumbnailer: 1.2.1 -> 2.0.0
-Date: Fri, 04 Dec 2026 05:09:43 +0000
-Message-ID: <597340.patch.54f60de112e4@nixpkgs.nixlore.dev>
-In-Reply-To: <597340@nixpkgs.nixlore.dev>
-References: <597340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argagg: fix build on aarch64-darwin, enable tests, adopt
+Date: Fri, 04 Dec 2026 05:10:02 +0000
+Message-ID: <597337.c7402079941@nixpkgs.nixlore.dev>
+In-Reply-To: <597337@nixpkgs.nixlore.dev>
+References: <597337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597340/commits/54f60de112e4c7189dc5fc38dad8cb5053e5287b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597337#issuecomment-7402079941
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-index 7a556a3a73f8..c4052f09813c 100644
---- a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-+++ b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-@@ -16,18 +16,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bign-handheld-thumbnailer";
--  version = "1.2.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "MateusRodCosta";
-     repo = "bign-handheld-thumbnailer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RlqwAd1L5r3IQEQe1jY4oFKy615w5N1nB74V6DFTbxw=";
-+    hash = "sha256-dt4DBGpwGcpfOl6X1BrUhe+mQ/XKICNoIXuvlM9yWuc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-VPsmZeZfWOTt2O2E0h7UA4rVRCt4nCD8+7N0G2UrxgI=";
-+    hash = "sha256-w4JUXxSb6EGEUy/N7r6ae4l7uYEnKfJnNQFXQcIJUe4=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 597337`
+Commit: [`e6af75337c797396f74d2693559776faa2152c8e`](https://github.com/NixOS/nixpkgs/commit/e6af75337c797396f74d2693559776faa2152c8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6af75337c797396f74d2693559776faa2152c8e..pull/597337/head))
+Merge: [`bb9c4cd6ce757c3abe41532f178b55ed05361f3e`](https://github.com/NixOS/nixpkgs/commit/bb9c4cd6ce757c3abe41532f178b55ed05361f3e)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/47270935385/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- argagg
+- appimageupdate-qt
+- appimageupdate
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- argagg
+- appimageupdate
+- appimageupdate-qt
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- argagg
