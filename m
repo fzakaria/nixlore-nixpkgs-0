@@ -1,41 +1,32 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "Valentin Gagarin" <valentin@gagarin.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/42] macaulay2: libz -> zlib
+Subject: [PATCH 1/1] brscan4: pass SANE backend names through
 Date: Fri, 04 Dec 2026 01:08:34 +0000
-Message-ID: <597288.patch.559fe097e125@nixpkgs.nixlore.dev>
-In-Reply-To: <597288@nixpkgs.nixlore.dev>
-References: <597288@nixpkgs.nixlore.dev>
+Message-ID: <597289.patch.6bfe1af75717@nixpkgs.nixlore.dev>
+In-Reply-To: <597289@nixpkgs.nixlore.dev>
+References: <597289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597288/commits/559fe097e1253f116929145d480359aff09ba3ae
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597289/commits/6bfe1af757173b8bc099c01089832009cfde836e
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a9efbe35ef06388ccf3f58e17bba2cbb2c81a16)
+Otherwise NixOS configurations enabling `hardware.sane.brscan4` fail to evaluate.
 ---
- pkgs/by-name/ma/macaulay2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/br/brscan4/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
-index 99e78c3ac8b7..552754300f28 100644
---- a/pkgs/by-name/ma/macaulay2/package.nix
-+++ b/pkgs/by-name/ma/macaulay2/package.nix
-@@ -31,7 +31,7 @@
-   jansson,
-   libffi,
-   libxml2,
--  libz,
-+  zlib,
-   lrs,
-   mathic,
-   mathicgb,
-@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-     jansson
-     libffi
-     libxml2
--    libz
-+    zlib
-     mathic
-     mathicgb
-     memtailor
+diff --git a/pkgs/by-name/br/brscan4/package.nix b/pkgs/by-name/br/brscan4/package.nix
+index 009232d7b969..15f8fc2bca39 100644
+--- a/pkgs/by-name/br/brscan4/package.nix
++++ b/pkgs/by-name/br/brscan4/package.nix
+@@ -96,6 +96,8 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.saneBackendNames = [ "brother4" ];
++
+   dontStrip = true;
+   dontPatchELF = true;
+ 
