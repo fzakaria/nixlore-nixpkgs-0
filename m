@@ -1,18 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "smolsheep" <smolsheep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libgphoto2, mtools, passt, sane-backends: enable strictDeps
-Date: Fri, 04 Dec 2026 09:09:45 +0000
-Message-ID: <597400.c7406929950@nixpkgs.nixlore.dev>
-In-Reply-To: <597400@nixpkgs.nixlore.dev>
-References: <597400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hugin: 2025.0.1 -> 2026.0.0
+Date: Fri, 04 Dec 2026 09:11:14 +0000
+Message-ID: <597383.closed.1796375474@nixpkgs.nixlore.dev>
+In-Reply-To: <597383@nixpkgs.nixlore.dev>
+References: <597383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597400#issuecomment-7406929950
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597383
+X-GitHub-Login: smolsheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pr title would be more compact and readable if it was:
-`libgphoto2, mtools, passt, sane-backends: enable strictDeps`
-
-also why is the ai policy checkbox not ticked?
+Closed without merging.
