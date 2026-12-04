@@ -1,17 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx*: do not force strictDeps/structuredAttrs to be false
-Date: Fri, 04 Dec 2026 17:59:45 +0000
-Message-ID: <597569.r6194068897@nixpkgs.nixlore.dev>
-In-Reply-To: <597569@nixpkgs.nixlore.dev>
-References: <597569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 7.3.6 -> 7.3.7
+Date: Fri, 04 Dec 2026 17:59:54 +0000
+Message-ID: <597574.c7419764517@nixpkgs.nixlore.dev>
+In-Reply-To: <597574@nixpkgs.nixlore.dev>
+References: <597574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597569#pullrequestreview-6194068897
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597574#issuecomment-7419764517
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597574 --package linux_zen`
+Commit: `7221b34d13508f542f2cf9a3d004ebfb6824192d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- linux_zen
