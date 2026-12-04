@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: build against llvm_22
-Date: Fri, 04 Dec 2026 23:47:20 +0000
-Message-ID: <596944.c7427482670@nixpkgs.nixlore.dev>
-In-Reply-To: <596944@nixpkgs.nixlore.dev>
-References: <596944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upx: add ameer to maintainers
+Date: Fri, 04 Dec 2026 23:53:39 +0000
+Message-ID: <596846.merged.1796428419@nixpkgs.nixlore.dev>
+In-Reply-To: <596846@nixpkgs.nixlore.dev>
+References: <596846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596944#issuecomment-7427482670
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596846
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597722
+Merged into master as 6fea6887096f9dd88e8876944eddcca3cdd7f55c.
