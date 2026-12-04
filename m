@@ -1,12 +1,12 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.eigenpy: 3.13.0 -> 3.14.0
-Date: Fri, 04 Dec 2026 16:37:24 +0000
-Message-ID: <597560.patch.3135ffcf9282@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.eigenpy: add accelerate & suitesparse support, fix testing
+Date: Fri, 04 Dec 2026 16:37:25 +0000
+Message-ID: <597560.patch.78a9cab6ee25@nixpkgs.nixlore.dev>
 In-Reply-To: <597560@nixpkgs.nixlore.dev>
 References: <597560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597560/commits/3135ffcf928204a659ace881b0fb4e55c66c8aa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597560/commits/78a9cab6ee25ac5e31c4c2746f6b3b7c3a847bb1
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,83 @@ Diff: https://github.com/stack-of-tasks/eigenpy/compare/v3.13.0...v3.14.0
 
 Changelog: https://github.com/stack-of-tasks/eigenpy/releases/tag/v3.14.0
 ---
- pkgs/development/python-modules/eigenpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/eigenpy/default.nix        | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index 181d89e03864..a020a0048afc 100644
+index a020a0048afc..827613d23f6c 100644
 --- a/pkgs/development/python-modules/eigenpy/default.nix
 +++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -19,14 +19,14 @@
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fontconfig,
++  stdenv,
  
+   # nativeBuildInputs
+   scipy,
+@@ -11,12 +12,15 @@
+   # buildInputs
+   boost,
+   jrl-cmakemodules,
++  suitesparse,
+ 
+   # propagatedBuildInputs
+   eigen,
+   numpy,
+-}:
+ 
++  # options
++  withCholmod ? false,
++}:
  buildPythonPackage (finalAttrs: {
    pname = "eigenpy";
--  version = "3.13.0";
-+  version = "3.14.0";
-   pyproject = false; # Built with cmake
+   version = "3.14.0";
+@@ -36,34 +40,36 @@ buildPythonPackage (finalAttrs: {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "stack-of-tasks";
-     repo = "eigenpy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-05G0U1RjVwggfnABxZH+9kxDIo7M9rgxHCcTvNgTZCQ=";
-+    hash = "sha256-fYQVXCn2hElsZFQXEm313IdK/CZ+ZCmuK+Gj5uHb1c8=";
-   };
+   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
+-    "-DINSTALL_DOCUMENTATION=ON"
+-    "-DBUILD_TESTING=ON"
+-    "-DBUILD_TESTING_SCIPY=ON"
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doInstallCheck)
++    (lib.cmakeBool "BUILD_TESTING_SCIPY" finalAttrs.finalPackage.doInstallCheck)
++    (lib.cmakeBool "BUILD_WITH_CHOLMOD_SUPPORT" withCholmod)
++    (lib.cmakeBool "BUILD_WITH_ACCELERATE_SUPPORT" stdenv.hostPlatform.isDarwin)
+   ];
  
-   outputs = [
+   # Fontconfig error: Cannot load default config file: No such file: (null)
+   env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
+ 
+-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs ++ [
+-    scipy
+-  ];
++  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
+ 
+   buildInputs = [
+     boost
+     jrl-cmakemodules
+-  ];
++  ]
++  ++ lib.optional withCholmod suitesparse;
+ 
+   propagatedBuildInputs = [
+     eigen
+     numpy
+   ];
+ 
+-  preInstallCheck = ''
+-    make test
+-  '';
+-
+   pythonImportsCheck = [ "eigenpy" ];
+ 
++  checkInputs = [
++    scipy
++  ];
++
++  passthru = { inherit withCholmod; };
++
+   meta = {
+     description = "Bindings between Numpy and Eigen using Boost.Python";
+     homepage = "https://github.com/stack-of-tasks/eigenpy";
