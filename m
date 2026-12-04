@@ -1,50 +1,32 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] snd: 26.6 -> 26.8, cleanup
-Date: Fri, 04 Dec 2026 20:27:10 +0000
-Message-ID: <597635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] snd: enable strictDeps, structuredAttrs
+Date: Fri, 04 Dec 2026 20:27:11 +0000
+Message-ID: <597635.patch.7c872fcf24f0@nixpkgs.nixlore.dev>
+In-Reply-To: <597635@nixpkgs.nixlore.dev>
+References: <597635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597635/commits/7c872fcf24f0a06464c7575b8b0a27efb48db17e
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a simple update with some cleanup, as well as a patch that works towards #596730.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597635
-base-commit: 50be226dee2f931a0f538cc7f5a59ecd4df3c5b8
+ pkgs/by-name/sn/snd/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/sn/snd/package.nix b/pkgs/by-name/sn/snd/package.nix
+index 7c570e94b9da..053c3e55a2e6 100644
+--- a/pkgs/by-name/sn/snd/package.nix
++++ b/pkgs/by-name/sn/snd/package.nix
+@@ -17,6 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "snd";
+   version = "26.6";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchurl {
+     url = "mirror://sourceforge/snd/snd-${finalAttrs.version}.tar.gz";
+     hash = "sha256-KTc3QGcrWWNlKmy4HSfiWq6wiu082xpyABITPeu3iEc=";
