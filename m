@@ -1,84 +1,55 @@
-From: "ximimoments" <katifetchs@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katifetch: init at 13.1
-Date: Fri, 04 Dec 2026 17:29:40 +0000
-Message-ID: <597580.patch.fd99fa7d7be2@nixpkgs.nixlore.dev>
-In-Reply-To: <597580@nixpkgs.nixlore.dev>
-References: <597580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove leleuvilela
+Date: Fri, 04 Dec 2026 17:30:19 +0000
+Message-ID: <597581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597580/commits/fd99fa7d7be200822e1c86103ed8b46ed89200d1
-X-GitHub-Login: ximimoments
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597581
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katifetch/package.nix | 59 +++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/ka/katifetch/package.nix
+Not an org member, and apparently inactive.
 
-diff --git a/pkgs/by-name/ka/katifetch/package.nix b/pkgs/by-name/ka/katifetch/package.nix
-new file mode 100644
-index 000000000000..40f4d7e5da16
---- /dev/null
-+++ b/pkgs/by-name/ka/katifetch/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  bash,
-+  coreutils,
-+  makeWrapper,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "katifetch";
-+  version = "13.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ximimoments";
-+    repo = "katifetch";
-+    rev = version;
-+    hash = "sha256-/k+bF76sr/OSGlr0m/li4VinQNU4mZsmEv8AhMTNivg=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [
-+    bash
-+    coreutils
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/katifetch $out/bin
-+
-+    cp katifetch.sh $out/share/katifetch/
-+    cp -r themes assets $out/share/katifetch/
-+    chmod +x $out/share/katifetch/katifetch.sh
-+    chmod +x $out/share/katifetch/assets/kaka.sh
-+
-+    makeWrapper $out/share/katifetch/katifetch.sh $out/bin/katifetch \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          bash
-+          coreutils
-+        ]
-+      }
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Customizable system information tool inspired by Neofetch";
-+    homepage = "https://github.com/ximimoments/katifetch";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    mainProgram = "katifetch";
-+  };
-+}
+Did not respond to https://github.com/NixOS/nixpkgs/pull/593298#issuecomment-7203705867 within one week. Because there has already been a one-week waiting period, I think we don't need to wait another week per [`maintainers/README.md`](https://github.com/NixOS/nixpkgs/blob/60b0e9b47256a75be59276a980d97f222abafe73/maintainers/README.md#losing-maintainer-status).
+
+@leleuvilela: you are welcome to re-join at any time.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597581
+base-commit: 60b0e9b47256a75be59276a980d97f222abafe73
