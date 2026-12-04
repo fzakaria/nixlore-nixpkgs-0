@@ -1,24 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] tantivy-go: strip llvm sections to satisfy newer go linker
-Date: Fri, 04 Dec 2026 22:34:59 +0000
-Message-ID: <597703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tantivy-go: strip llvm sections to satisfy newer go linker
+Date: Fri, 04 Dec 2026 22:35:00 +0000
+Message-ID: <597703.patch.6739c594e88d@nixpkgs.nixlore.dev>
+In-Reply-To: <597703@nixpkgs.nixlore.dev>
+References: <597703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597703/commits/6739c594e88d1442cbf04428588f787cbddff2e9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594545.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Related: https://github.com/golang/go/issues/82572
+(cherry picked from commit 6488fda546a99bce00ac02aed9ee91c3e4bb9f75)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597703
-base-commit: 62404fa8e88474b14b1b0781dbd2b1523fa05f3c
+ pkgs/by-name/ta/tantivy-go/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ta/tantivy-go/package.nix b/pkgs/by-name/ta/tantivy-go/package.nix
+index 0f98b279bac5..d3111db09393 100644
+--- a/pkgs/by-name/ta/tantivy-go/package.nix
++++ b/pkgs/by-name/ta/tantivy-go/package.nix
+@@ -4,6 +4,7 @@
+   pkg-config,
+   rustPlatform,
+   zstd,
++  llvmPackages,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -19,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/rust";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    llvmPackages.llvm
++  ];
+ 
+   buildInputs = [ zstd ];
+ 
+@@ -37,6 +41,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     chmod +w ../bindings.h
+   '';
+ 
++  # Removes LLVM sections rejected by go linker in dependent packages (anytype-heart)
++  # github.com/anyproto/anytype-heart/pkg/lib/localstore/ftsearch: disallowed LTO section ".llvmbc" in #cgo LDFLAGS: /build/source/deps/libs/linux-arm64-musl/libtantivy_go.a
++  postInstall = ''
++    llvm-objcopy --remove-section=.llvmbc --remove-section=.llvmcmd $out/lib/libtantivy_go.a
++  '';
++
+   meta = {
+     description = "Tantivy go bindings";
+     homepage = "https://github.com/anyproto/tantivy-go";
