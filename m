@@ -1,59 +1,44 @@
-From: "Noi0103" <Noi0103@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport staging-26.05] python3Packages.django: 5.2.19 -> 5.2.20, python313Packages.backports-zstd: 1.3.0 -> 1.8.0
-Date: Fri, 04 Dec 2026 12:34:49 +0000
-Message-ID: <597482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python3Packages.backports-zstd: 1.3.0 -> 1.4.0
+Date: Fri, 04 Dec 2026 12:34:50 +0000
+Message-ID: <597482.patch.9c6df5eb04ae@nixpkgs.nixlore.dev>
+In-Reply-To: <597482@nixpkgs.nixlore.dev>
+References: <597482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597482/commits/9c6df5eb04ae8013cccedadac8c2536d29065bea
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-automatic backport failed for #596675
+Diff: https://github.com/rogdham/backports.zstd/compare/v1.3.0...v1.4.0
 
-Changelogs `python313Packages.backports-zstd` including those for earlier versions: https://github.com/rogdham/backports.zstd/blob/v1.8.0/CHANGELOG.md.
-
-maybe noteworthy
-``` 
-- Remove support for CPython 3.9
-- Stop building wheels for CPython 3.13 free-threading
-```Nothing else in there looks like a breaking change to me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/rogdham/backports.zstd/blob/v1.4.0/CHANGELOG.md
+(cherry picked from commit d7aa737a85346c2dc8c1bc80501949dc2174dcc2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597482
-base-commit: 96d509e3030aeb82136da4fe49b6b818c4acd095
+ pkgs/development/python-modules/backports-zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/backports-zstd/default.nix b/pkgs/development/python-modules/backports-zstd/default.nix
+index e8567cb41465..13c28638361f 100644
+--- a/pkgs/development/python-modules/backports-zstd/default.nix
++++ b/pkgs/development/python-modules/backports-zstd/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "backports-zstd";
+-  version = "1.3.0";
++  version = "1.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm -r "$out/src/c/zstd"
+     '';
+-    hash = "sha256-AF2Id4U2++RMCFICxz0E3DrgEVgGNsph4sIZ9YC87fE=";
++    hash = "sha256-dOzaenKu3sf1qaTWZfJ6W1l3KV4BYklUardpiPnSQWU=";
+   };
+ 
+   postPatch = ''
