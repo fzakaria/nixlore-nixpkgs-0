@@ -1,30 +1,87 @@
 From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dos2unix: set meta.mainProgram
-Date: Fri, 04 Dec 2026 16:40:01 +0000
-Message-ID: <597561.patch.6b8892270f42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] treewide: use lib.getExe for dos2unix
+Date: Fri, 04 Dec 2026 16:40:02 +0000
+Message-ID: <597561.patch.5fa60ed9cc53@nixpkgs.nixlore.dev>
 In-Reply-To: <597561@nixpkgs.nixlore.dev>
 References: <597561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597561/commits/6b8892270f42f564ec4cdf4d80679d06739e28d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597561/commits/5fa60ed9cc539ff383d4e9ea65cdc8ea6609c0ac
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dos2unix/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/video/kodi/addons/steam-launcher/default.nix | 2 +-
+ pkgs/by-name/ep/epson-escpr/package.nix                        | 2 +-
+ pkgs/by-name/le/lerc/package.nix                               | 2 +-
+ pkgs/by-name/zx/zxtune/package.nix                             | 2 +-
+ pkgs/development/python-modules/mip/default.nix                | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/do/dos2unix/package.nix b/pkgs/by-name/do/dos2unix/package.nix
-index fa38f8084182..7fba2f055827 100644
---- a/pkgs/by-name/do/dos2unix/package.nix
-+++ b/pkgs/by-name/do/dos2unix/package.nix
-@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://waterlander.net/dos2unix/";
-     changelog = "https://sourceforge.net/p/dos2unix/dos2unix/ci/dos2unix-${finalAttrs.version}/tree/dos2unix/NEWS.txt?format=raw";
-     license = lib.licenses.bsd2;
-+    mainProgram = "dos2unix";
-     maintainers = with lib.maintainers; [ highghlow ];
-     platforms = lib.platforms.all;
-   };
+diff --git a/pkgs/applications/video/kodi/addons/steam-launcher/default.nix b/pkgs/applications/video/kodi/addons/steam-launcher/default.nix
+index dfdc81c627e5..f11decc0bae6 100644
+--- a/pkgs/applications/video/kodi/addons/steam-launcher/default.nix
++++ b/pkgs/applications/video/kodi/addons/steam-launcher/default.nix
+@@ -31,7 +31,7 @@ buildKodiAddon {
+       --replace "\"which\"" "\"${which}/bin/which\"" \
+       --replace "\"xdotool\"" "\"${xdotool}/bin/xdotool\"" \
+       --replace "\"wmctrl\"" "\"${wmctrl}/bin/wmctrl\""
+-    ${dos2unix}/bin/dos2unix $out/share/kodi/addons/script.steam.launcher/resources/scripts/steam-launcher.sh
++    ${lib.getExe dos2unix} $out/share/kodi/addons/script.steam.launcher/resources/scripts/steam-launcher.sh
+   '';
+ 
+   meta = {
+diff --git a/pkgs/by-name/ep/epson-escpr/package.nix b/pkgs/by-name/ep/epson-escpr/package.nix
+index a4b0696ee40a..904755525c1e 100644
+--- a/pkgs/by-name/ep/epson-escpr/package.nix
++++ b/pkgs/by-name/ep/epson-escpr/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation {
+   # the patches above are expecting unix line endings, but one of the files
+   # being patched has dos line endings in the source tarball
+   prePatch = ''
+-    ${dos2unix}/bin/dos2unix lib/epson-escpr-api.h
++    ${lib.getExe dos2unix} lib/epson-escpr-api.h
+   '';
+ 
+   patches = [
+diff --git a/pkgs/by-name/le/lerc/package.nix b/pkgs/by-name/le/lerc/package.nix
+index 2faf809da3f8..efc8ea40e8e5 100644
+--- a/pkgs/by-name/le/lerc/package.nix
++++ b/pkgs/by-name/le/lerc/package.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Required to get the freebsd-ports patch to apply.
+   # There seem to be inconsistent line endings in this project - just converting the patch doesn't work
+   prePatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
+-    ${buildPackages.dos2unix}/bin/dos2unix src/LercLib/fpl_EsriHuffman.cpp src/LercLib/fpl_Lerc2Ext.cpp
++    ${lib.getExe buildPackages.dos2unix} src/LercLib/fpl_EsriHuffman.cpp src/LercLib/fpl_Lerc2Ext.cpp
+   '';
+ 
+   patches = lib.optionals stdenv.hostPlatform.isFreeBSD [
+diff --git a/pkgs/by-name/zx/zxtune/package.nix b/pkgs/by-name/zx/zxtune/package.nix
+index a7a13cd6953b..1ba61105ab5e 100644
+--- a/pkgs/by-name/zx/zxtune/package.nix
++++ b/pkgs/by-name/zx/zxtune/package.nix
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+ 
+   prePatch = ''
+     # update-vgm.patch : Hunk #1 FAILED at 18 (different line endings)
+-    find 3rdparty/vgm/ -type f -exec ${dos2unix}/bin/dos2unix {} \;
++    find 3rdparty/vgm/ -type f -exec ${lib.getExe dos2unix} {} \;
+   '';
+   patches = [
+     # fix https://hydra.nixos.org/build/317966891
+diff --git a/pkgs/development/python-modules/mip/default.nix b/pkgs/development/python-modules/mip/default.nix
+index 740bcb34f29d..9b15de0f38b7 100644
+--- a/pkgs/development/python-modules/mip/default.nix
++++ b/pkgs/development/python-modules/mip/default.nix
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+   # Source files have CRLF terminators, which make patch error out when supplied
+   # with diffs made on *nix machines
+   prePatch = ''
+-    find . -type f -exec ${dos2unix}/bin/dos2unix {} \;
++    find . -type f -exec ${lib.getExe dos2unix} {} \;
+   '';
+ 
+   patches = [
