@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-js: 3.21.4 -> 4.0.3
-Date: Thu, 26 Nov 2026 19:33:45 +0000
-Message-ID: <584956.merged.1795721625@nixpkgs.nixlore.dev>
-In-Reply-To: <584956@nixpkgs.nixlore.dev>
-References: <584956@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gtk: icon cache disabled on Wayland
+Date: Fri, 04 Dec 2026 20:30:30 +0000
+Message-ID: <584974.c7423400514@nixpkgs.nixlore.dev>
+In-Reply-To: <584974@nixpkgs.nixlore.dev>
+References: <584974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584956
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584974#issuecomment-7423400514
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f1991556371c8dad10610db57183948fa368f44.
+Well, I guess we need some other option that would be indicative of having a graphical env installed. Maybe we could use xdg.icons.enable?
