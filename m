@@ -1,171 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.31.0 -> 0.31.3
-Date: Fri, 04 Dec 2026 08:41:50 +0000
-Message-ID: <597380.c7406275016@nixpkgs.nixlore.dev>
-In-Reply-To: <597380@nixpkgs.nixlore.dev>
-References: <597380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openshadinglanguage: enable strictDeps and structuredAttrs
+Date: Fri, 04 Dec 2026 08:43:33 +0000
+Message-ID: <597419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597380#issuecomment-7406275016
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597419
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 597380`
-Commit: `be92a19d36ad4690912341ea810ebc3dc37a6b2e`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
----
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ✅ 47 packages built:
-
-- libretranslate
-- owocr
-- python313Packages.argos-translate-files
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-loggers
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-transformers
-- python313Packages.textacy
-- python313Packages.textnets
-- python313Packages.argostranslate
-- python313Packages.translatehtml
-- python313Packages.wandb
-- python313Packages.torchtitan
-- python313Packages.cltk
-- python313Packages.langchain-fireworks
-- python314Packages.fireworks-ai
-- python314Packages.k-diffusion
-- python313Packages.libretranslate
-- python313Packages.defeatbeta-api
-- python314Packages.kokoro
-- python314Packages.pysbd
-- python314Packages.langchain-fireworks
-- python314Packages.spacy
-- python314Packages.spacy-curated-transformers
-- python314Packages.spacy-loggers
-- python314Packages.spacy-lookups-data
-- python314Packages.spacy-transformers
-- python314Packages.argos-translate-files
-- python314Packages.textnets
-- python314Packages.textacy
-- python314Packages.argostranslate
-- python314Packages.wandb
-- python314Packages.translatehtml
-- python313Packages.fastai
-- python314Packages.skrl
-- python314Packages.torchtitan
-- python314Packages.defeatbeta-api
-- python313Packages.fireworks-ai
-- python313Packages.k-diffusion
-- python314Packages.libretranslate
-- alpaca
-- python313Packages.kokoro
-- python313Packages.pysbd
-- python313Packages.skrl
-- python314Packages.cltk
-- python314Packages.fastai
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  ✅ 45 packages built:
-
-- python313Packages.spacy-loggers
-- python313Packages.k-diffusion
-- libretranslate
-- python313Packages.fireworks-ai
-- python313Packages.spacy
-- owocr
-- python313Packages.spacy-curated-transformers
-- python313Packages.defeatbeta-api
-- python313Packages.spacy-lookups-data
-- python313Packages.fastai
-- python313Packages.spacy-transformers
-- python313Packages.langchain-fireworks
-- python313Packages.pysbd
-- python313Packages.cltk
-- python313Packages.argostranslate
-- python313Packages.skrl
-- python313Packages.argos-translate-files
-- python313Packages.libretranslate
-- python313Packages.kokoro
-- alpaca
-- python313Packages.textacy
-- python313Packages.textnets
-- python313Packages.wandb
-- python313Packages.translatehtml
-- python314Packages.argostranslate
-- python314Packages.fireworks-ai
-- python314Packages.k-diffusion
-- python314Packages.kokoro
-- python314Packages.langchain-fireworks
-- python314Packages.argos-translate-files
-- python314Packages.pysbd
-- python314Packages.libretranslate
-- python314Packages.spacy
-- python314Packages.spacy-curated-transformers
-- python314Packages.spacy-loggers
-- python314Packages.spacy-lookups-data
-- python314Packages.spacy-transformers
-- python314Packages.textacy
-- python314Packages.textnets
-- python314Packages.translatehtml
-- python314Packages.wandb
-- python314Packages.cltk
-- python314Packages.skrl
-- python314Packages.defeatbeta-api
-- python314Packages.fastai
-
----
-### `aarch64-darwin`
-
-  ✅ 41 packages built:
-
-- python313Packages.argos-translate-files
-- libretranslate
-- python314Packages.cltk
-- python314Packages.defeatbeta-api
-- python314Packages.fastai
-- python314Packages.fireworks-ai
-- python314Packages.k-diffusion
-- python314Packages.kokoro
-- python314Packages.langchain-fireworks
-- python314Packages.libretranslate
-- python314Packages.pysbd
-- python314Packages.spacy
-- python314Packages.spacy-curated-transformers
-- python314Packages.spacy-loggers
-- python313Packages.spacy-loggers
-- python314Packages.spacy-lookups-data
-- python314Packages.argos-translate-files
-- python313Packages.argostranslate
-- python313Packages.spacy
-- python313Packages.wandb
-- python313Packages.translatehtml
-- python313Packages.fireworks-ai
-- python314Packages.wandb
-- python314Packages.translatehtml
-- python313Packages.langchain-fireworks
-- python314Packages.argostranslate
-- python313Packages.textacy
-- python313Packages.spacy-lookups-data
-- python314Packages.textacy
-- python313Packages.k-diffusion
-- python313Packages.cltk
-- python313Packages.textnets
-- python313Packages.spacy-transformers
-- python314Packages.textnets
-- python313Packages.libretranslate
-- python313Packages.fastai
-- python313Packages.pysbd
-- python313Packages.defeatbeta-api
-- python314Packages.spacy-transformers
-- python313Packages.spacy-curated-transformers
-- python313Packages.kokoro
+GitHub: https://github.com/NixOS/nixpkgs/pull/597419
+base-commit: 9cf837d940c75cf59e5f0d1100db77ca89ae9bfd
