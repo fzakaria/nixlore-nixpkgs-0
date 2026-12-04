@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teesh3rt" <teesh3rt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udp2raw: 20230206.0 -> 20261129.0
-Date: Fri, 04 Dec 2026 00:16:16 +0000
-Message-ID: <595469.c7396581630@nixpkgs.nixlore.dev>
-In-Reply-To: <595469@nixpkgs.nixlore.dev>
-References: <595469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] u2c: init at 2.25-unstable-2026-10-05
+Date: Fri, 04 Dec 2026 06:48:28 +0000
+Message-ID: <595419.rc4796450059@nixpkgs.nixlore.dev>
+In-Reply-To: <595419.rc4790555747@nixpkgs.nixlore.dev>
+References: <595419@nixpkgs.nixlore.dev> <595419.rc4790555747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595469#issuecomment-7396581630
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595419#discussion_r4796450059
+X-GitHub-Login: teesh3rt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/u2/u2c/package.nix b/pkgs/by-name/u2/u2c/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    install -Dm755 $src/bin/u2c.py $out/bin/u2c
+> +  '';
+> +
+> +  fixupPhase = ''
+> +    patchShebangs $out/bin/u2c
+> +  '';
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-595469-to-release-26.11 origin/release-26.11
-cd .worktree/backport-595469-to-release-26.11
-git switch --create backport-595469-to-release-26.11
-git cherry-pick -x 4adfe6c164f77e1507f50f56077da0e8420210f4
-```
+yep, didnt know about this being default! fixed in the latest commit
