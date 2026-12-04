@@ -1,17 +1,24 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.flatlatex: fix build/test on python 3.14
-Date: Fri, 04 Dec 2026 22:53:14 +0000
-Message-ID: <597708.r6197989356@nixpkgs.nixlore.dev>
-In-Reply-To: <597708@nixpkgs.nixlore.dev>
-References: <597708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] colmena: allow `makeHive` without pinning
+Date: Fri, 04 Dec 2026 22:55:28 +0000
+Message-ID: <597710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597708#pullrequestreview-6197989356
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #597178.
 
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597710
+base-commit: c1c79938d4dfc1042da0481cc7e48c2ed89aeac9
