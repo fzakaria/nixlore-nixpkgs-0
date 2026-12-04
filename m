@@ -1,199 +1,137 @@
-From: =?utf-8?q?G=C3=A9za_Ahsendorf?= <gezaahs@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dinox: init at v2.4.8
-Date: Fri, 04 Dec 2026 10:59:02 +0000
-Message-ID: <597459.patch.6300bd731d34@nixpkgs.nixlore.dev>
-In-Reply-To: <597459@nixpkgs.nixlore.dev>
-References: <597459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zfs_2_4: 2.4.4 -> 2.4.5
+Date: Fri, 04 Dec 2026 11:00:57 +0000
+Message-ID: <597436.c7409508581@nixpkgs.nixlore.dev>
+In-Reply-To: <597436@nixpkgs.nixlore.dev>
+References: <597436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597459/commits/6300bd731d34d9046c651e31600326f2e5cd25e1
-X-GitHub-Login: DynamicGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597436#issuecomment-7409508581
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dinox/package.nix | 174 ++++++++++++++++++++++++++++++
- 1 file changed, 174 insertions(+)
- create mode 100644 pkgs/by-name/di/dinox/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/dinox/package.nix b/pkgs/by-name/di/dinox/package.nix
-new file mode 100644
-index 000000000000..04baa37fa5bd
---- /dev/null
-+++ b/pkgs/by-name/di/dinox/package.nix
-@@ -0,0 +1,174 @@
-+{
-+  lib,
-+  stdenv,
-+  ninja,
-+  pkg-config,
-+  fetchgit,
-+  git,
-+  gettext,
-+  gnupg,
-+  gpgme,
-+  json-glib,
-+  meson,
-+  libnice,
-+  openssl,
-+  python3,
-+  glib,
-+  glib-networking,
-+  vala,
-+  qrencode,
-+  libadwaita,
-+  gtk4,
-+  libcanberra,
-+  libsoup_3,
-+  libgee,
-+  libsecret,
-+  unbound,
-+  srtp,
-+  libomemo-c,
-+  libgcrypt,
-+  sqlite,
-+  sqlcipher,
-+  gnutls,
-+  gst_all_1,
-+  cmake,
-+  icu,
-+  geoclue2,
-+  libxml2,
-+  wayland-protocols,
-+  wayland-scanner,
-+  wrapGAppsHook4,
-+  mosquitto,
-+  binutils,
-+  curl,
-+  file,
-+  isocodes,
-+  gnutar,
-+  wget,
-+  xz,
-+  tcl,
-+  libunwind,
-+  libva,
-+  libheif,
-+  webp-pixbuf-loader,
-+  ffmpeg,
-+  readline,
-+  xauth,
-+  xvfb,
-+  webrtc-audio-processing,
-+}:
-+let
-+  inherit (gst_all_1)
-+    gstreamer
-+    gst-plugins-base
-+    gst-libav
-+    gst-devtools
-+    gst-plugins-bad
-+    gst-plugins-ugly
-+    ;
-+  gst-plugins-good = gst_all_1.gst-plugins-good.override { gtkSupport = true; };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dinox";
-+  version = "2.4.8";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchgit {
-+    url = "https://git.dinox.im/dinoxim/dinox.git";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6cZh3KJyktYzyBJ6ZgxiK4avjFwAm+P0pUF+iQ0qheE=";
-+  };
-+
-+  strictDeps = true;
-+
-+  postPatch = ''
-+    echo ${finalAttrs.version} > VERSION
-+  '';
-+
-+  nativeBuildInputs = [
-+    vala
-+    meson
-+    ninja
-+    pkg-config
-+    gettext
-+    git
-+    cmake
-+    python3
-+    wayland-scanner
-+    wrapGAppsHook4
-+  ];
-+
-+  # see https://git.dinox.im/dinoxim/dinox/src/branch/master/docs/internal/BUILD.md for deps
-+  buildInputs =
-+    let
-+      pp = python3.pkgs;
-+    in
-+    [
-+      glib
-+      glib-networking
-+      libgee
-+      gnutls
-+      gnupg
-+      gpgme
-+      gst-plugins-good
-+      gst-plugins-bad
-+      gst-plugins-ugly
-+      gst-libav
-+      gst-devtools
-+      json-glib
-+      libadwaita
-+      libcanberra
-+      libgcrypt
-+      qrencode
-+      srtp
-+      libomemo-c
-+      libsoup_3
-+      libnice
-+      libsecret
-+      geoclue2
-+      unbound
-+      openssl
-+      libxml2
-+      wayland-protocols
-+      mosquitto
-+      sqlite
-+      sqlcipher
-+      binutils
-+      curl
-+      file
-+      isocodes
-+      gnutar
-+      wget
-+      xz
-+      tcl
-+      libunwind
-+      libva
-+      libheif
-+      webp-pixbuf-loader
-+      ffmpeg
-+      readline
-+      xauth
-+      xvfb
-+      gtk4
-+      gstreamer
-+      gst-plugins-base
-+      icu
-+      webrtc-audio-processing
-+      # python deps
-+      pp.dnspython
-+      pp.cryptography
-+      pp.h2
-+    ];
-+
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Secure XMPP messenger for Linux and Windows";
-+    homepage = "https://dinox.im/";
-+    downloadPage = "https://git.dinox.im/dinoxim/dinox/releases";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ dynamicgoose ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597436`
+Commit: [`6e475460ee8bf8a2febea4f265e41714767dc0cf`](https://github.com/NixOS/nixpkgs/commit/6e475460ee8bf8a2febea4f265e41714767dc0cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e475460ee8bf8a2febea4f265e41714767dc0cf..pull/597436/head))
+Merge: [`ce61f7258702485005cdaa6fc39d5d22dea2a1fd`](https://github.com/NixOS/nixpkgs/commit/ce61f7258702485005cdaa6fc39d5d22dea2a1fd)
+
+Triggered by @n0099 (13030387)
+Logs: https://github.com/n0099/nixpkgs-review-gha/actions/runs/47307947788/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 54 packages built:
+
+- booster
+- calamares
+- calamares-nixos
+- appvm
+- easysnap
+- facter
+- collectd
+- field-monitor
+- gnome-boxes
+- kdePackages.kpmcore
+- kdePackages.partitionmanager
+- libguestfs (python313Packages.guestfs)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-glib
+- libvmi
+- fdroidserver
+- linuxKernel.packages.linux_5_15.zfs_2_4
+- linuxKernel.packages.linux_5_10.zfs_2_4
+- linuxKernel.packages.linux_6_1.zfs_2_4
+- linuxKernel.packages.linux_6_12.zfs_2_4
+- linuxPackages.zfs_2_4 (linuxKernel.packages.linux_6_18.zfs_2_4)
+- linuxKernel.packages.linux_6_6.zfs_2_4
+- linuxPackages_latest.zfs_2_4 (linuxKernel.packages.linux_7_3.zfs_2_4)
+- linuxPackages_xanmod_stable.zfs_2_4 (linuxKernel.packages.linux_xanmod_latest.zfs_2_4, linuxPackages_xanmod_latest.zfs_2_4)
+- linuxPackages_xanmod.zfs_2_4 (linuxKernel.packages.linux_xanmod.zfs_2_4)
+- linuxPackages_zen.zfs_2_4 (linuxKernel.packages.linux_zen.zfs_2_4)
+- mgmt
+- minikube
+- nagiosPlugins.check_zfs
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- podman-bootc
+- python313Packages.libvirt
+- prometheus-libvirt-exporter
+- python314Packages.libvirt
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- python314Packages.guestfs
+- rubyPackages_4_0.ruby-libvirt
+- sanoid
+- rubyPackages_3_3.ruby-libvirt
+- tzpfms
+- virt-manager
+- virt-top
+- diffoscope
+- virt-viewer
+- virtnbdbackup
+- zfs (zfs_2_4)
+- zfstools
+- zpool-auto-expand-partitions
+- zxfer
+- vagrant
+- virt-v2v
+
+---
+### `aarch64-linux`
+:white_check_mark: 49 packages built:
+
+- booster
+- appvm
+- calamares
+- calamares-nixos
+- easysnap
+- facter
+- collectd
+- field-monitor
+- gnome-boxes
+- kdePackages.kpmcore
+- fdroidserver
+- kdePackages.partitionmanager
+- libguestfs (python313Packages.guestfs)
+- libvirt
+- libvirt-dbus
+- libvirt-glib
+- linuxKernel.packages.linux_5_10.zfs_2_4
+- librenms
+- linuxKernel.packages.linux_5_15.zfs_2_4
+- linuxKernel.packages.linux_6_1.zfs_2_4
+- linuxKernel.packages.linux_6_12.zfs_2_4
+- linuxPackages.zfs_2_4 (linuxKernel.packages.linux_6_18.zfs_2_4)
+- linuxKernel.packages.linux_6_6.zfs_2_4
+- linuxPackages_latest.zfs_2_4 (linuxKernel.packages.linux_7_3.zfs_2_4)
+- mgmt
+- minikube
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- nagiosPlugins.check_zfs
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- prometheus-libvirt-exporter
+- podman-bootc
+- python313Packages.libvirt
+- python314Packages.libvirt
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- rubyPackages_3_3.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- sanoid
+- tzpfms
+- python314Packages.guestfs
+- virt-manager
+- virt-top
+- virt-viewer
+- virtnbdbackup
+- zfs (zfs_2_4)
+- zfstools
+- zpool-auto-expand-partitions
+- zxfer
+- vagrant
+- diffoscope
