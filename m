@@ -1,54 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python313Packages.backports-zstd: use finalAttrs
-Date: Fri, 04 Dec 2026 12:34:55 +0000
-Message-ID: <597482.patch.76e3e1a40599@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python313Packages.backports-zstd: 1.8.0 -> 1.8.1
+Date: Fri, 04 Dec 2026 12:34:56 +0000
+Message-ID: <597482.patch.5aecfcd1875c@nixpkgs.nixlore.dev>
 In-Reply-To: <597482@nixpkgs.nixlore.dev>
 References: <597482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597482/commits/76e3e1a4059982361f5380123a900fa03539aea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597482/commits/5aecfcd1875cd08fbbf64d1850efbf5e9c37f1a2
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 046ea6c7ec02e5ccd3006336a0008a1c80990fed)
+Diff: https://github.com/rogdham/backports.zstd/compare/v1.8.0...v1.8.1
+
+Changelog: https://github.com/rogdham/backports.zstd/blob/v1.8.1/CHANGELOG.md
+(cherry picked from commit d30e44a664e28625f990b30c5860618b9ad965ac)
 ---
- .../development/python-modules/backports-zstd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/backports-zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/backports-zstd/default.nix b/pkgs/development/python-modules/backports-zstd/default.nix
-index 0fe68099c88f..3ca752600804 100644
+index 3ca752600804..0e0ac05775bc 100644
 --- a/pkgs/development/python-modules/backports-zstd/default.nix
 +++ b/pkgs/development/python-modules/backports-zstd/default.nix
-@@ -7,7 +7,7 @@
-   zstd,
- }:
+@@ -9,7 +9,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "backports-zstd";
-   version = "1.8.0";
+-  version = "1.8.0";
++  version = "1.8.1";
    pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "rogdham";
-     repo = "backports.zstd";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
      postFetch = ''
        rm -r "$out/src/c/zstd"
-@@ -52,10 +52,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/rogdham/backports.zstd/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/rogdham/backports.zstd/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Backport of compression.zstd";
-     homepage = "https://github.com/rogdham/backports.zstd";
-     license = lib.licenses.psfl;
-     maintainers = [ lib.maintainers.dotlambda ];
+     '';
+-    hash = "sha256-Rq9ofN84GNzBZAg1tkw526k1dJHg8xPRGfnNOLmAieg=";
++    hash = "sha256-X2zpyou5jPcxyPK3OSuoc6qGt1VyGx1SLGwU/p6SDho=";
    };
--}
-+})
+ 
+   postPatch = ''
