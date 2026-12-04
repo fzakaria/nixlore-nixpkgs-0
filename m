@@ -1,54 +1,49 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] ruff, ty: add passthru.test for run-nspawn
-Date: Fri, 04 Dec 2026 12:26:25 +0000
-Message-ID: <597478.patch.b9a0eb0dc49b@nixpkgs.nixlore.dev>
-In-Reply-To: <597478@nixpkgs.nixlore.dev>
-References: <597478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pretix.plugins.passbook: 1.14.1 -> 1.14.2
+Date: Fri, 04 Dec 2026 12:27:21 +0000
+Message-ID: <597479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597478/commits/b9a0eb0dc49bd89736b90e10f543a02d60edfaa8
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597479
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also mention run-virtiofsd-qemu
+## Things done
 
-(cherry picked from commit 70324dae4380ef3766e5b3f82db5bfde8e194a94)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ru/ruff/package.nix | 3 +++
- pkgs/by-name/ty/ty/package.nix   | 4 +++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 069b5c7c62fa..7f3cd9d43877 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -87,7 +87,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru = {
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
-       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
-+      # ensure that an update doesn't break run-nspawn.
-+      nixos-test-simple-container = nixosTests.simple-container;
-     };
-     # Updating `ruff` needs to be done on staging due to NixOS tests. Disabling r-ryantm update bot:
-     # nixpkgs-update: no auto update
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 5f8ff401fd63..2b7d4e6a2493 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -106,9 +106,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru = {
-     updateScript = nix-update-script { };
- 
--    # ensure that an update doesn't break the test-driver.
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
-       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
-+      # ensure that an update doesn't break run-nspawn.
-+      nixos-test-simple-container = nixosTests.simple-container;
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/597479
+base-commit: 88e15d459d5223171c651ff9f58f63d3fe6e5c1a
