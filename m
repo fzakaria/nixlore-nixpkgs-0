@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udp2raw: fix runtime error
-Date: Wed, 02 Dec 2026 15:53:36 +0000
-Message-ID: <583005.merged.1796226816@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 08:12:47 +0000
+Message-ID: <583005.c7405643724@nixpkgs.nixlore.dev>
 In-Reply-To: <583005@nixpkgs.nixlore.dev>
 References: <583005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583005
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583005#issuecomment-7405643724
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9def1d16086c2fb17b438824d4b652405a8ab72.
+Successfully created backport PR for `release-26.11`:
+- #597401
