@@ -1,49 +1,26 @@
-From: "Simon Schoeters" <b2282e9d-46e8-4ec4-946a-b6ad84078b1c@astil.be>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kgeotag: 1.8.0-unstable-2025-11-01 -> 2.0.0
-Date: Fri, 04 Dec 2026 12:55:17 +0000
-Message-ID: <597491.patch.16cae1d6e82e@nixpkgs.nixlore.dev>
-In-Reply-To: <597491@nixpkgs.nixlore.dev>
-References: <597491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] conveyorbelt: init and replace devmode
+Date: Fri, 04 Dec 2026 12:55:47 +0000
+Message-ID: <597489.r6189327543@nixpkgs.nixlore.dev>
+In-Reply-To: <597489@nixpkgs.nixlore.dev>
+References: <597489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597491/commits/16cae1d6e82e0f5b1038708f7a589ad653c61bfd
-X-GitHub-Login: cimm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489#pullrequestreview-6189327543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kg/kgeotag/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/kg/kgeotag/package.nix b/pkgs/by-name/kg/kgeotag/package.nix
-index b11fa84cf395..66cf4e59a1ac 100644
---- a/pkgs/by-name/kg/kgeotag/package.nix
-+++ b/pkgs/by-name/kg/kgeotag/package.nix
-@@ -7,16 +7,16 @@
-   qt6,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "kgeotag";
--  version = "1.8.0-unstable-2025-11-01";
-+  version = "2.0.0";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     repo = "kgeotag";
-     owner = "graphics";
--    rev = "879418eb57e96beb5be3e3a69d0bab2b666b7c7f";
--    hash = "sha256-RFC8UMrURn2vsTRjPFyLNlsep/PWRadkRkS7aFtTlKE=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-u/5449cOOn7yoD1a2wd64es0AGaUOVrD9GIUzWecbc0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,4 +39,4 @@ stdenv.mkDerivation {
-     maintainers = with lib.maintainers; [ cimm ];
-     mainProgram = "kgeotag";
-   };
--}
-+})
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
