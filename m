@@ -1,13 +1,13 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "1Jo1" <1Jo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylxd: 2.4.0 -> 2.4.3
-Date: Fri, 04 Dec 2026 13:47:55 +0000
-Message-ID: <597509.c7413388239@nixpkgs.nixlore.dev>
-In-Reply-To: <597509@nixpkgs.nixlore.dev>
-References: <597509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] workmux init at 0.1.284
+Date: Fri, 04 Dec 2026 13:49:45 +0000
+Message-ID: <597493.c7413432645@nixpkgs.nixlore.dev>
+In-Reply-To: <597493@nixpkgs.nixlore.dev>
+References: <597493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597509#issuecomment-7413388239
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597493#issuecomment-7413432645
+X-GitHub-Login: 1Jo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review rev HEAD`
-Commit: `17e997f241036d2b85efd62d4c3b6a108f306e1a`
+Command: `nixpkgs-review pr 597493`
+Commit: `dca3824000b2694358fb68015ea5c4cc42bcc67f`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- python314Packages.pylxd
-- python313Packages.pylxd
-
----
-
-Assisted by Claude Code (Claude Opus 5.5).
+- workmux
