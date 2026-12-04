@@ -1,89 +1,91 @@
 From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixpkgs-manual: implement devmode using conveyorbelt
-Date: Fri, 04 Dec 2026 12:55:06 +0000
-Message-ID: <597489.patch.6d22ca13ac4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos-manual: implement devmode using conveyorbelt
+Date: Fri, 04 Dec 2026 12:55:07 +0000
+Message-ID: <597489.patch.535451f4d8bd@nixpkgs.nixlore.dev>
 In-Reply-To: <597489@nixpkgs.nixlore.dev>
 References: <597489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489/commits/6d22ca13ac4eeb65192f1689453ee5ea66847e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489/commits/535451f4d8bd2e1a2b8782d19ecc28e61fada8bc
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .gitignore                  |  1 +
- doc/README.md               |  3 +--
- doc/doc-support/package.nix | 16 +++++++++++-----
- 3 files changed, 13 insertions(+), 7 deletions(-)
+ nixos/doc/manual/common.nix                         |  1 -
+ .../manual/contributing-to-this-manual.chapter.md   |  4 +---
+ nixos/doc/manual/default.nix                        |  4 ++--
+ nixos/doc/manual/shell.nix                          | 13 +++++++++----
+ 4 files changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/.gitignore b/.gitignore
-index 4792063f47d8..fb7d74dfbe28 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -10,6 +10,7 @@
- .helix/
- outputs/
- result-*
-+result.tmp-*
- result
- repl-result-*
- tags
-diff --git a/doc/README.md b/doc/README.md
-index 38527ae0390e..ee28c1efbedd 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -33,8 +33,7 @@ $ nix-shell
+diff --git a/nixos/doc/manual/common.nix b/nixos/doc/manual/common.nix
+index 48d1d909492d..8efe8a6ceb39 100644
+--- a/nixos/doc/manual/common.nix
++++ b/nixos/doc/manual/common.nix
+@@ -1,4 +1,3 @@
+ {
+   outputPath = "share/doc/nixos";
+-  indexPath = "index.html";
+ }
+diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+index a98ce7fc9923..534acb4bab24 100644
+--- a/nixos/doc/manual/contributing-to-this-manual.chapter.md
++++ b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+@@ -37,9 +37,7 @@ Make sure that your local files aren't added to Git history by adding the follow
  
- ### Live preview
+ ### Live preview {#sec-contributing-devmode}
  
--Within the developer environment, run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual.
--If the `nixos-render-docs` source-code changes, `devmode` must be restarted.
-+Within the developer environment, run `devmode` for a live preview while editing the manual.
+-Run [`devmode`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual: it rebuilds on every change and reloads the page in your browser automatically.
+-
+-Changes to the renderer 'pkgs/by-name/ni/nixos-render-docs' need a manual restart. Run: `devmode` again.
++Run `devmode` for a live preview while editing the manual: it rebuilds on every change and reloads the page in your browser automatically.
  
- ### Building the docs
+ ## Testing redirects {#sec-contributing-redirects}
  
-diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
-index 5533a4ca38c9..69ed683e34e3 100644
---- a/doc/doc-support/package.nix
-+++ b/doc/doc-support/package.nix
-@@ -5,11 +5,12 @@
-   lib,
-   stdenvNoCC,
-   callPackage,
--  devmode,
-+  conveyorbelt,
-   mkShellNoCC,
-   documentation-highlighter,
-   nixos-render-docs,
-   nixos-render-docs-redirects,
-+  writeShellApplication,
-   writeShellScriptBin,
-   nixpkgs ? { },
-   markdown-code-runner,
-@@ -157,15 +158,20 @@ stdenvNoCC.mkDerivation (
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 07deebc32b46..1af9cbf08fc1 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -221,7 +221,7 @@ rec {
+           --no-navheader \
+           --experimental-config nav.json \
+           ./manual.md \
+-          $dst/${common.indexPath}
++          $dst/index.html
  
-       shell =
-         let
--          devmode' = devmode.override {
--            buildArgs = toString ../.;
--            open = "/share/doc/nixpkgs/index.html";
-+          devmode = writeShellApplication {
-+            name = "devmode";
-+            runtimeInputs = [ conveyorbelt ];
-+            text = ''
-+              set -x
-+              conveyorbelt result/share/doc/nixpkgs -- nix-build
-+            '';
-           };
-           nixos-render-docs-redirects' = writeShellScriptBin "redirects" ''${lib.getExe nixos-render-docs-redirects} --file '${toString ../redirects.json}' "$@"'';
-         in
-         mkShellNoCC {
-           packages = [
--            devmode'
-+            devmode
-+            conveyorbelt
-             nixos-render-docs-redirects'
-             markdown-code-runner
-           ];
+         cp ${pkgs.roboto.src}/web/Roboto\[ital\,wdth\,wght\].ttf "$dst/Roboto.ttf"
+ 
+@@ -234,7 +234,7 @@ rec {
+   manual = manualHTML;
+ 
+   # Index page of the NixOS manual.
+-  manualHTMLIndex = "${manualHTML}/${common.outputPath}/${common.indexPath}";
++  manualHTMLIndex = "${manualHTML}/${common.outputPath}/index.html";
+ 
+   manualEpub =
+     runCommand "nixos-manual-epub"
+diff --git a/nixos/doc/manual/shell.nix b/nixos/doc/manual/shell.nix
+index eb186b0f3e24..4dc0657d49de 100644
+--- a/nixos/doc/manual/shell.nix
++++ b/nixos/doc/manual/shell.nix
+@@ -5,10 +5,15 @@ let
+   };
+ 
+   common = import ./common.nix;
+-  inherit (common) outputPath indexPath;
+-  devmode = pkgs.devmode.override {
+-    buildArgs = "${toString ../../release.nix} -A manualHTML.${builtins.currentSystem}";
+-    open = "/${outputPath}/${indexPath}";
++  inherit (common) outputPath;
++
++  devmode = pkgs.writeShellApplication {
++    name = "devmode";
++    runtimeInputs = [ pkgs.conveyorbelt ];
++    text = ''
++      set -x
++      conveyorbelt "result/${outputPath}" -- nix-build ${toString ../../release.nix} -A manualHTML.${builtins.currentSystem}
++    '';
+   };
+   nixos-render-docs-redirects = pkgs.writeShellScriptBin "redirects" ''${pkgs.lib.getExe pkgs.nixos-render-docs-redirects} --file '${toString ./redirects.json}' "$@"'';
+ in
