@@ -1,39 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2026-12-02 -> 2026-12-03
-Date: Fri, 04 Dec 2026 11:12:34 +0000
-Message-ID: <597469.patch.c91441167256@nixpkgs.nixlore.dev>
-In-Reply-To: <597469@nixpkgs.nixlore.dev>
-References: <597469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {pangolin-cli: allow darwin local networking, fosrl-newt: 1.20.1 -> 1.21.0}
+Date: Fri, 04 Dec 2026 11:13:47 +0000
+Message-ID: <597451.c7409809481@nixpkgs.nixlore.dev>
+In-Reply-To: <597451@nixpkgs.nixlore.dev>
+References: <597451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597469/commits/c91441167256901f4e31fec2c2a0ff28c4f6873c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597451#issuecomment-7409809481
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-12-02...2026-12-03
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index d2fcb0de1fce..942230a0647a 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-12-02";
-+  version = "2026-12-03";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-r1oqbXJxu2QuCERERBCvp3g7vutZCpWU5m8ONk+x5d0=";
-+    hash = "sha256-+/NFHeXpUq0hsUEicn4guB5hv7PH+hj5NhyQIeHyO9w=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
+
+Command: `nixpkgs-review pr 597451`
+Commit: [`b3ae7ffcf47181428529b340653334efea54be10`](https://github.com/NixOS/nixpkgs/commit/b3ae7ffcf47181428529b340653334efea54be10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3ae7ffcf47181428529b340653334efea54be10..pull/597451/head))
+Merge: [`266ba3e67c99d84c5bcbd4769f61583a4599a2f2`](https://github.com/NixOS/nixpkgs/commit/266ba3e67c99d84c5bcbd4769f61583a4599a2f2)
+
+Triggered by @jackrosenberg (56937175)
+Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/47322103803/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- pangolin-cli
+- fosrl-newt
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- fosrl-newt
+- pangolin-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- pangolin-cli
