@@ -1,42 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfding: 1.15.0 -> 1.15.1
-Date: Fri, 04 Dec 2026 18:28:34 +0000
-Message-ID: <597446.c7420464561@nixpkgs.nixlore.dev>
-In-Reply-To: <597446@nixpkgs.nixlore.dev>
-References: <597446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 2.2.3 -> 2.2.4
+Date: Fri, 04 Dec 2026 18:32:39 +0000
+Message-ID: <597454.c7420570258@nixpkgs.nixlore.dev>
+In-Reply-To: <597454@nixpkgs.nixlore.dev>
+References: <597454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597446#issuecomment-7420464561
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597454#issuecomment-7420570258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nightconcept wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nightconcept is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nightconcept is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 597446 -a pdfding.passthru.tests.e2e`
-Commit: [`e97d6cafc5522390b5cf95f8d837a0d4bf27558a`](https://github.com/NixOS/nixpkgs/commit/e97d6cafc5522390b5cf95f8d837a0d4bf27558a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e97d6cafc5522390b5cf95f8d837a0d4bf27558a..pull/597446/head))
-Merge: [`a0e75f539550210d133327f0f20bf59ec216fca5`](https://github.com/NixOS/nixpkgs/commit/a0e75f539550210d133327f0f20bf59ec216fca5)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/47391326511/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pdfding
-- pdfding.passthru.tests.e2e
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pdfding.passthru.tests.e2e
-
-  :white_check_mark: 1 package built:
-
-- pdfding
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
