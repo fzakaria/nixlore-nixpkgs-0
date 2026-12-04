@@ -1,17 +1,24 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 19.4.2 -> 19.4.4
-Date: Fri, 04 Dec 2026 21:20:18 +0000
-Message-ID: <597646.c7424551735@nixpkgs.nixlore.dev>
-In-Reply-To: <597646@nixpkgs.nixlore.dev>
-References: <597646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] kstars: 3.8.5 -> 3.8.6
+Date: Fri, 04 Dec 2026 21:20:42 +0000
+Message-ID: <597664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597646#issuecomment-7424551735
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597664
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there should be an automated thing in nixpkgs actions directly.
+Bot-based backport to `release-26.11`, triggered by a label in #596095.
 
-Similarly, I think the update scripts should run as GitHub actions.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597664
+base-commit: e232c336ca57dff091775c63c68ce2f8b0d45c2a
