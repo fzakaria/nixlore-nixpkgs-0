@@ -1,15 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.waveform: 1.8.1 -> 1.9.1
-Date: Thu, 03 Dec 2026 09:29:03 +0000
-Message-ID: <540937.closed.1796290143@nixpkgs.nixlore.dev>
-In-Reply-To: <540937@nixpkgs.nixlore.dev>
-References: <540937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
+Date: Fri, 04 Dec 2026 16:54:59 +0000
+Message-ID: <540863.c7418151912@nixpkgs.nixlore.dev>
+In-Reply-To: <540863@nixpkgs.nixlore.dev>
+References: <540863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540937
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-7418151912
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+out of tree this experiment has landed at https://github.com/KiaraGrouwstra/modular-services/pull/17
