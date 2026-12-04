@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] clementine: 1.4.7 -> 1.4.8
-Date: Fri, 04 Dec 2026 06:49:28 +0000
-Message-ID: <597369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clementine: 1.4.7 -> 1.4.8
+Date: Fri, 04 Dec 2026 06:49:29 +0000
+Message-ID: <597369.patch.8534688104f6@nixpkgs.nixlore.dev>
+In-Reply-To: <597369@nixpkgs.nixlore.dev>
+References: <597369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597369/commits/8534688104f67dca0fb5cfbf290b73bf5556cf1b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597206.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bf42556a6202abea4c3281f4e0c7e882dbbb99af)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597369
-base-commit: 68578e1af4a0fbaa8a9fb74bbc7fd0d38c8d8799
+ pkgs/by-name/cl/clementine/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clementine/package.nix b/pkgs/by-name/cl/clementine/package.nix
+index fef29e4d909a..3fe4f6ad4d62 100644
+--- a/pkgs/by-name/cl/clementine/package.nix
++++ b/pkgs/by-name/cl/clementine/package.nix
+@@ -42,13 +42,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "clementine";
+-  version = "1.4.7";
++  version = "1.4.8";
+ 
+   src = fetchFromGitHub {
+     owner = "clementine-player";
+     repo = "Clementine";
+     tag = finalAttrs.version;
+-    hash = "sha256-TanOSCpc18MY8zNuj2XFv+r8X+DOKjExqgeZZA0la8I=";
++    hash = "sha256-rzF7NT1ymwbm47QO9UcmENz97zvUKRWVFeGlbDDmA44=";
+   };
+ 
+   __structuredAttrs = true;
