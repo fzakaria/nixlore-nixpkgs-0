@@ -1,116 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "ThePoultryMan" <ThePoultryMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] herdr-desktop: disable checks
-Date: Fri, 04 Dec 2026 22:14:36 +0000
-Message-ID: <597691.patch.3535759f443e@nixpkgs.nixlore.dev>
-In-Reply-To: <597691@nixpkgs.nixlore.dev>
-References: <597691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r2modman: fix error while downloading mods
+Date: Fri, 04 Dec 2026 22:14:48 +0000
+Message-ID: <597692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597691/commits/3535759f443e6df670d0b8b6bbf05ee88f9980f0
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597692
+X-GitHub-Login: ThePoultryMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/herdr-desktop/package.nix | 73 +----------------------
- 1 file changed, 2 insertions(+), 71 deletions(-)
+The `electron` package provided by nixpkgs uses version 45+. [Electron 45 removed the `Buffer` global](https://www.electronjs.org/docs/latest/breaking-changes#removed-nodejs-module-shims-and-buffer-setimmediate-clearimmediate-globals-in-sandboxed-preload-scripts), which is used by r2modman while downloading mods, so using Electron 45 caused downloads to instantly fail. This fix makes the package use Electron 44 to prevent this issue.
 
-diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
-index 7afef5be6a35..fa1a0e49dfe8 100644
---- a/pkgs/by-name/he/herdr-desktop/package.nix
-+++ b/pkgs/by-name/he/herdr-desktop/package.nix
-@@ -17,14 +17,6 @@
-   libGL,
-   wayland,
-   vulkan-loader,
--  mesa,
--  makeFontsConf,
--  dejavu_fonts,
--  bash,
--  curl,
--  coreutils,
--  git,
--  writableTmpDirAsHomeHook,
-   xdg-utils,
-   herdr-core,
-   versionCheckHook,
-@@ -128,15 +120,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       substituteInPlace defaults/frame/settings/main.js \
-         --replace-fail '"A build from source: it updates with git, not here."' \
-           '"Managed by nix: update it there."'
--
--      # These tests ignore HERDR_TEST_TMPDIR and use /var/tmp, which the sandbox
--      # lacks; drop this once https://github.com/herdrdev/herdr-app/pull/1360 is released.
--      substituteInPlace src/programs.rs src/window.rs \
--        --replace-fail 'std::path::PathBuf::from("/var/tmp")' 'crate::test_tmp()'
--
--      # The remote shell tests start /bin/bash, which the sandbox lacks.
--      substituteInPlace src/remote_shell.rs \
--        --replace-fail '"/bin/bash"' '"${lib.getExe bash}"'
-     '';
- 
-   preBuild = ''
-@@ -145,60 +128,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     chmod -R u+w "$ZIG_GLOBAL_CACHE_DIR/p"
-   '';
- 
--  # The render tests need Metal, which the sandbox does not provide.
--  doCheck = !stdenv.hostPlatform.isDarwin;
--
--  nativeCheckInputs = [
--    # An updater test fetches from a local server with curl.
--    curl
--    # The folder watcher tests set up repositories with git.
--    git
--    # Some tests run programs in $HOME.
--    writableTmpDirAsHomeHook
--  ];
--
--  # Upstream tests debug builds: some tests read element bounds that GPUI
--  # records only with debug assertions on.
--  checkType = "debug";
--
--  checkFlags = [
--    # Clears PATH to /usr/bin:/bin and runs /usr/bin/printf under an
--    # interactive /bin/sh; the sandbox has no /usr/bin, and its /bin/sh is
--    # BusyBox, which greets with a banner.
--    "--skip=remote_shell::tests::missing_shell_keeps_working_with_sh"
--    # Races a thread against GPUI's test scheduler and fails now and then.
--    "--skip=mods::lifecycle_tests::close_starts_native_work_before_releasing_the_copy"
--    # Upstream's check that THIRD-PARTY-NOTICES matches the vendored sources;
--    # postPatch changes one of them.
--    "--skip=third_party_notices_are_current_and_complete"
--  ];
--
--  # The render and pixel tests draw real frames, on Mesa's software Vulkan
--  # driver; the test binaries don't get the RUNPATH entries from postFixup.
--  preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
--    # The tests put their scratch data in /var/tmp, which the sandbox lacks.
--    export HERDR_TEST_TMPDIR=$TMPDIR
--
--    # The build filesystem rejects raw-byte filenames.
--    substituteInPlace src/links.rs \
--      --replace-fail 'crate::test_tmp().join(format!("herdr-link-non-utf8-' \
--        'std::path::Path::new("/dev/shm").join(format!("herdr-link-non-utf8-'
--
--    # The sandbox lacks a default od and does not support setting user xattrs.
--    substituteInPlace src/wsl/find-core.sh \
--      --replace-fail 'command -p od' '${lib.getExe' coreutils "od"}'
--    substituteInPlace src/wsl.rs \
--      --replace-fail 'assert_eq!(set, 0, "{}", std::io::Error::last_os_error());' \
--        'if set != 0 { assert_eq!(std::io::Error::last_os_error().raw_os_error(), Some(libc::EOPNOTSUPP)); }' \
--      --replace-fail 'assert_eq!(read, xattr.len() as isize, "{}", std::io::Error::last_os_error());' \
--        'if set == 0 { assert_eq!(read, xattr.len() as isize, "{}", std::io::Error::last_os_error());' \
--      --replace-fail 'assert_eq!(&copied, xattr);' 'assert_eq!(&copied, xattr); }'
--
--    export VK_DRIVER_FILES=${mesa}/share/vulkan/icd.d/lvp_icd.${stdenv.hostPlatform.parsed.cpu.name}.json
--    export LD_LIBRARY_PATH=${lib.makeLibraryPath dlopenLibs}
--    # The pixel tests also lay out text, and the sandbox has no fonts.
--    export FONTCONFIG_FILE=${makeFontsConf { fontDirectories = [ dejavu_fonts ]; }}
--  '';
-+  # tests require too many workarounds and block every release
-+  doCheck = false;
- 
-   desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
-     (makeDesktopItem {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597692
+base-commit: 932eca66435a8e9387bd0f3d33fea048f0b97b98
