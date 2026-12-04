@@ -1,17 +1,16 @@
-From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megasync: 6.7.0.3 -> 6.7.1.0
-Date: Fri, 04 Dec 2026 12:21:19 +0000
-Message-ID: <594931.r6188813460@nixpkgs.nixlore.dev>
-In-Reply-To: <594931@nixpkgs.nixlore.dev>
-References: <594931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: pin electron to 43
+Date: Fri, 04 Dec 2026 12:31:46 +0000
+Message-ID: <595024.c7411571469@nixpkgs.nixlore.dev>
+In-Reply-To: <595024@nixpkgs.nixlore.dev>
+References: <595024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594931#pullrequestreview-6188813460
-X-GitHub-Login: tallesCoelho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595024#issuecomment-7411571469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tallesCoelho <tallesCoelho@users.noreply.github.com>
+Successfully created backport PR for `release-26.11`:
+- #597480
