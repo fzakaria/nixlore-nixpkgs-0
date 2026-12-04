@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "asamonik" <asamonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesh-llm: skip flaky tests
-Date: Fri, 04 Dec 2026 08:24:17 +0000
-Message-ID: <594791.merged.1796372657@nixpkgs.nixlore.dev>
-In-Reply-To: <594791@nixpkgs.nixlore.dev>
-References: <594791@nixpkgs.nixlore.dev>
+Subject: Re: expresslrs-configurator: cannot find python while flashing
+Date: Fri, 04 Dec 2026 13:36:07 +0000
+Message-ID: <594838.c7413113105@nixpkgs.nixlore.dev>
+In-Reply-To: <594838@nixpkgs.nixlore.dev>
+References: <594838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594791
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594838#issuecomment-7413113105
+X-GitHub-Login: asamonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bc17be85aeeaf93f0f54012c6618be9b5475ef5.
+should be fixed in #595239
