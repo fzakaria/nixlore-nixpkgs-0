@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.189.1 -> 1.189.2
-Date: Fri, 04 Dec 2026 16:35:28 +0000
-Message-ID: <597553.c7417656486@nixpkgs.nixlore.dev>
-In-Reply-To: <597553@nixpkgs.nixlore.dev>
-References: <597553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stackit-objectstorage: 1.8.0 -> 1.9.0
+Date: Fri, 04 Dec 2026 16:35:33 +0000
+Message-ID: <597555.c7417658382@nixpkgs.nixlore.dev>
+In-Reply-To: <597555@nixpkgs.nixlore.dev>
+References: <597555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597553#issuecomment-7417656486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597555#issuecomment-7417658382
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 597553`
-Commit: `fbc246c1a0fa089500372621e5b46140d007da2f`
+Command: `nixpkgs-review pr 597555`
+Commit: `01ccb93c61149c580bd43a98754b319c9d391e02`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- qovery-cli
+- python314Packages.stackit-objectstorage
+- python313Packages.stackit-objectstorage
+- prowler
