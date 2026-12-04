@@ -1,53 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zfs_unstable: 2.4.4 -> 2.4.5
-Date: Fri, 04 Dec 2026 09:58:42 +0000
-Message-ID: <597435.c7408072614@nixpkgs.nixlore.dev>
-In-Reply-To: <597435@nixpkgs.nixlore.dev>
-References: <597435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattermostLatest: 12.0.2 -> 12.1.0
+Date: Fri, 04 Dec 2026 09:58:58 +0000
+Message-ID: <597443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597435#issuecomment-7408072614
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597443
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Upstream started pinning the exact node and npm versions via `engine-strict`: https://github.com/mattermost/mattermost/pull/38265. Relaxed that by setting `engine-strict=false` in the build flags.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 597435`
-Commit: [`0f27409446eb5a381442131fdc43e1e4dac39c6a`](https://github.com/NixOS/nixpkgs/commit/0f27409446eb5a381442131fdc43e1e4dac39c6a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f27409446eb5a381442131fdc43e1e4dac39c6a..pull/597435/head))
-Merge: [`08d97decf68105d3078e7bb6fbe5689fa21c63a8`](https://github.com/NixOS/nixpkgs/commit/08d97decf68105d3078e7bb6fbe5689fa21c63a8)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @n0099 (13030387)
-Logs: https://github.com/n0099/nixpkgs-review-gha/actions/runs/47307873987/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 11 packages built:
-
-- linuxKernel.packages.linux_5_10.zfs_unstable
-- linuxKernel.packages.linux_6_1.zfs_unstable
-- linuxKernel.packages.linux_5_15.zfs_unstable
-- linuxKernel.packages.linux_6_6.zfs_unstable
-- linuxPackages.zfs_unstable (linuxKernel.packages.linux_6_18.zfs_unstable)
-- linuxKernel.packages.linux_6_12.zfs_unstable
-- linuxPackages_latest.zfs_unstable (linuxKernel.packages.linux_7_3.zfs_unstable)
-- linuxPackages_xanmod.zfs_unstable (linuxKernel.packages.linux_xanmod.zfs_unstable)
-- linuxPackages_xanmod_latest.zfs_unstable (linuxKernel.packages.linux_xanmod_latest.zfs_unstable, linuxPackages_xanmod_stable.zfs_unstable)
-- linuxPackages_zen.zfs_unstable (linuxKernel.packages.linux_zen.zfs_unstable)
-- zfs_unstable
-
----
-### `aarch64-linux`
-:white_check_mark: 8 packages built:
-
-- linuxKernel.packages.linux_5_15.zfs_unstable
-- linuxKernel.packages.linux_6_1.zfs_unstable
-- linuxKernel.packages.linux_5_10.zfs_unstable
-- linuxPackages.zfs_unstable (linuxKernel.packages.linux_6_18.zfs_unstable)
-- linuxKernel.packages.linux_6_6.zfs_unstable
-- linuxPackages_latest.zfs_unstable (linuxKernel.packages.linux_7_3.zfs_unstable)
-- linuxKernel.packages.linux_6_12.zfs_unstable
-- zfs_unstable
+GitHub: https://github.com/NixOS/nixpkgs/pull/597443
+base-commit: 6994039c4e9ae58f6c0b8b5008c110f7d827280a
