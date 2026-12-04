@@ -1,41 +1,51 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/42] libtorch-bin: libz -> zlib
+Subject: [PATCH 0/1] brscan4: pass SANE backend names through
 Date: Fri, 04 Dec 2026 01:08:33 +0000
-Message-ID: <597288.patch.5cb37ff856ee@nixpkgs.nixlore.dev>
-In-Reply-To: <597288@nixpkgs.nixlore.dev>
-References: <597288@nixpkgs.nixlore.dev>
+Message-ID: <597289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597288/commits/5cb37ff856ee11269ffdb147cb13392d5e7124e5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597289
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f42102e17503a7c280f9856ac94f185ca67ae80)
----
- pkgs/by-name/li/libtorch-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Otherwise NixOS configurations enabling `hardware.sane.brscan4` fail to evaluate.
 
-diff --git a/pkgs/by-name/li/libtorch-bin/package.nix b/pkgs/by-name/li/libtorch-bin/package.nix
-index cc6d362619be..ac54b6eb455e 100644
---- a/pkgs/by-name/li/libtorch-bin/package.nix
-+++ b/pkgs/by-name/li/libtorch-bin/package.nix
-@@ -13,7 +13,7 @@
- 
-   cudaSupport ? config.cudaSupport,
-   cudaPackages_13,
--  libz,
-+  zlib,
- }:
- 
- let
-@@ -77,7 +77,7 @@ stdenv.mkDerivation {
-           cudaPackages_13.libcurand
-           cudaPackages_13.libcusolver
-           cudaPackages_13.libcusparse
--          libz
-+          zlib
-         ]
-       );
-     in
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597289
+base-commit: 37747f1410a2595ddfd554640583182a8bc8d96e
