@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.11]_ocamlPackages.uring:_2?= =?utf-8?q?.15.1_=E2=86=92_2.15.2?=
-Date: Fri, 04 Dec 2026 15:15:54 +0000
-Message-ID: <597199.c7415590891@nixpkgs.nixlore.dev>
-In-Reply-To: <597199@nixpkgs.nixlore.dev>
-References: <597199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: check msedgedriver availability in update script
+Date: Fri, 04 Dec 2026 15:20:00 +0000
+Message-ID: <597226.r6191526219@nixpkgs.nixlore.dev>
+In-Reply-To: <597226@nixpkgs.nixlore.dev>
+References: <597226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597199#issuecomment-7415590891
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597226#pullrequestreview-6191526219
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toastal wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: toastal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>
