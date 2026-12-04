@@ -1,47 +1,44 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sane-backends: enable strictDeps
-Date: Fri, 04 Dec 2026 08:09:58 +0000
-Message-ID: <597400.patch.b684bfa62466@nixpkgs.nixlore.dev>
-In-Reply-To: <597400@nixpkgs.nixlore.dev>
-References: <597400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.5.31 -> 2.5.36
+Date: Fri, 04 Dec 2026 08:10:18 +0000
+Message-ID: <597384.c7405584201@nixpkgs.nixlore.dev>
+In-Reply-To: <597384@nixpkgs.nixlore.dev>
+References: <597384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597400/commits/b684bfa624660bafaa282e176107f054a25773c2
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597384#issuecomment-7405584201
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/sane/backends/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index c8b20875b3a1..a394e7217e1a 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitLab,
-   fetchpatch,
-   buildPackages,
-+  bashNonInteractive,
-   gettext,
-   pkg-config,
-   python3,
-@@ -108,6 +109,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     autoconf
-     autoconf-archive
-@@ -120,6 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     avahi
-+    bashNonInteractive # Shebang of sane-config
-     libgphoto2
-     libjpeg
-     libpng
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597384`
+Commit: `8f0b3e579dd5fb741b5989304b2b6980f0e690d8`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.mhcflurry
+- python313Packages.mhcflurry
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.mhcflurry
+- python313Packages.mhcflurry
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.mhcflurry
+- python313Packages.mhcflurry
