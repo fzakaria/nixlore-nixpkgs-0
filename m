@@ -1,47 +1,42 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] llvmPackages.compiler-rt: install Windows builtins to runtime folder
-Date: Fri, 04 Dec 2026 15:37:15 +0000
-Message-ID: <597544.patch.4f10c0296890@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/12]_llvmPackages.clang:_don=E2=80=99t_force-link_libu?= =?utf-8?q?nwind_on_Windows?=
+Date: Fri, 04 Dec 2026 15:37:16 +0000
+Message-ID: <597544.patch.c72f26c91d91@nixpkgs.nixlore.dev>
 In-Reply-To: <597544@nixpkgs.nixlore.dev>
 References: <597544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544/commits/4f10c0296890b5354b7e0e3028f4f01b623de4b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544/commits/c72f26c91d918e90173a6900e30903d35953d7b5
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ARM64EC support in LLVM appears to always look for compiler-rt in
-`lib/arm64ec-pc-windows-gnu` instead of in just `windows` when this is
-disabled. The setting has been enable for all Windows targets for
-consistency between them.
+This breaks building Wine with LLVM from Nixpkgs. It causes some
+configure tests to fail incorrectly, which results in trying to use its
+own import library support instead of `dlltool` to produce import
+libraries for ARM64EC, which its tool does not support.
 ---
- .../compilers/llvm/common/compiler-rt/default.nix          | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/compilers/llvm/common/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index e98a672d0825..7ecfdee983cb 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -254,6 +254,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
-     (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isMinGW [
-+    # LLVM expects to find the compiler-rt builtins in the per-target runtime folder for ARM64EC.
-+    (lib.cmakeBool "LLVM_ENABLE_PER_TARGET_RUNTIME_DIR" true)
-+  ]
-   ++
-     lib.optional (stdenv.hostPlatform.isAarch64 && !haveLibc)
-       # Fixes https://github.com/NixOS/nixpkgs/issues/393603
-@@ -335,6 +339,9 @@ stdenv.mkDerivation (finalAttrs: {
-     lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-       ln -s "$out/lib"/*/* "$out/lib"
-     ''
-+    + lib.optionalString stdenv.hostPlatform.isMinGW ''
-+      ln -s $out/lib/*/libclang_rt.builtins.a $out/lib/libgcc.a
-+    ''
-     + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
-       ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
-       ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index 463bfd860cea..43d99dcc1c47 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -305,6 +305,7 @@ makeScopeWithSplicing' {
+         ++ lib.optional (
+           !stdenv.targetPlatform.isWasm
+           && !stdenv.targetPlatform.isFreeBSD
++          && !stdenv.targetPlatform.isWindows
+           && stdenv.targetPlatform.useLLVM or false
+         ) "-lunwind"
+         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
+@@ -346,6 +347,7 @@ makeScopeWithSplicing' {
+         ++ lib.optional (
+           !stdenv.targetPlatform.isWasm
+           && !stdenv.targetPlatform.isFreeBSD
++          && !stdenv.targetPlatform.isWindows
+           && stdenv.targetPlatform.useLLVM or false
+         ) "-lunwind"
+         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
