@@ -1,58 +1,81 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] telegram-desktop: fix build on darwin
-Date: Mon, 30 Nov 2026 02:27:43 +0000
-Message-ID: <595331.patch.b20382f533e0@nixpkgs.nixlore.dev>
-In-Reply-To: <595331@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scs: 3.3.1 -> 3.3.2
+Date: Fri, 04 Dec 2026 09:32:31 +0000
+Message-ID: <589057.c7407467924@nixpkgs.nixlore.dev>
+In-Reply-To: <589057@nixpkgs.nixlore.dev>
+References: <589057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/b20382f533e0906c792940019c2163ee97421e1b
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589057#issuecomment-7407467924
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/telegram-desktop/unwrapped.nix               | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 5f5ab8153587..fba7dd8a64b3 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   callPackage,
-   rustPlatform,
-   cargo,
-@@ -45,6 +46,7 @@
-   wallet-engine,
-   apple-sdk_15,
-   swift,
-+  darwin,
-   nix-update-script,
- }:
- 
-@@ -69,6 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./telegram-desktop-opus-dred.patch
-+    # Read the macOS widget helper signature from the Mach-O
-+    (fetchpatch2 {
-+      url = "https://github.com/ilya-fedin/tdesktop/commit/2076fb3173ca7727f5394338827fdfca3c034790.patch?full_index=1";
-+      hash = "sha256-+BEhGhxSrGVN+buxCKXX5m3GRH+6XButMquos69otsY=";
-+    })
-   ];
- 
-   cargoRoot = "Telegram/ThirdParty/twidget/rust";
-@@ -104,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     swift
-+    darwin.sigtool
-   ];
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589057`
+Commit: `9819a37cf5df5923cae9d44ce5e0446c1007594e`
+
+---
+### `x86_64-linux`
+
+  ✅ 17 packages built:
+
+- scs
+- python313Packages.scs
+- python314Packages.scs
+- python314Packages.cvxpy
+- python314Packages.qutip
+- python314Packages.pepit
+- python313Packages.cvxpy
+- python313Packages.qutip
+- python313Packages.qpsolvers
+- python313Packages.pepit
+- python314Packages.jaxopt
+- python314Packages.qpsolvers
+- python314Packages.brax
+- python314Packages.evosax
+- python313Packages.jaxopt
+- python313Packages.brax
+- python313Packages.evosax
+
+---
+### `aarch64-linux`
+
+  ✅ 15 packages built:
+
+- scs
+- python314Packages.scs
+- python313Packages.scs
+- python314Packages.cvxpy
+- python313Packages.cvxpy
+- python314Packages.pepit
+- python314Packages.jaxopt
+- python314Packages.brax
+- python314Packages.evosax
+- python313Packages.jaxopt
+- python313Packages.brax
+- python313Packages.evosax
+- python313Packages.pepit
+- python313Packages.qpsolvers
+- python314Packages.qpsolvers
+
+---
+### `aarch64-darwin`
+
+  ✅ 11 packages built:
+
+- python313Packages.scs
+- python313Packages.cvxpy
+- scs
+- python313Packages.pepit
+- python313Packages.jaxopt
+- python314Packages.scs
+- python314Packages.cvxpy
+- python314Packages.jaxopt
+- python314Packages.pepit
+- python314Packages.qpsolvers
+- python313Packages.qpsolvers
