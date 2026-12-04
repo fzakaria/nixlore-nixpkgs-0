@@ -1,31 +1,55 @@
-From: =?utf-8?q?Alexandru_Scvor=C8=9Bov?= <code@scvalex.net>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] programs.starship: allow $STARSHIP_CONFIG to be a symlink in nushell integration
-Date: Fri, 04 Dec 2026 13:46:33 +0000
-Message-ID: <597508.patch.f84d423deebb@nixpkgs.nixlore.dev>
-In-Reply-To: <597508@nixpkgs.nixlore.dev>
-References: <597508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pylxd: 2.4.0 -> 2.4.3
+Date: Fri, 04 Dec 2026 13:47:25 +0000
+Message-ID: <597509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597508/commits/f84d423deebb3b88adb5b73ac5a579fe8f55a9ed
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597509
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/starship.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Mitigates security issues reported in #594114 and #596619.
 
-diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
-index 65fb1bd63e21..9c179547b1b9 100644
---- a/nixos/modules/programs/starship.nix
-+++ b/nixos/modules/programs/starship.nix
-@@ -195,7 +195,7 @@ in
-     programs.nushell.interactiveShellInit = lib.mkIf cfg.enableNushellIntegration ''
-       if $env.TERM? != "dumb" {
-         let config = $env.STARSHIP_CONFIG? | default ($env.HOME | path join ".config/starship.toml")
--        if ($config | path type) != "file" {
-+        if not (($config | path type) in ["file", "symlink"]) {
-           $env.STARSHIP_CONFIG = "${settingsFile}"
-         }
-         use ${
+Syncs dependencies with what upstream declares.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597509
+base-commit: 6c459bb596195601eab56ee7b083471a059ac9f3
