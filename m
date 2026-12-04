@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: filter for stable versions in update script
-Date: Fri, 04 Dec 2026 05:23:11 +0000
-Message-ID: <597134.c7402321118@nixpkgs.nixlore.dev>
-In-Reply-To: <597134@nixpkgs.nixlore.dev>
-References: <597134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] gradient: 2.0.1 -> 2.1.1
+Date: Fri, 04 Dec 2026 05:42:53 +0000
+Message-ID: <597147.r6184015926@nixpkgs.nixlore.dev>
+In-Reply-To: <597147@nixpkgs.nixlore.dev>
+References: <597147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597134#issuecomment-7402321118
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597147#pullrequestreview-6184015926
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597346
+Approved.
+
+LGTM!
+
+Reviewed-by: DerDennisOP <DerDennisOP@users.noreply.github.com>
