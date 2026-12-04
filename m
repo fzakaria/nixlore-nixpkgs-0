@@ -1,51 +1,41 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brscan4: pass SANE backend names through
-Date: Fri, 04 Dec 2026 01:08:33 +0000
-Message-ID: <597289@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/42] macaulay2: libz -> zlib
+Date: Fri, 04 Dec 2026 01:08:34 +0000
+Message-ID: <597288.patch.559fe097e125@nixpkgs.nixlore.dev>
+In-Reply-To: <597288@nixpkgs.nixlore.dev>
+References: <597288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597289
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597288/commits/559fe097e1253f116929145d480359aff09ba3ae
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise NixOS configurations enabling `hardware.sane.brscan4` fail to evaluate.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 8a9efbe35ef06388ccf3f58e17bba2cbb2c81a16)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597289
-base-commit: 37747f1410a2595ddfd554640583182a8bc8d96e
+ pkgs/by-name/ma/macaulay2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
+index 99e78c3ac8b7..552754300f28 100644
+--- a/pkgs/by-name/ma/macaulay2/package.nix
++++ b/pkgs/by-name/ma/macaulay2/package.nix
+@@ -31,7 +31,7 @@
+   jansson,
+   libffi,
+   libxml2,
+-  libz,
++  zlib,
+   lrs,
+   mathic,
+   mathicgb,
+@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+     jansson
+     libffi
+     libxml2
+-    libz
++    zlib
+     mathic
+     mathicgb
+     memtailor
