@@ -1,53 +1,80 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: "mobsenpai" <mobsenpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cameractrls: fix snd_seq_client_info struct layout
-Date: Fri, 04 Dec 2026 17:41:36 +0000
-Message-ID: <597586.patch.d910a0b1d4c2@nixpkgs.nixlore.dev>
-In-Reply-To: <597586@nixpkgs.nixlore.dev>
-References: <597586@nixpkgs.nixlore.dev>
+Subject: wpa_supplicant_gui: missing qt6.qtsvg in buildInputs breaks SVG / tray icon rendering
+Date: Fri, 04 Dec 2026 17:46:08 +0000
+Message-ID: <597587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597586/commits/d910a0b1d4c228be427cd5efcadc02d97c1791d3
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597587
+X-GitHub-Login: mobsenpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport upstream commit a09a3ea80276ee4c8d8e52eed82518433f7f9a16 from
-soyersoyer/cameractrls (fixes upstream #99) to add the missing 32-byte
-event_filter field to snd_seq_client_info in cameraptzmidi.py.
+### Nixpkgs version
 
-Without this field, ctypes allocates 156 bytes instead of the 188 bytes
-expected by alsa-lib's snd_seq_query_next_client, crashing cameraptzmidi -l
-on Python 3.14.
+- Stable (26.11)
+
+### Describe the bug
+
+`wpa_supplicant_gui` (`wpa_gui`) is built with `qt6.qtbase` and `qt6.wrapQtAppsHook`, but omits `qt6.qtsvg` from `buildInputs`. Because `qtsvg` is missing, `wrapQtAppsHook` does not include Qt6's SVG icon engine plugin in `wpa_gui`'s wrapped `QT_PLUGIN_PATH`, causing Qt6 to find no SVG icon engine and resulting in missing tray/SVG icon rendering (`QSystemTrayIcon::setVisible: No Icon set`).
+
+### Steps to reproduce
+
+1. Build and run `wpa_supplicant_gui` (`wpa_gui`) on NixOS 26.11 with a system tray (such as Waybar).
+2. Run `QT_DEBUG_PLUGINS=1 wpa_gui` from a terminal.
+3. Observe that Qt6 checks `iconengines` paths without finding `libqsvgicon.so` because `qt6.qtsvg` is missing from `buildInputs` in `wpa_supplicant_gui`.
+
+### Minimal reproducer
+```nix
+
+```
+### Expected behaviour
+
+`wpa_supplicant_gui` includes `qt6
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+qt.core.plugin.factoryloader: checking directory path "/nix/store/<hash>-qtbase-6.12.0/lib/qt-6/plugins/iconengines" ...
+qt.core.plugin.factoryloader: checking directory path "/run/current-system/sw/bin/iconengines" ...
+QSystemTrayIcon::setVisible: No Icon set
+```
+### Additional context
+
+Overriding `wpa_supplicant_gui` to add `qt6.qtsvg` to `buildInputs` resolves the missing SVG plugin immediately.
+
+### System metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 7.3.7, NixOS, 26.11 (Zokor), 26.11.20261202.ddb397f`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.35.6`
+- nixpkgs: `/nix/store/20f0xzpzcavf2jd768lkr8w958c1bykc-source`
+
+### Notify maintainers
+
+@jansol
 ---
- pkgs/by-name/ca/cameractrls/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ca/cameractrls/package.nix b/pkgs/by-name/ca/cameractrls/package.nix
-index 8bbb9ebfde91..0f2cec4c41d4 100644
---- a/pkgs/by-name/ca/cameractrls/package.nix
-+++ b/pkgs/by-name/ca/cameractrls/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchpatch,
-   glibc,
-   SDL2,
-   libjpeg_turbo,
-@@ -50,6 +51,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-WtFwi7X2RvOqx8sYLhzurm6DYbwbVOswYJfb17aORF0=";
-   };
- 
-+  patches = [
-+    # Fix missing event_filter field in snd_seq_client_info struct layout
-+    # causing SIGSEGV under Python 3.14 (upstream issue #99).
-+    (fetchpatch {
-+      url = "https://github.com/soyersoyer/cameractrls/commit/a09a3ea80276ee4c8d8e52eed82518433f7f9a16.patch";
-+      hash = "sha256-4PLgSS5I8IjiDrwUm+vPMsENatWynGSJqhOolKglzNY=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace cameractrlsd.py \
-       --replace-fail "ctypes.util.find_library('c')" '"${lib.getLib glibc}/lib/libc.so.6"'
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/597587
