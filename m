@@ -1,51 +1,49 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] zfs_unstable: 2.4.4 -> 2.4.5
-Date: Fri, 04 Dec 2026 09:26:55 +0000
-Message-ID: <597434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs_unstable: 2.4.4 -> 2.4.5
+Date: Fri, 04 Dec 2026 09:26:56 +0000
+Message-ID: <597434.patch.40b4c4ff3c90@nixpkgs.nixlore.dev>
+In-Reply-To: <597434@nixpkgs.nixlore.dev>
+References: <597434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597434/commits/40b4c4ff3c907b5b604f1dada62b73b2524b8170
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#597283
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.4.5
+(cherry picked from commit 3e8dcf51c2f007ec3655319c879c6277cae8f478)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597434
-base-commit: d99fce84835105f54c451c538e3b04b50b255c21
+ pkgs/os-specific/linux/zfs/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index d599f75359e7..c341a134c2df 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -10,13 +10,13 @@ callPackage ./generic.nix args {
+   kernelModuleAttribute = "zfs_unstable";
+ 
+   kernelMinSupportedMajorMinor = "4.18";
+-  kernelMaxSupportedMajorMinor = "7.2";
++  kernelMaxSupportedMajorMinor = "7.3";
+ 
+   # this package should point to a version / git revision compatible with the latest kernel release
+   # IMPORTANT: Always use a tagged release candidate or commits from the
+   # zfs-<version>-staging branch, because this is tested by the OpenZFS
+   # maintainers.
+-  version = "2.4.4";
++  version = "2.4.5";
+   # rev = "";
+ 
+   # if adding a patch here, check if it also needs to be applied to the stable branches
+@@ -26,7 +26,7 @@ callPackage ./generic.nix args {
+     inherit (nixosTests.zfs) unstable;
+   };
+ 
+-  hash = "sha256-ZgfHTPsNoeDq6GKP4Xiti7Keis3vIZLDaTGQjgCItIc=";
++  hash = "sha256-rKMz08ypffHFvbgcCWW8SYW+xotu65tZ6g1fai4XFu0=";
+ 
+   extraLongDescription = ''
+     This is "unstable" ZFS, and will usually be a pre-release version of ZFS.
