@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wraithm" <wraithm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] linuxPackages.aws-neuronx: fix makeFlags passing with structuredAttrs
-Date: Fri, 04 Dec 2026 05:20:40 +0000
-Message-ID: <597279.reopened.1796361640@nixpkgs.nixlore.dev>
-In-Reply-To: <597279@nixpkgs.nixlore.dev>
-References: <597279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-dash-n-grab: 0.9.6 -> 0.10.0
+Date: Fri, 04 Dec 2026 05:21:54 +0000
+Message-ID: <597311.r6183829459@nixpkgs.nixlore.dev>
+In-Reply-To: <597311@nixpkgs.nixlore.dev>
+References: <597311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597279
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597311#pullrequestreview-6183829459
+X-GitHub-Login: wraithm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: wraithm <wraithm@users.noreply.github.com>
