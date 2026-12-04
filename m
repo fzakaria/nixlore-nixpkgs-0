@@ -1,21 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] planetblupi: init at 1.16.0-beta1
-Date: Mon, 23 Nov 2026 22:35:21 +0000
-Message-ID: <583741.r6030603839@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 00:55:26 +0000
+Message-ID: <583741.c7397299241@nixpkgs.nixlore.dev>
 In-Reply-To: <583741@nixpkgs.nixlore.dev>
 References: <583741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583741#pullrequestreview-6030603839
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583741#issuecomment-7397299241
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Looking at the darwin failure, it seems like it will need a small patch in sdl-kitchensink (fixed upstream after 1.0.13)
 
-Looking at the darwin failure, it seems like it will need a small patch in sdl-kitchensink (fixed upstream after 1.0.13) and argagg needs darwin support (it never built on darwin since its init, so idk what is needed there). Failure is unrelated to this PR, I might take a look into it later if no one else does first.
+Rebased on current master, and dropped the custom SDL2 CMake module - I assume that's what you were vaguely referencing (https://github.com/katajakasa/SDL_kitchensink/commit/0f12a701fe21a3c52269996199bc4e3c541472f8).
 
-Tested on x86_64-linux and it builds and runs as expected. LGTM!
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+If Darwin needs anything else, then I don't care… unless Apple wants to pay me and send me free hardware to look after their walled garden of misery.
