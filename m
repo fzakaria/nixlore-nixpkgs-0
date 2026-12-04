@@ -1,55 +1,54 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] ty: 0.0.115 -> 1.1.0
-Date: Fri, 04 Dec 2026 12:26:24 +0000
-Message-ID: <597478.patch.4d092e75dcdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] ruff, ty: add passthru.test for run-nspawn
+Date: Fri, 04 Dec 2026 12:26:25 +0000
+Message-ID: <597478.patch.b9a0eb0dc49b@nixpkgs.nixlore.dev>
 In-Reply-To: <597478@nixpkgs.nixlore.dev>
 References: <597478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597478/commits/4d092e75dcdd6992e921c0c8f25ab7f33c66b5a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597478/commits/b9a0eb0dc49bd89736b90e10f543a02d60edfaa8
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- https://github.com/astral-sh/ty/releases/tag/1.0.0
-- https://github.com/astral-sh/ty/releases/tag/1.1.0
+also mention run-virtiofsd-qemu
 
-Diff: https://github.com/astral-sh/ty/compare/0.0.115...1.1.0
-(cherry picked from commit 62cd32b79b19041bd8b070a3bcb65d0b7d176f23)
+(cherry picked from commit 70324dae4380ef3766e5b3f82db5bfde8e194a94)
 ---
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/ruff/package.nix | 3 +++
+ pkgs/by-name/ty/ty/package.nix   | 4 +++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 069b5c7c62fa..7f3cd9d43877 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -87,7 +87,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   passthru = {
+     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
+       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
++      # ensure that an update doesn't break run-nspawn.
++      nixos-test-simple-container = nixosTests.simple-container;
+     };
+     # Updating `ruff` needs to be done on staging due to NixOS tests. Disabling r-ryantm update bot:
+     # nixpkgs-update: no auto update
 diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 9704e8d6575e..5f8ff401fd63 100644
+index 5f8ff401fd63..2b7d4e6a2493 100644
 --- a/pkgs/by-name/ty/ty/package.nix
 +++ b/pkgs/by-name/ty/ty/package.nix
-@@ -20,7 +20,7 @@
+@@ -106,9 +106,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   passthru = {
+     updateScript = nix-update-script { };
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.115";
-+  version = "1.1.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-j7gPCNWEhfZ2XS/CJ/WKuoePbEhXx1w40hIH4e+J2kQ=";
-+    hash = "sha256-gbk9L2bvBK9/XxK3FObkxdYEMnkgEiHpekMAP/m+nkA=";
+-    # ensure that an update doesn't break the test-driver.
+     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
+       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
++      # ensure that an update doesn't break run-nspawn.
++      nixos-test-simple-container = nixosTests.simple-container;
+     };
    };
  
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-wNzsB+XV2GZ5jeoCerDsA2Aa4zcxnPsiu6cFRJ45pyE=";
-+  cargoHash = "sha256-gYEI9id7NhrMcPfYJgnGngM+U3cbpIqdiU6AiOgtgFg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
