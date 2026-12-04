@@ -1,50 +1,55 @@
-From: "jorritvanderheide" <jorritvanderheide@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Backport to Stable: obsidian, pin electron to 43 (#595024)
-Date: Fri, 04 Dec 2026 07:00:19 +0000
-Message-ID: <597370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.334 -> 2.1.336
+Date: Fri, 04 Dec 2026 07:02:05 +0000
+Message-ID: <597371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597370
-X-GitHub-Login: jorritvanderheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597371
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-obsidian
+Bumps claude-code and the VS Code extension in lockstep to 2.1.336. Supersedes #597173.
 
-### Version in unstable
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
-1.15.1 (on electron_43)
+## Things done
 
-### Version in stable
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-1.15.1 (on electron_45 45.4.1)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Reasoning for backport
-
-Backport #595024 to release-26.11. On 26.11, every Obsidian launch throws this error, and files don't get indexed:
-```
-Uncaught Exception TypeError: Cannot read properties of undefined (reading 'origin')
-    at Function.<anonymous> (.../obsidian-1.15.1.asar/main.js:76:1098)
-```
-This is #594743. #595024 fixed it on master by pinning Electron 43, but it merged on 2026-11-29 without a backport label, so 26.11 shipped with Obsidian on Electron 45.4.1.
-
-To check: on 26.11, `obsidian.override { electron = electron_45; }` (the current default) throws on every launch, and `obsidian.override { electron = electron_43; }` starts cleanly. The change is a one-line bug fix with no version bump, so it fits the release guidelines.
-
-### Notify maintainers
-
-@ConradMearns @zaninime @kashw2 @w-lfchen @Prince213
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/597370
+GitHub: https://github.com/NixOS/nixpkgs/pull/597371
+base-commit: d6789a3e452f3cf661e53f60e6e888bd563d0b25
