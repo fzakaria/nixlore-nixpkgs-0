@@ -1,51 +1,125 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clementine: build on darwin
-Date: Fri, 04 Dec 2026 09:18:54 +0000
-Message-ID: <597432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clementine: build on darwin
+Date: Fri, 04 Dec 2026 09:18:55 +0000
+Message-ID: <597432.patch.3672b68fa70f@nixpkgs.nixlore.dev>
+In-Reply-To: <597432@nixpkgs.nixlore.dev>
+References: <597432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597432/commits/3672b68fa70fbd2408e402f96bb6307e6a85272f
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on darwin and on linux by playing audio few files, for few hours :)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: Antigravity (Gemini 4 Hydrogen xhigh)
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597432
-base-commit: 6994039c4e9ae58f6c0b8b5008c110f7d827280a
+ pkgs/by-name/cl/clementine/package.nix | 42 +++++++++++++++++++++++---
+ 1 file changed, 37 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clementine/package.nix b/pkgs/by-name/cl/clementine/package.nix
+index 3fe4f6ad4d62..0793cc0c0a59 100644
+--- a/pkgs/by-name/cl/clementine/package.nix
++++ b/pkgs/by-name/cl/clementine/package.nix
+@@ -7,6 +7,7 @@
+   chromaprint,
+   gettext,
+   glib,
++  glib-networking,
+   gst_all_1,
+   libxml2,
+   qt6,
+@@ -24,6 +25,7 @@
+   protobuf,
+   pkg-config,
+   sparsehash,
++  versionCheckHook,
+   config,
+   alsa-lib,
+ 
+@@ -64,27 +66,30 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    alsa-lib
+     boost
+     chromaprint
+     fftw
+     gettext
+     glib
++    glib-networking
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-bad
+     gst_all_1.gstreamer
+-    libGLU
+-    libpulseaudio
+     libxml2
+     protobuf
+     qt6.qtbase
+     qt6.qt5compat
+     qt6.qtsvg
+-    qt6.qtwayland
+     sqlite
+     taglib
+     zlib
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
++    libGLU
++    libpulseaudio
++    qt6.qtwayland
++  ]
+   # gst_plugins needed for setup-hooks
+   ++ gst_plugins
+   ++ lib.optionals withIpod [
+@@ -108,21 +113,48 @@ stdenv.mkDerivation (finalAttrs: {
+     # TODO: use pkgs.libprojectm once projectM 4.2 is released.
+     # Requires projectm_opengl_render_frame_fbo (https://github.com/projectM-visualizer/projectm/pull/815)
+     (lib.cmakeBool "USE_SYSTEM_PROJECTM" false)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Avoid macdeploy.py/codesign and bundle-relative Qt/GStreamer paths
++    (lib.cmakeBool "USE_BUNDLE" false)
++    (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" stdenv.hostPlatform.darwinMinVersion)
++    # Qt6DBus is pulled in via qtbase on Darwin, enabling Linux D-Bus/UDisks2/Wiimote backends
++    (lib.cmakeBool "ENABLE_DBUS" false)
++    (lib.cmakeBool "ENABLE_UDISKS2" false)
++    (lib.cmakeBool "ENABLE_WIIMOTEDEV" false)
+   ];
+ 
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/Applications
++    cp -r clementine.app $out/Applications/clementine.app
++    rm -f $out/Applications/clementine.app/Contents/Resources/qt.conf
++    cp clementine-tagreader $out/Applications/clementine.app/Contents/MacOS/clementine-tagreader
++  '';
++
+   preFixup = ''
+     qtWrapperArgs+=(
+       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
++      --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules"
+     )
+   '';
+ 
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/bin
++    ln -s ../Applications/clementine.app/Contents/MacOS/clementine $out/bin/clementine
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  # mac::MacMain() initializes NSApplication (_RegisterApplication) before parsing --version, which aborts inside the Darwin sandbox
++  doInstallCheck = stdenv.hostPlatform.isLinux;
++
+   meta = {
+     changelog = "https://github.com/clementine-player/Clementine/releases/tag/${finalAttrs.src.tag}";
+     downloadPage = "https://github.com/clementine-player/Clementine";
+     description = "Multiplatform music player";
+     homepage = "https://www.clementine-player.org";
+     license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
++    platforms = with lib.platforms; linux ++ darwin;
+     mainProgram = "clementine";
+     maintainers = with lib.maintainers; [ phanirithvij ];
+   };
