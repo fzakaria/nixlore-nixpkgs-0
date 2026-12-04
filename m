@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.snuffleupagus: 0.14.0 -> 0.15.0
-Date: Fri, 04 Dec 2026 20:31:23 +0000
-Message-ID: <597639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.snuffleupagus: 0.14.0 -> 0.15.0
+Date: Fri, 04 Dec 2026 20:31:24 +0000
+Message-ID: <597639.patch.1bb53ae12364@nixpkgs.nixlore.dev>
+In-Reply-To: <597639@nixpkgs.nixlore.dev>
+References: <597639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597639/commits/1bb53ae12364865752ab695cb8d12dd95f509c9c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597235.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 78e41b6a298f57eb4402f7978d17decd563e54c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597639
-base-commit: 01318390c0b6d26528e46718b56a909ae42583c9
+ pkgs/development/php-packages/snuffleupagus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
+index 9fc131c92ec6..8dcc5f7ce2c8 100644
+--- a/pkgs/development/php-packages/snuffleupagus/default.nix
++++ b/pkgs/development/php-packages/snuffleupagus/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildPecl (finalAttrs: {
+   pname = "snuffleupagus";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jvoisin";
+     repo = "snuffleupagus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pSLJsAi6Ex5E8ZeNuIlXSFutBbBMmvYdUzosFNSzqfg=";
++    hash = "sha256-zliGhlbqIUBMf/ZDzDciXybOQdLC7a3e2ZzGsShYtO4=";
+   };
+ 
+   buildInputs = [
