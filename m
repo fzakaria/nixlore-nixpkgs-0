@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mvnd: fix darwin build
-Date: Fri, 04 Dec 2026 22:48:11 +0000
-Message-ID: <597102.merged.1796424491@nixpkgs.nixlore.dev>
-In-Reply-To: <597102@nixpkgs.nixlore.dev>
-References: <597102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: 2.2.5 -> 2.2.6
+Date: Fri, 04 Dec 2026 23:29:29 +0000
+Message-ID: <597154.c7427138776@nixpkgs.nixlore.dev>
+In-Reply-To: <597154@nixpkgs.nixlore.dev>
+References: <597154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597102
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597154#issuecomment-7427138776
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ee269d258642d2c0abb02e3e5b54900e02ebc627.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597154`
+Commit: `55d0f14b9120d1fdd6416a649ce7a969012b39a6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cherry-studio
