@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-duo: fix node_modules hash on darwin
-Date: Fri, 04 Dec 2026 21:07:59 +0000
-Message-ID: <597518.merged.1796418479@nixpkgs.nixlore.dev>
-In-Reply-To: <597518@nixpkgs.nixlore.dev>
-References: <597518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhs: add maintainer evanwporter
+Date: Fri, 04 Dec 2026 21:11:10 +0000
+Message-ID: <597549.merged.1796418670@nixpkgs.nixlore.dev>
+In-Reply-To: <597549@nixpkgs.nixlore.dev>
+References: <597549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597549
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beeca72b4d1fff34b09bcb0aeb2988b357bed7d6.
+Merged into master as da375acf748ac309c0cddd1d47e46d30c7c7417f.
