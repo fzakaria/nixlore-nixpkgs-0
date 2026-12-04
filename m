@@ -1,27 +1,32 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
-Date: Fri, 04 Dec 2026 11:12:43 +0000
-Message-ID: <597271.rc4799028687@nixpkgs.nixlore.dev>
-In-Reply-To: <597271.patch.c40b95e5bb84@nixpkgs.nixlore.dev>
-References: <597271@nixpkgs.nixlore.dev> <597271.patch.c40b95e5bb84@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
+Date: Fri, 04 Dec 2026 11:43:49 +0000
+Message-ID: <597473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4799028687
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matrix/lk-jwt-service.nix b/nixos/tests/matrix/lk-jwt-service.nix
-> @@ -7,19 +7,39 @@
-> [...]
-> +        environment = {
-> +          LIVEKIT_JWT_BIND = ":8000";
-> +          LIVEKIT_URL = "wss://127.0.0.1:8100";
-> +          LIVEKIT_FULL_ACCESS_HOMESERVERS = "*";
-> +        };
-> +        credentials = {
-> +          LIVEKIT_KEY_FILE = "lk-jwt-service.key";
-> +        };
+This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
 
-Somehow test both credential variants
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597473
+base-commit: 07962160455d20bacfad7d1b0928c9b27eba3287
