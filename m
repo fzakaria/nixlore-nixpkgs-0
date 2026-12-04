@@ -1,54 +1,146 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ragel*: enable strictDeps, structuredAttrs, fix manual builds, convert to sri hash
-Date: Fri, 04 Dec 2026 18:33:16 +0000
-Message-ID: <597600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ragel*: enable strictDeps, structuredAttrs, fix manual builds, convert to sri hash
+Date: Fri, 04 Dec 2026 18:33:17 +0000
+Message-ID: <597600.patch.e786882edc1a@nixpkgs.nixlore.dev>
+In-Reply-To: <597600@nixpkgs.nixlore.dev>
+References: <597600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597600/commits/e786882edc1acc0c729da175edce029825877890
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on top of master, both `ragelDev` and `ragelStable` with and without the manual.
-
-No change in CA hash of the output for `ragelStable` (without manual).
-For `ragelDev` there are some changes that may need to be looked at (path changes and address changes), but the log is functionally identical.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597600
-base-commit: a5c05418e156428b0ce13f21b650c883984ffd36
+ .../tools/parsing/ragel/default.nix           | 88 ++++++++++++-------
+ 1 file changed, 56 insertions(+), 32 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
+index a07a40097b9d..420e9d820304 100644
+--- a/pkgs/development/tools/parsing/ragel/default.nix
++++ b/pkgs/development/tools/parsing/ragel/default.nix
+@@ -4,7 +4,8 @@
+   fetchurl,
+   fig2dev,
+   texliveSmall,
+-  ghostscript,
++  asciidoc,
++  imagemagick,
+   colm,
+   build-manual ? false,
+ }:
+@@ -13,59 +14,82 @@ let
+   generic =
+     {
+       version,
+-      sha256,
++      hash,
+       broken ? false,
+       license,
+     }:
+-    stdenv.mkDerivation rec {
+-      pname = "ragel";
+-      inherit version;
++    stdenv.mkDerivation (
++      finalAttrs:
++      let
++        build-manual-v6 = build-manual && lib.versions.major finalAttrs.version == "6";
++        build-manual-v7 = build-manual && lib.versions.major finalAttrs.version == "7";
++      in
++      {
++        pname = "ragel";
++        inherit version;
+ 
+-      src = fetchurl {
+-        url = "https://www.colm.net/files/ragel/${pname}-${version}.tar.gz";
+-        inherit sha256;
+-      };
++        src = fetchurl {
++          url = "https://www.colm.net/files/ragel/ragel-${finalAttrs.version}.tar.gz";
++          inherit hash;
++        };
+ 
+-      buildInputs = lib.optionals build-manual [
+-        fig2dev
+-        ghostscript
+-        texliveSmall
+-      ];
++        nativeBuildInputs =
++          lib.optionals build-manual [
++            fig2dev
++          ]
++          ++ lib.optionals build-manual-v6 [
++            (texliveSmall.withPackages (ps: [ ps.comment ]))
++          ]
++          ++ lib.optionals build-manual-v7 [
++            texliveSmall
++            asciidoc
++            imagemagick
++          ];
+ 
+-      preConfigure = lib.optionalString build-manual ''
+-        sed -i "s/build_manual=no/build_manual=yes/g" DIST
+-      '';
++        preBuild = lib.optionalString build-manual-v6 ''
++          export HOME=$(mktemp -d)
++        '';
+ 
+-      configureFlags = [ "--with-colm=${colm}" ];
++        strictDeps = true;
+ 
+-      env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=gnu++98";
++        configureFlags = [
++          "--with-colm=${colm}" # only handled by v7
++        ]
++        ++ lib.optionals build-manual [
++          "--enable-manual"
++        ];
+ 
+-      doCheck = true;
++        env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=gnu++98";
+ 
+-      enableParallelBuilding = true;
++        doCheck = true;
+ 
+-      meta = {
+-        homepage = "https://www.colm.net/open-source/ragel/";
+-        description = "State machine compiler";
+-        mainProgram = "ragel";
+-        inherit broken license;
+-        platforms = lib.platforms.unix;
+-        maintainers = with lib.maintainers; [ pSub ];
+-      };
+-    };
++        enableParallelBuilding = true;
++
++        __structuredAttrs = true;
++
++        meta = {
++          homepage = "https://www.colm.net/open-source/ragel/";
++          description = "State machine compiler";
++          mainProgram = "ragel";
++          inherit broken license;
++          platforms = lib.platforms.unix;
++          maintainers = with lib.maintainers; [ pSub ];
++        };
++      }
++    );
+ 
+ in
+ 
+ {
+   ragelStable = generic {
+     version = "6.10";
+-    sha256 = "0gvcsl62gh6sg73nwaxav4a5ja23zcnyxncdcdnqa2yjcpdnw5az";
++    hash = "sha256-XxVu22XSC4VtY43Z7i37QyhZFNmqK27HedrAJwzVbD8=";
+     license = lib.licenses.gpl2;
+   };
+ 
+   ragelDev = generic {
+     version = "7.0.0.12";
+-    sha256 = "0x3si355lv6q051lgpg8bpclpiq5brpri5lv3p8kk2qhzfbyz69r";
++    hash = "sha256-OZnvl/sQiznRHZuWmG9eBcdL2V3o3UdDAdhsWsqIenQ=";
+     license = lib.licenses.mit;
+     broken = stdenv.hostPlatform.isDarwin;
+   };
