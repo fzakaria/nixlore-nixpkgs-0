@@ -1,57 +1,53 @@
-From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tantivy-go: strip llvm sections to satisfy newer go linker
-Date: Fri, 04 Dec 2026 22:35:00 +0000
-Message-ID: <597703.patch.6739c594e88d@nixpkgs.nixlore.dev>
-In-Reply-To: <597703@nixpkgs.nixlore.dev>
-References: <597703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [nixos-26.11] prosody: change mod_muc default to upstream
+Date: Fri, 04 Dec 2026 22:35:04 +0000
+Message-ID: <597704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597703/commits/6739c594e88d1442cbf04428588f787cbddff2e9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/golang/go/issues/82572
-(cherry picked from commit 6488fda546a99bce00ac02aed9ee91c3e4bb9f75)
----
- pkgs/by-name/ta/tantivy-go/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+roomDefaultPublic is in upstream config default false upstream commit: https://hg.prosody.im/trunk/rev/7277797a4988
 
-diff --git a/pkgs/by-name/ta/tantivy-go/package.nix b/pkgs/by-name/ta/tantivy-go/package.nix
-index 0f98b279bac5..d3111db09393 100644
---- a/pkgs/by-name/ta/tantivy-go/package.nix
-+++ b/pkgs/by-name/ta/tantivy-go/package.nix
-@@ -4,6 +4,7 @@
-   pkg-config,
-   rustPlatform,
-   zstd,
-+  llvmPackages,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -19,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/rust";
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    llvmPackages.llvm
-+  ];
- 
-   buildInputs = [ zstd ];
- 
-@@ -37,6 +41,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     chmod +w ../bindings.h
-   '';
- 
-+  # Removes LLVM sections rejected by go linker in dependent packages (anytype-heart)
-+  # github.com/anyproto/anytype-heart/pkg/lib/localstore/ftsearch: disallowed LTO section ".llvmbc" in #cgo LDFLAGS: /build/source/deps/libs/linux-arm64-musl/libtantivy_go.a
-+  postInstall = ''
-+    llvm-objcopy --remove-section=.llvmbc --remove-section=.llvmcmd $out/lib/libtantivy_go.a
-+  '';
-+
-   meta = {
-     description = "Tantivy go bindings";
-     homepage = "https://github.com/anyproto/tantivy-go";
+(cherry picked from commit 67dce4b0e5bf28908d6fadd789d56baba2defa95)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597704
+base-commit: 62404fa8e88474b14b1b0781dbd2b1523fa05f3c
