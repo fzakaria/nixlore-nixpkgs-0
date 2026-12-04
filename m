@@ -1,27 +1,24 @@
-From: "pseudocc" <pseudocc@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ipu7: update to support "media: i2c: cvs"
-Date: Thu, 03 Dec 2026 09:30:24 +0000
-Message-ID: <579785.rc4782556715@nixpkgs.nixlore.dev>
-In-Reply-To: <579785.rc4762446460@nixpkgs.nixlore.dev>
-References: <579785@nixpkgs.nixlore.dev> <579785.rc4762446460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Fri, 04 Dec 2026 18:05:09 +0000
+Message-ID: <579760.rc4803793853@nixpkgs.nixlore.dev>
+In-Reply-To: <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev> <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579785#discussion_r4782556715
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4803793853
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ip/ipu7-camera-bins/package.nix b/pkgs/by-name/ip/ipu7-camera-bins/package.nix
-> @@ -70,5 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
->        lib.maintainers.pseudocc
->      ];
->      platforms = [ "x86_64-linux" ];
-> +    broken = lib.versionOlder stdenv.cc.libc.version "2.43";
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -862,4 +864,8 @@ The following compliance items are not yet automated and must be verified manual
+>    A service with `warnings = [ "..." ]` must surface the warning to the user.
+>    On NixOS these are `builtins.warn` messages emitted during evaluation.
+>  
+> +- **sharedDir is writable by every service user.**
 
-I was using an overlay on top of 26.05 at that time:
-```
-nix-repl> pkgs.stdenv.cc.libc.version
-"2.42"
-```
-Let me remove this line.
+I'm not 100% sure I understand what `sharedDir` is here, it's only a dir for the testers? or it's something that the new identity submodule uses?
+
+If only for the tests, I think it would be useful to mention that fact here, where the term is first used/defined 🤔
