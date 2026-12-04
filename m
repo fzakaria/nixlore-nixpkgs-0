@@ -1,36 +1,37 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/13]_openafs:_1.8.16.1_=E2=86=92_1.8.17,_packaging?= =?utf-8?q?_cleanup?=
-Date: Fri, 04 Dec 2026 04:46:12 +0000
-Message-ID: <597211.c7401616283@nixpkgs.nixlore.dev>
-In-Reply-To: <597211@nixpkgs.nixlore.dev>
-References: <597211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: 1.4.7 -> 1.4.8
+Date: Fri, 04 Dec 2026 05:26:29 +0000
+Message-ID: <597206.c7402382396@nixpkgs.nixlore.dev>
+In-Reply-To: <597206@nixpkgs.nixlore.dev>
+References: <597206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597211#issuecomment-7401616283
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597206#issuecomment-7402382396
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
 
-Command: `nixpkgs-review pr 597211`
-Commit: `8adedae5d46c0e6e90b10e82d8d025d56a6f9039`
+Command: `nixpkgs-review pr 597206`
+Commit: [`bf42556a6202abea4c3281f4e0c7e882dbbb99af`](https://github.com/NixOS/nixpkgs/commit/bf42556a6202abea4c3281f4e0c7e882dbbb99af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf42556a6202abea4c3281f4e0c7e882dbbb99af..pull/597206/head))
+Merge: [`db8f210e4b710de4c943d0472b78901f7a2229ec`](https://github.com/NixOS/nixpkgs/commit/db8f210e4b710de4c943d0472b78901f7a2229ec)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/47270009781/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  ✅ 10 packages built:
+  :white_check_mark: 1 package built:
 
-- kstart
-- linuxPackages.openafs (linuxKernel.packages.linux_6_18.openafs, linuxPackages.openafs_1_8)
-- linuxKernel.packages.linux_6_6.openafs (linuxKernel.packages.linux_6_6.openafs_1_8)
-- linuxPackages_latest.openafs (linuxPackages_latest.openafs_1_8)
-- linuxKernel.packages.linux_6_1.openafs (linuxKernel.packages.linux_6_1.openafs_1_8)
-- linuxKernel.packages.linux_6_12.openafs (linuxKernel.packages.linux_6_12.openafs_1_8)
-- linuxPackages_xanmod.openafs (linuxPackages_xanmod.openafs_1_8, linuxKernel.packages.linux_xanmod.openafs_1_8, linuxKernel.packages.linux_xanmod.openafs)
-- linuxPackages_zen.openafs (linuxKernel.packages.linux_zen.openafs, linuxPackages_zen.openafs_1_8)
-- openafs
-- linuxPackages_xanmod_stable.openafs (linuxPackages_xanmod_stable.openafs_1_8, linuxKernel.packages.linux_xanmod_latest.openafs_1_8, linuxPackages_xanmod_latest.openafs)
+- clementine
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clementine
