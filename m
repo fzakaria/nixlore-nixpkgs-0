@@ -1,15 +1,72 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Martin1887" <Martin1887@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rog-control-center: fix autoStart desktop file path for asusctl 6.5.0
-Date: Fri, 04 Dec 2026 18:13:31 +0000
-Message-ID: <597582.merged.1796408011@nixpkgs.nixlore.dev>
-In-Reply-To: <597582@nixpkgs.nixlore.dev>
-References: <597582@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.pop-shell does not work anymore (GNOME 51+)
+Date: Fri, 04 Dec 2026 18:13:47 +0000
+Message-ID: <597596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597582
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597596
+X-GitHub-Login: Martin1887
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 350c1f774c224680de434a5000d0c891e91f3e2f.
+### Nixpkgs version
+
+- Stable (26.11)
+
+### Describe the bug
+
+The pop-shell repository has not been updated for years except to change the GNOME compatible versions, but GNOME 51 introduced breaking changes and it is not being adapted (although some forks exist).
+
+Therefore, `gnomeExtensions.pop-shell` package should be removed from nixos-26-11 and more recent branches.
+
+### Steps to reproduce
+
+1. The repository is not updated and the extension is not compatible with GNOME 51.
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+A non-working package is not available in Nixpkgs. Consider adding some of the forks.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+NixOS 26.11.
+
+### Notify maintainers
+
+
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+_No response_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/597596
