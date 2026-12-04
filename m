@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aiven_aiven: 4.66.0 -> 4.67.0
-Date: Fri, 04 Dec 2026 01:13:33 +0000
-Message-ID: <597233.merged.1796346813@nixpkgs.nixlore.dev>
-In-Reply-To: <597233@nixpkgs.nixlore.dev>
-References: <597233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradient: 2.1.0 -> 2.1.1
+Date: Fri, 04 Dec 2026 01:29:16 +0000
+Message-ID: <597168.merged.1796347756@nixpkgs.nixlore.dev>
+In-Reply-To: <597168@nixpkgs.nixlore.dev>
+References: <597168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597233
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3400c397d1f7d06b70be14b80753019d90c7e0b7.
+Merged into master as aeedb093c55f6ccd71cd4f839a57e64481e923fe.
