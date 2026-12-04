@@ -1,53 +1,72 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] WIP nip4: init
-Date: Fri, 04 Dec 2026 12:21:26 +0000
-Message-ID: <597477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vips: 8.18.8 -> 8.19.0
+Date: Fri, 04 Dec 2026 12:21:27 +0000
+Message-ID: <597477.patch.cf4e1d2ea2a6@nixpkgs.nixlore.dev>
+In-Reply-To: <597477@nixpkgs.nixlore.dev>
+References: <597477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597477/commits/cf4e1d2ea2a63f4d1949919509104457455ff72c
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **vips: 8.18.8 -> 8.19.0**
-- **vipsdisp: 4.1.4 -> 4.2.1**
-- **WIP nip4: init**
+Diff: https://github.com/libvips/libvips/compare/v8.18.8...v8.19.0
 
-## Things done
+Changelog: https://github.com/libvips/libvips/blob/refs/tags/v8.19.0/ChangeLog
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Without building deprecated components (which vips no longer does by
+default), imaginary now fails to build with
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+    In file included from vendor/github.com/h2non/bimg/vips.go:5:
+    ./vips.h:5:10: fatal error: vips/vips7compat.h: No such file or directory
+        5 | #include <vips/vips7compat.h>
+          |          ^~~~~~~~~~~~~~~~~~~~
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597477
-base-commit: f645963435e32b2c066914b8174c463fe3011723
+ pkgs/by-name/vi/vips/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
+index 7d1513605993..e1255d47cb6a 100644
+--- a/pkgs/by-name/vi/vips/package.nix
++++ b/pkgs/by-name/vi/vips/package.nix
+@@ -54,11 +54,12 @@
+   # passthru
+   testers,
+   nix-update-script,
++  imaginary,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vips";
+-  version = "8.18.8";
++  version = "8.19.0";
+ 
+   outputs = [
+     "bin"
+@@ -72,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libvips";
+     repo = "libvips";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Phw1eTZM9JSo200buW4AWCQnWwOWtnPeK3VuCWWgfp8=";
++    hash = "sha256-GyaJIJbl7QZZhrl90hsiBJEjNdJtvHLNJO50mEo+tMo=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''
+@@ -134,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
++    (lib.mesonBool "deprecated" true)
+     (lib.mesonEnable "pdfium" false)
+     (lib.mesonEnable "nifti" false)
+     (lib.mesonEnable "spng" false) # we want to use libpng
+@@ -155,6 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
+         package = finalAttrs.finalPackage;
+         command = "vips --version";
+       };
++      inherit imaginary;
+     };
+     updateScript = nix-update-script {
+       extraArgs = [
