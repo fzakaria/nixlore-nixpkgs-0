@@ -1,50 +1,50 @@
 From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] perlPackages.ArchiveZipSimpleZip: init at 1.002
-Date: Fri, 04 Dec 2026 11:34:43 +0000
-Message-ID: <597471.patch.b7a1fa1ac485@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] perlPackages.AuthCAS: init at 1.7
+Date: Fri, 04 Dec 2026 11:34:44 +0000
+Message-ID: <597471.patch.ef1f346731b2@nixpkgs.nixlore.dev>
 In-Reply-To: <597471@nixpkgs.nixlore.dev>
 References: <597471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597471/commits/b7a1fa1ac485a8aa18e760ba60b9300a119667a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597471/commits/ef1f346731b23a371e25bf9341346607b002e2b7
 X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2b913c22a2f2556e63e82394685f50618a7eb36)
+(cherry picked from commit 1be2a659747ff32b346798a6c47893bfa560c0c0)
 ---
  pkgs/top-level/perl-packages.nix | 27 +++++++++++++++++++++++++++
  1 file changed, 27 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c29744efbcb8..d14fa51d06eb 100644
+index d14fa51d06eb..4ab8facf8ce9 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1846,6 +1846,33 @@ with self;
+@@ -1533,6 +1533,33 @@ with self;
      };
    };
  
-+  ArchiveZipSimpleZip = buildPerlPackage {
-+    pname = "Archive-Zip-SimpleZip";
-+    version = "1.002";
++  AuthCAS = buildPerlPackage {
++    pname = "AuthCAS";
++    version = "1.7";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PM/PMQS/Archive-Zip-SimpleZip-1.002.tar.gz";
-+      hash = "sha256-dPPy4zbEtSl3U5i70OmrP0ACCzcwtc5th6wNq6umr2Q=";
++      url = "mirror://cpan/authors/id/O/OS/OSALAUN/AuthCAS-1.7.tar.gz";
++      hash = "sha256-IiLrh2ZCk5I45z0X9UIRFhc78/y8TTqPnMVSCw8qL1c=";
 +    };
 +    propagatedBuildInputs = [
-+      IOCompress
++      IOSocketSSL
++      LWP
 +    ];
 +    checkInputs = [
 +      TestPod
-+      TestCPANMeta
-+      TestCPANMetaJSON
++      TestPodCoverage
 +    ];
 +    strictDeps = true;
 +    __structuredAttrs = true;
 +    meta = {
-+      homepage = "https://github.com/pmqs/Archive-Zip-SimpleZip";
-+      description = "Read and Write Zip Archives";
++      homepage = "https://sourcesup.renater.fr/projects/perlcas/";
++      description = "Client library for JA-SIG CAS 2.0 authentication server";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -52,6 +52,6 @@ index c29744efbcb8..d14fa51d06eb 100644
 +    };
 +  };
 +
-   AstroFITSHeader = buildPerlModule {
-     pname = "Astro-FITS-Header";
-     version = "3.09";
+   ArchiveLibarchive = buildPerlPackage {
+     pname = "Archive-Libarchive";
+     version = "0.09";
