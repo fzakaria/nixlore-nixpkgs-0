@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nihaals" <nihaals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.quarto.quarto: 1.139.0 -> 1.140.0
-Date: Fri, 04 Dec 2026 10:16:07 +0000
-Message-ID: <597186.c7408467958@nixpkgs.nixlore.dev>
-In-Reply-To: <597186@nixpkgs.nixlore.dev>
-References: <597186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rex-terminal, rex-server, rex-terminfo: init
+Date: Fri, 04 Dec 2026 10:42:05 +0000
+Message-ID: <597185.rc4798710683@nixpkgs.nixlore.dev>
+In-Reply-To: <597185@nixpkgs.nixlore.dev>
+References: <597185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597186#issuecomment-7408467958
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597185#discussion_r4798710683
+X-GitHub-Login: nihaals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maj0e wants to merge this PR.
+> diff --git a/pkgs/by-name/re/rex-terminfo/package.nix b/pkgs/by-name/re/rex-terminfo/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "rex-terminfo";
+> +  version = "1.0.1";
+> +
+> +  # The binary-only server archives do not include the compiled terminfo entry
+> +  src = fetchurl {
+> +    url = "https://pkgs.superlogical.com/rex/nix/stable/${finalAttrs.version}.tar.gz";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: maj0e is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-
-:x: Pull Request could not be merged (#305350)
+Not sure what's preferred but you can get the terminfo .ti with `rex terminfo show`. My package during the beta was compiling it myself with `tic`. I made it an output part of the main Rex server package similar to Ghostty's package.
