@@ -1,44 +1,39 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ardour: add updateScript
-Date: Fri, 04 Dec 2026 20:19:17 +0000
-Message-ID: <597632.patch.49752f79b99f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ardour: 9.10 -> 9.11
+Date: Fri, 04 Dec 2026 20:19:18 +0000
+Message-ID: <597632.patch.e1b73cc7e146@nixpkgs.nixlore.dev>
 In-Reply-To: <597632@nixpkgs.nixlore.dev>
 References: <597632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597632/commits/49752f79b99fc41baf6e42c6eaa943201b937527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597632/commits/e1b73cc7e1460f73f8d8f3ef35280d308faab237
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/ardour/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ar/ardour/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ar/ardour/package.nix b/pkgs/by-name/ar/ardour/package.nix
-index 1035532ce49c..95d96ddf6428 100644
+index 95d96ddf6428..8394a5ece6ef 100644
 --- a/pkgs/by-name/ar/ardour/package.nix
 +++ b/pkgs/by-name/ar/ardour/package.nix
-@@ -71,6 +71,7 @@
-   libjpeg,
-   optimize ? true, # disable to print Lua DSP script output to stdout
-   videoSupport ? true,
-+  nix-update-script,
- }:
- let
-   videoInputs = [
-@@ -218,6 +219,13 @@ let
-       runHook postHook
-     '';
+@@ -88,14 +88,14 @@ let
  
-+    passthru.updateScript = nix-update-script {
-+      extraArgs = [
-+        "--url"
-+        "https://github.com/Ardour/ardour"
-+      ];
-+    };
-+
-     meta = {
-       description = "Multi-track hard disk recording software";
-       longDescription = ''
+   generic = stdenv.mkDerivation (finalAttrs: {
+     pname = "ardour";
+-    version = "9.10";
++    version = "9.11";
+ 
+     # We can't use `fetchFromGitea` here, as attempting to fetch release archives from git.ardour.org
+     # result in an empty archive. See https://tracker.ardour.org/view.php?id=7328 for more info.
+     src = fetchgit {
+       url = "git://git.ardour.org/ardour/ardour.git";
+       tag = finalAttrs.version;
+-      hash = "sha256-0325KN8TccXPP9OCyah60zHbsI8WrFNianOf8CvrcUU=";
++      hash = "sha256-V2q9ccDcH/UPbBEkI5pHPKQVDWcF/6fzD/EPmpOiePg=";
+     };
+ 
+     patches = [
