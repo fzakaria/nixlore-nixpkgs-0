@@ -1,51 +1,24 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.11.0 -> 26.12.0
-Date: Fri, 04 Dec 2026 00:13:46 +0000
-Message-ID: <597259.c7396529914@nixpkgs.nixlore.dev>
-In-Reply-To: <597259@nixpkgs.nixlore.dev>
-References: <597259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] brave, brave-origin: 1.100.59 -> 1.100.62
+Date: Fri, 04 Dec 2026 00:17:55 +0000
+Message-ID: <597272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597259#issuecomment-7396529914
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #597022.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 597259 --additional-package actual-server.tests`
-Commit: `5339bf2aee970e98c4960266ca8a0ca0e8ede2cc`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- actual-server.tests
-
-  ✅ 2 packages built:
-
-- actual-client
-- actual-server
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- actual-server.tests
-
-  ✅ 2 packages built:
-
-- actual-server
-- actual-client
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- actual-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/597272
+base-commit: 293268b2679169b3d2d348fd3a8d53efe7551df2
