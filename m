@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.snuffleupagus: 0.14.0 -> 0.15.0
-Date: Fri, 04 Dec 2026 20:31:24 +0000
-Message-ID: <597639.patch.1bb53ae12364@nixpkgs.nixlore.dev>
-In-Reply-To: <597639@nixpkgs.nixlore.dev>
-References: <597639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] single-file-cli: 1.1.49 -> 2.32.0
+Date: Fri, 04 Dec 2026 20:31:29 +0000
+Message-ID: <597638.r6196343325@nixpkgs.nixlore.dev>
+In-Reply-To: <597638@nixpkgs.nixlore.dev>
+References: <597638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597639/commits/1bb53ae12364865752ab695cb8d12dd95f509c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638#pullrequestreview-6196343325
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78e41b6a298f57eb4402f7978d17decd563e54c9)
----
- pkgs/development/php-packages/snuffleupagus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
-index 9fc131c92ec6..8dcc5f7ce2c8 100644
---- a/pkgs/development/php-packages/snuffleupagus/default.nix
-+++ b/pkgs/development/php-packages/snuffleupagus/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPecl (finalAttrs: {
-   pname = "snuffleupagus";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "jvoisin";
-     repo = "snuffleupagus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pSLJsAi6Ex5E8ZeNuIlXSFutBbBMmvYdUzosFNSzqfg=";
-+    hash = "sha256-zliGhlbqIUBMf/ZDzDciXybOQdLC7a3e2ZzGsShYtO4=";
-   };
- 
-   buildInputs = [
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
