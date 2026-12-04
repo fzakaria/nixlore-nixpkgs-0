@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] pdfding: 1.15.0 -> 1.15.1
-Date: Fri, 04 Dec 2026 22:51:16 +0000
-Message-ID: <597650.r6197970037@nixpkgs.nixlore.dev>
-In-Reply-To: <597650@nixpkgs.nixlore.dev>
-References: <597650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] colmena: 0.4.0 -> 0.5.0
+Date: Fri, 04 Dec 2026 22:52:54 +0000
+Message-ID: <597706.merged.1796424774@nixpkgs.nixlore.dev>
+In-Reply-To: <597706@nixpkgs.nixlore.dev>
+References: <597706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597650#pullrequestreview-6197970037
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597706
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Merged into release-26.05 as c1c79938d4dfc1042da0481cc7e48c2ed89aeac9.
