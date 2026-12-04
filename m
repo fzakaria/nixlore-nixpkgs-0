@@ -1,23 +1,15 @@
-From: "cornservant" <cornservant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tracy: 0.13.1 -> {0.14.1, 0.15.0}
-Date: Tue, 01 Dec 2026 17:36:57 +0000
-Message-ID: <590887.rc4758283909@nixpkgs.nixlore.dev>
-In-Reply-To: <590887.rc4757846256@nixpkgs.nixlore.dev>
-References: <590887@nixpkgs.nixlore.dev> <590887.rc4757846256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcore-cli: 1.6.9 -> 1.6.10
+Date: Fri, 04 Dec 2026 18:05:24 +0000
+Message-ID: <590914.merged.1796407524@nixpkgs.nixlore.dev>
+In-Reply-To: <590914@nixpkgs.nixlore.dev>
+References: <590914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887#discussion_r4758283909
-X-GitHub-Login: cornservant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590914
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1813,9 +1813,9 @@ with pkgs;
->    tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
->  
->    inherit (callPackages ../by-name/tr/tracy/package-versions.nix { })
-> -    tracy_0_11
-> -    tracy_0_12
-
-Right, I added them to the aliases now.
+Merged into master as f2dc43a97684d2fe92906243fa3a9a246e7ea930.
