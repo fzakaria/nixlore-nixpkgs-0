@@ -1,53 +1,33 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "Fijxu" <fijxu@nadeko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: use `ssl_encrypted_hello_key` for Angie
-Date: Fri, 04 Dec 2026 20:06:16 +0000
-Message-ID: <597628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: use `ssl_encrypted_hello_key` for Angie
+Date: Fri, 04 Dec 2026 20:06:17 +0000
+Message-ID: <597628.patch.22fd3e6fd289@nixpkgs.nixlore.dev>
+In-Reply-To: <597628@nixpkgs.nixlore.dev>
+References: <597628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597628/commits/22fd3e6fd28939865eaedd711658c61d78495a9b
 X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses `ssl_encrypted_hello_key` for ECH when using Angie (NGINX Fork) webserver, as they use that configuration option to set the ECH key.
-
-Related: https://github.com/webserver-llc/angie/issues/168
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597628
-base-commit: a5b684ce6f5c761f6a5b07399051177663d89771
+ nixos/modules/services/web-servers/nginx/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 9cff45b1df2d..a767fe7b65d1 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -257,7 +257,9 @@ let
+             ''}
+ 
+             ${optionalString cfg.encryptedClientHello.enable ''
+-              ssl_ech_file ${cfg.encryptedClientHello.configFile};
++              ${
++                if cfg.package.pname == "angie" then "ssl_encrypted_hello_key" else "ssl_ech_file"
++              } ${cfg.encryptedClientHello.configFile};
+             ''}
+ 
+             ${optionalString cfg.recommendedBrotliSettings ''
