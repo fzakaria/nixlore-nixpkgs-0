@@ -1,15 +1,15 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "vlasp" <vlasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.7.0
-Date: Fri, 04 Dec 2026 15:10:48 +0000
-Message-ID: <595970.c7415459242@nixpkgs.nixlore.dev>
-In-Reply-To: <595970@nixpkgs.nixlore.dev>
-References: <595970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: backport display matrix preservation fix
+Date: Fri, 04 Dec 2026 17:26:31 +0000
+Message-ID: <597067.c7418944593@nixpkgs.nixlore.dev>
+In-Reply-To: <597067@nixpkgs.nixlore.dev>
+References: <597067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7415459242
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597067#issuecomment-7418944593
+X-GitHub-Login: vlasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied the feedback, and did a bumup to the version released today. @SuperSandro2000
+Thanks! Moved it into `patches` with `fetchurl` and the github.com/raw URL.
