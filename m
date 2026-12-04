@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel/common-config: fix build on i686
-Date: Fri, 04 Dec 2026 06:32:37 +0000
-Message-ID: <597165.r6184504023@nixpkgs.nixlore.dev>
-In-Reply-To: <597165@nixpkgs.nixlore.dev>
-References: <597165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: 1.4.7 -> 1.4.8
+Date: Fri, 04 Dec 2026 06:35:09 +0000
+Message-ID: <597206.c7403611864@nixpkgs.nixlore.dev>
+In-Reply-To: <597206@nixpkgs.nixlore.dev>
+References: <597206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597165#pullrequestreview-6184504023
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597206#issuecomment-7403611864
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1797 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+@NixOS/nixpkgs-merge-bot merge
