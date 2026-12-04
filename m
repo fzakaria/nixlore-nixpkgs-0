@@ -1,42 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Samoonfire" <Samoonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nginx-exporter: 1.5.3 -> 1.5.4
-Date: Fri, 04 Dec 2026 19:29:08 +0000
-Message-ID: <597619.patch.478cf9f9d70d@nixpkgs.nixlore.dev>
-In-Reply-To: <597619@nixpkgs.nixlore.dev>
-References: <597619@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_teamspeak6-client_6.0.0-beta5.1_=E2=86=92_6.0.0?= =?utf-8?q?-beta5.2?=
+Date: Fri, 04 Dec 2026 19:29:17 +0000
+Message-ID: <597620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597619/commits/478cf9f9d70da6914e63a1970f897728b94c7519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597620
+X-GitHub-Login: Samoonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-nginx-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix b/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
-index 1b6d09f3cabd..509614daea98 100644
---- a/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "nginx_exporter";
--  version = "1.5.3";
-+  version = "1.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "nginx";
-     repo = "nginx-prometheus-exporter";
-     rev = "v${version}";
--    sha256 = "sha256-TrLgMYzlvTWgGfFkpGziflx6t7k0zee7IlpTraBEinw=";
-+    sha256 = "sha256-ahrBd1JaGhSoG9UVXKKd0XRqSaHHFO7C4qVHTo1Yoc4=";
-   };
- 
--  vendorHash = "sha256-56jLUx/0kJIa+rk0k/ZBuV18Egy00AmzHZnvKXWHjf0=";
-+  vendorHash = "sha256-lyjttPfNIGTNW0iLxjP2/J09WmPDhD3jjvzfFi5twLo=";
- 
-   ldflags =
-     let
+- Unstable (27.05)
+
+### Package name
+
+teamspeak6-client
+
+### Upstream version
+
+6.0.0-beta5.2
+
+### Nixpkgs version
+
+6.0.0-beta5.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+TeamSpeak Devs have advised to update to the latest version as soon as possible, however they have not yet disclosed CVE/vulnerability details.
+https://community.teamspeak.com/t/teamspeak-6-0-0-beta5-2-security-hotfix/65931
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/597620
