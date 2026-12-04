@@ -1,49 +1,44 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ardour: add updateScript and update
-Date: Fri, 04 Dec 2026 20:19:16 +0000
-Message-ID: <597632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ardour: add updateScript
+Date: Fri, 04 Dec 2026 20:19:17 +0000
+Message-ID: <597632.patch.49752f79b99f@nixpkgs.nixlore.dev>
+In-Reply-To: <597632@nixpkgs.nixlore.dev>
+References: <597632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597632/commits/49752f79b99fc41baf6e42c6eaa943201b937527
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597632
-base-commit: a5b684ce6f5c761f6a5b07399051177663d89771
+ pkgs/by-name/ar/ardour/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/ar/ardour/package.nix b/pkgs/by-name/ar/ardour/package.nix
+index 1035532ce49c..95d96ddf6428 100644
+--- a/pkgs/by-name/ar/ardour/package.nix
++++ b/pkgs/by-name/ar/ardour/package.nix
+@@ -71,6 +71,7 @@
+   libjpeg,
+   optimize ? true, # disable to print Lua DSP script output to stdout
+   videoSupport ? true,
++  nix-update-script,
+ }:
+ let
+   videoInputs = [
+@@ -218,6 +219,13 @@ let
+       runHook postHook
+     '';
+ 
++    passthru.updateScript = nix-update-script {
++      extraArgs = [
++        "--url"
++        "https://github.com/Ardour/ardour"
++      ];
++    };
++
+     meta = {
+       description = "Multi-track hard disk recording software";
+       longDescription = ''
