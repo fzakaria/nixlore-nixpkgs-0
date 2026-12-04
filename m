@@ -1,65 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.asyncssh: use finalAttrs
-Date: Fri, 04 Dec 2026 17:29:01 +0000
-Message-ID: <597578.patch.339d750a4613@nixpkgs.nixlore.dev>
-In-Reply-To: <597578@nixpkgs.nixlore.dev>
-References: <597578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flite: enable strictDeps, structuredAttrs, use tag
+Date: Fri, 04 Dec 2026 17:29:26 +0000
+Message-ID: <597579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597578/commits/339d750a4613c058c110e25a4e594c8ce9eb2501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597579
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e282f2f2789b4e371c869def0a6446fbff8ad3f5)
----
- pkgs/development/python-modules/asyncssh/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-index d691bea83589..595ef16723a8 100644
---- a/pkgs/development/python-modules/asyncssh/default.nix
-+++ b/pkgs/development/python-modules/asyncssh/default.nix
-@@ -18,7 +18,7 @@
-   typing-extensions,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "asyncssh";
-   version = "2.24.2";
-   pyproject = true;
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ronf";
-     repo = "asyncssh";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
-   };
- 
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     openssl
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   patches = [
-     # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
-@@ -81,7 +81,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Asynchronous SSHv2 Python client and server library";
-     homepage = "https://asyncssh.readthedocs.io/";
--    changelog = "https://github.com/ronf/asyncssh/blob/v${version}/docs/changes.rst";
-+    changelog = "https://github.com/ronf/asyncssh/blob/${finalAttrs.src.tag}/docs/changes.rst";
-     license =
-       with lib.licenses;
-       OR [
-@@ -90,4 +90,4 @@ buildPythonPackage rec {
-       ];
-     maintainers = [ ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597579
+base-commit: 304637077110476be54acd84a19abe03ad77ff95
