@@ -1,45 +1,36 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tensorboard: 2.21.0 -> 2.22.0
-Date: Fri, 04 Dec 2026 07:17:49 +0000
-Message-ID: <597376.patch.199f12256ae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.torchrl: disable flaky tests
+Date: Fri, 04 Dec 2026 07:17:50 +0000
+Message-ID: <597376.patch.8c5c7da8247e@nixpkgs.nixlore.dev>
 In-Reply-To: <597376@nixpkgs.nixlore.dev>
 References: <597376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597376/commits/199f12256ae9d987108d3a19a291a850817272f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597376/commits/8c5c7da8247e957df1a3f13cadd90cb461fa9098
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tensorflow/tensorboard/compare/2.21.0...2.22.0
-
-Changelog: https://github.com/tensorflow/tensorboard/blob/2.22.0/RELEASE.md
-
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/tensorboard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/torchrl/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
-index c81d8b3a25ff..5c74ce67260c 100644
---- a/pkgs/development/python-modules/tensorboard/default.nix
-+++ b/pkgs/development/python-modules/tensorboard/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+index db51936c9184..e8e0b1d594f8 100644
+--- a/pkgs/development/python-modules/torchrl/default.nix
++++ b/pkgs/development/python-modules/torchrl/default.nix
+@@ -355,6 +355,12 @@ buildPythonPackage (finalAttrs: {
+     # (in other words, a sandbox issue)
+     "test/services/test_python_executor_service.py::TestPythonExecutorService::test_service_execution"
  
- buildPythonPackage (finalAttrs: {
-   pname = "tensorboard";
--  version = "2.21.0";
-+  version = "2.22.0";
-   format = "wheel";
++    # Flaky: ray.exceptions.OutOfMemoryError: worker(s) were killed due to the node running low
++    # on memory (depends on the load of the build machine)
++    "test/services/test_python_executor_service.py::TestPythonExecutorService::test_multiple_executions"
++    "test/test_inference_server.py::TestRayTransport"
++    "test/test_loggers.py::TestRayLogger::test_csv_logger_returns_ray_logger"
++
+     # Very slow, timing out under load
+     "test/test_distributed.py::TestSyncCollector"
  
-   # tensorflow/tensorboard is built from a downloaded wheel, because
-@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
-     format = "wheel";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-cnkxbctr1bw5HWI96oQVMSmc3hiHMQ6BM7w0qZbTIlU=";
-+    hash = "sha256-rj/XdGYleJqWN2ubZBGNJ0b1/v5gjQm4fx8N+aCIbzQ=";
-   };
- 
-   dependencies = [
