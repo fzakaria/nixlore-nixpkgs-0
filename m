@@ -1,32 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coconut: use python313
-Date: Fri, 04 Dec 2026 05:03:17 +0000
-Message-ID: <597338.patch.01af4dfce538@nixpkgs.nixlore.dev>
-In-Reply-To: <597338@nixpkgs.nixlore.dev>
-References: <597338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] python312Packages.coconut: 3.2.0 -> 3.3.1
+Date: Fri, 04 Dec 2026 05:03:26 +0000
+Message-ID: <597339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597338/commits/01af4dfce538ddfb03185a27edb3de3e8389d5d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597339
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0b925fcfdbd86f6d4fdcd2cc7ac54b20d77df062)
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #596737.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b942cd0bfbed..7befc6e220d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1436,7 +1436,7 @@ with pkgs;
- 
-   fedora-backgrounds = recurseIntoAttrs (callPackage ../data/misc/fedora-backgrounds { });
- 
--  coconut = with python312Packages; toPythonApplication coconut;
-+  coconut = with python313Packages; toPythonApplication coconut;
- 
-   corsair = with python3Packages; toPythonApplication corsair-scan;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597339
+base-commit: a8cc5a6ae2a6630106b23c7861eab8b1bd9acc42
