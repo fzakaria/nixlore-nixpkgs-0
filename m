@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lunar-seal" <lunar-seal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openrc: init at 0.64.0; nixos/modular-services: make backend switchable; nixos/modular-services: add OpenRC consumer; nixos/tests: added openrc
-Date: Fri, 04 Dec 2026 11:12:40 +0000
-Message-ID: <597017.c7409785191@nixpkgs.nixlore.dev>
-In-Reply-To: <597017@nixpkgs.nixlore.dev>
-References: <597017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chuckya: 0-unstable-2026-11-19 -> 0-unstable-2026-12-07
+Date: Fri, 04 Dec 2026 15:46:35 +0000
+Message-ID: <597046.c7416383617@nixpkgs.nixlore.dev>
+In-Reply-To: <597046@nixpkgs.nixlore.dev>
+References: <597046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597017#issuecomment-7409785191
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597046#issuecomment-7416383617
+X-GitHub-Login: lunar-seal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks, huh, I somehow missed that a PR for mastodon 5.0 already exists.
+I agree to wait on that then.
 
-https://discourse.nixos.org/t/thoughts-and-architectural-questions-about-the-modular-services-framework/81643/1
+I was getting from that commit https://github.com/mastodon/mastodon/commit/923e082044f7e1cc7456866594e6db905afbad61 that mastodon wants a specific ruby version. But I agree it should be fine to deviate from the patch level, unless some extraordinary circumstances happen.
+
+I'll test chuckya just with a bumped version and the mastodon 5.0 pr then.
