@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] pdfding: 1.15.0 -> 1.15.1
-Date: Fri, 04 Dec 2026 22:59:46 +0000
-Message-ID: <597650.c7426575274@nixpkgs.nixlore.dev>
-In-Reply-To: <597650@nixpkgs.nixlore.dev>
-References: <597650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.flatlatex: fix build/test on python 3.14
+Date: Fri, 04 Dec 2026 23:01:03 +0000
+Message-ID: <597708.c7426600105@nixpkgs.nixlore.dev>
+In-Reply-To: <597708@nixpkgs.nixlore.dev>
+References: <597708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597650#issuecomment-7426575274
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597708#issuecomment-7426600105
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.11 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Command: `nixpkgs-review pr 597708`
+Commit: [`16be2f34dbb4c1f45dc919d506709656e3a849e3`](https://github.com/NixOS/nixpkgs/commit/16be2f34dbb4c1f45dc919d506709656e3a849e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16be2f34dbb4c1f45dc919d506709656e3a849e3..pull/597708/head))
+Merge: [`b9f6d3dea27786fb7877c0ce4dfd4eab973966e9`](https://github.com/NixOS/nixpkgs/commit/b9f6d3dea27786fb7877c0ce4dfd4eab973966e9)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/47442839435/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.flatlatex
+- python314Packages.flatlatex
+- python314Packages.euporie
+- python313Packages.euporie
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.flatlatex
+- python314Packages.flatlatex
+- python313Packages.euporie
+- python314Packages.euporie
