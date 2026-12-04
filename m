@@ -1,52 +1,32 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {pangolin-cli: allow darwin local networking, fosrl-newt: 1.20.1 -> 1.21.0}
-Date: Fri, 04 Dec 2026 10:28:06 +0000
-Message-ID: <597451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pangolin-cli: allow darwin local networking
+Date: Fri, 04 Dec 2026 10:28:07 +0000
+Message-ID: <597451.patch.7213b5bd5047@nixpkgs.nixlore.dev>
+In-Reply-To: <597451@nixpkgs.nixlore.dev>
+References: <597451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597451/commits/7213b5bd5047d0bb5bbd33c27a5a03a91a0c1de8
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-diff: [1.20.1...1.21.0](https://github.com/fosrl/newt/compare/v1.20.1...1.21.0)
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597451
-base-commit: 0324824d391a4e41433870897588d2e97cd8b812
+ pkgs/by-name/pa/pangolin-cli/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
+index 6fff7c0faad2..d49c5672ef09 100644
+--- a/pkgs/by-name/pa/pangolin-cli/package.nix
++++ b/pkgs/by-name/pa/pangolin-cli/package.nix
+@@ -47,6 +47,9 @@ buildGoModule (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  # needed to pass the test suite
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Pangolin CLI tool and VPN client";
+     homepage = "https://github.com/fosrl/cli";
