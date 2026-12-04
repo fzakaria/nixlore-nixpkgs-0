@@ -1,8 +1,8 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.11] linuxPackages.aws-neuronx: fix makeFlags passing with structuredAttrs
-Date: Fri, 04 Dec 2026 05:20:37 +0000
-Message-ID: <597279.closed.1796361637@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 05:20:40 +0000
+Message-ID: <597279.reopened.1796361640@nixpkgs.nixlore.dev>
 In-Reply-To: <597279@nixpkgs.nixlore.dev>
 References: <597279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
