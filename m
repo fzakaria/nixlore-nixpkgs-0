@@ -1,54 +1,15 @@
-From: "Santhosh Raju" <santhosh.raju@gmail.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libppd: use zlib instead of libz
-Date: Fri, 04 Dec 2026 01:37:03 +0000
-Message-ID: <597295.patch.7a7e9410345f@nixpkgs.nixlore.dev>
-In-Reply-To: <597295@nixpkgs.nixlore.dev>
-References: <597295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 2.8.0 -> 2.9.1
+Date: Fri, 04 Dec 2026 01:37:05 +0000
+Message-ID: <597246.c7398035299@nixpkgs.nixlore.dev>
+In-Reply-To: <597246@nixpkgs.nixlore.dev>
+References: <597246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597295/commits/7a7e9410345fef3366ccb54cf0fdc2eda1a0f105
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597246#issuecomment-7398035299
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libz is the Sortix fork of zlib 1.2.8. Unlike zlib it rejects
-deflate streams that reach back further than the declared
-window in their header. Loaded through libppd, this serves
-qpdf inside the cups-filters processes and affected PDFs
-print a blank page.
-
-Fixes #592605
-
-Assisted-by: Claude Code (Claude Fable 5.2)
-(cherry picked from commit d8047880b1663fbe468101ec35690a358b5336ca)
----
- pkgs/by-name/li/libppd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libppd/package.nix b/pkgs/by-name/li/libppd/package.nix
-index 5c6879fca097..5681a8830742 100644
---- a/pkgs/by-name/li/libppd/package.nix
-+++ b/pkgs/by-name/li/libppd/package.nix
-@@ -5,11 +5,11 @@
-   ghostscript,
-   lib,
-   libcupsfilters,
--  libz,
-   mupdf,
-   pkg-config,
-   poppler-utils,
-   stdenv,
-+  zlib,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ghostscript
-     libcupsfilters
-     mupdf
--    libz
-+    zlib
-   ];
-   configureFlags = [
-     "--with-mutool-path=${mupdf}/bin/mutool"
+@ofborg test homepage-dashboard
