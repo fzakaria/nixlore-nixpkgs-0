@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stalwart_1: 1.2.2 -> 1.2.3; stalwart_1: fix cargo feature resolution failure with fdb; stalwart_1.webui: 2.1.2 -> 2.1.3
-Date: Fri, 04 Dec 2026 22:35:59 +0000
-Message-ID: <597705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stalwart_1: 1.2.2 -> 1.2.3
+Date: Fri, 04 Dec 2026 22:36:00 +0000
+Message-ID: <597705.patch.b2c74b615b47@nixpkgs.nixlore.dev>
+In-Reply-To: <597705@nixpkgs.nixlore.dev>
+References: <597705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597705/commits/b2c74b615b4779a4c34f497ec9de8dbfe5bde35e
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,48 +26,65 @@ Related to:
  [0] https://github.com/stalwartlabs/stalwart/compare/v1.2.2...v1.2.3#diff-763541ed43f28ea1e62da502d8b90f324aa31695099c86ab60985207d548e1d3R77
  [1] https://github.com/rust-lang/cargo/issues/12336
  [2] https://github.com/rust-secure-code/cargo-auditable/issues/124
-
 ---
+ ...e-foundationdb-feature-for-auditable-builds.patch | 12 ++++++++++++
+ pkgs/by-name/st/stalwart_1/package.nix               | 11 +++++++----
+ 2 files changed, 19 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/st/stalwart_1/001-expose-foundationdb-feature-for-auditable-builds.patch
 
-stalwart_1.webui: 2.1.2 -> 2.1.3
-
-* changelog: https://github.com/stalwartlabs/webui/releases/tag/v2.1.3
-* diff: https://github.com/stalwartlabs/webui/compare/v2.1.2...v2.1.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/597705
-base-commit: 67821ab60ed48c577c4b6e53be700e9d5458b639
+diff --git a/pkgs/by-name/st/stalwart_1/001-expose-foundationdb-feature-for-auditable-builds.patch b/pkgs/by-name/st/stalwart_1/001-expose-foundationdb-feature-for-auditable-builds.patch
+new file mode 100644
+index 000000000000..d5719b8e42e2
+--- /dev/null
++++ b/pkgs/by-name/st/stalwart_1/001-expose-foundationdb-feature-for-auditable-builds.patch
+@@ -0,0 +1,12 @@
++diff --git a/crates/store/Cargo.toml b/crates/store/Cargo.toml
++index e5df1832c..e8d4a1ecc 100644
++--- a/crates/store/Cargo.toml
+++++ b/crates/store/Cargo.toml
++@@ -72,6 +72,7 @@ rocks = ["dep:rocksdb", "dep:rayon", "dep:num_cpus"]
++ sqlite = ["dep:rusqlite", "dep:rayon", "dep:r2d2", "dep:num_cpus", "dep:lru-cache"]
++ postgres = ["dep:tokio-postgres", "dep:deadpool", "dep:deadpool-postgres", "dep:hashbrown", "dep:tokio-rustls", "dep:rustls", "dep:rustls-pki-types", "dep:x509-parser", "dep:futures", "dep:bytes"]
++ mysql = ["dep:mysql_async", "dep:futures"]
+++foundationdb = ["foundation-c"]
++ foundation = ["dep:futures"]
++ foundation-native = ["foundation", "dep:fdb"]
++ foundation-c = ["foundation", "dep:foundationdb", "dep:foundationdb-sys", "dep:libc"]
+diff --git a/pkgs/by-name/st/stalwart_1/package.nix b/pkgs/by-name/st/stalwart_1/package.nix
+index f7fc858aa5bc..955b6fb6c007 100644
+--- a/pkgs/by-name/st/stalwart_1/package.nix
++++ b/pkgs/by-name/st/stalwart_1/package.nix
+@@ -22,7 +22,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -30,10 +30,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "stalwartlabs";
+     repo = "stalwart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FVIOEftgj4lLESkYRrcEqFTkPUZAgGU8jD8D6itPFZg=";
++    hash = "sha256-ulcY/6s7FC07bcAGhHRRquGmuh8Kbt8obEng/jJctfE=";
+   };
+ 
+-  cargoHash = "sha256-OtyYiYoRRyxQ1zuWei0ELlaprg+QfQtEUGEB9tcKhqo=";
++  patches = [
++    ./001-expose-foundationdb-feature-for-auditable-builds.patch
++  ];
++
++  cargoHash = "sha256-/x+DppoqNjKG2lUXRumUHYwcbfsx9Nbe1A97wc1TFv4=";
+ 
+   env = {
+     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
+@@ -87,7 +91,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "-p"
+     "stalwart"
+   ];
+-  cargoTestFlags = finalAttrs.cargoBuildFlags;
+ 
+   # Since 0.16.27 -> 1.0.0, tests have been deleted from upstream and only accessible in a private repository [1].
+   # Therefore, removing all code related to setting up test infra to clean up module, and disable doCheck.
