@@ -1,53 +1,77 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: use fusermount3
-Date: Fri, 04 Dec 2026 17:09:23 +0000
-Message-ID: <597562.c7418513925@nixpkgs.nixlore.dev>
-In-Reply-To: <597562@nixpkgs.nixlore.dev>
-References: <597562@nixpkgs.nixlore.dev>
+Subject: freecad: invisible tooltip text
+Date: Fri, 04 Dec 2026 20:09:14 +0000
+Message-ID: <597630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597562#issuecomment-7418513925
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597630
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+- Unstable (27.05)
 
-Command: `nixpkgs-review pr 597562`
-Commit: [`ee31529e5b1b1cbe01de875298d421e0cda4fbc7`](https://github.com/NixOS/nixpkgs/commit/ee31529e5b1b1cbe01de875298d421e0cda4fbc7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee31529e5b1b1cbe01de875298d421e0cda4fbc7..pull/597562/head))
-Merge: [`35e8ebda7080c02db1d947d8673ad25e7909136f`](https://github.com/NixOS/nixpkgs/commit/35e8ebda7080c02db1d947d8673ad25e7909136f)
+### Describe the bug
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/47381299502/attempts/1
+There is no text in the tooltips
+
+### Steps to reproduce
+
+- Open freecad
+- Try to draw something in the sketcher
+
+### Minimal reproducer
+```nix
+
+```
+### Expected behaviour
+
+There should be dimensions visible in the tooltips
+
+### Screenshots
+
+https://github.com/user-attachments/assets/27f71321-07ad-409c-bf40-5cccfaa9d84b
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.4.0-rc5, NixOS, 27.05 (Axolotl), 27.05.20261201.478c831`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/zf7wvqrsjjlkzc4xxmbf14g315mnsbc4-source`
+
+### Notify maintainers
 
 ---
-### `x86_64-linux`
+@srounce @GrimmTheShrimp @acuteaangle
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-  :white_check_mark: 9 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- backrest
-- redu
-- restic
-- prometheus-restic-exporter
-- resticprofile
-- restique
-- zerobyte
-- deja-dup
-- restic-browser
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- backrest
-- redu
-- restic
-- prometheus-restic-exporter
-- resticprofile
-- restique
-- zerobyte
-- deja-dup
-- restic-browser
+GitHub: https://github.com/NixOS/nixpkgs/issues/597630
