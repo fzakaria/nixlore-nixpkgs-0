@@ -1,52 +1,75 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk: allow libraries to be dlopen'ed
-Date: Fri, 04 Dec 2026 21:11:24 +0000
-Message-ID: <597659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk: allow libraries to be dlopen'ed
+Date: Fri, 04 Dec 2026 21:11:25 +0000
+Message-ID: <597659.patch.b362c1cc990c@nixpkgs.nixlore.dev>
+In-Reply-To: <597659@nixpkgs.nixlore.dev>
+References: <597659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597659/commits/b362c1cc990c2b0d25988b0e9ea289cdb205147a
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the JVM to dlopen libraries on-demand rather than loading all of them at startup.
+This allows the JVM to dlopen libraries on-demand rather than loading
+all of them at startup.
 Also, libmagic is only needed for JDK 8.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597659
-base-commit: 42f946b2173c646eb6814ff8cd62749b653987d1
+ .../development/compilers/openjdk/generic.nix | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
+index d72c3d51c3da..dceaad993f8b 100644
+--- a/pkgs/development/compilers/openjdk/generic.nix
++++ b/pkgs/development/compilers/openjdk/generic.nix
+@@ -239,8 +239,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     # TODO: Many of these should likely be in `nativeBuildInputs`.
+     cpio
+-    # `-lmagic` in NIX_LDFLAGS
+-    file
+     cups
+     freetype
+     alsa-lib
+@@ -423,19 +421,6 @@ stdenv.mkDerivation (finalAttrs: {
+           ]
+         );
+ 
+-    NIX_LDFLAGS = lib.concatStringsSep " " (
+-      lib.optionals (!headless) [
+-        "-lfontconfig"
+-        "-lcups"
+-        "-lXinerama"
+-        "-lXrandr"
+-        "-lmagic"
+-      ]
+-      ++ lib.optionals (!headless && enableGtk) [
+-        (if atLeast11 then "-lgtk-3" else "-lgtk-x11-2.0")
+-        "-lgio-2.0"
+-      ]
+-    );
+   }
+   // lib.optionalAttrs (!atLeast11) {
+     # OpenJDK 8 Hotspot cares about the host(!) version otherwise
+@@ -555,6 +540,20 @@ stdenv.mkDerivation (finalAttrs: {
+   # detect a cyclic reference and abort the build.
+   # To fix that, we need to patch the binaries from each output in separate auto-patchelf executions.
+   dontAutoPatchelf = true;
++  # dlopen'ed libraries
++  appendRunpaths = lib.makeLibraryPath (
++    lib.optional (!atLeast11) file
++    ++ [ glib ]
++    ++ lib.optionals (!headless) (
++      [
++        fontconfig
++        cups
++        libxinerama
++        libxrandr
++      ]
++      ++ lib.optionals enableGtk [ gtk3 ]
++    )
++  );
+   postFixup = ''
+     autoPatchelf -- $out
+   ''
