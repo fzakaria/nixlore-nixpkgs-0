@@ -1,62 +1,76 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "woeter69" <woeter69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] disktree: 0.11.0 -> 1.5.0
-Date: Fri, 04 Dec 2026 14:34:53 +0000
-Message-ID: <597511.c7414546151@nixpkgs.nixlore.dev>
-In-Reply-To: <597511@nixpkgs.nixlore.dev>
-References: <597511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinycc: fix libtcc pkg-config output paths
+Date: Fri, 04 Dec 2026 14:35:05 +0000
+Message-ID: <597521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597511#issuecomment-7414546151
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597521
+X-GitHub-Login: woeter69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6b35390`](https://github.com/Defelo/nixpkgs-review-gha/commit/6b35390e72e1cef2461a3ad41fdaf59c145f17c2))
+Resolves #595326
 
-Command: `nixpkgs-review pr 597511`
-Commit: [`81b093a781d15048495d8c08892fe87957a672eb`](https://github.com/NixOS/nixpkgs/commit/81b093a781d15048495d8c08892fe87957a672eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81b093a781d15048495d8c08892fe87957a672eb..pull/597511/head))
-Merge: [`5f124b53fbc595e87cafb7b784697d9886783c81`](https://github.com/NixOS/nixpkgs/commit/5f124b53fbc595e87cafb7b784697d9886783c81)
+## Problem
+* The generated `pkg-config` file for libtcc `libtcc.pc` contains unresolved `dev` and `lib` output placeholders which were not handled properly affecting applications using TinyCC.
 
-Triggered by @kleinbem (1173376)
-Logs: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/47352714795/attempts/1
+* `makePkgconfigItem` generates a file in a separate derivation and only handles the `out` placeholder.
 
-Download packages from cache:
+* Applications using `pkg-config` constantly fail to find TinyCC's libraries.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/4q9qv264dhnf85rynwv8w2bw8wvdmg95-disktree-1.5.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/dzzri9na7l06h0bnfwzqy3cdnp4sn8sk-disktree-1.5.0
-```
+## Implementation
+
+* Replacing the direct output placeholders with @includedir@ and @libdir@ markers, using Boost's existing implementation.
+* Moved the actual output placeholders into TinyCC's build env using existing `copyPkgconfigItems` hook to substitute the markers with correct output paths during installation.
+
+### Testing
+* Reproduced the issue on revision [2531bcf87](https://github.com/NixOS/nixpkgs/commit/2531bcf87).
+
+* Before the fix, compiling a minimal C program against `libtcc` using `pkg-config` failed.
+
+  ```text
+  main.c:1:10: fatal error: libtcc.h: No such file or directory
+  ```
+* After the fix, compilation, linking and execution succeeded.
+
+  ```text
+  ------- ALL TESTS PASSED --------
+  PASS: libtcc pkg-config integration
+  ```
+* Verified that `includedir` and `libdir` resolve to their correct Nix store paths.
+
+* TinyCC's existing test suite passed.
+
+### AI Assistance
+ChatGPT (OpenAI GPT-6.2) was used to assist with investigating and development.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] TinyCC's existing installCheckPhase.
+  - [x] Custom libtcc pkg-config integration test.
+  - [x] Verified includedir and libdir output paths.
+  - [x] Compilation, linking and execution against libtcc.
+  - [x] nixfmt and git diff --check.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- disktree
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- disktree
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/597521
+base-commit: ddf0725473cdf78f7613a2edee16e95c4585e872
