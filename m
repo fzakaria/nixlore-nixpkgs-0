@@ -1,19 +1,29 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.19.4 -> 4.19.5
-Date: Fri, 04 Dec 2026 14:36:29 +0000
-Message-ID: <597406.r6190821247@nixpkgs.nixlore.dev>
-In-Reply-To: <597406@nixpkgs.nixlore.dev>
-References: <597406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screen: 5.0.2 -> 5.0.3
+Date: Fri, 04 Dec 2026 14:37:04 +0000
+Message-ID: <597453.c7414600099@nixpkgs.nixlore.dev>
+In-Reply-To: <597453@nixpkgs.nixlore.dev>
+References: <597453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597406#pullrequestreview-6190821247
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597453#issuecomment-7414600099
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Simple update authored by the maintainer. No further maintainers listed. Seems good Thanks :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Command: `nixpkgs-review pr 597453`
+Commit: `4957ee0b9f3759db4819b9e343c9012d52a30fbf`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- apt-dater
+- byobu
+- screen
