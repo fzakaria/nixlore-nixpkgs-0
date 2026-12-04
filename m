@@ -1,15 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 19.4.1 -> 19.4.2
-Date: Fri, 04 Dec 2026 01:19:29 +0000
-Message-ID: <597262.c7397700326@nixpkgs.nixlore.dev>
-In-Reply-To: <597262@nixpkgs.nixlore.dev>
-References: <597262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] [Backport release-26.11] libz: drop
+Date: Fri, 04 Dec 2026 01:20:10 +0000
+Message-ID: <597288.c7397712004@nixpkgs.nixlore.dev>
+In-Reply-To: <597288@nixpkgs.nixlore.dev>
+References: <597288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597262#issuecomment-7397700326
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597288#issuecomment-7397712004
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+switched libz to a warning alias. if everything evals and builds, looks good to me.
