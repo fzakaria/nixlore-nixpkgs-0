@@ -1,27 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: backport display matrix preservation fix
-Date: Thu, 03 Dec 2026 19:48:03 +0000
-Message-ID: <597067.rc4790501906@nixpkgs.nixlore.dev>
-In-Reply-To: <597067.patch.4da152eb9244@nixpkgs.nixlore.dev>
-References: <597067@nixpkgs.nixlore.dev> <597067.patch.4da152eb9244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
+Date: Fri, 04 Dec 2026 00:13:48 +0000
+Message-ID: <597271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597067#discussion_r4790501906
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-> @@ -39,6 +40,13 @@ in
->          patch -p1 < debian/patches/$file
->        done
-> 
-> +      # Backport jellyfin/jellyfin-ffmpeg#806 (merged, not yet released): keep the display matrix
-> +      # (rotation) through the filter graph with -noautorotate. Remove on the next version bump.
-> +      patch -p1 < ${fetchpatch {
-> +        url = "https://raw.githubusercontent.com/jellyfin/jellyfin-ffmpeg/64bf9db0fcc51454f129eb6f8d817ad43f476695/debian/patches/0107-backport-fixes-to-preserve-display-matrix-in-filter-graph.patch";
+Reworks the lk-jwt-service module to allow specifying arbitrary config options in the spirit of RFC 42.
 
-```suggestion
-        url = "https://github.com/jellyfin/jellyfin-ffmpeg/raw/64bf9db0fcc51454f129eb6f8d817ad43f476695/debian/patches/0107-backport-fixes-to-preserve-display-matrix-in-filter-graph.patch";
-```
+Also prepares the test for future package versions that will require appservice mode.
+
+Replacement for https://github.com/NixOS/nixpkgs/pull/548367
+Closes https://github.com/NixOS/nixpkgs/pull/576264
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597271
+base-commit: a83b1930c9ab26be6862e17fa4c1ed3f6dbb8a16
