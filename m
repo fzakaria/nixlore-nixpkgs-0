@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant_gui: add qt6.qtsvg to buildInputs
-Date: Fri, 04 Dec 2026 20:53:03 +0000
-Message-ID: <597591.r6196648699@nixpkgs.nixlore.dev>
-In-Reply-To: <597591@nixpkgs.nixlore.dev>
-References: <597591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-11-04 -> 2.0.0-unstable-2026-12-03
+Date: Fri, 04 Dec 2026 20:53:55 +0000
+Message-ID: <597592.r6196660418@nixpkgs.nixlore.dev>
+In-Reply-To: <597592@nixpkgs.nixlore.dev>
+References: <597592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597591#pullrequestreview-6196648699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597592#pullrequestreview-6196660418
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Bundled mupdf is updated, check if we should update ours too.
