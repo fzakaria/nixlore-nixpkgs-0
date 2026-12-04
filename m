@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glslang: enable strictDeps, enable structuredAttrs, add cmakeConfigModules/hasCmakeConfigModules
-Date: Fri, 04 Dec 2026 22:37:04 +0000
-Message-ID: <597577.merged.1796423824@nixpkgs.nixlore.dev>
-In-Reply-To: <597577@nixpkgs.nixlore.dev>
-References: <597577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flatlatex: fix build/test on python 3.14
+Date: Fri, 04 Dec 2026 22:38:26 +0000
+Message-ID: <597602.c7426171596@nixpkgs.nixlore.dev>
+In-Reply-To: <597602@nixpkgs.nixlore.dev>
+References: <597602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597577
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597602#issuecomment-7426171596
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6d3250f13132399f1668df746347930244d5adec.
+python3{13,14}Packages.euporie builds locally, github is lagging.
