@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgsrip: 0.3.0 -> 0.3.1
-Date: Fri, 04 Dec 2026 07:22:40 +0000
-Message-ID: <597212.merged.1796368960@nixpkgs.nixlore.dev>
-In-Reply-To: <597212@nixpkgs.nixlore.dev>
-References: <597212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atuin: 18.24.8 -> 18.26.0
+Date: Fri, 04 Dec 2026 07:28:33 +0000
+Message-ID: <597223.merged.1796369313@nixpkgs.nixlore.dev>
+In-Reply-To: <597223@nixpkgs.nixlore.dev>
+References: <597223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597212
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597223
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc3229670f20a57ad4b46726d0c96d82214944f.
+Merged into master as f0528e716932ff648cb9554d7de875ae153ab2b0.
