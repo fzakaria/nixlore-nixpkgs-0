@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwhoisd: 0.2.0 -> 0.2.1
-Date: Fri, 04 Dec 2026 08:16:51 +0000
-Message-ID: <597336.r6185631820@nixpkgs.nixlore.dev>
-In-Reply-To: <597336@nixpkgs.nixlore.dev>
-References: <597336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl: stabilize source hash across tag changes
+Date: Fri, 04 Dec 2026 08:17:07 +0000
+Message-ID: <597291.r6185634565@nixpkgs.nixlore.dev>
+In-Reply-To: <597291@nixpkgs.nixlore.dev>
+References: <597291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597336#pullrequestreview-6185631820
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597291#pullrequestreview-6185634565
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
