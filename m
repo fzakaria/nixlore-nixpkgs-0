@@ -1,135 +1,73 @@
-From: "Vegard Bieker Matthey" <VegardMatthey@protonmail.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 9.17.0 -> 9.19.0
-Date: Fri, 04 Dec 2026 02:14:02 +0000
-Message-ID: <597298.patch.a50a9cb9a807@nixpkgs.nixlore.dev>
-In-Reply-To: <597298@nixpkgs.nixlore.dev>
-References: <597298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 26.1120.50957 -> 26.1123.101703
+Date: Fri, 04 Dec 2026 02:18:33 +0000
+Message-ID: <597296.c7398800337@nixpkgs.nixlore.dev>
+In-Reply-To: <597296@nixpkgs.nixlore.dev>
+References: <597296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597298/commits/a50a9cb9a8071991bf32abfe29e585d51a66e885
-X-GitHub-Login: Ar4m1s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597296#issuecomment-7398800337
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Sonnet 5.5
----
- pkgs/by-name/ca/calibre/package.nix | 67 +++++++++++++++++++++++++++--
- 1 file changed, 64 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index 9586d3b82814..e1c084d19edb 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchFromGitHub,
-   cmake,
-   espeak-ng,
-   fetchpatch,
-@@ -44,19 +45,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "9.17.0";
-+  version = "9.19.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-B1B+qKzl+KD3aME6/beZrWhaY2wc29ixEWLdtBl0O+U=";
-+    hash = "sha256-FeTk4w4W/tDCquilndU2y5Bkizd4n1ABG6sdGJd5b/8=";
-   };
- 
-   patches =
-     let
--      debian-source = "ds+_1.1.2-1";
-+      debian-source = "ds+_1.1.3-1";
-       debian-tag = "${finalAttrs.version}+${debian-source}";
-     in
-     [
-@@ -134,6 +135,64 @@ stdenv.mkDerivation (finalAttrs: {
-     (python3Packages.python.withPackages (
-       ps:
-       with ps;
-+      let
-+        kovidgoyal-langtool = buildPythonPackage rec {
-+          pname = "kovidgoyal-langtool";
-+          version = "1.3.0";
-+          pyproject = true;
-+
-+          src = fetchFromGitHub {
-+            owner = "kovidgoyal";
-+            repo = "langtool";
-+            tag = "v${version}";
-+            hash = "sha256-wtPn0zhXjzNCFkvzztJhyX2Ymhuef+N04aeFrSEM5t0=";
-+          };
-+
-+          build-system = [ setuptools ];
-+
-+          dependencies = [
-+            lxml
-+            regex
-+          ];
-+
-+          disabledTests = [
-+            "test_jlanguagetool" # uses network
-+            "test_diskcache" # uses network
-+          ];
-+
-+          nativeCheckInputs = [
-+            pytestCheckHook
-+            pytest-xdist
-+          ];
-+
-+          pythonImportsCheck = [ "langtool" ];
-+
-+          postPatch = ''
-+            substituteInPlace setup.py \
-+              --replace-fail \
-+                "env=dict(os.environ, PYTHONHASHSEED='0'))" \
-+                "env=dict(os.environ, PYTHONHASHSEED='0'), check=True)"
-+
-+            # workaround for rule table test
-+            substituteInPlace setup.py \
-+              --replace-fail \
-+                "jobs = os.environ.get('LANGTOOL_RULE_TABLES_JOBS')" \
-+                "cmd += ['--languages', 'en']; jobs = os.environ.get('LANGTOOL_RULE_TABLES_JOBS')"
-+          '';
-+
-+          env = {
-+            HOME = "/tmp";
-+          };
-+
-+          meta = {
-+            homepage = "https://pypi.org/project/kovidgoyal-langtool";
-+            changelog = "https://github.com/kovidgoyal/langtool/releases/tag/v${version}";
-+            description = "Grammar and style checking based on LanguageTool rules, ported to Python with a C extension";
-+            license = lib.licenses.lgpl21Plus;
-+            maintainers = with lib.maintainers; [ ar4m1s ];
-+          };
-+        };
-+      in
-       [
-         (apsw.overrideAttrs (_oldAttrs: {
-           setupPyBuildFlags = [ "--enable=load_extension" ];
-@@ -172,6 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
-         xxhash
-         # the following are distributed with calibre, but we use upstream instead
-         odfpy
-+        kovidgoyal-langtool
-       ]
-       ++ lib.optionals (lib.lists.elem stdenv.hostPlatform.system pyqt6-webengine.meta.platforms) [
-         # much of calibre's functionality is usable without a web
-@@ -263,6 +323,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
-+  preCheck = "export CI=true"; # necessary to avoid data race for get_simple_book()
-   # `calibre --version` drops a trailing `.0`, so check against a binary reporting the full version
-   versionCheckProgram = "${placeholder "out"}/bin/ebook-convert";
-   installCheckPhase =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597296`
+Commit: [`415e79be9f3df1e42402da2b9b098ffade2a6637`](https://github.com/NixOS/nixpkgs/commit/415e79be9f3df1e42402da2b9b098ffade2a6637) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/415e79be9f3df1e42402da2b9b098ffade2a6637..pull/597296/head))
+Merge: [`3aae7743a7c84197718460b151fb8a49051f4641`](https://github.com/NixOS/nixpkgs/commit/3aae7743a7c84197718460b151fb8a49051f4641)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/47248885355/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/8f8g3kl0sw30r95bcag7bcwrlf4x80cw-chatgpt-26.1123.101703
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/36nskpfbak2ianjphryhf9z62cyf7fz4-chatgpt-26.1123.101703
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/hf8p0dir6pnjx7jib71sxwj696irwiby-chatgpt-26.1123.101703
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- chatgpt
