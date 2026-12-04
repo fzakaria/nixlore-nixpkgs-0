@@ -1,17 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Fri, 04 Dec 2026 22:22:11 +0000
-Message-ID: <597441.c7425853791@nixpkgs.nixlore.dev>
-In-Reply-To: <597441@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diun: 4.33.1 -> 4.34.0
+Date: Fri, 04 Dec 2026 23:31:16 +0000
+Message-ID: <597364.merged.1796427076@nixpkgs.nixlore.dev>
+In-Reply-To: <597364@nixpkgs.nixlore.dev>
+References: <597364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#issuecomment-7425853791
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597364
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ZeroSSL as the other free ACME provider also seems to support this
-
-Small comment, but Actalis is another free ACME provider I tested to support this!
+Merged into master as 3d46d55c0e9602c4742f3eeab6b5d705eb2c6d21.
