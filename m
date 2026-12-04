@@ -1,34 +1,24 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgschema: 2.0.0 -> 1.14.1, 1.14.1 -> 1.15.0
-Date: Fri, 04 Dec 2026 17:16:27 +0000
-Message-ID: <597566.c7418697578@nixpkgs.nixlore.dev>
-In-Reply-To: <597566@nixpkgs.nixlore.dev>
-References: <597566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] zwave-js-server: 3.11.0 -> 3.12.0
+Date: Fri, 04 Dec 2026 17:17:54 +0000
+Message-ID: <597570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597566#issuecomment-7418697578
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #586071.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 597566`
-Commit: `eb06e524f6b759546708c23635ae75e9b745c836`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- pgschema
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- pgschema
+GitHub: https://github.com/NixOS/nixpkgs/pull/597570
+base-commit: 0dfc0b1df63083e903bfb51e4d94729d2c67d7e4
