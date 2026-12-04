@@ -1,47 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "smolsheep" <smolsheep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] titus: 1.2.9 -> 1.3.1
-Date: Fri, 04 Dec 2026 09:00:34 +0000
-Message-ID: <597423.patch.34b4b9bd9300@nixpkgs.nixlore.dev>
-In-Reply-To: <597423@nixpkgs.nixlore.dev>
-References: <597423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hugin: 2025.0.1 -> 2026.0.0
+Date: Fri, 04 Dec 2026 09:00:46 +0000
+Message-ID: <597383.c7406718398@nixpkgs.nixlore.dev>
+In-Reply-To: <597383@nixpkgs.nixlore.dev>
+References: <597383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597423/commits/34b4b9bd9300e831472cab17a536dde9ac0f7830
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597383#issuecomment-7406718398
+X-GitHub-Login: smolsheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/titus/compare/v1.2.9...v1.3.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/praetorian-inc/titus/releases/tag/v1.3.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597383`
+Commit: `7512b8aea762325b501b5e14eca13f7295d6d5bb`
+
 ---
- pkgs/by-name/ti/titus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ti/titus/package.nix b/pkgs/by-name/ti/titus/package.nix
-index caa917ff7cfb..a873307be82f 100644
---- a/pkgs/by-name/ti/titus/package.nix
-+++ b/pkgs/by-name/ti/titus/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "titus";
--  version = "1.2.9";
-+  version = "1.3.1";
- 
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
-@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
-     owner = "praetorian-inc";
-     repo = "titus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z8flufvaUI+eA9PpYJihE3afZX1ZmvcnV9LORWVeNHc=";
-+    hash = "sha256-FwGTjXq5VGBCdOOuY4GQK/IC348zSzrVf/LyM60IgK0=";
-   };
- 
--  vendorHash = "sha256-1kJeOd9laPbGBQP4hDKg5t4rVy0NqUG4QZj9LupV7+c=";
-+  vendorHash = "sha256-CSJSOjBR6cZf2/ZczkFZDO8v3mO4AMArRasJLTt1yTM=";
- 
-   ldflags = [
-     "-s"
+  ✅ 2 packages built:
+
+- digikam
+- hugin
