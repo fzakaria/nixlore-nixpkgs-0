@@ -1,42 +1,30 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fosrl-newt: 1.20.1 -> 1.21.0
-Date: Fri, 04 Dec 2026 10:28:08 +0000
-Message-ID: <597451.patch.b3ae7ffcf471@nixpkgs.nixlore.dev>
-In-Reply-To: <597451@nixpkgs.nixlore.dev>
-References: <597451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stats: 3.0.21 -> 3.1.2, fix missing English localization
+Date: Fri, 04 Dec 2026 10:29:44 +0000
+Message-ID: <597448.c7408796364@nixpkgs.nixlore.dev>
+In-Reply-To: <597448@nixpkgs.nixlore.dev>
+References: <597448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597451/commits/b3ae7ffcf47181428529b340653334efea54be10
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597448#issuecomment-7408796364
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-newt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/fosrl-newt/package.nix b/pkgs/by-name/fo/fosrl-newt/package.nix
-index 14a6b16782d5..33ddd8291cb1 100644
---- a/pkgs/by-name/fo/fosrl-newt/package.nix
-+++ b/pkgs/by-name/fo/fosrl-newt/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "newt";
--  version = "1.20.1";
-+  version = "1.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "newt";
-     tag = finalAttrs.version;
--    hash = "sha256-S/ZQR0/1BFoqapk2kkzO9ahK09vSLT9C9YUblBnr08Y=";
-+    hash = "sha256-yd0mx6X+G+9Oodhbz/o0eWL7IN6bLn0Y80aKNcLySNU=";
-   };
- 
--  vendorHash = "sha256-AYihZwCkuxRcHqMDnQJJEvbcSxPLLf3ws/vW+1qJBig=";
-+  vendorHash = "sha256-2wQrNHplArbN+bSEiLbwbMdZNjVWBpOx9tZ8VnH8sBs=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597448`
+Commit: [`99b65cab4f9c86377a9a5a9ee4f1f7ab92cba868`](https://github.com/NixOS/nixpkgs/commit/99b65cab4f9c86377a9a5a9ee4f1f7ab92cba868) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99b65cab4f9c86377a9a5a9ee4f1f7ab92cba868..pull/597448/head))
+Merge: [`af214473cab562ea4baa5535c40ee485639934fd`](https://github.com/NixOS/nixpkgs/commit/af214473cab562ea4baa5535c40ee485639934fd)
+
+Triggered by @kinnrai (72676584)
+Logs: https://github.com/kinnrai/nixpkgs-review-gha/actions/runs/47314452458/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- stats
