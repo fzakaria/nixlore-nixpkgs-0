@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msgraph-sdk: 1.66.0 -> 1.67.0
-Date: Fri, 04 Dec 2026 11:53:57 +0000
-Message-ID: <597466.merged.1796385237@nixpkgs.nixlore.dev>
-In-Reply-To: <597466@nixpkgs.nixlore.dev>
-References: <597466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 1.1.0 -> 1.1.1
+Date: Fri, 04 Dec 2026 12:27:05 +0000
+Message-ID: <597429.r6188890331@nixpkgs.nixlore.dev>
+In-Reply-To: <597429@nixpkgs.nixlore.dev>
+References: <597429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597466
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597429#pullrequestreview-6188890331
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c54371daff88e369afa37905c3d007bc1937bbc.
+Approved.
+
+Sucessfully deployed with Qwen4
+
+Reviewed-by: bachp <bachp@users.noreply.github.com>
