@@ -1,46 +1,49 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "Sped0n" <Sped0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schleuder: restrict meta.platforms to linux
-Date: Fri, 04 Dec 2026 06:36:11 +0000
-Message-ID: <597363.patch.94babcd439da@nixpkgs.nixlore.dev>
-In-Reply-To: <597363@nixpkgs.nixlore.dev>
-References: <597363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diun: 4.33.1 -> 4.34.0
+Date: Fri, 04 Dec 2026 06:39:05 +0000
+Message-ID: <597364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597363/commits/94babcd439da72ddb1c31824135a6395b6635319
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597364
+X-GitHub-Login: Sped0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Crush:copilot/gemini-4-neon
----
- pkgs/by-name/sc/schleuder/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sc/schleuder/package.nix b/pkgs/by-name/sc/schleuder/package.nix
-index 26ac51ddeedf..6581552cf484 100644
---- a/pkgs/by-name/sc/schleuder/package.nix
-+++ b/pkgs/by-name/sc/schleuder/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   bundlerApp,
-   ruby,
--  stdenv,
-   bundlerUpdateScript,
-   nixosTests,
- }:
-@@ -25,7 +24,6 @@ bundlerApp {
-   };
- 
-   meta = {
--    broken = stdenv.hostPlatform.isDarwin;
-     description = "Encrypting mailing list manager with remailing-capabilities";
-     longDescription = ''
-       Schleuder is a group's email-gateway: subscribers can exchange
-@@ -35,5 +33,6 @@ bundlerApp {
-     homepage = "https://schleuder.org";
-     changelog = "https://0xacab.org/schleuder/schleuder/blob/main/CHANGELOG.md";
-     license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-   };
- }
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597364
+base-commit: 06d944b07b783f93fec59526c4056e0a8e6fafbb
