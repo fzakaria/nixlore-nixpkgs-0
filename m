@@ -1,36 +1,38 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.aws-neuronx: fix makeFlags passing with structuredAttrs
-Date: Fri, 04 Dec 2026 05:37:58 +0000
-Message-ID: <597278.c7402580310@nixpkgs.nixlore.dev>
-In-Reply-To: <597278@nixpkgs.nixlore.dev>
-References: <597278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uppy-companion: unbreak on darwin
+Date: Fri, 04 Dec 2026 05:38:40 +0000
+Message-ID: <597341.c7402591639@nixpkgs.nixlore.dev>
+In-Reply-To: <597341@nixpkgs.nixlore.dev>
+References: <597341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597278#issuecomment-7402580310
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597341#issuecomment-7402591639
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 597278`
-Commit: `c44d181f3e9a6574f7b344aca9110d9f2b23bbb8`
+Command: `nixpkgs-review pr 597341 --build-args='--show-trace --verbose'`
+Commit: [`03028e089f518736c791d8b3f54d1e8dbe59c53a`](https://github.com/NixOS/nixpkgs/commit/03028e089f518736c791d8b3f54d1e8dbe59c53a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03028e089f518736c791d8b3f54d1e8dbe59c53a..pull/597341/head))
+Merge: [`be2eec07110084f1c5be756f48384c8919d6696c`](https://github.com/NixOS/nixpkgs/commit/be2eec07110084f1c5be756f48384c8919d6696c)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/47274043755/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-  ✅ 10 packages built:
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-- linuxKernel.packages.linux_5_15.aws-neuronx
-- linuxKernel.packages.linux_6_6.aws-neuronx
-- linuxKernel.packages.linux_6_1.aws-neuronx
-- linuxKernel.packages.linux_5_10.aws-neuronx
-- linuxPackages.aws-neuronx (linuxKernel.packages.linux_6_18.aws-neuronx)
-- linuxPackages_zen.aws-neuronx (linuxKernel.packages.linux_zen.aws-neuronx)
-- linuxPackages_latest.aws-neuronx (linuxKernel.packages.linux_7_3.aws-neuronx)
-- linuxKernel.packages.linux_6_12.aws-neuronx
-- linuxPackages_xanmod_latest.aws-neuronx (linuxKernel.packages.linux_xanmod_latest.aws-neuronx, linuxKernel.packages.linux_xanmod_stable.aws-neuronx, linuxPackages_xanmod_stable.aws-neuronx)
-- linuxPackages_xanmod.aws-neuronx (linuxKernel.packages.linux_xanmod.aws-neuronx)
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- uppy-companion
