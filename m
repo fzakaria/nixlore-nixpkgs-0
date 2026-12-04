@@ -1,41 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regclient: 0.11.7 -> 0.12.0
-Date: Fri, 04 Dec 2026 03:27:29 +0000
-Message-ID: <597321.patch.f08fb46b949e@nixpkgs.nixlore.dev>
-In-Reply-To: <597321@nixpkgs.nixlore.dev>
-References: <597321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-vandelay: 1.0.15 -> 2.0.1
+Date: Fri, 04 Dec 2026 03:27:45 +0000
+Message-ID: <597317.c7400102365@nixpkgs.nixlore.dev>
+In-Reply-To: <597317@nixpkgs.nixlore.dev>
+References: <597317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597321/commits/f08fb46b949e5191ed3e9a00d941e342f35dca77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597317#issuecomment-7400102365
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index 15e4dbdf50d7..22057b941ab1 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -19,15 +19,15 @@ in
- 
- buildGoModule (finalAttrs: {
-   pname = "regclient";
--  version = "0.11.7";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-LYcaNj8Q7//KwM7/1ZBPbeqIKYWJKX26B2ZbMl67Q/0=";
-+    sha256 = "sha256-okj9qlKZhd400RXM1S7JhwOgwYhTTw/30iAMgUupbig=";
-   };
--  vendorHash = "sha256-GwxnXYCIunp8RS1H55mbYZ/WnsDSFCEUWUowEHFedMM=";
-+  vendorHash = "sha256-ZpC3qmPc5FqzwZakaM2I89wjqa5pfKKGRQ53bGi+5fg=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597317`
+Commit: `d5ab59fb7a3afa070c48d40c8b4506d04d2e8dbe`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-vandelay
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-vandelay
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- stalwart-vandelay
