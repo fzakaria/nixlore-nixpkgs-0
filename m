@@ -1,45 +1,15 @@
-From: "yjymosheng" <yjymosheng@gmail.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocs: add missing qtscxml dependency
-Date: Fri, 04 Dec 2026 08:14:21 +0000
-Message-ID: <597403.patch.c3df2008174a@nixpkgs.nixlore.dev>
-In-Reply-To: <597403@nixpkgs.nixlore.dev>
-References: <597403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] udp2raw: fix runtime error
+Date: Fri, 04 Dec 2026 08:14:23 +0000
+Message-ID: <597401.c7405683497@nixpkgs.nixlore.dev>
+In-Reply-To: <597401@nixpkgs.nixlore.dev>
+References: <597401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597403/commits/c3df2008174a627f3fe163a98ef08fc0e382e175
-X-GitHub-Login: yjymosheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597401#issuecomment-7405683497
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: yjymosheng <yjymosheng@gmail.com>
----
- pkgs/kde/gear/rocs/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/kde/gear/rocs/default.nix b/pkgs/kde/gear/rocs/default.nix
-index 7b0e805ff812..1d91e02caab2 100644
---- a/pkgs/kde/gear/rocs/default.nix
-+++ b/pkgs/kde/gear/rocs/default.nix
-@@ -1,9 +1,20 @@
- {
-   mkKdeDerivation,
-+  lib,
-   boost,
-+  qtscxml,
- }:
- mkKdeDerivation {
-   pname = "rocs";
- 
--  extraBuildInputs = [ boost ];
-+  extraBuildInputs = [
-+    boost
-+    qtscxml
-+  ];
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      yjymosheng
-+    ];
-+  };
- }
+@NixOS/nixpkgs-merge-bot merge
