@@ -1,48 +1,55 @@
-From: "Andrew Prokhorenkov" <andrew.prokhorenkov@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.173.0 -> 0.174.0
-Date: Fri, 04 Dec 2026 06:46:08 +0000
-Message-ID: <597367.patch.fb72152d49e0@nixpkgs.nixlore.dev>
-In-Reply-To: <597367@nixpkgs.nixlore.dev>
-References: <597367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.33.0 -> 1.34.0
+Date: Fri, 04 Dec 2026 06:47:50 +0000
+Message-ID: <597368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597367/commits/fb72152d49e050e1af72114be38badcc7cfea920
-X-GitHub-Login: m0nhawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597368
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index cbfe6ad1f1ed..54d0ae97a9ee 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -72,21 +72,21 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.173.0";
-+  version = "0.174.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     rev = finalAttrs.buildCommit;
--    hash = "sha256-zkDGLrm3Axi1raJlliepPzeS9PU2VwnlddFnrSr63x4=";
-+    hash = "sha256-JkvW9yFohZqonbZNXoyEdsf7Sg1fEH7s1EmZZTN+l90=";
-   };
- 
-   # Matching client/helper stamps; build_id() requires a full commit SHA.
--  buildCommit = "fcff6f6317b59220fa4a928b10c8f75cc706960d";
-+  buildCommit = "2d42293d1d32079068f1e4ed8aa70fdbf146ec01";
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-yG1XYjACXbsDMaNe8rHYKJxi7NbGg09kJMb72FfwTvA=";
-+  cargoHash = "sha256-5xsIONz9mIts27e/116pwa2e+zsQnvFSW6zQsFcJYwk=";
-   # Disable bundled Opus so OPUS_LIB_DIR selects nixpkgs' libopus.
-   cargoDeps =
-     (rustPlatform.fetchCargoVendor {
+Diff: https://github.com/NVIDIA/cudnn-frontend/compare/v1.33.0...v1.34.0
+Changelog: https://github.com/NVIDIA/cudnn-frontend/releases/tag/v1.34.0
+
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597368
+base-commit: d6789a3e452f3cf661e53f60e6e888bd563d0b25
