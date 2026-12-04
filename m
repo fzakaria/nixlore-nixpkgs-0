@@ -1,33 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "imsuck" <imsuck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
-Date: Fri, 04 Dec 2026 11:43:49 +0000
-Message-ID: <597473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mouseless: 0.2.0 -> 0.4.0
+Date: Fri, 04 Dec 2026 23:29:20 +0000
+Message-ID: <591851.c7427136483@nixpkgs.nixlore.dev>
+In-Reply-To: <591851@nixpkgs.nixlore.dev>
+References: <591851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591851#issuecomment-7427136483
+X-GitHub-Login: imsuck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204114349.BCfL4xpxNHcYkksUUChsGw1llTJMZNyHXgSBIlSpgtQ@z>
 
-This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/597473
-base-commit: cd6f6c234ae589711c4f1b87572d0e5219ebf887
+Done in https://github.com/NixOS/nixpkgs/pull/594898.
