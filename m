@@ -1,23 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwuzla: 0.9.1 -> 0.10.0
-Date: Thu, 03 Dec 2026 16:47:50 +0000
-Message-ID: <588102.rc4788128865@nixpkgs.nixlore.dev>
-In-Reply-To: <588102.patch.a3492d550b31@nixpkgs.nixlore.dev>
-References: <588102@nixpkgs.nixlore.dev> <588102.patch.a3492d550b31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] driftmusic: init at 1.7.0
+Date: Fri, 04 Dec 2026 17:50:47 +0000
+Message-ID: <588092.c7419540843@nixpkgs.nixlore.dev>
+In-Reply-To: <588092@nixpkgs.nixlore.dev>
+References: <588092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588102#discussion_r4788128865
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588092#issuecomment-7419540843
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwuzla/package.nix b/pkgs/by-name/bi/bitwuzla/package.nix
-> @@ -64,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
->      "-Daiger=true"
->  
->      (lib.strings.mesonEnable "testing" finalAttrs.finalPackage.doCheck)
-> +
-> +    "-Dmimalloc=disabled"
-
-please document why
+Please update the PR title pointing the init version to `1.7.0` too
