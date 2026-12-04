@@ -1,22 +1,24 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/security/acme: default keyType policy
-Date: Fri, 04 Dec 2026 14:18:57 +0000
-Message-ID: <597512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] squeekboard: fix build with rust 1.99
+Date: Fri, 04 Dec 2026 14:27:33 +0000
+Message-ID: <597513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597512
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the `security.acme.defaults.keyType` option defaults to "ec256", but Lego's default is "ec384". I expect that their default will change to "MLDSA44" (or another ML-DSA parameter set) in the next couple months.
+Bot-based backport to `release-26.11`, triggered by a label in #595041.
 
-I was initially wondering if @NixOS/acme would be willing to consider deferring to Lego for the default key type (by making the option default value `null` and then omitting the `--key-type` flag in that case), but I see that the key type is included in the various cache hashes, which I won't say is wrong. It looks like the NixOS default has not changed since at least 2021.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I would like to know what the ACME team's policy around the default value for this option is. If there is no policy, I would propose that the policy be that the NixOS default should track the Lego default.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-(Aside: if there's some place where the ACME team publishes its policies, I couldn't find it, so it would be good to fix that, too.)
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/597512
+GitHub: https://github.com/NixOS/nixpkgs/pull/597513
+base-commit: 7fbcae156cb2f3499f76146561b03a9014d7911d
