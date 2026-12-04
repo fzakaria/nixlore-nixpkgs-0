@@ -1,53 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] titus: 1.2.9 -> 1.3.1
-Date: Fri, 04 Dec 2026 09:00:33 +0000
-Message-ID: <597423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xviewer: 3.4.19 -> 3.4.20
+Date: Fri, 04 Dec 2026 09:00:34 +0000
+Message-ID: <597422.patch.6c0ccb640a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <597422@nixpkgs.nixlore.dev>
+References: <597422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597423
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597422/commits/6c0ccb640a1dcb0771fc662de311d337f5bd8c49
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/titus/compare/v1.2.9...v1.3.1
-
-Changelog: https://github.com/praetorian-inc/titus/releases/tag/v1.3.1
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597423
-base-commit: 5f35b663c5b28e667ecffe0780d830f6a96078a5
+ pkgs/by-name/xv/xviewer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
+index a5060fa90ee7..1634261597ea 100644
+--- a/pkgs/by-name/xv/xviewer/package.nix
++++ b/pkgs/by-name/xv/xviewer/package.nix
+@@ -34,13 +34,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xviewer";
+-  version = "3.4.19";
++  version = "3.4.20";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "xviewer";
+     rev = finalAttrs.version;
+-    hash = "sha256-lwXfhB3yPt2oxSbnmfXbgXLbfEKru6QYpheS42m8H3s=";
++    hash = "sha256-UrRMKfgegHKSjTrpiNLuAsP0X/s60bIm9qUGPE7IQ6Q=";
+   };
+ 
+   nativeBuildInputs = [
