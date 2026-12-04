@@ -1,54 +1,44 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/lix-remote-build: fix broken eval
-Date: Fri, 04 Dec 2026 19:23:01 +0000
-Message-ID: <597618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/lix: add failing test
+Date: Fri, 04 Dec 2026 19:23:02 +0000
+Message-ID: <597618.patch.543bcc83fdb7@nixpkgs.nixlore.dev>
+In-Reply-To: <597618@nixpkgs.nixlore.dev>
+References: <597618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597618/commits/543bcc83fdb7deff195cd683ea3213a30cde3787
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Currently if you try to use this module, it will not eval due to conflicting with the default null value. Give it a try by checking out the first commit in this PR, and running `nix eval -f. nixosTests.lix`.
-https://github.com/NixOS/nixpkgs/pull/537162#issuecomment-6593581135
-
-I added a test mainly to make sure it continues evaluating. It doesn't do anything to check that it works.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597618
-base-commit: c67007dcdae679c0986ec9485976d5c10d6edc69
+ nixos/tests/lix.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/nixos/tests/lix.nix b/nixos/tests/lix.nix
+index 3cc46d9c7778..6277dff30b5b 100644
+--- a/nixos/tests/lix.nix
++++ b/nixos/tests/lix.nix
+@@ -22,6 +22,21 @@
+       nix.package = lib.mkForce pkgs.lixPackageSets.lix_2_96.lix;
+     };
+   };
++
++  nodes.build-machines = { pkgs, ... }: {
++    nix.enable = true;
++
++    nix.package = pkgs.lix;
++
++    lix.buildMachines.machines.simple = {
++      enable = true;
++      jobs = 1;
++      uri = "ssh-ng://0.0.0.0:2922";
++      system-types = [ "x86_64-linux" ];
++      ssh-public-host-key = "ssh-ed25519 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
++    };
++  };
++
+   testScript = ''
+     start_all()
+     machine.wait_for_unit("sockets.target")
