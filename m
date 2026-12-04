@@ -1,15 +1,27 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Mon, 30 Nov 2026 10:25:57 +0000
-Message-ID: <432526.c7275584958@nixpkgs.nixlore.dev>
-In-Reply-To: <432526@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 22:15:58 +0000
+Message-ID: <432526.rc4806636824@nixpkgs.nixlore.dev>
+In-Reply-To: <432526.rc4178717780@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev> <432526.rc4178717780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#issuecomment-7275584958
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r4806636824
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've addressed all the requested changes or explained why a given adjustment wasn't feasible. A nix package declaration can only surface or configure what the upstream package (here: sdformat) itself provides, so there are limits to what can be done here. Given that, I think this is in good shape to move forward.
+> diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  separateDebugInfo = true;
+> +
+> +  strictDeps = true;
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      attrPath = "sdformat";
+
+Still not resolved
