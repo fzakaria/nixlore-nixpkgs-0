@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggml: 1.0.0 -> 1.1.1
-Date: Fri, 04 Dec 2026 08:19:39 +0000
-Message-ID: <597330.r6185665514@nixpkgs.nixlore.dev>
-In-Reply-To: <597330@nixpkgs.nixlore.dev>
-References: <597330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwhoisd: 0.2.0 -> 0.2.1
+Date: Fri, 04 Dec 2026 08:27:13 +0000
+Message-ID: <597336.merged.1796372833@nixpkgs.nixlore.dev>
+In-Reply-To: <597336@nixpkgs.nixlore.dev>
+References: <597336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597330#pullrequestreview-6185665514
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597336
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 20420d811935a8c0201795a0d5019ac00ad3a925.
