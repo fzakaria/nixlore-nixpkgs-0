@@ -1,34 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 2.5.9 -> 2.6.1
-Date: Fri, 04 Dec 2026 00:05:22 +0000
-Message-ID: <597264.c7396356797@nixpkgs.nixlore.dev>
-In-Reply-To: <597264@nixpkgs.nixlore.dev>
-References: <597264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] umami: 3.5.0 -> 3.5.1
+Date: Fri, 04 Dec 2026 00:05:48 +0000
+Message-ID: <597266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597264#issuecomment-7396356797
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #597105.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 597264`
-Commit: [`1a858a3adef37c7a730240354ad776b7cd3cfc21`](https://github.com/NixOS/nixpkgs/commit/1a858a3adef37c7a730240354ad776b7cd3cfc21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a858a3adef37c7a730240354ad776b7cd3cfc21..pull/597264/head))
-Merge: [`0ec54aee45a48d022ec089b49a4152fa1f898c4d`](https://github.com/NixOS/nixpkgs/commit/0ec54aee45a48d022ec089b49a4152fa1f898c4d)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/47232265584/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- faugus-launcher
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/597266
+base-commit: 293268b2679169b3d2d348fd3a8d53efe7551df2
