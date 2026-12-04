@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.glcontext: 3.1.0 -> 3.2.0
-Date: Fri, 04 Dec 2026 03:48:51 +0000
-Message-ID: <597327.patch.b27a68620fff@nixpkgs.nixlore.dev>
-In-Reply-To: <597327@nixpkgs.nixlore.dev>
-References: <597327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 26.1120.50957 -> 26.1123.101703
+Date: Fri, 04 Dec 2026 03:52:30 +0000
+Message-ID: <597306.c7400558106@nixpkgs.nixlore.dev>
+In-Reply-To: <597306@nixpkgs.nixlore.dev>
+References: <597306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597327/commits/b27a68620fff5cb270ac772bb5a292db6df68be4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597306#issuecomment-7400558106
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glcontext/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/glcontext/default.nix b/pkgs/development/python-modules/glcontext/default.nix
-index e46b505ece16..173f7d401aab 100644
---- a/pkgs/development/python-modules/glcontext/default.nix
-+++ b/pkgs/development/python-modules/glcontext/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "glcontext";
--  version = "3.1.0";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "moderngl";
-     repo = "glcontext";
-     tag = version;
--    hash = "sha256-9Tib0srQDm40ERDRGYFuaSEA9+sdUECWILtBWmZccOQ=";
-+    hash = "sha256-rtQ4eAylxD1an0mnUJwx69J2mVdXlNAWWvt/B/aePLo=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597306 --tests`
+Commit: `2e032a32bad914c799c9cbd857ded7f5ed310c60`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- chatgpt
