@@ -1,44 +1,47 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] cc-wrapper: disable `-mno-omit-leaf-frame-pointer` on Clang for Windows
-Date: Fri, 04 Dec 2026 15:37:14 +0000
-Message-ID: <597544.patch.9fae773f351b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] llvmPackages.compiler-rt: install Windows builtins to runtime folder
+Date: Fri, 04 Dec 2026 15:37:15 +0000
+Message-ID: <597544.patch.4f10c0296890@nixpkgs.nixlore.dev>
 In-Reply-To: <597544@nixpkgs.nixlore.dev>
 References: <597544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544/commits/9fae773f351b19c3ed887d698c559b24352233fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544/commits/4f10c0296890b5354b7e0e3028f4f01b623de4b5
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having this enabled causes Clang to crash when building Wine with LLVM
-from Nixpkgs. This is a known issue upstream.
-
-See: https://github.com/llvm/llvm-project/issues/149547
+ARM64EC support in LLVM appears to always look for compiler-rt in
+`lib/arm64ec-pc-windows-gnu` instead of in just `windows` when this is
+disabled. The setting has been enable for all Windows targets for
+consistency between them.
 ---
- pkgs/build-support/cc-wrapper/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../compilers/llvm/common/compiler-rt/default.nix          | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 0dacd8b93c53..7e1d3fe5edcc 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -914,9 +914,14 @@ stdenvNoCC.mkDerivation {
-           !isFlang
-           && enable_fp
-           && (
--            targetPlatform.isx86_64
--            || targetPlatform.isAarch64
--            || (targetPlatform.isRiscV && (!isGNU || versionAtLeast ccVersion "15.1"))
-+            # -mno-omit-leaf-frame-pointer causes Clang to crash when generating SEH unwind info.
-+            # See: https://github.com/llvm/llvm-project/issues/149547
-+            !(isClang && targetPlatform.isWindows)
-+            && (
-+              targetPlatform.isx86_64
-+              || targetPlatform.isAarch64
-+              || (targetPlatform.isRiscV && (!isGNU || versionAtLeast ccVersion "15.1"))
-+            )
-           );
-       in
-       optionalString enable_fp ''
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index e98a672d0825..7ecfdee983cb 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -254,6 +254,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
+     (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    # LLVM expects to find the compiler-rt builtins in the per-target runtime folder for ARM64EC.
++    (lib.cmakeBool "LLVM_ENABLE_PER_TARGET_RUNTIME_DIR" true)
++  ]
+   ++
+     lib.optional (stdenv.hostPlatform.isAarch64 && !haveLibc)
+       # Fixes https://github.com/NixOS/nixpkgs/issues/393603
+@@ -335,6 +339,9 @@ stdenv.mkDerivation (finalAttrs: {
+     lib.optionalString (stdenv.hostPlatform.isDarwin) ''
+       ln -s "$out/lib"/*/* "$out/lib"
+     ''
++    + lib.optionalString stdenv.hostPlatform.isMinGW ''
++      ln -s $out/lib/*/libclang_rt.builtins.a $out/lib/libgcc.a
++    ''
+     + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
+       ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
+       ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
