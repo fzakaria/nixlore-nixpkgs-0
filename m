@@ -1,50 +1,47 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ispc: enable strictDeps
-Date: Fri, 04 Dec 2026 08:31:22 +0000
-Message-ID: <597414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ispc: enable strictDeps
+Date: Fri, 04 Dec 2026 08:31:23 +0000
+Message-ID: <597414.patch.585e12b0c91d@nixpkgs.nixlore.dev>
+In-Reply-To: <597414@nixpkgs.nixlore.dev>
+References: <597414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597414/commits/585e12b0c91d2f93bf47c0412301197bffc7d1d1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597414
-base-commit: 5358b45e986aaaa5afaa6be2306246117ddc456f
+ pkgs/by-name/is/ispc/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/is/ispc/package.nix b/pkgs/by-name/is/ispc/package.nix
+index bce39635535d..b60650b09eff 100644
+--- a/pkgs/by-name/is/ispc/package.nix
++++ b/pkgs/by-name/is/ispc/package.nix
+@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-tomhhT1pxpEkoO1om7OcnxuqQIYIySqinCxnfth3Rh4";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     which
+@@ -40,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+     flex
+     python3
+     llvmPackages.libllvm.dev
+-    onetbb
+   ];
+ 
+   buildInputs = with llvmPackages; [
+@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libclang
+     openmp
+     ncurses
++    onetbb
+   ];
+ 
+   postPatch =
