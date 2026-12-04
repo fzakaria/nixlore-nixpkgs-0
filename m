@@ -1,15 +1,27 @@
-From: "koffydrop" <koffydrop@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.skim: 0.31.0 -> 0.32.0
-Date: Fri, 04 Dec 2026 19:04:58 +0000
-Message-ID: <588668.closed.1796411098@nixpkgs.nixlore.dev>
-In-Reply-To: <588668@nixpkgs.nixlore.dev>
-References: <588668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonwave: init at 1.4.2
+Date: Fri, 04 Dec 2026 19:19:43 +0000
+Message-ID: <588659.rc4804739137@nixpkgs.nixlore.dev>
+In-Reply-To: <588659.rc4793214140@nixpkgs.nixlore.dev>
+References: <588659@nixpkgs.nixlore.dev> <588659.rc4793214140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588668
-X-GitHub-Login: koffydrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588659#discussion_r4804739137
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/mo/moonwave/package.nix b/pkgs/by-name/mo/moonwave/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +
+> +  sourceRoot = "${finalAttrs.src.name}/cli";
+> +
+> +  npmDepsHash = "sha256-i8AWDjrSMIMaHRM7nDiQwf703M1i0BZepRE3Occ5i8g=";
+> +  npmBuildScript = "tsc";
+> +
+> +  nativeBuildInputs = [
+> +    makeWrapper
+
+sure
