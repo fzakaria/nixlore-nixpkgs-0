@@ -1,27 +1,22 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dos2unix: set meta.mainProgram
-Date: Fri, 04 Dec 2026 17:30:51 +0000
-Message-ID: <597561.c7419050968@nixpkgs.nixlore.dev>
-In-Reply-To: <597561@nixpkgs.nixlore.dev>
-References: <597561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tornado: disable timing-sensitive test
+Date: Fri, 04 Dec 2026 17:31:21 +0000
+Message-ID: <597573.rc4803364052@nixpkgs.nixlore.dev>
+In-Reply-To: <597573.patch.477c143170b5@nixpkgs.nixlore.dev>
+References: <597573@nixpkgs.nixlore.dev> <597573.patch.477c143170b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597561#issuecomment-7419050968
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597573#discussion_r4803364052
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
+> @@ -43,6 +43,11 @@ buildPythonPackage (finalAttrs: {
+>      "maint/test"
+>    ];
+>  
+> +  disabledTests = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597561 --package dos2unix`
-Commit: `5fa60ed9cc539ff383d4e9ea65cdc8ea6609c0ac`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dos2unix
+I am more a fan of disabledTestPaths with this test after the ::
