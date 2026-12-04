@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: 2.8.52 -> 2.8.56
-Date: Fri, 04 Dec 2026 15:11:17 +0000
-Message-ID: <586081.merged.1796397077@nixpkgs.nixlore.dev>
-In-Reply-To: <586081@nixpkgs.nixlore.dev>
-References: <586081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-server: 3.11.0 -> 3.12.0
+Date: Fri, 04 Dec 2026 17:17:29 +0000
+Message-ID: <586071.merged.1796404649@nixpkgs.nixlore.dev>
+In-Reply-To: <586071@nixpkgs.nixlore.dev>
+References: <586071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586081
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586071
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109ca75b504bee4e341c6fdac5bd35a9500ce9ea.
+Merged into master as b2b1f52db30ea47b7786e6125754e88ed1134d63.
