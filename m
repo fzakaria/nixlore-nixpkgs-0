@@ -1,13 +1,13 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.4
-Date: Fri, 04 Dec 2026 03:25:07 +0000
-Message-ID: <567590.c7400053985@nixpkgs.nixlore.dev>
-In-Reply-To: <567590@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diego: init at 0.23.0
+Date: Fri, 04 Dec 2026 16:48:11 +0000
+Message-ID: <567749.c7417978945@nixpkgs.nixlore.dev>
+In-Reply-To: <567749@nixpkgs.nixlore.dev>
+References: <567749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-7400053985
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567749#issuecomment-7417978945
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 567590`
-Commit: `18146565c16344f3b02217324edc5e28a0093124`
+Command: `nixpkgs-review pr 567749`
+Commit: `f29384e910cf5a31133580ae3846c61c17f69482`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  ✅ 11 packages built:
+  ✅ 1 package built:
 
-- dukpy
-- markdown-to-confluence
-- python313Packages.dukpy
-- python313Packages.markdown-to-confluence
-- python313Packages.pyobjc-framework-SystemConfiguration
-- python313Packages.pypac
-- python314Packages.dukpy
-- python314Packages.markdown-to-confluence
-- python314Packages.pyobjc-framework-SystemConfiguration
-- python314Packages.pypac
-- mcp-atlassian
+- diego
