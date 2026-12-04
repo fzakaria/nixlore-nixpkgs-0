@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yifei Sun" <ysun@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] colmena: allow `makeHive` without pinning
-Date: Fri, 04 Dec 2026 22:20:43 +0000
-Message-ID: <597697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] colmena: allow `makeHive` without pinning
+Date: Fri, 04 Dec 2026 22:20:44 +0000
+Message-ID: <597697.patch.a96bae38cffe@nixpkgs.nixlore.dev>
+In-Reply-To: <597697@nixpkgs.nixlore.dev>
+References: <597697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597697/commits/a96bae38cffeaf708f90427d4cab50210daa1862
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597178.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e8bb804d43893603e8f5da2d8beda01c4c1a4f95)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597697
-base-commit: 86e8e2f20801d47dd821e9f6eb7c55a1e82f21ff
+ pkgs/by-name/co/colmena/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/co/colmena/package.nix b/pkgs/by-name/co/colmena/package.nix
+index 747b2ae157b2..1644abc7ca8d 100644
+--- a/pkgs/by-name/co/colmena/package.nix
++++ b/pkgs/by-name/co/colmena/package.nix
+@@ -44,6 +44,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   passthru = {
+     # We guarantee CLI and Nix API stability for the same minor version
+     apiVersion = builtins.concatStringsSep "." (lib.take 2 (lib.splitVersion finalAttrs.version));
++
++    makeHive =
++      rawHive:
++      import "${finalAttrs.src}/src/nix/hive/eval.nix" {
++        inherit rawHive;
++        hermetic = true;
++      };
+   };
+ 
+   meta = {
