@@ -1,27 +1,22 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
-Date: Fri, 04 Dec 2026 23:08:21 +0000
-Message-ID: <477049.rc4807072688@nixpkgs.nixlore.dev>
-In-Reply-To: <477049.rc3408556110@nixpkgs.nixlore.dev>
-References: <477049@nixpkgs.nixlore.dev> <477049.rc3408556110@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 23:11:06 +0000
+Message-ID: <477049.r6198164000@nixpkgs.nixlore.dev>
+In-Reply-To: <477049@nixpkgs.nixlore.dev>
+References: <477049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#discussion_r4807072688
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#pullrequestreview-6198164000
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-> @@ -273,6 +273,10 @@ in
->    ###### implementation
->  
->    config = lib.mkIf cfg.enable {
-> +    warnings = lib.optional (
-> +      config.networking.firewall.extraCommands != "" || config.networking.firewall.extraStopCommands != ""
-> +    ) "ip_tables specific option set while ip_tables is blacklisted";
-> +
-
-Okay, removed [that commit](https://github.com/NixOS/nixpkgs/pull/477049/changes/6714c618d6cf248b52f332ae20482d93d571c246)
-
-(that warning was [suggested earlier in this PR](https://github.com/NixOS/nixpkgs/pull/477049#issuecomment-4112739613); I didn't look into it enough)
+The PR's base branch is set to `staging-nixos`, but 110 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 4294843719be341adb3e43cc9e9c9ed1450d41b7 6b5b271604b170d32c1c73b5e347bf585a5800fd
+  git push --force-with-lease
+  ```
