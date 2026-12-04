@@ -1,23 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
-Date: Fri, 04 Dec 2026 16:52:13 +0000
-Message-ID: <595488.r6193032892@nixpkgs.nixlore.dev>
-In-Reply-To: <595488@nixpkgs.nixlore.dev>
-References: <595488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: clean up dependencies and improve available media types
+Date: Fri, 04 Dec 2026 19:39:07 +0000
+Message-ID: <595531.c7422195792@nixpkgs.nixlore.dev>
+In-Reply-To: <595531@nixpkgs.nixlore.dev>
+References: <595531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#pullrequestreview-6193032892
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595531#issuecomment-7422195792
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, a few nits.
-
-Tested with `nixpkgs-review --tests` on x86_64-linux: `w3m`, `w3m.tests.version` and `w3m.tests.w3m` build and pass ✔️
-
-Thanks for adding this module!
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Built on x86_64-linux. Gif support enabled, gtk4paintablesink found and instantiated at runtime, no gtk3 left in the closure. Works as described. 💯
