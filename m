@@ -1,37 +1,53 @@
 From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mercurial: fix passthru test (skip two sandbox-dependent tests)
-Date: Fri, 04 Dec 2026 02:58:33 +0000
-Message-ID: <597308.patch.106189527f7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mercurial: 7.2.2 -> 7.2.6
+Date: Fri, 04 Dec 2026 02:58:34 +0000
+Message-ID: <597308.patch.4cb499390ef6@nixpkgs.nixlore.dev>
 In-Reply-To: <597308@nixpkgs.nixlore.dev>
 References: <597308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597308/commits/106189527f7fc32248e222a8c576b9eb605f7556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597308/commits/4cb499390ef66ca10e3abd4dd36ad030b1771b86
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+7.2.6 is a critical security release fixing HG-SA-2026-001 to 004
+(arbitrary code execution via archive, cache poisoning integrity
+bypass, write through symlink during parallel update, config injection
+through malformed .hgsub). 7.2.5 also updated the vendored and Rust
+zstd for CVE-2026-124851 and other Rust dependencies with RUSTSEC
+advisories.
+
+Changelog: https://mercurial-scm.org/relnotes/7.2
 ---
- pkgs/by-name/me/mercurial/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/me/mercurial/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
-index 3305e2c18900..b9b9cc931f4e 100644
+index b9b9cc931f4e..5ef8f40a4b7b 100644
 --- a/pkgs/by-name/me/mercurial/package.nix
 +++ b/pkgs/by-name/me/mercurial/package.nix
-@@ -272,6 +272,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-               test-profile.t
-               test-simple-update.t
+@@ -43,11 +43,11 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mercurial${lib.optionalString fullBuild "-full"}";
+-  version = "7.2.2";
++  version = "7.2.6";
  
-+              # inverted "suidbit" check runs a section setting the setgid bit,
-+              # which the Nix sandbox denies, then crashes in the warning path
-+              test-remotefilelog-permissions.t
-+
-+              # mmap is disabled on unknown filesystems such as ZFS before 7.3
-+              # https://www.mercurial-scm.org/repo/hg/rev/475535523012
-+              test-revlog-mmapindex.t
-+
-               EOF
+   src = fetchurl {
+     url = "https://mercurial-scm.org/release/mercurial-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-8uyOfu7wUAWRcG03RVXwzrEYgiBo51+jsyvgfdIYT2w=";
++    hash = "sha256-klyuDdoal0Bu+ZnlPJKh0Y7zda3ULi01QVv0gRWjF5k=";
+   };
  
-               export HGTEST_REAL_HG="${mercurial}/bin/hg"
+   pyproject = false;
+@@ -57,7 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       rustPlatform.fetchCargoVendor {
+         inherit (finalAttrs) src;
+         name = "mercurial-${finalAttrs.version}";
+-        hash = "sha256-OGsHK3Bh47V4n+7HYpVp/jymCz1QY45rkWlAW0Hob7g=";
++        hash = "sha256-DOorUsdqr8vO2z5oucgiygpeeS1pxlir5cH6lqw0PHw=";
+         sourceRoot = "mercurial-${finalAttrs.version}/rust";
+       }
+     else
