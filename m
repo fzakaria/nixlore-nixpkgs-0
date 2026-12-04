@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [26.11] ty: 0.0.99 -> 1.1.0
-Date: Fri, 04 Dec 2026 16:45:19 +0000
-Message-ID: <597478.merged.1796402719@nixpkgs.nixlore.dev>
-In-Reply-To: <597478@nixpkgs.nixlore.dev>
-References: <597478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: mypy -> ty
+Date: Fri, 04 Dec 2026 16:47:39 +0000
+Message-ID: <597490.c7417964643@nixpkgs.nixlore.dev>
+In-Reply-To: <597490@nixpkgs.nixlore.dev>
+References: <597490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597478
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597490#issuecomment-7417964643
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos-26.11 as f77cbe2f20e054cb1823339e1e472b42f2916bd9.
+`ty` went into staging-nixos, so this should too.
+also, `ty 1.1.0` has been merged into staging-nixos-26.11, so you can consider backporting it there too.
