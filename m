@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.grain: fix darwin build
-Date: Fri, 04 Dec 2026 15:07:23 +0000
-Message-ID: <597535.patch.ca87832645f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.torchtitan: fix aarch64-linux tests
+Date: Fri, 04 Dec 2026 15:07:24 +0000
+Message-ID: <597535.patch.99122c39b25d@nixpkgs.nixlore.dev>
 In-Reply-To: <597535@nixpkgs.nixlore.dev>
 References: <597535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597535/commits/ca87832645f9c1e133421983e8fef1fda8cdc4e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597535/commits/99122c39b25d8114e12c3b29d0e9bcdb46ae27b5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/grain/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/python-modules/torchtitan/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/grain/default.nix b/pkgs/development/python-modules/grain/default.nix
-index bdf1cb7acbae..391320793967 100644
---- a/pkgs/development/python-modules/grain/default.nix
-+++ b/pkgs/development/python-modules/grain/default.nix
-@@ -43,6 +43,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-ZP08rQM9zUvShb2Gvz3V/lcOj2Yi3qx/JRYXF7Tvt8U=";
-   };
- 
-+  # On case-insensitive filesystems, the bazel BUILD file prevents setuptools from creating `build/`
-+  postPatch = ''
-+    rm BUILD
-+  '';
+diff --git a/pkgs/development/python-modules/torchtitan/default.nix b/pkgs/development/python-modules/torchtitan/default.nix
+index 8f0226fb167b..d1ab988ed474 100644
+--- a/pkgs/development/python-modules/torchtitan/default.nix
++++ b/pkgs/development/python-modules/torchtitan/default.nix
+@@ -114,6 +114,12 @@ buildPythonPackage (finalAttrs: {
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     # torch._inductor.exc.InductorError: LoweringException: NotImplementedError: torch.compile on current platform is not supported for CPU.
+     "test_lora_forward"
++    "TestQwen35MRoPEPositions"
 +
-   build-system = [
-     grpcio-tools
-     pybind11
-@@ -99,6 +104,9 @@ buildPythonPackage (finalAttrs: {
-     "test_execution_summary_with_no_logging"
++    # RuntimeError: Failed to initialize cpuinfo!
++    "test_compute_logprobs_entropy_with_masked_logits"
++    "test_export_dtype_is_applied_without_losing_the_ema"
++    "test_upcast_queries_and_keys_use_value_dtype"
    ];
  
-+  # profiler_test binds local ports
-+  __darwinAllowLocalNetworking = true;
-+
-   # Upstream sets these per bazel test target
-   env = {
-     EXPECTED_FRAMEWORK = "jax";
-@@ -106,6 +114,9 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   pytestFlags = [
-+    # Otherwise, rootdir defaults to the common ancestor of the build dir and $out, and pytest may
-+    # crawl /nix/store (not permitted by the darwin sandbox)
-+    "--rootdir=${placeholder "out"}/${python.sitePackages}"
-     "-pno:cacheprovider"
-     "-opython_files=*_test.py"
-     # Prevent test dirs from being prepended to sys.path: grain/_src/python/ipc/queue.py would
+   disabledTestPaths = [
