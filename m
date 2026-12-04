@@ -1,65 +1,101 @@
-From: "faretek1" <faretek1@users.noreply.github.com>
+From: "rtk" <r@faretek.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: kde-thumbnailer-apk: init at 2.0
-Date: Fri, 04 Dec 2026 21:03:58 +0000
-Message-ID: <597654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kde-thumbnailer-apk: init at 2.0
+Date: Fri, 04 Dec 2026 21:03:59 +0000
+Message-ID: <597654.patch.c967b8b7fd90@nixpkgs.nixlore.dev>
+In-Reply-To: <597654@nixpkgs.nixlore.dev>
+References: <597654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597654/commits/c967b8b7fd90f2e658e1b11cf2d45f04f582f9af
 X-GitHub-Login: faretek1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have created a derivation for the `kde-thumbnailer-apk` package which currently exists in the archlinux AUR but not yet in nixpkgs. I have never contributed to nixpkgs before, and I am not sure if this package actually works yet (all I know is that it compiles) - i will verify this _later_. So sorry if this is low-quality, but at least it was written by hand.
-
-It is based on [this AUR pkgbuild](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=kde-thumbnailer-apk)
-
-Some things I am not sure about:
-
-- [ ] `meta.license`: In the AUR, it is licensed as gpl2-only, gpl3-only, or LicenseRef-KDE-Accepted-GPL. I am not 100% sure about how this is meant to be translated to nix
- - [there is a license comment here so maybe I can just refer to that instead. is that valid? gpl2+?](https://github.com/z3ntu/kde-thumbnailer-apk/blob/main/apkcreator.cpp)
-
-TODO:
-
-- [ ] Ensure the cmake flags are actually correct and reflect what the PKGBUILD does
-- [ ] actually use the `.so` file in dolphin to check if it works
-
-## Things done
-
-It appears that I will need to come back and complete some of these still:
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597654
-base-commit: 8dd72110d50cb513fad86f063690c2e6e0dd399b
+ maintainers/maintainer-list.nix               |  6 +++
+ pkgs/kde/default.nix                          |  1 +
+ .../kde-thumbnailer-apk/default.nix           | 45 +++++++++++++++++++
+ 3 files changed, 52 insertions(+)
+ create mode 100644 pkgs/kde/third-party/kde-thumbnailer-apk/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08ab82e12bda..185f43cabe0a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9411,6 +9411,12 @@
+     githubId = 8073;
+     name = "Francois-Rene Rideau";
+   };
++  faretek = {
++    email = "r@faretek.dev";
++    github = "faretek1";
++    githubId = 107722825;
++    name = "faretek";
++  };
+   farnoy = {
+     email = "jakub@okonski.org";
+     github = "farnoy";
+diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
+index 2b7d55a76741..04f55f05f09b 100644
+--- a/pkgs/kde/default.nix
++++ b/pkgs/kde/default.nix
+@@ -94,6 +94,7 @@ let
+         applet-window-buttons6 = self.callPackage ./third-party/applet-window-buttons6 { };
+         dynamic-workspaces = self.callPackage ./third-party/dynamic-workspaces { };
+         karousel = self.callPackage ./third-party/karousel { };
++        kde-thumbnailer-apk = self.callPackage ./third-party/kde-thumbnailer-apk { };
+         koi = self.callPackage ./third-party/koi { };
+         krohnkite = self.callPackage ./third-party/krohnkite { };
+         kzones = self.callPackage ./third-party/kzones { };
+diff --git a/pkgs/kde/third-party/kde-thumbnailer-apk/default.nix b/pkgs/kde/third-party/kde-thumbnailer-apk/default.nix
+new file mode 100644
+index 000000000000..8788448f89b0
+--- /dev/null
++++ b/pkgs/kde/third-party/kde-thumbnailer-apk/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  kio,
++  libzip,
++  shared-mime-info,
++  cmake,
++}:
++stdenv.mkDerivation rec {
++  name = "kde-thumbnailer-apk";
++  version = "2.0";
++
++  src = fetchFromGitHub {
++    owner = "z3ntu";
++    repo = "kde-thumbnailer-apk";
++    rev = "v${version}";
++    hash = "sha256-ANh9K6NLN261ByAays4Oh2CC7vnf/qLoLf9VlEENLv4=";
++  };
++
++  dontWrapQtApps = true;
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    kio
++    libzip
++    shared-mime-info
++  ];
++
++  meta = {
++    description = "Preview image generator plugin for Android Application Package files";
++    homepage = "https://github.com/z3ntu/kde-thumbnailer-apk";
++    license =
++      with lib.licenses;
++      OR [
++        gpl2Only
++        gpl3Only
++        gpl3Plus
++      ]; # LicenseRef-KDE-Accepted-GPL
++    maintainers = with lib.maintainers; [ faretek ];
++  };
++}
