@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.auth_oidc: 1.2.1 -> 1.4.0
-Date: Fri, 04 Dec 2026 23:42:31 +0000
-Message-ID: <597720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.auth_oidc: 1.2.1 -> 1.4.0
+Date: Fri, 04 Dec 2026 23:42:32 +0000
+Message-ID: <597720.patch.01aa38008502@nixpkgs.nixlore.dev>
+In-Reply-To: <597720@nixpkgs.nixlore.dev>
+References: <597720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597720/commits/01aa380085021bc57c66b7b4f6bdda5a74f038e4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,63 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/christiaangoossens/hass-oidc-auth/compare/v1.2.1...v1.4.0
 
 Changelog: https://github.com/christiaangoossens/hass-oidc-auth/releases/tag/v1.4.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597720
-base-commit: 3e52456df192247f0abad4de4641d33465ac2a0c
+ .../custom-components/auth_oidc/package.nix    | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
+index 279596dbc29f..6f56413a8804 100644
+--- a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
+@@ -11,37 +11,32 @@
+   pytestCheckHook,
+   pytest-homeassistant-custom-component,
+   pytest-cov-stub,
++  pytest-freezer,
+ }:
+ 
+ buildHomeAssistantComponent rec {
+   owner = "christaangoossens";
+   domain = "auth_oidc";
+-  version = "1.2.1";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "christiaangoossens";
+     repo = "hass-oidc-auth";
+     tag = "v${version}";
+-    hash = "sha256-vwQDrMM4phbrXT85Syyz6hWEIhLB3TKNNTM04OdvNWk=";
++    hash = "sha256-4Rr4v9vju8AEXqEB/J3O0hdcPqsHMhIOMUp0g6BHhE8=";
+   };
+ 
+   postPatch = ''
+     # Tests import directly from auth_oidc, but the component is installed
+     # under custom_components.auth_oidc
+-    for f in tests/test_hass_webserver.py tests/test_state_store.py; do
+-      substituteInPlace "$f" \
+-        --replace-fail "from auth_oidc" "from custom_components.auth_oidc"
+-    done
+-
+-    # Home Assistant 2026.11 stores person data in PersonData dataclass instead of tuple
+-    substituteInPlace tests/test_hass_auth_provider.py \
+-      --replace-fail "hass.data[PERSON_DOMAIN][1]" "hass.data[PERSON_DOMAIN].storage_collection"
++    substituteInPlace tests/test_hass_webserver.py \
++      --replace-fail "from auth_oidc" "from custom_components.auth_oidc"
+   '';
+ 
+   env.npmDeps = fetchNpmDeps {
+     name = "${domain}-npm-deps";
+     inherit src;
+-    hash = "sha256-yAm08NVz2Ln6ob9LoPfxuz6U1oBS4AEydIQHhv0WpOg=";
++    hash = "sha256-1vRDQo72Ecd5Il/slNr/IsejUqcW3Qd8AYCduEsRfzU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -63,6 +58,7 @@ buildHomeAssistantComponent rec {
+     pytestCheckHook
+     pytest-homeassistant-custom-component
+     pytest-cov-stub
++    pytest-freezer
+   ];
+ 
+   meta = {
