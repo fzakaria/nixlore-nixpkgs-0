@@ -1,15 +1,15 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] [Backport release-26.11] libz: drop
-Date: Fri, 04 Dec 2026 01:39:31 +0000
-Message-ID: <597288.c7398080406@nixpkgs.nixlore.dev>
-In-Reply-To: <597288@nixpkgs.nixlore.dev>
-References: <597288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] libppd: use zlib instead of libz
+Date: Fri, 04 Dec 2026 01:50:13 +0000
+Message-ID: <597295.merged.1796349013@nixpkgs.nixlore.dev>
+In-Reply-To: <597295@nixpkgs.nixlore.dev>
+References: <597295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597288#issuecomment-7398080406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597295
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#597295
+Merged into release-26.11 as 843ded20e6cd5353dddaeafdea3ad43ab82da5d2.
