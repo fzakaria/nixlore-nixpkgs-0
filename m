@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.jupyterlite-core: 0.8.7 -> 0.8.8
-Date: Fri, 04 Dec 2026 19:34:07 +0000
-Message-ID: <597528.merged.1796412847@nixpkgs.nixlore.dev>
-In-Reply-To: <597528@nixpkgs.nixlore.dev>
-References: <597528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: mypy -> ty
+Date: Fri, 04 Dec 2026 19:48:46 +0000
+Message-ID: <597490.r6195764700@nixpkgs.nixlore.dev>
+In-Reply-To: <597490@nixpkgs.nixlore.dev>
+References: <597490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597528
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597490#pullrequestreview-6195764700
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 48d1eac01df3d376d68b78a586e0ae3b8878f0fc.
+Approved.
+
+Those are from lacking the big-parallel feature on my linux machine. LGTM
+
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
