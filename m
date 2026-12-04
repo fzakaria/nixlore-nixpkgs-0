@@ -1,42 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slack-sdk: 3.48.0 -> 3.49.0
-Date: Fri, 04 Dec 2026 11:10:40 +0000
-Message-ID: <597464.patch.da346ee51436@nixpkgs.nixlore.dev>
-In-Reply-To: <597464@nixpkgs.nixlore.dev>
-References: <597464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: 10.1.0 -> 10.2.0
+Date: Fri, 04 Dec 2026 11:11:43 +0000
+Message-ID: <597457.c7409764220@nixpkgs.nixlore.dev>
+In-Reply-To: <597457@nixpkgs.nixlore.dev>
+References: <597457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597464/commits/da346ee51436e90a3010879dbbbca80fb9e23870
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597457#issuecomment-7409764220
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/slackapi/python-slack-sdk/compare/v3.48.0...v3.49.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.49.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 597457`
+Commit: [`2d2c1e04bb65a5560d54b937797285f9fe3287fd`](https://github.com/NixOS/nixpkgs/commit/2d2c1e04bb65a5560d54b937797285f9fe3287fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d2c1e04bb65a5560d54b937797285f9fe3287fd..pull/597457/head))
+Merge: [`7a9df319e089b40ce6d726a1e9d23f93ecf8a11b`](https://github.com/NixOS/nixpkgs/commit/7a9df319e089b40ce6d726a1e9d23f93ecf8a11b)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/47322551962/attempts/1
+
 ---
- pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index 0d8ac56ec16b..37131f3f4a4d 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "slack-sdk";
--  version = "3.48.0";
-+  version = "3.49.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GgJ3jiVtK7ytwRGS59biOU8vVffzd+hkHA9umob2t4k=";
-+    hash = "sha256-PxWDxC1Ny/PlIl3u50qO1hFDTKuTH6hPNaza+OhESoM=";
-   };
- 
-   build-system = [ setuptools ];
+- n98-magerun2
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- n98-magerun2
