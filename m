@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meshstack-cli: 0.10.0 -> 0.12.0
-Date: Fri, 04 Dec 2026 19:05:54 +0000
-Message-ID: <597608.patch.69d15f150655@nixpkgs.nixlore.dev>
-In-Reply-To: <597608@nixpkgs.nixlore.dev>
-References: <597608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-launcher: 9.0.6 -> 9.1.0
+Date: Fri, 04 Dec 2026 19:06:08 +0000
+Message-ID: <597601.c7421386867@nixpkgs.nixlore.dev>
+In-Reply-To: <597601@nixpkgs.nixlore.dev>
+References: <597601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597608/commits/69d15f15065521547925d7e8b6046e8f55ed898e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597601#issuecomment-7421386867
+X-GitHub-Login: WheelsForReals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meshstack-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/me/meshstack-cli/package.nix b/pkgs/by-name/me/meshstack-cli/package.nix
-index b719589cf099..7713a79b353b 100644
---- a/pkgs/by-name/me/meshstack-cli/package.nix
-+++ b/pkgs/by-name/me/meshstack-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "meshstack-cli";
--  version = "0.10.0";
-+  version = "0.12.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "meshcloud";
-     repo = "meshstack-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KB1cpph68gf+KbhmOCQgkF0E7vxCBZMbYUCbpru5vms=";
-+    hash = "sha256-TIO3fdUWfc9ZTgCQ7+9X2/fkGjlLelAfgXd5+iofVDQ=";
-   };
- 
--  vendorHash = "sha256-BWGrfEfxYXvXbwiKBWGuvOkuNn+dSxvPGKKAQtw89JM=";
-+  vendorHash = "sha256-ysQOO0vh9bzdao70d1QGO9Dh7R9FHYmrTolJ4qjz6mo=";
- 
-   # docs/demo is a fake meshStack for the demo recording, not part of the CLI.
-   excludedPackages = [ "docs/demo" ];
+@NixOS/nixpkgs-merge-bot merge
