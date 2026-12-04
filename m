@@ -1,298 +1,61 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "albertbogusz" <albertbogusz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.liberaforms: init
-Date: Fri, 04 Dec 2026 13:46:06 +0000
-Message-ID: <597506.patch.02b2aa22f30b@nixpkgs.nixlore.dev>
-In-Reply-To: <597506@nixpkgs.nixlore.dev>
-References: <597506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tix: Install runtime files for stub generation
+Date: Fri, 04 Dec 2026 13:46:14 +0000
+Message-ID: <597507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597506/commits/02b2aa22f30b3a1f53344c5d86e2f44e09ef662c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597507
+X-GitHub-Login: albertbogusz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: eljamm <fedi.jamoussi@protonmail.ch>
-(cherry picked from commit 107849d55e2c18ba46adc72babf82e87546c5a86)
----
- .../networking/liberaforms/default.nix        | 85 +++++++++++++---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/liberaforms.nix                   | 97 +++++++++++++++++++
- pkgs/by-name/li/liberaforms/package.nix       |  5 +
- 4 files changed, 177 insertions(+), 11 deletions(-)
- create mode 100644 nixos/tests/liberaforms.nix
+`tix` runtime stub generation via `[stubs.generate]` in `tix.toml` [looks for `generate-stubs-runtime.nix`](https://github.com/JRMurr/tix/blob/ccb804fa81e457e3ab4b528a6c7a7cded6addd42/crates/lsp/src/store_stubs.rs#L348-L350) (plus [`extract-options.nix` and `lib.tix`](https://github.com/JRMurr/tix/blob/ccb804fa81e457e3ab4b528a6c7a7cded6addd42/nix/generate-stubs-runtime.nix#L17-L18)) in `$out/share/tix`, next to the binary.
 
-diff --git a/nixos/modules/services/networking/liberaforms/default.nix b/nixos/modules/services/networking/liberaforms/default.nix
-index c9e9a59c3c1c..f92b3c697171 100644
---- a/nixos/modules/services/networking/liberaforms/default.nix
-+++ b/nixos/modules/services/networking/liberaforms/default.nix
-@@ -35,6 +35,54 @@ in
-       description = "Open the ports in the firewall";
-     };
- 
-+    database = {
-+      createLocally = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = ''
-+          Whether to create the PostgreSQL database and user locally.
-+          Disable this when using an external PostgreSQL server.
-+        '';
-+      };
-+
-+      host = lib.mkOption {
-+        type = lib.types.str;
-+        default = "/run/postgresql";
-+        example = "db.example.com";
-+        description = "Database host address or Unix socket directory.";
-+      };
-+
-+      port = lib.mkOption {
-+        type = lib.types.nullOr lib.types.port;
-+        default = null;
-+        example = 5432;
-+        description = "Database port.";
-+      };
-+
-+      name = lib.mkOption {
-+        type = lib.types.str;
-+        default = "liberaforms";
-+        description = "Database name.";
-+      };
-+
-+      user = lib.mkOption {
-+        type = lib.types.str;
-+        default = "liberaforms";
-+        description = "Database user.";
-+      };
-+
-+      passwordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.externalPath;
-+        default = null;
-+        example = "/run/keys/liberaforms-db-password";
-+        description = ''
-+          File containing the password for `database.user`.
-+          Not required when `database.createLocally` is enabled,
-+          because local connections use peer authentication over the Unix socket.
-+        '';
-+      };
-+    };
-+
-     secrets = {
-       keyFile = lib.mkOption {
-         type = lib.types.nullOr lib.types.externalPath;
-@@ -81,21 +129,31 @@ in
-         assertion = !(cfg.settings ? CRYPTO_KEY);
-         message = "Use `services.liberaforms.secrets.cryptoFile`, instead.";
-       }
-+      {
-+        assertion = !(cfg.database.createLocally && (cfg.database.user != "liberaforms"));
-+        message = ''
-+          `services.liberaforms.database.user` must be "liberaforms" when
-+          `services.liberaforms.database.createLocally` is enabled,
-+          because local connections use peer authentication.
-+        '';
-+      }
-     ];
- 
-     systemd.services.liberaforms = {
-       description = "LiberaForms";
-       wantedBy = [ "multi-user.target" ];
--      requires = [ "postgresql.target" ];
--      after = [
--        "network.target"
--        "postgresql.target"
--      ];
-+      requires = lib.optional cfg.database.createLocally "postgresql.target";
-+      after = [ "network.target" ] ++ lib.optional cfg.database.createLocally "postgresql.target";
-       environment = {
--        PGHOST = "/run/postgresql";
--        PGDATABASE = "liberaforms";
-         ENV_FILE = settingsFile;
-         UPLOADS_DIR = "${stateDir}/uploads";
-+
-+        PGDATABASE = cfg.database.name;
-+        PGHOST = cfg.database.host;
-+        PGUSER = cfg.database.user;
-+      }
-+      // lib.optionalAttrs (cfg.database.port != null) {
-+        PGPORT = toString cfg.database.port;
-       };
-       serviceConfig = {
-         User = "liberaforms";
-@@ -109,7 +167,8 @@ in
-         LoadCredential = [
-           "secret-key:${cfg.secrets.keyFile}"
-         ]
--        ++ lib.optional (cfg.secrets.cryptoFile != null) "crypto-key:${cfg.secrets.cryptoFile}";
-+        ++ lib.optional (cfg.secrets.cryptoFile != null) "crypto-key:${cfg.secrets.cryptoFile}"
-+        ++ lib.optional (cfg.database.passwordFile != null) "db-password:${cfg.database.passwordFile}";
-       };
-       unitConfig = {
-         StartLimitBurst = 5;
-@@ -123,20 +182,24 @@ in
-           export CRYPTO_KEY="$(<"$CREDENTIALS_DIRECTORY/crypto-key")"
-         ''}
- 
-+        ${lib.optionalString (cfg.database.passwordFile != null) ''
-+          export PGPASSWORD="$(<"$CREDENTIALS_DIRECTORY/db-password")"
-+        ''}
-+
-         liberaforms-flask database upgrade
-         exec liberaforms --bind "127.0.0.1:${toString cfg.port}"
-       '';
-     };
- 
--    services.postgresql = {
-+    services.postgresql = lib.mkIf cfg.database.createLocally {
-       enable = true;
-       ensureUsers = [
-         {
--          name = "liberaforms";
-+          name = cfg.database.user;
-           ensureDBOwnership = true;
-         }
-       ];
--      ensureDatabases = [ "liberaforms" ];
-+      ensureDatabases = [ cfg.database.name ];
-     };
- 
-     users = {
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0d1929e25c92..91ba0dbf5512 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1030,6 +1030,7 @@ in
-   lemurs-wayland-script = runTest ./lemurs/lemurs-wayland-script.nix;
-   lemurs-xorg = runTest ./lemurs/lemurs-xorg.nix;
-   lemurs-xorg-script = runTest ./lemurs/lemurs-xorg-script.nix;
-+  liberaforms = runTest ./liberaforms.nix;
-   libinput = runTest ./libinput.nix;
-   librechat = runTest ./librechat.nix;
-   librenms = runTest ./librenms.nix;
-diff --git a/nixos/tests/liberaforms.nix b/nixos/tests/liberaforms.nix
-new file mode 100644
-index 000000000000..18408384659d
---- /dev/null
-+++ b/nixos/tests/liberaforms.nix
-@@ -0,0 +1,97 @@
-+{
-+  lib,
-+  ...
-+}:
-+
-+{
-+  name = "liberaforms";
-+  meta.maintainers = lib.teams.ngi.members;
-+
-+  nodes = {
-+    machine =
-+      { pkgs, ... }:
-+      {
-+        imports = [
-+          {
-+            services.liberaforms = {
-+              enable = true;
-+              openFirewall = true;
-+
-+              reverseProxy = {
-+                enable = true;
-+                ssl = false;
-+                host = "liberaforms.test";
-+              };
-+
-+              secrets.keyFile = "/etc/liberaforms-secret";
-+
-+              settings = {
-+                ROOT_USER = "ngi@nixos.org";
-+                SESSION_TYPE = "filesystem";
-+                TOKEN_EXPIRATION = 604800;
-+                DEFAULT_TIMEZONE = "Asia/Shanghai";
-+                TOTAL_UPLOADS_LIMIT = "1 GB";
-+                DEFAULT_USER_UPLOADS_LIMIT = "50 MB";
-+                ENABLE_REMOTE_STORAGE = false;
-+                MAX_MEDIA_SIZE = 512000;
-+                MAX_ATTACHMENT_SIZE = 1572864;
-+                ENABLE_PROMETHEUS_METRICS = false;
-+                ENABLE_RSS_FEED = false;
-+                DEFAULT_LANGUAGE = "en-US";
-+              };
-+            };
-+
-+            networking.extraHosts = ''
-+              127.0.0.1 liberaforms.test
-+            '';
-+          }
-+        ];
-+
-+        # WARN: Don't use this module in production as it will copy the secret
-+        # to the world-readable Nix store.
-+        environment.etc."liberaforms-secret".text = "a_secret_key";
-+      };
-+  };
-+
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      cfg = nodes.machine.services.liberaforms;
-+    in
-+    # python
-+    ''
-+      start_all()
-+      machine.wait_for_unit("multi-user.target")
-+
-+      machine.wait_for_unit("liberaforms.service")
-+      machine.wait_until_succeeds("curl --fail http://0.0.0.0:${toString cfg.port}/")
-+
-+      machine.wait_for_unit("nginx.service")
-+      machine.wait_until_succeeds(
-+          "curl --fail --resolve liberaforms.test:80:127.0.0.1 ${cfg.settings.BASE_URL}"
-+      )
-+      machine.succeed(
-+          "curl -sI --resolve liberaforms.test:80:127.0.0.1 ${cfg.settings.BASE_URL}"
-+          " | grep -qi 'x-frame-options: SAMEORIGIN'"
-+      )
-+    '';
-+
-+  # Debug interactively with:
-+  # - nix run -f . nixosTests.liberaforms.driverInteractive -L
-+  # - run_tests()
-+  interactive.sshBackdoor.enable = true;
-+  interactive.nodes.machine =
-+    { config, ... }:
-+    let
-+      cfg = config.services.liberaforms;
-+    in
-+    {
-+      virtualisation.forwardPorts = [
-+        {
-+          from = "host";
-+          host.port = cfg.port;
-+          guest.port = if cfg.reverseProxy.enable then 80 else cfg.port;
-+        }
-+      ];
-+    };
-+}
-diff --git a/pkgs/by-name/li/liberaforms/package.nix b/pkgs/by-name/li/liberaforms/package.nix
-index 8ec94b2f1ff0..2cbbaf075468 100644
---- a/pkgs/by-name/li/liberaforms/package.nix
-+++ b/pkgs/by-name/li/liberaforms/package.nix
-@@ -11,6 +11,7 @@
-   libxslt,
- 
-   # tests
-+  nixosTests,
-   postgresqlTestHook,
- }:
- 
-@@ -141,6 +142,10 @@ python3Packages.buildPythonPackage (finalAttrs: {
-     cp test.ini.example test.ini
-   '';
- 
-+  passthru = {
-+    tests = nixosTests.liberaforms;
-+  };
-+
-   meta = {
-     description = "Ethical form software";
-     homepage = "https://liberaforms.org";
+Upstream installs these files in its [own build](https://github.com/JRMurr/tix/blob/ccb804fa81e457e3ab4b528a6c7a7cded6addd42/nix/rust.nix#L50-L57), but the package here doesn't. As a result, `tix check` prints this warning (and the LSP logs a similar one):
+
+    Warning: stub generation failed, using defaults: generate-stubs-runtime.nix not found at /nix/store/...-tix-.../share/tix/generate-stubs-runtime.nix
+
+...and falls back to the minimal built-in stubs, so `@nixos`/`@home-manager` contexts aren't typed against the real options.
+
+This adds a `postInstall` that installs the same three files upstream does.
+
+Note: on `aarch64-darwin`, stub generation now gets past the missing-files error but then fails with `not an ELF executable` in [`generate-stubs-runtime.nix`](https://github.com/JRMurr/tix/blob/ccb804fa81e457e3ab4b528a6c7a7cded6addd42/nix/generate-stubs-runtime.nix#L250-L262), which runs `patchelf` on the binary. This is an upstream limitation unrelated to this change, and until it's fixed, Darwin builds will still fall back to the built-in stubs as before, but now after a failed `nix build` instead of failing immediately. I have not tested on Linux, but I expect this to allow full stub generation.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597507
+base-commit: 6c459bb596195601eab56ee7b083471a059ac9f3
