@@ -1,53 +1,15 @@
-From: "Vincent Haupert" <vincent.haupert@yaxi.tech>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermostLatest: 12.0.2 -> 12.1.0
-Date: Fri, 04 Dec 2026 09:58:59 +0000
-Message-ID: <597443.patch.87a21e147a7d@nixpkgs.nixlore.dev>
-In-Reply-To: <597443@nixpkgs.nixlore.dev>
-References: <597443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
+Date: Fri, 04 Dec 2026 10:00:17 +0000
+Message-ID: <597441.c7408109921@nixpkgs.nixlore.dev>
+In-Reply-To: <597441@nixpkgs.nixlore.dev>
+References: <597441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597443/commits/87a21e147a7dd2592c388a53375ab651df74daa4
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#issuecomment-7408109921
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream pins exact node and npm versions via `engine-strict`:
-https://github.com/mattermost/mattermost/pull/38265
----
- pkgs/by-name/ma/mattermost/package.nix       | 2 ++
- pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 6a3958471c3d..c1b5d5ed6cc1 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -268,6 +268,8 @@ buildMattermost rec {
-       makeCacheWritable = true;
-       forceGitDeps = true;
- 
-+      # Upstream pins exact node and npm versions
-+      npmFlags = [ "--engine-strict=false" ];
-       npmRebuildFlags = [ "--ignore-scripts" ];
- 
-       buildPhase = ''
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 93a638f5deb4..c8cf4d4edf02 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -15,10 +15,10 @@ mattermost.override (
-       # and make sure the version regex is up to date here.
-       # Ensure you also check ../mattermost/package.nix for ESR releases.
-       regex = "^v(12\\.[0-9]+\\.[0-9]+)$";
--      version = "12.0.2";
--      srcHash = "sha256-4Bp9mTEBSnQ5wQsFlme+EPAxgFAKaSVm8pxbC9B8rXc=";
--      vendorHash = "sha256-wN2n/dwWkvz4R0KH/ElqfjHadCtDhHt8e4xgWTRnC3k=";
--      npmDepsHash = "sha256-hx1vW5dovxidAgxQv1vqkR/tQHLzqs7uMxYbB+6w2g8=";
-+      version = "12.1.0";
-+      srcHash = "sha256-OrzQsLehJC+T7ZsWKk+gyqpFLQ9vkwbX/+yrCjXQpn4=";
-+      vendorHash = "sha256-adQf0Of6jyxJU2cmdir4nWEx2wD3C3KIItqDmB5iStk=";
-+      npmDepsHash = "sha256-BoeKbcfxFmEvlpM9U/NEk2LCrP/KaG3aCX9sSDpqH1A=";
-       autoUpdate = ./package.nix;
-     };
-   }
+With the security situation in mind, I think we want to backport this to 26.11, as it provides a (seemingly) more security default for our users and will "only" reissue all certs, but not break people with a CAA record using the defaults. Therefore I also wrote it into the 26.11 release notes.
