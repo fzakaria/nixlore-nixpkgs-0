@@ -1,53 +1,31 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torch: show live Ninja build log
-Date: Fri, 04 Dec 2026 15:17:06 +0000
-Message-ID: <597538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torch: show live Ninja build log
+Date: Fri, 04 Dec 2026 15:17:07 +0000
+Message-ID: <597538.patch.f47cdb4e013f@nixpkgs.nixlore.dev>
+In-Reply-To: <597538@nixpkgs.nixlore.dev>
+References: <597538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597538/commits/f47cdb4e013fc483bab9abc8bcd01cc84fb5b58d
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, building PyTorch only shows build log output very infrequently. This PR fixes that by using `TERM=dumb` like we already do for Chromium since #229367 and for other most Ninja builds in general:
-
-https://github.com/NixOS/nixpkgs/blob/1b889c6d90ec33285699d65683b866da051dddae/pkgs/by-name/ni/ninja/setup-hook.sh#L13-L21
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex:gpt-6.2-sol
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597538
-base-commit: 1a550e17d9e35bd90d87bba479d0443acefc4780
+ pkgs/development/python-modules/torch/source/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index cf054210a34b..b8d97addc893 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -598,6 +598,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+ 
+   preBuild = ''
+     export MAX_JOBS=$NIX_BUILD_CORES
++    export TERM=dumb
+   '';
+ 
+   preFixup = ''
