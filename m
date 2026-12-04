@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] pdfding: 1.15.0 -> 1.15.1
-Date: Fri, 04 Dec 2026 20:57:00 +0000
-Message-ID: <597650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfding: 1.15.0 -> 1.15.1
+Date: Fri, 04 Dec 2026 20:57:01 +0000
+Message-ID: <597650.patch.52320dd78452@nixpkgs.nixlore.dev>
+In-Reply-To: <597650@nixpkgs.nixlore.dev>
+References: <597650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597650/commits/52320dd784527b26b5e8ad10ee7f12a592516dd6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597446.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e97d6cafc5522390b5cf95f8d837a0d4bf27558a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597650
-base-commit: 01318390c0b6d26528e46718b56a909ae42583c9
+ pkgs/by-name/pd/pdfding/frontend.nix | 2 +-
+ pkgs/by-name/pd/pdfding/package.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
+index 8bb0b0c768cd..13462d29dab9 100644
+--- a/pkgs/by-name/pd/pdfding/frontend.nix
++++ b/pkgs/by-name/pd/pdfding/frontend.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     name = "pdfding-${finalAttrs.version}-npm-deps";
+-    hash = "sha256-UMRr+G2E0fZtEq23BrJaewRxA+T8M16KJzt1SyL4f88=";
++    hash = "sha256-jd8qjwoh5IXtdeoJQbEHoBL15650oj90l9uwi2mUy50=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
+index 15f067ca8fb1..bb0b13fd0582 100644
+--- a/pkgs/by-name/pd/pdfding/package.nix
++++ b/pkgs/by-name/pd/pdfding/package.nix
+@@ -12,12 +12,12 @@ let
+ in
+ python.pkgs.buildPythonPackage (finalAttrs: {
+   pname = "pdfding";
+-  version = "1.15.0";
++  version = "1.15.1";
+   src = fetchFromCodeberg {
+     owner = "mrmn";
+     repo = "PdfDing";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-7sviMLShkFumWJbwx8soADPl4lteAuE+OJozc4nD9Pw=";
++    hash = "sha256-o0L74PdnvDue2ak33a0MEhNRFIpLW4QI1sno9krXpF4=";
+   };
+   pyproject = true;
+ 
