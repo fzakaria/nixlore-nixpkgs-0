@@ -1,137 +1,44 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zfs_2_4: 2.4.4 -> 2.4.5
-Date: Fri, 04 Dec 2026 11:00:57 +0000
-Message-ID: <597436.c7409508581@nixpkgs.nixlore.dev>
-In-Reply-To: <597436@nixpkgs.nixlore.dev>
-References: <597436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {pangolin-cli: allow darwin local networking, fosrl-newt: 1.20.1 -> 1.21.0}
+Date: Fri, 04 Dec 2026 11:02:14 +0000
+Message-ID: <597451.c7409541070@nixpkgs.nixlore.dev>
+In-Reply-To: <597451@nixpkgs.nixlore.dev>
+References: <597451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597436#issuecomment-7409508581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597451#issuecomment-7409541070
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
 
-Command: `nixpkgs-review pr 597436`
-Commit: [`6e475460ee8bf8a2febea4f265e41714767dc0cf`](https://github.com/NixOS/nixpkgs/commit/6e475460ee8bf8a2febea4f265e41714767dc0cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e475460ee8bf8a2febea4f265e41714767dc0cf..pull/597436/head))
-Merge: [`ce61f7258702485005cdaa6fc39d5d22dea2a1fd`](https://github.com/NixOS/nixpkgs/commit/ce61f7258702485005cdaa6fc39d5d22dea2a1fd)
+Command: `nixpkgs-review pr 597451`
+Commit: [`73ac009a4361313b777e86bc8c2168877e0b4925`](https://github.com/NixOS/nixpkgs/commit/73ac009a4361313b777e86bc8c2168877e0b4925) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73ac009a4361313b777e86bc8c2168877e0b4925..pull/597451/head))
+Merge: [`0b24d62783a13992816f8357be5370fe4e5a38fa`](https://github.com/NixOS/nixpkgs/commit/0b24d62783a13992816f8357be5370fe4e5a38fa)
 
-Triggered by @n0099 (13030387)
-Logs: https://github.com/n0099/nixpkgs-review-gha/actions/runs/47307947788/attempts/1
+Triggered by @jackrosenberg (56937175)
+Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/47316267393/attempts/2
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 54 packages built:
+:white_check_mark: 2 packages built:
 
-- booster
-- calamares
-- calamares-nixos
-- appvm
-- easysnap
-- facter
-- collectd
-- field-monitor
-- gnome-boxes
-- kdePackages.kpmcore
-- kdePackages.partitionmanager
-- libguestfs (python313Packages.guestfs)
-- librenms
-- libvirt
-- libvirt-dbus
-- libvirt-glib
-- libvmi
-- fdroidserver
-- linuxKernel.packages.linux_5_15.zfs_2_4
-- linuxKernel.packages.linux_5_10.zfs_2_4
-- linuxKernel.packages.linux_6_1.zfs_2_4
-- linuxKernel.packages.linux_6_12.zfs_2_4
-- linuxPackages.zfs_2_4 (linuxKernel.packages.linux_6_18.zfs_2_4)
-- linuxKernel.packages.linux_6_6.zfs_2_4
-- linuxPackages_latest.zfs_2_4 (linuxKernel.packages.linux_7_3.zfs_2_4)
-- linuxPackages_xanmod_stable.zfs_2_4 (linuxKernel.packages.linux_xanmod_latest.zfs_2_4, linuxPackages_xanmod_latest.zfs_2_4)
-- linuxPackages_xanmod.zfs_2_4 (linuxKernel.packages.linux_xanmod.zfs_2_4)
-- linuxPackages_zen.zfs_2_4 (linuxKernel.packages.linux_zen.zfs_2_4)
-- mgmt
-- minikube
-- nagiosPlugins.check_zfs
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- podman-bootc
-- python313Packages.libvirt
-- prometheus-libvirt-exporter
-- python314Packages.libvirt
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- python314Packages.guestfs
-- rubyPackages_4_0.ruby-libvirt
-- sanoid
-- rubyPackages_3_3.ruby-libvirt
-- tzpfms
-- virt-manager
-- virt-top
-- diffoscope
-- virt-viewer
-- virtnbdbackup
-- zfs (zfs_2_4)
-- zfstools
-- zpool-auto-expand-partitions
-- zxfer
-- vagrant
-- virt-v2v
+- pangolin-cli
+- fosrl-newt
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 49 packages built:
+:white_check_mark: 2 packages built:
 
-- booster
-- appvm
-- calamares
-- calamares-nixos
-- easysnap
-- facter
-- collectd
-- field-monitor
-- gnome-boxes
-- kdePackages.kpmcore
-- fdroidserver
-- kdePackages.partitionmanager
-- libguestfs (python313Packages.guestfs)
-- libvirt
-- libvirt-dbus
-- libvirt-glib
-- linuxKernel.packages.linux_5_10.zfs_2_4
-- librenms
-- linuxKernel.packages.linux_5_15.zfs_2_4
-- linuxKernel.packages.linux_6_1.zfs_2_4
-- linuxKernel.packages.linux_6_12.zfs_2_4
-- linuxPackages.zfs_2_4 (linuxKernel.packages.linux_6_18.zfs_2_4)
-- linuxKernel.packages.linux_6_6.zfs_2_4
-- linuxPackages_latest.zfs_2_4 (linuxKernel.packages.linux_7_3.zfs_2_4)
-- mgmt
-- minikube
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- nagiosPlugins.check_zfs
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- prometheus-libvirt-exporter
-- podman-bootc
-- python313Packages.libvirt
-- python314Packages.libvirt
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_3_3.ruby-libvirt
-- rubyPackages_4_0.ruby-libvirt
-- sanoid
-- tzpfms
-- python314Packages.guestfs
-- virt-manager
-- virt-top
-- virt-viewer
-- virtnbdbackup
-- zfs (zfs_2_4)
-- zfstools
-- zpool-auto-expand-partitions
-- zxfer
-- vagrant
-- diffoscope
+- fosrl-newt
+- pangolin-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- pangolin-cli
