@@ -1,58 +1,156 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vipsdisp: 4.1.4 -> 4.2.1
-Date: Fri, 04 Dec 2026 12:21:28 +0000
-Message-ID: <597477.patch.ef5127009e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nip4: init at 9.2.3
+Date: Fri, 04 Dec 2026 12:21:29 +0000
+Message-ID: <597477.patch.2039cbb023c4@nixpkgs.nixlore.dev>
 In-Reply-To: <597477@nixpkgs.nixlore.dev>
 References: <597477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597477/commits/ef5127009e408bb5308eda30304052275e29542f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597477/commits/2039cbb023c4af82fc98274bdb436b382f81164e
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libvips/vipsdisp/compare/v4.1.4...v4.2.1
-
-Changelog: https://github.com/libvips/vipsdisp/releases/tag/v4.2.1
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/vi/vipsdisp/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/ni/nip4/package.nix | 130 +++++++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nip4/package.nix
 
-diff --git a/pkgs/by-name/vi/vipsdisp/package.nix b/pkgs/by-name/vi/vipsdisp/package.nix
-index 2142e5d1ead4..fbde85158466 100644
---- a/pkgs/by-name/vi/vipsdisp/package.nix
-+++ b/pkgs/by-name/vi/vipsdisp/package.nix
-@@ -12,15 +12,15 @@
-   python3,
- }:
- 
--stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/ni/nip4/package.nix b/pkgs/by-name/ni/nip4/package.nix
+new file mode 100644
+index 000000000000..9308aca4897d
+--- /dev/null
++++ b/pkgs/by-name/ni/nip4/package.nix
+@@ -0,0 +1,130 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  glib,
++  gsl,
++  gtk4,
++  libxml2,
++  vips,
++
++  bison,
++  flex,
++  meson,
++  ninja,
++  pkg-config,
++  python3,
++  wrapGAppsHook4,
++
++  imagemagick,
++
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
++}:
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "vipsdisp";
--  version = "4.1.4";
-+  version = "4.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "libvips";
-     repo = "vipsdisp";
--    tag = "v${version}";
--    hash = "sha256-DXXDU/EtpWfNvV0PhQ+qjlxTBNERn9GGNeD00n9ejN0=";
++  pname = "nip4";
++  version = "9.2.3";
++
++  src = fetchFromGitHub {
++    owner = "libvips";
++    repo = "nip4";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AYoKeRooY2UVMOO8u8kwQYESqh7qFxUKp10EdhZA4Fg=";
-   };
- 
-   postPatch = ''
-@@ -46,10 +46,11 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     homepage = "https://github.com/libvips/vipsdisp";
-+    changelog = "https://github.com/libvips/vipsdisp/releases/tag/${finalAttrs.src.tag}";
-     description = "Tiny image viewer with libvips";
-     license = lib.licenses.mit;
-     mainProgram = "vipsdisp";
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-   };
--}
++    hash = "sha256-29QloPzg3OiPf+6d0IkYgcOhW7MKle3G6dU98H+fhVM=";
++  };
++
++  postPatch = ''
++    patchShebangs meson_post_install.py test/test_cli.sh
++    for f in share/nip4/data/examples/*/*.ws; do
++      substituteInPlace "$f" \
++        --replace-quiet '$HOME/GIT/nip2/share/nip2' '$VIPSHOME/share/nip4'
++    done
++    for f in test/test_cli.ws test/workspaces/*.ws; do
++      substituteInPlace "$f" \
++        --replace-quiet "/home/john/GIT/nip4" "$PWD" \
++        --replace-quiet '$HOME/GIT/nip4' "$PWD" \
++        --replace-quiet "/home/john/vips/share/nip4" "$PWD/share/nip4"
++    done
++    # Allow 1-LSB rounding difference through LabQ quantization with lcms2 2.19.1
++    substituteInPlace test/workspaces/test_colour.ws --replace-fail \
++      'if max (abs (F1 - F8)) &gt; 0 then error' \
++      'if max (abs (F1 - F8)) &gt; 1 then error'
++    # Avoid TOCTOU race when parallel test processes initialize $HOME/.nip4-*
++    substituteInPlace src/main.c \
++      --replace-fail \
++        'if (!mkdirf("%s/%s", get_savedir(), dir))' \
++        'if (!mkdirf("%s/%s", get_savedir(), dir) && !existsf("%s/%s", get_savedir(), dir))'
++    # Upstream defaults to 2 MB, which overflows on aarch64-darwin tests (main stack is 8 MB)
++    substituteInPlace src/main.c \
++      --replace-fail \
++        '(char *) main_c_stack_base - (char *) &x > 2000000' \
++        '(char *) main_c_stack_base - (char *) &x > 4000000'
++  '';
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  mesonBuildType = "release";
++
++  nativeBuildInputs = [
++    bison
++    flex
++    glib
++    libxml2 # xmllint for xml-stripblanks in gresources
++    meson
++    ninja
++    pkg-config
++    python3
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib
++    gsl
++    gtk4
++    libxml2
++    vips
++  ];
++
++  doCheck = true;
++
++  nativeCheckInputs = [
++    imagemagick
++    writableTmpDirAsHomeHook
++  ];
++
++  preCheck = ''
++    export VIPSHOME="$(realpath ..)"
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --set VIPSHOME "$out"
++      --suffix PATH : "${lib.makeBinPath [ imagemagick ]}"
++    )
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^v([0-9.]+)$"
++      ];
++    };
++  };
++
++  meta = {
++    changelog = "https://github.com/libvips/nip4/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Graphical user interface for VIPS image processing system";
++    homepage = "https://github.com/libvips/nip4";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "nip4";
++    platforms = lib.platforms.unix;
++    teams = with lib.teams; [ ngi ];
++  };
 +})
