@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove dbohdan
-Date: Fri, 04 Dec 2026 21:05:27 +0000
-Message-ID: <597585.closed.1796418327@nixpkgs.nixlore.dev>
-In-Reply-To: <597585@nixpkgs.nixlore.dev>
-References: <597585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtsm: 4.8.0 -> 4.8.1
+Date: Fri, 04 Dec 2026 21:07:52 +0000
+Message-ID: <597621.r6196836187@nixpkgs.nixlore.dev>
+In-Reply-To: <597621@nixpkgs.nixlore.dev>
+References: <597621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597585
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597621#pullrequestreview-6196836187
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
