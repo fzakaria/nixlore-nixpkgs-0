@@ -1,56 +1,64 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] argagg: fix build on aarch64-darwin, enable tests, adopt
-Date: Fri, 04 Dec 2026 05:02:15 +0000
-Message-ID: <597337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] argagg: fix build on aarch64-darwin, enable tests
+Date: Fri, 04 Dec 2026 05:02:16 +0000
+Message-ID: <597337.patch.7bad1d79868a@nixpkgs.nixlore.dev>
+In-Reply-To: <597337@nixpkgs.nixlore.dev>
+References: <597337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597337/commits/7bad1d79868a5fc8211c715d2b0f1f4c50d32308
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`argagg` was marked bad on aarch64-darwin, the bundled doctest uses x86 assembly on darwin regardless of architecture
-These changes fixes that by using nixpkgs doctest, the library is header-only and unchanged.
-
-Added myself as maintainer.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597337
-base-commit: caa10501606c8e5fd043adefc524717fa979bba5
+ pkgs/by-name/ar/argagg/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ar/argagg/package.nix b/pkgs/by-name/ar/argagg/package.nix
+index b2fb86525cb1..0ba98e39bf25 100644
+--- a/pkgs/by-name/ar/argagg/package.nix
++++ b/pkgs/by-name/ar/argagg/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
++  doctest,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -23,12 +24,21 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+       --replace-fail "cmake_minimum_required( VERSION 2.8 )" "cmake_minimum_required(VERSION 3.10)"
++
++    # The bundled doctest is too old for aarch64-darwin
++    rm test/doctest.h
++    substituteInPlace test/*.cpp \
++      --replace-fail '"doctest.h"' '<doctest/doctest.h>'
+   '';
+ 
+-  env = lib.optionalAttrs stdenv.cc.isClang {
+-    # fixes: error: 'sprintf' is deprecated: This function is provided for compatibility reasons only.
+-    NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+-  };
++  checkInputs = [ doctest ];
++
++  cmakeFlags = [
++    # Drop -Werror, newer doctest versions trigger warnings with clang
++    (lib.cmakeFeature "ARGAGG_TEST_COMPILE_FLAGS" "-std=c++11")
++  ];
++
++  doCheck = true;
+ 
+   meta = {
+     homepage = "https://github.com/vietjtnguyen/argagg";
+@@ -47,6 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+-    badPlatforms = [ "aarch64-darwin" ];
+   };
+ })
