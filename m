@@ -1,32 +1,30 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] nixos/tests/incron: drop aanderse from maintainers
-Date: Fri, 04 Dec 2026 21:39:28 +0000
-Message-ID: <597674.patch.0c209088ac6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] nixos/tests/limesurvey: drop aanderse from maintainers
+Date: Fri, 04 Dec 2026 21:39:29 +0000
+Message-ID: <597674.patch.59883abd4c15@nixpkgs.nixlore.dev>
 In-Reply-To: <597674@nixpkgs.nixlore.dev>
 References: <597674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597674/commits/0c209088ac6c79b6b1aacdb3bae9a9368543ef8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597674/commits/59883abd4c15207e1a8afb839deaea4294ed8c72
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/incron.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/tests/limesurvey.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/tests/incron.nix b/nixos/tests/incron.nix
-index dc368eb768af..134d31a05f89 100644
---- a/nixos/tests/incron.nix
-+++ b/nixos/tests/incron.nix
-@@ -1,8 +1,7 @@
--{ pkgs, lib, ... }:
-+{ pkgs, ... }:
+diff --git a/nixos/tests/limesurvey.nix b/nixos/tests/limesurvey.nix
+index 3e24040c9903..65f2dbd15ed7 100644
+--- a/nixos/tests/limesurvey.nix
++++ b/nixos/tests/limesurvey.nix
+@@ -2,7 +2,6 @@
  
  {
-   name = "incron";
+   name = "limesurvey";
 -  meta.maintainers = [ lib.maintainers.aanderse ];
  
-   nodes.machine =
-     { ... }:
+   nodes.machine = {
+     services.limesurvey = {
