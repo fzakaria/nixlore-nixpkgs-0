@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "amdlift" <amdlift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.17.2 -> 1.18.0
-Date: Fri, 04 Dec 2026 03:09:19 +0000
-Message-ID: <596439.merged.1796353759@nixpkgs.nixlore.dev>
-In-Reply-To: <596439@nixpkgs.nixlore.dev>
-References: <596439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lichii: init at 457
+Date: Fri, 04 Dec 2026 05:54:40 +0000
+Message-ID: <596440.c7402865357@nixpkgs.nixlore.dev>
+In-Reply-To: <596440@nixpkgs.nixlore.dev>
+References: <596440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596439
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596440#issuecomment-7402865357
+X-GitHub-Login: amdlift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18972bc6a367b1527d1383fe3ff4cceda0a4676d.
+@imnotpoz thanks for the help! I have made your recommended changes along with removing `nx_tzdb.nix` from `eden`. Let me know if there are any further necessary or preferred changes.
