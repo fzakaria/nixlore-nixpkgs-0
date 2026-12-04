@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 19.4.1 -> 19.4.2
-Date: Fri, 04 Dec 2026 01:37:51 +0000
-Message-ID: <597262.merged.1796348271@nixpkgs.nixlore.dev>
-In-Reply-To: <597262@nixpkgs.nixlore.dev>
-References: <597262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] [Backport release-26.11] libz: drop
+Date: Fri, 04 Dec 2026 01:39:31 +0000
+Message-ID: <597288.c7398080406@nixpkgs.nixlore.dev>
+In-Reply-To: <597288@nixpkgs.nixlore.dev>
+References: <597288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597262
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597288#issuecomment-7398080406
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00b735b21962ae7fdc3a7c359787b1e2167d4e0f.
+#597295
