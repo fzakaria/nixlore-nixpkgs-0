@@ -1,24 +1,70 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] udp2raw: 20230206.0 -> 20261129.0
-Date: Fri, 04 Dec 2026 08:26:44 +0000
-Message-ID: <597411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udp2raw: 20230206.0 -> 20261129.0
+Date: Fri, 04 Dec 2026 08:26:45 +0000
+Message-ID: <597411.patch.ca71ca2dc516@nixpkgs.nixlore.dev>
+In-Reply-To: <597411@nixpkgs.nixlore.dev>
+References: <597411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597411/commits/ca71ca2dc5165b6dc47530684cd64cc232dbaaec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595469.
+https://github.com/wangyu-/udp2raw/releases/tag/20261129.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4adfe6c164f77e1507f50f56077da0e8420210f4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597411
-base-commit: c42aff16bda60d09f95991f2381a396f30e4fe19
+ pkgs/by-name/ud/udp2raw/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ud/udp2raw/package.nix b/pkgs/by-name/ud/udp2raw/package.nix
+index cce599b761a3..4fe2b9248b0f 100644
+--- a/pkgs/by-name/ud/udp2raw/package.nix
++++ b/pkgs/by-name/ud/udp2raw/package.nix
+@@ -2,21 +2,19 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  gnumake,
+   makeWrapper,
+   iptables,
+-  glibc,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "udp2raw";
+-  version = "20230206.0";
++  version = "20261129.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wangyu-";
+     repo = "udp2raw";
+     rev = finalAttrs.version;
+-    hash = "sha256-mchSaqw6sOJ7+dydCM8juP7QMOVUrPL4MFA79Rvyjdo=";
++    hash = "sha256-VscSXKD5vLl43LCfef77jHlyv9FZEo9KeiTVGhboSVg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,17 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "cc_local=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++"
+   ];
+ 
+-  makeTarget = "all";
+-
+   installPhase = ''
+     runHook preInstall
++
+     install -Dm755 udp2raw "$out/bin/udp2raw"
+-    runHook postInstall
+-  '';
++    wrapProgram "$out/bin/udp2raw" --prefix PATH : "${lib.makeBinPath [ iptables ]}"
+ 
+-  postInstall = ''
+-    wrapProgram "$out/bin/udp2raw" \
+-      --prefix PATH : "${lib.makeBinPath [ iptables ]}"
++    runHook postInstall
+   '';
+ 
+   meta = {
