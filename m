@@ -1,17 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gnupg25: init at 2.5.24"
-Date: Sat, 05 Dec 2026 14:52:58 +0000
-Message-ID: <597953.r6203731441@nixpkgs.nixlore.dev>
-In-Reply-To: <597953@nixpkgs.nixlore.dev>
-References: <597953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurial: fix passthru test
+Date: Sat, 05 Dec 2026 14:55:29 +0000
+Message-ID: <597942.merged.1796482529@nixpkgs.nixlore.dev>
+In-Reply-To: <597942@nixpkgs.nixlore.dev>
+References: <597942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597953#pullrequestreview-6203731441
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597942
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+Merged into master as 7328cf92fee6b7802b8fc5b64952e3f497cc54c9.
