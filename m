@@ -1,48 +1,53 @@
-From: "Hugo Martel" <hugo.martel@ens-lyon.fr>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ns-3: 47 -> 49
-Date: Sat, 05 Dec 2026 18:22:07 +0000
-Message-ID: <598052.patch.71c0f24d23a7@nixpkgs.nixlore.dev>
-In-Reply-To: <598052@nixpkgs.nixlore.dev>
-References: <598052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] charon: init at 2026.08.15
+Date: Sat, 05 Dec 2026 18:23:18 +0000
+Message-ID: <598053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598052/commits/71c0f24d23a7c1b0c6b6811bb37da90afbedfde3
-X-GitHub-Login: HugoMartel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598053
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the `-DNS3_WARNINGS_AS_ERRORS=OFF` flag since version 49 fixed
-unused variable.
----
- pkgs/by-name/ns/ns-3/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+I used chatgpt :).
 
-diff --git a/pkgs/by-name/ns/ns-3/package.nix b/pkgs/by-name/ns/ns-3/package.nix
-index 5408376a0d27..1165cd45d95f 100644
---- a/pkgs/by-name/ns/ns-3/package.nix
-+++ b/pkgs/by-name/ns/ns-3/package.nix
-@@ -62,13 +62,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ns-3";
--  version = "47";
-+  version = "49";
- 
-   src = fetchFromGitLab {
-     owner = "nsnam";
-     repo = "ns-3-dev";
-     rev = "ns-3.${finalAttrs.version}";
--    hash = "sha256-Av5Ret1v4RLafvYvUtCEh4Xb1ZwU3CgNOcDlRJrJsn8=";
-+    hash = "sha256-jYUWhpPxGnOjN11IiSzkCW2bqA7YxbgLYaX3NUW2vHI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -142,7 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DPython3_LIBRARY_DIRS=${pythonEnv}/lib"
-     "-DPython3_INCLUDE_DIRS=${pythonEnv}/include"
-     "-DPython3_EXECUTABLE=${pythonEnv}/bin/python"
--    "-DNS3_WARNINGS_AS_ERRORS=OFF"
-     "-DNS3_PYTHON_BINDINGS=ON"
-     "-DNS3_DES_METRICS=ON"
-     "-DNS3_BINDINGS_INSTALL_DIR=${pythonEnv.sitePackages}"
+Ruff was used as the model for how to split up the package.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598053
+base-commit: 57ec85968a1ff42a4e9d3697565c9475110f1396
