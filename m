@@ -1,15 +1,24 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mercurial: fix passthru test
-Date: Sat, 05 Dec 2026 14:55:29 +0000
-Message-ID: <597942.merged.1796482529@nixpkgs.nixlore.dev>
-In-Reply-To: <597942@nixpkgs.nixlore.dev>
-References: <597942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] mercurial: fix passthru test
+Date: Sat, 05 Dec 2026 14:55:51 +0000
+Message-ID: <597956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597942
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7328cf92fee6b7802b8fc5b64952e3f497cc54c9.
+Bot-based backport to `release-26.11`, triggered by a label in #597942.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597956
+base-commit: f9ce97271e0eabd8f7db834b1904020e045e70a9
