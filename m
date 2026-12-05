@@ -1,55 +1,90 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_23.libcxx: backport patch to fix build for wasm32-wasip1
-Date: Sat, 05 Dec 2026 00:14:48 +0000
-Message-ID: <597728.patch.5bf632b5aaf0@nixpkgs.nixlore.dev>
-In-Reply-To: <597728@nixpkgs.nixlore.dev>
-References: <597728@nixpkgs.nixlore.dev>
+Subject: todoist-electron: incorrectly reports current time throughout app
+Date: Sat, 05 Dec 2026 00:16:19 +0000
+Message-ID: <597729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597728/commits/5bf632b5aaf069c08abecba78e758f2d1f74c435
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597729
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://redirect.github.com/llvm/llvm-project/pull/194317 broke this
-upstream, which breaks construction of the wasi sysroot for firefox's
-rlbox under llvm 23. backport the patch which fixed this upstream, which
-has ben applied to main (llvm 24) but not 23.
----
- .../compilers/llvm/common/libcxx/default.nix      | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-index 0273026d0e81..3fadabc420df 100644
---- a/pkgs/development/compilers/llvm/common/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-@@ -17,7 +17,6 @@
-   libunwind,
-   enableShared ? stdenv.hostPlatform.hasSharedLibraries,
-   devExtraCmakeFlags ? [ ],
--  substitute,
-   fetchpatch,
- }:
- 
-@@ -140,6 +139,20 @@ stdenv.mkDerivation (finalAttrs: {
-     else
-       src;
- 
-+  patches = lib.optionals (lib.versions.major release_version == "23") [
-+    # fixes pkgsCross.wasm32-wasip1.llvmPackages_23.libcxx.
-+    # backport of https://github.com/llvm/llvm-project/pull/238740
-+    #
-+    # wasi-sdk, which is used by firefox, applies a similar patch, so this
-+    # shouldn't cause issues there.
-+    # https://github.com/WebAssembly/wasi-sdk/blob/47cb90837df825803264d352e414969b39a24120/src/llvm-undo-part-of-194317.patch
-+    (fetchpatch {
-+      name = "fix-locale_base-on-generic-unix.patch";
-+      url = "https://github.com/llvm/llvm-project/commit/3c43f29661896475b66daddbe57dd30e1d0e6ed1.patch";
-+      hash = "sha256-FI2HgDGAxr0U0n3+mvbeGn2R3ci3YWN2lrRpuhthJ2o=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
+- Unstable (27.05)
+
+### Describe the bug
+
+The current time is incorrectly displayed in todoist. This issue only fixes itself once I run `TZ=America/New_York todoist-electron`.
+
+### Steps to reproduce
+
+- Run `todoist-electron` normally and look at calendar view
+- Run `TZ=<timezone> todoist-electron` and look at calendar view
+
+### Minimal reproducer
+```nix
+{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/REVISION";
+
+  outputs =
+    { nixpkgs, ... }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      packages.${system}.default = pkgs.todoist-electron;
+    };
+}
+```
+### Expected behaviour
+
+App should report same time as system configuration.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.6-cachyos, NixOS, 27.05 (Axolotl), 27.05.20261129.e713fda`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - nixpkgs: `/nix/store/br706si4f8pzjms39n16gnwfbr6qmika-source`
+
+### Notify maintainers
+
+@kylesferrazza @pokon548
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/597729
