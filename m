@@ -1,21 +1,20 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: 3.14.0 -> 3.14.1
-Date: Sat, 05 Dec 2026 10:47:27 +0000
-Message-ID: <594029.r6202471770@nixpkgs.nixlore.dev>
-In-Reply-To: <594029@nixpkgs.nixlore.dev>
-References: <594029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaphor: 3.3.2 -> 3.4.0
+Date: Sat, 05 Dec 2026 10:55:35 +0000
+Message-ID: <594023.rc4810600198@nixpkgs.nixlore.dev>
+In-Reply-To: <594023.patch.ce3e0ed92af1@nixpkgs.nixlore.dev>
+References: <594023@nixpkgs.nixlore.dev> <594023.patch.ce3e0ed92af1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594029#pullrequestreview-6202471770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594023#discussion_r4810600198
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ga/gaphor/package.nix b/pkgs/by-name/ga/gaphor/package.nix
 
-diff: https://codeberg.org/GeopJr/Collision/compare/v3.14.0...v3.14.1
+```suggestion
+```
 
-LGTM. Suggestion: We could switch to `fetchFromCodeberg` now that upstream moved development there.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+See https://github.com/gaphor/gaphor/commit/15961607c6908543c016a63f50ca72aa5ab956f4
