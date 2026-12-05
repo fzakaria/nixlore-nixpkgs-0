@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colmena: 0.4.0 -> 0.5.0
-Date: Fri, 04 Dec 2026 22:40:49 +0000
-Message-ID: <565946.c7426216283@nixpkgs.nixlore.dev>
-In-Reply-To: <565946@nixpkgs.nixlore.dev>
-References: <565946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leocad: 25.09 -> 26.09
+Date: Sat, 05 Dec 2026 15:47:32 +0000
+Message-ID: <565623.merged.1796485652@nixpkgs.nixlore.dev>
+In-Reply-To: <565623@nixpkgs.nixlore.dev>
+References: <565623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565946#issuecomment-7426216283
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565623
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #597706
+Merged into master as 778e61d46da4368d2d824077a9f1198a1a6802ae.
