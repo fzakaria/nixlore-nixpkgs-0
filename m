@@ -1,19 +1,16 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rage: 0.12.1 -> 0.13.0
-Date: Sat, 05 Dec 2026 13:28:34 +0000
-Message-ID: <596232.r6203296032@nixpkgs.nixlore.dev>
-In-Reply-To: <596232@nixpkgs.nixlore.dev>
-References: <596232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-se: 0.2.1 -> 0.3.0
+Date: Sat, 05 Dec 2026 13:34:01 +0000
+Message-ID: <596287.c7438844841@nixpkgs.nixlore.dev>
+In-Reply-To: <596287@nixpkgs.nixlore.dev>
+References: <596287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596232#pullrequestreview-6203296032
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596287#issuecomment-7438844841
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Just confirmed that this builds for me too on aarch64-linux. I just merged the age bump #596128.
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Successfully created backport PR for `release-26.11`:
+- #597928
