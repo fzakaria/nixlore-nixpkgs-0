@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Green-Sky" <Green-Sky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libtoxcore: 0.2.24 -> 0.2.25
-Date: Sat, 05 Dec 2026 16:59:27 +0000
-Message-ID: <588768.c7441762565@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 17:11:55 +0000
+Message-ID: <588768.c7441938377@nixpkgs.nixlore.dev>
 In-Reply-To: <588768@nixpkgs.nixlore.dev>
 References: <588768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588768#issuecomment-7441762565
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588768#issuecomment-7441938377
+X-GitHub-Login: Green-Sky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-toxvpn is broken on master.
+toxvpn relies on a toxcore fork/patches iirc.
