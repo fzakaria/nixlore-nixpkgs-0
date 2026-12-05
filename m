@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] diego: init at 0.23.0
-Date: Fri, 04 Dec 2026 17:09:54 +0000
-Message-ID: <567749.merged.1796404194@nixpkgs.nixlore.dev>
-In-Reply-To: <567749@nixpkgs.nixlore.dev>
-References: <567749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] butterfly: 2.5.5 -> 2.6.3
+Date: Sat, 05 Dec 2026 15:06:22 +0000
+Message-ID: <567861.c7440130501@nixpkgs.nixlore.dev>
+In-Reply-To: <567861@nixpkgs.nixlore.dev>
+References: <567861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567749
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567861#issuecomment-7440130501
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fdd659c9df5ba74166dd62ce3191652d2d905d4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567861`
+Commit: `6b0e9ab5390f07acaecdb81cb0186e151c51013d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- butterfly
