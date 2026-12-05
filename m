@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zsh: enable structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 20:24:36 +0000
-Message-ID: <598084.c7444791888@nixpkgs.nixlore.dev>
-In-Reply-To: <598084@nixpkgs.nixlore.dev>
-References: <598084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyxxd: enable strictDeps, structuredAttrs, use tag
+Date: Sat, 05 Dec 2026 20:28:39 +0000
+Message-ID: <598087.r6205746286@nixpkgs.nixlore.dev>
+In-Reply-To: <598087@nixpkgs.nixlore.dev>
+References: <598087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598084#issuecomment-7444791888
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598087#pullrequestreview-6205746286
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thnks!
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-@NixOS/nixpkgs-merge-bot merge
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
