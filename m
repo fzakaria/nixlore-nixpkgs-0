@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 3.28.1 -> 3.29.0
-Date: Sat, 05 Dec 2026 03:47:57 +0000
-Message-ID: <597785.patch.e7a209ffe047@nixpkgs.nixlore.dev>
-In-Reply-To: <597785@nixpkgs.nixlore.dev>
-References: <597785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rqlite: 10.7.3 -> 10.8.1
+Date: Sat, 05 Dec 2026 03:49:42 +0000
+Message-ID: <597780.c7431370384@nixpkgs.nixlore.dev>
+In-Reply-To: <597780@nixpkgs.nixlore.dev>
+References: <597780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597785/commits/e7a209ffe0474006f2cc16808114915e74b30005
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597780#issuecomment-7431370384
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@iamanaws wants to merge this PR.
 
-diff --git a/pkgs/by-name/va/vale/package.nix b/pkgs/by-name/va/vale/package.nix
-index fea9a2e5edf7..ca6753d129cf 100644
---- a/pkgs/by-name/va/vale/package.nix
-+++ b/pkgs/by-name/va/vale/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vale";
--  version = "3.28.1";
-+  version = "3.29.0";
- 
-   subPackages = [ "cmd/vale" ];
- 
-@@ -18,13 +18,13 @@ buildGoModule (finalAttrs: {
-     owner = "vale-cli";
-     repo = "vale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CpnGwDR60YQTwzRicQl9ZYwjR6vfbpShkPYr5bFbgSU=";
-+    hash = "sha256-Osger4vjsfTM6wl0cZEzZzkJDL+o06r/5USlcne7f3A=";
-   };
- 
-   # go mod vendor prunes go-tree-sitter/php/tree_sitter/ because it is
-   # headers-only. see https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-0saUjaPuUzMBBLbo4p4McH5YFYq5vvjuuCZRT0lvvMU=";
-+  vendorHash = "sha256-wFa14OcAwk6tz5U+EmOnaGdMy/wpuy7SamZJoM+4pHo=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
