@@ -1,43 +1,27 @@
-From: "Vincent Haupert" <vincent.haupert@yaxi.tech>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ragenix: 2025.03.09 -> 2026.12.03
-Date: Sat, 05 Dec 2026 14:03:19 +0000
-Message-ID: <597939.patch.a1b10c2e267c@nixpkgs.nixlore.dev>
-In-Reply-To: <597939@nixpkgs.nixlore.dev>
-References: <597939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnupg25: fix two regressions in FreePG patch 0003
+Date: Sat, 05 Dec 2026 14:04:11 +0000
+Message-ID: <597940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597939/commits/a1b10c2e267c21958b858027ba6d2ded0b12aa79
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597940
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6fc5416d15abdbfb893370e065db8846df22b2a)
----
- pkgs/by-name/ra/ragenix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+FreePG's `0003-gpg-allow-import-of-previously-known-keys-even-witho.patch` introduces two regressions, because it defers the user-ID check so that updates without a UID can be merged into an existing certificate.
 
-diff --git a/pkgs/by-name/ra/ragenix/package.nix b/pkgs/by-name/ra/ragenix/package.nix
-index 538771fa0b74..03a07febf06e 100644
---- a/pkgs/by-name/ra/ragenix/package.nix
-+++ b/pkgs/by-name/ra/ragenix/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ragenix";
--  version = "2025.03.09";
-+  version = "2026.12.03";
- 
-   src = fetchFromGitHub {
-     owner = "yaxitech";
-     repo = "ragenix";
-     tag = finalAttrs.version;
--    hash = "sha256-iQf1WdNxaApOFHIx4RLMRZ4f8g+8Xp0Z1/E/Mz2rLxY=";
-+    hash = "sha256-NaRpoXujMm4is3ixIBKMg7uBmQj/qXHeZt4jXAO8+Uo=";
-   };
- 
--  cargoHash = "sha256-aM7kjyJJ8h4Yd1k2FTE8Vk/ezAXcCbfdAPxuNewptNQ=";
-+  cargoHash = "sha256-W7y8uACqOjRQXYFikFImk3eQNJNvhOlyMA1COVU5Uyk=";
- 
-   env.RAGENIX_NIX_BIN_PATH = lib.getExe nix;
- 
+* Interactive imports. The old early check kept certificates without a UID from reaching IMPORT_CHECK during ordinary imports. Once that check was removed, the interactive status path could dereference a missing UID before the confirmation prompt. I’ve kept the status record and prompt intact by emitting an empty UID field when the incoming certificate has no UID.
+
+* debug-accept-no-uid. The new-key skip branch ran even when this option was enabled. The flag only controlled whether the branch cleared the key lookup error, so the import failed with No public key before it could insert the certificate. I’ve moved the flag check into the branch condition so debug imports reach insertion and ordinary imports still skip unknown certificates without a UID.
+
+I verified both fixes against GnuPG 2.5.24. FreePG’s import-incomplete.scm test also passed.
+
+Upstream merge request: https://gitlab.com/freepg/gnupg/-/merge_requests/35.
+
+This is a followup to https://github.com/NixOS/nixpkgs/pull/597475.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597940
+base-commit: 220b80ec186271e490bfd6ff68a663e4829b780a
