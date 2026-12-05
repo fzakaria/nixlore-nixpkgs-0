@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rqlite: 10.7.3 -> 10.8.1
-Date: Sat, 05 Dec 2026 03:25:16 +0000
-Message-ID: <597780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rqlite: 10.7.3 -> 10.8.1
+Date: Sat, 05 Dec 2026 03:25:17 +0000
+Message-ID: <597780.patch.def770f930a5@nixpkgs.nixlore.dev>
+In-Reply-To: <597780@nixpkgs.nixlore.dev>
+References: <597780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597780/commits/def770f930a5dd2f0fa294687e7092b656e920b3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595499.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cbc5a268e1cb902d48d3cf8356c3cd01498e7494)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597780
-base-commit: a342a3c1d05ddd86082f011e3f340a1dfa157e7d
+ pkgs/by-name/rq/rqlite/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rq/rqlite/package.nix b/pkgs/by-name/rq/rqlite/package.nix
+index 4860e872503f..694b1deca725 100644
+--- a/pkgs/by-name/rq/rqlite/package.nix
++++ b/pkgs/by-name/rq/rqlite/package.nix
+@@ -14,16 +14,16 @@ buildGo127Module (
+     __structuredAttrs = true;
+ 
+     pname = "rqlite";
+-    version = "10.7.3";
++    version = "10.8.1";
+ 
+     src = fetchFromGitHub {
+       owner = "rqlite";
+       repo = "rqlite";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-KRma6v3KCCwecLTsdaV+EQWvEK60rpDS7cXFd6U/FOI=";
++      hash = "sha256-BID3EOe+dnMIeO+lfwI9a9Mtlv+oJpLxq7TbLguPQt8=";
+     };
+ 
+-    vendorHash = "sha256-USNJD+bcw327yj+yD+eohtlwdWT86Bp455DE/Cjm6hg=";
++    vendorHash = "sha256-dVwJ3J8oB7P0Eyzos2sP7/qvf1GbNdLWZpqRO4lnPBc=";
+ 
+     subPackages = [
+       "cmd/rqlite"
