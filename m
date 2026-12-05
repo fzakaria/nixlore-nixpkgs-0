@@ -1,53 +1,35 @@
-From: "skilletfun" <skilletfun@users.noreply.github.com>
+From: "skilletfun" <skilletfun.laptew.sergey@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] opdshelf: add package and module
-Date: Sat, 05 Dec 2026 09:18:04 +0000
-Message-ID: <597860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add skilletfun
+Date: Sat, 05 Dec 2026 09:18:05 +0000
+Message-ID: <597860.patch.ed6aa792fb2a@nixpkgs.nixlore.dev>
+In-Reply-To: <597860@nixpkgs.nixlore.dev>
+References: <597860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597860/commits/ed6aa792fb2a61f56701630d5756cd57b1326028
 X-GitHub-Login: skilletfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [opdshelf](https://github.com/DanielPereod/opdshelf), a self-hosted OPDS server for an eBook library.
-
-This adds the package, a NixOS module (`services.opdshelf`), and a NixOS test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597860
-base-commit: ad643903f20bfd3540bff9d5ee840fff7c275ba3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8ea20ae31b76..cb7e41d300aa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28004,6 +28004,12 @@
+     githubId = 617130;
+     keys = [ { fingerprint = "C4F7 46C7 B560 38D8 210F  0288 5877 DEE9 7428 557F"; } ];
+   };
++  skilletfun = {
++    name = "skilletfun";
++    email = "laptev.sergey.skillet@gmail.com";
++    github = "skilletfun";
++    githubId = 60892021;
++  };
+   skirlez = {
+     name = "skirlez";
+     email = "skirlez3@gmail.com";
