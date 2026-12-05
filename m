@@ -1,58 +1,46 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: wire libva, libice, and NixOS OpenCL ICDs on Linux
-Date: Sat, 05 Dec 2026 08:57:56 +0000
-Message-ID: <597853.patch.7b6a6dbccfca@nixpkgs.nixlore.dev>
-In-Reply-To: <597853@nixpkgs.nixlore.dev>
-References: <597853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhexen2: fix build on darwin
+Date: Sat, 05 Dec 2026 09:00:36 +0000
+Message-ID: <597850.c7435320308@nixpkgs.nixlore.dev>
+In-Reply-To: <597850@nixpkgs.nixlore.dev>
+References: <597850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597853/commits/7b6a6dbccfca5b01c7de12f498183d9fc2731157
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597850#issuecomment-7435320308
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing Linux GPU/graphics runtime dependencies to zoom-us's buildFHSEnv:
+## :white_check_mark: `nixpkgs-review` result
 
-- Add pkgs.libva so Zoom's bundled CEF (ZoomWebviewHost / cef/libcef.so) can
-  dlopen libva.so.2 and libva-drm.so.2 for VA-API video decode/encode,
-  matching chromium, firefox, discord, and steam.
-- Add pkgs.libice to satisfy libdvf.so's direct DT_NEEDED libICE.so.6
-  (alongside existing pkgs.libsm); otherwise dlopen(/opt/zoom/libdvf.so)
-  fails in a clean process.
-- Export OCL_ICD_VENDORS=/run/opengl-driver/etc/OpenCL/vendors in the FHS
-  profile as a fallback when neither OCL_ICD_VENDORS nor OPENCL_VENDOR_PATH
-  is set and /etc/OpenCL/vendors is not supplied by targetPkgs, so Zoom's
-  bundled libOpenCL.so.1 (used by libcml.so / libclDNN64.so) discovers
-  NixOS OpenCL ICDs without masking or conflicting with targetPkgs.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 597850`
+Commit: [`3d1d374d218fe2145587af458380cb249ec29389`](https://github.com/NixOS/nixpkgs/commit/3d1d374d218fe2145587af458380cb249ec29389) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d1d374d218fe2145587af458380cb249ec29389..pull/597850/head))
+Merge: [`b80ef18f2e122db7f3f919156f12f646e26cb5cd`](https://github.com/NixOS/nixpkgs/commit/b80ef18f2e122db7f3f919156f12f646e26cb5cd)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/47501416349/attempts/1
+
 ---
- pkgs/by-name/zo/zoom-us/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 624872e803ca..ea71f6d38fd7 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -168,8 +168,10 @@ let
-       pkgs.libatomic_ops
-       pkgs.libdrm
-       pkgs.libgbm
-+      pkgs.libice
-       pkgs.libkrb5
-       pkgs.libsm
-+      pkgs.libva
-       pkgs.libxi
-       pkgs.libxkbcommon
-       pkgs.libxslt
-@@ -233,6 +235,11 @@ else
-     targetPkgs = pkgs: (linuxGetDependencies pkgs) ++ [ unpacked ];
-     extraPreBwrapCmds = "unset QT_PLUGIN_PATH";
-     extraBwrapArgs = [ "--ro-bind ${unpacked}/opt /opt" ];
-+    profile = ''
-+      if [ -z "''${OCL_ICD_VENDORS+x}" ] && [ -z "''${OPENCL_VENDOR_PATH+x}" ] && [ ! -d /etc/OpenCL/vendors ] && [ -d /run/opengl-driver/etc/OpenCL/vendors ]; then
-+        export OCL_ICD_VENDORS=/run/opengl-driver/etc/OpenCL/vendors
-+      fi
-+    '';
-     runScript = "/opt/zoom/ZoomLauncher";
- 
-     extraInstallCommands = ''
+- uhexen2
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- uhexen2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- uhexen2
