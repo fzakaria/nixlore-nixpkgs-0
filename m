@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages.audio: 2.0.12 -> 2.0.13
-Date: Sat, 05 Dec 2026 10:14:09 +0000
-Message-ID: <597873.patch.c3c54ef2a84e@nixpkgs.nixlore.dev>
-In-Reply-To: <597873@nixpkgs.nixlore.dev>
-References: <597873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] u2c: init at 2.25-unstable-2026-10-05
+Date: Sat, 05 Dec 2026 10:23:20 +0000
+Message-ID: <597874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597873/commits/c3c54ef2a84e866bf3bca03b17d9d44d1ab918e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597874
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/octave-modules/audio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #595419.
 
-diff --git a/pkgs/development/octave-modules/audio/default.nix b/pkgs/development/octave-modules/audio/default.nix
-index efd06c62dadf..d25afb0d170c 100644
---- a/pkgs/development/octave-modules/audio/default.nix
-+++ b/pkgs/development/octave-modules/audio/default.nix
-@@ -12,13 +12,13 @@
- 
- buildOctavePackage rec {
-   pname = "audio";
--  version = "2.0.12";
-+  version = "2.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "gnu-octave";
-     repo = "octave-audio";
-     tag = "release-${version}";
--    hash = "sha256-DO7tNnYIJME08u8Kxbgkq8D4ZT0dvxiqK2deJEWmCyU=";
-+    hash = "sha256-S/CFXhoCFWx2MaHC82ypoZhjlDp7OwUV5H7MtGy2WfY=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597874
+base-commit: 6c740073a9e48e154c6df091117249e42cfae3b4
