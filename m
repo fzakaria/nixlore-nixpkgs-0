@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pydantic-{ai-slim,graph}: 2.54.0 -> 2.79.0
-Date: Sat, 05 Dec 2026 15:14:57 +0000
-Message-ID: <597751.merged.1796483697@nixpkgs.nixlore.dev>
-In-Reply-To: <597751@nixpkgs.nixlore.dev>
-References: <597751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gram: 3.5.2 -> 3.7.0
+Date: Sat, 05 Dec 2026 15:46:31 +0000
+Message-ID: <597647.r6204075959@nixpkgs.nixlore.dev>
+In-Reply-To: <597647@nixpkgs.nixlore.dev>
+References: <597647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597751
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597647#pullrequestreview-6204075959
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9527c546b64ae000adb68f097abb26c66ed8b4e0.
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
