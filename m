@@ -1,17 +1,27 @@
-From: "daimond113" <daimond113@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inventory of Crypto libraries
-Date: Sat, 05 Dec 2026 22:33:41 +0000
-Message-ID: <598096.c7446860439@nixpkgs.nixlore.dev>
-In-Reply-To: <598096@nixpkgs.nixlore.dev>
-References: <598096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
+Date: Sat, 05 Dec 2026 22:36:24 +0000
+Message-ID: <598119.rc4813763338@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.patch.f7acf99a4d6d@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.patch.f7acf99a4d6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7446860439
-X-GitHub-Login: daimond113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813763338
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The google timeline is to reject non-PQC crypto starting mid-march, until then we should get most of these things to support or even default to PQC-safe algorithms like ecdsa, mlkem, or ntru.
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # dev-dependencies force crypto-nettle for tests
+> +  checkInputs = [ nettle ];
+> +
+> +  # OpenSSL backend for PQC support
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [
+> +    "crypto-openssl"
+> +    "dane-client"
 
-FWIW, ECDSA is not quantum-safe.
+This also enables the `sq network search dane` feature which may be worth mentioning.
