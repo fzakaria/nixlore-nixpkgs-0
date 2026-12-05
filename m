@@ -1,54 +1,110 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pygsl: 2.6.5 -> 2.6.7
-Date: Sat, 05 Dec 2026 19:26:52 +0000
-Message-ID: <598067.patch.e21b879a752f@nixpkgs.nixlore.dev>
-In-Reply-To: <598067@nixpkgs.nixlore.dev>
-References: <598067@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: nfpm
+Date: Sat, 05 Dec 2026 19:28:07 +0000
+Message-ID: <598068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598067/commits/e21b879a752f30276304fcb382e3cf7741cb3a8e
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598068
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygsl/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+### Nixpkgs Revision
 
-diff --git a/pkgs/development/python-modules/pygsl/default.nix b/pkgs/development/python-modules/pygsl/default.nix
-index 77658e68af7f..350e2104350b 100644
---- a/pkgs/development/python-modules/pygsl/default.nix
-+++ b/pkgs/development/python-modules/pygsl/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pygsl";
--  version = "2.6.5";
-+  version = "2.6.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pygsl";
-     repo = "pygsl";
-     tag = "v${version}";
--    hash = "sha256-o1bJUebv9nP7oMI/UscLe7Bya82wwl3NPr8WerZ1K9I=";
-+    hash = "sha256-rr34Xvnwq5OvZUa2BqkpUgj8w1GGgKUMxVHDioJ7G0o=";
-   };
- 
-   nativeBuildInputs = [
-@@ -31,14 +31,6 @@ buildPythonPackage rec {
-     gsl
-   ];
- 
--  patches = [
--    # Fix gcc 15 -Wincompatible-pointer-types errors in arraycopy.c.
--    (fetchpatch2 {
--      url = "https://src.fedoraproject.org/rpms/pygsl/raw/c35177ef7f8f5104a2b96a87d909248140ee6009/f/pygsl-incompatible-pointer.patch";
--      hash = "sha256-o7hZScnRqD7rxRn2EOxoys2F1U4GVOS9BmcxjTsh/vc=";
--    })
--  ];
--
-   build-system = [
-     meson-python
-     numpy
+5e1206dbdd40812411172f3616112aaff48893be
+
+### Introduction
+
+Building **nfpm** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A nfpm && nix-build '<nixpkgs>' -A nfpm --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#nfpm && nix build nixpkgs#nfpm --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A nfpm)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#nfpm)
+```
+### Diffoscope log
+```console
+--- /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0
++++ /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0.check
+│   --- /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0/share
+├── +++ /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0.check/share
+│ │   --- /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0/share/man
+│ ├── +++ /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0.check/share/man
+│ │ │   --- /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0/share/man/man1
+│ │ ├── +++ /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0.check/share/man/man1
+│ │ │ │   --- /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0/share/man/man1/nfpm.1.gz
+│ │ │ ├── +++ /nix/store/jp3bjc2lp3034w26p6cy1wgpjvmz4ngw-nfpm-2.49.0.check/share/man/man1/nfpm.1.gz
+│ │ │ │ ├── nfpm.1
+│ │ │ │ │ @@ -1,8 +1,8 @@
+│ │ │ │ │ +.TH NFPM 1 "2026-12-05" "nfpm" "Packages apps on RPM, Deb, APK, Arch Linux, ipk, MSI, and MSIX formats based on a YAML configuration file"
+│ │ │ │ │ -.TH NFPM 1 "2026-11-24" "nfpm" "Packages apps on RPM, Deb, APK, Arch Linux, ipk, MSI, and MSIX formats based on a YAML configuration file"
+│ │ │ │ │  .SH NAME
+│ │ │ │ │  nfpm - Packages apps on RPM, Deb, APK, Arch Linux, ipk, MSI, and MSIX formats based on a YAML configuration file
+│ │ │ │ │  .SH SYNOPSIS
+│ │ │ │ │  \fBnfpm\fP [\fIoptions\&.\&.\&.\fP] [\fIargument\&.\&.\&.\fP]
+│ │ │ │ │  .SH DESCRIPTION
+│ │ │ │ │  nFPM is a simple and 0-dependencies apk, arch, deb, ipk, msi, msix, and rpm packager written in Go\&.
+│ │ │ │ │  .SH COMMANDS
+```
+### Notify maintainers
+
+@techknowlogick @caarlos0
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/598068
