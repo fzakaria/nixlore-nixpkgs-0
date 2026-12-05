@@ -1,27 +1,15 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
-Date: Fri, 04 Dec 2026 23:56:55 +0000
-Message-ID: <597271.rc4807483897@nixpkgs.nixlore.dev>
-In-Reply-To: <597271.patch.c40b95e5bb84@nixpkgs.nixlore.dev>
-References: <597271@nixpkgs.nixlore.dev> <597271.patch.c40b95e5bb84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: backport display matrix preservation fix
+Date: Sat, 05 Dec 2026 11:13:42 +0000
+Message-ID: <597067.merged.1796469222@nixpkgs.nixlore.dev>
+In-Reply-To: <597067@nixpkgs.nixlore.dev>
+References: <597067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4807483897
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597067
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matrix/lk-jwt-service.nix b/nixos/tests/matrix/lk-jwt-service.nix
-> @@ -5,21 +5,68 @@
-> [...]
-> +          url = null;
-> +          "io.element.msc4502.scopes" = [
-> +            "urn:matrix:client:io.element.msc4502:rooms:is_joined"
-> +          ];
-> +          "io.element.msc4512.proxy_prefix" = "rtc/livekit";
-> +          "io.element.msc4512.proxy_url" = "http://lk-jwt-service:8080";
-> +        }
-> +      );
-
-This could probably be stripped down to prevent it from getting stale
+Merged into master as 187412edcb73a158dfdd73e2693bb9137754277c.
