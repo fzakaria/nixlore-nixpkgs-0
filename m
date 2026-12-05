@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antidote: 2.3.0 -> 2.4.0
-Date: Sat, 05 Dec 2026 04:57:18 +0000
-Message-ID: <596365.merged.1796446638@nixpkgs.nixlore.dev>
-In-Reply-To: <596365@nixpkgs.nixlore.dev>
-References: <596365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: build from source instead of .jar files
+Date: Sat, 05 Dec 2026 04:59:12 +0000
+Message-ID: <596297.rc4809194788@nixpkgs.nixlore.dev>
+In-Reply-To: <596297.rc4806233114@nixpkgs.nixlore.dev>
+References: <596297@nixpkgs.nixlore.dev> <596297.rc4806233114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596365
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596297#discussion_r4809194788
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae880f7622f3c44465cfa142a893b998da1aec8a.
+> diff --git a/pkgs/by-name/jo/josm/fix-build-details.diff b/pkgs/by-name/jo/josm/fix-build-details.diff
+> @@ -0,0 +1,32 @@
+> [...]
+> +-Revision: ${version.entry.commit.revision}
+> +-Build-Date: ${build.tstamp}
+> +-</echo>
+> +-        <echo unless:set="releasebuild" file="${resources.dir}/REVISION" append="true">
+> +-        Is-Local-Build: true
+> ++Revision: INSERT_VERSION_HERE
+> ++Build-Date: INSERT_TIMESTAMP_HERE
+> ++Build-Name: NIXPKGS
+
+Usually we set it to 1980 for Java programs, you can grep the repo for examples.
