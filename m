@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] omniroute: 3.8.54 -> 3.8.54-hotfix.1
-Date: Sat, 05 Dec 2026 00:12:31 +0000
-Message-ID: <597252.c7427991953@nixpkgs.nixlore.dev>
-In-Reply-To: <597252@nixpkgs.nixlore.dev>
-References: <597252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 153.7.0esr -> 153.8.0esr
+Date: Sat, 05 Dec 2026 03:16:38 +0000
+Message-ID: <597280.merged.1796440598@nixpkgs.nixlore.dev>
+In-Reply-To: <597280@nixpkgs.nixlore.dev>
+References: <597280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597252#issuecomment-7427991953
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597280
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597727
+Merged into master as 9779e83824b5e608900f1ebe5b76a90809ea774c.
