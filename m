@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Borgvall" <Borgvall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vkd3d-proton: 3.0.1 -> 3.2, add derivation with DLLs
-Date: Thu, 03 Dec 2026 22:52:34 +0000
-Message-ID: <541792.rc4792689134@nixpkgs.nixlore.dev>
-In-Reply-To: <541792.patch.67af498af7a8@nixpkgs.nixlore.dev>
-References: <541792@nixpkgs.nixlore.dev> <541792.patch.67af498af7a8@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 16:22:14 +0000
+Message-ID: <541792.rc4811982954@nixpkgs.nixlore.dev>
+In-Reply-To: <541792.rc4792689134@nixpkgs.nixlore.dev>
+References: <541792@nixpkgs.nixlore.dev> <541792.rc4792689134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541792#discussion_r4792689134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541792#discussion_r4811982954
+X-GitHub-Login: Borgvall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        buildInputs = lib.optionals isWindows [ pkgsCross.mingwW64.windows.pthreads ];
 
-```suggestion
-        buildInputs = lib.optionals isWindows [ pkgsCross.mingw-msvcrt-x86_64.windows.pthreads ];
-```
+Done
