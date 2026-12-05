@@ -1,50 +1,54 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pygsl: 2.6.5 -> 2.6.7
-Date: Sat, 05 Dec 2026 19:26:51 +0000
-Message-ID: <598067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pygsl: 2.6.5 -> 2.6.7
+Date: Sat, 05 Dec 2026 19:26:52 +0000
+Message-ID: <598067.patch.e21b879a752f@nixpkgs.nixlore.dev>
+In-Reply-To: <598067@nixpkgs.nixlore.dev>
+References: <598067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598067/commits/e21b879a752f30276304fcb382e3cf7741cb3a8e
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the currently [broken](https://hydra.nixos.org/job/nixpkgs/release-26.11/python314Packages.pygsl.x86_64-linux) build on `release-26.11`.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598067
-base-commit: fea5108c44b204f68a2d4bb679b87039d199f87e
+ pkgs/development/python-modules/pygsl/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygsl/default.nix b/pkgs/development/python-modules/pygsl/default.nix
+index 77658e68af7f..350e2104350b 100644
+--- a/pkgs/development/python-modules/pygsl/default.nix
++++ b/pkgs/development/python-modules/pygsl/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygsl";
+-  version = "2.6.5";
++  version = "2.6.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pygsl";
+     repo = "pygsl";
+     tag = "v${version}";
+-    hash = "sha256-o1bJUebv9nP7oMI/UscLe7Bya82wwl3NPr8WerZ1K9I=";
++    hash = "sha256-rr34Xvnwq5OvZUa2BqkpUgj8w1GGgKUMxVHDioJ7G0o=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,14 +31,6 @@ buildPythonPackage rec {
+     gsl
+   ];
+ 
+-  patches = [
+-    # Fix gcc 15 -Wincompatible-pointer-types errors in arraycopy.c.
+-    (fetchpatch2 {
+-      url = "https://src.fedoraproject.org/rpms/pygsl/raw/c35177ef7f8f5104a2b96a87d909248140ee6009/f/pygsl-incompatible-pointer.patch";
+-      hash = "sha256-o7hZScnRqD7rxRn2EOxoys2F1U4GVOS9BmcxjTsh/vc=";
+-    })
+-  ];
+-
+   build-system = [
+     meson-python
+     numpy
