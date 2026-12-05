@@ -1,38 +1,17 @@
-From: "Kayque Pereira" <114672278+kaypes@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql-workbench: 8.0.46 -> 8.0.47
-Date: Sat, 05 Dec 2026 14:15:52 +0000
-Message-ID: <597945.patch.2f078a14b256@nixpkgs.nixlore.dev>
-In-Reply-To: <597945@nixpkgs.nixlore.dev>
-References: <597945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5: 5.1.23 -> 5.1.25; remove update script for bot update
+Date: Sat, 05 Dec 2026 14:20:07 +0000
+Message-ID: <597903.rc4811393224@nixpkgs.nixlore.dev>
+In-Reply-To: <597903.rc4810939645@nixpkgs.nixlore.dev>
+References: <597903@nixpkgs.nixlore.dev> <597903.rc4810939645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597945/commits/2f078a14b25696b4eabcbc8d37cb327e02c69092
-X-GitHub-Login: kaypes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597903#discussion_r4811393224
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://dev.mysql.com/doc/relnotes/workbench/en/news-8-0-47.html
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/my/mysql-workbench/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fc/fcitx5/update.py b/pkgs/by-name/fc/fcitx5/update.py
 
-diff --git a/pkgs/by-name/my/mysql-workbench/package.nix b/pkgs/by-name/my/mysql-workbench/package.nix
-index 93a27f11efe9..82de31a97c50 100644
---- a/pkgs/by-name/my/mysql-workbench/package.nix
-+++ b/pkgs/by-name/my/mysql-workbench/package.nix
-@@ -57,11 +57,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql-workbench";
--  version = "8.0.46";
-+  version = "8.0.47";
- 
-   src = fetchurl {
-     url = "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-sP7GYSagPpcBhmdCynvQsxJexe54Bgu6RI7apCSb9TE=";
-+    hash = "sha256-xOlinW0pNV7vdUZ+Gv3Ei9cobLQyIl+K+Xgz60truJY=";
-   };
- 
-   patches = [
+I meant to delete the file and its a fault removing x flag instead of the file when splitting commits.  Now, it is fine.
