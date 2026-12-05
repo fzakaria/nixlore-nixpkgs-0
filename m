@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] age-plugin-se: 0.2.1 -> 0.3.0
-Date: Sat, 05 Dec 2026 13:34:00 +0000
-Message-ID: <597928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age-plugin-se: 0.2.1 -> 0.3.0
+Date: Sat, 05 Dec 2026 13:34:01 +0000
+Message-ID: <597928.patch.52e91f002561@nixpkgs.nixlore.dev>
+In-Reply-To: <597928@nixpkgs.nixlore.dev>
+References: <597928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597928/commits/52e91f002561a2ff8382a5913c541c4b051dbd17
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596287.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b11a6afaec9c46b6185f020f98f47d63cf3a478e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597928
-base-commit: 38414b8be542c553227a068d33643cd55a0a4139
+ pkgs/by-name/ag/age-plugin-se/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ag/age-plugin-se/package.nix b/pkgs/by-name/ag/age-plugin-se/package.nix
+index cf49bdaeb314..951c102192df 100644
+--- a/pkgs/by-name/ag/age-plugin-se/package.nix
++++ b/pkgs/by-name/ag/age-plugin-se/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "age-plugin-se";
+-  version = "0.2.1";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "remko";
+     repo = "age-plugin-se";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ga9EYfvscXf8VHSptjgnjaeZT+D/69PAr/s53JOHG20=";
++    hash = "sha256-PbIGjf5E23YKT687yLEE+YWtiiN5XoOmad0ZIFsbzxs=";
+   };
+ 
+   nativeBuildInputs = [
