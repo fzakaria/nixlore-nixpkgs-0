@@ -1,17 +1,34 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inventory of Crypto libraries
-Date: Sat, 05 Dec 2026 22:43:57 +0000
-Message-ID: <598096.c7447014510@nixpkgs.nixlore.dev>
-In-Reply-To: <598096@nixpkgs.nixlore.dev>
-References: <598096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
+Date: Sat, 05 Dec 2026 22:45:50 +0000
+Message-ID: <598119.rc4813797469@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.rc4813763338@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.rc4813763338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7447014510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813797469
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The google timeline is to reject non-PQC crypto starting mid-march
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # dev-dependencies force crypto-nettle for tests
+> +  checkInputs = [ nettle ];
+> +
+> +  # OpenSSL backend for PQC support
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [
+> +    "crypto-openssl"
+> +    "dane-client"
 
-Is this referring to the [Google Chrome announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/)? In that post, they're just distrusting P-256 in March; there isn't a timeline for PQC (they even say that PQC in Chrome will require MTCs) and they only require [CNSA 1.0](https://en.wikipedia.org/wiki/Commercial_National_Security_Algorithm_Suite#CNSA_1.0) compliance (which includes non-PQ P-384 and RSA-3072)
+It doesn't work for me on `master`:
+
+```console
+$ ./result/bin/sq network dane search johannes@weberdns.de
+
+
+  Error: Support for DANE is disabled.
+```
