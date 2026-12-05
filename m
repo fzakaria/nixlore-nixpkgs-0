@@ -1,37 +1,39 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 3.4.9 -> 3.5.0
-Date: Sat, 05 Dec 2026 15:06:54 +0000
-Message-ID: <597962.patch.6e0bacfa13ba@nixpkgs.nixlore.dev>
-In-Reply-To: <597962@nixpkgs.nixlore.dev>
-References: <597962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkbashisms: 2.25.10 -> 2.26.18
+Date: Sat, 05 Dec 2026 15:09:03 +0000
+Message-ID: <597963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597962/commits/6e0bacfa13ba7279e7ed1dd41b1019a0c665b525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597963
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.haproxy.org/download/3.5/src/CHANGELOG
----
- pkgs/by-name/ha/haproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update __checkbashisms__ from 2.25.10 to 2.26.18.
 
-diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
-index 83cde90e24dd..8c13af3f6250 100644
---- a/pkgs/by-name/ha/haproxy/package.nix
-+++ b/pkgs/by-name/ha/haproxy/package.nix
-@@ -39,11 +39,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "haproxy";
--  version = "3.4.9";
-+  version = "3.5.0";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
--    hash = "sha256-iWxVtgKewqhBYX6SoyejNfNqiWjn1RpH6toVlnPC8yA=";
-+    hash = "sha256-CwIO85+dxOqh4nu7ZshXZmu/BWRTAVP+St9m/WKSTWw=";
-   };
- 
-   buildInputs = [
+Built locally with `nix-build -A checkbashisms` and verified `./result/bin/checkbashisms --version`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597963
+base-commit: 5e1206dbdd40812411172f3616112aaff48893be
