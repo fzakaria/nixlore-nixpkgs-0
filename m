@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwtch: fix src download
-Date: Sat, 05 Dec 2026 11:15:56 +0000
-Message-ID: <597087.c7437052984@nixpkgs.nixlore.dev>
-In-Reply-To: <597087@nixpkgs.nixlore.dev>
-References: <597087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream: deselect split-share tests broken by buildbox 1.4.32
+Date: Sat, 05 Dec 2026 11:39:58 +0000
+Message-ID: <597159.c7437349276@nixpkgs.nixlore.dev>
+In-Reply-To: <597159@nixpkgs.nixlore.dev>
+References: <597159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597087#issuecomment-7437052984
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597159#issuecomment-7437349276
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597894
+This seems to have been fixed in BuildStream mainline. I will close this, as we'll pick it up when the next BuildStream makes it out. By then, we should have the latest Buildbox too.
