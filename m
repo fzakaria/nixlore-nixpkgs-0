@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] avahi: add some additional build flags, and a little housecleaning
-Date: Wed, 02 Dec 2026 10:16:33 +0000
-Message-ID: <568093.c7342225930@nixpkgs.nixlore.dev>
-In-Reply-To: <568093@nixpkgs.nixlore.dev>
-References: <568093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: 10.0.0.0 -> 12.0.1.0
+Date: Sat, 05 Dec 2026 11:40:03 +0000
+Message-ID: <568379.c7437350234@nixpkgs.nixlore.dev>
+In-Reply-To: <568379@nixpkgs.nixlore.dev>
+References: <568379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568093#issuecomment-7342225930
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568379#issuecomment-7437350234
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1, adding `strictDeps` seems to have broken the build of `python3Packages.avahi`. Could you take a look at https://github.com/NixOS/nixpkgs/pull/596538?
+Hi @cything , can you merge these changes. upstream is now much ahead of nixpkgs version.
