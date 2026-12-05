@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: set vendor build flags
-Date: Sat, 05 Dec 2026 09:40:41 +0000
-Message-ID: <597673.merged.1796463641@nixpkgs.nixlore.dev>
-In-Reply-To: <597673@nixpkgs.nixlore.dev>
-References: <597673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivm: enable __structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 09:42:21 +0000
+Message-ID: <597749.c7435861086@nixpkgs.nixlore.dev>
+In-Reply-To: <597749@nixpkgs.nixlore.dev>
+References: <597749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597673
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597749#issuecomment-7435861086
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8a7336f556f727c8361c04ad5daca95e2b6cec2c.
+Successfully created backport PR for `release-26.11`:
+- #597866
