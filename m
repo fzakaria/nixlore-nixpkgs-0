@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpt-rp1-py: 0.1.19 -> 0.1.20
-Date: Sat, 05 Dec 2026 11:29:16 +0000
-Message-ID: <575116.merged.1796470156@nixpkgs.nixlore.dev>
-In-Reply-To: <575116@nixpkgs.nixlore.dev>
-References: <575116@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages:_fix_LLVM_18=E2=80=9321_benchmark_?= =?utf-8?q?builds_with_Clang_23?=
+Date: Sat, 05 Dec 2026 14:10:40 +0000
+Message-ID: <575179.merged.1796479840@nixpkgs.nixlore.dev>
+In-Reply-To: <575179@nixpkgs.nixlore.dev>
+References: <575179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575116
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575179
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 957942476c061f0b209db2d9b6aa8ffa7b8d2497.
+Merged into staging as ebffa3bb0ac33f13dbd0d6ef7b456b8a602b6993.
