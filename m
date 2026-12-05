@@ -1,33 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
-Date: Fri, 04 Dec 2026 11:43:49 +0000
-Message-ID: <597473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc622Bootstrap: support aarch64-linux and riscv64-linux
+Date: Sat, 05 Dec 2026 13:13:18 +0000
+Message-ID: <595759.c7438561979@nixpkgs.nixlore.dev>
+In-Reply-To: <595759@nixpkgs.nixlore.dev>
+References: <595759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595759#issuecomment-7438561979
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204114349.3sjOWBTW8WJNtBD18t8C0x4bTeN3k3qowj3c94rYnO0@z>
+Message-ID: <20261205131318.V8FCUDz-mY7nh_d2CU119dczv3nOE6iBYz104npHGOs@z>
 
-This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/597473
-base-commit: d5089ab84dbee2e485db4f66ca3aeef7a96cbdff
+@liberodark, could you test on riscv64-linux?
