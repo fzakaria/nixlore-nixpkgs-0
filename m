@@ -1,12 +1,12 @@
 From: "Ariel Assis" <ariel25621@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add Bumblebee621
-Date: Sat, 05 Dec 2026 17:47:04 +0000
-Message-ID: <598041.patch.1e3cd396f175@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] switchlang: init at 2.0.0
+Date: Sat, 05 Dec 2026 17:47:05 +0000
+Message-ID: <598041.patch.f9b6119950b3@nixpkgs.nixlore.dev>
 In-Reply-To: <598041@nixpkgs.nixlore.dev>
 References: <598041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598041/commits/1e3cd396f17551f7c82593c45b3fe82e4f4e3302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598041/commits/f9b6119950b3a46c897bd5de1e14c7a5a5d46639
 X-GitHub-Login: Bumblebee621
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,143 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity (Google Gemini)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/sw/switchlang/package.nix | 130 +++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ create mode 100644 pkgs/by-name/sw/switchlang/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9dd40dc57d11..78057a900f05 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4587,6 +4587,11 @@
-     name = "Builditluc";
-     keys = [ { fingerprint = "FF16E475723B8C1E57A6B2569374074AE2D6F20E"; } ];
-   };
-+  Bumblebee621 = {
-+    github = "Bumblebee621";
-+    githubId = 179403314;
-+    name = "Ariel Assis";
+diff --git a/pkgs/by-name/sw/switchlang/package.nix b/pkgs/by-name/sw/switchlang/package.nix
+new file mode 100644
+index 000000000000..26c507c42026
+--- /dev/null
++++ b/pkgs/by-name/sw/switchlang/package.nix
+@@ -0,0 +1,130 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  python3,
++  qt6,
++  makeWrapper,
++  glib,
++  dconf,
++  gsettings-desktop-schemas,
++  libx11,
++  setxkbmap,
++  nix-update-script,
++}:
++let
++  runtimePackages = ps: [
++    ps.pyqt6
++    ps.marisa-trie
++    ps.dbus-next
++  ];
++  python = python3.withPackages runtimePackages;
++  testPython = python3.withPackages (ps: runtimePackages ps ++ [ ps.pytest ]);
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "switchlang";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "Bumblebee621";
++    repo = "SwitchLang";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yncMPBecK8YdJ0vXLS5P5mCpB094NGXEK9ZNha8aeAY=";
 +  };
-   burdzwastaken = {
-     email = "burdz@burdz.net";
-     github = "burdzwastaken";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtwayland
++  ];
++
++  dontWrapQtApps = true;
++  dontBuild = true;
++
++  postPatch = ''
++    substituteInPlace core/desktop_x11.py \
++      --replace-fail "ctypes.util.find_library('X11') or 'libX11.so.6'" "'${lib.getLib libx11}/lib/libX11.so.6'"
++  '';
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    export PYTHONDONTWRITEBYTECODE=1
++    ${testPython}/bin/python -m pytest tests -q
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    app="$out/share/switchlang"
++    mkdir -p "$app/data" "$out/bin" "$out/share/applications" "$out/share/pixmaps"
++    cp main.py "$app/"
++    cp -r core ui "$app/"
++    install -m644 data/*.marisa data/*.meta.json data/collisions.json data/icon.png "$app/data/"
++    install -m644 LICENSE THIRD_PARTY_LICENSES.md "$app/"
++    install -m644 data/icon.png "$out/share/pixmaps/switchlang.png"
++    substitute installers/linux/switchlang.desktop "$out/share/applications/switchlang.desktop" \
++      --replace-fail '@EXEC@' "$out/bin/switchlang" \
++      --replace-fail '@ICON@' 'switchlang'
++
++    makeWrapper ${python}/bin/python "$out/bin/switchlang" \
++      --add-flags "$app/main.py" \
++      --set PYTHONPATH "$app" \
++      --set PYTHONNOUSERSITE 1 \
++      --set PYTHONSAFEPATH 1 \
++      --set SWITCHLANG_EXECUTABLE switchlang \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          glib
++          setxkbmap
++        ]
++      } \
++      --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name} \
++      --prefix GIO_EXTRA_MODULES : ${lib.getLib dconf}/lib/gio/modules \
++      "''${qtWrapperArgs[@]}"
++
++    makeWrapper ${python}/bin/python "$out/bin/switchlang-input-service" \
++      --add-flags "-m core.input_service" \
++      --set PYTHONPATH "$app" \
++      --set PYTHONNOUSERSITE 1 \
++      --set PYTHONSAFEPATH 1
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    export XDG_CONFIG_HOME="$TMPDIR/switchlang-config"
++    export XDG_RUNTIME_DIR="$TMPDIR/switchlang-runtime"
++    mkdir -p "$XDG_CONFIG_HOME" "$XDG_RUNTIME_DIR"
++    chmod 700 "$XDG_RUNTIME_DIR"
++    status=0
++    env -u DISPLAY -u WAYLAND_DISPLAY -u HYPRLAND_INSTANCE_SIGNATURE \
++      XDG_CURRENT_DESKTOP= QT_QPA_PLATFORM=offscreen \
++      timeout 5 "$out/bin/switchlang" || status=$?
++    test "$status" -eq 124
++    "$out/bin/switchlang-input-service" --help >/dev/null
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Real-time English/Hebrew keyboard layout auto-switcher";
++    homepage = "https://github.com/Bumblebee621/SwitchLang";
++    changelog = "https://github.com/Bumblebee621/SwitchLang/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ Bumblebee621 ];
++    mainProgram = "switchlang";
++    platforms = lib.platforms.linux;
++  };
++})
