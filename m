@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tp-auto-kbbl: 0.1.5 -> 0.2.1
-Date: Sat, 05 Dec 2026 23:37:01 +0000
-Message-ID: <598135.patch.b8b53e2595c3@nixpkgs.nixlore.dev>
-In-Reply-To: <598135@nixpkgs.nixlore.dev>
-References: <598135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
+Date: Sat, 05 Dec 2026 23:52:57 +0000
+Message-ID: <598119.rc4814045674@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.rc4813763338@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.rc4813763338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598135/commits/b8b53e2595c35a610c036ac73406658bd1ac9e53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4814045674
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tp-auto-kbbl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # dev-dependencies force crypto-nettle for tests
+> +  checkInputs = [ nettle ];
+> +
+> +  # OpenSSL backend for PQC support
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [
+> +    "crypto-openssl"
+> +    "dane-client"
 
-diff --git a/pkgs/by-name/tp/tp-auto-kbbl/package.nix b/pkgs/by-name/tp/tp-auto-kbbl/package.nix
-index de4211dfa861..a11723c39fa1 100644
---- a/pkgs/by-name/tp/tp-auto-kbbl/package.nix
-+++ b/pkgs/by-name/tp/tp-auto-kbbl/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tp-auto-kbbl";
--  version = "0.1.5";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "saibotd";
-     repo = "tp-auto-kbbl";
-     rev = finalAttrs.version;
--    hash = "sha256-fhBCsOjaQH2tRsBjMGiDmZSIkAgEVxxywVp8/0uAaTU=";
-+    hash = "sha256-3IGuL+VOMjtIhpROP47yYMvfBb9XjimRrhypTnCGUgw=";
-   };
- 
--  cargoHash = "sha256-Ptc4m+99YknHY28DR5WHt/JG9tgUOcbz/TezUkezmS8=";
-+  cargoHash = "sha256-4fJqPxU6KrMn9aVlNhXphf5YlFDByEKUqJbVyxNXJyQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+makes sense, added it
