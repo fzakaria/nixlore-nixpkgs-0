@@ -1,31 +1,17 @@
-From: "rntpts" <git@rntpts.de>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satisfactorymodmanager: enable structuredAttrs
-Date: Sat, 05 Dec 2026 22:20:04 +0000
-Message-ID: <598121.patch.ccaa2ef0d304@nixpkgs.nixlore.dev>
-In-Reply-To: <598121@nixpkgs.nixlore.dev>
-References: <598121@nixpkgs.nixlore.dev>
+Subject: Re: Inventory of Crypto libraries
+Date: Sat, 05 Dec 2026 22:20:08 +0000
+Message-ID: <598096.c7446592033@nixpkgs.nixlore.dev>
+In-Reply-To: <598096@nixpkgs.nixlore.dev>
+References: <598096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598121/commits/ccaa2ef0d30473a6d57b4bdb78bb33fb54d9ecd4
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7446592033
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/satisfactorymodmanager/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> * Requires the `crypto-openssl` or `crypto-rust` backend. We build all of these with `crypto-nettle`, which has no PQC support
 
-diff --git a/pkgs/by-name/sa/satisfactorymodmanager/package.nix b/pkgs/by-name/sa/satisfactorymodmanager/package.nix
-index 3f100d700ba7..19eedb7a4ed1 100644
---- a/pkgs/by-name/sa/satisfactorymodmanager/package.nix
-+++ b/pkgs/by-name/sa/satisfactorymodmanager/package.nix
-@@ -106,6 +106,8 @@ buildGoModule rec {
-     })
-   ];
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     broken = stdenv.hostPlatform.isDarwin;
-     description = "Mod manager and modloader for Satisfactory";
+note nettle has merged pqc (ntru and mlkem) upstream in master, but no tagged release. Also we are stuck on nettle 3.x in nixpkgs right now and should probably migrate soon-ish to switch to pqc nettle once that becomes available.
