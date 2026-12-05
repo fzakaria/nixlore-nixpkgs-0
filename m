@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] cwtch: fix src download
-Date: Sat, 05 Dec 2026 11:15:54 +0000
-Message-ID: <597894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cwtch: fix src download
+Date: Sat, 05 Dec 2026 11:15:55 +0000
+Message-ID: <597894.patch.345827ba7cbe@nixpkgs.nixlore.dev>
+In-Reply-To: <597894@nixpkgs.nixlore.dev>
+References: <597894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597894/commits/345827ba7cbe3db4990b18895cb355d25b390a75
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597087.
+The previous URL was producing 403 errors, so switch to the one
+documented at https://git.openprivacy.ca/cwtch.im/autobindings/
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3c553714b0c753fbe3f15b364c6aa58aa6d892f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597894
-base-commit: 2e93810985011acb3ac23494bbc9689bf63333a3
+ pkgs/by-name/cw/cwtch/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cw/cwtch/package.nix b/pkgs/by-name/cw/cwtch/package.nix
+index 3d08e39bcd6a..c875fc3d63cf 100644
+--- a/pkgs/by-name/cw/cwtch/package.nix
++++ b/pkgs/by-name/cw/cwtch/package.nix
+@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
+   version = "0.3.1";
+   # This Gitea instance has archive downloads disabled, so: fetchgit
+   src = fetchgit {
+-    url = "https://git.openprivacy.ca/cwtch.im/autobindings.git";
++    url = "https://git.openprivacy.ca/cwtch.im/autobindings";
+     rev = "v${finalAttrs.version}";
+     hash = "sha256-2cxCLn3yDIsMkZzWVzBSTYHAoqifVCdMs2ygSGe3Ggw=";
+   };
