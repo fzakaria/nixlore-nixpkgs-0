@@ -1,17 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
-Date: Fri, 04 Dec 2026 08:08:46 +0000
-Message-ID: <543092.r6185537257@nixpkgs.nixlore.dev>
-In-Reply-To: <543092@nixpkgs.nixlore.dev>
-References: <543092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wordhunter: init at 1.1.0
+Date: Sat, 05 Dec 2026 21:51:34 +0000
+Message-ID: <543250.c7446079006@nixpkgs.nixlore.dev>
+In-Reply-To: <543250@nixpkgs.nixlore.dev>
+References: <543250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#pullrequestreview-6185537257
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543250#issuecomment-7446079006
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
+@Ironship update to the latest upstream 1.1.6
