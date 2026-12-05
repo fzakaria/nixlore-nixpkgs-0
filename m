@@ -1,46 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xssearch: 0.2.0 -> 0.2.1
-Date: Sat, 05 Dec 2026 02:01:19 +0000
-Message-ID: <597756.c7429839358@nixpkgs.nixlore.dev>
-In-Reply-To: <597756@nixpkgs.nixlore.dev>
-References: <597756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: fix evaluation on non-Linux platforms
+Date: Sat, 05 Dec 2026 02:01:59 +0000
+Message-ID: <597744.merged.1796436119@nixpkgs.nixlore.dev>
+In-Reply-To: <597744@nixpkgs.nixlore.dev>
+References: <597744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597756#issuecomment-7429839358
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597744
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 597756`
-Commit: [`372545af1c9d06833f5a3757d4af22c23233ba58`](https://github.com/NixOS/nixpkgs/commit/372545af1c9d06833f5a3757d4af22c23233ba58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/372545af1c9d06833f5a3757d4af22c23233ba58..pull/597756/head))
-Merge: [`86be33ed1b6206df986ebd8d705c36e0de47e0f7`](https://github.com/NixOS/nixpkgs/commit/86be33ed1b6206df986ebd8d705c36e0de47e0f7)
-
-Triggered by @fabaff (116184)
-Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/47464097608/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- xssearch
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- xssearch
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- xssearch
+Merged into staging as 0344eb842eec1a7ee96d0c52fddf01fa22d2745c.
