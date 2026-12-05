@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/security-ca-rollover
-Date: Sat, 05 Dec 2026 11:15:45 +0000
-Message-ID: <597847.c7437050892@nixpkgs.nixlore.dev>
-In-Reply-To: <597847@nixpkgs.nixlore.dev>
-References: <597847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hw-probe: fix broken wrapper args
+Date: Sat, 05 Dec 2026 11:22:43 +0000
+Message-ID: <597805.merged.1796469763@nixpkgs.nixlore.dev>
+In-Reply-To: <597805@nixpkgs.nixlore.dev>
+References: <597805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597847#issuecomment-7437050892
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597805
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see what problem this solves. Why not update the system and switch to the latest (up-to-date) generation? There's little benefit and major drawbacks to having a separate update path for a system component, and this would encourage users to stop updating their systems, and at that point it won't matter if you have an up-to-date CA if your other packages have unpatched security issues because you stopped updating.
+Merged into master as 42f799eaa796acf85874fac3193cf5ca53e42eb0.
