@@ -1,51 +1,37 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinyxxd: enable strictDeps, structuredAttrs, use tag
-Date: Sat, 05 Dec 2026 20:11:09 +0000
-Message-ID: <598087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinyxxd: enable strictDeps, structuredAttrs, use tag
+Date: Sat, 05 Dec 2026 20:11:10 +0000
+Message-ID: <598087.patch.53eefe7dceb6@nixpkgs.nixlore.dev>
+In-Reply-To: <598087@nixpkgs.nixlore.dev>
+References: <598087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598087/commits/53eefe7dceb6bcd5498194c92aaba4783ca89092
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598087
-base-commit: d5712ce922fcdb9fb305d70ee23490cfb728aeb9
+ pkgs/by-name/ti/tinyxxd/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ti/tinyxxd/package.nix b/pkgs/by-name/ti/tinyxxd/package.nix
+index f41b9b15068f..44b683a6a170 100644
+--- a/pkgs/by-name/ti/tinyxxd/package.nix
++++ b/pkgs/by-name/ti/tinyxxd/package.nix
+@@ -13,10 +13,13 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     repo = "tinyxxd";
+     owner = "xyproto";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-m6YQTaEhaPzV6iAMYir/PbMGiMzCBW0helOLZL0bjqQ=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   installFlags = [ "PREFIX=$(out)" ];
