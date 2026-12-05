@@ -1,115 +1,42 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.65.0 -> 0.66.1
-Date: Sat, 05 Dec 2026 16:17:20 +0000
-Message-ID: <597971.r6204329477@nixpkgs.nixlore.dev>
-In-Reply-To: <597971@nixpkgs.nixlore.dev>
-References: <597971@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_reproxy:_1.7.5_=E2=86=92_1.7.6?=
+Date: Sat, 05 Dec 2026 16:18:40 +0000
+Message-ID: <597993.c7441200065@nixpkgs.nixlore.dev>
+In-Reply-To: <597993@nixpkgs.nixlore.dev>
+References: <597993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597971#pullrequestreview-6204329477
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597993#issuecomment-7441200065
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Diff and build results look good.
-Also checked `dprint check` and `dprint fmt` on a file.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-## `nixpkgs-review` result
+Command: `nixpkgs-review pr 597993`
+Commit: [`b0572fc794e6655cc9552c321c32446c98dd6773`](https://github.com/NixOS/nixpkgs/commit/b0572fc794e6655cc9552c321c32446c98dd6773) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0572fc794e6655cc9552c321c32446c98dd6773..pull/597993/head))
+Merge: [`3d50a26283e25ac0df9796d4617cfe34f920f800`](https://github.com/NixOS/nixpkgs/commit/3d50a26283e25ac0df9796d4617cfe34f920f800)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597971`
-Commit: `24fed4de1593babc01e79763ecdd69bacab42ffe`
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/47540419601/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 15 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-biome
+- reproxy
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 15 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
+- reproxy
 
 ---
-### `aarch64-darwin` (sandbox=true)
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  ✅ 15 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-
----
-### `aarch64-darwin` (sandbox=false)
-
-  ✅ 15 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-
----
-
-[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/47538481814) (nixpkgs-review 4.0.0)
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+- reproxy
