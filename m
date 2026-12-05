@@ -1,52 +1,56 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deno: add loongarch64-linux support
-Date: Sat, 05 Dec 2026 17:22:38 +0000
-Message-ID: <598035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deno: add loongarch64-linux support
+Date: Sat, 05 Dec 2026 17:22:39 +0000
+Message-ID: <598035.patch.f307483067c3@nixpkgs.nixlore.dev>
+In-Reply-To: <598035@nixpkgs.nixlore.dev>
+References: <598035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598035/commits/f307483067c360721e985dbcada77b38d1109617
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On loongarch64-linux we need `rust-bindgen` for `aws-lc-sys` to build. Otherwise, the changes are trivial.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] loongarch64-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598035
-base-commit: 19b4e4f3c6381274ceee1201fa11bf65e0e5c5d1
+ pkgs/by-name/de/deno/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+index be43e8092833..95a4a0caadf8 100644
+--- a/pkgs/by-name/de/deno/package.nix
++++ b/pkgs/by-name/de/deno/package.nix
+@@ -9,6 +9,7 @@
+   protobuf,
+   installShellFiles,
+   makeBinaryWrapper,
++  rust-bindgen,
+   versionCheckHook,
+   librusty_v8 ? callPackage ./rusty-v8 { },
+   aws-lc,
+@@ -88,6 +89,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+     makeBinaryWrapper
+   ]
++  # Failure invoking external bindgen! External bindgen command failed.
++  ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [ rust-bindgen ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
+ 
+   configureFlags = lib.optionals stdenv.cc.isClang [
+@@ -145,6 +148,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+           "x64"
+         else if stdenv.hostPlatform.isRiscV64 then
+           "riscv64"
++        else if stdenv.hostPlatform.isLoongArch64 then
++          "loongarch64"
+         else
+           throw "Unsupported architecture";
+     in
+@@ -318,6 +323,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       "x86_64-linux"
+       "aarch64-linux"
+       "riscv64-linux"
++      "loongarch64-linux"
+       "aarch64-darwin"
+     ];
+   };
