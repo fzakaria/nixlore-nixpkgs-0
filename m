@@ -1,42 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snyk: 1.1309.0 -> 1.1309.1
-Date: Sat, 05 Dec 2026 04:58:59 +0000
-Message-ID: <597798.c7432282589@nixpkgs.nixlore.dev>
-In-Reply-To: <597798@nixpkgs.nixlore.dev>
-References: <597798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskflow: fix build with clang 22+
+Date: Sat, 05 Dec 2026 04:59:12 +0000
+Message-ID: <597802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597798#issuecomment-7432282589
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597802
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+doctest 2.5.0+ tries to work around some changes in clang 22, which seems like the right move for most users. however, taskflow uses several doctest declarations on the same line via macros, which breaks the test compilation. in https://redirect.github.com/doctest/doctest/pull/1079, doctest upstream describes how to effectively opt-out, so let's use the relevant define to do that.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+llvm 23 tracking: #562683
+failing build logs: https://hydra.nixos.org/build/355941718/log
 
-Command: `nixpkgs-review pr 597798`
-Commit: [`698fff4ee57f4a664a8b0d141a2e1b68bc7c86c7`](https://github.com/NixOS/nixpkgs/commit/698fff4ee57f4a664a8b0d141a2e1b68bc7c86c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/698fff4ee57f4a664a8b0d141a2e1b68bc7c86c7..pull/597798/head))
-Merge: [`41e8860e93add59c47f02b1f91ffc050bd7a5e75`](https://github.com/NixOS/nixpkgs/commit/41e8860e93add59c47f02b1f91ffc050bd7a5e75)
+## Things done
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/47480568475/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- snyk
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- snyk
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- snyk
+GitHub: https://github.com/NixOS/nixpkgs/pull/597802
+base-commit: ae880f7622f3c44465cfa142a893b998da1aec8a
