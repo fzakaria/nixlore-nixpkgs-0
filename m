@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] mercurial: fix passthru test
-Date: Sat, 05 Dec 2026 14:55:51 +0000
-Message-ID: <597956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mercurial: drop obsolete distutils substitution in tests
+Date: Sat, 05 Dec 2026 14:55:52 +0000
+Message-ID: <597956.patch.32536403f0e9@nixpkgs.nixlore.dev>
+In-Reply-To: <597956@nixpkgs.nixlore.dev>
+References: <597956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597956/commits/32536403f0e97f6f1baed03da5f409ca0e35adb3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597942.
+tests/hghave.py no longer references distutils, so the substitution
+fails.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This was first fixed in eeef7c4, but then re-added in 098a3ba, probably
+by mistake while rebasing.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7fd8d31532a2234429a87e5498fb5c319388cf34)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597956
-base-commit: f9ce97271e0eabd8f7db834b1904020e045e70a9
+ pkgs/by-name/me/mercurial/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
+index 9f95b0a2bc52..3305e2c18900 100644
+--- a/pkgs/by-name/me/mercurial/package.nix
++++ b/pkgs/by-name/me/mercurial/package.nix
+@@ -227,12 +227,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+                     ""
+                   }
+                 done
+-
+-                # https://bz.mercurial-scm.org/show_bug.cgi?id=6887
+-                # Adding setuptools to the python path is not enough for the distutils
+-                # module to be found, so we patch usage directly:
+-                substituteInPlace tests/hghave.py \
+-                --replace-fail "distutils" "setuptools._distutils"
+               '';
+ 
+               # This runs Mercurial _a lot_ of times.
