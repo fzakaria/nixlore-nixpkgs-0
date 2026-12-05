@@ -1,53 +1,36 @@
-From: "moeleak" <moeleak@users.noreply.github.com>
+From: "MoeLeak" <i@leak.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] obs-studio-plugins: support aarch64-darwin
-Date: Sat, 05 Dec 2026 16:07:07 +0000
-Message-ID: <597992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add moeleak
+Date: Sat, 05 Dec 2026 16:07:08 +0000
+Message-ID: <597992.patch.f6354b18530e@nixpkgs.nixlore.dev>
+In-Reply-To: <597992@nixpkgs.nixlore.dev>
+References: <597992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597992/commits/f6354b18530ea65f8cd61d17c98ebedd412d7bce
 X-GitHub-Login: moeleak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #591713: only the last two commits are new.
-
-cc @iedame
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597992
-base-commit: 498cf0643363357c9eeb59c5b3ebb6d73a3721c4
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8ea20ae31b76..dcffd7ceff49 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20165,6 +20165,12 @@
+     githubId = 14153763;
+     name = "modderme123";
+   };
++  moeleak = {
++    email = "i@leak.moe";
++    github = "moeleak";
++    githubId = 52288096;
++    name = "moeleak";
++  };
+   mofrim = {
+     email = "mofrim@posteo.de";
+     github = "mofrim";
