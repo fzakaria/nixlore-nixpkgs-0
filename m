@@ -1,30 +1,57 @@
-From: "Giacomo Di Clerico" <giacomodiclerico@gmail.com>
+From: "thibaultmol" <thibaultmol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams/duxlabs: add MishowHD
-Date: Sat, 05 Dec 2026 09:07:14 +0000
-Message-ID: <597854.patch.32ef5550ff83@nixpkgs.nixlore.dev>
-In-Reply-To: <597854@nixpkgs.nixlore.dev>
-References: <597854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] todoist-electron: 9.20.0 -> 9.37.0
+Date: Sat, 05 Dec 2026 09:08:34 +0000
+Message-ID: <597855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597854/commits/32ef5550ff8362e2abcb510c6138b34aab98c6df
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597855
+X-GitHub-Login: thibaultmol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+This is the latest version you get when pulling their static appimage url.
+There was a changelog a couple days ago which covers some of the things that changed but it doesn't contain changelog for the exact version that current gets pulled.
+https://www.todoist.com/help/todoist/product-updates/2026-changelog-HD3jJAtLd
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 82cb43f7cacd..e45a92156bb2 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -228,6 +228,7 @@ with lib.maintainers;
-     members = [
-       luckshiba
-       marcusramberg
-+      MishowHD
-     ];
-     scope = "Maintain Dux Shell and related packages and modules from Dux Labs.";
-     shortName = "Dux Labs";
+Updated using the provided bash script.
+
+I have tested this version bump on my nixos 26.05 install and seems to work like the previous version did.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597855
+base-commit: d18e658a70d968e5a2c97738d48abf5a978a1374
