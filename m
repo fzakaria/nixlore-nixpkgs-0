@@ -1,17 +1,19 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Cybolic" <Cybolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
-Date: Sat, 05 Dec 2026 00:07:43 +0000
-Message-ID: <562683.c7427894928@nixpkgs.nixlore.dev>
-In-Reply-To: <562683@nixpkgs.nixlore.dev>
-References: <562683@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emborg
+Date: Sat, 05 Dec 2026 12:36:08 +0000
+Message-ID: <563026.c7438072674@nixpkgs.nixlore.dev>
+In-Reply-To: <563026@nixpkgs.nixlore.dev>
+References: <563026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-7427894928
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563026#issuecomment-7438072674
+X-GitHub-Login: Cybolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexfmpe can you please add release notes to the 27.05 highlights?
+It's not immediately obvious from the error, but this has been reported on the emborg issue tracker: https://github.com/KenKundert/emborg/issues/87
 
-(and maybe undraft? we're (#staging:nixos.org on matrix) considering landing this in the upcoming staging-next cycle in a little over a week, if we can get the build fix prs that we have all merged and ready and whatnot. if not then, then likely the cycle after that.)
+There's a patch to remove the broken tests linked in that report.
+
+EDIT: To clarify, this is an in issue with emborg's tests and their use of symlinks, which is no longer compatible with borg after version 1.4.5 fixed CVE-2026-62268.
