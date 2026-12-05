@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meshcore: 2.3.17 -> 2.3.22
-Date: Fri, 04 Dec 2026 18:04:22 +0000
-Message-ID: <591088.merged.1796407462@nixpkgs.nixlore.dev>
-In-Reply-To: <591088@nixpkgs.nixlore.dev>
-References: <591088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc622Bootstrap: init at 6.2.2
+Date: Sat, 05 Dec 2026 14:45:00 +0000
+Message-ID: <591060.rc4811489807@nixpkgs.nixlore.dev>
+In-Reply-To: <591060.patch.5fcab1db99df@nixpkgs.nixlore.dev>
+References: <591060@nixpkgs.nixlore.dev> <591060.patch.5fcab1db99df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591088
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591060#discussion_r4811489807
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5579efa8778e881e9f6e848be6db2535b14d2d4.
+> diff --git a/pkgs/development/compilers/ghc/bootstrap/6.2.2/base.nix b/pkgs/development/compilers/ghc/bootstrap/6.2.2/base.nix
+> @@ -0,0 +1,211 @@
+> [...]
+> +    chmod -R u+w libraries
+> +    cp ${chainFiles}/base/topdir/package.conf "$topdir/package.conf"
+> +    cp ${chainFiles}/base/topdir/ghc-usage.txt "$topdir/ghc-usage.txt"
+> +    cp ${lib.getExe unlit} "$topdir/unlit"
+> +    ln -s ${includes} "$topdir/includes"
+> +    ln -s ${rts}/lib "$topdir/rts"
+> +    ln -s ../libraries "$topdir/libraries"
+> +    cd libraries/base
+
+This really looks like it should be an `unpackPhase`
