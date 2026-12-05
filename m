@@ -1,19 +1,25 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: enable strictDeps, __structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 13:18:24 +0000
-Message-ID: <595414.r6203215578@nixpkgs.nixlore.dev>
-In-Reply-To: <595414@nixpkgs.nixlore.dev>
-References: <595414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-gsl: enable strictDeps, __structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 13:23:15 +0000
+Message-ID: <595412.rc4811173441@nixpkgs.nixlore.dev>
+In-Reply-To: <595412.patch.58ff0c478d38@nixpkgs.nixlore.dev>
+References: <595412@nixpkgs.nixlore.dev> <595412.patch.58ff0c478d38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595414#pullrequestreview-6203215578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595412#discussion_r4811173441
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mi/microsoft-gsl/package.nix b/pkgs/by-name/mi/microsoft-gsl/package.nix
 
-Verified unchanged CA hash, new test (on master).
+We can move gtest out of generic `buildInputs`:
 
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+```
+  checkInputs = [ gtest ];
+
+  cmakeFlags = [
+    (lib.cmakeBool "GSL_TEST" finalAttrs.finalPackage.doCheck)
+  ];
+```
