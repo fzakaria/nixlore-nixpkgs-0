@@ -1,72 +1,152 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "Samuel Meenzen" <samuel@meenzen.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zammad: 7.2.3 -> 7.3.1
-Date: Sat, 05 Dec 2026 20:55:32 +0000
-Message-ID: <598102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zammad: fix update script
+Date: Sat, 05 Dec 2026 20:55:33 +0000
+Message-ID: <598102.patch.8b59f5db46a8@nixpkgs.nixlore.dev>
+In-Reply-To: <598102@nixpkgs.nixlore.dev>
+References: <598102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598102/commits/8b59f5db46a8a2b5504bfaa5e09570693fbeab46
 X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-
-- https://zammad.com/en/product/releases/7-3
-- https://zammad.com/en/product/releases/7-3-1
-
-This is a security update. Fixes:
-
-- [GHSA-825g-fp4p-9rf5](https://github.com/zammad/zammad/security/advisories/GHSA-825g-fp4p-9rf5)
-- [GHSA-58gc-x37j-xv3x](https://github.com/zammad/zammad/security/advisories/GHSA-58gc-x37j-xv3x)
-- [GHSA-c35r-vv88-685j](https://github.com/zammad/zammad/security/advisories/GHSA-c35r-vv88-685j)
-- [GHSA-ccjp-rj44-j9v2](https://github.com/zammad/zammad/security/advisories/GHSA-ccjp-rj44-j9v2)
-- [GHSA-hwmj-jrcp-hw9q](https://github.com/zammad/zammad/security/advisories/GHSA-hwmj-jrcp-hw9q)
-- [GHSA-w3cx-rmmc-mvqv](https://github.com/zammad/zammad/security/advisories/GHSA-w3cx-rmmc-mvqv)
-- [GHSA-rrhp-x4qc-9hwx](https://github.com/zammad/zammad/security/advisories/GHSA-rrhp-x4qc-9hwx)
-
-This also fixes the update script, it did not update the `version` or the `pnpmDeps` hash, requiring manual intervention. It also didn't format the generated `gemset.nix`, now it does.
-
-Unfortunately, automated updates will still fail until https://github.com/NixOS/nixpkgs-update/issues/527 is fixed.
-
-### AI disclosure
-
-Used Claude Code (Claude Opus 5.5) to help fix the update script.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598102
-base-commit: 4ba0457fb0172ff81cc6a389e35ab703d222d550
+ pkgs/by-name/za/zammad/update.nix | 10 ++++-
+ pkgs/by-name/za/zammad/update.sh  | 73 +++++++++++++++++--------------
+ 2 files changed, 48 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/by-name/za/zammad/update.nix b/pkgs/by-name/za/zammad/update.nix
+index df5f16e1997e..f65e0a8b3d67 100644
+--- a/pkgs/by-name/za/zammad/update.nix
++++ b/pkgs/by-name/za/zammad/update.nix
+@@ -7,7 +7,10 @@
+   xidel,
+   jq,
+   nix-prefetch-github,
+-  yarn,
++  curl,
++  gnutar,
++  gzip,
++  nixfmt,
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+@@ -27,7 +30,10 @@ stdenvNoCC.mkDerivation rec {
+     xidel
+     jq
+     nix-prefetch-github
+-    yarn
++    curl
++    gnutar
++    gzip
++    nixfmt
+   ];
+ 
+   meta = {
+diff --git a/pkgs/by-name/za/zammad/update.sh b/pkgs/by-name/za/zammad/update.sh
+index bedfcd1fcca4..b1ba3ea78418 100755
+--- a/pkgs/by-name/za/zammad/update.sh
++++ b/pkgs/by-name/za/zammad/update.sh
+@@ -2,59 +2,66 @@
+ 
+ set -euo pipefail
+ 
+-if [ "$#" -gt 2 ] || [[ "$1" == -* ]]; then
++if [ "$#" -gt 2 ] || [[ "${1:-}" == -* ]]; then
+   echo "Regenerates packaging data for the zammad packages."
+   echo "Usage: $0 [package name] [zammad directory in nixpkgs]"
+   exit 1
+ fi
+ 
+-VERSION=$(xidel -s https://ftp.zammad.com/ --extract "//a" | grep -E "zammad-[0-9.]*.tar.gz" | sort --version-sort | tail -n 1 | sed -e 's/zammad-//' -e 's/.tar.gz//')
+-TARGET_DIR="$2"
+-WORK_DIR=$(mktemp -d)
+-SOURCE_DIR=$WORK_DIR/zammad-$VERSION
+-
+-pushd $TARGET_DIR
++ATTR="${1:-${UPDATE_NIX_ATTR_PATH:-zammad}}"
++TARGET_DIR="$(realpath "${2:-$(dirname "${BASH_SOURCE[0]}")}")"
++NIXPKGS_DIR="$PWD"
+ 
+-rm -rf \
+-    ./source.json \
+-    ./gemset.nix \
+-    ./yarn.lock \
+-    ./yarn.nix
++OLD_VERSION=$(nix-instantiate --eval --raw -A "$ATTR.version")
++VERSION=$(xidel -s https://ftp.zammad.com/ --extract "//a" | grep -E "^zammad-[0-9.]+\.tar\.gz$" | sed -e 's/^zammad-//' -e 's/\.tar\.gz$//' | sort --version-sort | tail -n 1)
+ 
++if [[ -z "$VERSION" ]]; then
++  echo "Could not determine the latest zammad version."
++  exit 1
++fi
+ 
+-# Check that working directory was created.
+-if [[ ! "$WORK_DIR" || ! -d "$WORK_DIR" ]]; then
+-    echo "Could not create temporary directory."
+-    exit 1
++if [[ "$VERSION" == "$OLD_VERSION" ]]; then
++  echo "zammad is already up to date ($VERSION)."
++  exit 0
+ fi
+ 
++echo ":: Updating zammad $OLD_VERSION -> $VERSION"
++
++WORK_DIR=$(mktemp -d)
++SOURCE_DIR="$WORK_DIR/zammad-$VERSION"
++
+ # Delete the working directory on exit.
+ function cleanup {
+   rm -rf "$WORK_DIR"
+ }
+ trap cleanup EXIT
+ 
+-
+-pushd $WORK_DIR
+-
+ echo ":: Creating source.json"
+-nix-prefetch-github zammad zammad --rev $VERSION --json --fetch-submodules | jq 'del(.leaveDotGit) | del(.deepClone)' > $TARGET_DIR/source.json
+-echo >> $TARGET_DIR/source.json
++nix-prefetch-github zammad zammad --rev "$VERSION" --json --fetch-submodules \
++  | jq 'del(.leaveDotGit) | del(.deepClone)' > "$WORK_DIR/source.json"
++echo >> "$WORK_DIR/source.json"
+ 
+ echo ":: Fetching source"
+-curl -L https://github.com/zammad/zammad/archive/$VERSION.tar.gz --output source.tar.gz
+-tar zxf source.tar.gz
++curl -fsSL "https://github.com/zammad/zammad/archive/$VERSION.tar.gz" --output "$WORK_DIR/source.tar.gz"
++tar zxf "$WORK_DIR/source.tar.gz" -C "$WORK_DIR"
+ 
+-if [[ ! "$SOURCE_DIR" || ! -d "$SOURCE_DIR" ]]; then
+-    echo "Source directory does not exists."
+-    exit 1
++if [[ ! -d "$SOURCE_DIR" ]]; then
++  echo "Source directory does not exist."
++  exit 1
+ fi
+ 
+-pushd $SOURCE_DIR
+-
+ echo ":: Creating gemset.nix"
+-bundix --lockfile=./Gemfile.lock  --gemfile=./Gemfile --gemset=$TARGET_DIR/gemset.nix
+-
+-popd
+-popd
+-popd
++(
++  cd "$SOURCE_DIR"
++  bundix --lockfile=./Gemfile.lock --gemfile=./Gemfile --gemset="$WORK_DIR/gemset.nix"
++)
++nixfmt "$WORK_DIR/gemset.nix"
++
++cp "$WORK_DIR/source.json" "$TARGET_DIR/source.json"
++cp "$WORK_DIR/gemset.nix" "$TARGET_DIR/gemset.nix"
++
++echo ":: Updating version and pnpm dependency hash"
++cd "$NIXPKGS_DIR"
++update-source-version "$ATTR" "$VERSION" \
++  --source-key=pnpmDeps \
++  --file="$TARGET_DIR/package.nix"
