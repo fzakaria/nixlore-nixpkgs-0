@@ -1,38 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uthash: enable strictDeps, structuredAttrs, use tag/hash
-Date: Sat, 05 Dec 2026 16:23:49 +0000
-Message-ID: <598001.patch.bf7decb3e94e@nixpkgs.nixlore.dev>
-In-Reply-To: <598001@nixpkgs.nixlore.dev>
-References: <598001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libaio: enable strictDeps, structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 16:31:58 +0000
+Message-ID: <598004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598001/commits/bf7decb3e94e9b54cd821acb8447c3c638b9da90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598004
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ut/uthash/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+No change in CA hash of the output (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/ut/uthash/package.nix b/pkgs/by-name/ut/uthash/package.nix
-index 60296d2114d7..7202834ac0ad 100644
---- a/pkgs/by-name/ut/uthash/package.nix
-+++ b/pkgs/by-name/ut/uthash/package.nix
-@@ -12,10 +12,13 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "troydhanson";
-     repo = "uthash";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-pEuBQVQSszuL7dIPZYSAyrr3tf6BTc/NWMBoFESCYkw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-pEuBQVQSszuL7dIPZYSAyrr3tf6BTc/NWMBoFESCYkw=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   doCheck = true;
-   nativeCheckInputs = [ perl ];
-   checkTarget = "all";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598004
+base-commit: 9527c546b64ae000adb68f097abb26c66ed8b4e0
