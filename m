@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stratis-cli: 3.9.2 -> 3.9.3
-Date: Mon, 30 Nov 2026 00:25:51 +0000
-Message-ID: <590941.merged.1795998351@nixpkgs.nixlore.dev>
-In-Reply-To: <590941@nixpkgs.nixlore.dev>
-References: <590941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: add whitespace before extraArgs
+Date: Sat, 05 Dec 2026 10:53:06 +0000
+Message-ID: <590925.rc4810585790@nixpkgs.nixlore.dev>
+In-Reply-To: <590925.patch.1f87a2bd8a99@nixpkgs.nixlore.dev>
+References: <590925@nixpkgs.nixlore.dev> <590925.patch.1f87a2bd8a99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590941
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590925#discussion_r4810585790
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d79d1435b27832331b0ecda702197a6139a17e98.
+> diff --git a/nixos/modules/services/networking/p2pool.nix b/nixos/modules/services/networking/p2pool.nix
+> @@ -192,15 +192,17 @@ in
+>        + "${lib.optionalString (cfg.sidechain == "nano") " \\\n --nano"}"
+>        + "${lib.optionalString cfg.socks5.enable " \\\n--socks5 ${cfg.socks5.ip}:${toString cfg.socks5.port}"}"
+>        + "${lib.optionalString (cfg.walletAddress != "") " \\\n--wallet ${cfg.walletAddress}"}"
+> -      + lib.optionalString (cfg.extraArgs != [ ]) (lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
+> +      + lib.optionalString (cfg.extraArgs != [ ]) (
+> +        " \\\n" + lib.strings.concatStringsSep " \\\n" cfg.extraArgs
+
+Looks like if we put the whole thing in `concatStringsSep`, it would look less dumber
