@@ -1,53 +1,40 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mercurial: fix passthru test
-Date: Sat, 05 Dec 2026 14:10:57 +0000
-Message-ID: <597942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mercurial: drop obsolete distutils substitution in tests
+Date: Sat, 05 Dec 2026 14:10:58 +0000
+Message-ID: <597942.patch.7fd8d31532a2@nixpkgs.nixlore.dev>
+In-Reply-To: <597942@nixpkgs.nixlore.dev>
+References: <597942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597942/commits/7fd8d31532a2234429a87e5498fb5c319388cf34
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the passthru test for the Mercurial package by:
-- dropping an obsolete `substituteInPlace`, and
-- adding two tests with issues in our test exclusion list.
+tests/hghave.py no longer references distutils, so the substitution
+fails.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This was first fixed in eeef7c4, but then re-added in 098a3ba, probably
+by mistake while rebasing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597942
-base-commit: 6b349b28812319a934b2626ac9866f4078cbaaec
+ pkgs/by-name/me/mercurial/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
+index 9f95b0a2bc52..3305e2c18900 100644
+--- a/pkgs/by-name/me/mercurial/package.nix
++++ b/pkgs/by-name/me/mercurial/package.nix
+@@ -227,12 +227,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+                     ""
+                   }
+                 done
+-
+-                # https://bz.mercurial-scm.org/show_bug.cgi?id=6887
+-                # Adding setuptools to the python path is not enough for the distutils
+-                # module to be found, so we patch usage directly:
+-                substituteInPlace tests/hghave.py \
+-                --replace-fail "distutils" "setuptools._distutils"
+               '';
+ 
+               # This runs Mercurial _a lot_ of times.
