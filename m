@@ -1,30 +1,17 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/53] rPackages.igblastr: fix build
-Date: Sat, 05 Dec 2026 20:29:08 +0000
-Message-ID: <598093.patch.b27238eb471a@nixpkgs.nixlore.dev>
-In-Reply-To: <598093@nixpkgs.nixlore.dev>
-References: <598093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.21.6 -> 0.24.0
+Date: Sat, 05 Dec 2026 21:12:52 +0000
+Message-ID: <590449.c7445455677@nixpkgs.nixlore.dev>
+In-Reply-To: <590449@nixpkgs.nixlore.dev>
+References: <590449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/b27238eb471a5fa69840350b1288bd348e969ea6
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590449#issuecomment-7445455677
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Gradle still requires sandboxing turned off on darwin (known limitation). Since Hydra builds packages without sandboxing on darwin, this is fine for now.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 7c187642364b..77a0af0eb2ed 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -2203,6 +2203,7 @@ let
-     "gasanalyzer"
-     "ggiraph"
-     "iemisc"
-+    "igblastr"
-     "immuneSIM"
-     "margaret"
-     "mastif"
+Are you able to link me to that issue?
