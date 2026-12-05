@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.starlink-grpc-core: 1.3.0 -> 1.3.1
-Date: Sat, 05 Dec 2026 12:40:22 +0000
-Message-ID: <597915.patch.2e317c8b5c39@nixpkgs.nixlore.dev>
-In-Reply-To: <597915@nixpkgs.nixlore.dev>
-References: <597915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.11] imgui: 1.91.4 -> 1.93.0, imtui: patch, dartsim: 6.15.0 -> 6.20.3
+Date: Sat, 05 Dec 2026 12:55:18 +0000
+Message-ID: <597916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597915/commits/2e317c8b5c3960c5cda7dda8e6d77b2d20c77f5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/starlink-grpc-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #582140.
 
-diff --git a/pkgs/development/python-modules/starlink-grpc-core/default.nix b/pkgs/development/python-modules/starlink-grpc-core/default.nix
-index 8c46f202c844..941b24c7b775 100644
---- a/pkgs/development/python-modules/starlink-grpc-core/default.nix
-+++ b/pkgs/development/python-modules/starlink-grpc-core/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "starlink-grpc-core";
--  version = "1.3.0";
-+  version = "1.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sparky8512";
-     repo = "starlink-grpc-tools";
-     tag = "v${version}";
--    hash = "sha256-dAm243jg+FViW/ai4MP+afQulLOy1kVFcn4YksRWZ20=";
-+    hash = "sha256-I9BPaZy8gQhAZQMXq8EsnAFbRn+u9aYhUzI5+rs1O4w=";
-   };
- 
-   pypaBuildFlags = [ "packaging" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597916
+base-commit: 3b1ea5b524efab1d32e325f8d27bdedb1d6f0d7e
