@@ -1,56 +1,24 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: add loongarch64-linux support
-Date: Sat, 05 Dec 2026 17:22:39 +0000
-Message-ID: <598035.patch.f307483067c3@nixpkgs.nixlore.dev>
-In-Reply-To: <598035@nixpkgs.nixlore.dev>
-References: <598035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pillow-jpls: fix tests with Pillow 13
+Date: Sat, 05 Dec 2026 17:22:57 +0000
+Message-ID: <598036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598035/commits/f307483067c360721e985dbcada77b38d1109617
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deno/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #591467.
 
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index be43e8092833..95a4a0caadf8 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -9,6 +9,7 @@
-   protobuf,
-   installShellFiles,
-   makeBinaryWrapper,
-+  rust-bindgen,
-   versionCheckHook,
-   librusty_v8 ? callPackage ./rusty-v8 { },
-   aws-lc,
-@@ -88,6 +89,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installShellFiles
-     makeBinaryWrapper
-   ]
-+  # Failure invoking external bindgen! External bindgen command failed.
-+  ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [ rust-bindgen ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
- 
-   configureFlags = lib.optionals stdenv.cc.isClang [
-@@ -145,6 +148,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           "x64"
-         else if stdenv.hostPlatform.isRiscV64 then
-           "riscv64"
-+        else if stdenv.hostPlatform.isLoongArch64 then
-+          "loongarch64"
-         else
-           throw "Unsupported architecture";
-     in
-@@ -318,6 +323,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       "x86_64-linux"
-       "aarch64-linux"
-       "riscv64-linux"
-+      "loongarch64-linux"
-       "aarch64-darwin"
-     ];
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598036
+base-commit: 475fe22fbea13408a087e89805363d35550200f2
