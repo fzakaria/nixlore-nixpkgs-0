@@ -1,53 +1,79 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zaz: fix build on darwin
-Date: Sat, 05 Dec 2026 07:47:35 +0000
-Message-ID: <597835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zaz: fix build on darwin
+Date: Sat, 05 Dec 2026 07:47:36 +0000
+Message-ID: <597835.patch.c03bc753ac0f@nixpkgs.nixlore.dev>
+In-Reply-To: <597835@nixpkgs.nixlore.dev>
+References: <597835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597835/commits/c03bc753ac0f5c3d6653a610f0b889e47a2c2d26
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes darwin build and adds an app bundle
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597835
-base-commit: f60793d6c081ed4b773b569b36f5333ddde8c73d
+ pkgs/by-name/za/zaz/package.nix | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/za/zaz/package.nix b/pkgs/by-name/za/zaz/package.nix
+index c8eb19af1c55..1dda97080ae3 100644
+--- a/pkgs/by-name/za/zaz/package.nix
++++ b/pkgs/by-name/za/zaz/package.nix
+@@ -23,19 +23,39 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "1r3bmwny05zzmdalxm5ah2rray0nnsg1w00r30p47q6x2lpwj8ml";
+   };
+ 
++  postPatch = ''
++    # clang: addition of default argument on redeclaration makes this constructor a default constructor
++    substituteInPlace src/mixer.cpp \
++      --replace-fail "Mixer::Mixer(MixerMode mmode = Realtime)" "Mixer::Mixer(MixerMode mmode)"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/{common.h,ballpath.h,scene.cpp,lineeditor.cpp,textureloader.cpp} \
++      --replace-fail "<GL/gl.h>" "<OpenGL/gl.h>"
++  '';
++
+   nativeBuildInputs = [
+     pkg-config
+   ];
+   buildInputs = [
+     (lib.getDev SDL)
+     SDL_image
+-    libgbm
+     libGL
+     libtheora
+     libvorbis.dev
+     libogg
+     ftgl
+     freetype
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libgbm
++  ];
++
++  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export NIX_LDFLAGS+=" -L$SDKROOT/System/Library/Frameworks/OpenGL.framework/Versions/Current/Libraries"
++  '';
++
++  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "ac_cv_header_GL_gl_h=yes"
+   ];
+ 
+   # Fix SDL include problems
+@@ -49,10 +69,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "ZAZ_LIBS+=-ltheoraenc"
+     "ZAZ_LIBS+=-ltheoradec"
+     "ZAZ_LIBS+=-lvorbisfile"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    "ZAZ_LIBS+=-lSDLmain"
++    "ZAZ_LIBS+=-Wl,-framework,Cocoa"
+   ];
+ 
+   meta = {
+-    broken = stdenv.hostPlatform.isDarwin;
+     description = "Puzzle game about arranging balls in triplets, like Luxor, Zuma, or Puzzle Bobble";
+     homepage = "https://zaz.sourceforge.net/";
+     license = lib.licenses.gpl3;
