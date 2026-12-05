@@ -1,43 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "skilletfun" <skilletfun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chroncal: 0.17.5 -> 0.17.6
-Date: Sat, 05 Dec 2026 09:17:37 +0000
-Message-ID: <597859.patch.b6c7ec642af7@nixpkgs.nixlore.dev>
-In-Reply-To: <597859@nixpkgs.nixlore.dev>
-References: <597859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] opdshelf: add package and module
+Date: Sat, 05 Dec 2026 09:18:04 +0000
+Message-ID: <597860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597859/commits/b6c7ec642af786327ad6eb2eb80e20b6f39fab03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597860
+X-GitHub-Login: skilletfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chroncal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add [opdshelf](https://github.com/DanielPereod/opdshelf), a self-hosted OPDS server for an eBook library.
 
-diff --git a/pkgs/by-name/ch/chroncal/package.nix b/pkgs/by-name/ch/chroncal/package.nix
-index 2a587ec21130..0cf150cd4996 100644
---- a/pkgs/by-name/ch/chroncal/package.nix
-+++ b/pkgs/by-name/ch/chroncal/package.nix
-@@ -9,17 +9,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "chroncal";
--  version = "0.17.5";
-+  version = "0.17.6";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "DouglasdeMoura";
-     repo = "chroncal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lPTM11K+8VxTn4a6IzV7Ae3OFq1BMrfEwnPncSgE5CE=";
-+    hash = "sha256-tgf1YJCSU85j0C1wffhXGj9tdahHphUo/IOM9uJ0JBs=";
-   };
- 
--  vendorHash = "sha256-7QW8BQ+5Vj6eGECLxbaiZ2CEgHYIbi55g+Rzmf/txcw=";
-+  vendorHash = "sha256-beevomokheCfqU4uyErIrHbzZfZbVSEsxe4XTJFA7IQ=";
- 
-   nativeBuildInputs = [
-     writableTmpDirAsHomeHook # multiple tests need a writable $HOME for the database
+This adds the package, a NixOS module (`services.opdshelf`), and a NixOS test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597860
+base-commit: ad643903f20bfd3540bff9d5ee840fff7c275ba3
