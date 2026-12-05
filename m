@@ -1,42 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 1.1.0 -> 1.3.0
-Date: Sat, 05 Dec 2026 07:31:17 +0000
-Message-ID: <597832.patch.f44ad76157ff@nixpkgs.nixlore.dev>
-In-Reply-To: <597832@nixpkgs.nixlore.dev>
-References: <597832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graff: 0.302.74.81 -> 0.302.74.92
+Date: Sat, 05 Dec 2026 07:31:43 +0000
+Message-ID: <597787.c7434199728@nixpkgs.nixlore.dev>
+In-Reply-To: <597787@nixpkgs.nixlore.dev>
+References: <597787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597832/commits/f44ad76157ff73d49b820fd46b026a7ddde21e3c
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597787#issuecomment-7434199728
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/1.3.0
-Diff: https://github.com/astral-sh/ty/compare/1.1.0...1.3.0
----
- pkgs/by-name/ty/ty/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 2b7d4e6a2493..643618c9036f 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -20,7 +20,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "1.1.0";
-+  version = "1.3.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-gbk9L2bvBK9/XxK3FObkxdYEMnkgEiHpekMAP/m+nkA=";
-+    hash = "sha256-hCUt4DM81wUYFnNItYPqRJ2S94hp2W1tLl+fY/e8Rnc=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
+@NixOS/nixpkgs-merge-bot merge
