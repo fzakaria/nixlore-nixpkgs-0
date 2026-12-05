@@ -1,55 +1,53 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnftnl: enable strictDeps, structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 16:38:14 +0000
-Message-ID: <598012.patch.ef3e2f1c0a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <598012@nixpkgs.nixlore.dev>
-References: <598012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptsetup: enable strictDeps, structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 16:57:24 +0000
+Message-ID: <598022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598012/commits/ef3e2f1c0a1ce97575b58cd89ca3d1b4694224a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598022
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libnftnl/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+No change in CA hashes of the outputs (when cherry-picked onto master, and with separateDebugInfo disabled since that breaks CA).
 
-diff --git a/pkgs/by-name/li/libnftnl/package.nix b/pkgs/by-name/li/libnftnl/package.nix
-index d662e4f574da..3e46ed933f11 100644
---- a/pkgs/by-name/li/libnftnl/package.nix
-+++ b/pkgs/by-name/li/libnftnl/package.nix
-@@ -5,6 +5,7 @@
-   pkg-config,
-   libmnl,
-   gitUpdater,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -16,6 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-yXq8NAn4+jlrRGKyu38UejpHpN3JfPoLLxiJDJz96LA=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   configureFlags = lib.optional (
-     stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
-   ) "LDFLAGS=-Wl,--undefined-version";
-@@ -30,11 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
-     rev-prefix = "libnftnl-";
-   };
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = {
-     description = "Userspace library providing a low-level netlink API to the in-kernel nf_tables subsystem";
-     homepage = "https://netfilter.org/projects/libnftnl/";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ fpletz ];
-+    pkgConfigModules = [ "libnftnl" ];
-   };
- })
+#178468
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598022
+base-commit: 9527c546b64ae000adb68f097abb26c66ed8b4e0
