@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shattered-pixel-dungeon: 4.0.2 -> 4.0.3, fix darwin sandbox build
-Date: Sat, 05 Dec 2026 13:32:35 +0000
-Message-ID: <594760.merged.1796477555@nixpkgs.nixlore.dev>
-In-Reply-To: <594760@nixpkgs.nixlore.dev>
-References: <594760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.24.81 -> 3.24.87
+Date: Sat, 05 Dec 2026 16:29:15 +0000
+Message-ID: <594753.merged.1796488155@nixpkgs.nixlore.dev>
+In-Reply-To: <594753@nixpkgs.nixlore.dev>
+References: <594753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594760
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594753
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3743f1f042a18a93d9c5611e38f93a4b4256817.
+Merged into master as 6bf549426893a18322d90756ec9ad31c7c82ebab.
