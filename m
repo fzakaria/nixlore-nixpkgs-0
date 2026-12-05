@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cobang: 2.11.1 -> 2.13.0
-Date: Sat, 05 Dec 2026 15:53:45 +0000
-Message-ID: <597987.patch.170ebd5d25f9@nixpkgs.nixlore.dev>
-In-Reply-To: <597987@nixpkgs.nixlore.dev>
-References: <597987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] python3Packages.pdm-backend: run tests in passthru.tests
+Date: Sat, 05 Dec 2026 15:59:34 +0000
+Message-ID: <597989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597987/commits/170ebd5d25f9c48927a675850f2eff354cedbf69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597989
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cobang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+pdm-backend's test suite needs gitMinimal and mercurial. As a build backend, pdm-backend is in the build closure of many packages, so any update of git or mercurial rebuilt all of them.
 
-diff --git a/pkgs/by-name/co/cobang/package.nix b/pkgs/by-name/co/cobang/package.nix
-index aae5135fe72e..6bfe6fae0eeb 100644
---- a/pkgs/by-name/co/cobang/package.nix
-+++ b/pkgs/by-name/co/cobang/package.nix
-@@ -18,14 +18,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "cobang";
--  version = "2.11.1";
-+  version = "2.13.0";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "hongquan";
-     repo = "CoBang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NfcXuDFgWhafOII+gCmgVL41ItwcIeF8LKG9U8VBSM4=";
-+    hash = "sha256-bjBuwCj7ws+VRBTGD7tE4Z8z82v/KwMtvewC8mfuG9s=";
-   };
- 
-   nativeBuildInputs = [
+On current staging for x86_64-linux, a mercurial update rebuilds ~9k attributes, ~8k of which only through pdm-backend's nativeCheckInputs (see issue https://github.com/NixOS/nixpkgs/issues/597980).
+
+This now avoids that by disabling the tests by default and running them in passthru.tests.withChecks instead, as hatch-vcs and poetry-core do.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597989
+base-commit: cd808d879224026945743fff6bad7f4d9432c32e
