@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] tecnoballz: store high scores in the config directory
-Date: Sat, 05 Dec 2026 10:47:40 +0000
-Message-ID: <597884.patch.0986a8aa8ebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tecnoballz: add desktop entry and darwin app bundle
+Date: Sat, 05 Dec 2026 10:47:41 +0000
+Message-ID: <597884.patch.79b6fbcca4ab@nixpkgs.nixlore.dev>
 In-Reply-To: <597884@nixpkgs.nixlore.dev>
 References: <597884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597884/commits/0986a8aa8ebe23b5e8cd41d0cc37da7ab19601c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597884/commits/79b6fbcca4ab2db5a9ddd1cf7bf44c60204cc299
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,92 +14,98 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/te/tecnoballz/package.nix        |  2 +
- .../te/tecnoballz/scores-in-config-dir.patch  | 65 +++++++++++++++++++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/te/tecnoballz/scores-in-config-dir.patch
+ pkgs/by-name/te/tecnoballz/package.nix | 54 +++++++++++++++++++++++++-
+ 1 file changed, 53 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/te/tecnoballz/package.nix b/pkgs/by-name/te/tecnoballz/package.nix
-index c5cd35fdec1b..c9bdd9f51784 100644
+index c9bdd9f51784..dc2b4d1dc3cc 100644
 --- a/pkgs/by-name/te/tecnoballz/package.nix
 +++ b/pkgs/by-name/te/tecnoballz/package.nix
-@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
-     tinyxml
+@@ -2,8 +2,12 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchurl,
+   autoconf,
+   automake,
++  copyDesktopItems,
++  desktopToDarwinBundle,
++  makeDesktopItem,
+   pkg-config,
+   SDL,
+   SDL_mixer,
+@@ -13,6 +17,13 @@
+   unstableGitUpdater,
+ }:
+ 
++let
++  # upstream has no icon; Debian's is GPL-3+ like the game
++  icon = fetchurl {
++    url = "https://salsa.debian.org/games-team/tecnoballz/-/raw/5dc24424bacf06f69daf428963cd59f0d87d8145/debian/tecnoballz.xpm";
++    hash = "sha256-2i5mDXxZNWx8Gh58g6oh6lLHlqt4fzMHr9Y4/YqcAuM=";
++  };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tecnoballz";
+   version = "0.93.1-unstable-2016-05-14";
+@@ -27,7 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     autoconf
+     automake
++    copyDesktopItems
+     pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    desktopToDarwinBundle
    ];
  
-+  patches = [ ./scores-in-config-dir.patch ];
+   buildInputs = [
+@@ -60,10 +75,47 @@ stdenv.mkDerivation (finalAttrs: {
+     "scoredir=$(TMPDIR)"
+   ];
+ 
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++  postInstall = ''
++    install -Dm644 ${icon} $out/share/icons/hicolor/32x32/apps/tecnoballz.xpm
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mv $out/bin/tecnoballz-bin $out/bin/tecnoballz
 +
-   # The data directory src/TecnoballZ clashes with the tecnoballz binary on
-   # case-insensitive file systems, so build it under another name
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-diff --git a/pkgs/by-name/te/tecnoballz/scores-in-config-dir.patch b/pkgs/by-name/te/tecnoballz/scores-in-config-dir.patch
-new file mode 100644
-index 000000000000..c63b136d842f
---- /dev/null
-+++ b/pkgs/by-name/te/tecnoballz/scores-in-config-dir.patch
-@@ -0,0 +1,65 @@
-+Keep the high scores next to the config file, in ~/.config/tlk-games,
-+instead of the compiled-in /var/games path, which needs a setgid games group.
++    # desktopToDarwinBundle skips scaling once it finds the 32x32 icon, so
++    # give it every size; point filtering keeps the pixel art sharp
++    for size in 16 32 128 256 512; do
++      for scale in 1 2; do
++        [[ $size$scale == 321 ]] && continue
++        dir=''${size}x''${size}
++        [[ $scale == 2 ]] && dir+=@2
++        px=$((size * scale))
++        mkdir -p $out/share/icons/hicolor/$dir/apps
++        magick ${icon} -filter point -resize ''${px}x''${px} \
++          $out/share/icons/hicolor/$dir/apps/tecnoballz.png
++      done
++    done
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "tecnoballz";
++      exec = "tecnoballz";
++      icon = "tecnoballz";
++      desktopName = "TecnoballZ";
++      comment = "Play an Arkanoid-like game";
++      categories = [
++        "Game"
++        "ArcadeGame"
++      ];
++      keywords = [
++        "arkanoid"
++        "arcade"
++        "futuristic"
++        "amiga"
++      ];
++    })
++  ];
 +
-+diff --git a/include/configfile.h b/include/configfile.h
-+index 8c60b25..c29077c 100644
-+--- a/include/configfile.h
-++++ b/include/configfile.h
-+@@ -73,6 +73,7 @@ private:
-+   static char stringname[7];
-+   std::string conf_filename; 
-+   std::string conf_dirname; 
-++  std::string scores_filename;
-+   //char config_dir[512];
-+   //char configname[512];
-+   char thePlayer1[7];
-+@@ -94,6 +95,7 @@ public:
-+   const char *get_player_name (Uint32 playernum);
-+   void set_player_name (Uint32 playernum, const char *name);
-+   const char * get_language ();
-++  const char * get_scores_filename ();
-+ 
-+ private:
-+   bool check_and_create_dir ();
-+diff --git a/src/configfile.cc b/src/configfile.cc
-+index ad130a6..5e54a3a 100644
-+--- a/src/configfile.cc
-++++ b/src/configfile.cc
-+@@ -178,6 +178,17 @@ configfile::get_fullpathname ()
-+       conf_dirname += "/.config/" + CONF_DIR_NAME;
-+     }
-+   conf_filename += conf_dirname + "/" + CONF_FILENAME;
-++  scores_filename = conf_dirname + "/tecnoballz.hi";
-++}
-++
-++/**
-++ * Return the full path of the high scores file, next to the config file
-++ */
-++const char *
-++configfile::get_scores_filename ()
-++{
-++  get_fullpathname ();
-++  return scores_filename.c_str ();
-+ }
-+ 
-+ /**
-+diff --git a/src/handler_resources.cc b/src/handler_resources.cc
-+index ff87b9b..a34d03f 100644
-+--- a/src/handler_resources.cc
-++++ b/src/handler_resources.cc
-+@@ -803,6 +803,7 @@ char *
-+ handler_resources::load_high_score_file ()
-+ {
-+   char* filedata = NULL;
-++  const char *fnamescore = config_file->get_scores_filename ();
-+   try
-+     {
-+       filedata = load_file (fnamescore, &last_filesize_loaded);
-+@@ -826,6 +827,7 @@ handler_resources::save_high_score_file (char *buffer, Uint32 size)
-+ {
-+   size_t left;
-+   ssize_t bytes_written;
-++  const char *fnamescore = config_file->get_scores_filename ();
-+   /* set umask so that files are group-writable */
-+   umask (0002);
-+   Sint32 fhand = open (fnamescore, O_WRONLY | O_CREAT, 00666);
+   passthru.updateScript = unstableGitUpdater { };
+ 
+   meta = {
