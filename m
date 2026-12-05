@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-hack: 0.6.46 -> 0.6.47
-Date: Sat, 05 Dec 2026 17:22:05 +0000
-Message-ID: <598034.patch.bc24ac7cb225@nixpkgs.nixlore.dev>
-In-Reply-To: <598034@nixpkgs.nixlore.dev>
-References: <598034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkbashisms: 2.25.10 -> 2.26.18
+Date: Sat, 05 Dec 2026 17:22:33 +0000
+Message-ID: <597963.c7442098657@nixpkgs.nixlore.dev>
+In-Reply-To: <597963@nixpkgs.nixlore.dev>
+References: <597963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598034/commits/bc24ac7cb225f50616d7c950fa9abef1287b16ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597963#issuecomment-7442098657
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-hack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@KAction wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-hack/package.nix b/pkgs/by-name/ca/cargo-hack/package.nix
-index c152d54a3f5a..20148aeba410 100644
---- a/pkgs/by-name/ca/cargo-hack/package.nix
-+++ b/pkgs/by-name/ca/cargo-hack/package.nix
-@@ -7,14 +7,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-hack";
--  version = "0.6.46";
-+  version = "0.6.47";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-Y4fXldVLvzSIz7AbMaqYWF0NgbAwsUIOCjqxJKn/5fY=";
-+    hash = "sha256-iKFGQ7A1JJMQojdRslzjHNKl2v2QVw3RnWoWsYYckJo=";
-   };
- 
--  cargoHash = "sha256-RixDrDyMzCk+dlfzApeXMnpCYuvrcEktc5Yfi3YZt2A=";
-+  cargoHash = "sha256-TCyHpRIvi8CUPra+l6YRJb4vrrm6y92zaUssPj+wwpw=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: KAction is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: KAction is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
