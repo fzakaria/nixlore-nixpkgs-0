@@ -1,30 +1,51 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popcorn-cli: 1.3.32 -> 1.3.34
-Date: Sat, 05 Dec 2026 14:46:06 +0000
-Message-ID: <597897.c7439848187@nixpkgs.nixlore.dev>
-In-Reply-To: <597897@nixpkgs.nixlore.dev>
-References: <597897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] judy: enable strictDeps, enable structuredAttrs
+Date: Sat, 05 Dec 2026 15:43:53 +0000
+Message-ID: <597981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597897#issuecomment-7439848187
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597981
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+No change in CA hashes of the outputs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+## Things done
 
-Command: `nixpkgs-review pr 597897`
-Commit: [`bd80f06a9bb8070cc8fc344f17e1bc92ecf0b10f`](https://github.com/NixOS/nixpkgs/commit/bd80f06a9bb8070cc8fc344f17e1bc92ecf0b10f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd80f06a9bb8070cc8fc344f17e1bc92ecf0b10f..pull/597897/head))
-Merge: [`9d9b15510f1db9f4eb3bf70bb18b56af2ac090aa`](https://github.com/NixOS/nixpkgs/commit/9d9b15510f1db9f4eb3bf70bb18b56af2ac090aa)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47531248084/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- popcorn-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/597981
+base-commit: 108f2ae3aa140265983281a37fb3eb2495faba49
