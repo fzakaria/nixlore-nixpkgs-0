@@ -1,17 +1,23 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Sat, 05 Dec 2026 09:23:15 +0000
-Message-ID: <597441.r6202009329@nixpkgs.nixlore.dev>
-In-Reply-To: <597441@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talloc: enable strictDeps and structuredAttrs
+Date: Sat, 05 Dec 2026 09:30:54 +0000
+Message-ID: <597405.rc4810275574@nixpkgs.nixlore.dev>
+In-Reply-To: <597405.patch.8e4cbb5dc14f@nixpkgs.nixlore.dev>
+References: <597405@nixpkgs.nixlore.dev> <597405.patch.8e4cbb5dc14f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#pullrequestreview-6202009329
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597405#discussion_r4810275574
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ta/talloc/package.nix b/pkgs/by-name/ta/talloc/package.nix
+> @@ -37,7 +40,6 @@ stdenv.mkDerivation rec {
+>    buildInputs = [
+>      python3
+>      readline
+> -    libxslt
+>      libxcrypt
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+you can also remove this line
