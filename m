@@ -1,45 +1,57 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rtmpdump: enable structuredAttrs
-Date: Sat, 05 Dec 2026 13:50:58 +0000
-Message-ID: <597936.patch.87aab832831a@nixpkgs.nixlore.dev>
-In-Reply-To: <597936@nixpkgs.nixlore.dev>
-References: <597936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edn-c: init at 0-unstable-2026-12-04
+Date: Sat, 05 Dec 2026 13:53:56 +0000
+Message-ID: <597937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597936/commits/87aab832831abdc58cb0186dd19164a6e08ded61
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtmpdump/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Finally, with a some of the recent issues opened for portability, edn.c is in a decent state.
 
-diff --git a/pkgs/by-name/rt/rtmpdump/package.nix b/pkgs/by-name/rt/rtmpdump/package.nix
-index a5610d990b43..543c4f9749ab 100644
---- a/pkgs/by-name/rt/rtmpdump/package.nix
-+++ b/pkgs/by-name/rt/rtmpdump/package.nix
-@@ -37,12 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-   '';
- 
--  preBuild = ''
--    makeFlagsArray+=(CC="$CC")
--  '';
--
-   makeFlags = [
-     "prefix=$(out)"
-+    "CC:=$(CC)"
-     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-   ]
-   ++ lib.optional gnutlsSupport "CRYPTO=GNUTLS"
-@@ -84,6 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
-     versionCheck = true;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Toolkit for RTMP streams";
-     homepage = "https://rtmpdump.mplayerhq.hu/";
+LLM usage: double-checking my config onset & found these improvements: `pkgConfigModules` & `testers.testMetaPkgConfig` which I did not know of.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597937
+base-commit: 3dc6149d4fec7ee92db524230f760eb5a91889ce
