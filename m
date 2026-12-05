@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.switchbot-api: 2.14.0 -> 3.0.0
-Date: Sat, 05 Dec 2026 14:34:55 +0000
-Message-ID: <597882.merged.1796481295@nixpkgs.nixlore.dev>
-In-Reply-To: <597882@nixpkgs.nixlore.dev>
-References: <597882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.11] rage: 0.12.1 -> 0.13.0
+Date: Sat, 05 Dec 2026 14:35:16 +0000
+Message-ID: <597950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597882
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f24f82dc2c712fa4660f0e1a8c0c9cc29f649bde.
+Bot-based backport to `release-26.11`, triggered by a label in #596232.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597950
+base-commit: 7b666b8b09fa02593be12ea963f69629bdc307a4
