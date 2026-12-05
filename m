@@ -1,87 +1,163 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libffiReal: 3.8.1 -> 3.8.3
-Date: Sat, 05 Dec 2026 10:01:03 +0000
-Message-ID: <597871.patch.b5ddac466c94@nixpkgs.nixlore.dev>
-In-Reply-To: <597871@nixpkgs.nixlore.dev>
-References: <597871@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] fixup! python3Packages.sphinx-gallery: 0.21.0 -> 0.22.1
+Date: Sat, 05 Dec 2026 10:01:04 +0000
+Message-ID: <597870.patch.7c8cc6cc6528@nixpkgs.nixlore.dev>
+In-Reply-To: <597870@nixpkgs.nixlore.dev>
+References: <597870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597871/commits/b5ddac466c9465f2a10da8080b0dfbe8f14ea02f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597870/commits/7c8cc6cc6528ede5ebd70faa9be10ae54ba01ea3
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog v3.8.2: https://github.com/libffi/libffi/releases/tag/v3.8.2
-changelog v3.8.3: https://github.com/libffi/libffi/releases/tag/v3.8.3
-diff: https://github.com/libffi/libffi/compare/v3.8.1...v3.8.3
-
-(cherry picked from commit 6e4b6c27aa2cd41b4097d803b91911ee3eb20312)
 ---
- ...-ignore-return-buffer-for-void-calls.patch | 26 -------------------
- pkgs/by-name/li/libffiReal/package.nix        |  7 ++---
- 2 files changed, 2 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/by-name/li/libffiReal/loongarch-ignore-return-buffer-for-void-calls.patch
+ .../python-modules/sphinx-gallery/default.nix | 79 ++++++++++---------
+ 1 file changed, 42 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/by-name/li/libffiReal/loongarch-ignore-return-buffer-for-void-calls.patch b/pkgs/by-name/li/libffiReal/loongarch-ignore-return-buffer-for-void-calls.patch
-deleted file mode 100644
-index 8e5c35ee4472..000000000000
---- a/pkgs/by-name/li/libffiReal/loongarch-ignore-return-buffer-for-void-calls.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--From f9652a3535d0c83159175b472405c5c9ea6fb969 Mon Sep 17 00:00:00 2001
--From: Pluto Yang <yangyj.ee@gmail.com>
--Date: Thu, 19 Nov 2026 21:32:42 +0800
--Subject: [PATCH] loongarch: ignore return buffer for void calls
--
--ffi_type_void has size 1, so a non-NULL rvalue made ffi_call() copy one
--byte of the return register into the caller's buffer.  Skip unmarshalling
--for VOID, as the RISC-V port already does; without this,
--testsuite/libffi.call/return_void.c fails on loongarch64.
-----
-- src/loongarch/ffi.c | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/loongarch/ffi.c b/src/loongarch/ffi.c
--index ab0d929f8..d0072765e 100644
----- a/src/loongarch/ffi.c
--+++ b/src/loongarch/ffi.c
--@@ -507,7 +507,7 @@ ffi_call_int (ffi_cif *cif, void (*fn) (void), void *rvalue, void **avalue,
--   ffi_call_asm ((void *) alloc_base, cb.aregs, fn, closure);
-- 
--   cb.used_float = cb.used_integer = 0;
---  if (!return_by_ref && rvalue)
--+  if (!return_by_ref && rvalue && cif->rtype->type != FFI_TYPE_VOID)
--     unmarshal (&cb, cif->rtype, 0, rvalue);
-- }
-- 
-diff --git a/pkgs/by-name/li/libffiReal/package.nix b/pkgs/by-name/li/libffiReal/package.nix
-index 1c754766c82a..36ec51a2a973 100644
---- a/pkgs/by-name/li/libffiReal/package.nix
-+++ b/pkgs/by-name/li/libffiReal/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/python-modules/sphinx-gallery/default.nix b/pkgs/development/python-modules/sphinx-gallery/default.nix
+index 2de514270940..5084ca1042d7 100644
+--- a/pkgs/development/python-modules/sphinx-gallery/default.nix
++++ b/pkgs/development/python-modules/sphinx-gallery/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  pkgs,
+   buildPythonPackage,
+   fetchFromGitHub,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libffi";
--  version = "3.8.1";
-+  version = "3.8.3";
+@@ -21,7 +20,6 @@
+   jupyterlite-sphinx,
+   lxml,
+   matplotlib,
+-  mypy,
+   numpy,
+   packaging,
+   plotly,
+@@ -35,16 +33,14 @@
+   statsmodels,
+   threadpoolctl,
+   ty,
+-  types-docutils,
+-  types-pillow,
+   memory-profiler,
  
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-geh5wJTMXsMYbEhRDGOFrGs+hmGS6Lxxo1JFcDdX7kA=";
-+    hash = "sha256-7E7O1JYZFlxaGKZrAKClASUOdOsbDntlR8i+q/lamOI=";
+   # tests
+   ffmpeg,
++  graphviz-nox,
+   optipng,
+   pypandoc,
+   jupyterlite-app,
+-  python,
+   writableTmpDirAsHomeHook,
+   pytestCheckHook,
+ }:
+@@ -97,9 +93,6 @@ buildPythonPackage (finalAttrs: {
+       statsmodels
+       threadpoolctl
+       ty
+-      types-docutils
+-      types-pillow
+-      #types-pygments
+     ];
+     jupyterlite = [
+       jupyterlite-sphinx
+@@ -120,56 +113,68 @@ buildPythonPackage (finalAttrs: {
    };
  
-   # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -30,9 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # Threading tests need to be linked against pthread
-     # See: https://github.com/libffi/libffi/pull/944
-     ./freebsd-tsan-pthread.patch
--    # loongarch: ignore return buffer for void calls
--    # See: https://github.com/libffi/libffi/pull/1083
--    ./loongarch-ignore-return-buffer-for-void-calls.patch
-   ];
+   postPatch = ''
++    # optipng converts low-color thumbnails (like broken_example.png) to palette mode ("P")
+     substituteInPlace sphinx_gallery/tests/test_full.py --replace-fail \
+       'thumbnail = np.asarray(Image.open(thumb_fname))' \
+-      'thumbnail = np.asarray(Image.open(thumb_fname).convert("RGB"))'
++      'thumbnail = np.asarray(Image.open(thumb_fname).convert("RGBA"))'
+   '';
  
-   strictDeps = true;
+   nativeCheckInputs = [
+     ffmpeg
+-    pkgs.graphviz
++    graphviz-nox
+     optipng
+     pypandoc
+     pytestCheckHook
+     writableTmpDirAsHomeHook
+   ]
+-  ++ finalAttrs.passthru.optional-dependencies.dev
+-  ++ finalAttrs.passthru.optional-dependencies.show-api-usage;
++  ++ finalAttrs.passthru.optional-dependencies.dev;
+ 
+   preCheck = ''
++    # Otherwise write_computation_times defaults to false and test_timings/test_rebuild fail
+     unset SOURCE_DATE_EPOCH
+     export JUPYTERLITE_APP_ARCHIVE="${jupyterlite-app}/share/jupyter/lite/jupyterlite-app-${jupyterlite-app.version}.tgz"
+ 
+-    # Generate offline Intersphinx objects.inv from installed packages
+-    mkdir -p "$TMPDIR/inv"
+-    cat > "$TMPDIR/inv/conf.py" << 'EOF'
+-    extensions = ["sphinx.ext.autodoc", "sphinx.ext.autosummary"]
+-    autosummary_generate = True
+-    autosummary_imported_members = True
+-    autodoc_default_options = {"members": True, "undoc-members": True}
++    # Provide a minimal offline Intersphinx inventory for tinybuild tests
++    python - << 'EOF'
++    import os, zlib
++    from pathlib import Path
++    entries = """
++    list py:class 1 library/stdtypes.html#$ -
++    warnings.warn py:function 1 library/warnings.html#$ -
++    itertools.compress py:function 1 library/itertools.html#$ -
++    pathlib.Path py:class 1 library/pathlib.html#$ -
++    pathlib.PurePosixPath py:class 1 library/pathlib.html#$ -
++    os.PathLike py:class 1 library/os.html#$ -
++    ast.Module py:class 1 library/ast.html#$ -
++    sorted py:function 1 library/functions.html#$ -
++    generator std:term 1 glossary.html#term-generator -
++    numpy py:module 1 reference/index.html#module-$ -
++    numpy.arange py:function 1 reference/generated/numpy.arange.html#$ -
++    numpy.ndarray py:class 1 reference/generated/numpy.ndarray.html#$ -
++    numpy.sin py:data 1 reference/generated/numpy.sin.html#$ -
++    numpy.linspace py:function 1 reference/generated/numpy.linspace.html#$ -
++    numpy.random.RandomState py:class 1 reference/random/legacy.html#$ -
++    matplotlib.colors py:module 1 api/colors_api.html#module-$ -
++    matplotlib.colors.is_color_like py:function 1 api/_as_gen/matplotlib.colors.is_color_like.html#$ -
++    matplotlib.pyplot py:module 1 api/pyplot_summary.html#module-$ -
++    matplotlib.pyplot.plot py:function 1 api/_as_gen/matplotlib.pyplot.plot.html#$ -
++    matplotlib.pyplot.figure py:function 1 api/_as_gen/matplotlib.pyplot.figure.html#$ -
++    matplotlib.figure.Figure py:class 1 api/_as_gen/matplotlib.figure.Figure.html#$ -
++    matplotlib.figure.Figure.tight_layout py:method 1 api/_as_gen/matplotlib.figure.Figure.tight_layout.html#$ -
++    matplotlib.figure.Figure.savefig py:method 1 api/_as_gen/matplotlib.figure.Figure.savefig.html#$ -
++    matplotlib.axes.Axes.plot py:method 1 api/_as_gen/matplotlib.axes.Axes.plot.html#$ -
++    matplotlib.RcParams py:class 1 api/matplotlib_configuration_api.html#$ -
++    mpl_toolkits.mplot3d.axes3d.Axes3D.plot py:method 1 api/_as_gen/mpl_toolkits.mplot3d.axes3d.Axes3D.plot.html#$ -
++    joblib.Parallel py:class 1 generated/joblib.Parallel.html#$ -
++    """.strip()
++    header = b"# Sphinx inventory version 2\n# Project: x\n# Version: 1\n# The remainder of this file is compressed using zlib.\n"
++    Path(os.environ["TMPDIR"], "objects.inv").write_bytes(header + zlib.compress(entries.encode()))
+     EOF
+-    python - << 'EOF' > "$TMPDIR/inv/index.rst"
+-    import importlib, pkgutil
+-    print(".. autosummary::\n   :toctree: gen\n")
+-    for top in ("numpy", "matplotlib", "joblib", "warnings", "itertools", "builtins"):
+-        mod = importlib.import_module(top)
+-        print(f"   {top}")
+-        for _, name, _ in pkgutil.walk_packages(getattr(mod, "__path__", []), f"{top}.", onerror=lambda _: None):
+-            if "._" not in name and ".tests" not in name:
+-                print(f"   {name}")
+-    EOF
+-    sphinx-build -Q -b html "$TMPDIR/inv" "$TMPDIR/inv/_build" || true
+ 
+     substituteInPlace sphinx_gallery/tests/tinybuild/doc/conf.py \
+-      --replace-fail ", None)" ", \"$TMPDIR/inv/_build/objects.inv\")"
++      --replace-fail ", None)" ", \"$TMPDIR/objects.inv\")"
+   '';
+ 
+-  # TODO:
+-  disabledTests = [
+-    # urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+-    "test_embed_code_links_get_data"
+-  ];
+-
+   pythonImportsCheck = [
+     "sphinx_gallery"
+   ];
