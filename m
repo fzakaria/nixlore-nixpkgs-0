@@ -1,45 +1,24 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] fixup! jupyterlite-app: init at 0.8.8
+Subject: [PATCH 0/1] [Backport staging-26.11] libffiReal: 3.8.1 -> 3.8.3
 Date: Sat, 05 Dec 2026 10:01:02 +0000
-Message-ID: <597870.patch.38a7d60fc292@nixpkgs.nixlore.dev>
-In-Reply-To: <597870@nixpkgs.nixlore.dev>
-References: <597870@nixpkgs.nixlore.dev>
+Message-ID: <597871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597870/commits/38a7d60fc29274963df42e80cdb33fd20306af7d
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597871
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/jupyterlite-app/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Bot-based backport to `staging-26.11`, triggered by a label in #597792.
 
-diff --git a/pkgs/by-name/ju/jupyterlite-app/package.nix b/pkgs/by-name/ju/jupyterlite-app/package.nix
-index 3946a57bd8a1..6f0a0a859bd9 100644
---- a/pkgs/by-name/ju/jupyterlite-app/package.nix
-+++ b/pkgs/by-name/ju/jupyterlite-app/package.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   stdenv,
-   yarn-berry_3,
-   nodejs,
-@@ -48,4 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     runHook postInstall
-   '';
-+
-+  meta = {
-+    description = "Prebuilt static assets for JupyterLite";
-+    homepage = "https://github.com/jupyterlite/jupyterlite";
-+    changelog = "https://github.com/jupyterlite/jupyterlite/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
-+    teams = with lib.teams; [
-+      ngi
-+      jupyter
-+    ];
-+    platforms = nodejs.meta.platforms;
-+  };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597871
+base-commit: df9d7807ab3770974de9012234373ee4a7c6cee9
