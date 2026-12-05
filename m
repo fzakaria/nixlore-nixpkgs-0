@@ -1,60 +1,43 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinnamon-desktop: fix loongarch64-linux build
-Date: Sat, 05 Dec 2026 17:15:02 +0000
-Message-ID: <598029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinnamon-desktop: fix loongarch64-linux build
+Date: Sat, 05 Dec 2026 17:15:03 +0000
+Message-ID: <598029.patch.4880cee9b9e4@nixpkgs.nixlore.dev>
+In-Reply-To: <598029@nixpkgs.nixlore.dev>
+References: <598029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598029/commits/4880cee9b9e4dd12702e9cde2c674d615707c48e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the build failure, see https://hydra.nix4loong.cn/build/59867/step/26/log.
-```
-...
-Run-time dependency iso-codes found: YES 4.20.1
-Run-time dependency libudev found: YES 262
-
-meson.build:55:4: ERROR: Problem encountered: bubblewrap sandbox is not supported on loongarch64
-
-A full log can be found at /build/source/build/meson-logs/meson-log.txt
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] loongarch64-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598029
-base-commit: 779d6a92ea8af45a06ba6afb2dd553cad7ee7fdd
+ pkgs/by-name/ci/cinnamon-desktop/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ci/cinnamon-desktop/package.nix b/pkgs/by-name/ci/cinnamon-desktop/package.nix
+index 401f1a185797..e7fe70ad3b12 100644
+--- a/pkgs/by-name/ci/cinnamon-desktop/package.nix
++++ b/pkgs/by-name/ci/cinnamon-desktop/package.nix
+@@ -23,6 +23,9 @@
+   libxkbfile,
+   wrapGAppsHook3,
+   glib,
++  # bubblewrap sandbox is only supported on x86_64 and aarch64
++  # https://github.com/linuxmint/cinnamon-desktop/blob/e8066dc2bfb7d115636516f3ec2ed76be4ecc088/meson.build#L53
++  enableBubblewrap ? stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -83,6 +86,10 @@ stdenv.mkDerivation (finalAttrs: {
+     sed "s|/usr/share|/run/current-system/sw/share|g" -i ./schemas/* # NOTE: unless this causes a circular dependency, we could link it to cinnamon/share/cinnamon
+   '';
+ 
++  mesonFlags = [
++    (lib.mesonEnable "bubblewrap" enableBubblewrap)
++  ];
++
+   meta = {
+     homepage = "https://github.com/linuxmint/cinnamon-desktop";
+     description = "Library and data for various Cinnamon modules";
