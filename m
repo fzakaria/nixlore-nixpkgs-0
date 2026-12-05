@@ -1,97 +1,30 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-boot: add keepBooted option (default true)
-Date: Sat, 05 Dec 2026 12:17:11 +0000
-Message-ID: <597909.patch.ffab5f2d97b5@nixpkgs.nixlore.dev>
-In-Reply-To: <597909@nixpkgs.nixlore.dev>
-References: <597909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] r2modman: fix error while downloading mods
+Date: Sat, 05 Dec 2026 12:18:27 +0000
+Message-ID: <597893.c7437842506@nixpkgs.nixlore.dev>
+In-Reply-To: <597893@nixpkgs.nixlore.dev>
+References: <597893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597909/commits/ffab5f2d97b5c99fffa19fd8455b69acd8a47a32
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597893#issuecomment-7437842506
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../systemd-boot/systemd-boot-builder.py      | 24 ++++++++++++++++++-
- .../boot/loader/systemd-boot/systemd-boot.nix | 11 +++++++++
- 2 files changed, 34 insertions(+), 1 deletion(-)
+@Hythera wants to merge this PR.
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 8b6fb5414265..ee30624a437b 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -31,6 +31,7 @@ DISTRO_NAME = "@distroName@"
- NIX = "@nix@"
- SYSTEMD = "@systemd@"
- CONFIGURATION_LIMIT = int("@configurationLimit@")
-+KEEP_BOOTED = "@keepBooted@" == "1"
- REBOOT_FOR_BITLOCKER = bool("@rebootForBitlocker@")
- CAN_TOUCH_EFI_VARIABLES = "@canTouchEfiVariables@" == "1"
- GRACEFUL = "@graceful@" == "1"
-@@ -433,6 +434,22 @@ def boot_file(
-     return (list(filter(None, [kernel, initrd, devicetree, entry])), bootctl_id)
- 
- 
-+def _find_booted_generation(
-+    configurations: list[SystemIdentifier],
-+) -> SystemIdentifier | None:
-+    booted = Path("/run/booted-system")
-+    if not booted.exists():
-+        return None
-+    booted_target = booted.resolve()
-+    for c in reversed(configurations):
-+        if (
-+            Path(f"/nix/var/nix/profiles/system-{c.generation}-link").resolve()
-+            == booted_target
-+        ):
-+            return c
-+    return None
-+
-+
- def get_generations(profile: str | None = None) -> list[SystemIdentifier]:
-     gen_list = run(
-         [
-@@ -454,7 +471,12 @@ def get_generations(profile: str | None = None) -> list[SystemIdentifier]:
-         )
-         for line in gen_lines
-     ]
--    return configurations[-configurationLimit:]
-+    limited = configurations[-configurationLimit:]
-+    if KEEP_BOOTED and profile is None and configurationLimit > 1:
-+        booted = _find_booted_generation(configurations)
-+        if booted is not None and booted not in limited:
-+            return [booted] + configurations[-(configurationLimit - 1) :]
-+    return limited
- 
- 
- def cleanup_esp() -> None:
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 31590bb1101b..8794e8656026 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -57,6 +57,7 @@ let
-         consoleMode
-         graceful
-         editor
-+        keepBooted
-         rebootForBitlocker
-         ;
- 
-@@ -244,6 +245,16 @@ in
-       '';
-     };
- 
-+    keepBooted = mkOption {
-+      default = true;
-+      type = types.bool;
-+      description = ''
-+        Whether to always keep the currently booted generation (`/run/booted-system`)
-+        in the boot menu when `configurationLimit` is greater than 1, even if newer
-+        generations would otherwise push it out of the limit.
-+      '';
-+    };
-+
-     installDeviceTree = mkOption {
-       default = with config.hardware.deviceTree; enable && name != null;
-       defaultText = "with config.hardware.deviceTree; enable && name != null";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
