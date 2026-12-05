@@ -1,53 +1,86 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uhexen2: fix build on darwin
-Date: Sat, 05 Dec 2026 08:53:29 +0000
-Message-ID: <597850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uhexen2: fix build on darwin
+Date: Sat, 05 Dec 2026 08:53:30 +0000
+Message-ID: <597850.patch.3d1d374d218f@nixpkgs.nixlore.dev>
+In-Reply-To: <597850@nixpkgs.nixlore.dev>
+References: <597850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597850/commits/3d1d374d218fe2145587af458380cb249ec29389
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build on darwin by using nixpkgs libraries and restricting linux-only deps.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597850
-base-commit: 81aaf405385a4a2b475fa9983647adf5e057f87b
+ pkgs/by-name/uh/uhexen2/package.nix | 30 +++++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/uh/uhexen2/package.nix b/pkgs/by-name/uh/uhexen2/package.nix
+index 838da99860d5..3522fb5421b6 100644
+--- a/pkgs/by-name/uh/uhexen2/package.nix
++++ b/pkgs/by-name/uh/uhexen2/package.nix
+@@ -27,12 +27,14 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [
+     SDL
+-    alsa-lib
+     libGL
+     libogg
+     libvorbis
+     libmad
+     xdelta
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
+   ];
+ 
+   strictDeps = true;
+@@ -49,6 +51,27 @@ stdenv.mkDerivation {
+     "h2patch"
+   ];
+ 
++  # The darwin build uses prebuilt libraries from oslibs/macosx; use nixpkgs' instead
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    rm -r oslibs/macosx
++
++    # error: format string is not a string literal
++    substituteInPlace engine/h2shared/sys_osx.m \
++      --replace-fail '@"Hexen II Error", msg, @"OK", nil, nil' '@"Hexen II Error", @"%@", @"OK", nil, nil, msg'
++  '';
++
++  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    makeFlags+=(
++      "SDL_CFLAGS=$(sdl-config --cflags)"
++      "SDL_LIBS=$(sdl-config --libs)"
++      CODEC_INC=
++      CODEC_LINK=
++      USE_CODEC_FLAC=no
++      USE_CODEC_OPUS=no
++      USE_CODEC_MIKMOD=no
++    )
++  '';
++
+   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
+ 
+   buildPhase = ''
+@@ -60,8 +83,8 @@ stdenv.mkDerivation {
+             "''${makeFlags[@]}"
+             "''${buildFlags[@]}"
+           )
+-          echoCmd 'build flags' ""''${flagsArray[@]}""
+-          make -C $makefile ""''${flagsArray[@]}""
++          echoCmd 'build flags' "''${flagsArray[@]}"
++          make -C $makefile "''${flagsArray[@]}"
+           unset flagsArray
+     done
+     runHook postBuild
+@@ -78,7 +101,6 @@ stdenv.mkDerivation {
+   __structuredAttrs = true;
+ 
+   meta = {
+-    broken = stdenv.hostPlatform.isDarwin;
+     description = "Cross-platform port of Hexen II game";
+     longDescription = ''
+       Hammer of Thyrion (uHexen2) is a cross-platform port of Raven Software's Hexen II source.
