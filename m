@@ -1,16 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zaz: fix build on darwin
-Date: Sat, 05 Dec 2026 07:48:14 +0000
-Message-ID: <597835.c7434407949@nixpkgs.nixlore.dev>
-In-Reply-To: <597835@nixpkgs.nixlore.dev>
-References: <597835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3cpio: 0.14.0 -> 0.14.1
+Date: Sat, 05 Dec 2026 07:53:58 +0000
+Message-ID: <597829.merged.1796457238@nixpkgs.nixlore.dev>
+In-Reply-To: <597829@nixpkgs.nixlore.dev>
+References: <597829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597835#issuecomment-7434407949
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597829
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/076dbcf7-6531-4269-8958-c2af8d55f52b
-https://github.com/user-attachments/assets/c9e6d266-a5a8-4723-8946-dbef22ca93fb
+Merged into master as 0c7a8e3f15d3fbfc0b23734bb7c3c5babf26a4cc.
