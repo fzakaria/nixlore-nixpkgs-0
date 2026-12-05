@@ -1,31 +1,15 @@
-From: "rntpts" <git@rntpts.de>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librclone: enable structuredAttrs
-Date: Sat, 05 Dec 2026 22:27:57 +0000
-Message-ID: <598123.patch.4e1acac0c7ca@nixpkgs.nixlore.dev>
-In-Reply-To: <598123@nixpkgs.nixlore.dev>
-References: <598123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zelda64recomp: fix building with llvm 22+
+Date: Sat, 05 Dec 2026 22:32:24 +0000
+Message-ID: <598104.merged.1796509944@nixpkgs.nixlore.dev>
+In-Reply-To: <598104@nixpkgs.nixlore.dev>
+References: <598104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598123/commits/4e1acac0c7ca0684908930acd59be4a0bc96122d
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598104
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librclone/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/li/librclone/package.nix b/pkgs/by-name/li/librclone/package.nix
-index 9bec78f80a8b..6197ee652877 100644
---- a/pkgs/by-name/li/librclone/package.nix
-+++ b/pkgs/by-name/li/librclone/package.nix
-@@ -28,6 +28,8 @@ buildGoModule {
-     runHook postInstall
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Rclone as a C library";
-     homepage = "https://github.com/rclone/rclone/tree/master/librclone";
+Merged into master as 9b14f91b9a318ed8324aad4ebf34b4da9166b656.
