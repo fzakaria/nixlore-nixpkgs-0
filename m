@@ -1,17 +1,15 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] aanderse: drop as maintainer/team member from various packages/teams
-Date: Sat, 05 Dec 2026 07:45:18 +0000
-Message-ID: <597674.r6201460709@nixpkgs.nixlore.dev>
-In-Reply-To: <597674@nixpkgs.nixlore.dev>
-References: <597674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rpcs3: build against llvm_22
+Date: Sat, 05 Dec 2026 08:22:39 +0000
+Message-ID: <597722.c7434839907@nixpkgs.nixlore.dev>
+In-Reply-To: <597722@nixpkgs.nixlore.dev>
+References: <597722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597674#pullrequestreview-6201460709
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597722#issuecomment-7434839907
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
