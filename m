@@ -1,50 +1,28 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icmake: enable strictDeps, structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 19:39:41 +0000
-Message-ID: <598075.patch.1048af87c8c6@nixpkgs.nixlore.dev>
-In-Reply-To: <598075@nixpkgs.nixlore.dev>
-References: <598075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygsl: 2.6.5 -> 2.6.7
+Date: Sat, 05 Dec 2026 19:40:06 +0000
+Message-ID: <598067.c7444174602@nixpkgs.nixlore.dev>
+In-Reply-To: <598067@nixpkgs.nixlore.dev>
+References: <598067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598075/commits/1048af87c8c69bc76ec3fbef8bcd7bcae6d6da8d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598067#issuecomment-7444174602
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/icmake/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ic/icmake/package.nix b/pkgs/by-name/ic/icmake/package.nix
-index 41524d71eafa..6c870a6e5172 100644
---- a/pkgs/by-name/ic/icmake/package.nix
-+++ b/pkgs/by-name/ic/icmake/package.nix
-@@ -12,12 +12,15 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "9.03.01";
- 
-   src = fetchFromGitLab {
--    hash = "sha256-XqIwIqgqVuKpee9F0kQue4tbKWh9iXUlxGJDwJNRIBc=";
--    rev = finalAttrs.version;
--    repo = "icmake";
-     owner = "fbb-git";
-+    repo = "icmake";
-+    tag = finalAttrs.version;
-+    hash = "sha256-XqIwIqgqVuKpee9F0kQue4tbKWh9iXUlxGJDwJNRIBc=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   setSourceRoot = ''
-     sourceRoot=$(echo */icmake)
-   '';
-@@ -27,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preConfigure = ''
-     patchShebangs ./
--    substituteInPlace INSTALL.im --replace "usr/" ""
-+    substituteInPlace INSTALL.im --replace-fail "usr/" ""
-   '';
- 
-   buildPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598067`
+Commit: `e21b879a752f30276304fcb382e3cf7741cb3a8e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pygsl
+- python314Packages.pygsl
