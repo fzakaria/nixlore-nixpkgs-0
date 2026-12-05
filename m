@@ -1,37 +1,38 @@
 From: "Kayque Pereira" <114672278+kaypes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mysql-workbench: 8.0.46 -> 8.0.47
-Date: Sat, 05 Dec 2026 16:23:27 +0000
-Message-ID: <598000.patch.4bc0d89ba328@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mysql-workbench: fix locale and Python startup errors
+Date: Sat, 05 Dec 2026 16:23:28 +0000
+Message-ID: <598000.patch.6e443bc70a68@nixpkgs.nixlore.dev>
 In-Reply-To: <598000@nixpkgs.nixlore.dev>
 References: <598000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598000/commits/4bc0d89ba328fa870830e657e6c9173624caf874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598000/commits/6e443bc70a68c9a19d51a7e927e83ac4f1fd47a1
 X-GitHub-Login: kaypes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://dev.mysql.com/doc/relnotes/workbench/en/news-8-0-47.html
 ---
- pkgs/by-name/my/mysql-workbench/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/my/mysql-workbench/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/my/mysql-workbench/package.nix b/pkgs/by-name/my/mysql-workbench/package.nix
-index 93a27f11efe9..82de31a97c50 100644
+index 82de31a97c50..26d56d5e4976 100644
 --- a/pkgs/by-name/my/mysql-workbench/package.nix
 +++ b/pkgs/by-name/my/mysql-workbench/package.nix
-@@ -57,11 +57,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql-workbench";
--  version = "8.0.46";
-+  version = "8.0.47";
+@@ -96,6 +96,15 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchurl {
-     url = "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-sP7GYSagPpcBhmdCynvQsxJexe54Bgu6RI7apCSb9TE=";
-+    hash = "sha256-xOlinW0pNV7vdUZ+Gv3Ei9cobLQyIl+K+Xgz60truJY=";
-   };
+     patchShebangs tools/get_wb_version.sh
  
-   patches = [
++    # Python 3.13 removed pipes. Its quote function was an alias for shlex.quote.
++    substituteInPlace plugins/wb.admin/backend/wb_server_management.py \
++      --replace-fail 'import pipes' 'import shlex' \
++      --replace-fail 'pipes.quote' 'shlex.quote'
++
++    # Numeric formatting needs a decimal point, which the built-in C locale provides.
++    substituteInPlace library/base/base/string_utilities.h \
++      --replace-fail 'engLocale = "en_US.UTF-8";' 'engLocale = "C";'
++
+     # Fix error: array subscript 1 is outside array bounds of 'bec::NodeId [1]' [-Werror=array-bounds=]
+     # At /frontend/linux/workbench/overview_panel.cpp:1318:35
+     substituteInPlace frontend/linux/workbench/overview_panel.cpp \
