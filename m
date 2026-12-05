@@ -1,47 +1,103 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.primp: 2.0.1 -> 2.0.2
-Date: Sat, 05 Dec 2026 01:30:41 +0000
-Message-ID: <597752.patch.679265b5b657@nixpkgs.nixlore.dev>
-In-Reply-To: <597752@nixpkgs.nixlore.dev>
-References: <597752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 340 -> 341
+Date: Sat, 05 Dec 2026 01:31:23 +0000
+Message-ID: <597709.c7429351645@nixpkgs.nixlore.dev>
+In-Reply-To: <597709@nixpkgs.nixlore.dev>
+References: <597709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597752/commits/679265b5b65795451e59341f773e04e23ca9836f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597709#issuecomment-7429351645
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/primp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · c9f2556bd67a0e19d608ca9164e15d971a2bf207 → 022ef37964df391581e836bbbf14f60d06d1ede5
+```sh
+npb -s x86_64-linux -s aarch64-linux --base c9f2556bd67a0e19d608ca9164e15d971a2bf207 --head f2dc43a97684d2fe92906243fa3a9a246e7ea930 --patch f2dc43a97684d2fe92906243fa3a9a246e7ea930...022ef37964df391581e836bbbf14f60d06d1ede5
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/development/python-modules/primp/default.nix b/pkgs/development/python-modules/primp/default.nix
-index bd229a389628..eb902d58109d 100644
---- a/pkgs/development/python-modules/primp/default.nix
-+++ b/pkgs/development/python-modules/primp/default.nix
-@@ -14,21 +14,21 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "primp";
--  version = "2.0.1";
-+  version = "2.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "deedy5";
-     repo = "primp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eGVmdW6Npi9tCxeMUhrL5GG3f0FgHo+9fA/+ivH2n1M=";
-+    hash = "sha256-5vzI2BrYKHq6s/cG3KqLgZgBJuiCYDPNQyf3WM/+zaw=";
-   };
- 
-   buildAndTestSubdir = "crates/primp-python";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-V3m7q1Gvv62VIyfJqeeDLUyNUA1FEqgVW4GCQW1+86o=";
-+    hash = "sha256-Rfe7diYEUy2unWj0v/tVOr9uLMzVXIejEsK3CcXhLQQ=";
-   };
- 
-   nativeBuildInputs = [
+### `x86_64-linux`
+
+✅ → ✅ · 35 packages
+- `diffoscopeMinimal`
+- `diffoscope`
+- `tests.dotnet.final-attrs.check-output`
+- `tests.dotnet.final-attrs.output-matches-const`
+- `tests.dotnet.final-attrs.override-has-no-effect`
+- `tests.dotnet.final-attrs.override-modifies-output`
+- `tests.dotnet.structured-attrs.check-output`
+- `tests.dotnet.use-dotnet-from-env.fallback`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
+- `tests.replaceVars.replaceVars.succeeds-with-exemption`
+- `tests.replaceVars.replaceVars.succeeds`
+- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
+- `tests.replaceVars.replaceVarsWith.succeeds`
+- `tests.substitute.legacySingleArg`
+- `tests.substitute.legacySingleReplace`
+- `tests.substitute.legacyString`
+- `tests.substitute.legacyVar`
+- `tests.substitute.substitutions`
+- `tests.testers.testEqualContents.emptyFileAndDir`
+- `tests.testers.testEqualContents.equalDir`
+- `tests.testers.testEqualContents.equalExe`
+- `tests.testers.testEqualContents.fileDiff`
+- `tests.testers.testEqualContents.fileMissing`
+- `tests.testers.testEqualContents.nonExistentPath`
+- `tests.testers.testEqualContents.unequalExeInDir`
+- `tests.testers.testEqualContents.unequalExe`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin`
+- `tests.writers.data.json`
+- `tests.writers.data.toml`
+- `tests.writers.data.yaml`
+
+### `aarch64-linux`
+
+✅ → ✅ · 35 packages
+- `diffoscopeMinimal`
+- `diffoscope`
+- `tests.dotnet.final-attrs.check-output`
+- `tests.dotnet.final-attrs.output-matches-const`
+- `tests.dotnet.final-attrs.override-has-no-effect`
+- `tests.dotnet.final-attrs.override-modifies-output`
+- `tests.dotnet.structured-attrs.check-output`
+- `tests.dotnet.use-dotnet-from-env.fallback`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
+- `tests.replaceVars.replaceVars.succeeds-with-exemption`
+- `tests.replaceVars.replaceVars.succeeds`
+- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
+- `tests.replaceVars.replaceVarsWith.succeeds`
+- `tests.substitute.legacySingleArg`
+- `tests.substitute.legacySingleReplace`
+- `tests.substitute.legacyString`
+- `tests.substitute.legacyVar`
+- `tests.substitute.substitutions`
+- `tests.testers.testEqualContents.emptyFileAndDir`
+- `tests.testers.testEqualContents.equalDir`
+- `tests.testers.testEqualContents.equalExe`
+- `tests.testers.testEqualContents.fileDiff`
+- `tests.testers.testEqualContents.fileMissing`
+- `tests.testers.testEqualContents.nonExistentPath`
+- `tests.testers.testEqualContents.unequalExeInDir`
+- `tests.testers.testEqualContents.unequalExe`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin`
+- `tests.writers.data.json`
+- `tests.writers.data.toml`
+- `tests.writers.data.yaml`
