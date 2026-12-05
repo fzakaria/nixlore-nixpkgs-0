@@ -1,84 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] olivetin-3k: 3000.22.0 -> 3000.24.0
-Date: Sat, 05 Dec 2026 06:21:38 +0000
-Message-ID: <597806.c7433292856@nixpkgs.nixlore.dev>
-In-Reply-To: <597806@nixpkgs.nixlore.dev>
-References: <597806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snyk: 1.1309.0 -> 1.1309.1
+Date: Sat, 05 Dec 2026 06:22:00 +0000
+Message-ID: <597798.c7433297453@nixpkgs.nixlore.dev>
+In-Reply-To: <597798@nixpkgs.nixlore.dev>
+References: <597798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597806#issuecomment-7433292856
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597798#issuecomment-7433297453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@iamanaws wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`4a3b94c`](https://github.com/Defelo/nixpkgs-review-gha/commit/4a3b94c280cebb0175f6d7e61f71aafdeeb2e95f))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 597806 --tests`
-Commit: [`64c2cd2b757ad6792e064366cd404bc9c24eb95a`](https://github.com/NixOS/nixpkgs/commit/64c2cd2b757ad6792e064366cd404bc9c24eb95a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64c2cd2b757ad6792e064366cd404bc9c24eb95a..pull/597806/head))
-Merge: [`002a49459ccba4474ea277385e13adb39a4bc659`](https://github.com/NixOS/nixpkgs/commit/002a49459ccba4474ea277385e13adb39a4bc659)
-
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/47487749259/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/6mnkr86a004lwap9zqpypa390wib2593-olivetin-3000.24.0 \
-  /nix/store/vf4ad6dln2yb7wrkd1b97jz9giy2w7qn-vm-test-run-olivetin
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/56zisqciw69ik8rfcvmx7jvv14bxk9cg-olivetin-3000.24.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/8i3mbm00rghdll07yaffzkafrv0arp0w-olivetin-3000.24.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 test built:
-
-- olivetin-3k.tests.olivetin
-:white_check_mark: 1 package built:
-
-- olivetin-3k
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- olivetin-3k
-:grey_question: 1 package not supported on this runner:
-
-- olivetin-3k.tests.olivetin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- olivetin-3k
-:grey_question: 1 package not supported on this runner:
-
-- olivetin-3k.tests.olivetin
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
