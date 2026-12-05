@@ -1,27 +1,17 @@
-From: "vavakado" <vavakado@users.noreply.github.com>
+From: "jasanfarah" <jasanfarah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 3.0.5 -> 3.0.6
-Date: Sat, 05 Dec 2026 11:47:18 +0000
-Message-ID: <597862.c7437443000@nixpkgs.nixlore.dev>
-In-Reply-To: <597862@nixpkgs.nixlore.dev>
-References: <597862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kamal-proxy: 0.10.3 -> 0.10.4
+Date: Sat, 05 Dec 2026 11:56:04 +0000
+Message-ID: <597763.r6202816765@nixpkgs.nixlore.dev>
+In-Reply-To: <597763@nixpkgs.nixlore.dev>
+References: <597763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597862#issuecomment-7437443000
-X-GitHub-Login: vavakado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597763#pullrequestreview-6202816765
+X-GitHub-Login: jasanfarah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597862`
-Commit: `1edddf454b9da229ebafc10a09d8fa1fb3a621c7`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- picard
+Reviewed-by: jasanfarah <jasanfarah@users.noreply.github.com>
