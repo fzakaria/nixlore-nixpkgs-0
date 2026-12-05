@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabiob" <fabiob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/_1password-gui: add 1Password Environments MCP server support
-Date: Sat, 05 Dec 2026 04:17:21 +0000
-Message-ID: <565408.rc4809005371@nixpkgs.nixlore.dev>
-In-Reply-To: <565408.patch.2ce07d2ae4f8@nixpkgs.nixlore.dev>
-References: <565408@nixpkgs.nixlore.dev> <565408.patch.2ce07d2ae4f8@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 05:33:11 +0000
+Message-ID: <565408.rc4809322670@nixpkgs.nixlore.dev>
+In-Reply-To: <565408.rc4809005371@nixpkgs.nixlore.dev>
+References: <565408@nixpkgs.nixlore.dev> <565408.rc4809005371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#discussion_r4809005371
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#discussion_r4809322670
+X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # to be group members. Disabling mcpServer.enable drops both the group and
 > +    # the wrapper again.
 
-suggestion: Could we trim this comment down to the constraint a reader can't get from the code? Most of it restates the PR description, and the GID >= 1000 requirement is already noted next to the ID in `ids.nix`.
-
-```suggestion
-    # 1password-mcp only accepts peers whose effective GID is the
-    # onepassword-mcp group, so mirror upstream's setgid install with a wrapper.
-```
+Done in 2ce07d2 — trimmed to the two-line version. I also rebased on master, which cleared the conflicts with #572651 (`customAllowedBrowsers`) and a new release-note entry; the module evaluates with `mcpServer.enable` both on and off.
