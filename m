@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civicrm: 6.20.1 -> 6.21.0
-Date: Sat, 05 Dec 2026 02:57:52 +0000
-Message-ID: <597772.patch.47edb7021872@nixpkgs.nixlore.dev>
-In-Reply-To: <597772@nixpkgs.nixlore.dev>
-References: <597772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nezha: 2.6.1 -> 2.7.0
+Date: Sat, 05 Dec 2026 02:58:38 +0000
+Message-ID: <597773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597772/commits/47edb7021872579d1c7cbee9c7b7530b6a6dd298
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/civicrm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591963.
 
-diff --git a/pkgs/by-name/ci/civicrm/package.nix b/pkgs/by-name/ci/civicrm/package.nix
-index 7a240d0798e6..7cec0569e951 100644
---- a/pkgs/by-name/ci/civicrm/package.nix
-+++ b/pkgs/by-name/ci/civicrm/package.nix
-@@ -6,7 +6,7 @@
- }:
- php.buildComposerProject2 (finalAttrs: {
-   pname = "civicrm-core";
--  version = "6.20.1";
-+  version = "6.21.0";
-   __structuredAttrs = true;
-   strictDeps = true;
-   dontUnpack = false;
-@@ -15,10 +15,10 @@ php.buildComposerProject2 (finalAttrs: {
-     owner = "civicrm";
-     repo = "civicrm-core";
-     tag = finalAttrs.version;
--    hash = "sha256-AaKnOxOxbLIkh/EdQTHRqHAI9AHKpN1tO+ZmBYASF1g=";
-+    hash = "sha256-RpSs5+bf2JqRC4BhxVYDVVKCYfatpfMsNGPlB+/afxo=";
-   };
- 
--  vendorHash = "sha256-/EQPRGwGOscELXTaelfgo7WjdUuiQ+k4VNqwBb/orzQ=";
-+  vendorHash = "sha256-3U8GFvyAKyguBs8OivNaCfAAeuC9gvn9GlJuSgDH0vY=";
- 
-   installPhase = ''
-     runHook preInstall
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597773
+base-commit: 42cc766ae3edaa6632045b27cf2bb8a067ee1f51
