@@ -1,44 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sprite: 2026-11-03 -> 2026-12-02
-Date: Sat, 05 Dec 2026 01:12:44 +0000
-Message-ID: <597746.patch.62ccd4c0ae1c@nixpkgs.nixlore.dev>
-In-Reply-To: <597746@nixpkgs.nixlore.dev>
-References: <597746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] libretro.snes9x, snes9x: patch CVE-2026-134856
+Date: Sat, 05 Dec 2026 01:12:49 +0000
+Message-ID: <597747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597746/commits/62ccd4c0ae1ca22fbc44ef5969468e4091a85462
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597747
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/sprite/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/593317
 
-diff --git a/pkgs/by-name/sp/sprite/package.nix b/pkgs/by-name/sp/sprite/package.nix
-index f389680df2cf..60c53c3afbf5 100644
---- a/pkgs/by-name/sp/sprite/package.nix
-+++ b/pkgs/by-name/sp/sprite/package.nix
-@@ -9,7 +9,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sprite";
--  version = "2026-11-03";
-+  version = "2026-12-02";
- 
-   src = fetchurl {
-     url = "https://sprites.dev/dl/client/${finalAttrs.version}/sprite-${
-@@ -17,9 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
-     }-${if stdenv.hostPlatform.isx86_64 then "x86_64" else "aarch64"}";
-     hash =
-       {
--        aarch64-darwin = "sha256-cR1q85SAd6HD5HZYp0wdjn59MfvGKDRekMoyq06auWA=";
--        aarch64-linux = "sha256-yCyDv+0o5LZ8LGv2Owrsua3cTFaOzLau85nyG/zG1IY=";
--        x86_64-linux = "sha256-cxr0d+z3Mo/RiMZ7NkmHTJEHtvAJfCWIjQ3Req2CNSc=";
-+        aarch64-darwin = "sha256-mwljCrOOUPLKoqRiFOEOrNsqiBCvsa+OcY12g42bMus=";
-+        aarch64-linux = "sha256-aQR5GOhjRsPqfl3XjH/WKqidj1R6ifV1+QcAf9JZMeI=";
-+        x86_64-linux = "sha256-gWaf05uS/MrOtNTuq8iBKkVY9nCQlNqJqRJkglxHDxA=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+`snes9x`: (cherry picked from commit https://github.com/NixOS/nixpkgs/commit/68f5bae2196025dfd1a2a24afea67c0687d3c107)
+
+`libretro.snes9x`: Not-cherry-picked-because: master updated to a newer version that includes the fix
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597747
+base-commit: 0967297e5303caf46532f090b262422b55de86bd
