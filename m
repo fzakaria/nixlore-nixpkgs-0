@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] libseccomp: 2.6.1 -> 2.6.2
-Date: Sat, 05 Dec 2026 04:36:30 +0000
-Message-ID: <592383.merged.1796445390@nixpkgs.nixlore.dev>
-In-Reply-To: <592383@nixpkgs.nixlore.dev>
-References: <592383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotcut: 26.10.30 -> 26.11.15
+Date: Sat, 05 Dec 2026 10:18:10 +0000
+Message-ID: <592428.merged.1796465890@nixpkgs.nixlore.dev>
+In-Reply-To: <592428@nixpkgs.nixlore.dev>
+References: <592428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592383
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592428
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 27ee493281986f4164d758e510503136ef093650.
+Merged into master as 98e87033af85d1edfd0e1145c1a41066e2f2822c.
