@@ -1,60 +1,58 @@
-From: "one-d-wide" <one-d-wide@users.noreply.github.com>
+From: "Remy D. Farley" <one-d-wide@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydroxide: 0.2.32 -> 0.2.33 (migrated to Codeberg)
-Date: Sat, 05 Dec 2026 19:01:18 +0000
-Message-ID: <598062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydroxide: 0.2.32 -> 0.2.33 (migrated to Codeberg)
+Date: Sat, 05 Dec 2026 19:01:19 +0000
+Message-ID: <598062.patch.c6eedb885374@nixpkgs.nixlore.dev>
+In-Reply-To: <598062@nixpkgs.nixlore.dev>
+References: <598062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598062/commits/c6eedb885374f8e0ea83ee3d5118f50d0552e6c3
 X-GitHub-Login: one-d-wide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project migrated to codeberg. Github repo is now archived.
-
-Changes since 0.2.32:
-
-- protonmail: add support for human verification
-- imap: allow drafts without recipients
-- imap: log APPEND failures
-- imap: set Sender when creating draft messages
-
-CC @NickCao
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598062
-base-commit: 0a42fc3492f4e750c1de652abcf56136950c240f
+ pkgs/by-name/hy/hydroxide/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hydroxide/package.nix b/pkgs/by-name/hy/hydroxide/package.nix
+index 6612dcfb43ca..7c9365dbbfba 100644
+--- a/pkgs/by-name/hy/hydroxide/package.nix
++++ b/pkgs/by-name/hy/hydroxide/package.nix
+@@ -1,21 +1,21 @@
+ {
+   lib,
+   buildGoModule,
+-  fetchFromGitHub,
++  fetchFromCodeberg,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "hydroxide";
+-  version = "0.2.32";
++  version = "0.2.33";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromCodeberg {
+     owner = "emersion";
+     repo = "hydroxide";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-3cSJkNTD5+L3VXO5I/1xo1tp9+H4/Z/tc2f8B63lGrc=";
++    sha256 = "sha256-HwnF2Q1380GldXAKMupfqC8y+rlW109cy9dQPJBFPGc=";
+   };
+ 
+-  vendorHash = "sha256-BIHvURCgqEzhl4NsVB7vBwLqMPxkM3CQgHmIcSTdOE4=";
++  vendorHash = "sha256-wLkdLcaXuE/LdoF6V2STB1Mv4nfmgIwXVH7bmOvUWNY=";
+ 
+   doCheck = false;
+ 
+@@ -23,7 +23,7 @@ buildGoModule (finalAttrs: {
+ 
+   meta = {
+     description = "Third-party, open-source ProtonMail bridge";
+-    homepage = "https://github.com/emersion/hydroxide";
++    homepage = "https://codeberg.org/emersion/hydroxide";
+     license = lib.licenses.mit;
+     mainProgram = "hydroxide";
+   };
