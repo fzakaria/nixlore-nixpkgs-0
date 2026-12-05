@@ -1,21 +1,24 @@
-From: "oberth-effect" <oberth-effect@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nexusformat: 2.1.0 -> 2.2.0
-Date: Sat, 05 Dec 2026 16:22:11 +0000
-Message-ID: <597738.r6204347679@nixpkgs.nixlore.dev>
-In-Reply-To: <597738@nixpkgs.nixlore.dev>
-References: <597738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.bench: jailbreak for optparse-applicative 0.19
+Date: Sat, 05 Dec 2026 17:22:09 +0000
+Message-ID: <597702.rc4812227243@nixpkgs.nixlore.dev>
+In-Reply-To: <597702.patch.b93834733345@nixpkgs.nixlore.dev>
+References: <597702@nixpkgs.nixlore.dev> <597702.patch.b93834733345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597738#pullrequestreview-6204347679
-X-GitHub-Login: oberth-effect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597702#discussion_r4812227243
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1624,6 +1624,9 @@ with haskellLib;
+>    # Patch from https://github.com/gtk2hs/gtk2hs/pull/349
+>    glib = appendPatches [ ./patches/glib-support-rts-at-least-9.12.3-and-9.14.patch ] super.glib;
+> 
+> +  # Too strict upper bound on optparse-applicative (<0.19)
+> +  bench = doJailbreak super.bench;
+> +
 
-As far as I can see the aarch64-darwin failure is pre-existing and not caused by this update. The `hdf5plugin` dependency uses  `c-blosc2` which `gen_plugins_corpus` test segfaults on aarch64-darwin. A fix seems to be pending in #591157 / #591727.
-
-Upstream diff 2.1.0 -> 2.2.0 has no dependency changes.
-
-Reviewed-by: oberth-effect <oberth-effect@users.noreply.github.com>
+Is there an upstream issue that we can link to in a comment and if not can you open one?
