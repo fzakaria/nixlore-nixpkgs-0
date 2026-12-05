@@ -1,16 +1,15 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mutf8: 1.0.6 -> 1.1.1
-Date: Fri, 04 Dec 2026 18:01:41 +0000
-Message-ID: <549435.c7419808194@nixpkgs.nixlore.dev>
-In-Reply-To: <549435@nixpkgs.nixlore.dev>
-References: <549435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
+Date: Sat, 05 Dec 2026 22:14:25 +0000
+Message-ID: <549338.c7446493529@nixpkgs.nixlore.dev>
+In-Reply-To: <549338@nixpkgs.nixlore.dev>
+References: <549338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549435#issuecomment-7419808194
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#issuecomment-7446493529
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-shell -p nixpkgs-review --run "nixpkgs-review pr 549435"
-Does not work, workflow is hanging since couple of month, maybe rebase it?
+@nankeen the upstream has updated to `3.11.3` update your PR to match with upstream.
