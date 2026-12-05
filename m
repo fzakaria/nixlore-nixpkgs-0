@@ -1,17 +1,34 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mhabit: 1.26.7+180 -> 1.27.25+214
-Date: Sat, 05 Dec 2026 19:31:12 +0000
-Message-ID: <595533.c7444052904@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 19:37:27 +0000
+Message-ID: <595533.c7444138630@nixpkgs.nixlore.dev>
 In-Reply-To: <595533@nixpkgs.nixlore.dev>
 References: <595533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595533#issuecomment-7444052904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595533#issuecomment-7444138630
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the dart stuff is not straight llm output, i reckon you have more understanding of dart than i do. Would you be interested in joining https://github.com/orgs/NixOS/teams/flutter ?
+## `nixpkgs-review` result
 
-There is no Dart code here. If you are referring to `native_natural_sort`, that was written by someone else and has nothing to do with me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595533`
+Commit: `547b2e1d577468dedb62f3083c5c1c1a83c54c28`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- mhabit
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mhabit
