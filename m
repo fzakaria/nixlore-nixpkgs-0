@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] snes9x: patch CVE-2026-134856; libretro.snes9x: 0-unstable-2026-09-24 -> 0-unstable-2026-12-04
-Date: Sat, 05 Dec 2026 00:42:43 +0000
-Message-ID: <597737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] snes9x: patch CVE-2026-134856
+Date: Sat, 05 Dec 2026 00:42:44 +0000
+Message-ID: <597737.patch.157c23005a84@nixpkgs.nixlore.dev>
+In-Reply-To: <597737@nixpkgs.nixlore.dev>
+References: <597737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597737/commits/157c23005a848a7ae365d12c0160a94ae97da724
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593317.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 68f5bae2196025dfd1a2a24afea67c0687d3c107)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597737
-base-commit: 528765e614104ed5196e3d973e866b6b2d8deeba
+ pkgs/by-name/sn/snes9x/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
+index 5b16691a90aa..3a77eab1e44d 100644
+--- a/pkgs/by-name/sn/snes9x/package.nix
++++ b/pkgs/by-name/sn/snes9x/package.nix
+@@ -50,6 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/snes9xgit/snes9x/commit/96b366100172723f6314c40e237b370f4f7b59f4.patch";
+       hash = "sha256-oYj0vqAeChlXNnuQOAmrg7x9SU0qH18r7+1wLe981oc=";
+     })
++    (fetchpatch {
++      name = "CVE-2026-134856.patch";
++      url = "https://github.com/snes9xgit/snes9x/commit/9a7ccd07e162f724ad36fff54b3dc44b23f3fc8b.patch";
++      hash = "sha256-jVcJRGE4bWLmUAf/7LP0UdypgJ6kcSxfjc4PTeYJ0nw=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
