@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docfx: 2.81.0 -> 2.82.0
-Date: Sat, 05 Dec 2026 23:23:54 +0000
-Message-ID: <598131.patch.ea262fb7c9ef@nixpkgs.nixlore.dev>
-In-Reply-To: <598131@nixpkgs.nixlore.dev>
-References: <598131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
+Date: Sat, 05 Dec 2026 23:26:20 +0000
+Message-ID: <598119.c7447573454@nixpkgs.nixlore.dev>
+In-Reply-To: <598119@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598131/commits/ea262fb7c9efbd9eaf13347b38a69a7a2257203a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#issuecomment-7447573454
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docfx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · a714f56d816ddd685058b1518645f5cb21d96cbc → d47324c59d21c64ff4c95a3f939e674b970741a4
+```sh
+npb -s x86_64-linux --base a714f56d816ddd685058b1518645f5cb21d96cbc --head b39f100a45b4689af33dda9be86bb53b05c80070 --patch b39f100a45b4689af33dda9be86bb53b05c80070...d47324c59d21c64ff4c95a3f939e674b970741a4
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/by-name/do/docfx/package.nix b/pkgs/by-name/do/docfx/package.nix
-index 12a02546a69c..896dac734066 100644
---- a/pkgs/by-name/do/docfx/package.nix
-+++ b/pkgs/by-name/do/docfx/package.nix
-@@ -6,12 +6,12 @@
- 
- buildDotnetGlobalTool {
-   pname = "docfx";
--  version = "2.81.0";
-+  version = "2.82.0";
- 
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
-   dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
- 
--  nugetHash = "sha256-9AQN5UUVVgchNLx8wqXB0GKZGi3sqf0hEaXISGCtPD4=";
-+  nugetHash = "sha256-haiUmSqHbpIU0+123+ktaF0OGdVXNeX80TKuyj43jGw=";
- 
-   meta = {
-     description = "Build your technical documentation site with docfx, with landing pages, markdown, API reference docs for .NET, REST API and more";
+### `x86_64-linux`
+
+✅ → ✅ · 6 packages
+- `sequoia-chameleon-gnupg`
+- `sequoia-git`
+- `sequoia-sop`
+- `sequoia-sq`
+- `sequoia-sqv`
+- `sh4d0wup`
+
+❌ → ✅ · 1 package
+- `sequoia-wot`
