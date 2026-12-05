@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorboard: 2.21.0 -> 2.22.0
-Date: Sat, 05 Dec 2026 03:27:32 +0000
-Message-ID: <597376.merged.1796441252@nixpkgs.nixlore.dev>
-In-Reply-To: <597376@nixpkgs.nixlore.dev>
-References: <597376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: build on darwin
+Date: Sat, 05 Dec 2026 04:16:33 +0000
+Message-ID: <597432.merged.1796444193@nixpkgs.nixlore.dev>
+In-Reply-To: <597432@nixpkgs.nixlore.dev>
+References: <597432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597376
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597432
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 054396133fdd581b1d324cc75cc063ead0b47068.
+Merged into master as 2ee7b650b499f68fc01ce3ea4e1a3d36275bb490.
