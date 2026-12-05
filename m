@@ -1,53 +1,82 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb.{client,server}: enable strictDeps, structuredAttrs, use gitMinimal
-Date: Sat, 05 Dec 2026 18:59:15 +0000
-Message-ID: <598061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb.{client,server}: enable strictDeps, structuredAttrs, use gitMinimal
+Date: Sat, 05 Dec 2026 18:59:16 +0000
+Message-ID: <598061.patch.44f3ff5242d3@nixpkgs.nixlore.dev>
+In-Reply-To: <598061@nixpkgs.nixlore.dev>
+References: <598061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598061/commits/44f3ff5242d307f0b24dd7e2877a3ed6eb5f8d97
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git` had to be moved to `nativeBuildInputs` but `gitMinimal` seems to be enough.
+git had to be moved to nativeBuildInputs but gitMinimal seems to be enough.
 
-`bashNonInteractive` is needed to patch various shebangs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+bashNonInteractive is needed to patch various shebangs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598061
-base-commit: d9de78928f73d383d88bf4a88ed919277fad33fb
+ pkgs/servers/sql/mariadb/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 126a521dee83..f3837cb54eed 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -18,6 +18,7 @@ let
+       makeWrapper,
+       pkg-config,
+       # Common components
++      bashNonInteractive,
+       curl,
+       libiconv,
+       ncurses,
+@@ -52,7 +53,7 @@ let
+       libsodium,
+       msgpack-cxx,
+       zeromq,
+-      git,
++      gitMinimal,
+       withStorageRocks ? true,
+       withEmbedded ? false,
+       withNuma ? false,
+@@ -80,6 +81,9 @@ let
+           inherit hash;
+         };
+ 
++        strictDeps = true;
++        __structuredAttrs = true;
++
+         outputs = [
+           "out"
+           "man"
+@@ -112,7 +116,12 @@ let
+           perl
+           libedit
+         ]
+-        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ jemalloc ];
++        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++          jemalloc
++        ]
++        ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
++          bashNonInteractive
++        ];
+ 
+         prePatch = ''
+           sed -i 's,[^"]*/var/log,/var/log,g' storage/mroonga/vendor/groonga/CMakeLists.txt
+@@ -279,6 +288,7 @@ let
+           bison
+           boost.dev
+           flex
++          gitMinimal
+         ];
+ 
+         buildInputs =
+@@ -294,7 +304,6 @@ let
+             judy
+             libevent
+             libxml2
+-            git
+           ]
+           ++ lib.optional withNuma numactl
+           ++ lib.optionals stdenv.hostPlatform.isLinux [ linux-pam ]
