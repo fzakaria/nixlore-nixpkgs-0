@@ -1,17 +1,27 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/blocky: add `CacheDirectory` to service config
-Date: Sat, 05 Dec 2026 17:36:41 +0000
-Message-ID: <594897.r6204759947@nixpkgs.nixlore.dev>
-In-Reply-To: <594897@nixpkgs.nixlore.dev>
-References: <594897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eden: fix updateScript
+Date: Sat, 05 Dec 2026 17:41:59 +0000
+Message-ID: <594876.rc4812367298@nixpkgs.nixlore.dev>
+In-Reply-To: <594876.rc4810097303@nixpkgs.nixlore.dev>
+References: <594876@nixpkgs.nixlore.dev> <594876.rc4810097303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594897#pullrequestreview-6204759947
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594876#discussion_r4812367298
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ed/eden/package.nix b/pkgs/by-name/ed/eden/package.nix
+> @@ -199,12 +199,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        set -eu -o pipefail
+>  
+> -      nix-update eden
+> -      nix-update eden.nx_tzdb
+> +      # upstream has stray tags like test-tag2
+> +      nix-update eden --version-regex '^v([0-9.]+)$'
+> +
+> +      # tzdb_to_nx tags are DDMMYY dates, so use the version eden pins
 
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+Done, thank you!!
