@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] xterm: 412 -> 413
-Date: Sat, 05 Dec 2026 17:10:09 +0000
-Message-ID: <598028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xterm: 412 -> 413
+Date: Sat, 05 Dec 2026 17:10:10 +0000
+Message-ID: <598028.patch.90a3c3eb4b93@nixpkgs.nixlore.dev>
+In-Reply-To: <598028@nixpkgs.nixlore.dev>
+References: <598028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598028/commits/90a3c3eb4b93d38533f5bd63aa24e3569d2da9f8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #597439.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://invisible-island.net/xterm/xterm.log.html#xterm_413
+(cherry picked from commit 62d5597cdc0ba41b7cda5cb26b18a165d184ebbd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598028
-base-commit: df9d7807ab3770974de9012234373ee4a7c6cee9
+ pkgs/by-name/xt/xterm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
+index 09a33cd070bd..a2e80184a79c 100644
+--- a/pkgs/by-name/xt/xterm/package.nix
++++ b/pkgs/by-name/xt/xterm/package.nix
+@@ -24,14 +24,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xterm";
+-  version = "412";
++  version = "413";
+ 
+   src = fetchurl {
+     urls = [
+       "https://invisible-island.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
+       "https://invisible-mirror.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
+     ];
+-    hash = "sha256-tIvHgMHLwU9tiSafflk3Eq9glYdpYNZQvii1Xl2tZaY=";
++    hash = "sha256-x/a23Zrqto6M8j8VKxCjnTZinI6BtQFwOYAkJkTeCG4=";
+   };
+ 
+   patches = [ ./sixel-256.support.patch ];
