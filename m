@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3Packages.sphinxcontrib-video: init at 0.4.2
-Date: Sat, 05 Dec 2026 10:00:52 +0000
-Message-ID: <597870.patch.32eff3eae673@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3Packages.sphinx-gallery: 0.21.0 -> 0.22.1
+Date: Sat, 05 Dec 2026 10:00:53 +0000
+Message-ID: <597870.patch.b05740aa7b75@nixpkgs.nixlore.dev>
 In-Reply-To: <597870@nixpkgs.nixlore.dev>
 References: <597870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597870/commits/32eff3eae6737ad4c8a6d0bf2d7a65820e59f08f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597870/commits/b05740aa7b7566596a59f546f79125e0d0994307
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,99 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../sphinxcontrib-video/default.nix           | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinxcontrib-video/default.nix
+ .../python-modules/sphinx-gallery/default.nix     | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-video/default.nix b/pkgs/development/python-modules/sphinxcontrib-video/default.nix
-new file mode 100644
-index 000000000000..3ce9941b72de
---- /dev/null
-+++ b/pkgs/development/python-modules/sphinxcontrib-video/default.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  wheel,
-+  sphinx,
-+  mypy,
-+  nox,
-+  pre-commit,
-+  pydata-sphinx-theme,
-+  sphinx-design,
-+  beautifulsoup4,
-+  defusedxml,
-+  pytest,
-+  pytest-cov,
-+  pytest-regressions,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "sphinxcontrib-video";
-+  version = "0.4.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sphinx-contrib";
-+    repo = "video";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-h/k9P9fVcVVwO/6rPSGsspRhbn3eTHP7HkzjghJXVHU=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = [
-+    sphinx
-+  ];
-+
-+  optional-dependencies = {
-+    dev = [
-+      mypy
-+      nox
-+      pre-commit
-+    ];
-+    doc = [
-+      pydata-sphinx-theme
-+      sphinx-design
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    beautifulsoup4
-+    defusedxml
-+    pytest
-+    pytest-cov
-+    pytest-regressions
-+  ];
-+
-+  pythonImportsCheck = [
-+    "sphinxcontrib.video"
-+  ];
-+
-+  meta = {
-+    description = "A sphinx plugin that enables embedding of HTML5 videos";
-+    homepage = "https://github.com/sphinx-contrib/video";
-+    changelog = "https://github.com/sphinx-contrib/video/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b1c21a9dd1e..17054a418b8f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20183,6 +20183,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/sphinx-gallery/default.nix b/pkgs/development/python-modules/sphinx-gallery/default.nix
+index ba6cdb4501b1..c393c33c2583 100644
+--- a/pkgs/development/python-modules/sphinx-gallery/default.nix
++++ b/pkgs/development/python-modules/sphinx-gallery/default.nix
+@@ -27,27 +27,30 @@
+   pydata-sphinx-theme,
+   pytest,
+   pytest-cov,
++  pytest-xdist,
+   seaborn,
+   sphinx-design,
++  sphinxcontrib-video,
+   statsmodels,
+   types-docutils,
+   types-pillow,
+   memory-profiler,
  
-   sphinxcontrib-tikz = callPackage ../development/python-modules/sphinxcontrib-tikz { };
+   # tests
++  ffmpeg,
+   pytestCheckHook,
+ }:
  
-+  sphinxcontrib-video = callPackage ../development/python-modules/sphinxcontrib-video { };
-+
-   sphinxcontrib-wavedrom = callPackage ../development/python-modules/sphinxcontrib-wavedrom { };
+ buildPythonPackage (finalAttrs: {
+   pname = "sphinx-gallery";
+-  version = "0.21.0";
++  version = "0.22.1";
+   pyproject = true;
  
-   sphinxcontrib-websupport = callPackage ../development/python-modules/sphinxcontrib-websupport { };
+   src = fetchFromGitHub {
+     owner = "sphinx-gallery";
+     repo = "sphinx-gallery";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eWU2xNnguyXi2AZ/PpBp0Pv3IsgL9wQMyPuQpNbn9cY=";
++    hash = "sha256-uZMKmbmfjf33mUEO/oC1Q61h/EiPQMm5x+6DxeFoX80=";
+   };
+ 
+   build-system = [
+@@ -62,7 +65,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   optional-dependencies = {
+     animations = [
+-      #sphinxcontrib-video
++      sphinxcontrib-video
+     ];
+     dev = [
+       absl-py
+@@ -80,9 +83,9 @@ buildPythonPackage (finalAttrs: {
+       pydata-sphinx-theme
+       pytest
+       pytest-cov
++      pytest-xdist
+       seaborn
+       sphinx-design
+-      #sphinxcontrib-video
+       statsmodels
+       types-docutils
+       types-pillow
+@@ -106,9 +109,11 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   nativeCheckInputs = [
++    ffmpeg
+     pytestCheckHook
+   ]
+-  ++ finalAttrs.passthru.optional-dependencies.dev;
++  ++ finalAttrs.passthru.optional-dependencies.dev
++  ++ finalAttrs.passthru.optional-dependencies.animations;
+ 
+   # TODO:
+   disabledTests = [
