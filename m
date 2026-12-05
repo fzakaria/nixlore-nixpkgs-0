@@ -1,81 +1,53 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpwquality: enable strictDeps, structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 16:10:57 +0000
-Message-ID: <597994.patch.b81f0c006524@nixpkgs.nixlore.dev>
-In-Reply-To: <597994@nixpkgs.nixlore.dev>
-References: <597994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libargon2: enable strictDeps, structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 16:29:18 +0000
+Message-ID: <598002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597994/commits/b81f0c006524bd7e25d35b0f07e08949a15c0218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598002
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libpwquality/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+No changes in CA hashes of the outputs (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/li/libpwquality/package.nix b/pkgs/by-name/li/libpwquality/package.nix
-index 8f75cd2ecba2..0ef81726afca 100644
---- a/pkgs/by-name/li/libpwquality/package.nix
-+++ b/pkgs/by-name/li/libpwquality/package.nix
-@@ -10,12 +10,13 @@
-   pam,
-   enablePython ? false,
-   python3,
-+  testers,
- }:
- 
- # python binding generates a shared library which are unavailable with musl build
- assert enablePython -> !stdenv.hostPlatform.isStatic;
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libpwquality";
-   version = "1.4.5";
- 
-@@ -30,8 +31,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "libpwquality";
-     repo = "libpwquality";
--    rev = "${pname}-${version}";
--    sha256 = "sha256-YjvHzd4iEBvg+qHOVJ7/y9HqyeT+QDalNE/jdNM9BNs=";
-+    tag = "libpwquality-${finalAttrs.version}";
-+    hash = "sha256-YjvHzd4iEBvg+qHOVJ7/y9HqyeT+QDalNE/jdNM9BNs=";
-   };
- 
-   patches =
-@@ -72,17 +73,23 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals enablePython [ (python3.withPackages (ps: with ps; [ setuptools ])) ];
-   buildInputs = [ cracklib ] ++ lib.optionals enablePAM [ pam ];
- 
-+  strictDeps = true;
-+
-   configureFlags =
-     if enablePython then
-       [
-         "--enable-python-bindings=yes"
--        "--with-pythonsitedir=\"${python3.sitePackages}\""
-+        "--with-pythonsitedir=${python3.sitePackages}"
-       ]
-     else
-       # change to `--enable-python-bindings=no` in the future
-       # leave for now to avoid rebuilds on !enablePython before 24.11 fully lands
-       [ "--disable-python-bindings" ];
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://github.com/libpwquality/libpwquality";
-     description = "Password quality checking and random password generation library";
-@@ -105,5 +112,6 @@ stdenv.mkDerivation rec {
-       ];
-     maintainers = with lib.maintainers; [ jk ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "pwquality" ];
-   };
--}
-+})
+#178468
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598002
+base-commit: 9527c546b64ae000adb68f097abb26c66ed8b4e0
