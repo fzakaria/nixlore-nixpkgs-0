@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.looptime: disable failing time-based tests on all platforms
-Date: Fri, 04 Dec 2026 23:22:00 +0000
-Message-ID: <597256.merged.1796426520@nixpkgs.nixlore.dev>
-In-Reply-To: <597256@nixpkgs.nixlore.dev>
-References: <597256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omniroute: 3.8.54 -> 3.8.54-hotfix.1
+Date: Sat, 05 Dec 2026 00:02:03 +0000
+Message-ID: <597252.c7427776786@nixpkgs.nixlore.dev>
+In-Reply-To: <597252@nixpkgs.nixlore.dev>
+References: <597252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597256
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597252#issuecomment-7427776786
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 487edc2dcee40240484eecb05fd84b128951a9d8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597252`
+Commit: `678901e6f3ab72804fd7ad7d6e490365c09e3615`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- omniroute
