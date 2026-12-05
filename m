@@ -1,17 +1,27 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: use `ssl_encrypted_hello_key` for Angie
-Date: Sat, 05 Dec 2026 19:54:49 +0000
-Message-ID: <597628.c7444374291@nixpkgs.nixlore.dev>
-In-Reply-To: <597628@nixpkgs.nixlore.dev>
-References: <597628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snd: 26.6 -> 26.8, cleanup
+Date: Sat, 05 Dec 2026 20:31:25 +0000
+Message-ID: <597635.c7444890437@nixpkgs.nixlore.dev>
+In-Reply-To: <597635@nixpkgs.nixlore.dev>
+References: <597635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597628#issuecomment-7444374291
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597635#issuecomment-7444890437
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally with my own Angie instances that I run for https://nadeko.net
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/30b52311-d9c5-40cb-9c0a-05d14a859e69
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597635`
+Commit: `9b976296dc66062dd03033d4deab98cd8c9986de`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- snd
