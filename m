@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] pcsclite: 2.5.3 -> 2.5.4
-Date: Sat, 05 Dec 2026 06:20:12 +0000
-Message-ID: <597818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcsclite: 2.5.3 -> 2.5.4
+Date: Sat, 05 Dec 2026 06:20:13 +0000
+Message-ID: <597818.patch.9576feaa105d@nixpkgs.nixlore.dev>
+In-Reply-To: <597818@nixpkgs.nixlore.dev>
+References: <597818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597818/commits/9576feaa105dde48cd7072251b746ffd521d80b0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #596578.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0216ffcfed1ca8cc9d66bd1bd538a73452814884)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597818
-base-commit: 1cc5cf3ed409b50e714e5746c0529b6d00fa9da0
+ pkgs/by-name/pc/pcsclite/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pc/pcsclite/package.nix b/pkgs/by-name/pc/pcsclite/package.nix
+index c82bd4d3d8ac..ef25e41e42d8 100644
+--- a/pkgs/by-name/pc/pcsclite/package.nix
++++ b/pkgs/by-name/pc/pcsclite/package.nix
+@@ -26,7 +26,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   inherit pname;
+-  version = "2.5.3";
++  version = "2.5.4";
+ 
+   outputs = [
+     "out"
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "rousseau";
+     repo = "PCSC";
+     tag = finalAttrs.version;
+-    hash = "sha256-+1NtseRHYJmNoth1WhiamKsBjbytTKsUB7/U4g6KkGI=";
++    hash = "sha256-nplGXpm8VFcoY58Ciqd1QFiM0R1JKp4dW/7QbZYBcVY=";
+   };
+ 
+   mesonFlags = [
