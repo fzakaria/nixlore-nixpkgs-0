@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scaleway: 2.13.0 -> 2.14.0
-Date: Sat, 05 Dec 2026 14:46:04 +0000
-Message-ID: <597905.c7439847615@nixpkgs.nixlore.dev>
-In-Reply-To: <597905@nixpkgs.nixlore.dev>
-References: <597905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiounifi: 102 -> 103
+Date: Sat, 05 Dec 2026 14:46:11 +0000
+Message-ID: <597886.c7439849287@nixpkgs.nixlore.dev>
+In-Reply-To: <597886@nixpkgs.nixlore.dev>
+References: <597886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597905#issuecomment-7439847615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597886#issuecomment-7439849287
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
 
-Command: `nixpkgs-review pr 597905`
-Commit: [`7a119ece1aff91ccf1216b16d70f50ac8876c89f`](https://github.com/NixOS/nixpkgs/commit/7a119ece1aff91ccf1216b16d70f50ac8876c89f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a119ece1aff91ccf1216b16d70f50ac8876c89f..pull/597905/head))
-Merge: [`84052799f45f2d744d9f35758280a9c78a34176f`](https://github.com/NixOS/nixpkgs/commit/84052799f45f2d744d9f35758280a9c78a34176f)
+Command: `nixpkgs-review pr 597886`
+Commit: [`c359b83af0a713417f9d37cb8b6b0c8db63594a4`](https://github.com/NixOS/nixpkgs/commit/c359b83af0a713417f9d37cb8b6b0c8db63594a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c359b83af0a713417f9d37cb8b6b0c8db63594a4..pull/597886/head))
+Merge: [`3c370e4013cdaa38375948d46189e537cb59724c`](https://github.com/NixOS/nixpkgs/commit/3c370e4013cdaa38375948d46189e537cb59724c)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47530206504/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47531740143/attempts/1
 
 Download packages from cache:
 
@@ -32,22 +32,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/l9mz2rl2hndn8g1qxqs9s2kxp92mdsbs-python3.14-scaleway-2.14.0 \
-  /nix/store/67p2146rnr7nk8ihpd1v6icjw99w0jwa-python3.14-scaleway-2.14.0-dist \
-  /nix/store/4wyams0cm5s5y4537gc0s5ripz0lmf0y-python3.13-scaleway-2.14.0-dist \
-  /nix/store/z89sn9x8q5qzva5xz1w1c0marklqkj18-prowler-5.53.0-dist \
-  /nix/store/85prvf0yyzsk4mfvfpasjdkmrvr5qwil-prowler-5.53.0 \
-  /nix/store/hxw39b4sjgwmvfsbgih174n7ijspiq02-python3.13-scaleway-2.14.0
+  /nix/store/y1dpvgfxbxi1m9flcki5045gqf0bsb7h-python3.13-aiounifi-103 \
+  /nix/store/9z4dpwlz3ryr8qansd9msardyik0yrs7-python3.13-aiounifi-103-dist
 ```
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :x: 1 package failed to build:
 
-- cartography
+- python314Packages.aiounifi
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- prowler
-- python313Packages.scaleway
-- python314Packages.scaleway
+- python313Packages.aiounifi
