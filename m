@@ -1,52 +1,66 @@
-From: "CazSaa" <cazsaaltink@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scaleway-cli: 2.62.0 -> 2.68.0
-Date: Sat, 05 Dec 2026 15:45:41 +0000
-Message-ID: <597982.patch.7e8e49866e52@nixpkgs.nixlore.dev>
-In-Reply-To: <597982@nixpkgs.nixlore.dev>
-References: <597982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poppler: 26.11.0 -> 26.12.0
+Date: Sat, 05 Dec 2026 15:48:44 +0000
+Message-ID: <597983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597982/commits/7e8e49866e523d0b2633dc14779585dd6d1a7846
-X-GitHub-Login: CazSaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597983
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scaleway-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+changelog: https://gitlab.freedesktop.org/poppler/poppler/-/raw/poppler-26.12.0/NEWS
+diff: https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.11.0...poppler-26.12.0
 
-diff --git a/pkgs/by-name/sc/scaleway-cli/package.nix b/pkgs/by-name/sc/scaleway-cli/package.nix
-index 9ebe96972433..f36918013cec 100644
---- a/pkgs/by-name/sc/scaleway-cli/package.nix
-+++ b/pkgs/by-name/sc/scaleway-cli/package.nix
-@@ -2,24 +2,24 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  buildGo126Module,
-+  buildGoModule,
-   installShellFiles,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
- }:
- 
--buildGo126Module (finalAttrs: {
-+buildGoModule (finalAttrs: {
-   pname = "scaleway-cli";
--  version = "2.62.0";
-+  version = "2.68.0";
- 
-   src = fetchFromGitHub {
-     owner = "scaleway";
-     repo = "scaleway-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1EKLPGTNmoDKDN/Wjw3i9bOLECWboZtxb0RRniB1PEQ=";
-+    hash = "sha256-iIMpJrv2QtNeAwfUJo8Fpdkr29Uik+w1SkGyJFx2Qfk=";
-   };
- 
--  vendorHash = "sha256-0hEewera4emTUUqPVEvgHq931Ubcw9GSjgCFTVS3QJo=";
-+  vendorHash = "sha256-xa6ToLuizuINn6OUnTGywW6KnnyRFKBlKjRNwguh3Qw=";
- 
-   env.CGO_ENABLED = 0;
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Successfully built the following dependencies:
+  - [x] `atril`
+  - [x] `diffpdf`
+  - [x] `enlightenment.efl`
+  - [x] `gimp`
+  - [x] `kdePackages.calligra`
+  - [x] `kdePackages.poppler`
+  - [x] `libreoffice-collabora`
+  - [x] `libreoffice-stable`
+  - [x] `miktex`
+  - [x] `qpdfview`
+  - [x] `python3Packages.python-poppler`
+  - [x] `tumbler`
+  - [x] `zathuraPkgs.zathura_pdf_poppler`
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597983
+base-commit: 9527c546b64ae000adb68f097abb26c66ed8b4e0
