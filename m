@@ -1,17 +1,17 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf: firefox module selected language packs fail for librewolf 161.0.1-1
-Date: Sat, 05 Dec 2026 10:17:10 +0000
-Message-ID: <597863.c7436335411@nixpkgs.nixlore.dev>
-In-Reply-To: <597863@nixpkgs.nixlore.dev>
-References: <597863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gtfs-station-stop: 0.11.8 -> 0.11.9
+Date: Sat, 05 Dec 2026 10:26:02 +0000
+Message-ID: <597758.r6202343256@nixpkgs.nixlore.dev>
+In-Reply-To: <597758@nixpkgs.nixlore.dev>
+References: <597758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597863#issuecomment-7436335411
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597758#pullrequestreview-6202343256
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/509190#issuecomment-4231326794
+Approved.
 
-Librewolf does not support installing languagepacks. The fix should be to add all of them at build time. This is what upstream does.
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
