@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libajantv2: enable strictDeps
-Date: Sat, 05 Dec 2026 14:24:49 +0000
-Message-ID: <597947.patch.db1c0410e591@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libajantv2: enable structuredAttrs
+Date: Sat, 05 Dec 2026 14:24:50 +0000
+Message-ID: <597947.patch.c4da0bbd367b@nixpkgs.nixlore.dev>
 In-Reply-To: <597947@nixpkgs.nixlore.dev>
 References: <597947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597947/commits/db1c0410e5910ae861d9a7fef8e4a7d002987029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597947/commits/c4da0bbd367b6bd805f93f7a1d7c409ee6ecb494
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/li/libajantv2/package.nix b/pkgs/by-name/li/libajantv2/package.nix
-index eb7bfc656ddc..486040f1e030 100644
+index 486040f1e030..dc19fdb5ac3f 100644
 --- a/pkgs/by-name/li/libajantv2/package.nix
 +++ b/pkgs/by-name/li/libajantv2/package.nix
-@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qtmultimedia
-   ];
+@@ -86,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (linuxPackages) ajantv2;
+   };
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   dontWrapQtApps = true;
- 
-   cmakeFlags = [
+   meta = {
+     description = "AJA NTV2 Open Source Static Libs and Headers for building applications that only wish to statically link against";
+     homepage = "https://github.com/aja-video/libajantv2";
