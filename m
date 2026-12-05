@@ -1,50 +1,30 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.wtforms-htmx: don't use versioned wtforms
-Date: Sat, 05 Dec 2026 14:30:51 +0000
-Message-ID: <597949.patch.7840d118ce3c@nixpkgs.nixlore.dev>
-In-Reply-To: <597949@nixpkgs.nixlore.dev>
-References: <597949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbw: 1.19.0 -> 1.20.0
+Date: Sat, 05 Dec 2026 14:33:03 +0000
+Message-ID: <597930.c7439662670@nixpkgs.nixlore.dev>
+In-Reply-To: <597930@nixpkgs.nixlore.dev>
+References: <597930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597949/commits/7840d118ce3cc82fb038316e69c4d67e8d75ad9e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597930#issuecomment-7439662670
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixup on https://github.com/NixOS/nixpkgs/pull/581494#pullrequestreview-5907182303
+## :x: `nixpkgs-review` result
 
-(cherry picked from commit a283d51cb9485f0b552591d3045e224e47c82adf)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+
+Command: `nixpkgs-review pr 597930`
+Commit: [`1d9ac040f486e93baae7e645b5e2f0145d9c2de1`](https://github.com/NixOS/nixpkgs/commit/1d9ac040f486e93baae7e645b5e2f0145d9c2de1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d9ac040f486e93baae7e645b5e2f0145d9c2de1..pull/597930/head))
+Merge: [`22c01e95f0d65bc5d4036ebfc763b21d65b7a4a0`](https://github.com/NixOS/nixpkgs/commit/22c01e95f0d65bc5d4036ebfc763b21d65b7a4a0)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47529203697/attempts/1
+
 ---
- pkgs/development/python-modules/wtforms-htmx/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+### `aarch64-darwin` (sandbox = true)
 
-diff --git a/pkgs/development/python-modules/wtforms-htmx/default.nix b/pkgs/development/python-modules/wtforms-htmx/default.nix
-index bda89c539d6a..466562a9d42e 100644
---- a/pkgs/development/python-modules/wtforms-htmx/default.nix
-+++ b/pkgs/development/python-modules/wtforms-htmx/default.nix
-@@ -3,16 +3,13 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   uv-build,
--  wtforms_3_3,
-+  wtforms,
-   nix-update-script,
-   pytestCheckHook,
-   pytest-xdist,
-   flask,
- }:
- 
--let
--  wtforms = wtforms_3_3;
--in
- buildPythonPackage (finalAttrs: {
-   pname = "wtforms-htmx";
-   version = "0.1.3";
-@@ -57,5 +54,6 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://github.com/yaal-coop/wtforms-htmx/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ erictapen ];
-+    broken = lib.versionOlder wtforms.version "3.3.0";
-   };
- })
+  :x: 1 package failed to build:
+
+- rbw
