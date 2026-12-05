@@ -1,56 +1,38 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] mercurial: restore Rust extensions after pyproject switch
-Date: Sat, 05 Dec 2026 00:34:30 +0000
-Message-ID: <597733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mercurial: restore Rust extensions after pyproject switch
+Date: Sat, 05 Dec 2026 00:34:31 +0000
+Message-ID: <597733.patch.ace4bd150424@nixpkgs.nixlore.dev>
+In-Reply-To: <597733@nixpkgs.nixlore.dev>
+References: <597733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597733/commits/ace4bd1504244becd71f0a715466f36f887f3bb4
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit f6c6885 switched pyproject to true, which replaced the Makefile build with the pypa build hook, which ignores makeFlags. That caused the "PURE=--rust" flag to be ignored and the Rust exts to be silently dropped, falling back to the C ones.
+Commit f6c6885 switched pyproject to true, which replaced the Makefile
+build with the pypa build hook, which ignores makeFlags.
+That caused the "PURE=--rust" flag to be ignored and the Rust exts to
+be silently dropped, falling back to the C ones.
 
-Fixed by passing the flag through pypaBuildFlags instead, mirroring the build target of mercurial's Makefile.
-
-This should ideally land before the next staging -> staging-next merge, so that the regression doesn't reach master.
-release-26.11 is not affected since it still has pyproject=false.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Fixed by passing the flag through pypaBuildFlags instead, mirroring the
+build target of mercurial's Makefile.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597733
-base-commit: 9900387864155b7a1c3a0b1032e4ac382d1b35ad
+ pkgs/by-name/me/mercurial/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
+index ca98f39e2887..248f20189a01 100644
+--- a/pkgs/by-name/me/mercurial/package.nix
++++ b/pkgs/by-name/me/mercurial/package.nix
+@@ -91,7 +91,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     zstd
+   ];
+ 
+-  makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional rustSupport "PURE=--rust";
++  pypaBuildFlags = lib.optional rustSupport "--config-setting=--global-option=--rust";
+ 
+   postInstall =
+     (lib.optionalString guiSupport ''
