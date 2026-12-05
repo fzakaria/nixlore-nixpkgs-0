@@ -1,39 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.25.907 -> 2.25.909
-Date: Sat, 05 Dec 2026 14:13:10 +0000
-Message-ID: <597944.patch.cfa8e6a9fd27@nixpkgs.nixlore.dev>
-In-Reply-To: <597944@nixpkgs.nixlore.dev>
-References: <597944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ragenix: 2025.03.09 -> 2026.12.03
+Date: Sat, 05 Dec 2026 14:14:20 +0000
+Message-ID: <597939.c7439404054@nixpkgs.nixlore.dev>
+In-Reply-To: <597939@nixpkgs.nixlore.dev>
+References: <597939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597944/commits/cfa8e6a9fd27bad39355c010780f2b46af837b77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597939#issuecomment-7439404054
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 33042365f9ba..b7423946ca55 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "urllib3-future";
--  version = "2.25.907";
-+  version = "2.25.909";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = finalAttrs.version;
--    hash = "sha256-lTFZu6JCMCiaBpl3qXxPiLIYeHzcJoyTKIatIzq74OU=";
-+    hash = "sha256-l1vr92vuVUWk3h4A6kPaGMR2LRuPnthumwJPIWR4mII=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 597939`
+Commit: [`a1b10c2e267c21958b858027ba6d2ded0b12aa79`](https://github.com/NixOS/nixpkgs/commit/a1b10c2e267c21958b858027ba6d2ded0b12aa79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1b10c2e267c21958b858027ba6d2ded0b12aa79..pull/597939/head))
+Merge: [`86755f05736cf41a2b8a2ffcf286adc7ff6d1fe7`](https://github.com/NixOS/nixpkgs/commit/86755f05736cf41a2b8a2ffcf286adc7ff6d1fe7)
+
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/47528566713/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/llm510rrv9bphhf716wrhiza7kql2frh-ragenix-2026.12.03
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/91adfqv4wa8h2n63ydpqfwzsvvn89v69-ragenix-2026.12.03
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/ab7r0w14v9rm7h0d8rqq83fabk1lgkf2-ragenix-2026.12.03
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ragenix
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ragenix
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ragenix
