@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zaz: fix build on darwin
-Date: Sat, 05 Dec 2026 10:44:41 +0000
-Message-ID: <597835.c7436671113@nixpkgs.nixlore.dev>
-In-Reply-To: <597835@nixpkgs.nixlore.dev>
-References: <597835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 4.8.0 -> 4.9.4
+Date: Sat, 05 Dec 2026 10:53:25 +0000
+Message-ID: <597765.c7436776588@nixpkgs.nixlore.dev>
+In-Reply-To: <597765@nixpkgs.nixlore.dev>
+References: <597765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597835#issuecomment-7436671113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597765#issuecomment-7436776588
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9c29f46`](https://github.com/Defelo/nixpkgs-review-gha/commit/9c29f460f89e04c9a60a8b9fcb6e314367fa291f))
 
-Command: `nixpkgs-review pr 597835`
-Commit: [`f2f346c241d50ef9bca3da5951b592544e011edb`](https://github.com/NixOS/nixpkgs/commit/f2f346c241d50ef9bca3da5951b592544e011edb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2f346c241d50ef9bca3da5951b592544e011edb..pull/597835/head))
-Merge: [`92280da1f48928a9aeb25ca8703cd58aaad17472`](https://github.com/NixOS/nixpkgs/commit/92280da1f48928a9aeb25ca8703cd58aaad17472)
+Command: `nixpkgs-review pr 597765`
+Commit: [`30fa675f66f624c294a904fa2c24da15dc8756de`](https://github.com/NixOS/nixpkgs/commit/30fa675f66f624c294a904fa2c24da15dc8756de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30fa675f66f624c294a904fa2c24da15dc8756de..pull/597765/head))
+Merge: [`627438e09f7acc2a23d94cd88d5ee8b028fabf8d`](https://github.com/NixOS/nixpkgs/commit/627438e09f7acc2a23d94cd88d5ee8b028fabf8d)
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/47510470012/attempts/1
+Triggered by @github-actions[bot] (41898282)
+Logs: https://github.com/arunoruto/nixpkgs-review-gha/actions/runs/47511056134/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- zaz
+- context7-mcp
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- zaz
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- context7-mcp
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 :white_check_mark: 1 package built:
 
-- zaz
+- context7-mcp
