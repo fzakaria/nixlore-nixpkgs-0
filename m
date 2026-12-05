@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notcurses: 3.0.17 -> 3.0.18
-Date: Sat, 05 Dec 2026 08:29:37 +0000
-Message-ID: <597844.patch.8900ec8c78d2@nixpkgs.nixlore.dev>
-In-Reply-To: <597844@nixpkgs.nixlore.dev>
-References: <597844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taradino-shareware: drop
+Date: Sat, 05 Dec 2026 08:33:09 +0000
+Message-ID: <597845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597844/commits/8900ec8c78d2cabf10d720bafd28c7a138c0e66f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597845
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/notcurses/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As per the changelog,[^1] the latest version added the ability to run both the shareware and regular version using the same executable.
 
-diff --git a/pkgs/by-name/no/notcurses/package.nix b/pkgs/by-name/no/notcurses/package.nix
-index 1faa5263eec1..5f39c58d61f4 100644
---- a/pkgs/by-name/no/notcurses/package.nix
-+++ b/pkgs/by-name/no/notcurses/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "notcurses";
--  version = "3.0.17";
-+  version = "3.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "dankamongmen";
-     repo = "notcurses";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-HbyQmuxwfEWlSe/y6w0ZRui0NCFYb0SJh7YA6PC3jdY=";
-+    sha256 = "sha256-S6YOVKPTetUolGYRSz+iDGyZiGan8DGp0f+cLWo6YdM=";
-   };
- 
-   outputs = [
+[^1]: https://github.com/fabiangreffrath/taradino/releases/tag/20261129
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597845
+base-commit: 6d7753786f64f5ff51dad61a418ba95a1ab0fe48
