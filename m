@@ -1,23 +1,15 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gflags: enable strictDeps, __structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 13:16:09 +0000
-Message-ID: <595423.rc4811146367@nixpkgs.nixlore.dev>
-In-Reply-To: <595423.patch.6e61ade5a7bd@nixpkgs.nixlore.dev>
-References: <595423@nixpkgs.nixlore.dev> <595423.patch.6e61ade5a7bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnl: enable strictDeps, __structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 13:16:37 +0000
+Message-ID: <595425.merged.1796476597@nixpkgs.nixlore.dev>
+In-Reply-To: <595425@nixpkgs.nixlore.dev>
+References: <595425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595423#discussion_r4811146367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595425
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gf/gflags/package.nix b/pkgs/by-name/gf/gflags/package.nix
-> @@ -19,6 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    nativeBuildInputs = [ cmake ];
->  
-> +  # for patchShebangs of gflags_completions.sh
-> +  buildInputs = [ bashNonInteractive ];
-
-Since `platforms` is `all`, do it like https://github.com/NixOS/nixpkgs/pull/570196 to be safe?
+Merged into staging as ae47adf4251a7d7b768353810210972f819a7b43.
