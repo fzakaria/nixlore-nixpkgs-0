@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qpdf: 12.4.2 -> 12.4.3
-Date: Sat, 05 Dec 2026 20:30:11 +0000
-Message-ID: <598094.patch.63e428659be5@nixpkgs.nixlore.dev>
-In-Reply-To: <598094@nixpkgs.nixlore.dev>
-References: <598094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyjournal: 0.8.7 -> 0.8.8
+Date: Sat, 05 Dec 2026 20:35:17 +0000
+Message-ID: <598092.c7444943091@nixpkgs.nixlore.dev>
+In-Reply-To: <598092@nixpkgs.nixlore.dev>
+References: <598092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598094/commits/63e428659be5bfeb305d7839206594ca78f0d7bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598092#issuecomment-7444943091
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qp/qpdf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qp/qpdf/package.nix b/pkgs/by-name/qp/qpdf/package.nix
-index b3877e9943c3..456dd7f076f7 100644
---- a/pkgs/by-name/qp/qpdf/package.nix
-+++ b/pkgs/by-name/qp/qpdf/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qpdf";
--  version = "12.4.2";
-+  version = "12.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "qpdf";
-     repo = "qpdf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-57zplmLTWz+SRgIrE/rowQF+QppPyCYRTvLsXimpdWc=";
-+    hash = "sha256-tbuJFs6vcWAK7bT4j0t5jlPf/sylWgC/WLRJHaIpKjs=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 598092`
+Commit: [`5b58ef3905e9dcb846d0428dc87b477000f67a52`](https://github.com/NixOS/nixpkgs/commit/5b58ef3905e9dcb846d0428dc87b477000f67a52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b58ef3905e9dcb846d0428dc87b477000f67a52..pull/598092/head))
+Merge: [`8c226d912dc0ba2d900d030f0f93c7a57af525a1`](https://github.com/NixOS/nixpkgs/commit/8c226d912dc0ba2d900d030f0f93c7a57af525a1)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/47565820493/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- lazyjournal
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lazyjournal
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- lazyjournal
