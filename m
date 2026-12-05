@@ -1,55 +1,61 @@
-From: "abread" <abread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Breda?= <1618009+abread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rr-zen_workaround: install module through modules_install
-Date: Sat, 05 Dec 2026 21:58:33 +0000
-Message-ID: <598117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rr-zen_workaround: install module through modules_install
+Date: Sat, 05 Dec 2026 21:58:34 +0000
+Message-ID: <598117.patch.c286ed75120f@nixpkgs.nixlore.dev>
+In-Reply-To: <598117@nixpkgs.nixlore.dev>
+References: <598117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598117/commits/c286ed75120f991c05071a08a469ff65f7a8403b
 X-GitHub-Login: abread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My NixOS config stopped building after upgrading to NixOS 26.11 with `cat: kernel/zen_workaround.ko.cer: No such file or directory`. This seemed similar to #575192 so I asked an LLM to confirm `rr-zen_workaround` was affected and to port the fix (building the module with Kbuild's `modules_install` instead of manually scripting the process).
-
-Tested working on my machine.
-
-Please backport this to NixOS 26.11.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598117
-base-commit: 5a37b2e0c3d69782540671ed50c0f5d4312bd1e4
+ .../tools/analysis/rr/zen_workaround.nix        | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rr/zen_workaround.nix b/pkgs/development/tools/analysis/rr/zen_workaround.nix
+index 23cc0f94c3b6..950d35da02e6 100644
+--- a/pkgs/development/tools/analysis/rr/zen_workaround.nix
++++ b/pkgs/development/tools/analysis/rr/zen_workaround.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   kernel,
++  kernelModuleMakeFlags,
+   rr,
+ }:
+ 
+@@ -19,25 +20,17 @@ stdenv.mkDerivation {
+   hardeningDisable = [ "pic" ];
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  makeFlags = [
++  makeFlags = kernelModuleMakeFlags ++ [
+     "-C${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=kernel"
+   ];
+   postConfigure = ''
+     appendToVar makeFlags "M=$(pwd)"
+   '';
+   buildFlags = [ "modules" ];
+ 
+-  installPhase =
+-    let
+-      modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel"; # TODO: longer path?
+-    in
+-    ''
+-      runHook preInstall
+-      mkdir -p "${modDestDir}"
+-      cp *.ko "${modDestDir}/"
+-      find ${modDestDir} -name '*.ko' -exec xz -f '{}' \;
+-      runHook postInstall
+-    '';
++  installTargets = [ "modules_install" ];
+ 
+   meta = {
+     description = "Kernel module supporting the rr debugger on (some) AMD Zen-based CPUs";
