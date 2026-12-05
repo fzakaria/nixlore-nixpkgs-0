@@ -1,49 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnfnetlink: enable strictDeps, structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 16:40:26 +0000
-Message-ID: <598014.patch.871ebf5d6a28@nixpkgs.nixlore.dev>
-In-Reply-To: <598014@nixpkgs.nixlore.dev>
-References: <598014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softhsm: enable structuredAttrs
+Date: Sat, 05 Dec 2026 19:50:57 +0000
+Message-ID: <598077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598014/commits/871ebf5d6a28233b3f44c4f6c3c7df3a0ce5d13f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598077
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libnfnetlink/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+No change in CA hash of the output (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/li/libnfnetlink/package.nix b/pkgs/by-name/li/libnfnetlink/package.nix
-index f9267390dbb4..042e3ddb915a 100644
---- a/pkgs/by-name/li/libnfnetlink/package.nix
-+++ b/pkgs/by-name/li/libnfnetlink/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -13,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "0xn3rcrzxr6g82kfxzs9bqn2zvl2kf2yda30drwb9vr6sk1wfr5h";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = {
-     description = "Low-level library for netfilter related kernel/userspace communication";
-     longDescription = ''
-@@ -28,5 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2;
- 
-     platforms = lib.platforms.linux;
-+    pkgConfigModules = [ "libnfnetlink" ];
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598077
+base-commit: cd808d879224026945743fff6bad7f4d9432c32e
