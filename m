@@ -1,47 +1,53 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "CazSaa" <CazSaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mercurial: avoid mass rebuild on update
-Date: Sat, 05 Dec 2026 15:42:31 +0000
-Message-ID: <597980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scaleway-cli: 2.62.0 -> 2.68.0
+Date: Sat, 05 Dec 2026 15:45:40 +0000
+Message-ID: <597982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597980
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597982
+X-GitHub-Login: CazSaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem: each bump of the Mercurial package causes a mass rebuild of about 9k
-attributes.
+https://github.com/scaleway/scaleway-cli/releases
 
-Quoting @lukegb (https://github.com/NixOS/nixpkgs/pull/597308#issuecomment-7412388784):
-> We should [...] try to minimize the number of rebuilds we get from updating
-> Mercurial, most of which are as a result of it being a nativeCheckInput of
-> pdm-backend...
+## Things done
 
-Current counts per consumer:
+New Go version (1.27) is needed.
 
-| consumer | exclusive | reach |
-|---|---|---|
-| pdm-backend 2.5.0 | 8042 | 9361 |
-| pytest-benchmark 5.3.1 | 184 | 1229 |
-| nix-functional-tests 2.35.6 | 92 | 114 |
-| versioningit 3.3.0 | 83 | 667 |
-| lix 2.95.4 | 42 | 48 |
-| nurl 0.4.1 | 16 | 25 |
-| lix 2.96.0, 2.97.0-pre | 13, 13 | 15, 15 |
-| nix-functional-tests 2.34.9 | 13 | 13 |
-| ~25 others (hg extensions, apps) | 1-4 each | 1-5 each |
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-(exclusive: eliminated by only changing that package,
-reach: all attributes depending on it.)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Most of them are indirect or due to its use in some tests (`nativeCheckInput`).
-We could break the mass rebuild, perhaps by moving those tests to passthru.
-
-Best candidate I see for the passthru tests are:
-- [ ] `pdm-backend`: ~~https://github.com/NixOS/nixpkgs/pull/597989~~ https://github.com/NixOS/nixpkgs/pull/598106
-- [ ] `pytest-benchmark`
-- [ ] `versioningit`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/597980
+GitHub: https://github.com/NixOS/nixpkgs/pull/597982
+base-commit: 1c9a3d287cfc025d3dd0a51353e4dcd9ab7beb80
