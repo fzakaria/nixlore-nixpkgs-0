@@ -1,74 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dua: 3.1.0 -> 3.1.1
-Date: Sat, 05 Dec 2026 05:33:26 +0000
-Message-ID: <597726.c7432712835@nixpkgs.nixlore.dev>
-In-Reply-To: <597726@nixpkgs.nixlore.dev>
-References: <597726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nexusformat: 2.1.0 -> 2.2.0
+Date: Sat, 05 Dec 2026 05:41:21 +0000
+Message-ID: <597738.c7432810104@nixpkgs.nixlore.dev>
+In-Reply-To: <597738@nixpkgs.nixlore.dev>
+References: <597738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597726#issuecomment-7432712835
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597738#issuecomment-7432810104
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`4a3b94c`](https://github.com/Defelo/nixpkgs-review-gha/commit/4a3b94c280cebb0175f6d7e61f71aafdeeb2e95f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`4e26157`](https://github.com/Defelo/nixpkgs-review-gha/commit/4e26157014bd1c69d0854dbf54c243ef717f5549))
 
-Command: `nixpkgs-review pr 597726 --tests`
-Commit: [`8b56838decfb3e7a6203cb3551f91c34cd5e733a`](https://github.com/NixOS/nixpkgs/commit/8b56838decfb3e7a6203cb3551f91c34cd5e733a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b56838decfb3e7a6203cb3551f91c34cd5e733a..pull/597726/head))
-Merge: [`3c601e9e2ff8f2f66e75bf9eb88a37f478f77ad6`](https://github.com/NixOS/nixpkgs/commit/3c601e9e2ff8f2f66e75bf9eb88a37f478f77ad6)
+Command: `nixpkgs-review pr 597738`
+Commit: [`eaf5ad3bb9a56a03fd96d56a63e113317247bc2b`](https://github.com/NixOS/nixpkgs/commit/eaf5ad3bb9a56a03fd96d56a63e113317247bc2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eaf5ad3bb9a56a03fd96d56a63e113317247bc2b..pull/597738/head))
+Merge: [`2e1c46a0d9669de359d01a6e1666ad4160e94300`](https://github.com/NixOS/nixpkgs/commit/2e1c46a0d9669de359d01a6e1666ad4160e94300)
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/47483383364/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/8bmmvkb7ap7fhprifp1s9zbhvdv5j913-dua-3.1.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/qnbzxr37zyvshq2sw3s030xd23mjbwgf-dua-3.1.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/ipmzsq87w5wizyzkw5dyhvmdankb2xd8-dua-3.1.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- dua
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47483075059/attempts/1
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+### `aarch64-darwin` (sandbox = true)
 
-- dua
+  :x: 2 packages failed to build:
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- dua
+- python313Packages.nexusformat
+- python314Packages.nexusformat
