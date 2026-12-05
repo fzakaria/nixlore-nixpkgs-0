@@ -1,15 +1,15 @@
-From: "Diax170" <Diax170@users.noreply.github.com>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scroll: init at 1.12.21
-Date: Sat, 28 Nov 2026 11:14:14 +0000
-Message-ID: <544657.c7238417418@nixpkgs.nixlore.dev>
-In-Reply-To: <544657@nixpkgs.nixlore.dev>
-References: <544657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/step-ca: set a default address, add step-cli to system path
+Date: Sat, 05 Dec 2026 18:19:21 +0000
+Message-ID: <544962.c7443023231@nixpkgs.nixlore.dev>
+In-Reply-To: <544962@nixpkgs.nixlore.dev>
+References: <544962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#issuecomment-7238417418
-X-GitHub-Login: Diax170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544962#issuecomment-7443023231
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just learned about `.overrideAttrs` and `.override`, I'll make use of them later. Converting to draft for now
+@SuperSandro2000 bitte rebase damit es die Ci neu anschubst.
