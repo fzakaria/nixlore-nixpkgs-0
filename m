@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpu-viewer: 4.05 -> 4.10
-Date: Sat, 05 Dec 2026 15:38:31 +0000
-Message-ID: <597977.patch.ce834014801d@nixpkgs.nixlore.dev>
-In-Reply-To: <597977@nixpkgs.nixlore.dev>
-References: <597977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtk: 1.2.1 -> 1.3.0
+Date: Sat, 05 Dec 2026 15:38:51 +0000
+Message-ID: <597967.c7440611294@nixpkgs.nixlore.dev>
+In-Reply-To: <597967@nixpkgs.nixlore.dev>
+References: <597967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597977/commits/ce834014801d92e57b9b34ca99e0666ca2e8dfb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597967#issuecomment-7440611294
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpu-viewer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gp/gpu-viewer/package.nix b/pkgs/by-name/gp/gpu-viewer/package.nix
-index cb9ee14c3708..499516d2fcad 100644
---- a/pkgs/by-name/gp/gpu-viewer/package.nix
-+++ b/pkgs/by-name/gp/gpu-viewer/package.nix
-@@ -29,14 +29,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gpu-viewer";
--  version = "4.05";
-+  version = "4.10";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "arunsivaramanneo";
-     repo = "gpu-viewer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-B+tjIDpoItGKTm0R1Yj+hKYZCxncdQP7p6ijOA2EAgM=";
-+    hash = "sha256-hzpJ0nmxqhI1bt5fB21eaeU8rEGCCzBnqUajjhOTCJk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 597967`
+Commit: [`415c81b440b2061f01cba353bc219ac7112d25d5`](https://github.com/NixOS/nixpkgs/commit/415c81b440b2061f01cba353bc219ac7112d25d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/415c81b440b2061f01cba353bc219ac7112d25d5..pull/597967/head))
+Merge: [`3949b26b8dc740d5680f70f690d90f769c38f0bc`](https://github.com/NixOS/nixpkgs/commit/3949b26b8dc740d5680f70f690d90f769c38f0bc)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/47535530302/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- rtk
