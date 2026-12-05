@@ -1,27 +1,24 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
-Date: Sat, 05 Dec 2026 13:12:34 +0000
-Message-ID: <515601.c7438552528@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 15:03:56 +0000
+Message-ID: <515601.c7440096087@nixpkgs.nixlore.dev>
 In-Reply-To: <515601@nixpkgs.nixlore.dev>
 References: <515601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-7438552528
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-7440096087
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I made a slightly different version of this package in #597475. I really need a modern GnuPG [..]
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That PR was unexpectedly self-merged by @peti just now. 
 
-Command: `nixpkgs-review pr 515601`
-Commit: `df26436042a940685fa17d0933feeb4b1255c000`
+- https://github.com/NixOS/nixpkgs/pull/597475
 
----
-### `x86_64-linux`
+Bypassing the effort and decisions here.
 
-  ✅ 1 package built:
 
-- gnupg_25_experimental
+Cc: @NixOS/moderation
