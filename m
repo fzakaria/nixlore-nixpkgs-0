@@ -1,31 +1,24 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-bench: enable structuredAttrs
-Date: Sat, 05 Dec 2026 17:08:34 +0000
-Message-ID: <598027.patch.6d19c5d7abce@nixpkgs.nixlore.dev>
-In-Reply-To: <598027@nixpkgs.nixlore.dev>
-References: <598027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] xterm: 412 -> 413
+Date: Sat, 05 Dec 2026 17:10:09 +0000
+Message-ID: <598028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598027/commits/6d19c5d7abce510052eb82e90f7b7974a9a62e35
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kube-bench/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `staging-26.11`, triggered by a label in #597439.
 
-diff --git a/pkgs/by-name/ku/kube-bench/package.nix b/pkgs/by-name/ku/kube-bench/package.nix
-index 6872f53aa0f6..c5ed47485242 100644
---- a/pkgs/by-name/ku/kube-bench/package.nix
-+++ b/pkgs/by-name/ku/kube-bench/package.nix
-@@ -45,6 +45,8 @@ buildGoModule (finalAttrs: {
-   doInstallCheck = true;
-   versionCheckProgramArg = "version";
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://github.com/aquasecurity/kube-bench";
-     changelog = "https://github.com/aquasecurity/kube-bench/releases/tag/v${finalAttrs.version}";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598028
+base-commit: df9d7807ab3770974de9012234373ee4a7c6cee9
