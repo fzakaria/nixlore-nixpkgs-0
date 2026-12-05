@@ -1,17 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zaz: fix build on darwin
-Date: Sat, 05 Dec 2026 10:13:35 +0000
-Message-ID: <597835.c7436290837@nixpkgs.nixlore.dev>
-In-Reply-To: <597835@nixpkgs.nixlore.dev>
-References: <597835@nixpkgs.nixlore.dev>
+Subject: Re: librewolf: firefox module selected language packs fail for librewolf 161.0.1-1
+Date: Sat, 05 Dec 2026 10:17:10 +0000
+Message-ID: <597863.c7436335411@nixpkgs.nixlore.dev>
+In-Reply-To: <597863@nixpkgs.nixlore.dev>
+References: <597863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597835#issuecomment-7436290837
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597863#issuecomment-7436335411
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the packages you fixed for darwin, can you add yourself as maintainer? Because the changes to keep darwin support are non-trivial. Otherwise fine.
+See https://github.com/NixOS/nixpkgs/issues/509190#issuecomment-4231326794
 
-Sure, I can do that. The gaming packages are in a list tracked by the gaming team (https://nixkeeper.com/?team=Gaming) so I would receive a notification if any fail, but I'd actually prefer to receive pings too. :) I will include myself as maintainer for those in a sec.
+Librewolf does not support installing languagepacks. The fix should be to add all of them at build time. This is what upstream does.
