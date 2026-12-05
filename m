@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stalwart-migrate: 1.0.9 -> 1.1.0
-Date: Sat, 05 Dec 2026 19:34:06 +0000
-Message-ID: <598070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart-migrate: 1.0.9 -> 1.1.0
+Date: Sat, 05 Dec 2026 19:34:07 +0000
+Message-ID: <598070.patch.79e8a1e23f71@nixpkgs.nixlore.dev>
+In-Reply-To: <598070@nixpkgs.nixlore.dev>
+References: <598070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598070/commits/79e8a1e23f71e02cff796a41e176a697615445b1
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 * diff: https://github.com/stalwartlabs/stalwart-migrate/compare/v1.0.9...v1.1.0
 * changelog: https://github.com/stalwartlabs/stalwart-migrate/releases/tag/v1.1.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+* ignore flaky test, `write_slots_bound_the_account_split`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598070
-base-commit: 8806b8911bc94a5375fb05a95c8184a3948d66d9
+ pkgs/by-name/st/stalwart-migrate/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stalwart-migrate/package.nix b/pkgs/by-name/st/stalwart-migrate/package.nix
+index d2c6e8c8295b..365f0e6c68db 100644
+--- a/pkgs/by-name/st/stalwart-migrate/package.nix
++++ b/pkgs/by-name/st/stalwart-migrate/package.nix
+@@ -19,16 +19,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stalwart-migrate" + lib.optionalString withEnterprise "-${variant}";
+-  version = "1.0.9";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stalwartlabs";
+     repo = "stalwart-migrate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gw0P3WbqCih7Vp/4jr19bJ/5N5lZHERZJsuRM6xiuus=";
++    hash = "sha256-T2i50ExWmafbBa5yHbH1B3kX7ijsDmqtJfTt2JumTt0=";
+   };
+ 
+-  cargoHash = "sha256-VKbl7EoOQHk6OszygKW+vnuPOzjNVh9A5F3BO7k6Jfg=";
++  cargoHash = "sha256-ri8RSBoS3fYHJ5cGdfUQMjUf7PXYJz+/NThpEjsA/rY=";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -73,6 +73,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoTestFlags = finalAttrs.cargoBuildFlags;
+ 
++  checkFlags = map (test: "--skip=${test}") [
++    # flaky test, may fail due to:
++    #  thread 'write_slots_bound_the_account_split' (348591) panicked at crates/migrate/tests/orchestrator.rs:1620:5:
++    #  peak 1
++    "write_slots_bound_the_account_split"
++  ];
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
