@@ -1,40 +1,53 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] softhsm: enable structuredAttrs
-Date: Sat, 05 Dec 2026 19:50:58 +0000
-Message-ID: <598077.patch.0a244ce36fa5@nixpkgs.nixlore.dev>
-In-Reply-To: <598077@nixpkgs.nixlore.dev>
-References: <598077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] python3Packages.pdm-backend: move hg tests to mercurial.passthru.tests
+Date: Sat, 05 Dec 2026 21:14:53 +0000
+Message-ID: <598106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598077/commits/0a244ce36fa5fa8f80b80dfdf7a2966055ae5376
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598106
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/softhsm/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This moves the mercurial-related tests of pdm-backend to the passthru tests of the mercurial package, to avoid mercurial package updates cascading into mass rebuilds (~8k packages each time).
 
-diff --git a/pkgs/by-name/so/softhsm/package.nix b/pkgs/by-name/so/softhsm/package.nix
-index ce734c965c2b..0a8a56c7dc3b 100644
---- a/pkgs/by-name/so/softhsm/package.nix
-+++ b/pkgs/by-name/so/softhsm/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "softhsm";
-     repo = "SoftHSMv2";
--    rev = "${finalAttrs.version}";
-+    tag = finalAttrs.version;
-     hash = "sha256-gwqdgGCVPQwPkE6gFlZxZdk6Ln/qZn3CmMfbcLm9p04=";
-   };
- 
-@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = "rm -rf $out/var";
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://www.softhsm.org/";
-     description = "Cryptographic store accessible through a PKCS #11 interface";
+Github: see issue https://github.com/NixOS/nixpkgs/issues/597980
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598106
+base-commit: cd808d879224026945743fff6bad7f4d9432c32e
