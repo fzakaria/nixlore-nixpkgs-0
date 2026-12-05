@@ -1,30 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "vavakado" <vavakado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koffan: 2.17.0 -> 2.18.1
-Date: Sat, 05 Dec 2026 11:31:56 +0000
-Message-ID: <597808.c7437250005@nixpkgs.nixlore.dev>
-In-Reply-To: <597808@nixpkgs.nixlore.dev>
-References: <597808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard: 3.0.5 -> 3.0.6
+Date: Sat, 05 Dec 2026 11:47:18 +0000
+Message-ID: <597862.c7437443000@nixpkgs.nixlore.dev>
+In-Reply-To: <597862@nixpkgs.nixlore.dev>
+References: <597862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597808#issuecomment-7437250005
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597862#issuecomment-7437443000
+X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 597808`
-Commit: [`1e0da9efab55220ccdfa6bfcfe1859dd67df4fee`](https://github.com/NixOS/nixpkgs/commit/1e0da9efab55220ccdfa6bfcfe1859dd67df4fee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e0da9efab55220ccdfa6bfcfe1859dd67df4fee..pull/597808/head))
-Merge: [`61609645893b353f3f31390d28787690c45ceecb`](https://github.com/NixOS/nixpkgs/commit/61609645893b353f3f31390d28787690c45ceecb)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47514352253/attempts/1
+Command: `nixpkgs-review pr 597862`
+Commit: `1edddf454b9da229ebafc10a09d8fa1fb3a621c7`
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  ✅ 1 package built:
 
-- koffan
+- picard
