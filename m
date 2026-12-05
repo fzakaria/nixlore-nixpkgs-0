@@ -1,33 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
-Date: Fri, 04 Dec 2026 11:43:49 +0000
-Message-ID: <597473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dorion: 6.13.2 -> 7.0.1
+Date: Sat, 05 Dec 2026 22:48:48 +0000
+Message-ID: <579758.c7447077203@nixpkgs.nixlore.dev>
+In-Reply-To: <579758@nixpkgs.nixlore.dev>
+References: <579758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579758#issuecomment-7447077203
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204114349.BUdw0ocXQOM5E7lrGrv08GaLQhl_c80n20V5PHI7E6E@z>
 
-This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
+## `nixpkgs-review` result
 
-##### Helpful links
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
-
-##### Important breakages
-_nothing so far :-)_
+Command: `nixpkgs-review pr 579758`
+Commit: `4ab60fd76d443d6367e88129298157a43192e955`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597473
-base-commit: 341c55677693042aef6afec31bc50eed951d33ec
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dorion
