@@ -1,45 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: 2.5.12 -> 2.5.13
-Date: Sat, 05 Dec 2026 14:56:02 +0000
-Message-ID: <597958.patch.c407f6e9955b@nixpkgs.nixlore.dev>
-In-Reply-To: <597958@nixpkgs.nixlore.dev>
-References: <597958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigeons: 0.2.4 -> 0.2.5
+Date: Sat, 05 Dec 2026 14:56:29 +0000
+Message-ID: <597900.c7439990770@nixpkgs.nixlore.dev>
+In-Reply-To: <597900@nixpkgs.nixlore.dev>
+References: <597900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597958/commits/c407f6e9955b67b97b5d0f26e6131939cd5903a3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597900#issuecomment-7439990770
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 880d141f89f63db8f6f38ebe5210bd2fc06db3ca)
----
- pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index 4c259909ac72..b3c4e7c6043b 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -9,7 +9,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
--  version = "2.5.12";
-+  version = "2.5.13";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -18,10 +18,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     tag = finalAttrs.version;
--    hash = "sha256-AibXoazv1d79ORKF4CERMz0LauTxO2wAGohDd1szz5U=";
-+    hash = "sha256-4pmSkrEa4YdIyNuxfY1umt1QKYqpQX3O7ZUEqH1f6ws=";
-   };
- 
--  npmDepsHash = "sha256-qR2DmvaflGcsACy4Jb91SY2XBB4HlCJOTG1iUHTSHUc=";
-+  npmDepsHash = "sha256-zwTMcKE9H6uQYtBhsPgjoi00NQ4rzj2o3DRtVI3OQbo=";
- 
-   patches = [
-     # Fixes the permissions of the database being not set correctly
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+
+Command: `nixpkgs-review pr 597900`
+Commit: [`78a58e3870850e0b37c50411e45e63e4b19d320d`](https://github.com/NixOS/nixpkgs/commit/78a58e3870850e0b37c50411e45e63e4b19d320d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78a58e3870850e0b37c50411e45e63e4b19d320d..pull/597900/head))
+Merge: [`4098af7e9cab4fee3d6622e062216f82430bd209`](https://github.com/NixOS/nixpkgs/commit/4098af7e9cab4fee3d6622e062216f82430bd209)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47531250771/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- pigeons
