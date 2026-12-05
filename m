@@ -1,29 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.auth_oidc: 1.2.1 -> 1.4.0
-Date: Fri, 04 Dec 2026 19:22:13 +0000
-Message-ID: <596588.c7421772172@nixpkgs.nixlore.dev>
-In-Reply-To: <596588@nixpkgs.nixlore.dev>
-References: <596588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiopnsense: 1.4.1 -> 1.6.2
+Date: Sat, 05 Dec 2026 00:14:56 +0000
+Message-ID: <596585.c7428040319@nixpkgs.nixlore.dev>
+In-Reply-To: <596585@nixpkgs.nixlore.dev>
+References: <596585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596588#issuecomment-7421772172
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596585#issuecomment-7428040319
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaredmontoya wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 596585`
+Commit: `3add18e466a2c8f0def135537a5dc2292f98bba4`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.aiopnsense
+- tests.home-assistant-components.opnsense
