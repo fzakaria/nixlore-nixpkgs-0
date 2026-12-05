@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mio" <mio@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] qbittorrent-enhanced: fix Darwin build with Qt 6.12
-Date: Sat, 05 Dec 2026 13:32:57 +0000
-Message-ID: <597927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbittorrent-enhanced: fix Darwin build with Qt 6.12
+Date: Sat, 05 Dec 2026 13:32:58 +0000
+Message-ID: <597927.patch.31bfdfa7c232@nixpkgs.nixlore.dev>
+In-Reply-To: <597927@nixpkgs.nixlore.dev>
+References: <597927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597927/commits/31bfdfa7c232d24ed95cb879852ac7ba2a35b703
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592454.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 419ecd481c1d1b3086e232bec82d1ad72b25aa1a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597927
-base-commit: 38414b8be542c553227a068d33643cd55a0a4139
+ pkgs/by-name/qb/qbittorrent-enhanced/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/qb/qbittorrent-enhanced/package.nix b/pkgs/by-name/qb/qbittorrent-enhanced/package.nix
+index 31ee4a365f90..d48125e026dc 100644
+--- a/pkgs/by-name/qb/qbittorrent-enhanced/package.nix
++++ b/pkgs/by-name/qb/qbittorrent-enhanced/package.nix
+@@ -16,6 +16,11 @@
+     hash = "sha256-frAmiYQekEzIgWeSqHVAlTY5u6j7eH8Nx8MaqHjZU9E=";
+   };
+ 
++  postPatch = (old.postPatch or "") + ''
++    substituteInPlace src/gui/log/loglistview.cpp src/gui/optionsdialog.cpp \
++      --replace-fail "#ifdef Q_OS_MAC" "#ifdef Q_OS_MACOS"
++  '';
++
+   meta = old.meta // {
+     description = "Unofficial enhanced version of qBittorrent, a BitTorrent client";
+     homepage = "https://github.com/c0re100/qBittorrent-Enhanced-Edition";
