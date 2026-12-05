@@ -1,38 +1,43 @@
-From: "euxane" <euxane.trangirard@euxane.eu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mercurial: fix passthru test (skip two sandbox-dependent tests)
+Subject: [PATCH 1/1] uptime-kuma: 2.5.12 -> 2.5.13
 Date: Sat, 05 Dec 2026 14:55:53 +0000
-Message-ID: <597956.patch.007c52a5607b@nixpkgs.nixlore.dev>
-In-Reply-To: <597956@nixpkgs.nixlore.dev>
-References: <597956@nixpkgs.nixlore.dev>
+Message-ID: <597957.patch.d1ee3af969ad@nixpkgs.nixlore.dev>
+In-Reply-To: <597957@nixpkgs.nixlore.dev>
+References: <597957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597956/commits/007c52a5607b4793522261a8429098d80f2858d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597957/commits/d1ee3af969ad1e17c1e99d9aaaa035db26932061
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c90100365642021eda93a04d8df53fa6b82bafb0)
+(cherry picked from commit 880d141f89f63db8f6f38ebe5210bd2fc06db3ca)
 ---
- pkgs/by-name/me/mercurial/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
-index 3305e2c18900..b9b9cc931f4e 100644
---- a/pkgs/by-name/me/mercurial/package.nix
-+++ b/pkgs/by-name/me/mercurial/package.nix
-@@ -272,6 +272,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-               test-profile.t
-               test-simple-update.t
+diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
+index 09065ce9808a..1285c9843f3f 100644
+--- a/pkgs/by-name/up/uptime-kuma/package.nix
++++ b/pkgs/by-name/up/uptime-kuma/package.nix
+@@ -9,16 +9,16 @@
  
-+              # inverted "suidbit" check runs a section setting the setgid bit,
-+              # which the Nix sandbox denies, then crashes in the warning path
-+              test-remotefilelog-permissions.t
-+
-+              # mmap is disabled on unknown filesystems such as ZFS before 7.3
-+              # https://www.mercurial-scm.org/repo/hg/rev/475535523012
-+              test-revlog-mmapindex.t
-+
-               EOF
+ buildNpmPackage (finalAttrs: {
+   pname = "uptime-kuma";
+-  version = "2.5.12";
++  version = "2.5.13";
  
-               export HGTEST_REAL_HG="${mercurial}/bin/hg"
+   src = fetchFromGitHub {
+     owner = "louislam";
+     repo = "uptime-kuma";
+     tag = finalAttrs.version;
+-    hash = "sha256-AibXoazv1d79ORKF4CERMz0LauTxO2wAGohDd1szz5U=";
++    hash = "sha256-4pmSkrEa4YdIyNuxfY1umt1QKYqpQX3O7ZUEqH1f6ws=";
+   };
+ 
+-  npmDepsHash = "sha256-qR2DmvaflGcsACy4Jb91SY2XBB4HlCJOTG1iUHTSHUc=";
++  npmDepsHash = "sha256-zwTMcKE9H6uQYtBhsPgjoi00NQ4rzj2o3DRtVI3OQbo=";
+ 
+   patches = [
+     # Fixes the permissions of the database being not set correctly
