@@ -1,56 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mo-viewer: 1.8.0 -> 1.8.2
-Date: Sat, 05 Dec 2026 07:30:05 +0000
-Message-ID: <597831.patch.b823d533dc79@nixpkgs.nixlore.dev>
-In-Reply-To: <597831@nixpkgs.nixlore.dev>
-References: <597831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ty: 1.1.0 -> 1.3.0
+Date: Sat, 05 Dec 2026 07:31:16 +0000
+Message-ID: <597832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597831/commits/b823d533dc7902a91382b47906e4361ae660de17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597832
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mo-viewer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changelog:
+- https://github.com/astral-sh/ty/releases/tag/1.2.0
+- https://github.com/astral-sh/ty/releases/tag/1.3.0
 
-diff --git a/pkgs/by-name/mo/mo-viewer/package.nix b/pkgs/by-name/mo/mo-viewer/package.nix
-index 940fc7924741..5d56d6d4b61a 100644
---- a/pkgs/by-name/mo/mo-viewer/package.nix
-+++ b/pkgs/by-name/mo/mo-viewer/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mo-viewer";
--  version = "1.8.0";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "mo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ITHJJT3xbA2HXwU2YVetyKlmNmlhwdFTiY0azH6Mgtk=";
-+    hash = "sha256-PI53zs/E3grJhfXfUjhdwQgAbwk0klbexYFzwB6q7ZA=";
-   };
- 
-   frontend = stdenvNoCC.mkDerivation (finalFrontendAttrs: {
-@@ -52,7 +52,7 @@ buildGoModule (finalAttrs: {
-       sourceRoot = "${finalFrontendAttrs.src.name}/internal/frontend";
-       pnpm = pnpm_10;
-       fetcherVersion = 4;
--      hash = "sha256-PpDGiEZXh5vjaiIZku4fInnu9xrdMyY4RYCkw0Eapa4=";
-+      hash = "sha256-RXQZJAl0fFvX77XINvcsnTnSy4br84zN8La+lEN1M+o=";
-     };
- 
-     nativeBuildInputs = [
-@@ -74,7 +74,7 @@ buildGoModule (finalAttrs: {
-     '';
-   });
- 
--  vendorHash = "sha256-k5yOrB+3kVwC2DEJ63I+EycaT6BZPmkkRLixaDntETU=";
-+  vendorHash = "sha256-nWqJpCJ309kHb4VZD2sXgVxdmmattTClkMR4mpx6G5A=";
- 
-   preBuild = ''
-     cp -r ${finalAttrs.frontend} internal/static/dist
+Diff: https://github.com/astral-sh/ty/compare/1.1.0...1.3.0
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597832
+base-commit: c3ade033fcc44f085852a37472bbc524dd86ab57
