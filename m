@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snyk: 1.1309.0 -> 1.1309.1
-Date: Sat, 05 Dec 2026 04:34:37 +0000
-Message-ID: <597798.patch.698fff4ee57f@nixpkgs.nixlore.dev>
-In-Reply-To: <597798@nixpkgs.nixlore.dev>
-References: <597798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nezha: 2.8.2 -> 2.8.4
+Date: Sat, 05 Dec 2026 04:35:08 +0000
+Message-ID: <597797.c7431946397@nixpkgs.nixlore.dev>
+In-Reply-To: <597797@nixpkgs.nixlore.dev>
+References: <597797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597798/commits/698fff4ee57f4a664a8b0d141a2e1b68bc7c86c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597797#issuecomment-7431946397
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snyk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/sn/snyk/package.nix b/pkgs/by-name/sn/snyk/package.nix
-index 9df3e4140a25..81d4fe253d1c 100644
---- a/pkgs/by-name/sn/snyk/package.nix
-+++ b/pkgs/by-name/sn/snyk/package.nix
-@@ -12,13 +12,13 @@ buildNpmPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "snyk";
--  version = "1.1309.0";
-+  version = "1.1309.1";
- 
-   src = fetchFromGitHub {
-     owner = "snyk";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4lsf6JZj+HoBZ5JlZPrIUvjJ2sa01hxS2fCwtGat79g=";
-+    hash = "sha256-sWjTxATKNI30h4vbHOZ/aCaOaFxmmYG2tup9hMfqG/s=";
- 
-     # TODO: Remove once https://github.com/snyk/cli/pull/6924 is released.
-     postFetch = ''
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
- 
-   npmDepsFetcherVersion = 2;
- 
--  npmDepsHash = "sha256-6mUScBliM4Srt/qLAOgMu4Lr6TvN9/ybQRSRxFZap1o=";
-+  npmDepsHash = "sha256-zTbYT/Xki/q7I4R1mFFd7O3HKc7N/vUdb2SR1LntHnE=";
- 
-   nodejs = nodejs_24;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
