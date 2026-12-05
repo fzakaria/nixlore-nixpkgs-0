@@ -1,38 +1,52 @@
-From: "Moraxyc" <i@qaq.li>
+From: "oberth-effect" <oberth-effect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ld-audit-search-mod: take the loader name from the expanded dynamic linker
-Date: Sat, 05 Dec 2026 16:54:25 +0000
-Message-ID: <598019.patch.ca5843c36f27@nixpkgs.nixlore.dev>
-In-Reply-To: <598019@nixpkgs.nixlore.dev>
-References: <598019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nexusformat: add missing dependencies
+Date: Sat, 05 Dec 2026 16:55:24 +0000
+Message-ID: <598020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598019/commits/ca5843c36f27b1d70ff968f795cfa561fc8420ea
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598020
+X-GitHub-Login: oberth-effect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ld/ld-audit-search-mod/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+New dependencies were added at some point which the tests did not catch. As a result, some functionality such as `nxinspect` was broken.
+Adding the missing `packaging` and `pygments` dependency.
 
-diff --git a/pkgs/by-name/ld/ld-audit-search-mod/package.nix b/pkgs/by-name/ld/ld-audit-search-mod/package.nix
-index 0f88d156b38a..715d577a519c 100644
---- a/pkgs/by-name/ld/ld-audit-search-mod/package.nix
-+++ b/pkgs/by-name/ld/ld-audit-search-mod/package.nix
-@@ -27,10 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
--    (lib.cmakeFeature "NIX_RTLD_NAME" (baseNameOf stdenv.cc.bintools.dynamicLinker))
-     (lib.cmakeFeature "NIX_STORE_DIR" storeDir)
-   ];
- 
-+  # dynamicLinker can be a shell glob; use the path the wrapper expanded.
-+  preConfigure = ''
-+    cmakeFlagsArray+=("-DNIX_RTLD_NAME=$(basename "$(< ${stdenv.cc.bintools}/nix-support/dynamic-linker)")")
-+  '';
-+
-   meta = {
-     inherit (finalAttrs.src.meta) homepage;
-     description = "Audit module that modifies ld.so library search behavior";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598020
+base-commit: 9b74401155f4a209fdf39f411b3df5fd80e1d3a3
