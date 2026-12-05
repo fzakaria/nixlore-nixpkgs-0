@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.petl: 1.7.29 -> 1.8.0
-Date: Sat, 05 Dec 2026 12:48:37 +0000
-Message-ID: <578678.c7438234282@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 12:55:29 +0000
+Message-ID: <578678.merged.1796475329@nixpkgs.nixlore.dev>
 In-Reply-To: <578678@nixpkgs.nixlore.dev>
 References: <578678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578678#issuecomment-7438234282
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578678
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578678 --package headroom`
-Commit: `7b64eeb347fc894df02916eeca26b9761a8db7ca`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- headroom
+Merged into master as 846831b60575cfe767995df719c9916b41996f14.
