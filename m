@@ -1,17 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdl2-compat: enable strictDeps, structuredAttrs, add cmakeConfigModules/hasCmakeConfigModules
-Date: Sat, 05 Dec 2026 09:06:29 +0000
-Message-ID: <597525.r6201935193@nixpkgs.nixlore.dev>
-In-Reply-To: <597525@nixpkgs.nixlore.dev>
-References: <597525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: add alsa-lib and libpulseaudio for attention sounds
+Date: Sat, 05 Dec 2026 09:07:47 +0000
+Message-ID: <597485.r6201940890@nixpkgs.nixlore.dev>
+In-Reply-To: <597485@nixpkgs.nixlore.dev>
+References: <597485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597525#pullrequestreview-6201935193
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597485#pullrequestreview-6201940890
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Reviewed-by: MishowHD <MishowHD@users.noreply.github.com>
