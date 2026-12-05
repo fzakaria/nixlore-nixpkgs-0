@@ -1,15 +1,27 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inventory of Crypto libraries
-Date: Sat, 05 Dec 2026 23:05:35 +0000
-Message-ID: <598096.c7447295556@nixpkgs.nixlore.dev>
-In-Reply-To: <598096@nixpkgs.nixlore.dev>
-References: <598096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
+Date: Sat, 05 Dec 2026 23:06:48 +0000
+Message-ID: <598119.rc4813878226@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.rc4813763338@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.rc4813763338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7447295556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813878226
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably worth adding [`ring`](https://github.com/briansmith/ring), which is used by some packages like `bbox` or `hickory-dns` (until [30 min ago](https://github.com/hickory-dns/hickory-dns/commit/32bbac6b4ea906a4260d1787e9fbecfe0a5a611e) lol)
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # dev-dependencies force crypto-nettle for tests
+> +  checkInputs = [ nettle ];
+> +
+> +  # OpenSSL backend for PQC support
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [
+> +    "crypto-openssl"
+> +    "dane-client"
+
+I think the feature is useful, so you should include it. My comment is moreso that you should mention it in the commit message/body.
