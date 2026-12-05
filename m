@@ -1,23 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildEnv: enable strictDeps
-Date: Thu, 03 Dec 2026 15:20:05 +0000
-Message-ID: <555734.rc4786907462@nixpkgs.nixlore.dev>
-In-Reply-To: <555734.rc4777995731@nixpkgs.nixlore.dev>
-References: <555734@nixpkgs.nixlore.dev> <555734.rc4777995731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: split desktop app into t3code-desktop and t3code-cli
+Date: Sat, 05 Dec 2026 02:59:52 +0000
+Message-ID: <555814.c7430709188@nixpkgs.nixlore.dev>
+In-Reply-To: <555814@nixpkgs.nixlore.dev>
+References: <555814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734#discussion_r4786907462
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555814#issuecomment-7430709188
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
-> @@ -337,18 +337,41 @@ let
->      };
->    };
->  
-> +  tests-strictDeps = {
-> +    testStrictDepsExplicitlyFalse = {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Changed the test names with the latest force push.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3565
