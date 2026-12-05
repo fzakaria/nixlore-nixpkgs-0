@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cameractrls: fix snd_seq_client_info struct layout
-Date: Sat, 05 Dec 2026 10:23:40 +0000
-Message-ID: <597586.c7436416881@nixpkgs.nixlore.dev>
-In-Reply-To: <597586@nixpkgs.nixlore.dev>
-References: <597586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.eigenpy: 3.13.0 -> 3.14.0 + clean, jrl-cmakemodules: fix, python3Packages.coal: add python3Packages.eigenpy.withCholmod support
+Date: Sat, 05 Dec 2026 13:16:32 +0000
+Message-ID: <597560.rc4811147455@nixpkgs.nixlore.dev>
+In-Reply-To: <597560.patch.c02aa1b87e31@nixpkgs.nixlore.dev>
+References: <597560@nixpkgs.nixlore.dev> <597560.patch.c02aa1b87e31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597586#issuecomment-7436416881
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597560#discussion_r4811147455
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597876
+> diff --git a/pkgs/development/python-modules/coal/default.nix b/pkgs/development/python-modules/coal/default.nix
+> @@ -35,6 +36,12 @@ toPythonModule (
+>      ++ super.propagatedBuildInputs
+>      ++ lib.optional buildStandalone coal;
+>  
+> +    buildInputs =
+> +      super.buildInputs
+> +      ++ lib.optional eigenpy.withCholmod [
+> +        suitesparse
+> +      ];
+
+```suggestion
+      ++ lib.optional eigenpy.withCholmod suitesparse;
+```
