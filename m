@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.*: change implicit rename to warning
-Date: Thu, 03 Dec 2026 22:41:24 +0000
-Message-ID: <590468.c7394554936@nixpkgs.nixlore.dev>
-In-Reply-To: <590468@nixpkgs.nixlore.dev>
-References: <590468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: set meta.mainProgram on Linux
+Date: Sat, 05 Dec 2026 00:13:52 +0000
+Message-ID: <590488.c7428019136@nixpkgs.nixlore.dev>
+In-Reply-To: <590488@nixpkgs.nixlore.dev>
+References: <590488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590468#issuecomment-7394554936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590488#issuecomment-7428019136
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #597239
+oh, mkDerivation now sets `env.NIX_MAIN_PROGRAM` :thinking:
