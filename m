@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plangothic: init at 2.9.5795
-Date: Fri, 27 Nov 2026 23:54:56 +0000
-Message-ID: <554912.merged.1795823696@nixpkgs.nixlore.dev>
-In-Reply-To: <554912@nixpkgs.nixlore.dev>
-References: <554912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sklearn2pmml: 0.132.0 -> 0.133.1
+Date: Sat, 05 Dec 2026 06:56:16 +0000
+Message-ID: <554560.c7433743542@nixpkgs.nixlore.dev>
+In-Reply-To: <554560@nixpkgs.nixlore.dev>
+References: <554560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554912
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554560#issuecomment-7433743542
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09cbe200c2e2c51495c98fdc3474e487e035c1a3.
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/597824
