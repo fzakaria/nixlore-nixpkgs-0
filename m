@@ -1,15 +1,17 @@
-From: "jgopel" <jgopel@users.noreply.github.com>
+From: "ndenissov" <ndenissov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/pki: add /etc/ssl/cert.pem compatibility link
-Date: Sat, 05 Dec 2026 00:56:57 +0000
-Message-ID: <591603.c7428783900@nixpkgs.nixlore.dev>
-In-Reply-To: <591603@nixpkgs.nixlore.dev>
-References: <591603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.128.0 -> 5.129.0
+Date: Sat, 05 Dec 2026 14:32:37 +0000
+Message-ID: <591588.c7439656126@nixpkgs.nixlore.dev>
+In-Reply-To: <591588@nixpkgs.nixlore.dev>
+References: <591588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591603#issuecomment-7428783900
-X-GitHub-Login: jgopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591588#issuecomment-7439656126
+X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt - Would you be able to take a look at this or pointing me at someone who could? You seem to have been active in this area recently and have a long history with it. Thank you!
+@NixOS/nixpkgs-merge-bot merge
+
+cc @ein-shved - did this command not work for me, or is this normal behavior? Maybe it's waiting for your approval specifically on this PR.
