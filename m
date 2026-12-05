@@ -1,53 +1,120 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xen: 4.22.0 -> 4.22.1 + two XSAs
-Date: Sat, 05 Dec 2026 11:04:30 +0000
-Message-ID: <597887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xen: 4.22.0 -> 4.22.1
+Date: Sat, 05 Dec 2026 11:04:31 +0000
+Message-ID: <597887.patch.44de23b2fad4@nixpkgs.nixlore.dev>
+In-Reply-To: <597887@nixpkgs.nixlore.dev>
+References: <597887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597887/commits/44de23b2fad43183b41c8ffb4dfa21bf8f8979e9
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates to the latest bugfix release, which includes all of our current XSA patches plus a bugfix to XSA-524.
-
-Patches with [XSA-542](https://xenbits.xen.org/xsa/advisory-542.html) and [XSA-543](https://xenbits.xen.org/xsa/advisory-543.html) which were not included in the tag.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597887
-base-commit: 675fbb349a076da422f0cec6e56661315059847e
+ pkgs/by-name/xe/xen/package.nix | 76 +--------------------------------
+ 1 file changed, 2 insertions(+), 74 deletions(-)
+
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index 63a1ff5b463e..28835cd2b895 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -189,7 +189,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xen";
+-  version = "4.22.0";
++  version = "4.22.1";
+ 
+   # This attribute can be overridden to correct the file paths in
+   # `passthru` when building an unstable Xen.
+@@ -201,78 +201,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0001-makefile-efi-output-directory.patch
+ 
+     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa509.patch";
+-      hash = "sha256-Ive95ewRsPe/Oq2NpqkcgXwKAi8pKJAF4eGQ9IkgM9A=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa510.patch";
+-      hash = "sha256-RxCN2TMqeXVjHZhqxLvhWE40vUkD52RDYNyd9+6K9mA=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa511.patch";
+-      hash = "sha256-y7TVcoXpeJoXnMOk1ESWyW53JbBTf8urrNYpwtmft/A=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa512-1.patch";
+-      hash = "sha256-Xky7ddRSd1d+Y/voEmsyiyMsU7NX/WM2/yOviaLv5gU=";
+-    })
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa512-2.patch";
+-      hash = "sha256-4LgqC1F22kFjiVWgiSb1hZazbBF2Fziiif0Scv+ynho=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa514.patch";
+-      hash = "sha256-Ez4IaQbsb27nmyfbrdUeuqaCLJY5YfkYS2Mh+Crlf2Q=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa515.patch";
+-      hash = "sha256-p4/eNfnR/KL1QZ+6Ml4eWyMibXr1DEcBzhQ6XrKVVhM=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa516.patch";
+-      hash = "sha256-k+3i0akBvIDz6EnEaas+tzzVFAD9/SAOpjBFA6WnDcA=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa517.patch";
+-      hash = "sha256-3IyzQwK3+rM0BulhaAUBQCceLp/AuiXZSKMHaCkeMy8=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa518.patch";
+-      hash = "sha256-/JGtNoreyCo7SNDVxCB9RuvpZLbWzJj8djcKp2jsEqE=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa519-1.patch";
+-      hash = "sha256-vQAUDNcfSm4fKqdNGnfJzURSEji33lWAFXmZ4Q8ByMc=";
+-    })
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa519-2.patch";
+-      hash = "sha256-dycKGN8YptATwc2bF/q+GOx3pGm/GXIv5On0BJnUgDc=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa520.patch";
+-      hash = "sha256-E2m+OOm7slNFV8t6Yhvbfn7FtBRE63GkCXMImQkDpnc=";
+-    })
+-
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa523-1.patch";
+-      hash = "sha256-/qCwbfdTPceZHReFDgLTuj5maaMk+N3gv/gADnv34ag=";
+-    })
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa523-2.patch";
+-      hash = "sha256-3b93RK4inVHFTVZjc5f1KSIbxpiPJah3MQ93wXSeVsM=";
+-    })
+   ]
+   ++ optionals (versionOlder finalAttrs.version "4.21") [
+     # Patch `libxl` to search for `qemu-system-i386` properly.
+@@ -295,7 +223,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "xen-project";
+     repo = "xen";
+     tag = "RELEASE-${finalAttrs.version}";
+-    hash = "sha256-airf4+QjornWQ9aH+cCpKzgVoLbsNduurXySDAv8clY=";
++    hash = "sha256-ux5mDeCIelxrbkoo3bsUXuXjbpAvqTkC8djzrl8B828=";
+   };
+ 
+   strictDeps = true;
