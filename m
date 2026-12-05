@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxai: 2.5.0 -> 2.6.0
-Date: Sat, 05 Dec 2026 04:18:13 +0000
-Message-ID: <597791.patch.74f3bf22bc29@nixpkgs.nixlore.dev>
-In-Reply-To: <597791@nixpkgs.nixlore.dev>
-References: <597791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libffiReal: 3.8.1 -> 3.8.3
+Date: Sat, 05 Dec 2026 04:18:47 +0000
+Message-ID: <597792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597791/commits/74f3bf22bc29ac08a16774fbe56bad679dc45afd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597792
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmuxai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog v3.8.2: https://github.com/libffi/libffi/releases/tag/v3.8.2
+changelog v3.8.3: https://github.com/libffi/libffi/releases/tag/v3.8.3
+diff: https://github.com/libffi/libffi/compare/v3.8.1...v3.8.3
 
-diff --git a/pkgs/by-name/tm/tmuxai/package.nix b/pkgs/by-name/tm/tmuxai/package.nix
-index e25c5225ea6d..8a11848c2584 100644
---- a/pkgs/by-name/tm/tmuxai/package.nix
-+++ b/pkgs/by-name/tm/tmuxai/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tmuxai";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "alvinunreal";
-     repo = "tmuxai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ktzmcl5J3YHOoU2wvO3rCHYFlO5rOMtR61n5iMt48KE=";
-+    hash = "sha256-VvvsKZFVm6HOigyYMGfxuqSiRG6z4mkZr+Z0s0cwoPI=";
-   };
- 
--  vendorHash = "sha256-qIEjJFqdSkHd8+ZyKZL0anG54jmkpCZmvJTsVCzvGBA=";
-+  vendorHash = "sha256-GGoMDyfbCOfxjzrxwTttCPQa3+O7USyNx3Ueg1sZAZ4=";
- 
-   ldflags = [
-     "-s"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux (on staging/staging-next merge base)
+  - [x] aarch64-darwin (on staging/staging-next merge base)
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`. (x86_64-linux)
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597792
+base-commit: 7ac78af2b801b88678ce218ff57071c773b528cd
