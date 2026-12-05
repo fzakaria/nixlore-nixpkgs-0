@@ -1,51 +1,31 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roxctl: enable structuredAttrs
-Date: Sat, 05 Dec 2026 21:09:55 +0000
-Message-ID: <598103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roxctl: enable structuredAttrs
+Date: Sat, 05 Dec 2026 21:09:56 +0000
+Message-ID: <598103.patch.83bdb48ced34@nixpkgs.nixlore.dev>
+In-Reply-To: <598103@nixpkgs.nixlore.dev>
+References: <598103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598103/commits/83bdb48ced34acf36e86ae382c40f8b589e011ba
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-differs in cobra activehelp environment variable with embedded store path in completion scripts only
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598103
-base-commit: 4ba0457fb0172ff81cc6a389e35ab703d222d550
+ pkgs/by-name/ro/roxctl/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ro/roxctl/package.nix b/pkgs/by-name/ro/roxctl/package.nix
+index 4ec416252286..d822f094897b 100644
+--- a/pkgs/by-name/ro/roxctl/package.nix
++++ b/pkgs/by-name/ro/roxctl/package.nix
+@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
+     command = "roxctl version";
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Command-line client of the StackRox Kubernetes Security Platform";
+     mainProgram = "roxctl";
