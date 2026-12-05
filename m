@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "tophcodes" <tophcodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivm: enable __structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 09:04:19 +0000
-Message-ID: <597749.merged.1796461459@nixpkgs.nixlore.dev>
-In-Reply-To: <597749@nixpkgs.nixlore.dev>
-References: <597749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] herdr-core: 0.1.22 -> 0.1.23, herdr-desktop: 0.1.18 -> 0.1.20
+Date: Sat, 05 Dec 2026 09:10:11 +0000
+Message-ID: <597691.r6201952912@nixpkgs.nixlore.dev>
+In-Reply-To: <597691@nixpkgs.nixlore.dev>
+References: <597691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597749
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597691#pullrequestreview-6201952912
+X-GitHub-Login: tophcodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d18e658a70d968e5a2c97738d48abf5a978a1374.
+Approved.
+
+Reviewed-by: tophcodes <tophcodes@users.noreply.github.com>
