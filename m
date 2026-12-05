@@ -1,32 +1,53 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] dartsim: disable a test that may timeout
-Date: Sat, 05 Dec 2026 12:55:23 +0000
-Message-ID: <597916.patch.9feded34eca3@nixpkgs.nixlore.dev>
-In-Reply-To: <597916@nixpkgs.nixlore.dev>
-References: <597916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shopware-cli: 0.19.5 -> 0.22.1
+Date: Sat, 05 Dec 2026 13:01:04 +0000
+Message-ID: <597917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597916/commits/9feded34eca336df0796412439e1045e19add8b8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597917
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4dfce798429f421ca073251e98db616d153efae)
----
- pkgs/by-name/da/dartsim/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changelog: https://github.com/shopware/shopware-cli/releases/tag/0.22.1
+Diff: https://github.com/shopware/shopware-cli/compare/0.19.5...0.22.1
 
-diff --git a/pkgs/by-name/da/dartsim/package.nix b/pkgs/by-name/da/dartsim/package.nix
-index 65106fd1ff1b..9419c2a3d72b 100644
---- a/pkgs/by-name/da/dartsim/package.nix
-+++ b/pkgs/by-name/da/dartsim/package.nix
-@@ -113,6 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "test_Collision"
-     "test_ForceDependentSlip"
-     "test_SoftFootSimbiconModel"
-+    # may timeout
-+    "test_World"
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=deprecated-literal-operator";
+fixed some checks
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597917
+base-commit: 846831b60575cfe767995df719c9916b41996f14
