@@ -1,46 +1,60 @@
-From: "jerome-benoit" <jerome-benoit@users.noreply.github.com>
+From: "gamebeaker" <gamebeaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tmuxPlugins.sensible: /usr/bin/env shebang fails in Nix build sandboxes
-Date: Sat, 05 Dec 2026 17:53:10 +0000
-Message-ID: <598046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modelio: 5.4.1 -> 6.2.0
+Date: Sat, 05 Dec 2026 17:54:40 +0000
+Message-ID: <598047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598046
-X-GitHub-Login: jerome-benoit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598047
+X-GitHub-Login: gamebeaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+[Release Notes](https://github.com/ModelioOpenSource/Modelio/wiki/Modelio-Release-6.2)
 
-- Unstable (27.05), `0239e8531fa85b5e6c75eb4bac462c20a9aae230`
+- openjdk11 -> openjdk21
+- SWT 3.120  -> SWT 3.133 (because of that it is now webkitgtk_4_1 compatible and no longer needs the "hack" where the .so file gets renamed to the 4.0 .so file)
+- .desktop file is missing from upstream in the new version i created one from the old version
+- The icon in linux release is wrong so i added the .ico from the Windows release and extracted the largest png from it to create multires icons.
+I made these changes here as the previous version was released 2023 so i don't expect an update soon.
+- Ordered the input alphabetically
+- upstream changed from .deb to .tgz
+- moved wrapper to preFixup to prevent double wrapping of wrapGAppsHook3 (and added dontWrapGApps = true;)
 
-### Describe the bug
+## Things done
 
-The packaged `sensible.tmux` keeps `#!/usr/bin/env bash`. Executing it in a Nix build sandbox fails before the script starts.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Steps to reproduce
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```sh
-nix build --offline --no-link -L --expr 'let p = (builtins.getFlake "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230").legacyPackages.x86_64-linux; in p.runCommand "tmux-sensible-repro" {} ("test ! -e /usr/bin/env\n${p.tmuxPlugins.sensible}/share/tmux-plugins/sensible/sensible.tmux\ntouch $out\n")'
-```
-
-### Expected behaviour
-
-The entry point uses a declared store interpreter and can start even when `/usr/bin/env` is absent.
-
-### Relevant log output
-
-```text
-sensible.tmux: /usr/bin/env: bad interpreter: No such file or directory (exit 126).
-```
-
-### System metadata
-
-x86_64-linux, Nix 2.35.6, sandbox enabled. The tmux plugin recipe is unchanged at master `760df528`; only the pinned revision was executed.
-
-### Additional context
-
-Disclosure: An AI assistant helped investigate, run the reproducer, and draft this report. Reviewed by the submitting account holder before publication.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/598046
+GitHub: https://github.com/NixOS/nixpkgs/pull/598047
+base-commit: 760df5285c5ac29457ad27107977e84730b52106
