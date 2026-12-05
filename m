@@ -1,55 +1,38 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "loynoir" <loynoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndlocr-lite-cli: init at 2.0.0
-Date: Wed, 25 Nov 2026 19:21:16 +0000
-Message-ID: <493753.c7172178644@nixpkgs.nixlore.dev>
-In-Reply-To: <493753@nixpkgs.nixlore.dev>
-References: <493753@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mingw-w64-13.0.0
+Date: Sat, 05 Dec 2026 01:22:27 +0000
+Message-ID: <493660.c7429213850@nixpkgs.nixlore.dev>
+In-Reply-To: <493660@nixpkgs.nixlore.dev>
+References: <493660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493753#issuecomment-7172178644
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493660#issuecomment-7429213850
+X-GitHub-Login: loynoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Just wanted to use x86_64-w64-mingw32-gcc within nixpkgs.
 
-## `nixpkgs-review` result
+Found `windows.mingw_w64` need `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` and `--impure`, leads to same
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493753`
-Commit: `07063a16a656cf773f49dc2e489ef1a0e2657d24`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ndlocr-lite-cli
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- ndlocr-lite-cli
-
----
-### `aarch64-darwin` (sandbox=true)
-
-  ✅ 1 package built:
-
-- ndlocr-lite-cli
-
----
-
-[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/45683583082) (nixpkgs-review 4.0.0)
-
-[Test](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/45682598785/job/139446803321)
 ```
-building '/nix/store/ha2y6smn3qngmv67kxkh22hda3nbqr26-ndlocr-lite-cli-sample-ocr-test.drv'...
-Total calculation time (Detection + Recognition): 2.324523687362671
-昭和27年度における職員のレタリエーシンとして、次の通り海の家の開
-海の家7月1日から8月31日までの2箇月間、神奈川縣逗子町に「海の
-/nix/store/nqgy6n81nl6pqqzsi57nv536wrb9hcyg-ndlocr-lite-cli-sample-ocr-test
+       > See 'config.log' for more details
+       > configure: error: ./configure failed for mingw-w64-crt
 ```
+
+But confusingly, no idea how to see config.log
+
+---
+
+Although `windows.mingw_w64`  part is still fail to compile.
+
+But I found the way how to use `x86_64-w64-mingw32-gcc`.
+
+Use `pkgsCross.mingwW64.stdenv.cc` -L `pkgsCross.mingwW64.windows.pthreads`.
+
+---
+
+I try multiple nixpkgs version tarball, none of them can compile `windows.mingw_w64`.
+
+https://search.nixos.org/packages should list `pkgsCross.mingwW64.stdenv.cc` `pkgsCross.mingwW64.windows.pthreads`, to avoid confusing.
