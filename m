@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.12 -> 2.5.13
-Date: Sat, 05 Dec 2026 14:55:52 +0000
-Message-ID: <597957@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mercurial: fix passthru test (skip two sandbox-dependent tests)
+Date: Sat, 05 Dec 2026 14:55:53 +0000
+Message-ID: <597956.patch.007c52a5607b@nixpkgs.nixlore.dev>
+In-Reply-To: <597956@nixpkgs.nixlore.dev>
+References: <597956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597956/commits/007c52a5607b4793522261a8429098d80f2858d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #597504.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c90100365642021eda93a04d8df53fa6b82bafb0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597957
-base-commit: 6c740073a9e48e154c6df091117249e42cfae3b4
+ pkgs/by-name/me/mercurial/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
+index 3305e2c18900..b9b9cc931f4e 100644
+--- a/pkgs/by-name/me/mercurial/package.nix
++++ b/pkgs/by-name/me/mercurial/package.nix
+@@ -272,6 +272,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+               test-profile.t
+               test-simple-update.t
+ 
++              # inverted "suidbit" check runs a section setting the setgid bit,
++              # which the Nix sandbox denies, then crashes in the warning path
++              test-remotefilelog-permissions.t
++
++              # mmap is disabled on unknown filesystems such as ZFS before 7.3
++              # https://www.mercurial-scm.org/repo/hg/rev/475535523012
++              test-revlog-mmapindex.t
++
+               EOF
+ 
+               export HGTEST_REAL_HG="${mercurial}/bin/hg"
