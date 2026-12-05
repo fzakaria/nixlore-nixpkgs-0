@@ -1,15 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flock: add kamadorueda to maintainers
-Date: Wed, 25 Nov 2026 04:46:13 +0000
-Message-ID: <581502.closed.1795581973@nixpkgs.nixlore.dev>
-In-Reply-To: <581502@nixpkgs.nixlore.dev>
-References: <581502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-vim: init at 2.3.0-ocv.4.15
+Date: Sat, 05 Dec 2026 21:02:14 +0000
+Message-ID: <581486.c7445309658@nixpkgs.nixlore.dev>
+In-Reply-To: <581486@nixpkgs.nixlore.dev>
+References: <581486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581502
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581486#issuecomment-7445309658
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Pull request outdated https://github.com/leohenon/opencode-vim/releases
