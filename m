@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fkobi" <fkobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] p2pool: add whitespace before extraArgs
-Date: Sat, 05 Dec 2026 10:53:06 +0000
-Message-ID: <590925.rc4810585790@nixpkgs.nixlore.dev>
-In-Reply-To: <590925.patch.1f87a2bd8a99@nixpkgs.nixlore.dev>
-References: <590925@nixpkgs.nixlore.dev> <590925.patch.1f87a2bd8a99@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 10:56:10 +0000
+Message-ID: <590925.rc4810603027@nixpkgs.nixlore.dev>
+In-Reply-To: <590925.rc4810585790@nixpkgs.nixlore.dev>
+References: <590925@nixpkgs.nixlore.dev> <590925.rc4810585790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590925#discussion_r4810585790
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590925#discussion_r4810603027
+X-GitHub-Login: fkobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +      + lib.optionalString (cfg.extraArgs != [ ]) (
 > +        " \\\n" + lib.strings.concatStringsSep " \\\n" cfg.extraArgs
 
-Looks like if we put the whole thing in `concatStringsSep`, it would look less dumber
+like that?
+```nix
+lib.optionalString (cfg.extraArgs != [ ]) (
+  lib.strings.concatStringsSep " \\\n" ([ "" ] ++ cfg.extraArgs)
+)
+```
