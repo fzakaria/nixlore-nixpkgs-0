@@ -1,12 +1,12 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libstartup_notification: enable strictDeps, __structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 13:27:35 +0000
-Message-ID: <595410.r6203287530@nixpkgs.nixlore.dev>
-In-Reply-To: <595410@nixpkgs.nixlore.dev>
-References: <595410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sndio: enable strictDeps, __structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 13:29:14 +0000
+Message-ID: <595409.r6203301530@nixpkgs.nixlore.dev>
+In-Reply-To: <595409@nixpkgs.nixlore.dev>
+References: <595409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595410#pullrequestreview-6203287530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595409#pullrequestreview-6203301530
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
