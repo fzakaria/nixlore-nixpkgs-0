@@ -1,56 +1,59 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lldap: 0.6.3 -> 0.6.4
-Date: Sat, 05 Dec 2026 14:01:14 +0000
-Message-ID: <597938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lldap: 0.6.3 -> 0.6.4
+Date: Sat, 05 Dec 2026 14:01:15 +0000
+Message-ID: <597938.patch.93f2660eb067@nixpkgs.nixlore.dev>
+In-Reply-To: <597938@nixpkgs.nixlore.dev>
+References: <597938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597938/commits/93f2660eb0678eda77c6541424a6388c4f79735f
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/lldap/lldap/releases/tag/v0.6.4
-
-This is a security release that contains a breaking change:
-> New user and group attributes with the same name must have the same type (https://github.com/lldap/lldap/pull/1426). Existing conflicts are unchanged but new user/group creation is blocked while the conflict exists.
-
-I think the change is pretty minor and given it does not cause immediate breakage, it might make sense to backport. I'm open to discussion.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597938
-base-commit: 388aede8c35952eb2efab95064cb1ad276105822
+ pkgs/by-name/ll/lldap/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ll/lldap/package.nix b/pkgs/by-name/ll/lldap/package.nix
+index dc7c33ea1575..b6a452045dd9 100644
+--- a/pkgs/by-name/ll/lldap/package.nix
++++ b/pkgs/by-name/ll/lldap/package.nix
+@@ -4,6 +4,7 @@
+   lib,
+   makeWrapper,
+   pkg-config,
++  aws-lc,
+   sqlite,
+   zstd,
+   nixosTests,
+@@ -19,16 +20,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lldap";
+-  version = "0.6.3";
++  version = "0.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "lldap";
+     repo = "lldap";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-EafYBCorK5t8ZLoXTjqLg+Q6GDRZjalpRqSoVySdpOk=";
++    hash = "sha256-xRJ8hMuM7kBKzAEUg44iWiCAEghtHshsTEORrd3sba0=";
+   };
+ 
+-  cargoHash = "sha256-GhSoPDMsWRuW6SYS/QTPgsA7fBFup5C5+DBqnlFqwlQ=";
++  cargoHash = "sha256-fj4l9Feb7OITvfyJWsZcMn96w5LgzBCdpR5tQiKcWEU=";
+   ## workaround for overrideAttrs on buildRustPackage
+   ## see https://discourse.nixos.org/t/is-it-possible-to-override-cargosha256-in-buildrustpackage/4393/3
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -52,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     sqlite
+     zstd
+   ];
