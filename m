@@ -1,27 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
-Date: Sat, 05 Dec 2026 22:36:24 +0000
-Message-ID: <598119.rc4813763338@nixpkgs.nixlore.dev>
-In-Reply-To: <598119.patch.f7acf99a4d6d@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev> <598119.patch.f7acf99a4d6d@nixpkgs.nixlore.dev>
+Subject: Re: Inventory of Crypto libraries
+Date: Sat, 05 Dec 2026 22:36:58 +0000
+Message-ID: <598096.c7446922847@nixpkgs.nixlore.dev>
+In-Reply-To: <598096@nixpkgs.nixlore.dev>
+References: <598096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813763338
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7446922847
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
-> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  # dev-dependencies force crypto-nettle for tests
-> +  checkInputs = [ nettle ];
-> +
-> +  # OpenSSL backend for PQC support
-> +  buildNoDefaultFeatures = true;
-> +  buildFeatures = [
-> +    "crypto-openssl"
-> +    "dane-client"
-
-This also enables the `sq network search dane` feature which may be worth mentioning.
+Oh oops, good catch, i meant mldsa of course, typo!
