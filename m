@@ -1,43 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: 2.5.12 -> 2.5.13
-Date: Sat, 05 Dec 2026 14:55:53 +0000
-Message-ID: <597957.patch.d1ee3af969ad@nixpkgs.nixlore.dev>
-In-Reply-To: <597957@nixpkgs.nixlore.dev>
-References: <597957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurial: fix passthru test
+Date: Sat, 05 Dec 2026 14:55:54 +0000
+Message-ID: <597942.c7439982909@nixpkgs.nixlore.dev>
+In-Reply-To: <597942@nixpkgs.nixlore.dev>
+References: <597942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597957/commits/d1ee3af969ad1e17c1e99d9aaaa035db26932061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597942#issuecomment-7439982909
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 880d141f89f63db8f6f38ebe5210bd2fc06db3ca)
----
- pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index 09065ce9808a..1285c9843f3f 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
--  version = "2.5.12";
-+  version = "2.5.13";
- 
-   src = fetchFromGitHub {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     tag = finalAttrs.version;
--    hash = "sha256-AibXoazv1d79ORKF4CERMz0LauTxO2wAGohDd1szz5U=";
-+    hash = "sha256-4pmSkrEa4YdIyNuxfY1umt1QKYqpQX3O7ZUEqH1f6ws=";
-   };
- 
--  npmDepsHash = "sha256-qR2DmvaflGcsACy4Jb91SY2XBB4HlCJOTG1iUHTSHUc=";
-+  npmDepsHash = "sha256-zwTMcKE9H6uQYtBhsPgjoi00NQ4rzj2o3DRtVI3OQbo=";
- 
-   patches = [
-     # Fixes the permissions of the database being not set correctly
+Successfully created backport PR for `release-26.11`:
+- #597956
