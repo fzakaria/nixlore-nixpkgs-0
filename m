@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffiReal: 3.8.0 -> 3.8.1
-Date: Fri, 27 Nov 2026 23:22:28 +0000
-Message-ID: <588820.c7230090979@nixpkgs.nixlore.dev>
-In-Reply-To: <588820@nixpkgs.nixlore.dev>
-References: <588820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtoxcore: 0.2.24 -> 0.2.25
+Date: Sat, 05 Dec 2026 16:59:27 +0000
+Message-ID: <588768.c7441762565@nixpkgs.nixlore.dev>
+In-Reply-To: <588768@nixpkgs.nixlore.dev>
+References: <588768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588820#issuecomment-7230090979
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588768#issuecomment-7441762565
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks libffi on loongarch64-linux. https://github.com/libffi/libffi/pull/1083 might be a fix.
+toxvpn is broken on master.
