@@ -1,19 +1,27 @@
-From: "ismay-tue" <ismay-tue@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luciole: init at 1.1.0
-Date: Fri, 04 Dec 2026 20:11:40 +0000
-Message-ID: <589626.c7422955787@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 06:48:32 +0000
+Message-ID: <589626.c7433648098@nixpkgs.nixlore.dev>
 In-Reply-To: <589626@nixpkgs.nixlore.dev>
 References: <589626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589626#issuecomment-7422955787
-X-GitHub-Login: ismay-tue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589626#issuecomment-7433648098
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless I'm overlooking something, bat seems to be missing from the dependencies in this PR.
+## `nixpkgs-review` result
 
-[Upstream packaging guidelines](https://github.com/noctalia-dev/luciole/blob/main/PACKAGING.md) mention that https://github.com/noctalia-dev/luciole/blob/main/nix/package.nix is authoritative. This does contain bat, for instance.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Granted, it is optional. Just wondering if the upstream guidelines were considered for this PR.
+Command: `nixpkgs-review pr 589626`
+Commit: `ba040197a362ca288e9148b1edf47abbc492e4ec`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- luciole
