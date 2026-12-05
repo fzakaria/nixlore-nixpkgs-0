@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aravis: 0.8.36 -> 0.8.37
-Date: Sat, 05 Dec 2026 10:47:22 +0000
-Message-ID: <597883.patch.9f91e5f1e785@nixpkgs.nixlore.dev>
-In-Reply-To: <597883@nixpkgs.nixlore.dev>
-References: <597883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] tecnoballz: 0.93.1 -> 0.93.1-unstable-2016-05-14, fix build on darwin
+Date: Sat, 05 Dec 2026 10:47:37 +0000
+Message-ID: <597884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597883/commits/9f91e5f1e785bcbd8bcb1db1698f01b8fa9f78ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597884
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/aravis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to latest unstable, which includes fixes the tarball doesn't have. Also fixes build on darwin, with app bundle.
+Patches high scores into config folder, so we have per user high scores instead of none at all, and add myself as maintainer.
 
-diff --git a/pkgs/by-name/ar/aravis/package.nix b/pkgs/by-name/ar/aravis/package.nix
-index 189246502cf2..a48122dc115e 100644
---- a/pkgs/by-name/ar/aravis/package.nix
-+++ b/pkgs/by-name/ar/aravis/package.nix
-@@ -32,13 +32,13 @@ assert enableViewer -> wrapGAppsHook3 != null;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aravis";
--  version = "0.8.36";
-+  version = "0.8.37";
- 
-   src = fetchFromGitHub {
-     owner = "AravisProject";
-     repo = "aravis";
-     tag = finalAttrs.version;
--    hash = "sha256-4t3uGTE+Y8kPOmpl13B0ZixllRzNh9w1Bg7DfAqCg+Y=";
-+    hash = "sha256-JVSiORBL3KVbfexXE6yDzwlfVATcfuQLRP/Pnjj7i7A=";
-   };
- 
-   outputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597884
+base-commit: 769e58ad0e6a6567104b1c4e73d2657b9e29f492
