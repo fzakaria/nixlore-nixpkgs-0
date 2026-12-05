@@ -1,52 +1,54 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] volanta: 1.18.1 -> 1.19.2
-Date: Sat, 05 Dec 2026 15:12:55 +0000
-Message-ID: <597966.patch.5cb4912ddd2c@nixpkgs.nixlore.dev>
-In-Reply-To: <597966@nixpkgs.nixlore.dev>
-References: <597966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtk: 1.2.1 -> 1.3.0
+Date: Sat, 05 Dec 2026 15:13:36 +0000
+Message-ID: <597967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597966/commits/5cb4912ddd2c50735909c5df3c6a9c684d8fe25b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597967
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: SirBerg <benno@boerg.co>
-(cherry picked from commit 530033600b0c257322cc43dfb20f42bf33a357f1)
----
- pkgs/by-name/vo/volanta/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Fix: https://nixpkgs-update-logs.nixos.org/rtk/2026-12-02.log
 
-diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
-index 5c68778ff6f9..6e0863f161a8 100644
---- a/pkgs/by-name/vo/volanta/package.nix
-+++ b/pkgs/by-name/vo/volanta/package.nix
-@@ -9,11 +9,15 @@
- }:
- let
-   pname = "volanta";
--  version = "1.18.1";
--  build = "1dffdcab";
-+  version = "1.19.2";
-+  build = "edd889be";
-   src = fetchurl {
-     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
--    hash = "sha256-sNrTus5AstRy9eHJhiXADotGpcjpARczpKX3DuYqSco=";
-+    hash = "sha512-tLulnX9kZXE9OuNY5UdMNf7vPO7AfEXVuCYyFYelvdaZgXuL6PR7NHFwhXke/Qs8zY4Epg6MqXRTAV6kWpIKuA==";
-+    curlOptsList = [
-+      "--user-agent"
-+      "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/160.0"
-+    ];
-   };
-   appImageContents = appimageTools.extract { inherit pname version src; };
- in
-@@ -36,7 +40,7 @@ appimageTools.wrapType2 {
-   passthru = {
-     inherit src build;
-     updateScript = writeShellScript "update-volanta" ''
--      LATEST_YML=$(curl --fail --silent https://api.volanta.app/api/v1/ClientUpdate/latest-linux.yml)
-+      LATEST_YML=$(curl --fail --silent --user-agent "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/160.0" https://api.volanta.app/api/v1/ClientUpdate/latest-linux.yml)
-       VERSION=$(echo "$LATEST_YML" | grep -E '^version:' | awk '{print $2}')
-       BUILD=$(echo "$LATEST_YML" | grep -E 'url: .*/volanta-app/' | sed -E 's/.*volanta-app\/[0-9.]+-([0-9a-f]+)\/.*/\1/' | head -n1)
-       ${lib.getExe' common-updater-scripts "update-source-version"} volanta $BUILD --version-key=build || true
+Changelog: https://github.com/rtk-ai/rtk/blob/v1.3.0/CHANGELOG.md
+Diff: https://github.com/rtk-ai/rtk/compare/v1.2.1...v1.3.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597967
+base-commit: 79f1acf3902581b8f018b323d8db61ed6239e4b0
