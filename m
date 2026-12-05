@@ -1,65 +1,48 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnupg25: handle missing UIDs in interactive imports
-Date: Sat, 05 Dec 2026 14:04:12 +0000
-Message-ID: <597940.patch.be3c324fd27c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnupg25: honor debug-accept-no-uid on import
+Date: Sat, 05 Dec 2026 14:04:13 +0000
+Message-ID: <597940.patch.e4b4ee4bb184@nixpkgs.nixlore.dev>
 In-Reply-To: <597940@nixpkgs.nixlore.dev>
 References: <597940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597940/commits/be3c324fd27c66a3f60cce2a6e6eb095dffcc409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597940/commits/e4b4ee4bb1846bd13c806d3ff7e23881aa7576aa
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keep emitting IMPORT_CHECK before the confirmation prompt when a certificate has no user ID. Use an empty user ID in the status record to avoid dereferencing a missing UID node.
+Apply the missing-UID skip only when debug-accept-no-uid is disabled. With the option enabled, let the existing insertion branch handle a new key.
 ---
- ...-of-previously-known-keys-even-witho.patch | 24 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ ...allow-import-of-previously-known-keys-even-witho.patch | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/gn/gnupg25/0003-gpg-allow-import-of-previously-known-keys-even-witho.patch b/pkgs/by-name/gn/gnupg25/0003-gpg-allow-import-of-previously-known-keys-even-witho.patch
-index 3d4d801d1605..b68991072d81 100644
+index b68991072d81..aecacdc2bacc 100644
 --- a/pkgs/by-name/gn/gnupg25/0003-gpg-allow-import-of-previously-known-keys-even-witho.patch
 +++ b/pkgs/by-name/gn/gnupg25/0003-gpg-allow-import-of-previously-known-keys-even-witho.patch
-@@ -14,13 +14,22 @@ This fixes two of the three broken tests in import-incomplete.scm.
- GnuPG-Bug-id: 4393
- Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
- ---
-- g10/import.c | 49 ++++++++++++-------------------------------------
-- 1 file changed, 12 insertions(+), 37 deletions(-)
-+ g10/import.c |   53 ++++++++++++++---------------------------------------
-+ 1 file changed, 14 insertions(+), 39 deletions(-)
+@@ -18,7 +18,7 @@ Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+  1 file changed, 14 insertions(+), 39 deletions(-)
  
  diff --git a/g10/import.c b/g10/import.c
--index 63015e4..a1f7949 100644
-+index 63015e4..3cc250e 100644
+-index 63015e4..3cc250e 100644
++index 63015e4..3b67221 100644
  --- a/g10/import.c
  +++ b/g10/import.c
-+@@ -1315,7 +1315,7 @@ print_import_check (PKT_public_key * pk, PKT_user_id * id)
-+   keyid_from_pk (pk, keyid);
-+   hexfingerprint (pk, hexfpr, sizeof hexfpr);
-+   write_status_printf (STATUS_IMPORT_CHECK, "%08X%08X %s %s",
-+-                       keyid[0], keyid[1], hexfpr, id->name);
-++                       keyid[0], keyid[1], hexfpr, id ? id->name : "");
-+ 
-+ }
-+ 
- @@ -2009,7 +2009,6 @@ import_one_real (ctrl_t ctrl,
-    int non_self_or_utk = 0;
-    char pkstrbuf[PUBKEY_STRING_SIZE];
-@@ -45,6 +54,15 @@ index 63015e4..a1f7949 100644
-    if (screener && screener (keyblock, screener_arg))
-      {
-        log_error (_("key %s: %s\n"), keystr_from_pk (pk),
-+@@ -2065,7 +2055,7 @@ import_one_real (ctrl_t ctrl,
-+   if (opt.interactive && !silent)
-+     {
-+       if (is_status_enabled())
-+-        print_import_check (pk, uidnode->pkt->pkt.user_id);
-++        print_import_check (pk, uidnode ? uidnode->pkt->pkt.user_id : NULL);
-+       merge_keys_and_selfsig (ctrl, keyblock);
-+       tty_printf ("\n");
-+       show_basic_key_info (ctrl, keyblock, from_sk);
- @@ -2148,19 +2138,10 @@ import_one_real (ctrl_t ctrl,
-  	  }
+ @@ -1315,7 +1315,7 @@ print_import_check (PKT_public_key * pk, PKT_user_id * id)
+@@ -117,12 +117,12 @@ index 63015e4..3cc250e 100644
+        err = 0;
+        stats->skipped_new_keys++;
       }
+-+  else if (err && !any_uid_left (keyblock))
+++  else if (err && !(options & IMPORT_DEBUG_ACCEPT_NO_UID)
+++           && !any_uid_left (keyblock))
+ +    {
+ +      if (!silent)
+ +        log_info( _("key %s: new key but contains no user ID - skipped\n"), keystr(keyid));
+-+      if (!(options & IMPORT_DEBUG_ACCEPT_NO_UID))
+-+        err = 0;
+++      err = 0;
+ +      stats->no_user_id++;
+ +    }
+    else if (err)  /* Insert this key. */
