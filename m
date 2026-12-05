@@ -1,31 +1,30 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mobsql: enable structuredAttrs
-Date: Sat, 05 Dec 2026 19:12:17 +0000
-Message-ID: <598063.patch.072797924585@nixpkgs.nixlore.dev>
-In-Reply-To: <598063@nixpkgs.nixlore.dev>
-References: <598063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunsetr: 0.12.7 -> 0.12.8
+Date: Sat, 05 Dec 2026 19:12:36 +0000
+Message-ID: <598059.c7443793897@nixpkgs.nixlore.dev>
+In-Reply-To: <598059@nixpkgs.nixlore.dev>
+References: <598059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598063/commits/072797924585481521a8995d9bf13ab85ee0dedc
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598059#issuecomment-7443793897
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mobsql/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@DoctorDalek1963 wants to merge this PR.
 
-diff --git a/pkgs/by-name/mo/mobsql/package.nix b/pkgs/by-name/mo/mobsql/package.nix
-index af5db21d1715..7844e8b88e2f 100644
---- a/pkgs/by-name/mo/mobsql/package.nix
-+++ b/pkgs/by-name/mo/mobsql/package.nix
-@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
-     runHook postCheck
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "GTFS to SQLite import utility";
-     longDescription = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DoctorDalek1963 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DoctorDalek1963 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
