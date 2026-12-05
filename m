@@ -1,19 +1,15 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayshot: 1.6.0 -> 1.7.1
-Date: Sat, 05 Dec 2026 22:20:25 +0000
-Message-ID: <598040.r6206475781@nixpkgs.nixlore.dev>
-In-Reply-To: <598040@nixpkgs.nixlore.dev>
-References: <598040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] xterm: 412 -> 413
+Date: Sat, 05 Dec 2026 23:46:13 +0000
+Message-ID: <598028.merged.1796514373@nixpkgs.nixlore.dev>
+In-Reply-To: <598028@nixpkgs.nixlore.dev>
+References: <598028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598040#pullrequestreview-6206475781
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598028
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: JohannesKleine <JohannesKleine@users.noreply.github.com>
+Merged into staging-26.11 as c4a5bf9f396725ba364ea17e164a7e703f3d30cb.
