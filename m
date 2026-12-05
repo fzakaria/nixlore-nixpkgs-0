@@ -1,52 +1,39 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-mahjongg: 51.0 -> 51.1
-Date: Sat, 05 Dec 2026 13:38:44 +0000
-Message-ID: <597933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-mahjongg: 51.0 -> 51.1
+Date: Sat, 05 Dec 2026 13:38:45 +0000
+Message-ID: <597933.patch.9fa1e5b3b278@nixpkgs.nixlore.dev>
+In-Reply-To: <597933@nixpkgs.nixlore.dev>
+References: <597933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597933/commits/9fa1e5b3b27803efffdac4ac4ed4584734e7a6a5
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://gitlab.gnome.org/GNOME/gnome-mahjongg/-/raw/51.1/NEWS
+
 diff: https://gitlab.gnome.org/GNOME/gnome-mahjongg/-/compare/51.0...51.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and xother READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597933
-base-commit: e32f2444aa825ee9f9a4679bf8002750dc32a0d2
+ pkgs/by-name/gn/gnome-mahjongg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-mahjongg/package.nix b/pkgs/by-name/gn/gnome-mahjongg/package.nix
+index 3588fd551e81..657ddf06e938 100644
+--- a/pkgs/by-name/gn/gnome-mahjongg/package.nix
++++ b/pkgs/by-name/gn/gnome-mahjongg/package.nix
+@@ -19,11 +19,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-mahjongg";
+-  version = "51.0";
++  version = "51.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-mahjongg/${lib.versions.major finalAttrs.version}/gnome-mahjongg-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-g4moJK97Xq6S1snGLqn94VJ/iAwQ/lEkbTi+7DG4wog=";
++    hash = "sha256-LvmhzSRtjMyczSf6Q1+XKoHe+c8+zMTIgMu4kp/7iCE=";
+   };
+ 
+   nativeBuildInputs = [
