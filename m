@@ -1,44 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nelm: 2.2.0 -> 2.4.0
-Date: Sat, 05 Dec 2026 00:26:37 +0000
-Message-ID: <597731.patch.60ea400ab229@nixpkgs.nixlore.dev>
-In-Reply-To: <597731@nixpkgs.nixlore.dev>
-References: <597731@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 26.11 Upgrade destroyed my system (GRUB error: symbol grub_memcpy not found)
+Date: Sat, 05 Dec 2026 00:28:26 +0000
+Message-ID: <597629.c7428284775@nixpkgs.nixlore.dev>
+In-Reply-To: <597629@nixpkgs.nixlore.dev>
+References: <597629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597731/commits/60ea400ab22980d11e8676285315b4e38bbabebb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597629#issuecomment-7428284775
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nelm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The linked issues are about the desktop session being restarted by nixos-rebuild switch when their configuration changes. This seem to happen since https://github.com/NixOS/nixpkgs/pull/507588.
 
-diff --git a/pkgs/by-name/ne/nelm/package.nix b/pkgs/by-name/ne/nelm/package.nix
-index 22d7e8acc768..c8e27f388777 100644
---- a/pkgs/by-name/ne/nelm/package.nix
-+++ b/pkgs/by-name/ne/nelm/package.nix
-@@ -10,7 +10,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "nelm";
--  version = "2.2.0";
-+  version = "2.4.0";
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "werf";
-     repo = "nelm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GwD/tz7tI0iAwwWRYtFtjASff9agrXPVTlDJ/7cCpfk=";
-+    hash = "sha256-9DaIhWiDoVhi2w8ZPR+ANyi7tSLF5pWfrxVfPH+Sfoo=";
-   };
- 
--  vendorHash = "sha256-QluzTRw+/fcFPpzsqfkQjheWQk0a+cc/LXIZizTqux8=";
-+  vendorHash = "sha256-xB98/dV2ijj15ZOxTf65tR036ilRIAaLju9SFbX4bLc=";
- 
-   subPackages = [ "cmd/nelm" ];
- 
+To fix this issue, we have to make sure that nixos-rebuild switch can run until it is finished and never be killed while updating grub.
+
+I think running it insite `screen` or `tmux` in detached mode would solve it. The shell stays running even when i log out of the desktop session. Not sure what happens when X11 or Wayland crash.
+
+We could also configure NixOS so that nixos-rebuild is never killed by OOM.
+
+This is really critical for user experience. I think nixos-rebuild breaking the bootloader is the worst that can happen. Users switch distros because of such issues.
