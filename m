@@ -1,40 +1,52 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvr: 2.15.6 -> 2.18.4
-Date: Sun, 06 Dec 2026 13:20:16 +0000
-Message-ID: <598308.patch.23f8b14d6be8@nixpkgs.nixlore.dev>
-In-Reply-To: <598308@nixpkgs.nixlore.dev>
-References: <598308@nixpkgs.nixlore.dev>
+Subject: [Cosmic] Some apps takes a lot of time to launch
+Date: Sun, 06 Dec 2026 13:26:38 +0000
+Message-ID: <598309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598308/commits/23f8b14d6be890041b6e12bf10904db751776cd6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598309
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ValveSoftware/openvr/compare/v2.15.6...v2.18.4
-(cherry picked from commit 7d3d1977912d0022cd6dd8fc0559b1e19dbd4060)
----
- pkgs/by-name/op/openvr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello,
 
-diff --git a/pkgs/by-name/op/openvr/package.nix b/pkgs/by-name/op/openvr/package.nix
-index 77f2baeaca4c..df8b576a164d 100644
---- a/pkgs/by-name/op/openvr/package.nix
-+++ b/pkgs/by-name/op/openvr/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openvr";
--  version = "2.15.6";
-+  version = "2.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "openvr";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xtCqro73fWQ6i0PiVmWYCK30DUSq1WeALoUolUjuWlE=";
-+    hash = "sha256-HVQw1OQ+UQzrvGXnS+vbRiq0DM+FgNqsdYXguq3LDYc=";
-   };
- 
-   postUnpack = ''
+I've updated to NixOS 26.11 two days ago.
+Unfortunately, launching some apps is very slow : libreoffice-qt or loupe or papers for example
+but some launch at normal (fast) speed such as Cosmic viewer or Firefox or VLC. I use NixOS with Cosmic DE.
+
+When I tried launching gtk loupe app from terminal, here is what I could read while the app was slowly launching :
+```
+(loupe:38150): Gdk-WARNING **: 13:10:54.324: Cannot get portal org.freedesktop.host.portal.Registry version: Le délai d’attente est dépassé
+
+(loupe:38150): Gdk-WARNING **: 13:11:19.434: Cannot get portal org.freedesktop.portal.Settings version: Le délai d’attente est dépassé
+
+(loupe:38150): Gdk-WARNING **: 13:11:44.555: Cannot get portal org.freedesktop.portal.Inhibit version: Le délai d’attente est dépassé
+
+(loupe:38150): Adwaita-CRITICAL **: 13:12:24.522: Couldn't read the color-scheme setting: Le délai d’attente est dépassé
+
+(loupe:38150): Adwaita-CRITICAL **: 13:12:49.611: Couldn't read the contrast setting: Le délai d’attente est dépassé
+
+(loupe:38150): Adwaita-CRITICAL **: 13:13:14.661: Couldn't read the high-contrast setting: Le délai d’attente est dépassé
+```
+
+Other thing strange that happened since I switch to 26.11, a lot of apps (gtk...), like Element, Chromium and Libreoffice aren't displaying in dark mode like set in cosmic. I need to set it for each app.
+
+I switch back to 26.05 yesterday and all apps were launching fast again. And they display in dark mode following automatic cosmic setting.
+
+I tried switching back to 26.11 this morning, and, unfortunately, the issue is still there.
+
+A NixOS dev asked me to look into xdg-desktop-portal-cosmic logs
+```
+sudo journalctl --user -u xdg-desktop-portal-cosmic
+-- No entries --
+sudo journalctl -r | grep xdg-desktop-portal-cosmic
+```
+result : https://paste.yunohost.org/moxilolika.yaml
+
+@NixOS/cosmic any idea what could be the issue and how to solve it.
+I open the same issue in Cosmic repo : https://github.com/pop-os/cosmic-epoch/issues/4056
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/598309
