@@ -1,30 +1,23 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spruce: 1.35.28 -> 1.35.29
-Date: Sun, 06 Dec 2026 18:43:32 +0000
-Message-ID: <598277.c7462738073@nixpkgs.nixlore.dev>
-In-Reply-To: <598277@nixpkgs.nixlore.dev>
-References: <598277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine64: build with LLVM from Nixpkgs instead of a binary distribution
+Date: Sun, 06 Dec 2026 18:46:32 +0000
+Message-ID: <598316.rc4818235685@nixpkgs.nixlore.dev>
+In-Reply-To: <598316.rc4817382820@nixpkgs.nixlore.dev>
+References: <598316@nixpkgs.nixlore.dev> <598316.rc4817382820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598277#issuecomment-7462738073
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#discussion_r4818235685
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+> @@ -302,6 +302,9 @@ stdenv.mkDerivation (
+>      # Just here to avoid rebuilds for now.
+>      env.NIX_CFLAGS_COMPILE = "";
+>  
+> +    # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
+> +    NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = stdenv.hostPlatform.isAarch64;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
-
-Command: `nixpkgs-review pr 598277`
-Commit: [`656687aa0141d72c215d6d7f42b0288a2aac3762`](https://github.com/NixOS/nixpkgs/commit/656687aa0141d72c215d6d7f42b0288a2aac3762) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/656687aa0141d72c215d6d7f42b0288a2aac3762..pull/598277/head))
-Merge: [`7e02b4599edcec7ec92c693c1c8ce090f538c055`](https://github.com/NixOS/nixpkgs/commit/7e02b4599edcec7ec92c693c1c8ce090f538c055)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47682808063/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- spruce
+Yeah. That was a mistake. I’ve fixed it locally, but before I push, I have another response I want to resolve first.
