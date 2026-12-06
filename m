@@ -1,36 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pil-squasher: init at 0-unstable-2024-06-11
-Date: Sun, 06 Dec 2026 17:34:29 +0000
-Message-ID: <598380.c7461719802@nixpkgs.nixlore.dev>
-In-Reply-To: <598380@nixpkgs.nixlore.dev>
-References: <598380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] sqlite: 3.54.0 -> 3.54.1
+Date: Sun, 06 Dec 2026 17:34:35 +0000
+Message-ID: <598381.r6212119627@nixpkgs.nixlore.dev>
+In-Reply-To: <598381@nixpkgs.nixlore.dev>
+References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598380#issuecomment-7461719802
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381#pullrequestreview-6212119627
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 598380`
-Commit: [`6aeae30f84028e0fa6924c5ec0d319bbb8a7005c`](https://github.com/NixOS/nixpkgs/commit/6aeae30f84028e0fa6924c5ec0d319bbb8a7005c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6aeae30f84028e0fa6924c5ec0d319bbb8a7005c..pull/598380/head))
-Merge: [`f02236e539bfacf2d1e95dcf4c65d798dfa4866a`](https://github.com/NixOS/nixpkgs/commit/f02236e539bfacf2d1e95dcf4c65d798dfa4866a)
-
-Triggered by @ungeskriptet (40729975)
-Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/47679287514/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- pil-squasher
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- pil-squasher
+The PR's base branch is set to `master`, but this PR causes 64629 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
