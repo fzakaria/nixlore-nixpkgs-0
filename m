@@ -1,67 +1,24 @@
-From: "Matej Urbas" <matej.urbas@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.mypyllant: 0.9.19 -> 0.9.21
-Date: Sun, 06 Dec 2026 20:06:06 +0000
-Message-ID: <598434.patch.656434f33f62@nixpkgs.nixlore.dev>
-In-Reply-To: <598434@nixpkgs.nixlore.dev>
-References: <598434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] solidcraft: init at 0.51.2
+Date: Sun, 06 Dec 2026 20:06:16 +0000
+Message-ID: <598435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598434/commits/656434f33f6222570773ab5c368974a7ae0d7d74
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598435
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/mypyllant/package.nix            | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #573809.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-index ea2c69a8f5b6..2c78659cf58b 100644
---- a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-@@ -1,6 +1,7 @@
- {
-   buildHomeAssistantComponent,
-   fetchFromGitHub,
-+  home-assistant,
-   lib,
- 
-   # dependencies
-@@ -11,7 +12,7 @@
-   aioresponses,
-   polyfactory,
-   pytest-cov-stub,
--  pytest-homeassistant-custom-component,
-+  pytest-homeassistant,
-   pytest-xdist,
-   pytestCheckHook,
- }:
-@@ -19,13 +20,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "signalkraft";
-   domain = "mypyllant";
--  version = "0.9.19";
-+  version = "0.9.21";
- 
-   src = fetchFromGitHub {
-     owner = "signalkraft";
-     repo = "mypyllant-component";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7+KHmsgfGPIIWu+TTumswcaEoyQF9KvBVAKNGtNhZuQ=";
-+    hash = "sha256-GLNO1ParujXuLfRBaLnPUUFiU2DFSuw8pdW7KomULvg=";
-   };
- 
-   dependencies = [
-@@ -35,9 +36,10 @@ buildHomeAssistantComponent (finalAttrs: {
- 
-   nativeCheckInputs = [
-     aioresponses
-+    home-assistant
-     polyfactory
-     pytest-cov-stub
--    pytest-homeassistant-custom-component
-+    pytest-homeassistant
-     pytest-xdist
-     pytestCheckHook
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598435
+base-commit: e0950a8cc01a424eee1f1873076bcc6fc054e7e2
