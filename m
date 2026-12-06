@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nengo-gui: 0.4.9 -> 0.6.0
-Date: Sun, 06 Dec 2026 13:06:23 +0000
-Message-ID: <596543.merged.1796562383@nixpkgs.nixlore.dev>
-In-Reply-To: <596543@nixpkgs.nixlore.dev>
-References: <596543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex-dlls: init at 2612
+Date: Sun, 06 Dec 2026 13:56:18 +0000
+Message-ID: <596488.c7458570280@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596543
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7458570280
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3eb7495cf1060b1f7298e7aebdf7bbfe31ae3ec.
+The PR to build Wine with the Nixpkgs LLVM is https://github.com/NixOS/nixpkgs/pull/598316. I’ve made it uses LLVM 23, but once we’ve updated, I can change it to use the default LLVM.
