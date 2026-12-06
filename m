@@ -1,59 +1,92 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskellPackages: unbreak string-random, fakedata, hedgehog-fakedata and clash-lib-hedgehog
-Date: Sun, 06 Dec 2026 20:05:24 +0000
-Message-ID: <598433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.clash-lib-hedgehog: remove obsolete pin
+Date: Sun, 06 Dec 2026 20:05:25 +0000
+Message-ID: <598433.patch.fa4f5fd81a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <598433@nixpkgs.nixlore.dev>
+References: <598433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598433/commits/fa4f5fd81a1d4a2cd0a5b27097255297a8bed982
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-string-random's test suite needs pcre-heavy, whose pcre-light depends on pcre, which has been dropped from Nixpkgs. That leaves string-random transitively broken, and with it fakedata, hedgehog-fakedata, quickcheck-string-random and clash-lib-hedgehog.
-
-Instead of disabling the tests, this applies hiratara/hs-string-random#29, which switches the test suites to pcre2 (it bundles the PCRE2 library), and swaps the test dependency to match. hiratara/hs-string-random#30 raises quickcheck-string-random's `QuickCheck < 2.16` bound, so it builds with Stackage's 2.17. Both patches stop applying once upstream releases them.
-
-The first commit removes the obsolete `clash-lib-hedgehog < 1.9` pin. It was added to match clash-lib from Stackage, which was 1.8 at the time; Stackage now has clash-lib 1.10.4, while the pinned 1.8.5 requires `clash-lib == 1.8.5`. Without the pin, hackage2nix picks 1.10.4, so once fakedata builds, clash-lib-hedgehog builds too.
-
-With all three, string-random's tests pass again, and so do fakedata's, hedgehog-fakedata's and quickcheck-string-random's.
-
-AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598433
-base-commit: 3e703b9aa9968248e61361e5d0f6df227cf00ee5
+ .../configuration-hackage2nix/main.yaml       |  1 -
+ .../haskell-modules/hackage-packages.nix      | 48 -------------------
+ 2 files changed, 49 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 5a80aaf9d82d..8f17755d5a5b 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -27,7 +27,6 @@
+ default-package-overrides:
+   # 2026-10-25: 0.7 needs Cabal-syntax 3.18, expected with GHC 10.0
+   - cabal-install-parsers < 0.7
+-  - clash-lib-hedgehog < 1.9 # needs to match clash-lib from Stackage
+   # 2025-12-26: Needs to match egison-pattern-src from Stackage
+   - egison-pattern-src-th-mode < 0.2.2
+   # 2026-09-19: needs to match futhark-0.27.1
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 21798ef04aec..5704ffe1786e 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -148131,54 +148131,6 @@ self: {
+   ) { };
+ 
+   clash-lib-hedgehog = callPackage (
+-    {
+-      mkDerivation,
+-      base,
+-      clash-lib,
+-      containers,
+-      data-binary-ieee754,
+-      fakedata,
+-      ghc,
+-      ghc-typelits-knownnat,
+-      ghc-typelits-natnormalise,
+-      hedgehog,
+-      hedgehog-fakedata,
+-      mmorph,
+-      mtl,
+-      pretty-show,
+-      primitive,
+-      text,
+-      transformers,
+-    }:
+-    mkDerivation {
+-      pname = "clash-lib-hedgehog";
+-      version = "1.8.5";
+-      sha256 = "01zf26hglas4v1hxg6amsv4ckbp09zl6jfw28v65dpwsjzzwwv5g";
+-      libraryHaskellDepends = [
+-        base
+-        clash-lib
+-        containers
+-        data-binary-ieee754
+-        fakedata
+-        ghc
+-        ghc-typelits-knownnat
+-        ghc-typelits-natnormalise
+-        hedgehog
+-        hedgehog-fakedata
+-        mmorph
+-        mtl
+-        pretty-show
+-        primitive
+-        text
+-        transformers
+-      ];
+-      description = "Hedgehog Generators for clash-lib";
+-      license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
+-      hydraPlatforms = lib.platforms.none;
+-    }
+-  ) { };
+-
+-  clash-lib-hedgehog_1_10_4 = callPackage (
+     {
+       mkDerivation,
+       base,
