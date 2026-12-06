@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] linux_6_1: 6.1.193 -> 6.1.194
-Date: Sun, 06 Dec 2026 04:44:31 +0000
-Message-ID: <598203.patch.98a05672dbcf@nixpkgs.nixlore.dev>
-In-Reply-To: <598203@nixpkgs.nixlore.dev>
-References: <598203@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/24] linux_7_3: 7.3.7 -> 7.3.8
+Date: Sun, 06 Dec 2026 04:44:32 +0000
+Message-ID: <598202.patch.64a2500680be@nixpkgs.nixlore.dev>
+In-Reply-To: <598202@nixpkgs.nixlore.dev>
+References: <598202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598203/commits/98a05672dbcff546e3d9556cad43867fcd0e0b08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598202/commits/64a2500680bea722bf52f19870134e121257cb34
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9af334f28190ed8eeb48eae833d3bd97c6df5587)
+(cherry picked from commit 7e195515edea756536cb51032eeb33aa05f54b01)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index cf02c61c001d..8e9d1c60271d 100644
+index 4cd5ffa6474d..5a05fb02b0d1 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.193",
--        "hash": "sha256:106dvns3mrdimzj45hib0irm1ql7vbhgdwhz8b2r38capjxpcwp4",
-+        "version": "6.1.194",
-+        "hash": "sha256:0nqmmfiknck9ki3810hh6zqlvwqn3fvh6m52n9fd2nxmbgg1p6nq",
+@@ -25,8 +25,8 @@
          "lts": true
      },
-     "6.6": {
+     "7.3": {
+-        "version": "7.3.7",
+-        "hash": "sha256:17g561ms26y8q1dxwvnmbp0y0zbvbq5spf90jgj5j3gr286bkjy4",
++        "version": "7.3.8",
++        "hash": "sha256:1v1fwbh6496fh6b10q4zi7vlmb3zj32lq54i1yr1p5y9gvriiqcj",
+         "lts": false
+     }
+ }
