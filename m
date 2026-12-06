@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concord-tui: 2.7.2 -> 2.7.3
-Date: Sun, 06 Dec 2026 08:31:56 +0000
-Message-ID: <598232.c7454445232@nixpkgs.nixlore.dev>
-In-Reply-To: <598232@nixpkgs.nixlore.dev>
-References: <598232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: lint, format update script, switch to sri hashes
+Date: Sun, 06 Dec 2026 08:33:27 +0000
+Message-ID: <598229.rc4815901638@nixpkgs.nixlore.dev>
+In-Reply-To: <598229.patch.b1665cfdb035@nixpkgs.nixlore.dev>
+References: <598229@nixpkgs.nixlore.dev> <598229.patch.b1665cfdb035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598232#issuecomment-7454445232
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598229#discussion_r4815901638
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chojs23 wants to merge this PR.
+> diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+> @@ -84,11 +85,31 @@ def get_hash(kernel: KernelRelease):
+>          .decode()
+>          .strip()
+>      )
+> -    return f"sha256:{hash}"
+> +
+> +    sri_hash = (
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: chojs23 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: chojs23 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+You can do this in Python for significantly less overhead, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/kde/generate-sources.py#L43-L46
