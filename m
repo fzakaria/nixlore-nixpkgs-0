@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpupad: 4.8.1 -> 4.10.0
-Date: Sun, 06 Dec 2026 16:06:55 +0000
-Message-ID: <598357.patch.75776a1d0517@nixpkgs.nixlore.dev>
-In-Reply-To: <598357@nixpkgs.nixlore.dev>
-References: <598357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_qucs-s:_25.2.0_=E2=86=92_26.2.0?=
+Date: Sun, 06 Dec 2026 16:07:48 +0000
+Message-ID: <598358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598357/commits/75776a1d0517bbbcc690331295f1de5a42c1e35e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598358
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpupad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/ra3xdh/qucs_s/compare/25.2.0...26.2.0
 
-diff --git a/pkgs/by-name/gp/gpupad/package.nix b/pkgs/by-name/gp/gpupad/package.nix
-index 20a4c5bc9519..1df3b43cef51 100644
---- a/pkgs/by-name/gp/gpupad/package.nix
-+++ b/pkgs/by-name/gp/gpupad/package.nix
-@@ -54,13 +54,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpupad";
--  version = "4.8.1";
-+  version = "4.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "houmain";
-     repo = "gpupad";
-     tag = finalAttrs.version;
--    hash = "sha256-t4UyYVxDT8Tp6A/X08/WF0vSiTuXoKymjEHrhC5sUp4=";
-+    hash = "sha256-llvArysDt4tqnjJ6irFkb920hNnrT+iX0CHllB87aIU=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598358
+base-commit: cc023d15f4f971382f67c32960b507fbb3ee1022
