@@ -1,27 +1,27 @@
 From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Sun, 06 Dec 2026 02:06:40 +0000
-Message-ID: <597441.rc4814580368@nixpkgs.nixlore.dev>
-In-Reply-To: <597441.patch.e1a9b2941216@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev> <597441.patch.e1a9b2941216@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 02:08:45 +0000
+Message-ID: <597441.rc4814586748@nixpkgs.nixlore.dev>
+In-Reply-To: <597441.patch.d5a22992f29d@nixpkgs.nixlore.dev>
+References: <597441@nixpkgs.nixlore.dev> <597441.patch.d5a22992f29d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#discussion_r4814580368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#discussion_r4814586748
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-> @@ -1283,55 +1299,73 @@ in
+> diff --git a/nixos/tests/acme/http01-builtin.nix b/nixos/tests/acme/http01-builtin.nix
+> @@ -26,11 +26,18 @@ let
 > [...]
-> -          # - Pick a "leader" cert service, which will be in charge of creating the account,
-> -          #   and run first (requires + after)
-> -          # - Make all other cert services sharing the same account wait for the leader to
-> -          #   finish before starting (requiredBy + before).
-> -          # Using a target here is fine - account creation is a one time event. Even if
-> -          # systemd clean --what=state is used to delete the account, so long as the user
-> -          # then runs one of the cert services, there won't be any issues.
-> -          accountTargets = lib.mapAttrs' (
+>      ${lib.getExe pkgs.lego} "$@"
+>    '';
+> -  migrationServicePaths =
+> -    lib.genAttrs (map (name: "acme-order-renew-${name}") migrationCertNames)
+> -      (_: {
+> -        path = lib.mkBefore [ migrationTestLego ];
+> -      });
+> +  # Ugly copy from the NixOS module, as we currently don't have access to the account hash from this side
 
-So happy to drop this 🙏
+Hmm we could make it a readonly option? Probably not worth doing for this change but something to consider.
