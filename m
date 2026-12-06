@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 11.7.15 -> 11.7.16
-Date: Sun, 06 Dec 2026 08:15:02 +0000
-Message-ID: <598242.patch.0476eb330119@nixpkgs.nixlore.dev>
-In-Reply-To: <598242@nixpkgs.nixlore.dev>
-References: <598242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mattermost: 11.7.15 -> 11.7.16
+Date: Sun, 06 Dec 2026 08:15:09 +0000
+Message-ID: <598243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598242/commits/0476eb3301191828170c1e068fd1f1aef8fbf200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598243
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 07b89d9e3de2f43a5134b1a38c2c3e8dd7532423)
----
- pkgs/by-name/ma/mattermost/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #597880.
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 6a3958471c3d..1d08e4601c7f 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -27,10 +27,10 @@
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
-     regex = "^v(11\\.7\\.[0-9]+)$";
--    version = "11.7.15";
--    srcHash = "sha256-Dj0QA0pqKI7u1PtZaMnJDut6eXey1JjFrZMwQI49loY=";
--    vendorHash = "sha256-rQU8vDyKxxkVAF9wEjQbQ8abKm7K8MIFWEmW6TPggFY=";
--    npmDepsHash = "sha256-xNyf2atXX5w4JPAPTra95m+vcHqddIRfIGnlwxAQ/iI=";
-+    version = "11.7.16";
-+    srcHash = "sha256-3a7glTg1AE3VEFyBxr2kbZj3oh+2t+LQsE4NJIdlwWw=";
-+    vendorHash = "sha256-X4tuQhPdwh9Fo2AfyyI6bWtWp1HZmk/330r6Kx+6qTs=";
-+    npmDepsHash = "sha256-NdZ5EyZnrVQ4xxm/JGCtymuIdkRVj6O27P5tUjvZqKA=";
-     lockfileOverlay = ''
-       .packages["node_modules/rollup"] |= (del(.resolved, .integrity) | .version = "2.80.0")
-     '';
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598243
+base-commit: 83441fde4b0eaf1cc1e0c3120dd218f0e474319a
