@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix python shapely cross
-Date: Sun, 06 Dec 2026 21:23:04 +0000
-Message-ID: <598461.closed.1796592184@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 21:23:05 +0000
+Message-ID: <598461.reopened.1796592185@nixpkgs.nixlore.dev>
 In-Reply-To: <598461@nixpkgs.nixlore.dev>
 References: <598461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
