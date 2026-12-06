@@ -1,16 +1,16 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: remove unused libgcrypt dependency
-Date: Sun, 06 Dec 2026 20:03:06 +0000
-Message-ID: <573710.c7463939641@nixpkgs.nixlore.dev>
-In-Reply-To: <573710@nixpkgs.nixlore.dev>
-References: <573710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
+Date: Sun, 06 Dec 2026 20:06:18 +0000
+Message-ID: <573809.c7463987622@nixpkgs.nixlore.dev>
+In-Reply-To: <573809@nixpkgs.nixlore.dev>
+References: <573809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710#issuecomment-7463939641
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#issuecomment-7463987622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there, I would generally prefer to devendor libxslt again, but I guess it doesn't even matter in the context on libgcrypt, as libxslt does not include libgcrypt by default.
-This would only be the case if `cryptoSupport = true` which was never set for chromium
+Successfully created backport PR for `release-26.11`:
+- #598435
