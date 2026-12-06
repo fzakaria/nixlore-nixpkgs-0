@@ -1,58 +1,24 @@
-From: "eveeifyeve" <open-source@eveeifyeve.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rift-borders: init at 0.3.1
-Date: Sun, 06 Dec 2026 05:43:47 +0000
-Message-ID: <598212.patch.0294d654a182@nixpkgs.nixlore.dev>
-In-Reply-To: <598212@nixpkgs.nixlore.dev>
-References: <598212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] linuxPackages.rr-zen_workaround: install module through modules_install
+Date: Sun, 06 Dec 2026 05:45:53 +0000
+Message-ID: <598213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598212/commits/0294d654a1827f5977e8212de07e72a3e2a5056e
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598213
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rift-borders/package.nix | 33 ++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ri/rift-borders/package.nix
+Bot-based backport to `release-26.11`, triggered by a label in #598117.
 
-diff --git a/pkgs/by-name/ri/rift-borders/package.nix b/pkgs/by-name/ri/rift-borders/package.nix
-new file mode 100644
-index 000000000000..1b06766fb0d9
---- /dev/null
-+++ b/pkgs/by-name/ri/rift-borders/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rift-borders";
-+  version = "0.3.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "acsandmann";
-+    repo = "riftborders";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yucNQnfvfw7W2/ZoSgLjOBDuRlnZy7zAqMInhfCmVD0=";
-+  };
-+
-+  cargoHash = "sha256-DaCR2s1BnX+oWhX5cOHCFlwezREYMFMNBYD48mp17No=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Colored window borders to user windows on macOS";
-+    homepage = "https://github.com/acsandmann/riftborders";
-+    changelog = "https://github.com/acsandmann/riftborders/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ eveeifyeve ];
-+    mainProgram = "rift-borders";
-+    platforms = lib.platforms.darwin;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598213
+base-commit: 7863b62f5b37bbcc79d2cd768e6e6083bfcd6756
