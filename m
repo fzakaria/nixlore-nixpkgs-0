@@ -1,153 +1,49 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/24] mdadm: resolve modprobe through its store path
+Subject: [PATCH 00/16] staging-nixos-26.05 merge for 2026-12-06
 Date: Sun, 06 Dec 2026 04:44:16 +0000
-Message-ID: <598202.patch.421d3c548d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <598202@nixpkgs.nixlore.dev>
-References: <598202@nixpkgs.nixlore.dev>
+Message-ID: <598203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598202/commits/421d3c548d6af62010a121591a1546a4208c14b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598203
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream moved module loading before array creation and made a failed
-modprobe fatal:
+## Things done
 
-https://github.com/md-raid-utilities/mdadm/commit/b74f7ad5aff2b0517ade68d3e4f45348099b6374
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-When md_mod is not already loaded, udev cannot assemble an array because
-modprobe is not in PATH.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-(This commit was included in mdadm 4.6.)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Added a regression NixOS test that assembles a non-boot array in stage2.
-
-Assisted-by: Codex, GPT-6.1-Sol high
-(cherry picked from commit b0638ce2287f7f1b5bf9310d68175e1b57c27570)
 ---
- nixos/tests/all-tests.nix          |  1 +
- nixos/tests/swraid-stage2.nix      | 69 ++++++++++++++++++++++++++++++
- pkgs/by-name/md/mdadm4/package.nix |  6 ++-
- 3 files changed, 75 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/swraid-stage2.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0d1929e25c92..9a42346980d7 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1789,6 +1789,7 @@ in
-     imports = [ ./switch-test.nix ];
-     _module.args.part = "user";
-   };
-+  swraid-stage2 = runTest ./swraid-stage2.nix;
-   sx = runTest ./sx.nix;
-   sympa = runTest ./sympa.nix;
-   syncthing = runTest ./syncthing/main.nix;
-diff --git a/nixos/tests/swraid-stage2.nix b/nixos/tests/swraid-stage2.nix
-new file mode 100644
-index 000000000000..d0c1e3de5fc5
---- /dev/null
-+++ b/nixos/tests/swraid-stage2.nix
-@@ -0,0 +1,69 @@
-+{
-+  name = "swraid-stage2";
-+
-+  nodes.machine =
-+    { lib, pkgs, ... }:
-+    {
-+      virtualisation = {
-+        emptyDiskImages = [
-+          256
-+          256
-+        ];
-+
-+        # Keep the root disk on virtio and attach the data disks through SCSI.
-+        # Separate drivers let us hide RAID arrays from initrd.
-+        qemu.drives = lib.mkForce [
-+          {
-+            file = ''"$NIX_DISK_IMAGE"'';
-+            driveExtraOpts.cache = "writeback";
-+            driveExtraOpts.werror = "report";
-+            deviceExtraOpts.serial = "root";
-+          }
-+        ];
-+        qemu.options = [
-+          "-device lsi53c895a,id=raid"
-+          "-drive if=none,file=empty0.qcow2,id=raid0,format=qcow2"
-+          "-device scsi-hd,drive=raid0,bus=raid.0,scsi-id=0"
-+          "-drive if=none,file=empty1.qcow2,id=raid1,format=qcow2"
-+          "-device scsi-hd,drive=raid1,bus=raid.0,scsi-id=1"
-+        ];
-+      };
-+
-+      boot.swraid = {
-+        enable = true;
-+        mdadmConf = "MAILADDR test@example.com";
-+      };
-+
-+      environment.systemPackages = [ pkgs.e2fsprogs ];
-+
-+      # Discover the data disks only after switching to stage 2.
-+      boot.initrd.availableKernelModules.sym53c8xx = lib.mkForce false;
-+    };
-+
-+  testScript = ''
-+    from datetime import timedelta
-+
-+    machine.start()
-+    machine.wait_for_unit("multi-user.target")
-+    machine.wait_for_file("/dev/sda")
-+    machine.wait_for_file("/dev/sdb")
-+
-+    machine.succeed(
-+        "mdadm --create /dev/md/stage2 --metadata=1.2 --level=1 "
-+        "--raid-devices=2 --name=stage2 --homehost=machine --run /dev/sda /dev/sdb"
-+    )
-+    machine.wait_until_succeeds("! grep -Eq 'resync|recovery' /proc/mdstat")
-+    machine.succeed("mkfs.ext4 /dev/md/stage2")
-+    machine.succeed("mkdir /data && mount /dev/md/stage2 /data")
-+    machine.succeed("echo preserved > /data/payload")
-+    machine.succeed("umount /data")
-+
-+    with subtest("udev assembles the data array after reboot"):
-+        machine.shutdown()
-+        machine.start()
-+        machine.wait_for_unit("multi-user.target")
-+        machine.wait_until_succeeds("test -b /dev/md/stage2", timeout=timedelta(seconds=30))
-+        machine.succeed("mount /dev/md/stage2 /data")
-+        assert machine.succeed("cat /data/payload").strip() == "preserved"
-+  '';
-+}
-diff --git a/pkgs/by-name/md/mdadm4/package.nix b/pkgs/by-name/md/mdadm4/package.nix
-index a35b504f6234..844e64dae3aa 100644
---- a/pkgs/by-name/md/mdadm4/package.nix
-+++ b/pkgs/by-name/md/mdadm4/package.nix
-@@ -10,6 +10,7 @@
-   udev,
-   udevCheckHook,
-   gitUpdater,
-+  kmod,
-   nixosTests,
- }:
- 
-@@ -59,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
-   doInstallCheck = true;
- 
-   postPatch = ''
-+    substituteInPlace util.c \
-+      --replace-fail '"modprobe md_mod"' '"${lib.getExe' kmod "modprobe"} md_mod"'
-+
-     sed -e 's@/lib/udev@''${out}/lib/udev@' \
-         -e 's@ -Werror @ @' \
-         -e 's@/usr/sbin/sendmail@${system-sendmail}/bin/sendmail@' -i Makefile
-@@ -76,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = {
--      inherit (nixosTests) systemd-initrd-swraid;
-+      inherit (nixosTests) swraid-stage2 systemd-initrd-swraid;
-       installer-swraid = nixosTests.installer.swraid;
-     };
-     updateScript = gitUpdater {
+GitHub: https://github.com/NixOS/nixpkgs/pull/598203
+base-commit: 027301038de0389a707e7270a35d047e5f318966
