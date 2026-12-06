@@ -1,24 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] cargo-limit: 0.0.10 -> 0.0.13
-Date: Sun, 06 Dec 2026 14:19:57 +0000
-Message-ID: <598324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-limit: 0.0.10 -> 0.0.13
+Date: Sun, 06 Dec 2026 14:19:58 +0000
+Message-ID: <598324.patch.319a46611caa@nixpkgs.nixlore.dev>
+In-Reply-To: <598324@nixpkgs.nixlore.dev>
+References: <598324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598324/commits/319a46611caad4bc96301ed1c047811d89f162c0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596181.
+Changelog: https://github.com/cargo-limit/cargo-limit/releases
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Upstream adds the cargo-lzigbuild and cargo-llzigbuild binaries.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Run only the library and binary tests. The new tests/editor_data.rs
+integration tests run "cargo install jaq" and build stub projects with
+cargo. These operations need network access, thus they fail in the
+sandbox. The 14 library unit tests continue to run.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit cbd23131c9ef48cf05422821d0a0ea2dae8cc7e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598324
-base-commit: 3c84bd8ce7923eecab1e01065652283bf8bd7fd9
+ pkgs/by-name/ca/cargo-limit/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-limit/package.nix b/pkgs/by-name/ca/cargo-limit/package.nix
+index df2293d90cd1..46a79557c186 100644
+--- a/pkgs/by-name/ca/cargo-limit/package.nix
++++ b/pkgs/by-name/ca/cargo-limit/package.nix
+@@ -7,16 +7,21 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-limit";
+-  version = "0.0.10";
++  version = "0.0.13";
+ 
+   src = fetchFromGitHub {
+     owner = "cargo-limit";
+     repo = "cargo-limit";
+     tag = finalAttrs.version;
+-    sha256 = "sha256-joWDB9fhCsYVZFZdr+Gfm4JaRlm5kj+CHp34Sx5iQYk=";
++    sha256 = "sha256-mtVH+jvB2S/TLv+hpWXlwux13VTI6aKrXwnSbgRPSas=";
+   };
+ 
+-  cargoHash = "sha256-+qXw4svnftjVL7STl1mPfJiYQQkmitHsNm1JT+0HSEk=";
++  cargoHash = "sha256-FQJ5DpA7vKtviwtYfmmvY50vMY21QsJk+9pi0iX9eWY=";
++
++  cargoTestFlags = [
++    "--lib"
++    "--bins"
++  ];
+ 
+   passthru = {
+     updateScript = nix-update-script { };
