@@ -1,40 +1,33 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "YamaD" <me@dyama.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] icloudpd: 1.34.0 -> 1.35.0
-Date: Sun, 06 Dec 2026 17:28:25 +0000
-Message-ID: <598381.patch.bab3c29e3b5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] dmd: 2.112.1 -> 2.114.0
+Date: Sun, 06 Dec 2026 17:28:26 +0000
+Message-ID: <598381.patch.4764587c87ec@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/bab3c29e3b5da8ffb59219e92ef417cd9d27353a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/4764587c87ecc3b864d768c1f7e2e715ed2d8fe5
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream changelog: https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.35.0
+Changelog: https://dlang.org/changelog/2.113.0.html
+Changelog: https://dlang.org/changelog/2.114.0.html
 ---
- pkgs/by-name/ic/icloudpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/dm/dmd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
-index a5b9a42947ca..b1cf539bbe89 100644
---- a/pkgs/by-name/ic/icloudpd/package.nix
-+++ b/pkgs/by-name/ic/icloudpd/package.nix
-@@ -9,14 +9,14 @@
- 
- python314Packages.buildPythonApplication (finalAttrs: {
-   pname = "icloudpd";
--  version = "1.34.0";
-+  version = "1.35.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "icloud-photos-downloader";
-     repo = "icloud_photos_downloader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wMexR4222bsmZH058uyKngYCORAfgpzU6xBB5i/1FDU=";
-+    hash = "sha256-rhX+8RdiwhnwSUEwXBOiABDv67t44PAIcYhlTVLd8Mw=";
-   };
- 
-   pythonRelaxDeps = true;
+diff --git a/pkgs/by-name/dm/dmd/package.nix b/pkgs/by-name/dm/dmd/package.nix
+index 1813e4672c9f..dab6fcd4a3bd 100644
+--- a/pkgs/by-name/dm/dmd/package.nix
++++ b/pkgs/by-name/dm/dmd/package.nix
+@@ -1,5 +1,5 @@
+ import ./generic.nix {
+-  version = "2.112.1";
+-  dmdHash = "sha256-UqNNUGoGmOV0lGNCGaFk8HbOE01qD55WuJ8NyQzqLJs=";
+-  phobosHash = "sha256-CNvDSlerOXh6Qn060MNaSF1IIcbrcZzljyIxkm+TQQ0=";
++  version = "2.114.0";
++  dmdHash = "sha256-9KsjjgQCBfmYAeAr6s5mnCe292YS0BS82m2ysllJXmc=";
++  phobosHash = "sha256-0UEb/fKNijE5/naWt1HrMSEFkyWB4N+evsuEVj19AJk=";
+ }
