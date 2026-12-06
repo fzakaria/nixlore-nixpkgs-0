@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsshd: 0.1.9 -> 0.1.11
-Date: Sun, 06 Dec 2026 11:07:08 +0000
-Message-ID: <594923.c7456358225@nixpkgs.nixlore.dev>
-In-Reply-To: <594923@nixpkgs.nixlore.dev>
-References: <594923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egglog: 0.4.0 -> 3.0.0
+Date: Sun, 06 Dec 2026 13:57:59 +0000
+Message-ID: <594929.c7458592556@nixpkgs.nixlore.dev>
+In-Reply-To: <594929@nixpkgs.nixlore.dev>
+References: <594929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594923#issuecomment-7456358225
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594929#issuecomment-7458592556
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-594923-to-release-26.11 origin/release-26.11
-cd .worktree/backport-594923-to-release-26.11
-git switch --create backport-594923-to-release-26.11
-git cherry-pick -x 0fdd4ebb4c898360f3fcb1339c453fdc0b7a7cbc e0cf3eb4989023206278cff90d6068551fd35069 0e031df9c6ff132f46756c96e90b3aad6c735952
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594929`
+Commit: `0bdb4cffa9ccc09f4cce9c6a18712058f1c31bcc`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- egglog
+- nixpkgs-manual
