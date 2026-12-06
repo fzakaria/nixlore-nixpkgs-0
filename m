@@ -1,13 +1,13 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbox: use cargoHash instead of a vendored Cargo.lock
-Date: Sun, 06 Dec 2026 03:30:09 +0000
-Message-ID: <598184.c7450750102@nixpkgs.nixlore.dev>
-In-Reply-To: <598184@nixpkgs.nixlore.dev>
-References: <598184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rure: use the upstream Cargo.lock
+Date: Sun, 06 Dec 2026 03:34:21 +0000
+Message-ID: <598183.c7450806112@nixpkgs.nixlore.dev>
+In-Reply-To: <598183@nixpkgs.nixlore.dev>
+References: <598183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598184#issuecomment-7450750102
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598183#issuecomment-7450806112
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 598184`
-Commit: `593ad794f133397b60565feeae49a4f0992e14d2`
+Command: `nixpkgs-review pr 598183 --checkout commit`
+Commit: `e5c1ac42ef06018343dfed0a87082f67b37e8356`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  ✅ 1 package built:
+  ✅ 4 packages built:
 
-- bbox
+- rure
+- haskellPackages.jacinda
+- haskellPackages.regex-rure
+- jacinda
