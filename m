@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/46] unifont: 18.0.01 -> 18.0.02
-Date: Sun, 06 Dec 2026 05:07:51 +0000
-Message-ID: <598206.patch.bab8e29290fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/46] unifont: 18.0.01 -> 18.0.02 (#596928)
+Date: Sun, 06 Dec 2026 05:07:52 +0000
+Message-ID: <598206.patch.ab4dc3a7f1fb@nixpkgs.nixlore.dev>
 In-Reply-To: <598206@nixpkgs.nixlore.dev>
 References: <598206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598206/commits/bab8e29290fb73c8df1a900880758d4dff243598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598206/commits/ab4dc3a7f1fb23b7375f13e04548b306d6783ed1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unifont/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
-index faed213b6efd..d4207493217b 100644
---- a/pkgs/by-name/un/unifont/package.nix
-+++ b/pkgs/by-name/un/unifont/package.nix
-@@ -15,13 +15,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unifont";
--  version = "18.0.01";
-+  version = "18.0.02";
- 
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.tar.gz";
--    hash = "sha256-6rYIR6rDTIdodlzsx4Ifr1DeJjYYe0Urm1+lChKwC8M=";
-+    hash = "sha256-o28ADW9GWICihcC5qkW8vtZvuaIX6dWT78gei3Bm+Mc=";
-   };
- 
-   postPatch = ''
+[nixlore: commit ab4dc3a7f1fb23b7375f13e04548b306d6783ed1 is a merge and has no patch of its own.]
