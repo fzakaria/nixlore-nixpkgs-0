@@ -1,27 +1,45 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Sun, 06 Dec 2026 14:10:18 +0000
-Message-ID: <598263.c7458766040@nixpkgs.nixlore.dev>
-In-Reply-To: <598263@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.4.4 -> 2.4.5
+Date: Sun, 06 Dec 2026 14:11:28 +0000
+Message-ID: <598317.c7458782377@nixpkgs.nixlore.dev>
+In-Reply-To: <598317@nixpkgs.nixlore.dev>
+References: <598317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#issuecomment-7458766040
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598317#issuecomment-7458782377
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 598263`
-Commit: `a66e8cabb1ffda4c8e7b8a786f3aed64a36d4f90`
+Command: `nixpkgs-review pr 598317`
+Commit: [`23473485e05ba9220b54c8432849f640db23f293`](https://github.com/NixOS/nixpkgs/commit/23473485e05ba9220b54c8432849f640db23f293) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23473485e05ba9220b54c8432849f640db23f293..pull/598317/head))
+Merge: [`7bd394e9a42f9c537ca5d48514ce88658800c864`](https://github.com/NixOS/nixpkgs/commit/7bd394e9a42f9c537ca5d48514ce88658800c864)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/47658015071/attempts/1
 
 ---
 ### `x86_64-linux`
+:x: 2 packages failed to build:
 
-  ✅ 1 package built:
+- opencode
+- opencode-desktop
 
-- fido2-manage
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- opencode
+- opencode-desktop
