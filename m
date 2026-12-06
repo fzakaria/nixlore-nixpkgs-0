@@ -1,34 +1,29 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] proxypin: 1.2.6 -> 1.4.0
-Date: Sun, 06 Dec 2026 00:19:47 +0000
-Message-ID: <587045.c7448273781@nixpkgs.nixlore.dev>
-In-Reply-To: <587045@nixpkgs.nixlore.dev>
-References: <587045@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 13:19:55 +0000
+Message-ID: <587045.rc4816936678@nixpkgs.nixlore.dev>
+In-Reply-To: <587045.patch.86ef2d7c3ffe@nixpkgs.nixlore.dev>
+References: <587045@nixpkgs.nixlore.dev> <587045.patch.86ef2d7c3ffe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587045#issuecomment-7448273781
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587045#discussion_r4816936678
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/proxypin/package.nix b/pkgs/by-name/pr/proxypin/package.nix
+> @@ -1,25 +1,26 @@
+> [...]
+>    nix-update,
+>    yq-go,
+>  }:
+>  
+>  let
+> -  version = "1.2.6";
+> +  version = "1.4.0";
+>  in
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+why are we 'let' binding this? 
 
-Command: `nixpkgs-review pr 587045`
-Commit: `da8fed71cc9720182cdfdcd3688eb16c8253aa7f`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- proxypin
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- proxypin
+please use the `finalAttrs` pattern :)
