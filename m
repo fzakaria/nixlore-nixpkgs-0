@@ -1,12 +1,12 @@
 From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] haskellPackages.clash-lib-hedgehog: remove obsolete pin
-Date: Sun, 06 Dec 2026 17:00:10 +0000
-Message-ID: <598371.patch.59665c74c86b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] haskellPackages.quickcheck-string-random: patch for QuickCheck 2.17
+Date: Sun, 06 Dec 2026 17:00:11 +0000
+Message-ID: <598371.patch.a000edc77b8a@nixpkgs.nixlore.dev>
 In-Reply-To: <598371@nixpkgs.nixlore.dev>
 References: <598371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371/commits/59665c74c86be0c23a8abb948ce602775ac73c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371/commits/a000edc77b8a23196aace69140be42a1e3112b34
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,78 +15,25 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Claude Code (Claude Opus 5.5)
 Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
- .../configuration-hackage2nix/main.yaml       |  1 -
- .../haskell-modules/hackage-packages.nix      | 48 -------------------
- 2 files changed, 49 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 5a80aaf9d82d..8f17755d5a5b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -27,7 +27,6 @@
- default-package-overrides:
-   # 2026-10-25: 0.7 needs Cabal-syntax 3.18, expected with GHC 10.0
-   - cabal-install-parsers < 0.7
--  - clash-lib-hedgehog < 1.9 # needs to match clash-lib from Stackage
-   # 2025-12-26: Needs to match egison-pattern-src from Stackage
-   - egison-pattern-src-th-mode < 0.2.2
-   # 2026-09-19: needs to match futhark-0.27.1
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 21798ef04aec..5704ffe1786e 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -148131,54 +148131,6 @@ self: {
-   ) { };
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 384cc2e9246f..6cebca4d40b4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -491,6 +491,14 @@ with haskellLib;
+   # https://github.com/int-e/QuickCheck-safe/issues/3
+   QuickCheck-safe = doJailbreak super.QuickCheck-safe;
  
-   clash-lib-hedgehog = callPackage (
--    {
--      mkDerivation,
--      base,
--      clash-lib,
--      containers,
--      data-binary-ieee754,
--      fakedata,
--      ghc,
--      ghc-typelits-knownnat,
--      ghc-typelits-natnormalise,
--      hedgehog,
--      hedgehog-fakedata,
--      mmorph,
--      mtl,
--      pretty-show,
--      primitive,
--      text,
--      transformers,
--    }:
--    mkDerivation {
--      pname = "clash-lib-hedgehog";
--      version = "1.8.5";
--      sha256 = "01zf26hglas4v1hxg6amsv4ckbp09zl6jfw28v65dpwsjzzwwv5g";
--      libraryHaskellDepends = [
--        base
--        clash-lib
--        containers
--        data-binary-ieee754
--        fakedata
--        ghc
--        ghc-typelits-knownnat
--        ghc-typelits-natnormalise
--        hedgehog
--        hedgehog-fakedata
--        mmorph
--        mtl
--        pretty-show
--        primitive
--        text
--        transformers
--      ];
--      description = "Hedgehog Generators for clash-lib";
--      license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
--      hydraPlatforms = lib.platforms.none;
--    }
--  ) { };
--
--  clash-lib-hedgehog_1_10_4 = callPackage (
-     {
-       mkDerivation,
-       base,
++  # 2026-12-06: Allow QuickCheck 2.16 and 2.17
++  # https://github.com/hiratara/hs-string-random/pull/30
++  quickcheck-string-random = appendPatch (fetchpatch {
++    url = "https://github.com/hiratara/hs-string-random/commit/31445074ed113abc3d05759712c31f124a6c918a.patch";
++    relative = "quickcheck";
++    hash = "sha256-E6vgfcUU+cJp38H0GBFaeF7+MWz/AQw4hhrnrNhrfKw=";
++  }) super.quickcheck-string-random;
++
+   # Work around -Werror failures until a more permanent solution is released
+   # https://github.com/haskell-cryptography/HsOpenSSL/issues/88
+   # https://github.com/haskell-cryptography/HsOpenSSL/issues/93
