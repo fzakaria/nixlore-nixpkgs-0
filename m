@@ -1,52 +1,40 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] epic-games-launcher: 0.121.0 -> 0.129.0
-Date: Sun, 06 Dec 2026 01:25:57 +0000
-Message-ID: <598162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] epic-games-launcher: 0.121.0 -> 0.122.0
+Date: Sun, 06 Dec 2026 01:25:58 +0000
+Message-ID: <598162.patch.573f53db9965@nixpkgs.nixlore.dev>
+In-Reply-To: <598162@nixpkgs.nixlore.dev>
+References: <598162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598162/commits/573f53db9965d6a2e7c7c6a12f9023582c10299c
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **epic-games-launcher: 0.121.0 -> 0.122.0** #593047
-- **epic-games-launcher: 0.122.0 -> 0.129.0** #597852
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 0ef8bc1d4f63fd5c0cf56e8951a8fd1cc598a12b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598162
-base-commit: d3c20c042144f55e71c9e039319c2fe2768fc425
+ pkgs/by-name/ep/epic-games-launcher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ep/epic-games-launcher/package.nix b/pkgs/by-name/ep/epic-games-launcher/package.nix
+index 7d68704c4848..4dee85ce7420 100644
+--- a/pkgs/by-name/ep/epic-games-launcher/package.nix
++++ b/pkgs/by-name/ep/epic-games-launcher/package.nix
+@@ -27,13 +27,13 @@
+ 
+ let
+   pname = "epic-games-launcher";
+-  version = "0.121.0";
++  version = "0.122.0";
+   # Build identifier that upstream appends to the version in the download path
+-  build = "g81137b1";
++  build = "g2109121";
+ 
+   src = fetchurl {
+     url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${version}%2B${build}/Linux/EpicGamesLauncher-x86_64.deb";
+-    hash = "sha256-3qWM3eoBiEL47qbJVJ/qnJt3i89Fh13gBfaN7Bdekok=";
++    hash = "sha256-EVmUJ1njL9zMUloqTJmPjMTnzXYgrM5QGt4kLVCO+RU=";
+   };
+ 
+   # The EOS SDK can't be packaged separately, as it's only downloadable behind a login.
