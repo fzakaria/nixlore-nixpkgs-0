@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altus: 5.8.4 -> 5.8.5
-Date: Sun, 06 Dec 2026 09:25:33 +0000
-Message-ID: <597820.merged.1796549133@nixpkgs.nixlore.dev>
-In-Reply-To: <597820@nixpkgs.nixlore.dev>
-References: <597820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 11.6.6 -> 11.6.8
+Date: Sun, 06 Dec 2026 09:39:16 +0000
+Message-ID: <597819.r6209847543@nixpkgs.nixlore.dev>
+In-Reply-To: <597819@nixpkgs.nixlore.dev>
+References: <597819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597820
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597819#pullrequestreview-6209847543
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa398affa1cdcddb036dc439ecfef359db15705e.
+Approved.
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
