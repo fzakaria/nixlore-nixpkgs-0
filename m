@@ -1,24 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Breda?= <1618009+abread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] linuxPackages.rr-zen_workaround: install module through modules_install
-Date: Sun, 06 Dec 2026 05:45:53 +0000
-Message-ID: <598213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rr-zen_workaround: install module through modules_install
+Date: Sun, 06 Dec 2026 05:45:54 +0000
+Message-ID: <598213.patch.17acf46a8105@nixpkgs.nixlore.dev>
+In-Reply-To: <598213@nixpkgs.nixlore.dev>
+References: <598213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598213/commits/17acf46a8105c4be5fb5be478658165ca80ce51f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598117.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex (GPT-6)
+(cherry picked from commit c286ed75120f991c05071a08a469ff65f7a8403b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598213
-base-commit: 7863b62f5b37bbcc79d2cd768e6e6083bfcd6756
+ .../tools/analysis/rr/zen_workaround.nix        | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rr/zen_workaround.nix b/pkgs/development/tools/analysis/rr/zen_workaround.nix
+index 23cc0f94c3b6..950d35da02e6 100644
+--- a/pkgs/development/tools/analysis/rr/zen_workaround.nix
++++ b/pkgs/development/tools/analysis/rr/zen_workaround.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   kernel,
++  kernelModuleMakeFlags,
+   rr,
+ }:
+ 
+@@ -19,25 +20,17 @@ stdenv.mkDerivation {
+   hardeningDisable = [ "pic" ];
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  makeFlags = [
++  makeFlags = kernelModuleMakeFlags ++ [
+     "-C${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=kernel"
+   ];
+   postConfigure = ''
+     appendToVar makeFlags "M=$(pwd)"
+   '';
+   buildFlags = [ "modules" ];
+ 
+-  installPhase =
+-    let
+-      modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel"; # TODO: longer path?
+-    in
+-    ''
+-      runHook preInstall
+-      mkdir -p "${modDestDir}"
+-      cp *.ko "${modDestDir}/"
+-      find ${modDestDir} -name '*.ko' -exec xz -f '{}' \;
+-      runHook postInstall
+-    '';
++  installTargets = [ "modules_install" ];
+ 
+   meta = {
+     description = "Kernel module supporting the rr debugger on (some) AMD Zen-based CPUs";
