@@ -1,54 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii-data-importer: 2.3.8 -> 2.3.10
-Date: Sun, 06 Dec 2026 18:48:45 +0000
-Message-ID: <598412.patch.23475370ef5f@nixpkgs.nixlore.dev>
-In-Reply-To: <598412@nixpkgs.nixlore.dev>
-References: <598412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k9s: 0.51.0 -> 0.60.0
+Date: Sun, 06 Dec 2026 18:50:37 +0000
+Message-ID: <598410.c7462839633@nixpkgs.nixlore.dev>
+In-Reply-To: <598410@nixpkgs.nixlore.dev>
+References: <598410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598412/commits/23475370ef5f482dd4d17201f6c44a90e1d3ca57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598410#issuecomment-7462839633
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefly-iii-data-importer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-index ca0605a0bb52..0e755dee41d9 100644
---- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-@@ -16,14 +16,14 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii-data-importer";
--  version = "2.3.8";
-+  version = "2.3.10";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "data-importer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DyAa+TknfMF5SROzH1977BvABwzD4NLMBv2BIHMgua8=";
-+    hash = "sha256-bmg7ZAKMfngkFn781H8a6eXLG1fk3838vroL+EtxkV0=";
-   };
- 
-   buildInputs = [ php ];
-@@ -43,12 +43,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   composerStrictValidation = true;
-   strictDeps = true;
- 
--  vendorHash = "sha256-Q8L7FGaKMo0hHV4echjzR9XU7X8WO/Jk15o9u0XgA+U=";
-+  vendorHash = "sha256-QEel5tn3PNi5BObFT+gN+eAg+7jIY7RKY763H2lDdOs=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-bQmQGqBqww3i08b0sWGAdryd32X8iLGibwX8gElHUUc=";
-+    hash = "sha256-zG9j+oI6AhyN1kJEmpm05qI0wua09pcSO6W9L4HrVjw=";
-   };
- 
-   composerRepository = php.mkComposerRepository {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 598410`
+Commit: [`24d65bdcf913d1721581c7e0e8aa7c38c33c16fd`](https://github.com/NixOS/nixpkgs/commit/24d65bdcf913d1721581c7e0e8aa7c38c33c16fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24d65bdcf913d1721581c7e0e8aa7c38c33c16fd..pull/598410/head))
+Merge: [`7b74868380cc9918937ca4b264ebff5f7d277a54`](https://github.com/NixOS/nixpkgs/commit/7b74868380cc9918937ca4b264ebff5f7d277a54)
+
+Triggered by @MishowHD (84620724)
+Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/47686504737/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- k9s
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- k9s
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- k9s
