@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpm: 1.16.0 -> 1.18.0
-Date: Sun, 06 Dec 2026 14:22:23 +0000
-Message-ID: <596790.merged.1796566943@nixpkgs.nixlore.dev>
-In-Reply-To: <596790@nixpkgs.nixlore.dev>
-References: <596790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybox: use wlroots_0_20
+Date: Sun, 06 Dec 2026 15:02:37 +0000
+Message-ID: <596823.c7459509115@nixpkgs.nixlore.dev>
+In-Reply-To: <596823@nixpkgs.nixlore.dev>
+References: <596823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596790
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596823#issuecomment-7459509115
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a791de93497b766cc466da132950556b79b7b53d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596823 --tests`
+Commit: `dcb72d63848f7e7d9ddab5d7e7d9cfe09286c928`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- waybox
