@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npm-groovy-lint: 19.0.1 -> 19.0.2
-Date: Sun, 06 Dec 2026 22:46:48 +0000
-Message-ID: <598492.patch.b26fab51dac2@nixpkgs.nixlore.dev>
-In-Reply-To: <598492@nixpkgs.nixlore.dev>
-References: <598492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] quarto: 1.10.18 -> 1.11.9; add ulysseszhan to maintainers
+Date: Sun, 06 Dec 2026 22:50:28 +0000
+Message-ID: <598493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598492/commits/b26fab51dac2c0a0e53efba12e605578593b44d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npm-groovy-lint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594912.
 
-diff --git a/pkgs/by-name/np/npm-groovy-lint/package.nix b/pkgs/by-name/np/npm-groovy-lint/package.nix
-index 50ca2fda28ac..a803f694438a 100644
---- a/pkgs/by-name/np/npm-groovy-lint/package.nix
-+++ b/pkgs/by-name/np/npm-groovy-lint/package.nix
-@@ -9,7 +9,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "npm-groovy-lint";
--  version = "19.0.1";
-+  version = "19.0.2";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -17,10 +17,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "nvuillam";
-     repo = "npm-groovy-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Nw1ZALCvmGWLiB6a3Z+iabStvdsups7E4tB3hqWufQI=";
-+    hash = "sha256-AurNjLM/eG9s7UHxHWBnzDzuebfiCWwNHLxa4//j56I=";
-   };
- 
--  npmDepsHash = "sha256-6iHmP70xtHkz8jhRppgDN1Z92R2xRrm++AjXQVEMgmE=";
-+  npmDepsHash = "sha256-/diJDOD7aDZ3UP4leDTY51cdBlKZ83BZBMhRfn42rtQ=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598493
+base-commit: 7cb730a47fd3bce1ae64f99a01dc019b72c56aeb
