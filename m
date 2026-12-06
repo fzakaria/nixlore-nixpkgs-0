@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf: 1.0.0-rc.6 -> 1.0.0-rc.7
-Date: Sun, 06 Dec 2026 21:51:50 +0000
-Message-ID: <598234.merged.1796593910@nixpkgs.nixlore.dev>
-In-Reply-To: <598234@nixpkgs.nixlore.dev>
-References: <598234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kryoptic: vendor Cargo.lock and regenerate it in updateScript
+Date: Sun, 06 Dec 2026 22:07:51 +0000
+Message-ID: <598196.c7465859037@nixpkgs.nixlore.dev>
+In-Reply-To: <598196@nixpkgs.nixlore.dev>
+References: <598196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598234
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598196#issuecomment-7465859037
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b0d6d52efc907f21f17365e491c710d3820646b.
+I don't think this needs to be backported to 26.05 -- this just affects automatic updates
