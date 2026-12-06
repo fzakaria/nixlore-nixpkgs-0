@@ -1,17 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josh: 26.05.08 -> 26.08.28
-Date: Sun, 06 Dec 2026 12:23:44 +0000
-Message-ID: <598217.r6210608775@nixpkgs.nixlore.dev>
-In-Reply-To: <598217@nixpkgs.nixlore.dev>
-References: <598217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mediagoblin: fix package evaluation
+Date: Sun, 06 Dec 2026 12:24:01 +0000
+Message-ID: <598178.c7457337406@nixpkgs.nixlore.dev>
+In-Reply-To: <598178@nixpkgs.nixlore.dev>
+References: <598178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598217#pullrequestreview-6210608775
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598178#issuecomment-7457337406
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Successfully created backport PR for `release-26.11`:
+- #598295
