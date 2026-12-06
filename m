@@ -1,19 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: re-add matteopacini
-Date: Sun, 06 Dec 2026 11:33:29 +0000
-Message-ID: <598269.r6210388771@nixpkgs.nixlore.dev>
-In-Reply-To: <598269@nixpkgs.nixlore.dev>
-References: <598269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.packages.ghc914.ghc-exactprint: override source in place
+Date: Sun, 06 Dec 2026 11:36:31 +0000
+Message-ID: <598288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598269#pullrequestreview-6210388771
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598288
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Restore the generated Hackage package set and set the ghc-exactprint 1.14.4.0 version and source hash in the GHC 9.14 override.
 
-LGTM! Welcome back, happy to see you active again!
+For @sternenseemann.
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598288
+base-commit: 47728d5e83aa226a02cbccfe908c28d801a99b23
