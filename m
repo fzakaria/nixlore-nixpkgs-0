@@ -1,13 +1,13 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.21.6 -> 0.24.0
-Date: Sat, 05 Dec 2026 23:11:34 +0000
-Message-ID: <590449.rc4813894988@nixpkgs.nixlore.dev>
-In-Reply-To: <590449.patch.d6ff8c6bf43c@nixpkgs.nixlore.dev>
-References: <590449@nixpkgs.nixlore.dev> <590449.patch.d6ff8c6bf43c@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 09:16:33 +0000
+Message-ID: <590449.rc4816070562@nixpkgs.nixlore.dev>
+In-Reply-To: <590449.rc4813894988@nixpkgs.nixlore.dev>
+References: <590449@nixpkgs.nixlore.dev> <590449.rc4813894988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590449#discussion_r4813894988
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590449#discussion_r4816070562
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Upstream Tracking: https://github.com/modrinth/code/issues/8540
 > +    ./passthrough-environment.patch
 
-It would be good to upstream this patch and include a link to a pull request.
+The issue already mentions both problems `Pass through LD_LIBRARY_PATH` and `Grant /run/opengl-driver` but sure. I went ahead and created https://github.com/modrinth/code/pull/8567 just in case but I'm sure the team already has all of the fixes on radar / will merge their own fixes instead.
