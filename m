@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.distutils_80: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:52 +0000
-Message-ID: <598159.patch.68bbf9c83ad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.pcre2-py: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:53 +0000
+Message-ID: <598159.patch.acd59021a549@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/68bbf9c83ad96a727c2195adfb1d9b778e2db6c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/acd59021a5493e2e1e2e9f1bc5152de975f00a89
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 48c9604681bff5b77665a5bbc37310d37ad76efe)
+(cherry picked from commit 14d448796d634eec21de1ec8dd8e5ffbce6ba69a)
 ---
- pkgs/development/python-modules/distutils/80.nix | 4 ++--
+ pkgs/development/python-modules/pcre2-py/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distutils/80.nix b/pkgs/development/python-modules/distutils/80.nix
-index 8d9c304afded..d97cf9f977c5 100644
---- a/pkgs/development/python-modules/distutils/80.nix
-+++ b/pkgs/development/python-modules/distutils/80.nix
-@@ -12,7 +12,7 @@
-   jaraco-envs,
-   jaraco-path,
-   jaraco-text,
+diff --git a/pkgs/development/python-modules/pcre2-py/default.nix b/pkgs/development/python-modules/pcre2-py/default.nix
+index 2aa396f8d5f2..843d7bf19421 100644
+--- a/pkgs/development/python-modules/pcre2-py/default.nix
++++ b/pkgs/development/python-modules/pcre2-py/default.nix
+@@ -11,7 +11,7 @@
+   haskellPackages,
+   lib,
+   libedit,
 -  libz,
 +  zlib,
-   more-itertools,
-   packaging,
-   path,
-@@ -66,7 +66,7 @@ buildPythonPackage {
- 
-   checkInputs = [
-     # https://github.com/pypa/distutils/blob/5ad8291ff2ad3e43583bc72a4c09299ca6134f09/distutils/tests/test_build_ext.py#L107
+   pcre2,
+   scikit-build,
+   setuptools,
+@@ -60,7 +60,7 @@ buildPythonPackage rec {
+     bzip2
+     editline
+     libedit
 -    libz
 +    zlib
-   ];
- 
-   # jaraco-path depends ob pyobjc
+     pcre2
+     readline
+     requests
