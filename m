@@ -1,31 +1,25 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bbox,rure: use the upstream Cargo.lock
-Date: Sun, 06 Dec 2026 02:55:43 +0000
-Message-ID: <598173.c7450311285@nixpkgs.nixlore.dev>
-In-Reply-To: <598173@nixpkgs.nixlore.dev>
-References: <598173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jiter: use the upstream Cargo.lock
+Date: Sun, 06 Dec 2026 02:58:15 +0000
+Message-ID: <598169.c7450339556@nixpkgs.nixlore.dev>
+In-Reply-To: <598169@nixpkgs.nixlore.dev>
+References: <598169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598173#issuecomment-7450311285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598169#issuecomment-7450339556
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Put each package in its own PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I have both `bbox` and `rure` in the same PR (https://github.com/NixOS/nixpkgs/pull/598173) -- I can split it up further but both of those derivations are leaf packages that can be merged into master (unlike jiter which needs to target staging).
 
-Command: `nixpkgs-review pr 598173`
-Commit: `afb105bc580ea4462fc39e97236e73cae3fb95f7`
+> Identify why each of these packages had a vendored `Cargo.lock`.  Use `git blame` to find the original PR where the file was vendored; there should be an explanation there.
 
----
-### `x86_64-linux`
+jiter 0.5.0 was added in 615a21118a403c20f65e902cdebcb14040db9c63; jiter 0.5.0 doesn't include a Cargo.lock file
 
-  ✅ 5 packages built:
+> If you are using a LLM to make the changes, you need to label the changes appropriately.
 
-- bbox
-- haskellPackages.jacinda
-- haskellPackages.regex-rure
-- jacinda
-- rure
+Updated
