@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] bootc: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:26 +0000
-Message-ID: <598159.patch.b05b95566435@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] breseq: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:27 +0000
+Message-ID: <598159.patch.5e3167599a53@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/b05b95566435b07737205dc7ef52e41e6e063203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/5e3167599a531434703e67a12677c901683f2c5d
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 37b5a18fe4f51071a0d843fb842849924e3bccdf)
+(cherry picked from commit 98e74b1d181c7563ae08c4766820ef5e6629f3ab)
 ---
- pkgs/by-name/bo/bootc/package.nix | 4 ++--
+ pkgs/by-name/br/breseq/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bootc/package.nix b/pkgs/by-name/bo/bootc/package.nix
-index 8a0439706052..74c696bb876d 100644
---- a/pkgs/by-name/bo/bootc/package.nix
-+++ b/pkgs/by-name/bo/bootc/package.nix
-@@ -3,7 +3,7 @@
-   rustPlatform,
+diff --git a/pkgs/by-name/br/breseq/package.nix b/pkgs/by-name/br/breseq/package.nix
+index 6a1855c6d588..f170db4e3478 100644
+--- a/pkgs/by-name/br/breseq/package.nix
++++ b/pkgs/by-name/br/breseq/package.nix
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
-   fetchpatch2,
+   callPackage,
+   nix-update-script,
 -  libz,
 +  zlib,
-   zstd,
-   pkg-config,
-   openssl,
-@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [ pkg-config ];
- 
+   libtool,
+   bash,
+   perl,
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
    buildInputs = [
+     bash
+     perl
 -    libz
 +    zlib
-     zstd
-     openssl
-     glib
+     libtool
+   ];
+ 
