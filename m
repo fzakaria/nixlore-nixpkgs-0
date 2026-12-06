@@ -1,56 +1,26 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] renovate: cleanup
-Date: Sun, 06 Dec 2026 11:24:30 +0000
-Message-ID: <598285.patch.325003b0202b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renovate: 44.262.1 -> 45.16.1, use versionCheckHook, cleanup
+Date: Sun, 06 Dec 2026 11:25:10 +0000
+Message-ID: <598285.r6210322999@nixpkgs.nixlore.dev>
 In-Reply-To: <598285@nixpkgs.nixlore.dev>
 References: <598285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598285/commits/325003b0202be6660ea67586d97ac4e249a27d3b
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598285#pullrequestreview-6210322999
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-COREPACK_ENABLE_STRICT is no longer needed.
-Move nodejs version relaxing to postPatch, where it belongs.
----
- pkgs/by-name/re/renovate/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index 79962f5dacfe..03145b697e5c 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace package.json \
-       --replace-fail "0.0.0-semantic-release" "${finalAttrs.version}"
-+
-+    # relax nodejs version
-+    yq '.engines.node = "${nodejs.version}"' -i package.json
-   '';
- 
-   nativeBuildInputs = [
-@@ -63,18 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ZUS8rJuSSRXzSbg9PWmYT72VuUCUQ1mcXmZgrB8hX48=";
-   };
- 
--  env.COREPACK_ENABLE_STRICT = 0;
--
--  buildPhase = ''
--    runHook preBuild
--
--    # relax nodejs version
--    yq '.engines.node = "${nodejs.version}"' -i package.json
--  ''
-   # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)
-   # Keep https://github.com/renovatebot/renovate/blob/main/pnpm-workspace.yaml#L9 in mind when updating,
-   # new native dependencies could bloat up binary size.
--  + ''
-+  buildPhase = ''
-+    runHook preBuild
-+
-     pnpm rebuild
-     pnpm build
-     pnpm prune --prod --ignore-scripts
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
