@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] git-absorb: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:33 +0000
-Message-ID: <598159.patch.b25413b2b8d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] git-branchless: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:34 +0000
+Message-ID: <598159.patch.d0339b180b3f@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/b25413b2b8d16d8f7d18f0c560c9c46ba57a3afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/d0339b180b3fb899a71822e818ea7abefeeac842
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c1896068366fd5098df9db3798b2793e5bff390)
+(cherry picked from commit e61592b90b1432ae3f3c2a5637fec709059355bb)
 ---
- pkgs/by-name/gi/git-absorb/package.nix | 4 ++--
+ pkgs/by-name/gi/git-branchless/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-absorb/package.nix b/pkgs/by-name/gi/git-absorb/package.nix
-index 43afc6408275..4c9a5803ecbb 100644
---- a/pkgs/by-name/gi/git-absorb/package.nix
-+++ b/pkgs/by-name/gi/git-absorb/package.nix
-@@ -9,7 +9,7 @@
-   which,
+diff --git a/pkgs/by-name/gi/git-branchless/package.nix b/pkgs/by-name/gi/git-branchless/package.nix
+index 9176f5389bb9..0de88a15f504 100644
+--- a/pkgs/by-name/gi/git-branchless/package.nix
++++ b/pkgs/by-name/gi/git-branchless/package.nix
+@@ -7,7 +7,7 @@
    pkg-config,
+   rustPlatform,
    libgit2,
 -  libz,
 +  zlib,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
+   sqlite,
+   stdenv,
+   versionCheckHook,
+@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    buildInputs = [
+     ncurses
      libgit2
 -    libz
 +    zlib
+     openssl
+     sqlite
    ];
- 
-   postInstall = ''
