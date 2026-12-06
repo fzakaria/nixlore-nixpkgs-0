@@ -1,23 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghc: use ld.bfd instead of gold
-Date: Sun, 06 Dec 2026 11:04:52 +0000
-Message-ID: <595942.rc4816446220@nixpkgs.nixlore.dev>
-In-Reply-To: <595942.rc4816409694@nixpkgs.nixlore.dev>
-References: <595942@nixpkgs.nixlore.dev> <595942.rc4816409694@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 11:08:15 +0000
+Message-ID: <595942.c7456371982@nixpkgs.nixlore.dev>
+In-Reply-To: <595942@nixpkgs.nixlore.dev>
+References: <595942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595942#discussion_r4816446220
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595942#issuecomment-7456371982
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
-> @@ -326,9 +326,6 @@ stdenv.mkDerivation {
->              --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
->        '';
->  
-> -  # fix for `configure: error: Your linker is affected by binutils #16177`
-> -  preConfigure = lib.optionalString stdenv.targetPlatform.isAarch32 "LD=ld.gold";
+> I'd prefer default to `ld.bfd` as a first, step and continuing to use `ld.gold` where necessary, i.e. ARM 32-bit. We can add support for LLD in the next step. [..] aarch32 support in GHC/Haskell is dubious at best, so we can probably even afford to break it on unstable
 
-Ah, good.
+Works for me. Waiting for https://github.com/NixOS/nixpkgs/pull/416089 is a viable path for 32-bit arm.
+
+I can rip out the support in this PR.
