@@ -1,34 +1,56 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/public-inbox: allow null cgit url
-Date: Sun, 06 Dec 2026 17:35:57 +0000
-Message-ID: <598386.patch.64cdaaaba4c8@nixpkgs.nixlore.dev>
-In-Reply-To: <598386@nixpkgs.nixlore.dev>
-References: <598386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.checked-literals: unbreak, tests need the in-place package db
+Date: Sun, 06 Dec 2026 17:37:03 +0000
+Message-ID: <598376.c7461759732@nixpkgs.nixlore.dev>
+In-Reply-To: <598376@nixpkgs.nixlore.dev>
+References: <598376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598386/commits/64cdaaaba4c8b7796dc297c608786eed995464b0
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598376#issuecomment-7461759732
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might have local git repos, but no cgit, in which case we only want
-to set dir.
----
- nixos/modules/services/mail/public-inbox.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
-index 1ae773c35bcd..4a1ded5664d8 100644
---- a/nixos/modules/services/mail/public-inbox.nix
-+++ b/nixos/modules/services/mail/public-inbox.nix
-@@ -368,7 +368,8 @@ in
-             types.submodule {
-               freeformType = types.attrsOf iniAtom;
-               options.cgitUrl = mkOption {
--                type = types.str;
-+                type = with types; nullOr str;
-+                default = null;
-                 description = "URL of a cgit instance";
-               };
-               options.dir = mkOption {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598376`
+Commit: `b43a9cc010717e2f07be88a361bd3bde6d2615a1`
+
+---
+### `aarch64-linux`
+
+  ⏩ 19 packages marked as broken and skipped:
+
+- haskellPackages.circuit-notation
+- haskellPackages.clash-finite
+- haskellPackages.clash-systemverilog
+- haskellPackages.clash-verilog
+- haskellPackages.clash-multisignal
+- haskellPackages.clash-vhdl
+- haskellPackages.clashilator
+- haskellPackages.ice40-prim
+- haskellPackages.clash-prelude-quickcheck
+- haskellPackages.retroclash-lib
+- haskellPackages.clash-protocols-base
+- haskellPackages.risc-v
+- haskellPackages.lambdaya-bus
+- haskellPackages.lion
+- haskellPackages.clash-protocols
+- haskellPackages.clash-vexriscv
+- haskellPackages.clash-lib-hedgehog_1_10_4
+- haskellPackages.clash-lib-hedgehog
+- haskellPackages.retroclash-sim
+
+  ✅ 8 packages built:
+
+- haskell.package-list
+- haskellPackages.checked-literals
+- haskellPackages.clash-prelude
+- haskellPackages.clash-shockwaves
+- haskellPackages.clash-prelude-hedgehog
+- haskellPackages.clash-lib
+- haskellPackages.clash-ghc
+- haskellPackages.clash-shake
