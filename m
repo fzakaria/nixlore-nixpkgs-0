@@ -1,51 +1,46 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/uwsgi: add extraArgs option
-Date: Sun, 06 Dec 2026 17:52:25 +0000
-Message-ID: <598395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/uwsgi: add extraArgs option
+Date: Sun, 06 Dec 2026 17:52:26 +0000
+Message-ID: <598395.patch.844d546a7ef8@nixpkgs.nixlore.dev>
+In-Reply-To: <598395@nixpkgs.nixlore.dev>
+References: <598395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598395/commits/844d546a7ef863b388ba96f9a44851d0d2fa0226
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I need this to be able to make my uwsgi socket group-readable.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598395
-base-commit: 258aeefe8b4d8a37d0d4e553939a8421dc1c97e7
+ nixos/modules/services/web-servers/uwsgi.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/uwsgi.nix b/nixos/modules/services/web-servers/uwsgi.nix
+index 9708e769e2c0..6c370466db62 100644
+--- a/nixos/modules/services/web-servers/uwsgi.nix
++++ b/nixos/modules/services/web-servers/uwsgi.nix
+@@ -203,6 +203,13 @@ in
+           :::
+         '';
+       };
++
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        example = [ "--chmod-socket=664" ];
++        description = "Extra command line arguments for uwsgi.";
++      };
+     };
+   };
+ 
+@@ -217,7 +224,7 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         Type = "notify";
+-        ExecStart = "${cfg.package}/bin/uwsgi --json ${buildCfg "server" cfg.instance}/server.json";
++        ExecStart = "${cfg.package}/bin/uwsgi ${escapeShellArgs cfg.extraArgs} --json ${buildCfg "server" cfg.instance}/server.json";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         ExecStop = "${pkgs.coreutils}/bin/kill -INT $MAINPID";
+         NotifyAccess = "main";
