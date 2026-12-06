@@ -1,50 +1,24 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.14.7 -> 1.14.8
-Date: Sun, 06 Dec 2026 08:16:47 +0000
-Message-ID: <598244.patch.4c392af95ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <598244@nixpkgs.nixlore.dev>
-References: <598244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mattermostLatest: 12.0.2 -> 12.1.0
+Date: Sun, 06 Dec 2026 08:16:50 +0000
+Message-ID: <598245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598244/commits/4c392af95ee8b6ac799cc9faf8ab60ea2827b45a
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598245
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SagerNet/sing-box/compare/v1.14.7...v1.14.8
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #597443.
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 30262167b465..4d226493e15e 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -19,7 +19,7 @@ assert lib.assertMsg (
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
-   # NOTE: also update cronet-go
--  version = "1.14.7";
-+  version = "1.14.8";
- 
-   __structuredAttrs = true;
- 
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fyeKsi8t/Cl3vSnNw0gJt97+7aYPt/iidL6lsbrqVzw=";
-+    hash = "sha256-KqJyQ0AlfUpP2MW/9857FY16fcx6SPWeep0zppuJsRo=";
-   };
- 
-   # Remove distrusted CA certificates from the embedded root stores.
-@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
-       common/certificate/{mozilla,chrome}.go
-   '';
- 
--  vendorHash = "sha256-dOD9escZgUuaA17Y+SYDeP/IbPvNJ0xdZi+SCQeWfqo=";
-+  vendorHash = "sha256-hvqr2E4OeW3fVr22DWKVbNZSaqQeDMi6ABMALTMi1ns=";
- 
-   tags = [
-     "with_gvisor"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598245
+base-commit: 4fdc9af82adb902fe5ca86fe833bc0fc815c813b
