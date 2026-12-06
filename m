@@ -1,76 +1,50 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmltoman: Fix executable shebangs
-Date: Sun, 06 Dec 2026 15:09:48 +0000
-Message-ID: <598342.patch.b21c7a820751@nixpkgs.nixlore.dev>
-In-Reply-To: <598342@nixpkgs.nixlore.dev>
-References: <598342@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] libftdi, ode, coin3d, iconConvTools, libossp_uuid, txt2man, freeipmi, libosmocore, libsixel, gccmakedep, freealut, uwimap, freetds, librdf_redland, librdf_rasqal, netsurf-buildsystem, mecab, iverilog: enable strictDeps and structuredAttrs
+Date: Sun, 06 Dec 2026 15:12:45 +0000
+Message-ID: <598343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598342/commits/b21c7a820751c39a0834e52bbeb81e9a8a5d83a8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598343
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce5ccec21a37bcaf572b7868779e32f38bb5442e)
----
- pkgs/by-name/xm/xmltoman/package.nix | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/xm/xmltoman/package.nix b/pkgs/by-name/xm/xmltoman/package.nix
-index 754d33cb61bd..623acca6b97f 100644
---- a/pkgs/by-name/xm/xmltoman/package.nix
-+++ b/pkgs/by-name/xm/xmltoman/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  makeWrapper,
-   perlPackages,
-   perl,
-   installShellFiles,
-@@ -21,6 +22,7 @@ stdenvNoCC.mkDerivation rec {
-   nativeBuildInputs = [
-     perl
-     installShellFiles
-+    makeWrapper
-   ];
- 
-   buildInputs = [
-@@ -33,17 +35,31 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out
--    perl xmltoman xml/xmltoman.1.xml > xmltoman.1
--    perl xmltoman xml/xmlmantohtml.1.xml > xmlmantohtml.1
--    install -d $out/bin $out/share/xmltoman
--    install -m 0755 xmltoman xmlmantohtml $out/bin
-+    mkdir -p $out/bin $out/share/xmltoman
-+    install -m 0755 xmltoman xmlmantohtml "$out/bin"
-+    patchShebangs "$out/bin/xmltoman" "$out/bin/xmlmantohtml"
-+    wrapProgram "$out/bin/xmltoman" --set PERL5LIB $PERL5LIB
-+    wrapProgram "$out/bin/xmlmantohtml" --set PERL5LIB $PERL5LIB
-+
-+    "$out/bin/xmltoman" xml/xmltoman.1.xml > xmltoman.1
-+    "$out/bin/xmltoman" xml/xmlmantohtml.1.xml > xmlmantohtml.1
-     install -m 0644 xmltoman.dtd xmltoman.css xmltoman.xsl $out/share/xmltoman
-     installManPage *.1
- 
-     runHook postInstall
-   '';
- 
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheckPhase
-+
-+    "$out/bin/xmltoman" <(echo '<xml/>')
-+    "$out/bin/xmlmantohtml" <(echo '<xml/>')
-+
-+    runHook postInstallCheckPhase
-+  '';
-+
-   meta = {
-     description = "Two very simple scripts for converting xml to groff or html";
-     homepage = "https://github.com/atsb/xmltoman";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598343
+base-commit: 08f5c4f16de47c564094ead8acae63bc1ec9433e
