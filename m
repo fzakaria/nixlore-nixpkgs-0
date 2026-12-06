@@ -1,57 +1,36 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/public-inbox: add structured hide option
-Date: Sun, 06 Dec 2026 17:34:10 +0000
-Message-ID: <598385.patch.ff72eeb9183b@nixpkgs.nixlore.dev>
-In-Reply-To: <598385@nixpkgs.nixlore.dev>
-References: <598385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pil-squasher: init at 0-unstable-2024-06-11
+Date: Sun, 06 Dec 2026 17:34:29 +0000
+Message-ID: <598380.c7461719802@nixpkgs.nixlore.dev>
+In-Reply-To: <598380@nixpkgs.nixlore.dev>
+References: <598380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598385/commits/ff72eeb9183b30f506ffc3465d7f228b9aea0366
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598380#issuecomment-7461719802
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/public-inbox.nix | 14 ++++++++++++++
- nixos/tests/public-inbox.nix                 |  2 +-
- 2 files changed, 15 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
-index 1ae773c35bcd..34f69e62db3b 100644
---- a/nixos/modules/services/mail/public-inbox.nix
-+++ b/nixos/modules/services/mail/public-inbox.nix
-@@ -184,6 +184,20 @@ in
-               description = "User-visible description for the repository.";
-               apply = pkgs.writeText "public-inbox-description-${name}";
-             };
-+            options.hide = mkOption {
-+              type =
-+                with types;
-+                listOf (enum [
-+                  "www"
-+                  "manifest"
-+                ]);
-+              default = [ ];
-+              example = [
-+                "www"
-+                "manifest"
-+              ];
-+              description = "Listings to hide the inbox from";
-+            };
-             options.newsgroup = mkOption {
-               type = with types; nullOr str;
-               default = null;
-diff --git a/nixos/tests/public-inbox.nix b/nixos/tests/public-inbox.nix
-index a8ea4298126d..27eac8eee4a5 100644
---- a/nixos/tests/public-inbox.nix
-+++ b/nixos/tests/public-inbox.nix
-@@ -94,7 +94,7 @@ in
-             {
-               repo2 = {
-                 hide = [
--                  "imap" # FIXME: doesn't work for IMAP as of public-inbox 1.6.1
-+                  # "imap" # FIXME: doesn't work for IMAP as of public-inbox 1.6.1
-                   "manifest"
-                   "www"
-                 ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 598380`
+Commit: [`6aeae30f84028e0fa6924c5ec0d319bbb8a7005c`](https://github.com/NixOS/nixpkgs/commit/6aeae30f84028e0fa6924c5ec0d319bbb8a7005c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6aeae30f84028e0fa6924c5ec0d319bbb8a7005c..pull/598380/head))
+Merge: [`f02236e539bfacf2d1e95dcf4c65d798dfa4866a`](https://github.com/NixOS/nixpkgs/commit/f02236e539bfacf2d1e95dcf4c65d798dfa4866a)
+
+Triggered by @ungeskriptet (40729975)
+Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/47679287514/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pil-squasher
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pil-squasher
