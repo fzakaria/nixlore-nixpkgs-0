@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gigamonster256" <gigamonster256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Sun, 06 Dec 2026 21:45:39 +0000
-Message-ID: <598263.rc4819017068@nixpkgs.nixlore.dev>
-In-Reply-To: <598263.patch.8535ab2870a2@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev> <598263.patch.8535ab2870a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uploadserver: 6.0.5 -> 6.0.6
+Date: Sun, 06 Dec 2026 21:51:25 +0000
+Message-ID: <598247.c7465617042@nixpkgs.nixlore.dev>
+In-Reply-To: <598247@nixpkgs.nixlore.dev>
+References: <598247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#discussion_r4819017068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598247#issuecomment-7465617042
+X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fido2-manage/package.nix b/pkgs/by-name/fi/fido2-manage/package.nix
-> @@ -2,137 +2,277 @@
-> [...]
-> +      hash = "sha256-NluGnAYCvRUWDoD7NUIxuLjK11rHEydUh00DSYSAFzY=";
-> +    };
-> +
-> +    # Upstream applies this with `git apply --ignore-whitespace`; keep the
-> +    # same leniency since some hunks were authored against a worktree.
-> +    postPatch = ''
-> +      patch -p1 --batch --ignore-whitespace < ${./libfido2-token2.patch}
-> +    '';
+> ### `aarch64-darwin`
+> ❌ 2 packages failed to build:
+> 
+>     * python314Packages.uploadserver
+> 
+>     * python313Packages.uploadserver
 
-if this is an upstream patch, why do we vendor it then?
+
+seems to be a race condition when both variants run their tests at the same time and conflict on port 8000? see https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47610282269 and https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47610502043 as @yzhou216 testing __darwinAllowLocalNetworking = true; with max-jobs=1 and without. Would love to get a more experienced darwin maintainer's input on how to keep tests but prevent such issues. in the meantime ill see if i can get some sort of ephemeral port allocation working
