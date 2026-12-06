@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starlark: 0-unstable-2026-10-21 -> 0-unstable-2026-12-04
-Date: Sun, 06 Dec 2026 20:35:39 +0000
-Message-ID: <598449.patch.8eb21ca8ffa2@nixpkgs.nixlore.dev>
-In-Reply-To: <598449@nixpkgs.nixlore.dev>
-References: <598449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vips: fix cross compilation
+Date: Sun, 06 Dec 2026 20:36:52 +0000
+Message-ID: <598450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598449/commits/8eb21ca8ffa27b3f9a42de945b0651b1bcd390ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598450
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/starlark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+vips uses a python script to build docs. It works natively because patchShebangs pointed the script at the Python env from buildInputs, but fails under cross compilation with the following error:
 
-diff --git a/pkgs/by-name/st/starlark/package.nix b/pkgs/by-name/st/starlark/package.nix
-index dc6afac1fad2..ebc2c95e2df0 100644
---- a/pkgs/by-name/st/starlark/package.nix
-+++ b/pkgs/by-name/st/starlark/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule {
-   pname = "starlark";
--  version = "0-unstable-2026-10-21";
-+  version = "0-unstable-2026-12-04";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "starlark-go";
--    rev = "4f4267fb140d1e8b91c9bce55cee2f809e8840dd";
--    hash = "sha256-O+37V+/3kmnkpOM2nMznpyBALoBg6fn6XLKMi2NS/hI=";
-+    rev = "d911e04ae5514dc526e6f45db140f55134d9de14";
-+    hash = "sha256-dM6c01zkohel1Hlx5GxxxnE890SIKYE7rVZmfbpmppE=";
-   };
- 
-   vendorHash = "sha256-Ejw5f5ulEcLHm4WYKatwA7FZ9lfdqZTOE3SdkaK6jYE=";
+`nix build .#pkgsCross.aarch64-multiplatform.vips`
+```
+FAILED: [code=126] doc/Vips-8.0-doc.gir 
+/build/source/doc/fixup-gir-for-doc.py libvips/Vips-8.0.gir doc/Vips-8.0-doc.gir
+sh: /build/source/doc/fixup-gir-for-doc.py: /usr/bin/env: bad interpreter: No such file or directory
+```
+Fix: add python in nativeBuildInputs
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+  - [x] cross x86_64-linux -> aarch64-multiplatform
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598450
+base-commit: d352f9a0050fecfc689f5620e17340d1738e4e14
