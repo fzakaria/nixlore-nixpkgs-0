@@ -1,59 +1,47 @@
-From: "danielrousseaug" <danielrousseaug@users.noreply.github.com>
+From: "danielrousseaug" <danielrousseaug@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-cli: fix Python 3.14 compatibility
-Date: Sun, 06 Dec 2026 23:24:53 +0000
-Message-ID: <598502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-cli: fix Python 3.14 compatibility
+Date: Sun, 06 Dec 2026 23:24:54 +0000
+Message-ID: <598502.patch.afc140880c36@nixpkgs.nixlore.dev>
+In-Reply-To: <598502@nixpkgs.nixlore.dev>
+References: <598502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598502/commits/afc140880c3664bdafb0051975c2d4a5ea0cf559
 X-GitHub-Login: danielrousseaug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #598321
-```console
-$ hass-cli area list   # before
-error: RuntimeError: There is no current event loop in thread 'MainThread'.
-$ ./result/bin/hass-cli area list
-ID       NAME
-kitchen  Kitchen
-```
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598502
-base-commit: 065da099a9bcc0e218b974414ab48e1ba3506755
+ pkgs/by-name/ho/home-assistant-cli/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/ho/home-assistant-cli/package.nix b/pkgs/by-name/ho/home-assistant-cli/package.nix
+index a332a5e2eb80..98a19a0f6350 100644
+--- a/pkgs/by-name/ho/home-assistant-cli/package.nix
++++ b/pkgs/by-name/ho/home-assistant-cli/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   python3,
+   installShellFiles,
+ }:
+@@ -18,6 +19,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-LF6JXELAP3Mvta3RuDUs4UiQ7ptNFh0vZmPh3ICJFRY=";
+   };
+ 
++  patches = [
++    # https://github.com/home-assistant-ecosystem/home-assistant-cli/pull/457
++    (fetchpatch {
++      name = "replace-asyncio-get-event-loop.patch";
++      url = "https://github.com/home-assistant-ecosystem/home-assistant-cli/commit/184cc48b4b9e4c6df8817e05fa3258b3b52caa91.patch";
++      hash = "sha256-xGXfrvwP3+Wva0S7Sv9eRCt3n5PaKLQxmdHPYp1Ew8M=";
++    })
++  ];
++
+   pythonRelaxDeps = true;
+ 
+   build-system = with python3.pkgs; [ poetry-core ];
