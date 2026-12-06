@@ -1,35 +1,72 @@
-From: "crumblingMizzle" <77518303+crumblingMizzle@users.noreply.github.com>
+From: "Malpiszonekx4" <55206564+Malpiszonekx4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] libraspberrypi: fix build w/ glibc-2.44
-Date: Sun, 06 Dec 2026 17:28:12 +0000
-Message-ID: <598381.patch.a138269b29b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] kilo: fix build
+Date: Sun, 06 Dec 2026 17:28:13 +0000
+Message-ID: <598381.patch.1ddd21fd2640@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/a138269b29b100daf89e09455ed220b65a022b42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/1ddd21fd2640e0f0a6e5d145cb8daf35c817e5a1
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add nodejs to nativeBuildInputs so patchShebangs patches scripts in
+node_modules
+- disable compilation of bundled bubblewrap; use bwrap from nixpkgs
 ---
- pkgs/by-name/li/libraspberrypi/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/ki/kilo/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libraspberrypi/package.nix b/pkgs/by-name/li/libraspberrypi/package.nix
-index b9939b7d4c6e..c1fb2e498af8 100644
---- a/pkgs/by-name/li/libraspberrypi/package.nix
-+++ b/pkgs/by-name/li/libraspberrypi/package.nix
-@@ -22,7 +22,11 @@ stdenv.mkDerivation {
-     pkg-config
+diff --git a/pkgs/by-name/ki/kilo/package.nix b/pkgs/by-name/ki/kilo/package.nix
+index e8232a62ecb8..0e7525b2239f 100644
+--- a/pkgs/by-name/ki/kilo/package.nix
++++ b/pkgs/by-name/ki/kilo/package.nix
+@@ -1,12 +1,14 @@
+ {
+   lib,
+   stdenvNoCC,
++  bubblewrap,
+   bun,
+   fetchFromGitHub,
+   installShellFiles,
+   makeBinaryWrapper,
+   models-dev,
+   nix-update-script,
++  nodejs,
+   ripgrep,
+   sysctl,
+   versionCheckHook,
+@@ -78,6 +80,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     installShellFiles
+     makeBinaryWrapper
+     models-dev
++    nodejs
+     writableTmpDirAsHomeHook
    ];
  
--  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-std=gnu17"
-+    # Fix build w/ glibc-2.44
-+    "-Wno-error=discarded-qualifiers"
-+  ];
+@@ -106,6 +109,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
-   cmakeFlags = [
-     # -DARM64=ON disables all targets that only build on 32-bit ARM; this allows
+   env.KILO_CHANNEL = "latest";
+   env.KILO_VERSION = finalAttrs.version;
++  env.KILO_SKIP_BUNDLED_BWRAP = "1";
+   env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
+ 
+   buildPhase = ''
+@@ -125,6 +129,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ln -s kilo $out/bin/kilocode
+ 
+     wrapProgram $out/bin/kilo \
++      ${lib.optionalString stdenvNoCC.hostPlatform.isLinux "--set KILO_BWRAP_PATH ${bubblewrap}/bin/bwrap"} \
+       --prefix PATH : ${
+         lib.makeBinPath (
+           [
+@@ -191,7 +196,5 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       "x86_64-linux"
+       "aarch64-darwin"
+     ];
+-    # Has been broken on all platforms for over a month: https://github.com/NixOS/nixpkgs/issues/542516. Maintainer is irresponsive, mark broken to prevent blocking upstream updates.
+-    broken = true;
+   };
+ })
