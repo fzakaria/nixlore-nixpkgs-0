@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.bench: jailbreak for optparse-applicative 0.19
-Date: Sat, 05 Dec 2026 22:15:33 +0000
-Message-ID: <597702.merged.1796508933@nixpkgs.nixlore.dev>
-In-Reply-To: <597702@nixpkgs.nixlore.dev>
-References: <597702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ardour: add updateScript and update
+Date: Sun, 06 Dec 2026 05:40:19 +0000
+Message-ID: <597632.merged.1796535619@nixpkgs.nixlore.dev>
+In-Reply-To: <597632@nixpkgs.nixlore.dev>
+References: <597632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597702
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597632
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68eff9c41f944a92dbbf84f5e6e2ac2fdd03a62c.
+Merged into master as 49ea9c2b219dd90fa302d3f200068e6dfa958c45.
