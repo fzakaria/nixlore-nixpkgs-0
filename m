@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] t3code: 0.1.8 -> 0.1.14
-Date: Sun, 06 Dec 2026 15:48:42 +0000
-Message-ID: <598204.closed.1796572122@nixpkgs.nixlore.dev>
-In-Reply-To: <598204@nixpkgs.nixlore.dev>
-References: <598204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.arktypeio.arkdark: 6.6.1 -> 6.6.2
+Date: Sun, 06 Dec 2026 15:53:12 +0000
+Message-ID: <598166.merged.1796572392@nixpkgs.nixlore.dev>
+In-Reply-To: <598166@nixpkgs.nixlore.dev>
+References: <598166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598204
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598166
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4d7c7eb881cb8abfd958b97ae46b474675464bbb.
