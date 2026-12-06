@@ -1,176 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.nix-serve-ng: add libcpuid to pkg-configDepends
-Date: Sun, 06 Dec 2026 10:02:43 +0000
-Message-ID: <597872.c7455559952@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 11:00:46 +0000
+Message-ID: <597872.r6210209474@nixpkgs.nixlore.dev>
 In-Reply-To: <597872@nixpkgs.nixlore.dev>
 References: <597872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597872#issuecomment-7455559952
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597872#pullrequestreview-6210209474
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This problem arises because `libcpuid` is not required by Lix on non x86_64 platforms, but listed in `Requires.private`. It does not make sense to add it, since it's not actually a dependency.
 
-Command: `nixpkgs-review pr 597872`
-Commit: `9bc0f2d97cc1c8e138551d91cf2ef69e8bc61a39`
-
----
-### `x86_64-linux`
-
-  ❌ 2 packages failed to build:
-
-- lixPackageSets.lix_2_96.nix-serve-ng
-- lixPackageSets.git.nix-serve-ng
-
-  ✅ 3 packages built:
-
-- lixPackageSets.latest.nix-serve-ng (lixPackageSets.stable.nix-serve-ng, lixPackageSets.lix_2_95.nix-serve-ng)
-- haskellPackages.nix-serve-ng
-- nix-serve-ng
-
----
-### `aarch64-linux`
-
-  ❌ 2 packages failed to build:
-
-- lixPackageSets.git.nix-serve-ng
-- lixPackageSets.lix_2_96.nix-serve-ng
-
-  ✅ 3 packages built:
-
-- lixPackageSets.stable.nix-serve-ng (lixPackageSets.lix_2_95.nix-serve-ng, lixPackageSets.latest.nix-serve-ng)
-- nix-serve-ng
-- haskellPackages.nix-serve-ng
-
----
-### `aarch64-darwin`
-
-  ❌ 4 packages failed to build:
-
-- lixPackageSets.latest.nix-serve-ng (lixPackageSets.lix_2_95.nix-serve-ng, lixPackageSets.stable.nix-serve-ng)
-- nix-serve-ng (haskellPackages.nix-serve-ng)
-- lixPackageSets.lix_2_96.nix-serve-ng
-- lixPackageSets.git.nix-serve-ng
-
----
-
-lixPackageSets.lix_2_96.nix-serve-ng
-<pre>[3 of 3] Compiling Main             ( src/Main.hs, dist/build/nix-serve/nix-serve-tmp/Main.o )
-cbits/nix.cpp: In function ‘void queryPathInfo(const char*, PathInfo*)’:
-cbits/nix.cpp:196:39: error:
-     error: ‘const struct nix::Hash’ has no member named ‘to_string’; did you mean ‘to_sri’?
-      196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-          |                                       ^~~~~~~~~
-          |                                       to_sri
-    |
-196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-    |                                       ^
-
-cbits/nix.cpp:196:54: error:
-     error: ‘nix::HashFormat’ has not been declared
-      196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-          |                                                      ^~~~~~~~~~
-    |
-196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-    |                                                      ^
-
-`c++&#x27; failed in phase `C++ Compiler&#x27;. (Exit code: 1)</pre>
-
----
-
-lixPackageSets.git.nix-serve-ng
-<pre>[3 of 3] Compiling Main             ( src/Main.hs, dist/build/nix-serve/nix-serve-tmp/Main.o )
-cbits/nix.cpp: In function ‘void queryPathInfo(const char*, PathInfo*)’:
-cbits/nix.cpp:196:39: error:
-     error: ‘const struct nix::Hash’ has no member named ‘to_string’; did you mean ‘to_sri’?
-      196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-          |                                       ^~~~~~~~~
-          |                                       to_sri
-    |
-196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-    |                                       ^
-
-cbits/nix.cpp:196:54: error:
-     error: ‘nix::HashFormat’ has not been declared
-      196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-          |                                                      ^~~~~~~~~~
-    |
-196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-    |                                                      ^
-
-`c++&#x27; failed in phase `C++ Compiler&#x27;. (Exit code: 1)</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-lixPackageSets.latest.nix-serve-ng
-<pre>[1 of 2] Compiling Main             ( /nix/store/4mdp8nhyfddh7bllbi7xszz7k9955n79-Setup.hs, /nix/var/nix/builds/nix-5511-1912390629/tmp.0n7PmdcuXb/Main.o )
-[2 of 2] Linking Setup
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-configureFlags: --verbose --prefix=/nix/store/amr616i8yq27n586sn68wzzs5mg6qb21-nix-serve-ng-1.1.0-unstable-2026-03-26 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/wd7zhm8da822sxaivhydif43chvi305x-nix-serve-ng-1.1.0-unstable-2026-03-26-doc/share/doc/nix-serve-ng-1.1.0-unstable-2026-03-26 --with-gcc=clang --package-db=/nix/var/nix/builds/nix-5511-1912390629/tmp.0n7PmdcuXb/package.conf.d --ghc-option=-j2 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --disable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-fobject-determinism -flix -flix --extra-lib-dirs=/nix/store/4s58f4jqkdf8c5s6vakk1lnxg1492i0b-ncurses-6.6/lib --extra-lib-dirs=/nix/store/iph502k79qc8hq899jvrh22wprkg0f5l-libffi-40/lib --extra-lib-dirs=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/j79ib8jw7p73431fxkx7n9590h4kb0gx-libiconv-115.100.1/lib --extra-include-dirs=/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include --extra-lib-dirs=/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/lib --extra-include-dirs=/nix/store/9qgm2xyfnnmkp1a67lm9dkzvsbwa7d6k-compiler-rt-libc-21.1.8-dev/include --extra-lib-dirs=/nix/store/v0jpq6l4fapiy0nf8lx4zhnn6lafkxfr-compiler-rt-libc-21.1.8/lib --extra-include-dirs=/nix/store/1573ls3x7ma4mkawldpqp73v921n8yxm-boost-1.91.0-dev/include --extra-lib-dirs=/nix/store/1573ls3x7ma4mkawldpqp73v921n8yxm-boost-1.91.0-dev/lib --extra-lib-dirs=/nix/store/wdyxd7rivqdqi2z9bbpg01x2zms7pjcv-boost-1.91.0/lib --extra-include-dirs=/nix/store/dvlc3006a8gg88q848p38qipwy6i724q-libcpuid-0.8.1-dev/include --extra-lib-dirs=/nix/store/dvlc3006a8gg88q848p38qipwy6i724q-libcpuid-0.8.1-dev/lib --extra-lib-dirs=/nix/store/6bzx1f09lr2r680rm2w9x31510lxx6cv-libcpuid-0.8.1/lib --extra-include-dirs=/nix/store/jc86zgrxbj96gln4r2gww3c1j1w1dwnp-lix-2.95.4-dev/include --extra-lib-dirs=/nix/store/jc86zgrxbj96gln4r2gww3c1j1w1dwnp-lix-2.95.4-dev/lib --extra-include-dirs=/nix/store/8mzlzkzq93kfr57d4mh96fa1j292x914-boehm-gc-8.2.12-dev/include --extra-lib-dirs=/nix/store/8mzlzkzq93kfr57d4mh96fa1j292x914-boehm-gc-8.2.12-dev/lib --extra-lib-dirs=/nix/store/855z7dh9yrd067dk8sqlgmx24cdl46ym-boehm-gc-8.2.12/lib --extra-include-dirs=/nix/store/wlvh6vcbj85y6scqiwqcmiwqp1h2jfid-nlohmann_json-3.12.0/include --extra-lib-dirs=/nix/store/y5rflyk08cgz10n94fnhk92i91qv6vbd-lix-2.95.4/lib --extra-include-dirs=/nix/store/4gyagq0fmv7sd7jg6l716bv4fc4mnll7-zlib-1.4-dev/include --extra-lib-dirs=/nix/store/2xip0rs92a6jvxqphshx5h8f5w3hhjap-zlib-1.4/lib --extra-include-dirs=/nix/store/vasxa3ipgwyfc534bsn5agm8wh5bdx47-bzip2-1.0.8-dev/include --extra-lib-dirs=/nix/store/vasxa3ipgwyfc534bsn5agm8wh5bdx47-bzip2-1.0.8-dev/lib --extra-lib-dirs=/nix/store/fjnw0l6ldjiklwfgab3mjb40qkds6h2m-bzip2-1.0.8/lib --extra-include-dirs=/nix/store/z0rf8pclb4ia2rc1q85v04ibj65gd5mf-libiconv-115.100.1-dev/include --extra-lib-dirs=/nix/store/j79ib8jw7p73431fxkx7n9590h4kb0gx-libiconv-115.100.1/lib --extra-include-dirs=/nix/store/qciz2klnid5919mab2j0x1fjdxndb5rg-zstd-1.5.7-dev/include --extra-lib-dirs=/nix/store/qciz2klnid5919mab2j0x1fjdxndb5rg-zstd-1.5.7-dev/lib --extra-lib-dirs=/nix/store/chka23sm7p227bisv38vsnix3ljqw72l-zstd-1.5.7/lib --extra-include-dirs=/nix/store/30j6nac59md35r795rcs04v29jnppq86-xz-5.8.4-dev/include --extra-lib-dirs=/nix/store/30j6nac59md35r795rcs04v29jnppq86-xz-5.8.4-dev/lib --extra-lib-dirs=/nix/store/a77g15nxxsyn6d2q640drwyszpwa0n8a-xz-5.8.4/lib --extra-include-dirs=/nix/store/4y1gp74sd62pqh6sk6qdcf2cvpwmlpdz-icu4c-78.3-dev/include --extra-lib-dirs=/nix/store/4y1gp74sd62pqh6sk6qdcf2cvpwmlpdz-icu4c-78.3-dev/lib --extra-lib-dirs=/nix/store/m5ns4icrkd5srl05d2fywadl0k3pa5jp-icu4c-78.3/lib --extra-include-dirs=/nix/store/3fgl23bp52vi65sj5mp2c5s3j7ci097d-brotli-1.2.1-dev/include --extra-lib-dirs=/nix/store/3fgl23bp52vi65sj5mp2c5s3j7ci097d-brotli-1.2.1-dev/lib --extra-lib-dirs=/nix/store/rp6pdvmiq8mxn10dhynicy1fmhk2cqfz-brotli-1.2.1-lib/lib --extra-include-dirs=/nix/store/k6d9s1iza5xdzv4ib0zf2ajwjjbvp579-curl-8.23.0-dev/include --extra-lib-dirs=/nix/store/k6d9s1iza5xdzv4ib0zf2ajwjjbvp579-curl-8.23.0-dev/lib --extra-include-dirs=/nix/store/8w2yh0nzn44yc9c90psmramaizq3y341-krb5-1.22.3-dev/include --extra-lib-dirs=/nix/store/8w2yh0nzn44yc9c90psmramaizq3y341-krb5-1.22.3-dev/lib --extra-lib-dirs=/nix/store/w8y33mcmsfs5z5ra0ykf7c34bmdjm836-krb5-1.22.3-lib/lib --extra-include-dirs=/nix/store/fmni2s4hgz67nh5cgdwmac8bqasp54kq-nghttp2-1.70.0-dev/include --extra-lib-dirs=/nix/store/fmni2s4hgz67nh5cgdwmac8bqasp54kq-nghttp2-1.70.0-dev/lib --extra-lib-dirs=/nix/store/80ngmwszk32126xahqcy5qpxpgjwgkbn-nghttp2-1.70.0-lib/lib --extra-include-dirs=/nix/store/sd21h428apk7qh9q1drll3bd3bv00rgq-nghttp3-1.19.0-dev/include --extra-lib-dirs=/nix/store/sd21h428apk7qh9q1drll3bd3bv00rgq-nghttp3-1.19.0-dev/lib --extra-lib-dirs=/nix/store/rn8bcdqfc9am75952xnxi1hjqf3d6g65-nghttp3-1.19.0/lib --extra-include-dirs=/nix/store/f2m2mjpmy7jxwrhp7drdfpgq870mj6sl-ngtcp2-1.26.0-dev/include --extra-lib-dirs=/nix/store/f2m2mjpmy7jxwrhp7drdfpgq870mj6sl-ngtcp2-1.26.0-dev/lib --extra-lib-dirs=/nix/store/wcm62x5hbxqgjsszhamcbdb4zdbl2wrh-ngtcp2-1.26.0/lib --extra-include-dirs=/nix/store/fk54sm5hr4ssz63aqxs2li8jnvw7wj44-libidn2-2.3.8-dev/include --extra-lib-dirs=/nix/store/fk54sm5hr4ssz63aqxs2li8jnvw7wj44-libidn2-2.3.8-dev/lib --extra-lib-dirs=/nix/store/v16pa47jj5fv3la6daa4wz2927sdzhch-libidn2-2.3.8/lib --extra-include-dirs=/nix/store/q1i7iylmla7b1j0rkp79p32h92367fdb-openssl-3.5.9-dev/include --extra-lib-dirs=/nix/store/q1i7iylmla7b1j0rkp79p32h92367fdb-openssl-3.5.9-dev/lib --extra-lib-dirs=/nix/store/8sh2j70ar1al4spynnxca7mg03w9b3fc-openssl-3.5.9/lib --extra-include-dirs=/nix/store/b4g2n6vy60gsm3gxiy0xi2brnmhva4g8-libpsl-0.23.3-dev/include --extra-lib-dirs=/nix/store/b4g2n6vy60gsm3gxiy0xi2brnmhva4g8-libpsl-0.23.3-dev/lib --extra-lib-dirs=/nix/store/rpi7j48nq2ik8rszcywlyy1y07hh5lyq-libpsl-0.23.3/lib --extra-include-dirs=/nix/store/kdd8kpx98ayhmdx0hpwlrmg66jmnijkl-libssh2-1.11.1-dev/include --extra-lib-dirs=/nix/store/kdd8kpx98ayhmdx0hpwlrmg66jmnijkl-libssh2-1.11.1-dev/lib --extra-lib-dirs=/nix/store/zg37jl5zndr7zs7cirgk0x1hcqlw13hf-libssh2-1.11.1/lib --extra-lib-dirs=/nix/store/d8sy6jv7x66gqpcvjdffhgx2cj7xfpih-curl-8.23.0/lib --extra-include-dirs=/nix/store/x2pwdqgvay38vvgjni18hpbg8avxyb2d-capnproto-1.5.0/include --extra-lib-dirs=/nix/store/x2pwdqgvay38vvgjni18hpbg8avxyb2d-capnproto-1.5.0/lib --extra-include-dirs=/nix/store/c7i71irqa5cqpllwl1p9yc42l8kg6m6p-editline-1.17.1-unstable-2025-05-24-dev/include --extra-lib-dirs=/nix/store/c7i71irqa5cqpllwl1p9yc42l8kg6m6p-editline-1.17.1-unstable-2025-05-24-dev/lib --extra-include-dirs=/nix/store/pq9jjl9xp9clvwyxkiz6ybfb889vnxgk-ncurses-6.6-dev/include --extra-lib-dirs=/nix/store/pq9jjl9xp9clvwyxkiz6ybfb889vnxgk-ncurses-6.6-dev/lib --extra-lib-dirs=/nix/store/4s58f4jqkdf8c5s6vakk1lnxg1492i0b-ncurses-6.6/lib --extra-lib-dirs=/nix/store/n2m6m6b65r52db52gy8fh1xxh7ix5vy2-editline-1.17.1-unstable-2025-05-24/lib --extra-include-dirs=/nix/store/6dgyd6saphaxqxyypq04imsp1zdjlnxa-sqlite-3.54.0-dev/include --extra-lib-dirs=/nix/store/6dgyd6saphaxqxyypq04imsp1zdjlnxa-sqlite-3.54.0-dev/lib --extra-lib-dirs=/nix/store/yqmf6bcnn7aq61546hi5vrb37sma2a7y-sqlite-3.54.0/lib --extra-include-dirs=/nix/store/qc76phxz91vqnzgfhf9mzqm3mqijwsfv-gtest-1.18.0-dev/include --extra-lib-dirs=/nix/store/qc76phxz91vqnzgfhf9mzqm3mqijwsfv-gtest-1.18.0-dev/lib --extra-lib-dirs=/nix/store/581rvpl3aipzxajl2vkcy1f21hxs36nr-gtest-1.18.0/lib --extra-include-dirs=/nix/store/gakh96mkm4brk2407h5q7w6yycnz389w-libarchive-3.8.10-dev/include --extra-lib-dirs=/nix/store/gakh96mkm4brk2407h5q7w6yycnz389w-libarchive-3.8.10-dev/lib --extra-lib-dirs=/nix/store/xzyqn52khmqg03x9v05lv0n451g8zd7i-libarchive-3.8.10-lib/lib --extra-include-dirs=/nix/store/yy8p9mq9wqgc7b9jz2d0hagc9bdbbn62-lowdown-3.0.1-dev/include --extra-lib-dirs=/nix/store/yy8p9mq9wqgc7b9jz2d0hagc9bdbbn62-lowdown-3.0.1-dev/lib --extra-lib-dirs=/nix/store/z01s8kiaqla3nmpcpwh4bn5ka8c9sk6i-lowdown-3.0.1-lib/lib --extra-include-dirs=/nix/store/lizjk17wzccha19i0kynh2l3w0083f3c-rapidcheck-0-unstable-2026-10-05-dev/include --extra-lib-dirs=/nix/store/lizjk17wzccha19i0kynh2l3w0083f3c-rapidcheck-0-unstable-2026-10-05-dev/lib --extra-lib-dirs=/nix/store/b4rzqw9gxc8hqv91aqbp9hj57zcdwkl4-rapidcheck-0-unstable-2026-10-05/lib --extra-include-dirs=/nix/store/xvckp9mi2zkgx1gw8l3nnp9pjkga6jbp-toml11-4.4.0/include --extra-lib-dirs=/nix/store/xvckp9mi2zkgx1gw8l3nnp9pjkga6jbp-toml11-4.4.0/lib --extra-include-dirs=/nix/store/bjdd8n55y0wbxskzp9m2pqgmy26yjzvl-pegtl-3.2.8/include --extra-include-dirs=/nix/store/80vfl85rw7fak68igywgdm2r6739ml0i-aws-sdk-cpp-1.11.647-dev/include --extra-lib-dirs=/nix/store/80vfl85rw7fak68igywgdm2r6739ml0i-aws-sdk-cpp-1.11.647-dev/lib --extra-include-dirs=/nix/store/l7qq9av103dnwvyapqdp817ifgal67x5-aws-crt-cpp-0.43.6-dev/include --extra-lib-dirs=/nix/store/l7qq9av103dnwvyapqdp817ifgal67x5-aws-crt-cpp-0.43.6-dev/lib --extra-include-dirs=/nix/store/3whjn2pipmp7ynv4al4ap0q57d0vc7nq-aws-c-auth-1.0.0/include --extra-lib-dirs=/nix/store/3whjn2pipmp7ynv4al4ap0q57d0vc7nq-aws-c-auth-1.0.0/lib --extra-include-dirs=/nix/store/2zk1c3vbhdw5gxh6hnz4a8fcwq5bplmb-aws-c-sdkutils-1.0.0/include --extra-lib-dirs=/nix/store/2zk1c3vbhdw5gxh6hnz4a8fcwq5bplmb-aws-c-sdkutils-1.0.0/lib --extra-include-dirs=/nix/store/0c309b64490383h88r4s25sbdsawswys-aws-c-cal-1.0.0/include --extra-lib-dirs=/nix/store/0c309b64490383h88r4s25sbdsawswys-aws-c-cal-1.0.0/lib --extra-include-dirs=/nix/store/ynl078rsd5wysha74frq485sfvyc8cib-aws-c-common-1.0.0/include --extra-lib-dirs=/nix/store/ynl078rsd5wysha74frq485sfvyc8cib-aws-c-common-1.0.0/lib --extra-include-dirs=/nix/store/xrm50vyxbspy414jvk69q4y3r7pa2bw0-aws-c-compression-1.0.0/include --extra-lib-dirs=/nix/store/xrm50vyxbspy414jvk69q4y3r7pa2bw0-aws-c-compression-1.0.0/lib --extra-include-dirs=/nix/store/5l0kw4chfjr5rlfywqqmy3scx3smkd9m-aws-c-event-stream-1.0.0/include --extra-lib-dirs=/nix/store/5l0kw4chfjr5rlfywqqmy3scx3smkd9m-aws-c-event-stream-1.0.0/lib --extra-include-dirs=/nix/store/l81sp9a6gy5ma2kf38kvij06nkp5vnfw-aws-c-http-1.0.0/include --extra-lib-dirs=/nix/store/l81sp9a6gy5ma2kf38kvij06nkp5vnfw-aws-c-http-1.0.0/lib --extra-include-dirs=/nix/store/zr72zh5353mncpq31hmq06jyd24znzvv-aws-c-io-1.0.0/include --extra-lib-dirs=/nix/store/zr72zh5353mncpq31hmq06jyd24znzvv-aws-c-io-1.0.0/lib --extra-include-dirs=/nix/store/7phf4s97p2zjymq2n7d3cayzs7sw95n6-aws-c-mqtt-1.0.0/include --extra-lib-dirs=/nix/store/7phf4s97p2zjymq2n7d3cayzs7sw95n6-aws-c-mqtt-1.0.0/lib --extra-include-dirs=/nix/store/k78qjlm6ijn5z58a4bm6i01z54fv697q-aws-c-s3-1.1.2/include --extra-lib-dirs=/nix/store/k78qjlm6ijn5z58a4bm6i01z54fv697q-aws-c-s3-1.1.2/lib --extra-include-dirs=/nix/store/hd0xhfspc23mnh07pl5bg3pqkfrlrkam-aws-checksums-1.0.0/include --extra-lib-dirs=/nix/store/hd0xhfspc23mnh07pl5bg3pqkfrlrkam-aws-checksums-1.0.0/lib --extra-include-dirs=/nix/store/849139pk6wsd1gpf9bcai6p1h1d89w61-s2n-tls-1.7.12-dev/include --extra-lib-dirs=/nix/store/849139pk6wsd1gpf9bcai6p1h1d89w61-s2n-tls-1.7.12-dev/lib --extra-lib-dirs=/nix/store/gdg0zzk3s3hsqiblkxcdn3yci83l92c9-s2n-tls-1.7.12/lib --extra-lib-dirs=/nix/store/qzvn52zybr2pvzw0bb53yy4zcslsl920-aws-crt-cpp-0.43.6/lib --extra-include-dirs=/nix/store/v65gsbr4wpyj9slhz5pp37kqkdffr7a1-aws-sdk-cpp-1.11.647/include --extra-lib-dirs=/nix/store/v65gsbr4wpyj9slhz5pp37kqkdffr7a1-aws-sdk-cpp-1.11.647/lib --extra-include-dirs=/nix/store/dcax9sfjamjbfvzm4rzq8565k7j4ay95-atf-0.23/include --extra-lib-dirs=/nix/store/dcax9sfjamjbfvzm4rzq8565k7j4ay95-atf-0.23/lib --extra-include-dirs=/nix/store/8ybygqdaj97n02vmf19ssv7va9yc85yl-bash-5.3p20-dev/include --extra-lib-dirs=/nix/store/8ybygqdaj97n02vmf19ssv7va9yc85yl-bash-5.3p20-dev/lib --extra-lib-dirs=/nix/store/glmhn7dgp82whw0zb942w653g6di3p6j-bash-5.3p20/lib --extra-include-dirs=/nix/store/pnj8pivfxpn1syp9vn37awfnlmv62pc0-lzo-2.10-dev/include --extra-lib-dirs=/nix/store/pnj8pivfxpn1syp9vn37awfnlmv62pc0-lzo-2.10-dev/lib --extra-lib-dirs=/nix/store/l7pyy741barbhdwwsfdrn45azrgncah4-lzo-2.10/lib --extra-include-dirs=/nix/store/yd8sd7a469pbhwmjvbx1fmpr0fx551dw-libxml2-2.15.4-dev/include --extra-lib-dirs=/nix/store/yd8sd7a469pbhwmjvbx1fmpr0fx551dw-libxml2-2.15.4-dev/lib --extra-lib-dirs=/nix/store/8ri745mxakb7wy8pgld25jlhi6039j0i-libxml2-2.15.4/lib --extra-include-dirs=/nix/store/a9rj1pkpc8xyrik4gs2yq0yrhjccshhk-doctest-2.5.3/include --extra-lib-dirs=/nix/store/a9rj1pkpc8xyrik4gs2yq0yrhjccshhk-doctest-2.5.3/lib --extra-include-dirs=/nix/store/fr3dcw9whzpf5jmh8rswi5h64da61c5k-libedit-20260508-3.1-dev/include --extra-lib-dirs=/nix/store/fr3dcw9whzpf5jmh8rswi5h64da61c5k-libedit-20260508-3.1-dev/lib --extra-lib-dirs=/nix/store/98iz85q2g465264jdivlnb275ppffd7c-libedit-20260508-3.1/lib --extra-include-dirs=/nix/store/abl4j157f4s3x8z1qz3yvf9qxz88cw5f-c-ares-1.34.9-dev/include --extra-lib-dirs=/nix/store/abl4j157f4s3x8z1qz3yvf9qxz88cw5f-c-ares-1.34.9-dev/lib --extra-lib-dirs=/nix/store/nr4911il42mx92bx8ym1xa3gdzlsc9sc-c-ares-1.34.9/lib --extra-include-dirs=/nix/store/csl5yp1dijbibf9dp7zch62vzy6mx96y-libev-4.33/include --extra-lib-dirs=/nix/store/csl5yp1dijbibf9dp7zch62vzy6mx96y-libev-4.33/lib --extra-include-dirs=/nix/store/78nihx3il026fw0i1czsvw2f78mgpxfm-libunistring-1.4.2-dev/include --extra-include-dirs=/nix/store/snhsrlhdlgv5h1595zkzhjc2clavpzvs-libiconv-1.19/include --extra-lib-dirs=/nix/store/snhsrlhdlgv5h1595zkzhjc2clavpzvs-libiconv-1.19/lib --extra-lib-dirs=/nix/store/r2clc04z4qlb5k4nwlckrzh6hdcjv5px-libunistring-1.4.2/lib --extra-include-dirs=/nix/store/2niw8x9qx8nd5r38pf7v4hzwqhbdv3wp-libresolv-96-dev/include --extra-lib-dirs=/nix/store/lqnh1sfjyf73yqkvjyy9r2d90czh9lz0-libresolv-96/lib --extra-include-dirs=/nix/store/ak84vsy66ylzhsadakrl7vb8iabf811x-libsbuf-14.1.0-dev/include --extra-lib-dirs=/nix/store/qqpxfpxbv1z6jriv32n94ran53yna37m-libsbuf-14.1.0/lib --extra-lib-dirs=/nix/store/40sxri8zq0md9s6sgkjagfv0cb7zk901-libutil-73/lib
-Using Parsec parser
-Configuring nix-serve-ng-1.1.0...
-Flags chosen: lix=True
-Dependency lix-main: using version 2.95.4
-Dependency lix-store: using version 2.95.4
-Error: Setup:
-&#x27;/nix/store/wdwj516inj4kwfsn63s370bhazga77q1-pkg-config-wrapper-0.29.2/bin/pkg-config&#x27;
-exited with an error:
-Package libseccomp was not found in the pkg-config search path.
-Perhaps you should add the directory containing `libseccomp.pc&#x27;
-to the PKG_CONFIG_PATH environment variable
-Package &#x27;libseccomp&#x27;, required by &#x27;lix&#x27;, not found
-</pre>
-
-nix-serve-ng
-<pre>[1 of 2] Compiling Main             ( /nix/store/4mdp8nhyfddh7bllbi7xszz7k9955n79-Setup.hs, /nix/var/nix/builds/nix-5509-2810078896/tmp.k07wtfeUqp/Main.o )
-[2 of 2] Linking Setup
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-configureFlags: --verbose --prefix=/nix/store/mjxagz0xrkrn2czxz5w9awxzzzg0nidi-nix-serve-ng-1.1.0-unstable-2026-03-26 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/184czdkzgzykdcc4zhcydhxmza6szyap-nix-serve-ng-1.1.0-unstable-2026-03-26-doc/share/doc/nix-serve-ng-1.1.0-unstable-2026-03-26 --with-gcc=clang --package-db=/nix/var/nix/builds/nix-5509-2810078896/tmp.k07wtfeUqp/package.conf.d --ghc-option=-j2 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --disable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-fobject-determinism -flix --extra-lib-dirs=/nix/store/4s58f4jqkdf8c5s6vakk1lnxg1492i0b-ncurses-6.6/lib --extra-lib-dirs=/nix/store/iph502k79qc8hq899jvrh22wprkg0f5l-libffi-40/lib --extra-lib-dirs=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/j79ib8jw7p73431fxkx7n9590h4kb0gx-libiconv-115.100.1/lib --extra-include-dirs=/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include --extra-lib-dirs=/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/lib --extra-include-dirs=/nix/store/9qgm2xyfnnmkp1a67lm9dkzvsbwa7d6k-compiler-rt-libc-21.1.8-dev/include --extra-lib-dirs=/nix/store/v0jpq6l4fapiy0nf8lx4zhnn6lafkxfr-compiler-rt-libc-21.1.8/lib --extra-include-dirs=/nix/store/1573ls3x7ma4mkawldpqp73v921n8yxm-boost-1.91.0-dev/include --extra-lib-dirs=/nix/store/1573ls3x7ma4mkawldpqp73v921n8yxm-boost-1.91.0-dev/lib --extra-lib-dirs=/nix/store/wdyxd7rivqdqi2z9bbpg01x2zms7pjcv-boost-1.91.0/lib --extra-include-dirs=/nix/store/dvlc3006a8gg88q848p38qipwy6i724q-libcpuid-0.8.1-dev/include --extra-lib-dirs=/nix/store/dvlc3006a8gg88q848p38qipwy6i724q-libcpuid-0.8.1-dev/lib --extra-lib-dirs=/nix/store/6bzx1f09lr2r680rm2w9x31510lxx6cv-libcpuid-0.8.1/lib --extra-include-dirs=/nix/store/jc86zgrxbj96gln4r2gww3c1j1w1dwnp-lix-2.95.4-dev/include --extra-lib-dirs=/nix/store/jc86zgrxbj96gln4r2gww3c1j1w1dwnp-lix-2.95.4-dev/lib --extra-include-dirs=/nix/store/8mzlzkzq93kfr57d4mh96fa1j292x914-boehm-gc-8.2.12-dev/include --extra-lib-dirs=/nix/store/8mzlzkzq93kfr57d4mh96fa1j292x914-boehm-gc-8.2.12-dev/lib --extra-lib-dirs=/nix/store/855z7dh9yrd067dk8sqlgmx24cdl46ym-boehm-gc-8.2.12/lib --extra-include-dirs=/nix/store/wlvh6vcbj85y6scqiwqcmiwqp1h2jfid-nlohmann_json-3.12.0/include --extra-lib-dirs=/nix/store/y5rflyk08cgz10n94fnhk92i91qv6vbd-lix-2.95.4/lib --extra-include-dirs=/nix/store/4gyagq0fmv7sd7jg6l716bv4fc4mnll7-zlib-1.4-dev/include --extra-lib-dirs=/nix/store/2xip0rs92a6jvxqphshx5h8f5w3hhjap-zlib-1.4/lib --extra-include-dirs=/nix/store/vasxa3ipgwyfc534bsn5agm8wh5bdx47-bzip2-1.0.8-dev/include --extra-lib-dirs=/nix/store/vasxa3ipgwyfc534bsn5agm8wh5bdx47-bzip2-1.0.8-dev/lib --extra-lib-dirs=/nix/store/fjnw0l6ldjiklwfgab3mjb40qkds6h2m-bzip2-1.0.8/lib --extra-include-dirs=/nix/store/z0rf8pclb4ia2rc1q85v04ibj65gd5mf-libiconv-115.100.1-dev/include --extra-lib-dirs=/nix/store/j79ib8jw7p73431fxkx7n9590h4kb0gx-libiconv-115.100.1/lib --extra-include-dirs=/nix/store/qciz2klnid5919mab2j0x1fjdxndb5rg-zstd-1.5.7-dev/include --extra-lib-dirs=/nix/store/qciz2klnid5919mab2j0x1fjdxndb5rg-zstd-1.5.7-dev/lib --extra-lib-dirs=/nix/store/chka23sm7p227bisv38vsnix3ljqw72l-zstd-1.5.7/lib --extra-include-dirs=/nix/store/30j6nac59md35r795rcs04v29jnppq86-xz-5.8.4-dev/include --extra-lib-dirs=/nix/store/30j6nac59md35r795rcs04v29jnppq86-xz-5.8.4-dev/lib --extra-lib-dirs=/nix/store/a77g15nxxsyn6d2q640drwyszpwa0n8a-xz-5.8.4/lib --extra-include-dirs=/nix/store/4y1gp74sd62pqh6sk6qdcf2cvpwmlpdz-icu4c-78.3-dev/include --extra-lib-dirs=/nix/store/4y1gp74sd62pqh6sk6qdcf2cvpwmlpdz-icu4c-78.3-dev/lib --extra-lib-dirs=/nix/store/m5ns4icrkd5srl05d2fywadl0k3pa5jp-icu4c-78.3/lib --extra-include-dirs=/nix/store/3fgl23bp52vi65sj5mp2c5s3j7ci097d-brotli-1.2.1-dev/include --extra-lib-dirs=/nix/store/3fgl23bp52vi65sj5mp2c5s3j7ci097d-brotli-1.2.1-dev/lib --extra-lib-dirs=/nix/store/rp6pdvmiq8mxn10dhynicy1fmhk2cqfz-brotli-1.2.1-lib/lib --extra-include-dirs=/nix/store/k6d9s1iza5xdzv4ib0zf2ajwjjbvp579-curl-8.23.0-dev/include --extra-lib-dirs=/nix/store/k6d9s1iza5xdzv4ib0zf2ajwjjbvp579-curl-8.23.0-dev/lib --extra-include-dirs=/nix/store/8w2yh0nzn44yc9c90psmramaizq3y341-krb5-1.22.3-dev/include --extra-lib-dirs=/nix/store/8w2yh0nzn44yc9c90psmramaizq3y341-krb5-1.22.3-dev/lib --extra-lib-dirs=/nix/store/w8y33mcmsfs5z5ra0ykf7c34bmdjm836-krb5-1.22.3-lib/lib --extra-include-dirs=/nix/store/fmni2s4hgz67nh5cgdwmac8bqasp54kq-nghttp2-1.70.0-dev/include --extra-lib-dirs=/nix/store/fmni2s4hgz67nh5cgdwmac8bqasp54kq-nghttp2-1.70.0-dev/lib --extra-lib-dirs=/nix/store/80ngmwszk32126xahqcy5qpxpgjwgkbn-nghttp2-1.70.0-lib/lib --extra-include-dirs=/nix/store/sd21h428apk7qh9q1drll3bd3bv00rgq-nghttp3-1.19.0-dev/include --extra-lib-dirs=/nix/store/sd21h428apk7qh9q1drll3bd3bv00rgq-nghttp3-1.19.0-dev/lib --extra-lib-dirs=/nix/store/rn8bcdqfc9am75952xnxi1hjqf3d6g65-nghttp3-1.19.0/lib --extra-include-dirs=/nix/store/f2m2mjpmy7jxwrhp7drdfpgq870mj6sl-ngtcp2-1.26.0-dev/include --extra-lib-dirs=/nix/store/f2m2mjpmy7jxwrhp7drdfpgq870mj6sl-ngtcp2-1.26.0-dev/lib --extra-lib-dirs=/nix/store/wcm62x5hbxqgjsszhamcbdb4zdbl2wrh-ngtcp2-1.26.0/lib --extra-include-dirs=/nix/store/fk54sm5hr4ssz63aqxs2li8jnvw7wj44-libidn2-2.3.8-dev/include --extra-lib-dirs=/nix/store/fk54sm5hr4ssz63aqxs2li8jnvw7wj44-libidn2-2.3.8-dev/lib --extra-lib-dirs=/nix/store/v16pa47jj5fv3la6daa4wz2927sdzhch-libidn2-2.3.8/lib --extra-include-dirs=/nix/store/q1i7iylmla7b1j0rkp79p32h92367fdb-openssl-3.5.9-dev/include --extra-lib-dirs=/nix/store/q1i7iylmla7b1j0rkp79p32h92367fdb-openssl-3.5.9-dev/lib --extra-lib-dirs=/nix/store/8sh2j70ar1al4spynnxca7mg03w9b3fc-openssl-3.5.9/lib --extra-include-dirs=/nix/store/b4g2n6vy60gsm3gxiy0xi2brnmhva4g8-libpsl-0.23.3-dev/include --extra-lib-dirs=/nix/store/b4g2n6vy60gsm3gxiy0xi2brnmhva4g8-libpsl-0.23.3-dev/lib --extra-lib-dirs=/nix/store/rpi7j48nq2ik8rszcywlyy1y07hh5lyq-libpsl-0.23.3/lib --extra-include-dirs=/nix/store/kdd8kpx98ayhmdx0hpwlrmg66jmnijkl-libssh2-1.11.1-dev/include --extra-lib-dirs=/nix/store/kdd8kpx98ayhmdx0hpwlrmg66jmnijkl-libssh2-1.11.1-dev/lib --extra-lib-dirs=/nix/store/zg37jl5zndr7zs7cirgk0x1hcqlw13hf-libssh2-1.11.1/lib --extra-lib-dirs=/nix/store/d8sy6jv7x66gqpcvjdffhgx2cj7xfpih-curl-8.23.0/lib --extra-include-dirs=/nix/store/x2pwdqgvay38vvgjni18hpbg8avxyb2d-capnproto-1.5.0/include --extra-lib-dirs=/nix/store/x2pwdqgvay38vvgjni18hpbg8avxyb2d-capnproto-1.5.0/lib --extra-include-dirs=/nix/store/c7i71irqa5cqpllwl1p9yc42l8kg6m6p-editline-1.17.1-unstable-2025-05-24-dev/include --extra-lib-dirs=/nix/store/c7i71irqa5cqpllwl1p9yc42l8kg6m6p-editline-1.17.1-unstable-2025-05-24-dev/lib --extra-include-dirs=/nix/store/pq9jjl9xp9clvwyxkiz6ybfb889vnxgk-ncurses-6.6-dev/include --extra-lib-dirs=/nix/store/pq9jjl9xp9clvwyxkiz6ybfb889vnxgk-ncurses-6.6-dev/lib --extra-lib-dirs=/nix/store/4s58f4jqkdf8c5s6vakk1lnxg1492i0b-ncurses-6.6/lib --extra-lib-dirs=/nix/store/n2m6m6b65r52db52gy8fh1xxh7ix5vy2-editline-1.17.1-unstable-2025-05-24/lib --extra-include-dirs=/nix/store/6dgyd6saphaxqxyypq04imsp1zdjlnxa-sqlite-3.54.0-dev/include --extra-lib-dirs=/nix/store/6dgyd6saphaxqxyypq04imsp1zdjlnxa-sqlite-3.54.0-dev/lib --extra-lib-dirs=/nix/store/yqmf6bcnn7aq61546hi5vrb37sma2a7y-sqlite-3.54.0/lib --extra-include-dirs=/nix/store/qc76phxz91vqnzgfhf9mzqm3mqijwsfv-gtest-1.18.0-dev/include --extra-lib-dirs=/nix/store/qc76phxz91vqnzgfhf9mzqm3mqijwsfv-gtest-1.18.0-dev/lib --extra-lib-dirs=/nix/store/581rvpl3aipzxajl2vkcy1f21hxs36nr-gtest-1.18.0/lib --extra-include-dirs=/nix/store/gakh96mkm4brk2407h5q7w6yycnz389w-libarchive-3.8.10-dev/include --extra-lib-dirs=/nix/store/gakh96mkm4brk2407h5q7w6yycnz389w-libarchive-3.8.10-dev/lib --extra-lib-dirs=/nix/store/xzyqn52khmqg03x9v05lv0n451g8zd7i-libarchive-3.8.10-lib/lib --extra-include-dirs=/nix/store/yy8p9mq9wqgc7b9jz2d0hagc9bdbbn62-lowdown-3.0.1-dev/include --extra-lib-dirs=/nix/store/yy8p9mq9wqgc7b9jz2d0hagc9bdbbn62-lowdown-3.0.1-dev/lib --extra-lib-dirs=/nix/store/z01s8kiaqla3nmpcpwh4bn5ka8c9sk6i-lowdown-3.0.1-lib/lib --extra-include-dirs=/nix/store/lizjk17wzccha19i0kynh2l3w0083f3c-rapidcheck-0-unstable-2026-10-05-dev/include --extra-lib-dirs=/nix/store/lizjk17wzccha19i0kynh2l3w0083f3c-rapidcheck-0-unstable-2026-10-05-dev/lib --extra-lib-dirs=/nix/store/b4rzqw9gxc8hqv91aqbp9hj57zcdwkl4-rapidcheck-0-unstable-2026-10-05/lib --extra-include-dirs=/nix/store/xvckp9mi2zkgx1gw8l3nnp9pjkga6jbp-toml11-4.4.0/include --extra-lib-dirs=/nix/store/xvckp9mi2zkgx1gw8l3nnp9pjkga6jbp-toml11-4.4.0/lib --extra-include-dirs=/nix/store/bjdd8n55y0wbxskzp9m2pqgmy26yjzvl-pegtl-3.2.8/include --extra-include-dirs=/nix/store/80vfl85rw7fak68igywgdm2r6739ml0i-aws-sdk-cpp-1.11.647-dev/include --extra-lib-dirs=/nix/store/80vfl85rw7fak68igywgdm2r6739ml0i-aws-sdk-cpp-1.11.647-dev/lib --extra-include-dirs=/nix/store/l7qq9av103dnwvyapqdp817ifgal67x5-aws-crt-cpp-0.43.6-dev/include --extra-lib-dirs=/nix/store/l7qq9av103dnwvyapqdp817ifgal67x5-aws-crt-cpp-0.43.6-dev/lib --extra-include-dirs=/nix/store/3whjn2pipmp7ynv4al4ap0q57d0vc7nq-aws-c-auth-1.0.0/include --extra-lib-dirs=/nix/store/3whjn2pipmp7ynv4al4ap0q57d0vc7nq-aws-c-auth-1.0.0/lib --extra-include-dirs=/nix/store/2zk1c3vbhdw5gxh6hnz4a8fcwq5bplmb-aws-c-sdkutils-1.0.0/include --extra-lib-dirs=/nix/store/2zk1c3vbhdw5gxh6hnz4a8fcwq5bplmb-aws-c-sdkutils-1.0.0/lib --extra-include-dirs=/nix/store/0c309b64490383h88r4s25sbdsawswys-aws-c-cal-1.0.0/include --extra-lib-dirs=/nix/store/0c309b64490383h88r4s25sbdsawswys-aws-c-cal-1.0.0/lib --extra-include-dirs=/nix/store/ynl078rsd5wysha74frq485sfvyc8cib-aws-c-common-1.0.0/include --extra-lib-dirs=/nix/store/ynl078rsd5wysha74frq485sfvyc8cib-aws-c-common-1.0.0/lib --extra-include-dirs=/nix/store/xrm50vyxbspy414jvk69q4y3r7pa2bw0-aws-c-compression-1.0.0/include --extra-lib-dirs=/nix/store/xrm50vyxbspy414jvk69q4y3r7pa2bw0-aws-c-compression-1.0.0/lib --extra-include-dirs=/nix/store/5l0kw4chfjr5rlfywqqmy3scx3smkd9m-aws-c-event-stream-1.0.0/include --extra-lib-dirs=/nix/store/5l0kw4chfjr5rlfywqqmy3scx3smkd9m-aws-c-event-stream-1.0.0/lib --extra-include-dirs=/nix/store/l81sp9a6gy5ma2kf38kvij06nkp5vnfw-aws-c-http-1.0.0/include --extra-lib-dirs=/nix/store/l81sp9a6gy5ma2kf38kvij06nkp5vnfw-aws-c-http-1.0.0/lib --extra-include-dirs=/nix/store/zr72zh5353mncpq31hmq06jyd24znzvv-aws-c-io-1.0.0/include --extra-lib-dirs=/nix/store/zr72zh5353mncpq31hmq06jyd24znzvv-aws-c-io-1.0.0/lib --extra-include-dirs=/nix/store/7phf4s97p2zjymq2n7d3cayzs7sw95n6-aws-c-mqtt-1.0.0/include --extra-lib-dirs=/nix/store/7phf4s97p2zjymq2n7d3cayzs7sw95n6-aws-c-mqtt-1.0.0/lib --extra-include-dirs=/nix/store/k78qjlm6ijn5z58a4bm6i01z54fv697q-aws-c-s3-1.1.2/include --extra-lib-dirs=/nix/store/k78qjlm6ijn5z58a4bm6i01z54fv697q-aws-c-s3-1.1.2/lib --extra-include-dirs=/nix/store/hd0xhfspc23mnh07pl5bg3pqkfrlrkam-aws-checksums-1.0.0/include --extra-lib-dirs=/nix/store/hd0xhfspc23mnh07pl5bg3pqkfrlrkam-aws-checksums-1.0.0/lib --extra-include-dirs=/nix/store/849139pk6wsd1gpf9bcai6p1h1d89w61-s2n-tls-1.7.12-dev/include --extra-lib-dirs=/nix/store/849139pk6wsd1gpf9bcai6p1h1d89w61-s2n-tls-1.7.12-dev/lib --extra-lib-dirs=/nix/store/gdg0zzk3s3hsqiblkxcdn3yci83l92c9-s2n-tls-1.7.12/lib --extra-lib-dirs=/nix/store/qzvn52zybr2pvzw0bb53yy4zcslsl920-aws-crt-cpp-0.43.6/lib --extra-include-dirs=/nix/store/v65gsbr4wpyj9slhz5pp37kqkdffr7a1-aws-sdk-cpp-1.11.647/include --extra-lib-dirs=/nix/store/v65gsbr4wpyj9slhz5pp37kqkdffr7a1-aws-sdk-cpp-1.11.647/lib --extra-include-dirs=/nix/store/dcax9sfjamjbfvzm4rzq8565k7j4ay95-atf-0.23/include --extra-lib-dirs=/nix/store/dcax9sfjamjbfvzm4rzq8565k7j4ay95-atf-0.23/lib --extra-include-dirs=/nix/store/8ybygqdaj97n02vmf19ssv7va9yc85yl-bash-5.3p20-dev/include --extra-lib-dirs=/nix/store/8ybygqdaj97n02vmf19ssv7va9yc85yl-bash-5.3p20-dev/lib --extra-lib-dirs=/nix/store/glmhn7dgp82whw0zb942w653g6di3p6j-bash-5.3p20/lib --extra-include-dirs=/nix/store/pnj8pivfxpn1syp9vn37awfnlmv62pc0-lzo-2.10-dev/include --extra-lib-dirs=/nix/store/pnj8pivfxpn1syp9vn37awfnlmv62pc0-lzo-2.10-dev/lib --extra-lib-dirs=/nix/store/l7pyy741barbhdwwsfdrn45azrgncah4-lzo-2.10/lib --extra-include-dirs=/nix/store/yd8sd7a469pbhwmjvbx1fmpr0fx551dw-libxml2-2.15.4-dev/include --extra-lib-dirs=/nix/store/yd8sd7a469pbhwmjvbx1fmpr0fx551dw-libxml2-2.15.4-dev/lib --extra-lib-dirs=/nix/store/8ri745mxakb7wy8pgld25jlhi6039j0i-libxml2-2.15.4/lib --extra-include-dirs=/nix/store/a9rj1pkpc8xyrik4gs2yq0yrhjccshhk-doctest-2.5.3/include --extra-lib-dirs=/nix/store/a9rj1pkpc8xyrik4gs2yq0yrhjccshhk-doctest-2.5.3/lib --extra-include-dirs=/nix/store/fr3dcw9whzpf5jmh8rswi5h64da61c5k-libedit-20260508-3.1-dev/include --extra-lib-dirs=/nix/store/fr3dcw9whzpf5jmh8rswi5h64da61c5k-libedit-20260508-3.1-dev/lib --extra-lib-dirs=/nix/store/98iz85q2g465264jdivlnb275ppffd7c-libedit-20260508-3.1/lib --extra-include-dirs=/nix/store/abl4j157f4s3x8z1qz3yvf9qxz88cw5f-c-ares-1.34.9-dev/include --extra-lib-dirs=/nix/store/abl4j157f4s3x8z1qz3yvf9qxz88cw5f-c-ares-1.34.9-dev/lib --extra-lib-dirs=/nix/store/nr4911il42mx92bx8ym1xa3gdzlsc9sc-c-ares-1.34.9/lib --extra-include-dirs=/nix/store/csl5yp1dijbibf9dp7zch62vzy6mx96y-libev-4.33/include --extra-lib-dirs=/nix/store/csl5yp1dijbibf9dp7zch62vzy6mx96y-libev-4.33/lib --extra-include-dirs=/nix/store/78nihx3il026fw0i1czsvw2f78mgpxfm-libunistring-1.4.2-dev/include --extra-include-dirs=/nix/store/snhsrlhdlgv5h1595zkzhjc2clavpzvs-libiconv-1.19/include --extra-lib-dirs=/nix/store/snhsrlhdlgv5h1595zkzhjc2clavpzvs-libiconv-1.19/lib --extra-lib-dirs=/nix/store/r2clc04z4qlb5k4nwlckrzh6hdcjv5px-libunistring-1.4.2/lib --extra-include-dirs=/nix/store/2niw8x9qx8nd5r38pf7v4hzwqhbdv3wp-libresolv-96-dev/include --extra-lib-dirs=/nix/store/lqnh1sfjyf73yqkvjyy9r2d90czh9lz0-libresolv-96/lib --extra-include-dirs=/nix/store/ak84vsy66ylzhsadakrl7vb8iabf811x-libsbuf-14.1.0-dev/include --extra-lib-dirs=/nix/store/qqpxfpxbv1z6jriv32n94ran53yna37m-libsbuf-14.1.0/lib --extra-lib-dirs=/nix/store/40sxri8zq0md9s6sgkjagfv0cb7zk901-libutil-73/lib
-Using Parsec parser
-Configuring nix-serve-ng-1.1.0...
-Flags chosen: lix=True
-Dependency lix-main: using version 2.95.4
-Dependency lix-store: using version 2.95.4
-Error: Setup:
-&#x27;/nix/store/wdwj516inj4kwfsn63s370bhazga77q1-pkg-config-wrapper-0.29.2/bin/pkg-config&#x27;
-exited with an error:
-Package libseccomp was not found in the pkg-config search path.
-Perhaps you should add the directory containing `libseccomp.pc&#x27;
-to the PKG_CONFIG_PATH environment variable
-Package &#x27;libseccomp&#x27;, required by &#x27;lix&#x27;, not found
-</pre>
-
-lixPackageSets.lix_2_96.nix-serve-ng
-<pre>[2 of 3] Compiling Options          ( src/Options.hs, dist/build/nix-serve/nix-serve-tmp/Options.o )
-[3 of 3] Compiling Main             ( src/Main.hs, dist/build/nix-serve/nix-serve-tmp/Main.o )
-cbits/nix.cpp:196:39: error:
-     error: no member named &#x27;to_string&#x27; in &#x27;nix::Hash&#x27;
-      196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-          |                ~~~~~~~~~~~~~~~~~~~~~~ ^
-    |
-196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-    |                                       ^
-
-cbits/nix.cpp:196:54: error:
-     error: no member named &#x27;HashFormat&#x27; in namespace &#x27;nix&#x27;
-      196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-          |                                                 ~~~~~^
-    |
-196 |     copyString(validPathInfo-&gt;narHash.to_string(nix::HashFormat::Base32, true), &amp;output-&gt;narHash);
-    |                                                      ^
-
-2 errors generated.
-`c++&#x27; failed in phase `C++ Compiler&#x27;. (Exit code: 1)</pre>
+Instead, the fix would be to apply https://git.lix.systems/lix-project/lix/commit/1396012a030fee90bfeeec508f9cd771ca1f655c to the relevant Lix versions which would correct the entry in `lix.pc` and remove the problem we have been observing.
