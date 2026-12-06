@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] yara-x: 1.24.0 -> 1.25.0
-Date: Sun, 06 Dec 2026 17:29:16 +0000
-Message-ID: <598381.patch.a3a484a308b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] changie: 1.26.0 -> 1.27.0
+Date: Sun, 06 Dec 2026 17:29:17 +0000
+Message-ID: <598381.patch.0dba94ed8c98@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/a3a484a308b328f63980776ee5aadec131f105f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/0dba94ed8c9872bfeeb66c9aff6b1df238272c12
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yara-x/package.nix | 6 +++---
+ pkgs/by-name/ch/changie/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
-index ade13b04efa8..741908657fce 100644
---- a/pkgs/by-name/ya/yara-x/package.nix
-+++ b/pkgs/by-name/ya/yara-x/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/ch/changie/package.nix b/pkgs/by-name/ch/changie/package.nix
+index 1d80caef3722..f95243805131 100644
+--- a/pkgs/by-name/ch/changie/package.nix
++++ b/pkgs/by-name/ch/changie/package.nix
+@@ -8,16 +8,16 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yara-x";
--  version = "1.24.0";
-+  version = "1.25.0";
+ buildGoModule (finalAttrs: {
+   pname = "changie";
+-  version = "1.26.0";
++  version = "1.27.0";
  
    src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8x8iFb87iOzi+RM0/utCMNBAiGSlp2Cf3Tjt69R8QYU=";
-+    hash = "sha256-ZznwAyL5OJUAzHSkBs0bd/PxBWxSlcUS2s5XRJrMrVY=";
+     owner = "miniscruff";
+     repo = "changie";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-E0nOrXgP8iT8kkwzAbVBmRJHCOK6cSbS/S8Rur3iFGg=";
++    hash = "sha256-H155FlUOaAePZJi5Lp8UrD+DCOrxIWlN1W0ZtoA1mFg=";
    };
  
--  cargoHash = "sha256-t4K7/7bX5rtxclolOSPaWEfei7o7PoA6UPpaFWzlfiQ=";
-+  cargoHash = "sha256-KkB2Z6i33iv043f9Qi8Iwv+OmY4m1fyKqlJ1DGvNffM=";
+-  vendorHash = "sha256-+N/h5kNEiSFe1fnzuk/oqf8g0eND4SgHCN/HM9oOgoE=";
++  vendorHash = "sha256-ahY7HomlemYLtnuNf8+Tn+9TR8DCC9IgkURVSQf67bo=";
  
-   env = {
-     CARGO_PROFILE_RELEASE_LTO = "fat";
+   nativeBuildInputs = [
+     installShellFiles
