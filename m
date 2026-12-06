@@ -1,18 +1,17 @@
-From: "trapier" <trapier@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request
-Date: Sun, 06 Dec 2026 03:39:25 +0000
-Message-ID: <598189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rure: use the upstream Cargo.lock
+Date: Sun, 06 Dec 2026 03:39:26 +0000
+Message-ID: <598183.r6208126901@nixpkgs.nixlore.dev>
+In-Reply-To: <598183@nixpkgs.nixlore.dev>
+References: <598183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598189
-X-GitHub-Login: trapier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598183#pullrequestreview-6208126901
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Issues for new package requests are not accepted. Please open a Pull Request instead.
+Approved.
 
-- [x] I didn't read any of that.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/598189
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
