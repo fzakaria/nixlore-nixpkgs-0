@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediainfo-gui: 26.05 -> 26.10
-Date: Sun, 06 Dec 2026 14:02:39 +0000
-Message-ID: <597975.c7458657765@nixpkgs.nixlore.dev>
-In-Reply-To: <597975@nixpkgs.nixlore.dev>
-References: <597975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayshot: 1.6.0 -> 1.7.1
+Date: Sun, 06 Dec 2026 14:04:04 +0000
+Message-ID: <598040.merged.1796565844@nixpkgs.nixlore.dev>
+In-Reply-To: <598040@nixpkgs.nixlore.dev>
+References: <598040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597975#issuecomment-7458657765
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598040
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597975`
-Commit: `c44c889a0af7df78de2541c0c3824bee7c770af9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mediainfo-gui
+Merged into master as aae37fbb4f21c8d92465020f9b8669abe6d45d0b.
