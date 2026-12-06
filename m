@@ -1,40 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cleanuparr: 2.11.2 -> 2.11.3
-Date: Sun, 06 Dec 2026 17:28:15 +0000
-Message-ID: <598382.patch.4cea2791cf0d@nixpkgs.nixlore.dev>
-In-Reply-To: <598382@nixpkgs.nixlore.dev>
-References: <598382@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] xmltoman: Fix executable shebangs
+Date: Sun, 06 Dec 2026 17:28:16 +0000
+Message-ID: <598381.patch.ce5ccec21a37@nixpkgs.nixlore.dev>
+In-Reply-To: <598381@nixpkgs.nixlore.dev>
+References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598382/commits/4cea2791cf0d4b174aefbe84ef0423b7f821c046
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/ce5ccec21a37bcaf572b7868779e32f38bb5442e
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cleanuparr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xm/xmltoman/package.nix | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cleanuparr/package.nix b/pkgs/by-name/cl/cleanuparr/package.nix
-index 6f475620a53a..1b911e93f415 100644
---- a/pkgs/by-name/cl/cleanuparr/package.nix
-+++ b/pkgs/by-name/cl/cleanuparr/package.nix
-@@ -13,7 +13,7 @@
- }:
- buildDotnetModule (finalAttrs: {
-   pname = "cleanuparr";
--  version = "2.11.2";
-+  version = "2.11.3";
+diff --git a/pkgs/by-name/xm/xmltoman/package.nix b/pkgs/by-name/xm/xmltoman/package.nix
+index 754d33cb61bd..623acca6b97f 100644
+--- a/pkgs/by-name/xm/xmltoman/package.nix
++++ b/pkgs/by-name/xm/xmltoman/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  makeWrapper,
+   perlPackages,
+   perl,
+   installShellFiles,
+@@ -21,6 +22,7 @@ stdenvNoCC.mkDerivation rec {
+   nativeBuildInputs = [
+     perl
+     installShellFiles
++    makeWrapper
+   ];
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -22,7 +22,7 @@ buildDotnetModule (finalAttrs: {
-     owner = "Cleanuparr";
-     repo = "Cleanuparr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KMa8ePF682GnXRLuTL9SXYjLJDz14v5Geglk1vFL6vw=";
-+    hash = "sha256-q6kD1ycuVsM+90I6kWRpVpEGStEYGWE6Snhc2gUdIwM=";
-   };
+   buildInputs = [
+@@ -33,17 +35,31 @@ stdenvNoCC.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
  
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
+-    mkdir -p $out
+-    perl xmltoman xml/xmltoman.1.xml > xmltoman.1
+-    perl xmltoman xml/xmlmantohtml.1.xml > xmlmantohtml.1
+-    install -d $out/bin $out/share/xmltoman
+-    install -m 0755 xmltoman xmlmantohtml $out/bin
++    mkdir -p $out/bin $out/share/xmltoman
++    install -m 0755 xmltoman xmlmantohtml "$out/bin"
++    patchShebangs "$out/bin/xmltoman" "$out/bin/xmlmantohtml"
++    wrapProgram "$out/bin/xmltoman" --set PERL5LIB $PERL5LIB
++    wrapProgram "$out/bin/xmlmantohtml" --set PERL5LIB $PERL5LIB
++
++    "$out/bin/xmltoman" xml/xmltoman.1.xml > xmltoman.1
++    "$out/bin/xmltoman" xml/xmlmantohtml.1.xml > xmlmantohtml.1
+     install -m 0644 xmltoman.dtd xmltoman.css xmltoman.xsl $out/share/xmltoman
+     installManPage *.1
+ 
+     runHook postInstall
+   '';
+ 
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    runHook preInstallCheckPhase
++
++    "$out/bin/xmltoman" <(echo '<xml/>')
++    "$out/bin/xmlmantohtml" <(echo '<xml/>')
++
++    runHook postInstallCheckPhase
++  '';
++
+   meta = {
+     description = "Two very simple scripts for converting xml to groff or html";
+     homepage = "https://github.com/atsb/xmltoman";
