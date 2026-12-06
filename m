@@ -1,15 +1,17 @@
-From: "psmedianator" <psmedianator@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb_123: init at 12.3.4
-Date: Sun, 06 Dec 2026 12:05:32 +0000
-Message-ID: <534850.c7457095021@nixpkgs.nixlore.dev>
-In-Reply-To: <534850@nixpkgs.nixlore.dev>
-References: <534850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/programs.ssh: add enable option (default true)
+Date: Sun, 06 Dec 2026 21:41:57 +0000
+Message-ID: <534758.rc4818999580@nixpkgs.nixlore.dev>
+In-Reply-To: <534758@nixpkgs.nixlore.dev>
+References: <534758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534850#issuecomment-7457095021
-X-GitHub-Login: psmedianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534758#discussion_r4818999580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Conni2461 can you resolve merge conflict?
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+
+We are in 27.05 by now
