@@ -1,34 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mediagoblin: fix package evaluation
-Date: Sun, 06 Dec 2026 03:03:19 +0000
-Message-ID: <598178.patch.4f1e00b684cb@nixpkgs.nixlore.dev>
-In-Reply-To: <598178@nixpkgs.nixlore.dev>
-References: <598178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bbox,rure: use the upstream Cargo.lock
+Date: Sun, 06 Dec 2026 03:05:00 +0000
+Message-ID: <598173.r6207955779@nixpkgs.nixlore.dev>
+In-Reply-To: <598173@nixpkgs.nixlore.dev>
+References: <598173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598178/commits/4f1e00b684cbb632153638e6c7b496de0ea55782
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598173#pullrequestreview-6207955779
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mediagoblin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/nixos/modules/services/web-apps/mediagoblin.nix b/nixos/modules/services/web-apps/mediagoblin.nix
-index 934afe082dae..936c82890bec 100644
---- a/nixos/modules/services/web-apps/mediagoblin.nix
-+++ b/nixos/modules/services/web-apps/mediagoblin.nix
-@@ -53,9 +53,9 @@ let
-       ]
-     );
- 
--  finalPackage = cfg.package.python.buildEnv.override {
-+  finalPackage = cfg.package.pythonPackages.python.buildEnv.override {
-     extraLibs =
--      with cfg.package.python.pkgs;
-+      with cfg.package.pythonPackages;
-       [
-         (toPythonModule cfg.package)
-       ]
+Same remarks as on `python3Packages.jiter`:
+
+1. Independent PRs, please
+2. Identify whether the original PR needed to override Cargo.lock (which is common when a dependency is too old for us) or if it was missing upstream. If it was missing, when was it added?
+3. Is there a version update available?
+4. 
+If you're doing this in response to a tracking issue, please include its number.
