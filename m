@@ -1,36 +1,120 @@
 From: "Sergio Idarraga Aguirre" <sergioidarraga2110@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add sergioia-dev
-Date: Sun, 06 Dec 2026 03:35:06 +0000
-Message-ID: <598187.patch.37a7934ace04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cosmic-ext-camera: init at 1.12.0
+Date: Sun, 06 Dec 2026 03:35:07 +0000
+Message-ID: <598187.patch.6f10cb062330@nixpkgs.nixlore.dev>
 In-Reply-To: <598187@nixpkgs.nixlore.dev>
 References: <598187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598187/commits/37a7934ace040a081971454f531d7426aa86fa9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598187/commits/6f10cb0623300e5fd2616836df107d4c8e3b017b
 X-GitHub-Login: sergioia-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Camera application for the COSMIC desktop environment, packaged with the
+libcosmic app hook. It uses the system libcamera and GStreamer, and both
+hashes were verified against a local build.
+
 Assisted-by: pi (deepseek-flash)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/co/cosmic-ext-camera/package.nix | 90 +++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-ext-camera/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 08ab82e12bda..c6469655dc09 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27326,6 +27326,12 @@
-     githubId = 863807;
-     name = "Serge Guelton";
-   };
-+  sergioia-dev = {
-+    email = "sergioidarraga2110@gmail.com";
-+    github = "sergioia-dev";
-+    githubId = 175462788;
-+    name = "Sergio Idarraga Aguirre";
+diff --git a/pkgs/by-name/co/cosmic-ext-camera/package.nix b/pkgs/by-name/co/cosmic-ext-camera/package.nix
+new file mode 100644
+index 000000000000..c6ef054a43dc
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-ext-camera/package.nix
+@@ -0,0 +1,90 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  libcosmicAppHook,
++  just,
++  pkg-config,
++  cmake,
++  nasm,
++  python3,
++  libcamera,
++  dav1d,
++  gst_all_1,
++  pipewire,
++  libxkbcommon,
++  wayland,
++  libinput,
++  udev,
++  seatd,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cosmic-ext-camera";
++  version = "1.12.0";
++
++  src = fetchFromGitHub {
++    owner = "cosmic-ext-orbit";
++    repo = "cosmic-ext-camera";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Y8ACQDM+8OxJWCnM3eCA1TrQhwFaIIO6GDJA/IyJrvs=";
 +  };
-   sergioribera = {
-     github = "SergioRibera";
-     githubId = 56278796;
++
++  cargoHash = "sha256-0hcl7IvQ9ncidm1+hEt6TZ3mcvqohVR+8+6R0chzNaM=";
++
++  separateDebugInfo = true;
++  __structuredAttrs = true;
++
++  # The test binary needs a renderer it does not have here.
++  doCheck = false;
++
++  nativeBuildInputs = [
++    libcosmicAppHook
++    just
++    pkg-config
++    cmake
++    nasm
++    python3
++    rustPlatform.bindgenHook
++    wayland
++  ];
++
++  buildInputs = [
++    libcamera
++    dav1d
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++    pipewire
++    libxkbcommon
++    libinput
++    udev
++    seatd
++  ];
++
++  dontUseJustBuild = true;
++  dontUseJustCheck = true;
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++    "--set"
++    "bin-src"
++    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/camera"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Camera application for the COSMIC desktop environment";
++    homepage = "https://github.com/cosmic-ext-orbit/cosmic-ext-camera";
++    changelog = "https://github.com/cosmic-ext-orbit/cosmic-ext-camera/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = [ lib.maintainers.sergioia-dev ];
++    mainProgram = "camera";
++    platforms = lib.platforms.linux;
++  };
++})
