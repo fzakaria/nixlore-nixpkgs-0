@@ -1,51 +1,24 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] iverilog: enable strictDeps and structuredAttrs
-Date: Sun, 06 Dec 2026 15:13:03 +0000
-Message-ID: <598343.patch.ad07459244a5@nixpkgs.nixlore.dev>
-In-Reply-To: <598343@nixpkgs.nixlore.dev>
-References: <598343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] meowlnir: 26.09 -> 26.11, use finalAttrs
+Date: Sun, 06 Dec 2026 15:20:45 +0000
+Message-ID: <598345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598343/commits/ad07459244a57eb1b0cd8c89bcecf5dfece29205
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598345
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/iv/iverilog/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #589164.
 
-diff --git a/pkgs/by-name/iv/iverilog/package.nix b/pkgs/by-name/iv/iverilog/package.nix
-index d5cf8f12a57e..c2577e5ecad3 100644
---- a/pkgs/by-name/iv/iverilog/package.nix
-+++ b/pkgs/by-name/iv/iverilog/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   autoconf,
-+  bashNonInteractive,
-   bison,
-   bzip2,
-   flex,
-@@ -27,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-SfODx7K3UrDHMoKCbMFpxo4t9j9vG1oWF0RFS3dSUm4=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     autoconf
-     bison
-@@ -47,7 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
-     ncurses
-     readline
-     zlib
--  ];
-+  ]
-+  # Shebang of iverilog-vpi
-+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
- 
-   preConfigure = "sh autoconf.sh";
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598345
+base-commit: 2a9bc34aec36fb50d338cfa1d518a301c8d77549
