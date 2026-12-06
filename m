@@ -1,15 +1,29 @@
-From: "maxbronnikov10" <maxbronnikov10@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresqlPackages.pg_local_cache: init at 3.1.1
-Date: Sun, 06 Dec 2026 21:28:41 +0000
-Message-ID: <572290.c7465279303@nixpkgs.nixlore.dev>
-In-Reply-To: <572290@nixpkgs.nixlore.dev>
-References: <572290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsers: 0.7.5 -> 1.0.4
+Date: Sun, 06 Dec 2026 21:52:10 +0000
+Message-ID: <572351.rc4819044201@nixpkgs.nixlore.dev>
+In-Reply-To: <572351.patch.5728d3bb8517@nixpkgs.nixlore.dev>
+References: <572351@nixpkgs.nixlore.dev> <572351.patch.5728d3bb8517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#issuecomment-7465279303
-X-GitHub-Login: maxbronnikov10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572351#discussion_r4819044201
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @Ma27 Added passthru.tests.extension using postgresqlTestExtension and tested it on aarch64-linux.
+> diff --git a/pkgs/by-name/br/browsers/package.nix b/pkgs/by-name/br/browsers/package.nix
+> @@ -1,66 +1,157 @@
+> [...]
+> +        install -m 444 -D extra/macos/icons/Browsers.icns $app/Contents/Resources/Browsers.icns
+> +        cp -r resources/i18n resources/icons resources/repository $app/Contents/Resources
+> +
+> +        mv $out/bin/browsers $app/Contents/MacOS/Browsers
+> +        ln -s $app/Contents/MacOS/Browsers $out/bin/browsers
+> +      ''
+> +    else
+> +      throw "Unsupported platform ${stdenv.hostPlatform.system}";
+
+```suggestion
+      '';
+```
