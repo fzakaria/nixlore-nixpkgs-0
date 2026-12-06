@@ -1,56 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nicholas Gigliotti" <ndgigliotti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nzbhydra2: 9.1.1 -> 9.3.4
-Date: Sun, 06 Dec 2026 17:28:35 +0000
-Message-ID: <598381.patch.30ed24907343@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.shopify-spy: 0.5.1 -> 0.7.0
+Date: Sun, 06 Dec 2026 17:28:36 +0000
+Message-ID: <598381.patch.3bc8016a6c06@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/30ed249073439b865919d81146206837d64e9cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/3bc8016a6c06dcd7065492eae4ea3c38e3487053
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/ndgigliotti/shopify-spy/blob/v0.7.0/CHANGELOG.md
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/nz/nzbhydra2/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/shopify-spy/default.nix    | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/nz/nzbhydra2/package.nix b/pkgs/by-name/nz/nzbhydra2/package.nix
-index a5d6ea163d67..d7789985a46f 100644
---- a/pkgs/by-name/nz/nzbhydra2/package.nix
-+++ b/pkgs/by-name/nz/nzbhydra2/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/python-modules/shopify-spy/default.nix b/pkgs/development/python-modules/shopify-spy/default.nix
+index f7e63c57d92c..d182e6790e1d 100644
+--- a/pkgs/development/python-modules/shopify-spy/default.nix
++++ b/pkgs/development/python-modules/shopify-spy/default.nix
+@@ -7,8 +7,9 @@
+   hatchling,
+ 
+   # dependencies
++  certifi,
++  curl-cffi,
+   defusedxml,
+-  httpx,
+   platformdirs,
+   protego,
+   pydantic,
+@@ -23,35 +24,35 @@
+   openpyxl,
+   pytest-asyncio,
+   pytestCheckHook,
+-  respx,
++  trustme,
+   writableTmpDirAsHomeHook,
  }:
  
- let
--  version = "9.1.1";
-+  version = "9.3.4";
+ buildPythonPackage (finalAttrs: {
+   pname = "shopify-spy";
+-  version = "0.5.1";
++  version = "0.7.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "theotherp";
-     repo = "nzbhydra2";
-     tag = "v${version}";
--    hash = "sha256-z1qyT6B//skWFGKysvOauZcFAJyul6ouAL2uwSANFqk=";
-+    hash = "sha256-nI0EEp67fpxDfCWksS4bAmhcwaFJLR9RAREvg6iosmU=";
+     owner = "ndgigliotti";
+     repo = "shopify-spy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-P7ktj/I9C4OjnIzeHfK/z+/jkbgz88AG9G03qzobk2w=";
++    hash = "sha256-Ss3BaX0cPP50BK4oEWqRAj0fIIQEYlm9CzIyeRqOk+g=";
    };
  
-   # Skip some plugins not required for NixOS packaging to reduce required dependencies.
-@@ -54,7 +54,7 @@ let
+   build-system = [ hatchling ];
  
-     nodejs = nodejs_26;
+   dependencies = [
++    certifi
++    curl-cffi
+     defusedxml
+-    httpx
+     platformdirs
+     protego
+     pydantic
+     pyyaml
+     rich
+     typer
+-  ]
+-  ++ httpx.optional-dependencies.socks;
++  ];
  
--    npmDepsHash = "sha256-WwjJ6hDfl/aQWQ4yQNB+H6hD78k5iKuGB/rdqx7PQxk=";
-+    npmDepsHash = "sha256-qG6LMORc2Gr9sxOR4zdnxDnNX10RIW3xukF8V42y71g=";
+   optional-dependencies = {
+     excel = [ xlsxwriter ];
+@@ -61,7 +62,7 @@ buildPythonPackage (finalAttrs: {
+     openpyxl
+     pytest-asyncio
+     pytestCheckHook
+-    respx
++    trustme
+     writableTmpDirAsHomeHook
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+@@ -79,7 +80,7 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "shopify_spy" ];
  
-     installPhase = ''
-       runHook preInstall
-@@ -75,7 +75,7 @@ maven.buildMavenPackage {
-   pname = "nzbhydra2";
-   inherit version src;
- 
--  mvnHash = "sha256-RkNKiwto4y+B8SXOnrbmK2lL85X+o2wwhU3WvAsu65s=";
-+  mvnHash = "sha256-GJD2qKvsPLh2PszoU5MiGVy2N6buFRInAymSgw3LSEw=";
- 
-   # The fetch runs core's tests too, and WebConfigurationTest needs the UI bundle on the classpath.
-   mvnFetchExtraArgs.preBuild = ''
+   meta = {
+-    description = "Python library and CLI to scrape product data, images, and collections from Shopify and WooCommerce stores";
++    description = "Python library and CLI to scrape product data, images, and collections from Shopify, WooCommerce, Magento, BigCommerce, Squarespace and other stores";
+     homepage = "https://github.com/ndgigliotti/shopify-spy";
+     changelog = "https://github.com/ndgigliotti/shopify-spy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
