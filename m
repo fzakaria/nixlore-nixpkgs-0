@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "gigamonster256" <gigamonster256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.170.0 -> 0.171.0
-Date: Sun, 06 Dec 2026 05:10:40 +0000
-Message-ID: <597867.closed.1796533840@nixpkgs.nixlore.dev>
-In-Reply-To: <597867@nixpkgs.nixlore.dev>
-References: <597867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uploadserver: 6.0.5 -> 6.0.6
+Date: Sun, 06 Dec 2026 08:18:44 +0000
+Message-ID: <597771.c7454286537@nixpkgs.nixlore.dev>
+In-Reply-To: <597771@nixpkgs.nixlore.dev>
+References: <597771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597867
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597771#issuecomment-7454286537
+X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+superseded by #598247
