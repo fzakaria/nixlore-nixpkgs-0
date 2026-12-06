@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchgit: allow fetchTags without leaveDotGit
-Date: Sun, 06 Dec 2026 15:05:39 +0000
-Message-ID: <596608.c7459552979@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 15:05:46 +0000
+Message-ID: <596608.c7459554609@nixpkgs.nixlore.dev>
 In-Reply-To: <596608@nixpkgs.nixlore.dev>
 References: <596608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596608#issuecomment-7459552979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596608#issuecomment-7459554609
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #598336
+Successfully created backport PR for `release-26.11`:
+- #598337
