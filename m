@@ -1,19 +1,50 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mezura: init at 3.4.0
-Date: Sun, 06 Dec 2026 13:16:29 +0000
-Message-ID: <587531.r6210822718@nixpkgs.nixlore.dev>
-In-Reply-To: <587531@nixpkgs.nixlore.dev>
-References: <587531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] betaflight-configurator: 10.10.0 -> 2026.6.2
+Date: Sun, 06 Dec 2026 15:16:19 +0000
+Message-ID: <587469.c7459706953@nixpkgs.nixlore.dev>
+In-Reply-To: <587469@nixpkgs.nixlore.dev>
+References: <587469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587531#pullrequestreview-6210822718
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587469#issuecomment-7459706953
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Hello, thanks for your contribution to nixpkgs. This looks to be LLM generated. Without proper disclosure, this goes against our [community guidelines](https://github.com/NixOS/nixpkgs/blob/e0962eb971d9d404dcc76c9d7875b366df969113/CONTRIBUTING.md#transparency).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Additionally, nixpkgs is a very large repository, and must be somewhat critical when adding new packages. In this case upstream looks to still be immature, and doesn't seem to have many users. Looking at the [code frequency](https://github.com/subamanis/mezura/graphs/code-frequency), this seems to be primarily vibecoded. For these reasons, I don't believe that this package meets our requirements. See [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) for more info.
+Command: `nixpkgs-review pr 587469`
+Commit: `1eeba62b18b442699f8260f04cf4b8a473438d2c`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- betaflight-configurator
+
+---
+
+betaflight-configurator
+<pre> FAIL  test/js/magCalibration.invariance.test.js &gt; magCalibration invariance &gt; (a) idempotence: recovers true mount R_true under an applied capture config
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;.
+ ❯ test/js/magCalibration.invariance.test.js:120:5
+    118|
+    119| describe(&quot;magCalibration invariance&quot;, () =&gt; {
+    120|     it(&quot;(a) idempotence: recovers true mount R_true under an applied c…
+       |     ^
+    121|         const rng = mulberry32(0xf00dcafe);
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 72 passed (73)
+      Tests  1 failed | 806 passed (807)
+   Start at  15:14:48
+   Duration  53.56s (transform 109.09s, setup 10.55s, import 239.83s, tests 36.76s, environment 200.96s)
+
+</pre>
