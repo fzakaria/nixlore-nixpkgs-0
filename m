@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smarty3: drop
-Date: Sun, 06 Dec 2026 00:05:20 +0000
-Message-ID: <597954.merged.1796515520@nixpkgs.nixlore.dev>
-In-Reply-To: <597954@nixpkgs.nixlore.dev>
-References: <597954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpak: 2.14.18 -> 2.14.20
+Date: Sun, 06 Dec 2026 05:11:22 +0000
+Message-ID: <597906.c7452080592@nixpkgs.nixlore.dev>
+In-Reply-To: <597906@nixpkgs.nixlore.dev>
+References: <597906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597954
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597906#issuecomment-7452080592
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c34b62a5728d4ddb092e36707072bd8d44311b3.
+@NixOS/nixpkgs-merge-bot merge
