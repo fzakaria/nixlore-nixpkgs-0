@@ -1,49 +1,58 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <open-source@eveeifyeve.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rift-borders: init at 0.3.1
-Date: Sun, 06 Dec 2026 05:43:46 +0000
-Message-ID: <598212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rift-borders: init at 0.3.1
+Date: Sun, 06 Dec 2026 05:43:47 +0000
+Message-ID: <598212.patch.0294d654a182@nixpkgs.nixlore.dev>
+In-Reply-To: <598212@nixpkgs.nixlore.dev>
+References: <598212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598212/commits/0294d654a1827f5977e8212de07e72a3e2a5056e
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598212
-base-commit: 8806b8911bc94a5375fb05a95c8184a3948d66d9
+ pkgs/by-name/ri/rift-borders/package.nix | 33 ++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/ri/rift-borders/package.nix
+
+diff --git a/pkgs/by-name/ri/rift-borders/package.nix b/pkgs/by-name/ri/rift-borders/package.nix
+new file mode 100644
+index 000000000000..1b06766fb0d9
+--- /dev/null
++++ b/pkgs/by-name/ri/rift-borders/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rift-borders";
++  version = "0.3.1";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "acsandmann";
++    repo = "riftborders";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yucNQnfvfw7W2/ZoSgLjOBDuRlnZy7zAqMInhfCmVD0=";
++  };
++
++  cargoHash = "sha256-DaCR2s1BnX+oWhX5cOHCFlwezREYMFMNBYD48mp17No=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Colored window borders to user windows on macOS";
++    homepage = "https://github.com/acsandmann/riftborders";
++    changelog = "https://github.com/acsandmann/riftborders/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ eveeifyeve ];
++    mainProgram = "rift-borders";
++    platforms = lib.platforms.darwin;
++  };
++})
