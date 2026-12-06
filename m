@@ -1,42 +1,48 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] freeipmi: enable strictDeps and structuredAttrs
-Date: Sun, 06 Dec 2026 15:12:52 +0000
-Message-ID: <598343.patch.fdbd07f9e6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] libosmocore: enable strictDeps and structuredAttrs
+Date: Sun, 06 Dec 2026 15:12:53 +0000
+Message-ID: <598343.patch.ed07b4f5766e@nixpkgs.nixlore.dev>
 In-Reply-To: <598343@nixpkgs.nixlore.dev>
 References: <598343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598343/commits/fdbd07f9e6b1f489208c3d8894ad82be66a44515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598343/commits/ed07b4f5766ecd2d6d4426e307574362552ccde0
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freeipmi/package.nix | 5 +++++
+ pkgs/by-name/li/libosmocore/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-index 0209ec777673..92452b474634 100644
---- a/pkgs/by-name/fr/freeipmi/package.nix
-+++ b/pkgs/by-name/fr/freeipmi/package.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/by-name/li/libosmocore/package.nix b/pkgs/by-name/li/libosmocore/package.nix
+index 672a5a686a01..27de4fa68da6 100644
+--- a/pkgs/by-name/li/libosmocore/package.nix
++++ b/pkgs/by-name/li/libosmocore/package.nix
+@@ -2,6 +2,7 @@
    lib,
    stdenv,
-   argp-standalone,
+   autoreconfHook,
 +  bashNonInteractive,
-   libgcrypt,
-   readline,
-   libgpg-error,
-@@ -21,7 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   fetchFromGitHub,
+   gnutls,
+   libmnl,
+@@ -34,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
+     libmnl
+   ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+@@ -41,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
    buildInputs = [
-+    bashNonInteractive # Shebangs of the wrapper and init scripts
-     libgcrypt
-     readline
-     libgpg-error
++    bashNonInteractive # Shebang of osmo-release.sh
+     gnutls
+     liburing
+     libusb1
