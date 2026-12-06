@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fast-array-utils: 1.5.1 -> 1.6.0
-Date: Sun, 06 Dec 2026 20:26:24 +0000
-Message-ID: <598445.patch.cb15783ba8c1@nixpkgs.nixlore.dev>
-In-Reply-To: <598445@nixpkgs.nixlore.dev>
-References: <598445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.11] netbsd.{libterminfo,locale,make,man}: set platforms to netbsd
+Date: Sun, 06 Dec 2026 20:33:38 +0000
+Message-ID: <598446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598445/commits/cb15783ba8c132974701e73313f132ea5a56debf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598446
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fast-array-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #588598.
 
-diff --git a/pkgs/development/python-modules/fast-array-utils/default.nix b/pkgs/development/python-modules/fast-array-utils/default.nix
-index 7e98c324c793..1e5a90badf48 100644
---- a/pkgs/development/python-modules/fast-array-utils/default.nix
-+++ b/pkgs/development/python-modules/fast-array-utils/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fast-array-utils";
--  version = "1.5.1";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scverse";
-     repo = "fast-array-utils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qOFq0xzi7ylmSqLhGv1QoDQPQW56qsf8dA2A0wcMK3M=";
-+    hash = "sha256-STsaA92UJN590tAcTxbmcbPKmfVxx5KyFXopBBqrMv4=";
-   };
- 
-   # hatch-min-requirements tries to talk to PyPI by default. See https://github.com/tlambert03/hatch-min-requirements?tab=readme-ov-file#environment-variables.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598446
+base-commit: e0950a8cc01a424eee1f1873076bcc6fc054e7e2
