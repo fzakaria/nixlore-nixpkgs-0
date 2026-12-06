@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zf: 0.10.3-unstable-2025-10-14 -> 0.11.0
-Date: Sun, 06 Dec 2026 00:29:39 +0000
-Message-ID: <595392.merged.1796516979@nixpkgs.nixlore.dev>
-In-Reply-To: <595392@nixpkgs.nixlore.dev>
-References: <595392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joshuto: 0.9.9 -> 0.9.9-unstable-2026-10-26
+Date: Sun, 06 Dec 2026 00:32:53 +0000
+Message-ID: <595466.merged.1796517173@nixpkgs.nixlore.dev>
+In-Reply-To: <595466@nixpkgs.nixlore.dev>
+References: <595466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595466
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ae551811171bb9d074a6a7a39ff54a065a24e4e.
+Merged into master as d853a449485ab20b2621b07d58a2481c2f9b7e42.
