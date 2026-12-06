@@ -1,297 +1,53 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nestopia-ue: rename to nestopia
-Date: Sun, 06 Dec 2026 11:00:42 +0000
-Message-ID: <598279.patch.34eb2ce0f2fe@nixpkgs.nixlore.dev>
-In-Reply-To: <598279@nixpkgs.nixlore.dev>
-References: <598279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] various: remove SDL team from maintainers
+Date: Sun, 06 Dec 2026 11:01:04 +0000
+Message-ID: <598280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598279/commits/34eb2ce0f2fe0d97f782b1633da879172c777f74
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598280
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ne/nestopia-ue/jg.nix      | 33 ----------
- pkgs/by-name/ne/nestopia-ue/package.nix | 84 -------------------------
- pkgs/by-name/ne/nestopia/jg.nix         | 33 ++++++++++
- pkgs/by-name/ne/nestopia/package.nix    | 84 +++++++++++++++++++++++++
- pkgs/top-level/aliases.nix              |  1 +
- 5 files changed, 118 insertions(+), 117 deletions(-)
- delete mode 100644 pkgs/by-name/ne/nestopia-ue/jg.nix
- delete mode 100644 pkgs/by-name/ne/nestopia-ue/package.nix
- create mode 100644 pkgs/by-name/ne/nestopia/jg.nix
- create mode 100644 pkgs/by-name/ne/nestopia/package.nix
+Restrict the SDL team scope to libraries officially released by the libsdl-org.
 
-diff --git a/pkgs/by-name/ne/nestopia-ue/jg.nix b/pkgs/by-name/ne/nestopia-ue/jg.nix
-deleted file mode 100644
-index de709b11f1e4..000000000000
---- a/pkgs/by-name/ne/nestopia-ue/jg.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  lib,
--  stdenvNoCC,
--  fetchFromGitLab,
--}:
--
--stdenvNoCC.mkDerivation (finalAttrs: {
--  pname = "jg";
--  version = "2.0.0";
--
--  src = fetchFromGitLab {
--    owner = "jgemu";
--    repo = "jg";
--    tag = finalAttrs.version;
--    hash = "sha256-tBZQlMprO1JguavOJAM8oR27D7pwkrmxWUNzRd1O9x4=";
--  };
--
--  __structuredAttrs = true;
--
--  # Header-only: the Makefile only has an install target.
--  dontBuild = true;
--
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
--
--  meta = {
--    description = "Jolly Good API, a plugin API for emulators";
--    homepage = "https://gitlab.com/jgemu/jg";
--    changelog = "https://gitlab.com/jgemu/jg/-/blob/${finalAttrs.version}/ChangeLog";
--    license = lib.licenses.zlib;
--    maintainers = with lib.maintainers; [ iedame ];
--    platforms = lib.platforms.all;
--  };
--})
-diff --git a/pkgs/by-name/ne/nestopia-ue/package.nix b/pkgs/by-name/ne/nestopia-ue/package.nix
-deleted file mode 100644
-index 418001d47a1a..000000000000
---- a/pkgs/by-name/ne/nestopia-ue/package.nix
-+++ /dev/null
-@@ -1,84 +0,0 @@
--{
--  lib,
--  stdenv,
--  callPackage,
--  fetchFromGitLab,
--  cmake,
--  libarchive,
--  libepoxy,
--  pkg-config,
--  qt6,
--  sdl3,
--  speexdsp,
--}:
--
--let
--  # Jolly Good API headers, only needed to build.
--  jg = callPackage ./jg.nix { };
--
--  # QTea frontend; it only supports building statically against one core.
--  qtea = fetchFromGitLab {
--    owner = "jgemu";
--    repo = "qtea";
--    tag = "0.1.2";
--    hash = "sha256-gWvVjnTDfVH5Rsjtb4jca0p9iTllXJemrxJwi0zcagc=";
--  };
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "nestopia";
--  version = "2.0.0";
--
--  src = fetchFromGitLab {
--    owner = "jgemu";
--    repo = "nestopia";
--    tag = finalAttrs.version;
--    hash = "sha256-ZttOR2UUl0Ht0e7q670k7gtf+2eUzNItXbEBzIccPpo=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    qt6.wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    jg
--    libarchive
--    libepoxy
--    qt6.qtbase
--    sdl3
--    speexdsp
--  ];
--
--  strictDeps = true;
--  __structuredAttrs = true;
--
--  postUnpack = ''
--    cp -r ${qtea} $sourceRoot/qtea
--  '';
--
--  cmakeDir = "../qtea";
--
--  preConfigure = ''
--    # QTea links the core statically from its build directory.
--    make -j$NIX_BUILD_CORES ENABLE_STATIC_JG=1 DISABLE_MODULE=1
--    appendToVar cmakeFlags "-DQTEA_CORE_DIR=$PWD/nestopia"
--  '';
--
--  passthru = {
--    inherit jg;
--  };
--
--  meta = {
--    homepage = "http://0ldsk00l.ca/nestopia/";
--    description = "Cross-platform Nestopia emulator core with a GUI";
--    changelog = "https://gitlab.com/jgemu/nestopia/-/blob/${finalAttrs.version}/ChangeLog";
--    license = with lib.licenses; [
--      gpl2Plus
--      bsd3 # QTea
--    ];
--    mainProgram = "nestopia";
--    maintainers = with lib.maintainers; [ iedame ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/ne/nestopia/jg.nix b/pkgs/by-name/ne/nestopia/jg.nix
-new file mode 100644
-index 000000000000..de709b11f1e4
---- /dev/null
-+++ b/pkgs/by-name/ne/nestopia/jg.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitLab,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "jg";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "jgemu";
-+    repo = "jg";
-+    tag = finalAttrs.version;
-+    hash = "sha256-tBZQlMprO1JguavOJAM8oR27D7pwkrmxWUNzRd1O9x4=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  # Header-only: the Makefile only has an install target.
-+  dontBuild = true;
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  meta = {
-+    description = "Jolly Good API, a plugin API for emulators";
-+    homepage = "https://gitlab.com/jgemu/jg";
-+    changelog = "https://gitlab.com/jgemu/jg/-/blob/${finalAttrs.version}/ChangeLog";
-+    license = lib.licenses.zlib;
-+    maintainers = with lib.maintainers; [ iedame ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/by-name/ne/nestopia/package.nix b/pkgs/by-name/ne/nestopia/package.nix
-new file mode 100644
-index 000000000000..418001d47a1a
---- /dev/null
-+++ b/pkgs/by-name/ne/nestopia/package.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  stdenv,
-+  callPackage,
-+  fetchFromGitLab,
-+  cmake,
-+  libarchive,
-+  libepoxy,
-+  pkg-config,
-+  qt6,
-+  sdl3,
-+  speexdsp,
-+}:
-+
-+let
-+  # Jolly Good API headers, only needed to build.
-+  jg = callPackage ./jg.nix { };
-+
-+  # QTea frontend; it only supports building statically against one core.
-+  qtea = fetchFromGitLab {
-+    owner = "jgemu";
-+    repo = "qtea";
-+    tag = "0.1.2";
-+    hash = "sha256-gWvVjnTDfVH5Rsjtb4jca0p9iTllXJemrxJwi0zcagc=";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nestopia";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "jgemu";
-+    repo = "nestopia";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ZttOR2UUl0Ht0e7q670k7gtf+2eUzNItXbEBzIccPpo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    jg
-+    libarchive
-+    libepoxy
-+    qt6.qtbase
-+    sdl3
-+    speexdsp
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  postUnpack = ''
-+    cp -r ${qtea} $sourceRoot/qtea
-+  '';
-+
-+  cmakeDir = "../qtea";
-+
-+  preConfigure = ''
-+    # QTea links the core statically from its build directory.
-+    make -j$NIX_BUILD_CORES ENABLE_STATIC_JG=1 DISABLE_MODULE=1
-+    appendToVar cmakeFlags "-DQTEA_CORE_DIR=$PWD/nestopia"
-+  '';
-+
-+  passthru = {
-+    inherit jg;
-+  };
-+
-+  meta = {
-+    homepage = "http://0ldsk00l.ca/nestopia/";
-+    description = "Cross-platform Nestopia emulator core with a GUI";
-+    changelog = "https://gitlab.com/jgemu/nestopia/-/blob/${finalAttrs.version}/ChangeLog";
-+    license = with lib.licenses; [
-+      gpl2Plus
-+      bsd3 # QTea
-+    ];
-+    mainProgram = "nestopia";
-+    maintainers = with lib.maintainers; [ iedame ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 00b9ed785762..675efef3894d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1965,6 +1965,7 @@ mapAliases {
-   neo4j-desktop = throw "neo4j-desktop has been removed as it was out-of-date"; # Added 2025-11-01
-   neocities-cli = throw "'neocities-cli' has been renamed to/replaced by 'neocities'"; # Converted to throw 2025-10-27
-   neofetch = throw "'neofetch' has been removed because it was unmaintained upstream. Consider using the updated fork 'neowofetch' provided by the 'hyfetch' package or the alternative 'fastfetch' instead."; # Added 2026-03-02
-+  nestopia-ue = warnAlias "'nestopia-ue' has been renamed to 'nestopia'" nestopia; # Added 2026-12-06
-   netbox_4_1 = throw "netbox 4.1 series has been removed as it was EOL"; # Added 2025-10-14
-   netbox_4_2 = throw "netbox 4.2 series has been removed as it was EOL"; # Added 2026-08-24
-   netbox_4_3 = throw "netbox 4.3 series has been removed as it was EOL"; # Added 2026-08-24
+As suggested in https://github.com/NixOS/nixpkgs/pull/588995#pullrequestreview-6202781651
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598280
+base-commit: aa79c796a1858845dbcc984730b2d299e26ec0f7
