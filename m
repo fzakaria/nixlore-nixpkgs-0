@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] epic-games-launcher: 0.121.0 -> 0.129.0
-Date: Sun, 06 Dec 2026 01:36:17 +0000
-Message-ID: <598162.c7449306159@nixpkgs.nixlore.dev>
-In-Reply-To: <598162@nixpkgs.nixlore.dev>
-References: <598162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surfpool: 1.8.0 -> 1.9.0
+Date: Sun, 06 Dec 2026 01:36:38 +0000
+Message-ID: <598124.c7449310700@nixpkgs.nixlore.dev>
+In-Reply-To: <598124@nixpkgs.nixlore.dev>
+References: <598124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598162#issuecomment-7449306159
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598124#issuecomment-7449310700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@0xgsvs wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: 0xgsvs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: 0xgsvs is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 598162`
-Commit: [`a84071c66c48e1cd759bed6f0575de7934cb1953`](https://github.com/NixOS/nixpkgs/commit/a84071c66c48e1cd759bed6f0575de7934cb1953) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a84071c66c48e1cd759bed6f0575de7934cb1953..pull/598162/head))
-Merge: [`e9dc246b0e35a760471069346020f91181d8d642`](https://github.com/NixOS/nixpkgs/commit/e9dc246b0e35a760471069346020f91181d8d642)
-
-Triggered by @VlaDexa (52157081)
-Logs: https://github.com/VlaDexa/nixpkgs-review-gha/actions/runs/47593728037/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
-  ' \
-  /nix/store/l5b9yhxg2xpabhh7azgip9jks7szjxbn-epic-games-launcher-0.129.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- epic-games-launcher
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
