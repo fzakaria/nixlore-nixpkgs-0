@@ -1,30 +1,24 @@
-From: "liamthexpl0rer" <liamthexpl0rer@l14mx.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/duplicati: fix file permissions
-Date: Sun, 06 Dec 2026 19:28:22 +0000
-Message-ID: <598425.patch.26c09d1aacc7@nixpkgs.nixlore.dev>
-In-Reply-To: <598425@nixpkgs.nixlore.dev>
-References: <598425@nixpkgs.nixlore.dev>
+Subject: Re: Package Request
+Date: Sun, 06 Dec 2026 19:29:35 +0000
+Message-ID: <598424.c7463443179@nixpkgs.nixlore.dev>
+In-Reply-To: <598424@nixpkgs.nixlore.dev>
+References: <598424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598425/commits/26c09d1aacc736ee39b243bb1083f3ab8e860f04
-X-GitHub-Login: liamthexpl0rer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598424#issuecomment-7463443179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/duplicati.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-diff --git a/nixos/modules/services/backup/duplicati.nix b/nixos/modules/services/backup/duplicati.nix
-index 7ee92591d35a..97c95d83b05b 100644
---- a/nixos/modules/services/backup/duplicati.nix
-+++ b/nixos/modules/services/backup/duplicati.nix
-@@ -111,6 +111,7 @@ in
-           Group = "duplicati";
-           ExecStart = "${cfg.package}/bin/duplicati-server --webservice-interface=${cfg.interface} --webservice-port=${toString cfg.port} --server-datafolder=${cfg.dataDir} --parameters-file=${parametersFile}";
-           Restart = "on-failure";
-+          StateDirectoryMode = "0700";
-         }
-         (lib.mkIf (cfg.dataDir == "/var/lib/duplicati") {
-           StateDirectory = "duplicati";
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
