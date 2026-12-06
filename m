@@ -1,36 +1,36 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/53] kafka-delta-ingest: regenerate Cargo.lock in updateScript
-Date: Sun, 06 Dec 2026 03:37:24 +0000
-Message-ID: <598188.patch.2d6393ef83cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/53] krakatau2: regenerate Cargo.lock in updateScript
+Date: Sun, 06 Dec 2026 03:37:25 +0000
+Message-ID: <598188.patch.cebecc442ad7@nixpkgs.nixlore.dev>
 In-Reply-To: <598188@nixpkgs.nixlore.dev>
 References: <598188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/2d6393ef83cd55e498ada6a64b78824bbc104465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/cebecc442ad7d536bd34313a35d1288eed853d53
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/kafka-delta-ingest/package.nix | 8 ++++++++
+ pkgs/by-name/kr/krakatau2/package.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ka/kafka-delta-ingest/package.nix b/pkgs/by-name/ka/kafka-delta-ingest/package.nix
-index 10358309fbcd..725960054fa4 100644
---- a/pkgs/by-name/ka/kafka-delta-ingest/package.nix
-+++ b/pkgs/by-name/ka/kafka-delta-ingest/package.nix
-@@ -11,6 +11,7 @@
-   # these are features in the cargo, where one may be disabled to reduce the final size
-   enableS3 ? true,
-   enableAzure ? true,
+diff --git a/pkgs/by-name/kr/krakatau2/package.nix b/pkgs/by-name/kr/krakatau2/package.nix
+index 342f0086e014..f96c206753bb 100644
+--- a/pkgs/by-name/kr/krakatau2/package.nix
++++ b/pkgs/by-name/kr/krakatau2/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
 +  nix-update-script,
  }:
- 
- assert lib.assertMsg (enableS3 || enableAzure) "Either S3 or azure support needs to be enabled";
-@@ -56,6 +57,13 @@ rustPlatform.buildRustPackage {
-   # many tests seem to require a running kafka instance
-   doCheck = false;
+ let
+   src = fetchFromGitHub {
+@@ -27,6 +28,13 @@ rustPlatform.buildRustPackage {
+     ln -s ${./Cargo.lock} Cargo.lock
+   '';
  
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [
@@ -40,5 +40,5 @@ index 10358309fbcd..725960054fa4 100644
 +  };
 +
    meta = {
-     broken = stdenv.hostPlatform.isDarwin;
-     description = "Highly efficient daemon for streaming data from Kafka into Delta Lake";
+     inherit (src.meta) homepage;
+     description = "Java decompiler, assembler, and disassembler";
