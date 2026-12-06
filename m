@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mica White" <botahamec@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/airsonic: fix user setting
-Date: Sun, 06 Dec 2026 22:02:43 +0000
-Message-ID: <598482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/airsonic: fix user setting
+Date: Sun, 06 Dec 2026 22:02:44 +0000
+Message-ID: <598482.patch.1b2a3725216e@nixpkgs.nixlore.dev>
+In-Reply-To: <598482@nixpkgs.nixlore.dev>
+References: <598482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598482/commits/1b2a3725216e9562872328faa386fb419aded3fe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593401.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a0efac77c2b70d51d81149cebe23a52cea4149ca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598482
-base-commit: 55d739293636f11878114f73a5d20527292b0862
+ nixos/modules/services/misc/airsonic.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
+index ce705146bc1f..22c0d527ebab 100644
+--- a/nixos/modules/services/misc/airsonic.nix
++++ b/nixos/modules/services/misc/airsonic.nix
+@@ -153,7 +153,7 @@ in
+           -jar ${cfg.war}
+         '';
+         Restart = "always";
+-        User = "airsonic";
++        User = cfg.user;
+         UMask = "0022";
+       };
+     };
+@@ -166,10 +166,9 @@ in
+       };
+     };
+ 
+-    users.users.airsonic = {
++    users.users.${cfg.user} = {
+       description = "Airsonic service user";
+       group = "airsonic";
+-      name = cfg.user;
+       home = cfg.home;
+       createHome = true;
+       isSystemUser = true;
