@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infrastructure-agent: 2.1.3 -> 2.2.0
-Date: Sun, 06 Dec 2026 19:44:24 +0000
-Message-ID: <598428.patch.f7559114fbd5@nixpkgs.nixlore.dev>
-In-Reply-To: <598428@nixpkgs.nixlore.dev>
-References: <598428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pipdeptree: 4.2.14 -> 4.2.16
+Date: Sun, 06 Dec 2026 19:46:57 +0000
+Message-ID: <598418.c7463697372@nixpkgs.nixlore.dev>
+In-Reply-To: <598418@nixpkgs.nixlore.dev>
+References: <598418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598428/commits/f7559114fbd500854b90010f7b09635c33c70b39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598418#issuecomment-7463697372
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/infrastructure-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
-index 0b0870f3508e..f9cf016e67e3 100644
---- a/pkgs/by-name/in/infrastructure-agent/package.nix
-+++ b/pkgs/by-name/in/infrastructure-agent/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "infrastructure-agent";
--  version = "2.1.3";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "newrelic";
-     repo = "infrastructure-agent";
-     rev = finalAttrs.version;
--    hash = "sha256-vtGpyWlBoWMQ0mHukzNMMjhQ0iEjaKu1w+dtxayPNJs=";
-+    hash = "sha256-OxqVv8bQXJ/dAGU+HZZVehhA9o1M9zIG6WXsQM3yOBw=";
-   };
- 
--  vendorHash = "sha256-DeQiYKqsFG2IodmgZEKmJsCsxJzdKH1cDHz1nwX3sKo=";
-+  vendorHash = "sha256-5FbXCcH4srYEW6JE0pDQT9OxL6mGpfQm2/6Yys8JTSY=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598418 --tests`
+Commit: `b56fdf747b6da3f0825ec1539bf8d716e9376494`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.pipdeptree
+- python314Packages.pipdeptree
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.pipdeptree
+- python313Packages.pipdeptree
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python313Packages.pipdeptree
+- python314Packages.pipdeptree
