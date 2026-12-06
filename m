@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.genai-prices: 0.2.3 -> 0.3.0
-Date: Sat, 05 Dec 2026 19:45:40 +0000
-Message-ID: <592840.closed.1796499940@nixpkgs.nixlore.dev>
-In-Reply-To: <592840@nixpkgs.nixlore.dev>
-References: <592840@nixpkgs.nixlore.dev>
+Subject: Re: Pomerium 0.30.0 before 0.34.0 Missing Client Secret Verification via MCP Token Endpoint
+Date: Sun, 06 Dec 2026 03:09:59 +0000
+Message-ID: <592888.c7450479337@nixpkgs.nixlore.dev>
+In-Reply-To: <592888@nixpkgs.nixlore.dev>
+References: <592888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592840
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592888#issuecomment-7450479337
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in #594642.
