@@ -1,16 +1,15 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inventory of Crypto libraries
-Date: Sun, 06 Dec 2026 06:36:05 +0000
-Message-ID: <598096.c7453088574@nixpkgs.nixlore.dev>
-In-Reply-To: <598096@nixpkgs.nixlore.dev>
-References: <598096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssl_oqs, oqs-provider: drop
+Date: Sun, 06 Dec 2026 06:38:35 +0000
+Message-ID: <598125.c7453116965@nixpkgs.nixlore.dev>
+In-Reply-To: <598125@nixpkgs.nixlore.dev>
+References: <598125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7453088574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598125#issuecomment-7453116965
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ring seems to vendor crypto c code from boringssl, we *really* should not have that if possible...
-I added tailscale to the list, but turns out it already does pqc since https://github.com/NixOS/nixpkgs/pull/596873 but the channel did not yet advance for that
+this now has merge conflicts, probably against https://github.com/NixOS/nixpkgs/pull/598122
