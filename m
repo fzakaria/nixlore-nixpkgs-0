@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sndio: enable strictDeps, __structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 13:38:56 +0000
-Message-ID: <595409.merged.1796477936@nixpkgs.nixlore.dev>
-In-Reply-To: <595409@nixpkgs.nixlore.dev>
-References: <595409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtubedr: 2.10.6 -> 2.10.8
+Date: Sun, 06 Dec 2026 00:14:02 +0000
+Message-ID: <595371.merged.1796516042@nixpkgs.nixlore.dev>
+In-Reply-To: <595371@nixpkgs.nixlore.dev>
+References: <595371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595409
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595371
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9703db97db9ab2e6fa4b83d976227bd058c2aad7.
+Merged into master as 77657c7d885da894f2267e80becab73581c426db.
