@@ -1,43 +1,17 @@
-From: "Lonny Wong" <lonnywong@qq.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trzsz-ssh: 0.1.24 -> 0.1.29
-Date: Sun, 06 Dec 2026 16:25:45 +0000
-Message-ID: <598364.patch.085d7ac458b5@nixpkgs.nixlore.dev>
-In-Reply-To: <598364@nixpkgs.nixlore.dev>
-References: <598364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] zat: 0.5.3 -> 0.5.4
+Date: Sun, 06 Dec 2026 16:26:16 +0000
+Message-ID: <598359.r6211799918@nixpkgs.nixlore.dev>
+In-Reply-To: <598359@nixpkgs.nixlore.dev>
+References: <598359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598364/commits/085d7ac458b506c022465914a55dbfa88ccb996f
-X-GitHub-Login: lonnywong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598359#pullrequestreview-6211799918
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 465e8d6b95c19750684c9776ab972e171c091e11)
----
- pkgs/by-name/tr/trzsz-ssh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/tr/trzsz-ssh/package.nix b/pkgs/by-name/tr/trzsz-ssh/package.nix
-index 15dcd2490eb3..771857d875e3 100644
---- a/pkgs/by-name/tr/trzsz-ssh/package.nix
-+++ b/pkgs/by-name/tr/trzsz-ssh/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "trzsz-ssh";
--  version = "0.1.24";
-+  version = "0.1.29";
- 
-   src = fetchFromGitHub {
-     owner = "trzsz";
-     repo = "trzsz-ssh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mcGsCPW8YHKCm5c+OWlKMp6k+J7ibvd6zN/76Ws5eUE=";
-+    hash = "sha256-/C3YAb9ui824ICWpNyEotcK0T79EBdtwF7+nheyAO/E=";
-   };
- 
--  vendorHash = "sha256-RhmWoULbJZdYYFxLlj+ekca4u8+DQTH3QmZlpnUeZ2Y=";
-+  vendorHash = "sha256-6Lklyt3A9KEMgxcCgpZEplO0XxrtEFvCzye71EfIeGc=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: ShowhyT <ShowhyT@users.noreply.github.com>
