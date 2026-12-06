@@ -1,39 +1,39 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/53] markdown2html-converter: regenerate Cargo.lock in updateScript
-Date: Sun, 06 Dec 2026 03:37:28 +0000
-Message-ID: <598188.patch.ca300daf4f9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/53] netease-cloud-music-gtk: regenerate Cargo.lock in updateScript
+Date: Sun, 06 Dec 2026 03:37:29 +0000
+Message-ID: <598188.patch.03c7752e6167@nixpkgs.nixlore.dev>
 In-Reply-To: <598188@nixpkgs.nixlore.dev>
 References: <598188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/ca300daf4f9f897609420d295c227c78f151b412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/03c7752e6167c9bd0dd99a16eba3bfced8c21f9f
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/markdown2html-converter/package.nix | 3 +++
+ pkgs/by-name/ne/netease-cloud-music-gtk/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ma/markdown2html-converter/package.nix b/pkgs/by-name/ma/markdown2html-converter/package.nix
-index 58591715191a..4bbfc8e57746 100644
---- a/pkgs/by-name/ma/markdown2html-converter/package.nix
-+++ b/pkgs/by-name/ma/markdown2html-converter/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/ne/netease-cloud-music-gtk/package.nix b/pkgs/by-name/ne/netease-cloud-music-gtk/package.nix
+index 2ca4dce00f25..eecce0d69ca4 100644
+--- a/pkgs/by-name/ne/netease-cloud-music-gtk/package.nix
++++ b/pkgs/by-name/ne/netease-cloud-music-gtk/package.nix
+@@ -16,6 +16,7 @@
+   glib-networking,
+   gst_all_1,
+   libxml2,
 +  nix-update-script,
  }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -21,6 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ln -s ${./Cargo.lock} Cargo.lock
-   '';
+ stdenv.mkDerivation (finalAttrs: {
+@@ -66,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+     gst-plugins-ugly
+   ]);
  
 +  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 +
    meta = {
-     changelog = "https://github.com/magiclen/markdown2html-converter/releases/tag/v${finalAttrs.version}";
-     description = "Tool for converting a Markdown file to a single HTML file with built-in CSS and JS";
+     description = "Rust + GTK based netease cloud music player";
+     homepage = "https://github.com/gmg137/netease-cloud-music-gtk";
