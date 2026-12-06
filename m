@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/programs.ssh: add enable option (default true)
-Date: Sun, 06 Dec 2026 22:05:07 +0000
-Message-ID: <534758.r6213490465@nixpkgs.nixlore.dev>
-In-Reply-To: <534758@nixpkgs.nixlore.dev>
-References: <534758@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 22:11:12 +0000
+Message-ID: <534758.rc4819118386@nixpkgs.nixlore.dev>
+In-Reply-To: <534758.rc4818999580@nixpkgs.nixlore.dev>
+References: <534758@nixpkgs.nixlore.dev> <534758.rc4818999580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534758#pullrequestreview-6213490465
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534758#discussion_r4819118386
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Moved changelog to "Other Notable Changes" 27.05 section. Thanks!
