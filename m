@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] goverlay: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:38 +0000
-Message-ID: <598159.patch.2e70cf9a8db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] grayjay: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:39 +0000
+Message-ID: <598159.patch.b34451544696@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/2e70cf9a8db8146447f4344296979a840aa9dec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/b344515446969fe4cdee2eecb71a0e861266c8c0
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit deb75c683c6d734d69d59c13557f727fac87d52b)
+(cherry picked from commit 7b50c8a55925128eb765d223a164535e928b3978)
 ---
- pkgs/by-name/go/goverlay/package.nix | 4 ++--
+ pkgs/by-name/gr/grayjay/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/goverlay/package.nix b/pkgs/by-name/go/goverlay/package.nix
-index f46c2eaa9260..c45cc5d7fe6e 100644
---- a/pkgs/by-name/go/goverlay/package.nix
-+++ b/pkgs/by-name/go/goverlay/package.nix
-@@ -14,7 +14,7 @@
-   lib,
-   libnotify,
-   libx11,
+diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
+index 7a1ad6fc179c..49f9a224bc1f 100644
+--- a/pkgs/by-name/gr/grayjay/package.nix
++++ b/pkgs/by-name/gr/grayjay/package.nix
+@@ -8,7 +8,7 @@
+   curl-impersonate,
+   libsodium,
+   sqlite,
 -  libz,
 +  zlib,
-   mangohud,
-   nix-update-script,
-   p7zip,
-@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-     patchelf $out/libexec/pascube --set-rpath ${
-       lib.makeLibraryPath [
-         libx11
--        libz
-+        zlib
-         SDL2
-       ]
-     }
+   icu,
+   openssl,
+   libgbm,
+@@ -181,7 +181,7 @@ buildDotnetModule (finalAttrs: {
+   '';
+ 
+   runtimeDeps = [
+-    libz
++    zlib
+ 
+     libxcomposite
+     libxdamage
