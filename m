@@ -1,27 +1,27 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] libxfce4util: enable strictDeps and structuredAttrs
-Date: Sun, 06 Dec 2026 14:54:30 +0000
-Message-ID: <598331.patch.794bea584cbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] libxfce4ui: enable strictDeps and structuredAttrs
+Date: Sun, 06 Dec 2026 14:54:31 +0000
+Message-ID: <598331.patch.b71a026c95fa@nixpkgs.nixlore.dev>
 In-Reply-To: <598331@nixpkgs.nixlore.dev>
 References: <598331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598331/commits/794bea584cbf692ea9331978852f6d97b0e08e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598331/commits/b71a026c95faaabd98c1002332bd96509fb909cb
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxfce4util/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/li/libxfce4ui/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/li/libxfce4util/package.nix b/pkgs/by-name/li/libxfce4util/package.nix
-index d2c1e5362bc1..90b6874396f7 100644
---- a/pkgs/by-name/li/libxfce4util/package.nix
-+++ b/pkgs/by-name/li/libxfce4util/package.nix
-@@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-QlT5ev4NhjR/apbgYQsjrweJ2IqLySozLYLzCAnmkfM=";
+diff --git a/pkgs/by-name/li/libxfce4ui/package.nix b/pkgs/by-name/li/libxfce4ui/package.nix
+index 0a580612e1a0..97b89c2b2aeb 100644
+--- a/pkgs/by-name/li/libxfce4ui/package.nix
++++ b/pkgs/by-name/li/libxfce4ui/package.nix
+@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-NsTrJ2271v8vMMyiEef+4Rs0KBOkSkKPjfoJdgQU0ds=";
    };
  
 +  strictDeps = true;
@@ -29,15 +29,14 @@ index d2c1e5362bc1..90b6874396f7 100644
 +
    nativeBuildInputs = [
      gettext
-     pkg-config
-@@ -46,6 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
-     vala # vala bindings require GObject introspection
+     perl
+@@ -62,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
+     libgudev
+     libstartup_notification
+     xfconf
++  ]
++  ++ lib.optionals withIntrospection [
++    vala # For vapigen.pc and share/vala/Makefile.vapigen
    ];
  
-+  buildInputs = lib.optionals withIntrospection [
-+    vala # For vapigen.pc and share/vala/Makefile.vapigen
-+  ];
-+
    propagatedBuildInputs = [
-     glib
-   ];
