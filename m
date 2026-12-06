@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 3.0.5 -> 3.0.6
-Date: Sun, 06 Dec 2026 13:05:51 +0000
-Message-ID: <597862.merged.1796562351@nixpkgs.nixlore.dev>
-In-Reply-To: <597862@nixpkgs.nixlore.dev>
-References: <597862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.garmin_connect: 3.1.0 -> 3.1.3
+Date: Sun, 06 Dec 2026 14:02:53 +0000
+Message-ID: <597816.c7458661019@nixpkgs.nixlore.dev>
+In-Reply-To: <597816@nixpkgs.nixlore.dev>
+References: <597816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597862
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597816#issuecomment-7458661019
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6074132f9fa6889367a011b3b69a43ad6344c254.
+@NixOS/nixpkgs-merge-bot merge
