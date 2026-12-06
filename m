@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-command-time: 2020-11-15 -> 2026-02-23
-Date: Sun, 06 Dec 2026 00:29:39 +0000
-Message-ID: <595799.merged.1796516979@nixpkgs.nixlore.dev>
-In-Reply-To: <595799@nixpkgs.nixlore.dev>
-References: <595799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nihstro: 0-unstable-2024-05-05 -> 0-unstable-2026-03-18, fix darwin build
+Date: Sun, 06 Dec 2026 00:36:54 +0000
+Message-ID: <595808.merged.1796517414@nixpkgs.nixlore.dev>
+In-Reply-To: <595808@nixpkgs.nixlore.dev>
+References: <595808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595808
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03c138336448e7b3a7c14bacaf97959b823fe2fe.
+Merged into master as 72c0248324b4c4aff8b67ca73d3b0925d9c943a9.
