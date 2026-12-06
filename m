@@ -1,60 +1,37 @@
-From: "danielrousseaug" <danielrousseaug@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: disable self-update without a wrapper flag
-Date: Sun, 06 Dec 2026 23:22:02 +0000
-Message-ID: <598500.patch.e270938efb54@nixpkgs.nixlore.dev>
-In-Reply-To: <598500@nixpkgs.nixlore.dev>
-References: <598500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portunus: fix tests under go 1.27
+Date: Sun, 06 Dec 2026 23:22:03 +0000
+Message-ID: <598468.c7466947056@nixpkgs.nixlore.dev>
+In-Reply-To: <598468@nixpkgs.nixlore.dev>
+References: <598468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598500/commits/e270938efb546d8b0f5a653abce17f6b676f2ce9
-X-GitHub-Login: danielrousseaug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598468#issuecomment-7466947056
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/tr/trufflehog/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/trufflehog/package.nix b/pkgs/by-name/tr/trufflehog/package.nix
-index 17bec705c9c5..08fa5b82c35c 100644
---- a/pkgs/by-name/tr/trufflehog/package.nix
-+++ b/pkgs/by-name/tr/trufflehog/package.nix
-@@ -3,7 +3,6 @@
-   fetchFromGitHub,
-   buildGoModule,
-   versionCheckHook,
--  makeWrapper,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -19,8 +18,6 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-B4ocfZFvRQIy3+Ve301HIbUFPSxdzvp+t/lSALc6gUU=";
- 
--  nativeBuildInputs = [ makeWrapper ];
--
-   proxyVendor = true;
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-@@ -31,13 +28,17 @@ buildGoModule (finalAttrs: {
-     "-X=github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=${finalAttrs.version}"
-   ];
- 
-+  # Disable self-update without a wrapper flag, which breaks callers passing --no-update
-+  postPatch = ''
-+    substituteInPlace main.go \
-+      --replace-fail 'if !*noUpdate {' 'if false {'
-+  '';
-+
-   # Test cases run git clone and require network access
-   doCheck = false;
- 
-   postInstall = ''
-     rm $out/bin/{generate,snifftest}
--
--    wrapProgram $out/bin/trufflehog --add-flags --no-update
-   '';
- 
-   doInstallCheck = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 598468`
+Commit: [`156906eae7b9301818a710bb160e55b9b458a0a7`](https://github.com/NixOS/nixpkgs/commit/156906eae7b9301818a710bb160e55b9b458a0a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/156906eae7b9301818a710bb160e55b9b458a0a7..pull/598468/head))
+Merge: [`6f4f279a9d1de4a14473e1f08dc07ea5d2a24a5f`](https://github.com/NixOS/nixpkgs/commit/6f4f279a9d1de4a14473e1f08dc07ea5d2a24a5f)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/47715526019/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- portunus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- portunus
