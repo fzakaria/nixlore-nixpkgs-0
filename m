@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix python shapely cross
-Date: Sun, 06 Dec 2026 21:23:05 +0000
-Message-ID: <598461.reopened.1796592185@nixpkgs.nixlore.dev>
-In-Reply-To: <598461@nixpkgs.nixlore.dev>
-References: <598461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-swap: 276 -> 279
+Date: Sun, 06 Dec 2026 21:24:12 +0000
+Message-ID: <598454.c7465212342@nixpkgs.nixlore.dev>
+In-Reply-To: <598454@nixpkgs.nixlore.dev>
+References: <598454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598461
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598454#issuecomment-7465212342
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+cc @pbsds
