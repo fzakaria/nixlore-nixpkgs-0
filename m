@@ -1,12 +1,12 @@
 From: "sh0uv1" <mirantuten@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] nengo-gui: rename propagatedBuildInputs to dependencies
-Date: Sun, 06 Dec 2026 17:28:50 +0000
-Message-ID: <598381.patch.ad43e8525701@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] nengo-gui: use hash instead of sha256
+Date: Sun, 06 Dec 2026 17:28:51 +0000
+Message-ID: <598381.patch.90b3af7305d1@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/ad43e8525701d037b5838b53b881e96c834896ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/90b3af7305d1c573fadad7eca617c4877bf718fc
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ne/nengo-gui/package.nix b/pkgs/by-name/ne/nengo-gui/package.nix
-index 466ceee7e438..edb7a7635496 100644
+index edb7a7635496..c002e77f4f6f 100644
 --- a/pkgs/by-name/ne/nengo-gui/package.nix
 +++ b/pkgs/by-name/ne/nengo-gui/package.nix
-@@ -18,7 +18,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
+@@ -13,7 +13,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
+     owner = "nengo";
+     repo = "nengo-gui";
+     tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
++    hash = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
+   };
  
    build-system = with python3Packages; [ setuptools ];
- 
--  propagatedBuildInputs = with python3Packages; [ nengo ];
-+  dependencies = with python3Packages; [ nengo ];
- 
-   # checks req missing:
-   #   pyimgur
