@@ -1,27 +1,19 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
-Date: Sun, 06 Dec 2026 11:03:55 +0000
-Message-ID: <515601.c7456317934@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 11:14:30 +0000
+Message-ID: <515601.r6210258767@nixpkgs.nixlore.dev>
 In-Reply-To: <515601@nixpkgs.nixlore.dev>
 References: <515601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-7456317934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#pullrequestreview-6210258767
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dstremur,
+Approved.
 
-> Here's what I propose:
-> 
->     1. Rename the package from `gnupg_25_experimental` to `gnupg_25`.
-> 
->     2. Keep the existing `gnupg` 2.4.x package as the default.
-> 
->     3. Update the package description to remove the experimental classification
->         and add a note in the long description explaining the potential OpenPGP
->         interoperability issues, particularly regarding post-quantum cryptography formats.
+I have arrived at the conclusion that I'd rather have `gnupg_25_experimental` today than having to wait for another couple of weeks while we argue about whether GnuPG 2.5.x is experimental or not. It doesn't matter. I just want the tool packaged and usable in `master`, the rest is just appearances. So, I'm changing my review.
 
-yes, I think that is a perfectly good solution and I would be completely happy to go this route.
+Reviewed-by: peti <peti@users.noreply.github.com>
