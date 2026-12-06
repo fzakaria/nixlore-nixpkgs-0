@@ -1,30 +1,20 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rure: use the upstream Cargo.lock
-Date: Sun, 06 Dec 2026 03:41:02 +0000
-Message-ID: <598183.c7450894163@nixpkgs.nixlore.dev>
-In-Reply-To: <598183@nixpkgs.nixlore.dev>
-References: <598183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] treewide: make sure vendored Cargo.lock files are auto-updated
+Date: Sun, 06 Dec 2026 03:43:43 +0000
+Message-ID: <598188.r6208149331@nixpkgs.nixlore.dev>
+In-Reply-To: <598188@nixpkgs.nixlore.dev>
+References: <598188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598183#issuecomment-7450894163
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188#pullrequestreview-6208149331
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598183 --tests`
-Commit: `e5c1ac42ef06018343dfed0a87082f67b37e8356`
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- haskellPackages.jacinda
-- haskellPackages.regex-rure (rure.tests.haskell-bindings)
-- jacinda
-- rure
+The PR's base branch is set to `master`, and this PR causes 503 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
