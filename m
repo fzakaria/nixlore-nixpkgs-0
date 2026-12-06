@@ -1,15 +1,22 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.21.5 -> 2.22.0
-Date: Tue, 01 Dec 2026 15:12:12 +0000
-Message-ID: <585918.merged.1796137932@nixpkgs.nixlore.dev>
-In-Reply-To: <585918@nixpkgs.nixlore.dev>
-References: <585918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvmetcfg: 0.1.0 -> 0.2.0
+Date: Sun, 06 Dec 2026 13:25:06 +0000
+Message-ID: <585870.rc4816956095@nixpkgs.nixlore.dev>
+In-Reply-To: <585870.patch.70ce1246eb81@nixpkgs.nixlore.dev>
+References: <585870@nixpkgs.nixlore.dev> <585870.patch.70ce1246eb81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585918
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585870#discussion_r4816956095
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7275636040a2091e8b96c9e535aa2777d10cee8.
+> diff --git a/nixos/tests/nvmetcfg.nix b/nixos/tests/nvmetcfg.nix
+> @@ -35,11 +35,13 @@
+>          server.succeed("nvmet namespace add ${subsystem} 1 /dev/vdb")
+>  
+>        with subtest("Bind subsystem to port"):
+> +        server.systemctl("start network-online.target")
+
+does this not happen automatically?
