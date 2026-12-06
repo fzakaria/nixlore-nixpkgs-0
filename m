@@ -1,27 +1,29 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] joshuto: 0.9.9 -> 0.9.9-unstable-2026-10-26
-Date: Sun, 06 Dec 2026 13:41:43 +0000
-Message-ID: <598144.c7458371255@nixpkgs.nixlore.dev>
-In-Reply-To: <598144@nixpkgs.nixlore.dev>
-References: <598144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
+Date: Sun, 06 Dec 2026 13:47:54 +0000
+Message-ID: <598119.rc4817044036@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.rc4813763338@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.rc4813763338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598144#issuecomment-7458371255
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4817044036
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # dev-dependencies force crypto-nettle for tests
+> +  checkInputs = [ nettle ];
+> +
+> +  # OpenSSL backend for PQC support
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [
+> +    "crypto-openssl"
+> +    "dane-client"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Maybe, I'm not sure what the semantics should be for that. I would've thought `--use-dane true` just meant "you are allowed to use dane to search for the cert", but `--use-wkd false` doesn't seem to disable wkd...
 
-Command: `nixpkgs-review pr 598144`
-Commit: `9bab647367a980952a71c3e88d5cb0090d6a3971`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- joshuto
+Edit: reported [upstream](https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/683)
