@@ -1,17 +1,15 @@
-From: "alexfmpe-artificial" <alexfmpe-artificial@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23.libcxx: backport patch to fix build for wasm32-wasip1
-Date: Sun, 06 Dec 2026 21:46:24 +0000
-Message-ID: <597728.r6213409188@nixpkgs.nixlore.dev>
-In-Reply-To: <597728@nixpkgs.nixlore.dev>
-References: <597728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.auth_oidc: 1.2.1 -> 1.4.0
+Date: Sun, 06 Dec 2026 22:47:21 +0000
+Message-ID: <597720.c7466439551@nixpkgs.nixlore.dev>
+In-Reply-To: <597720@nixpkgs.nixlore.dev>
+References: <597720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597728#pullrequestreview-6213409188
-X-GitHub-Login: alexfmpe-artificial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597720#issuecomment-7466439551
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alexfmpe-artificial <alexfmpe-artificial@users.noreply.github.com>
+already merged with #596588
