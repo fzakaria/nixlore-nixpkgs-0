@@ -1,50 +1,44 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wxwidgets_3_2, wxwidgets_3_3, fltk_1_3: enable strictDeps and structuredAttrs
-Date: Sun, 06 Dec 2026 15:09:42 +0000
-Message-ID: <598341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wxwidgets_3_2: enable strictDeps and structuredAttrs
+Date: Sun, 06 Dec 2026 15:09:43 +0000
+Message-ID: <598341.patch.8e040bbcbb4f@nixpkgs.nixlore.dev>
+In-Reply-To: <598341@nixpkgs.nixlore.dev>
+References: <598341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598341/commits/8e040bbcbb4f6ce7a8106f7884f75e956f2d3d4d
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598341
-base-commit: 08f5c4f16de47c564094ead8acae63bc1ec9433e
+ pkgs/by-name/wx/wxwidgets_3_2/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/wx/wxwidgets_3_2/package.nix b/pkgs/by-name/wx/wxwidgets_3_2/package.nix
+index f2dc04d136ba..dfeabc123d56 100644
+--- a/pkgs/by-name/wx/wxwidgets_3_2/package.nix
++++ b/pkgs/by-name/wx/wxwidgets_3_2/package.nix
+@@ -56,6 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-vBxFhzM0ZYV8KIEahhLVdOIRTohj9itG8iyLDAn6/NU=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+@@ -138,6 +141,11 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit compat28 compat30 unicode;
+   };
+ 
++  # wx-config runs on the build platform
++  postFixup = ''
++    patchShebangs --build $out/lib/wx/config
++  '';
++
+   meta = {
+     homepage = "https://www.wxwidgets.org/";
+     description = "Cross-Platform C++ GUI Library";
