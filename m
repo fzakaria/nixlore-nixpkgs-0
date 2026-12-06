@@ -1,45 +1,23 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] miniupnpc: enable strictDeps and structuredAttrs
-Date: Sun, 06 Dec 2026 15:15:50 +0000
-Message-ID: <598344.patch.9a19b4d98bff@nixpkgs.nixlore.dev>
-In-Reply-To: <598344@nixpkgs.nixlore.dev>
-References: <598344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine64: build with LLVM from Nixpkgs instead of a binary distribution
+Date: Sun, 06 Dec 2026 15:15:51 +0000
+Message-ID: <598316.rc4817382820@nixpkgs.nixlore.dev>
+In-Reply-To: <598316.patch.0226a754a8c3@nixpkgs.nixlore.dev>
+References: <598316@nixpkgs.nixlore.dev> <598316.patch.0226a754a8c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598344/commits/9a19b4d98bff393ef2706fef4678907e6d34234e
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#discussion_r4817382820
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miniupnpc/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+> @@ -302,6 +302,9 @@ stdenv.mkDerivation (
+>      # Just here to avoid rebuilds for now.
+>      env.NIX_CFLAGS_COMPILE = "";
+>  
+> +    # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
+> +    NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = stdenv.hostPlatform.isAarch64;
 
-diff --git a/pkgs/by-name/mi/miniupnpc/package.nix b/pkgs/by-name/mi/miniupnpc/package.nix
-index 8c4644f109e1..3a76e65a1bde 100644
---- a/pkgs/by-name/mi/miniupnpc/package.nix
-+++ b/pkgs/by-name/mi/miniupnpc/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   fetchpatch,
-+  bashNonInteractive,
-   cmake,
-   versionCheckHook,
-   nixosTests,
-@@ -31,8 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ cmake ];
- 
-+  # Shebang of external-ip
-+  buildInputs = [ bashNonInteractive ];
-+
-   cmakeFlags = [
-     (lib.cmakeBool "UPNPC_BUILD_SHARED" (!stdenv.hostPlatform.isStatic))
-     (lib.cmakeBool "UPNPC_BUILD_STATIC" stdenv.hostPlatform.isStatic)
+Could this live in `env` for consistency?
