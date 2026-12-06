@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/qui: configure via environment variables
-Date: Thu, 17 Sep 2026 15:36:29 +0000
-Message-ID: <533995.c5717085137@nixpkgs.nixlore.dev>
-In-Reply-To: <533995@nixpkgs.nixlore.dev>
-References: <533995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix{d,f,t}: migrate to by-name
+Date: Sun, 06 Dec 2026 09:10:52 +0000
+Message-ID: <534012.c7454923244@nixpkgs.nixlore.dev>
+In-Reply-To: <534012@nixpkgs.nixlore.dev>
+References: <534012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533995#issuecomment-5717085137
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534012#issuecomment-7454923244
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3333
+@guylamar2006 are you still planning to work on this? If not, would you mind if I picked it up?
