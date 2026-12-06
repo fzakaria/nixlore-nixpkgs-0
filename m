@@ -1,17 +1,15 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] generateShellCompletions: init hook
-Date: Sun, 06 Dec 2026 10:58:47 +0000
-Message-ID: <576489.c7456253961@nixpkgs.nixlore.dev>
-In-Reply-To: <576489@nixpkgs.nixlore.dev>
-References: <576489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraspberrypi: fix build w/ glibc-2.44
+Date: Sun, 06 Dec 2026 15:04:02 +0000
+Message-ID: <576510.merged.1796569442@nixpkgs.nixlore.dev>
+In-Reply-To: <576510@nixpkgs.nixlore.dev>
+References: <576510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576489#issuecomment-7456253961
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576510
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/slashformotion/nixpkgs-review-gha/actions/runs/47640548373/job/146053767102 
-
-looks like its working for gokrazy
+Merged into master as f41a879ac623c4c1a29da96bc2df3acca04fd168.
