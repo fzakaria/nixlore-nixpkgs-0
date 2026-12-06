@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensaml-cpp: 3.3.1 -> 3.3.2
-Date: Sun, 06 Dec 2026 01:23:40 +0000
-Message-ID: <598161.patch.7238ac302720@nixpkgs.nixlore.dev>
-In-Reply-To: <598161@nixpkgs.nixlore.dev>
-References: <598161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] epic-games-launcher: 0.121.0 -> 0.129.0
+Date: Sun, 06 Dec 2026 01:25:57 +0000
+Message-ID: <598162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598161/commits/7238ac30272027a23a2da0d3dd174bc42eacf736
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598162
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opensaml-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- **epic-games-launcher: 0.121.0 -> 0.122.0** #593047
+- **epic-games-launcher: 0.122.0 -> 0.129.0** #597852
 
-diff --git a/pkgs/by-name/op/opensaml-cpp/package.nix b/pkgs/by-name/op/opensaml-cpp/package.nix
-index eb0d2d3e301a..ab9aeea3115f 100644
---- a/pkgs/by-name/op/opensaml-cpp/package.nix
-+++ b/pkgs/by-name/op/opensaml-cpp/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opensaml-cpp";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   outputs = [
-     "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Shibboleth";
-     repo = "cpp-opensaml";
-     tag = finalAttrs.version;
--    hash = "sha256-/9ba1/fBc1pVleGswb/UBs6bcnu1oEUb+tu+5NN9IJM=";
-+    hash = "sha256-dKMsTABnB6LBuJN9cI4ZtEcsD9PYFXDl5eieu1MixJ4=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598162
+base-commit: d3c20c042144f55e71c9e039319c2fe2768fc425
