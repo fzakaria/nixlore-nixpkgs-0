@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] xmrig-proxy: add kamadorueda to maintainers
-Date: Sun, 06 Dec 2026 17:28:29 +0000
-Message-ID: <598381.patch.9f65ac47afa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] xmrig-proxy: 6.24.0 -> 6.27.0
+Date: Sun, 06 Dec 2026 17:28:30 +0000
+Message-ID: <598381.patch.6160b457fc89@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/9f65ac47afa0ec5560dd5f6dc0bbc744a7fe2ec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/6160b457fc89ed393f698675d49dc6371752d7a8
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/xm/xmrig-proxy/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/xm/xmrig-proxy/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/xm/xmrig-proxy/package.nix b/pkgs/by-name/xm/xmrig-proxy/package.nix
-index fa34165c481e..133f9fde1bd0 100644
+index 133f9fde1bd0..1da3411cf165 100644
 --- a/pkgs/by-name/xm/xmrig-proxy/package.nix
 +++ b/pkgs/by-name/xm/xmrig-proxy/package.nix
-@@ -50,6 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -6,17 +6,18 @@
+   libuv,
+   libmicrohttpd,
+   openssl,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xmrig-proxy";
+-  version = "6.24.0";
++  version = "6.27.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xmrig";
+     repo = "xmrig-proxy";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-4Kqxf9i5OTplWg72ihTJ4QHvwWC8r73EACErYNZ7wjc=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-D+DViIrS23jr45D0TchIGlNOBFx1yKXmOeAFM3Iw7Uc=";
+   };
+ 
+   postPatch = ''
+@@ -45,7 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
++    changelog = "https://github.com/xmrig/xmrig-proxy/blob/v${finalAttrs.version}/CHANGELOG.md";
+     description = "Monero (XMR) Stratum protocol proxy";
      mainProgram = "xmrig-proxy";
      homepage = "https://github.com/xmrig/xmrig-proxy";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ kamadorueda ];
-   };
- })
