@@ -1,49 +1,51 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pr-tracker: add missing git runtime dependency
-Date: Sun, 06 Dec 2026 17:49:16 +0000
-Message-ID: <598393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pr-tracker: add missing git runtime dependency
+Date: Sun, 06 Dec 2026 17:49:17 +0000
+Message-ID: <598393.patch.077898fed647@nixpkgs.nixlore.dev>
+In-Reply-To: <598393@nixpkgs.nixlore.dev>
+References: <598393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598393/commits/077898fed647ee63acdd534ec2659bfd076f3a57
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598393
-base-commit: 258aeefe8b4d8a37d0d4e553939a8421dc1c97e7
+ pkgs/by-name/pr/pr-tracker/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/pr-tracker/package.nix b/pkgs/by-name/pr/pr-tracker/package.nix
+index 04c08dd04047..5f45c84f80c8 100644
+--- a/pkgs/by-name/pr/pr-tracker/package.nix
++++ b/pkgs/by-name/pr/pr-tracker/package.nix
+@@ -2,7 +2,9 @@
+   rustPlatform,
+   lib,
+   fetchzip,
++  gitMinimal,
+   openssl,
++  makeWrapper,
+   pkg-config,
+ }:
+ 
+@@ -17,9 +19,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-gD2J3yp2ICNU9bQSXp2ks5GV+vL76t278WwiWCsAT8k=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++  ];
+   buildInputs = [ openssl ];
+ 
++  postInstall = ''
++    wrapProgram $out/bin/pr-tracker \
++        --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
++  '';
++
+   meta = {
+     changelog = "https://git.qyliss.net/pr-tracker/plain/NEWS?h=${finalAttrs.version}";
+     description = "Nixpkgs pull request channel tracker";
