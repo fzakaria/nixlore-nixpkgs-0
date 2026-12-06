@@ -1,31 +1,39 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/53] cargo-ament-build: regenerate Cargo.lock in updateScript
-Date: Sun, 06 Dec 2026 03:37:16 +0000
-Message-ID: <598188.patch.c56d506a8190@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/53] cargo-llvm-cov: regenerate Cargo.lock in updateScript
+Date: Sun, 06 Dec 2026 03:37:17 +0000
+Message-ID: <598188.patch.862031e2a8cb@nixpkgs.nixlore.dev>
 In-Reply-To: <598188@nixpkgs.nixlore.dev>
 References: <598188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/c56d506a819055f93f7b83b5b597faf770027cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/862031e2a8cb148f0bdcc70c1a6aa92f65babd45
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-ament-build/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ca/cargo-llvm-cov/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ca/cargo-ament-build/package.nix b/pkgs/by-name/ca/cargo-ament-build/package.nix
-index d453f34dba96..54a292037b43 100644
---- a/pkgs/by-name/ca/cargo-ament-build/package.nix
-+++ b/pkgs/by-name/ca/cargo-ament-build/package.nix
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ca/cargo-llvm-cov/package.nix b/pkgs/by-name/ca/cargo-llvm-cov/package.nix
+index cbd93150ed36..8927dd765079 100644
+--- a/pkgs/by-name/ca/cargo-llvm-cov/package.nix
++++ b/pkgs/by-name/ca/cargo-llvm-cov/package.nix
+@@ -20,6 +20,7 @@
+   rustPlatform,
+   gitMinimal,
+   writableTmpDirAsHomeHook,
++  nix-update-script,
+ }:
  
-   nativeBuildInputs = [ pkg-config ];
+ let
+@@ -79,6 +80,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=ui_test"
+   ];
  
--  passthru.updateScript = nix-update-script { };
 +  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
- 
++
    meta = {
-     description = "Cargo plugin for use with colcon workspaces";
+     inherit homepage;
+     changelog = homepage + "/blob/v${version}/CHANGELOG.md";
