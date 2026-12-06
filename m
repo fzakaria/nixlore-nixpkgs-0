@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] macaulay2: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:46 +0000
-Message-ID: <598159.patch.559fe097e125@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] magicq: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:47 +0000
+Message-ID: <598159.patch.4e767caa193c@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/559fe097e1253f116929145d480359aff09ba3ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/4e767caa193cdc722d85cab2e2a305b58dcdd02d
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a9efbe35ef06388ccf3f58e17bba2cbb2c81a16)
+(cherry picked from commit a43a280dc4b7155757d7648db21ffa7c906ac1f7)
 ---
- pkgs/by-name/ma/macaulay2/package.nix | 4 ++--
+ pkgs/by-name/ma/magicq/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
-index 99e78c3ac8b7..552754300f28 100644
---- a/pkgs/by-name/ma/macaulay2/package.nix
-+++ b/pkgs/by-name/ma/macaulay2/package.nix
-@@ -31,7 +31,7 @@
-   jansson,
-   libffi,
-   libxml2,
+diff --git a/pkgs/by-name/ma/magicq/package.nix b/pkgs/by-name/ma/magicq/package.nix
+index 6c132b3de462..a31497df470b 100644
+--- a/pkgs/by-name/ma/magicq/package.nix
++++ b/pkgs/by-name/ma/magicq/package.nix
+@@ -16,7 +16,7 @@
+   qt6Packages,
+   libusb-compat-0_1,
+   libusb1,
 -  libz,
 +  zlib,
-   lrs,
-   mathic,
-   mathicgb,
-@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-     jansson
-     libffi
-     libxml2
+   portaudio,
+   libtommath,
+   kissfftFloat,
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6Packages.qzxing
+     libusb-compat-0_1
+     libusb1
 -    libz
 +    zlib
-     mathic
-     mathicgb
-     memtailor
+     portaudio
+     kissfftFloat
+     (pugixml.override {
