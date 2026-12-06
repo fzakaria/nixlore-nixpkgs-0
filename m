@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: remove SDL team from maintainers
-Date: Sun, 06 Dec 2026 17:49:47 +0000
-Message-ID: <598280.merged.1796579387@nixpkgs.nixlore.dev>
-In-Reply-To: <598280@nixpkgs.nixlore.dev>
-References: <598280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rustdesk: init module
+Date: Sun, 06 Dec 2026 18:14:42 +0000
+Message-ID: <598289.rc4818097982@nixpkgs.nixlore.dev>
+In-Reply-To: <598289.patch.235d9a2d008b@nixpkgs.nixlore.dev>
+References: <598289@nixpkgs.nixlore.dev> <598289.patch.235d9a2d008b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598280
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598289#discussion_r4818097982
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0276c447c93e00efab77e5abc4bc322dda070049.
+> diff --git a/nixos/modules/programs/rustdesk.nix b/nixos/modules/programs/rustdesk.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    hardware.uinput.enable = lib.mkIf cfg.uinput.enable true;
+> +
+> +    environment.sessionVariables = lib.mkIf cfg.gstreamer.enable {
+> +      GST_PLUGIN_SYSTEM_PATH_1_0 = lib.mkDefault gstreamerPluginPath;
+
+Will this mess up other plugins using gstreamer
