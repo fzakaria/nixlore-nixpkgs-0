@@ -1,35 +1,35 @@
 From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] shipwright: simplify fetchFromGithub
-Date: Sun, 06 Dec 2026 22:06:52 +0000
-Message-ID: <598488.patch.464ad70f7f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lighthouse-bk64: simplify fetchFromGithub
+Date: Sun, 06 Dec 2026 22:06:53 +0000
+Message-ID: <598488.patch.32ba5eb986d0@nixpkgs.nixlore.dev>
 In-Reply-To: <598488@nixpkgs.nixlore.dev>
 References: <598488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598488/commits/464ad70f7f968d7f7b1b58759db0775b387f4c0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598488/commits/32ba5eb986d0c8d4a06c8386d7f5dcbf5c742d0f
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shipwright/package.nix | 17 ++++++++---------
+ pkgs/by-name/li/lighthouse-bk64/package.nix | 17 ++++++++---------
  1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shipwright/package.nix b/pkgs/by-name/sh/shipwright/package.nix
-index 4d0a91744655..f3d8aca0b106 100644
---- a/pkgs/by-name/sh/shipwright/package.nix
-+++ b/pkgs/by-name/sh/shipwright/package.nix
-@@ -130,15 +130,14 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "harbourmasters";
-     repo = "shipwright";
+diff --git a/pkgs/by-name/li/lighthouse-bk64/package.nix b/pkgs/by-name/li/lighthouse-bk64/package.nix
+index 392aecbbe1fc..38ea6940f4e4 100644
+--- a/pkgs/by-name/li/lighthouse-bk64/package.nix
++++ b/pkgs/by-name/li/lighthouse-bk64/package.nix
+@@ -95,15 +95,14 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "HarbourMasters";
+     repo = "lighthouse";
      tag = finalAttrs.version;
--    hash = "sha256-EW7zU/oS8DZdbuKfsZLkDjiO9b+z70oSAsH4vvjJ0DU=";
-+    hash = "sha256-ORMsS32vJ3sfiwZHkIKPzuhO4ienKtFoEfCy1LjIAic=";
+-    hash = "sha256-lAeVGOxBSNo2EAXiysNscx08hv+LONsNXNS6X042Zb0=";
++    hash = "sha256-bSyXpP2IVIvqLvCAtLU4LnVGx3dX3R9NSMe5dqT1TyE=";
      fetchSubmodules = true;
 -    deepClone = true;
 -    postFetch = ''
-+    branchName = "develop-dewey";
++    branchName = "develop";
 +    postCheckout = ''
        cd $out
        git branch --show-current > GIT_BRANCH
@@ -40,11 +40,11 @@ index 4d0a91744655..f3d8aca0b106 100644
      '';
    };
  
-@@ -227,10 +226,10 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -197,10 +196,10 @@ stdenv.mkDerivation (finalAttrs: {
    '';
  
    postPatch = ''
--    substituteInPlace soh/src/boot/build.c.in \
+-    substituteInPlace src/port/build.c.in \
 -    --replace-fail "@CMAKE_PROJECT_GIT_BRANCH@" "$(cat GIT_BRANCH)" \
 -    --replace-fail "@CMAKE_PROJECT_GIT_COMMIT_HASH@" "$(cat GIT_COMMIT_HASH)" \
 -    --replace-fail "@CMAKE_PROJECT_GIT_COMMIT_TAG@" "$(cat GIT_COMMIT_TAG)"
@@ -53,5 +53,5 @@ index 4d0a91744655..f3d8aca0b106 100644
 +      --replace-fail "COMMAND git rev-parse HEAD" "COMMAND cat GIT_COMMIT_HASH" \
 +      --replace-fail "COMMAND git describe --tags --abbrev=0 --exact-match HEAD" "COMMAND cat GIT_COMMIT_TAG"
  
-     # Use system zlib
-     substituteInPlace torch/CMakeLists.txt \
+     # We need to use GetAppDirectoryPath on nix or else it crashes
+     substituteInPlace src/port/Game.cpp \
