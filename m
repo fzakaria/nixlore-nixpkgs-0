@@ -1,57 +1,47 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] cargo-limit: 0.0.10 -> 0.0.13
-Date: Sun, 06 Dec 2026 17:28:37 +0000
-Message-ID: <598381.patch.cbd23131c9ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] fulcio: 1.10.0 -> 1.10.2
+Date: Sun, 06 Dec 2026 17:28:38 +0000
+Message-ID: <598381.patch.1ad3ca0611a0@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/cbd23131c9ef48cf05422821d0a0ea2dae8cc7e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/1ad3ca0611a0de47af5b348556a1e6df60899718
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cargo-limit/cargo-limit/releases
-
-Upstream adds the cargo-lzigbuild and cargo-llzigbuild binaries.
-
-Run only the library and binary tests. The new tests/editor_data.rs
-integration tests run "cargo install jaq" and build stub projects with
-cargo. These operations need network access, thus they fail in the
-sandbox. The 14 library unit tests continue to run.
-
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ca/cargo-limit/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/fu/fulcio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-limit/package.nix b/pkgs/by-name/ca/cargo-limit/package.nix
-index df2293d90cd1..46a79557c186 100644
---- a/pkgs/by-name/ca/cargo-limit/package.nix
-+++ b/pkgs/by-name/ca/cargo-limit/package.nix
-@@ -7,16 +7,21 @@
+diff --git a/pkgs/by-name/fu/fulcio/package.nix b/pkgs/by-name/fu/fulcio/package.nix
+index 220e0bca1fef..c50066a9950c 100644
+--- a/pkgs/by-name/fu/fulcio/package.nix
++++ b/pkgs/by-name/fu/fulcio/package.nix
+@@ -15,13 +15,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-limit";
--  version = "0.0.10";
-+  version = "0.0.13";
+ buildGoModule (finalAttrs: {
+   pname = "fulcio";
+-  version = "1.10.0";
++  version = "1.10.2";
  
    src = fetchFromGitHub {
-     owner = "cargo-limit";
-     repo = "cargo-limit";
-     tag = finalAttrs.version;
--    sha256 = "sha256-joWDB9fhCsYVZFZdr+Gfm4JaRlm5kj+CHp34Sx5iQYk=";
-+    sha256 = "sha256-mtVH+jvB2S/TLv+hpWXlwux13VTI6aKrXwnSbgRPSas=";
+     owner = "sigstore";
+     repo = "fulcio";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CMcc22fejIKvb7Urlb0Z/YSxFy9SG0PAxn6X+jDPNMo=";
++    hash = "sha256-r+TwcpM0LxUrrPC9tLi3vKYbTx98si1kdHLe0qqz24w=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
    };
+-  vendorHash = "sha256-iBDVv8/krQOC1WRBXNB0U5tS4CrIdhr31bcdWoRYjno=";
++  vendorHash = "sha256-sOATArP05dUuuKGLZv21TRahTuzYBLJhD82huOw0Fso=";
  
--  cargoHash = "sha256-+qXw4svnftjVL7STl1mPfJiYQQkmitHsNm1JT+0HSEk=";
-+  cargoHash = "sha256-FQJ5DpA7vKtviwtYfmmvY50vMY21QsJk+9pi0iX9eWY=";
-+
-+  cargoTestFlags = [
-+    "--lib"
-+    "--bins"
-+  ];
+   nativeBuildInputs = [ installShellFiles ];
  
-   passthru = {
-     updateScript = nix-update-script { };
