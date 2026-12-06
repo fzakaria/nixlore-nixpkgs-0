@@ -1,75 +1,15 @@
-From: "Zhengyi Fu" <i@fuzy.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] josh: 26.05.08 -> 26.08.28
-Date: Sun, 06 Dec 2026 06:08:20 +0000
-Message-ID: <598217.patch.9ba26ba43aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <598217@nixpkgs.nixlore.dev>
-References: <598217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] staging-nixos-26.11 merge for 2026-12-06
+Date: Sun, 06 Dec 2026 06:09:58 +0000
+Message-ID: <598202.merged.1796537398@nixpkgs.nixlore.dev>
+In-Reply-To: <598202@nixpkgs.nixlore.dev>
+References: <598202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598217/commits/9ba26ba43aa7772bee0340d21a5a9b181b364c65
-X-GitHub-Login: fuzy112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598202
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/josh/package.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/jo/josh/package.nix b/pkgs/by-name/jo/josh/package.nix
-index cb0acd896dba..26d14edc877a 100644
---- a/pkgs/by-name/jo/josh/package.nix
-+++ b/pkgs/by-name/jo/josh/package.nix
-@@ -7,10 +7,12 @@
-   pkg-config,
-   makeWrapper,
-   git,
-+  aws-lc,
-+  cacert,
- }:
- 
- let
--  version = "26.05.08";
-+  version = "26.08.28";
- in
- 
- rustPlatform.buildRustPackage {
-@@ -21,10 +23,10 @@ rustPlatform.buildRustPackage {
-     owner = "josh-project";
-     repo = "josh";
-     rev = "r${version}";
--    hash = "sha256-rG5ZkEH8ZL8t0sDnBnNPtVtaR1I8BoulXlFh0HCpMsw=";
-+    hash = "sha256-9n4SO275NK3ioQVOW+mhTLr9UXnjsmqxjYV2trmlOp4=";
-   };
- 
--  cargoHash = "sha256-/hMn80jHDF9gh+K8IOV5zXllzJkCdcmvI/NmbKFd/uM=";
-+  cargoHash = "sha256-rUL7GJmHTmOGAybSSoWFPeulDds/9GgYoEDg3nJ5O48=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -34,14 +36,22 @@ rustPlatform.buildRustPackage {
-   buildInputs = [
-     libgit2
-     openssl
-+    aws-lc
-+  ];
-+
-+  nativeCheckInputs = [
-+    cacert
-+    git
-   ];
- 
-   cargoBuildFlags = [ "--workspace" ];
--  # josh-proxy's inline tests need to interact with a specific test environment
-+  # hyperlink_is_plain_text_when_not_a_tty assumes stderr is not a tty, which
-+  # does not hold during a nix build (the builder's stderr is a tty).
-   cargoTestFlags = [
-     "--workspace"
--    "--exclude"
--    "josh-proxy"
-+    "--"
-+    "--skip"
-+    "hyperlink_is_plain_text_when_not_a_tty"
-   ];
- 
-   # used to teach josh itself about its version number
+Merged into release-26.11 as 0b6b365129e127848c1c8549db70726ac7d9a980.
