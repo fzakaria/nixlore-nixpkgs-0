@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npq: 3.27.5 -> 3.27.7
-Date: Sun, 06 Dec 2026 08:31:54 +0000
-Message-ID: <598209.c7454444816@nixpkgs.nixlore.dev>
-In-Reply-To: <598209@nixpkgs.nixlore.dev>
-References: <598209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.7.2 -> 2.7.3
+Date: Sun, 06 Dec 2026 08:31:56 +0000
+Message-ID: <598232.c7454445232@nixpkgs.nixlore.dev>
+In-Reply-To: <598232@nixpkgs.nixlore.dev>
+References: <598232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598209#issuecomment-7454444816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598232#issuecomment-7454445232
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kynson wants to merge this PR.
+@chojs23 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Kynson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Kynson is a maintainer of all touched packages on the master branch.
+- :white_check_mark: chojs23 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chojs23 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
