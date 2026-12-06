@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] dictu: 0.25.0 -> 0.31.0
-Date: Sun, 06 Dec 2026 17:28:28 +0000
-Message-ID: <598381.patch.6e6493362cf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] xmrig-proxy: add kamadorueda to maintainers
+Date: Sun, 06 Dec 2026 17:28:29 +0000
+Message-ID: <598381.patch.9f65ac47afa0@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/6e6493362cf86216589592defd1a0438aafbc464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/9f65ac47afa0ec5560dd5f6dc0bbc744a7fe2ec3
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,106 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/di/dictu/package.nix | 36 +++++++++++++++++++++++++------
- 1 file changed, 30 insertions(+), 6 deletions(-)
+ pkgs/by-name/xm/xmrig-proxy/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/di/dictu/package.nix b/pkgs/by-name/di/dictu/package.nix
-index a086b29b3362..1b4bb6857ced 100644
---- a/pkgs/by-name/di/dictu/package.nix
-+++ b/pkgs/by-name/di/dictu/package.nix
-@@ -3,6 +3,8 @@
-   lib,
-   fetchFromGitHub,
-   cmake,
-+  glibcLocales,
-+  libuuid,
-   sqlite,
-   httpSupport ? true,
-   curl,
-@@ -10,24 +12,26 @@
-   linenoiseSupport ? cliSupport,
-   linenoise,
-   enableLTO ? stdenv.cc.isGNU,
-+  versionCheckHook,
- }:
- 
- assert enableLTO -> stdenv.cc.isGNU;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dictu";
--  version = "0.25.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "dictu-lang";
-     repo = "dictu";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Tahi2K8Q/KPc9MN7yWhkqp/MzXfzJzrGSsvnTCyI03U=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gJwVly7O7Ni9NT65aBbHxT6ObTBcHCrTG3AtLeY6dyQ=";
+diff --git a/pkgs/by-name/xm/xmrig-proxy/package.nix b/pkgs/by-name/xm/xmrig-proxy/package.nix
+index fa34165c481e..133f9fde1bd0 100644
+--- a/pkgs/by-name/xm/xmrig-proxy/package.nix
++++ b/pkgs/by-name/xm/xmrig-proxy/package.nix
+@@ -50,6 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "xmrig-proxy";
+     homepage = "https://github.com/xmrig/xmrig-proxy";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ kamadorueda ];
    };
- 
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
-+    libuuid
-     sqlite
-   ]
-   ++ lib.optional httpSupport curl
-@@ -43,7 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   # bcrypt magic value triggers gcc 15 -Wunterminated-string-initialization.
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=unterminated-string-initialization";
-+  # curl_easy_setopt calls with an int literal trigger -Wattribute-warning.
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-error=unterminated-string-initialization"
-+    "-Wno-error=attribute-warning"
-+  ];
- 
-   cmakeFlags = [
-     "-DBUILD_CLI=${if cliSupport then "ON" else "OFF"}"
-@@ -62,9 +70,20 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = cliSupport;
- 
-+  # the string tests call setlocale with en_US.UTF-8
-+  nativeCheckInputs = lib.optional stdenv.hostPlatform.isLinux glibcLocales;
-+
-   preCheck = ''
-+    # the tests that spawn processes fail in the build sandbox, the ffi test
-+    # needs an example library that is not built
-     sed -i tests/runTests.du \
--        -e '/http/d'
-+        -e '/http/d' \
-+        -e '/process/d' \
-+        -e '/ffi/d'
-+    sed -i tests/path/import.du \
-+        -e '/isSymbolicLink/d'
-+    sed -i tests/system/import.du \
-+        -e '/process/d'
-     sed -i tests/path/realpath.du \
-         -e 's/usr/build/g'
-     sed -i tests/path/isDir.du \
-@@ -74,7 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   checkPhase = ''
-     runHook preCheck
--    ./dictu tests/runTests.du
-+    # `ci` skips the tests that need a terminal
-+    ./dictu tests/runTests.du ci
-   '';
- 
-   installPhase = ''
-@@ -87,7 +107,11 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm755 dictu $out/bin/dictu
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = cliSupport;
-+
-   meta = {
-+    changelog = "https://github.com/dictu-lang/Dictu/releases/tag/v${finalAttrs.version}";
-     description = "High-level dynamically typed, multi-paradigm, interpreted programming language";
-     mainProgram = "dictu";
-     homepage = "https://dictu-lang.com";
+ })
