@@ -1,21 +1,30 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wine64: build with LLVM from Nixpkgs instead of a binary distribution
-Date: Sun, 06 Dec 2026 18:41:47 +0000
-Message-ID: <598316.c7462711758@nixpkgs.nixlore.dev>
-In-Reply-To: <598316@nixpkgs.nixlore.dev>
-References: <598316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spruce: 1.35.28 -> 1.35.29
+Date: Sun, 06 Dec 2026 18:43:32 +0000
+Message-ID: <598277.c7462738073@nixpkgs.nixlore.dev>
+In-Reply-To: <598277@nixpkgs.nixlore.dev>
+References: <598277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#issuecomment-7462711758
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598277#issuecomment-7462738073
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that none of this is blocking, and am mostly just letting my thoughts be released to the wild. I think this PR is an improvement over what is done currently. 
+## :x: `nixpkgs-review` result
 
-I have been slowly working on reducing the usage of other instances of Nixpkgs within the package set: pkgsStatic & pkgsCross. Reasons being: Nixpkgs is single-target so using them can often have strange side-effects, slow down of eval due to needing to instance a new Nixpkgs, and in some cases it is just wrong. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
 
-The main weird package is this one, Wine. Wine is Linux package, but requires a Windows toolchain. In my view having a top-level mingw package isn't great, and would prefer to see it under `pkgsCross.mingw-msvcrt-x86_64.llvm` so that people are not encouraged to use it. 
+Command: `nixpkgs-review pr 598277`
+Commit: [`656687aa0141d72c215d6d7f42b0288a2aac3762`](https://github.com/NixOS/nixpkgs/commit/656687aa0141d72c215d6d7f42b0288a2aac3762) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/656687aa0141d72c215d6d7f42b0288a2aac3762..pull/598277/head))
+Merge: [`7e02b4599edcec7ec92c693c1c8ce090f538c055`](https://github.com/NixOS/nixpkgs/commit/7e02b4599edcec7ec92c693c1c8ce090f538c055)
 
-The ideal scenario (in my mind) would be we build the Windows packages needed for wine with `release-cross`, the native components with the base package set, then have a package that isn't built with Hydra that combines them. That makes sure that all the package sets are separated. This is what is done with the wasm tree-sitter packages for nvim & with Navidrome plugins.
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47682808063/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- spruce
