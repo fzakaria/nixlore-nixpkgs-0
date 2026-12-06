@@ -1,46 +1,40 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] noriskclient-launcher-unwrapped: cleanup
+Subject: [PATCH 1/1] cleanuparr: 2.11.2 -> 2.11.3
 Date: Sun, 06 Dec 2026 17:28:15 +0000
-Message-ID: <598381.patch.d245b50fae65@nixpkgs.nixlore.dev>
-In-Reply-To: <598381@nixpkgs.nixlore.dev>
-References: <598381@nixpkgs.nixlore.dev>
+Message-ID: <598382.patch.4cea2791cf0d@nixpkgs.nixlore.dev>
+In-Reply-To: <598382@nixpkgs.nixlore.dev>
+References: <598382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/d245b50fae658c5fb53b0f9c22929e3068383eb9
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598382/commits/4cea2791cf0d4b174aefbe84ef0423b7f821c046
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../no/noriskclient-launcher-unwrapped/package.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/cl/cleanuparr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-index 571a6837f3b0..776d6dbbbe06 100644
---- a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-@@ -73,17 +73,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/cl/cleanuparr/package.nix b/pkgs/by-name/cl/cleanuparr/package.nix
+index 6f475620a53a..1b911e93f415 100644
+--- a/pkgs/by-name/cl/cleanuparr/package.nix
++++ b/pkgs/by-name/cl/cleanuparr/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ buildDotnetModule (finalAttrs: {
+   pname = "cleanuparr";
+-  version = "2.11.2";
++  version = "2.11.3";
  
-   postInstall = ''
-     desktop-file-edit \
--    --set-name "NoRiskClient Launcher" \
--    --set-comment "Launcher for NoRiskClient" \
--    --set-key="Categories" --set-value="Game" \
--    --set-key="Keywords" --set-value="nrc;minecraft;mc;" \
--    $out/share/applications/NoRisk\ Launcher.desktop
-+      --set-name "NoRiskClient Launcher" \
-+      --set-comment "Launcher for NoRiskClient" \
-+      --set-key="Categories" --set-value="Game" \
-+      --set-key="Keywords" --set-value="nrc;minecraft;mc;" \
-+        $out/share/applications/NoRisk\ Launcher.desktop
-   '';
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -22,7 +22,7 @@ buildDotnetModule (finalAttrs: {
+     owner = "Cleanuparr";
+     repo = "Cleanuparr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KMa8ePF682GnXRLuTL9SXYjLJDz14v5Geglk1vFL6vw=";
++    hash = "sha256-q6kD1ycuVsM+90I6kWRpVpEGStEYGWE6Snhc2gUdIwM=";
+   };
  
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    changelog = "https://github.com/NoRiskClient/noriskclient-launcher/blob/v3/changelogs/${finalAttrs.version}.txt";
-+    changelog = "https://github.com/NoRiskClient/noriskclient-launcher/blob/v3/changelogs/${finalAttrs.version}.md";
-     description = "Minecraft Launcher for NoRisk Client";
-     homepage = "https://norisk.gg";
-     license = lib.licenses.gpl3Only;
+   dotnet-sdk = dotnetCorePackages.sdk_10_0;
