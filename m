@@ -1,10 +1,10 @@
 From: "Ekhlas100" <Ekhlas100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Package Request
-Date: Sun, 06 Dec 2026 19:25:31 +0000
-Message-ID: <598423@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 19:25:44 +0000
+Message-ID: <598424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598424
 X-GitHub-Login: Ekhlas100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,4 +15,4 @@ Content-Transfer-Encoding: 8bit
 - [ ] I didn't read any of that.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/598423
+GitHub: https://github.com/NixOS/nixpkgs/issues/598424
