@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/13]_[Backport_release-26.11]_openafs:_1.8.16.1_?= =?utf-8?q?=E2=86=92_1.8.17,_packaging_cleanup?=
-Date: Sun, 06 Dec 2026 22:05:20 +0000
-Message-ID: <598487@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] openafs: Reattach comments to corresponding flags
+Date: Sun, 06 Dec 2026 22:05:21 +0000
+Message-ID: <598486.patch.c586a027c3c1@nixpkgs.nixlore.dev>
+In-Reply-To: <598486@nixpkgs.nixlore.dev>
+References: <598486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598486/commits/c586a027c3c10e6e741ee2b3761ca70f2557a521
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597211.
+These comments were accidentally detached by the treewide reformatting
+commit 1a3b084c63132d11eece4ea7d109723429ff2a71.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit 8adedae5d46c0e6e90b10e82d8d025d56a6f9039)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598487
-base-commit: 55d739293636f11878114f73a5d20527292b0862
+ pkgs/by-name/op/openafs/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/op/openafs/package.nix b/pkgs/by-name/op/openafs/package.nix
+index ffab1e28cbf1..ce828f782f1e 100644
+--- a/pkgs/by-name/op/openafs/package.nix
++++ b/pkgs/by-name/op/openafs/package.nix
+@@ -16,13 +16,13 @@
+   docbook_xml_dtd_43,
+   libtool_2,
+   nixosTests,
+-  withDevdoc ? false,
++  withDevdoc ? false, # Extra developer documentation
+   doxygen,
+-  dblatex, # Extra developer documentation
+-  withNcurses ? false,
+-  ncurses, # Extra ncurses utilities. Needed for debugging and monitoring.
+-  withTsm ? false,
+-  tsm-client, # Tivoli Storage Manager Backup Client from IBM
++  dblatex,
++  withNcurses ? false, # Extra ncurses utilities. Needed for debugging and monitoring.
++  ncurses,
++  withTsm ? false, # Tivoli Storage Manager Backup Client from IBM
++  tsm-client,
+ }:
+ 
+ let
