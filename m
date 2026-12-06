@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joshuto: 0.9.9 -> 0.9.9-unstable-2026-10-26
-Date: Sun, 06 Dec 2026 00:14:23 +0000
-Message-ID: <595466.r6207076176@nixpkgs.nixlore.dev>
-In-Reply-To: <595466@nixpkgs.nixlore.dev>
-References: <595466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig-zlint: 0.9.1 -> 0.10.0
+Date: Sun, 06 Dec 2026 00:14:53 +0000
+Message-ID: <595367.c7448208271@nixpkgs.nixlore.dev>
+In-Reply-To: <595367@nixpkgs.nixlore.dev>
+References: <595367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595466#pullrequestreview-6207076176
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595367#issuecomment-7448208271
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kamiyaa/joshuto/compare/v0.9.9...7de543e4dfb84dbdeccd7b66bd563022f87d3f39
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595367`
+Commit: `2f1281c7caeae87d01b7700c27b19a6e179d2932`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zig-zlint
