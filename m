@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 11.1.1 -> 12.0.0
-Date: Sun, 06 Dec 2026 00:48:27 +0000
-Message-ID: <596117.c7448663622@nixpkgs.nixlore.dev>
-In-Reply-To: <596117@nixpkgs.nixlore.dev>
-References: <596117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] freeswitch: fix build with glibc 2.44
+Date: Sun, 06 Dec 2026 07:27:29 +0000
+Message-ID: <596100.merged.1796542049@nixpkgs.nixlore.dev>
+In-Reply-To: <596100@nixpkgs.nixlore.dev>
+References: <596100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596117#issuecomment-7448663622
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596100
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #598147
+Merged into release-26.11 as 75120103485fc25f400e119a43c87f4dfbed47a5.
