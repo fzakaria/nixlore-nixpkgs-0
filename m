@@ -1,51 +1,49 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocamlPackages.charon: 2026.08.15 -> 2026.12.06 ; ocamlPackages.aeneas: 2026.08.15 -> 2026.12.06; ocamlPackages.ppx_deriving_hash: 0.1.4 -> 0.1.5
-Date: Sun, 06 Dec 2026 20:01:51 +0000
-Message-ID: <598431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.ppx_deriving_hash: 0.1.4 -> 0.1.5
+Date: Sun, 06 Dec 2026 20:01:52 +0000
+Message-ID: <598431.patch.6bc7f2c6e58f@nixpkgs.nixlore.dev>
+In-Reply-To: <598431@nixpkgs.nixlore.dev>
+References: <598431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598431/commits/6bc7f2c6e58fc651f41901a8eb87a6ecb31af811
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The skip test patch in ppx_deriving_hash was done by ai
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+assisted by codex
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598431
-base-commit: 17f9d3cb1ecf44547616b89f674e1bb566f61fe5
+ .../ocaml-modules/ppx_deriving_hash/default.nix      | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_hash/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_hash/default.nix
+index a3ebb1afa970..59e9993ac919 100644
+--- a/pkgs/development/ocaml-modules/ppx_deriving_hash/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_deriving_hash/default.nix
+@@ -12,8 +12,8 @@ let
+   param =
+     if lib.versionAtLeast ppxlib.version "0.36" then
+       {
+-        version = "0.1.4";
+-        hash = "sha256-5EYz9DwAdFW+KmE+9B+iTpsBvHJ9sMt3Dhamgz6oLUU=";
++        version = "0.1.5";
++        hash = "sha256-zpHpRd54yzMvVb5C5buMXnW8LhP3L4LE2rTkWwmaaU8=";
+       }
+     else
+       {
+@@ -31,6 +31,14 @@ buildDunePackage (finalAttrs: {
+     inherit (param) hash;
+   };
+ 
++  # OCaml 5.5 allocates in these two polymorphic recursive list tests.
++  postPatch = lib.optionalString (lib.versionAtLeast finalAttrs.version "0.1.4") ''
++    sed -i '/"list2" >::/i #if OCAML_VERSION < (5, 5, 0) || OCAML_VERSION >= (5, 6, 0)' test/alloc.ml
++    sed -i '/"list2" >::/a #endif' test/alloc.ml
++    sed -i '/"list" >::/i #if OCAML_VERSION < (5, 5, 0) || OCAML_VERSION >= (5, 6, 0)' test/giltho/alloc.ml
++    sed -i '/"list" >::/a #endif' test/giltho/alloc.ml
++  '';
++
+   propagatedBuildInputs = [
+     ppxlib
+     ppx_deriving
