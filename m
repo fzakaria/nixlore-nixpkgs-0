@@ -1,97 +1,24 @@
-From: "Serendipia2" <Serendipia2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: orca-slicer: gpu artifacts when opening interface (nvidia nouveau)
-Date: Sun, 06 Dec 2026 15:29:38 +0000
-Message-ID: <598347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] yggdrasil-jumper: 0.4.2 -> 0.4.3
+Date: Sun, 06 Dec 2026 15:29:42 +0000
+Message-ID: <598348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598347
-X-GitHub-Login: Serendipia2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598348
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-26.11`, triggered by a label in #598226.
 
-- Stable (26.11)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### Describe the bug
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Version 2.4.2 of Orcaslicer produce artifacts when opening the interface on my laptop. It uses a dual graphical card GeForce GTX 765M and Intel® HD Graphics 4600 with open source drivers (Nouveau). Could happen with other GPUs, I have not tried further.
-
-https://github.com/user-attachments/assets/6a3a630b-ee58-454c-b9ed-bf59618f2338
-
-It did not have an issue with 2.3.2 on 26.05
-
-### Steps to reproduce
-
-Install orca-slicer, Open Orca slicer, enjoy artifacts:
-
-```
-
-...
-  environment.systemPackages = with pkgs; [
-    orca-slicer
-   ];
-```
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-I expect to see orca slicer fine with no artifacts.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.7, NixOS, 26.11 (Zokor), 26.11.937.dd3cfcafd316`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - channels(root): `"nixos-26.11"`
- - nixpkgs: `/nix/store/13yr0nvhaqg4ary9wc90xd2vkdn7ms7y-nixos-26.11/nixos`
-
-
-### Notify maintainers
-
-
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/598347
+GitHub: https://github.com/NixOS/nixpkgs/pull/598348
+base-commit: 2a9bc34aec36fb50d338cfa1d518a301c8d77549
