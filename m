@@ -1,55 +1,82 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] live555: 2026.01.12 -> 2026.12.04
-Date: Sun, 06 Dec 2026 16:59:51 +0000
-Message-ID: <598370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] live555: 2026.01.12 -> 2026.12.04 (#594100)
+Date: Sun, 06 Dec 2026 16:59:52 +0000
+Message-ID: <598370.patch.6122ea8218e9@nixpkgs.nixlore.dev>
+In-Reply-To: <598370@nixpkgs.nixlore.dev>
+References: <598370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598370/commits/6122ea8218e9f92762e085aecbbc2334e7bb69f9
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps live555 to its latest version. Mitigates a vulnerability reported in #594100.
-
-I have also included a fix to the auto-update script, which I would have expected to open pull requests over the past year but did not do so.
-
-Made with the help of an LLM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598370
-base-commit: 3292cb2ad17bfbd00472ce61326c1d78315ae24a
+ pkgs/by-name/li/live555/package.nix | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/li/live555/package.nix b/pkgs/by-name/li/live555/package.nix
+index 8103a56da1d2..f57e237f974f 100644
+--- a/pkgs/by-name/li/live555/package.nix
++++ b/pkgs/by-name/li/live555/package.nix
+@@ -1,7 +1,6 @@
+ {
+   buildPackages,
+   cctools,
+-  fetchpatch,
+   fetchurl,
+   lib,
+   live555,
+@@ -19,7 +18,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "live555";
+-  version = "2026.01.12";
++  version = "2026.12.04";
+ 
+   src = fetchurl {
+     urls = [
+@@ -28,17 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "https://download.videolan.org/contrib/live555/live.${finalAttrs.version}.tar.gz"
+       "mirror://sourceforge/slackbuildsdirectlinks/live.${finalAttrs.version}.tar.gz"
+     ];
+-    hash = "sha256-LFTC4JAGWEnQq4zHsGlC9OZt3hfyoMgK4guQfVYsk34=";
++    hash = "sha256-3jgtEnAHajtcvyeVTZkGCbVJheiH9Bd/cXIGSvqkaIg=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "0000-cflags-when-darwin.patch";
+-      url = "https://github.com/rgaufman/live555/commit/16701af5486bb3a2d25a28edaab07789c8a9ce57.patch?full_index=1";
+-      hash = "sha256-IDSdByBu/EBLsUTBe538rWsDwH61RJfAEhvT68Nb9rU=";
+-    })
+-  ];
+-
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     cctools
+   ];
+@@ -55,10 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "LIBRARY_LINK=${if isStatic then "$(AR) cr " else "$(CC) -o "}"
+   ];
+ 
+-  # Since NIX_CFLAGS_COMPILE affects both C and C++ toolchains, we set CXXFLAGS
+-  # directly
+-  env.CXXFLAGS = "-std=c++20";
+-
+   strictDeps = true;
+ 
+   enableParallelBuilding = true;
+@@ -70,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace config.macosx-catalina \
+       --replace '/usr/lib/libssl.46.dylib' "${lib.getLib openssl}/lib/libssl.dylib" \
+       --replace '/usr/lib/libcrypto.44.dylib' "${lib.getLib openssl}/lib/libcrypto.dylib"
++    # Honour CPPFLAGS/CFLAGS/CXXFLAGS on Darwin, like the Linux configs do
++    sed -i -E \
++      -e 's/^(C_FLAGS\s*=.*)$/\1 $(CPPFLAGS) $(CFLAGS)/' \
++      -e 's/^(CPLUSPLUS_FLAGS\s*=.*)$/\1 $(CPPFLAGS) $(CXXFLAGS)/' \
++      config.macosx-*
+     sed -i -e 's|/bin/rm|rm|g' genMakefiles
+     sed -i \
+       -e 's/$(INCLUDES) -I. -O2 -DSOCKLEN_T/$(INCLUDES) -I. -O2 -I. -fPIC -DRTSPCLIENT_SYNCHRONOUS_INTERFACE=1 -DSOCKLEN_T/g' \
