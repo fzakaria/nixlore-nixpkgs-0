@@ -1,32 +1,83 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] plasticscm-client-gui: libz -> zlib
-Date: Sun, 06 Dec 2026 01:24:03 +0000
-Message-ID: <598159.patch.950b8c29c41a@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] libz: drop
+Date: Sun, 06 Dec 2026 01:24:04 +0000
+Message-ID: <598159.patch.bdc383115f18@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/950b8c29c41a8bd22b513410c180bbe5e6cdef15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/bdc383115f188cb22cc7e84f1543b2ef597402ba
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f0b30929ea856474d6ae1afea03d05483623ef3)
+(cherry picked from commit 7529d716f876eb569975f8af983d18873d8af5ee)
 ---
- pkgs/by-name/pl/plasticscm-client-gui/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libz/package.nix | 44 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libz/package.nix
 
-diff --git a/pkgs/by-name/pl/plasticscm-client-gui/package.nix b/pkgs/by-name/pl/plasticscm-client-gui/package.nix
-index b0b185b04df8..2952ff21bee2 100644
---- a/pkgs/by-name/pl/plasticscm-client-gui/package.nix
-+++ b/pkgs/by-name/pl/plasticscm-client-gui/package.nix
-@@ -46,7 +46,7 @@ buildFHSEnv {
-       e2fsprogs.out
-       keyutils.lib
-       numactl.out
--      libz
-+      zlib
- 
-       # Undocumented dependencies discovered from testing
-       gtk3
+diff --git a/pkgs/by-name/li/libz/package.nix b/pkgs/by-name/li/libz/package.nix
+deleted file mode 100644
+index 44c647fd91cd..000000000000
+--- a/pkgs/by-name/li/libz/package.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitLab,
+-  gitUpdater,
+-  fixDarwinDylibNames,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libz";
+-  version = "1.2.8.2025.03.07";
+-
+-  strictDeps = true;
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitLab {
+-    owner = "sortix";
+-    repo = "libz";
+-    tag = "libz-${finalAttrs.version}";
+-    hash = "sha256-tr9r0X+iHz3LZFgIxi3JMQUnSlyTRtAIhtjwI+DIhpc=";
+-  };
+-
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    fixDarwinDylibNames
+-  ];
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-  outputDoc = "dev"; # single tiny man3 page
+-
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "libz-";
+-  };
+-
+-  meta = {
+-    homepage = "https://sortix.org/libz/";
+-    description = "Clean fork of zlib";
+-    license = lib.licenses.zlib;
+-    maintainers = [ ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9e5061cf3771..abe62b33226f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1608,6 +1608,7 @@ mapAliases {
+   libXxf86dga = libxxf86dga; # Added 2026-02-06
+   libXxf86misc = libxxf86misc; # Added 2026-02-06
+   libXxf86vm = libxxf86vm; # Added 2026-02-06
++  libz = warnAlias "'libz' has been replaced by 'zlib', as it was an unmaintained fork. You likely want 'zlib' instead." zlib; # Added 2026-12-03
+   light = throw "'light' has been removed because it was unmaintained. 'brightnessctl' and 'acpilight' provide similar functionality."; # Added 2026-02-24
+   lightdm-enso-os-greeter = throw "'lightdm-enso-os-greeter' has been removed due to being archived upstream"; # Added 2026-07-19
+   lightdm_gtk_greeter = throw "'lightdm_gtk_greeter' has been renamed to/replaced by 'lightdm-gtk-greeter'"; # Converted to throw 2025-10-27
