@@ -1,15 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitoxide before 0.42.0 Denial of Service via Crafted Commit-Graph File
-Date: Sat, 05 Dec 2026 18:03:45 +0000
-Message-ID: <585520.closed.1796493825@nixpkgs.nixlore.dev>
-In-Reply-To: <585520@nixpkgs.nixlore.dev>
-References: <585520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wechat-uos: 4.1.1.7 -> 4.1.13.23
+Date: Sun, 06 Dec 2026 22:58:58 +0000
+Message-ID: <585494.rc4819317953@nixpkgs.nixlore.dev>
+In-Reply-To: <585494.patch.368b9b42210c@nixpkgs.nixlore.dev>
+References: <585494@nixpkgs.nixlore.dev> <585494.patch.368b9b42210c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585520
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494#discussion_r4819317953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/we/wechat-uos/package.nix b/pkgs/by-name/we/wechat-uos/package.nix
+> @@ -182,6 +192,19 @@ let
+>          runHook postInstall
+>        '';
+>  
+> +      postInstall = ''
+> +        appEx="$out/opt/apps/com.tencent.wechat/files/RadiumWMPF/runtime/WeChatAppEx"
+> +        if [ -e "$appEx" ]; then
+
+Please use native nix conditions when that file should exist, probably linux only?
