@@ -1,68 +1,55 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-channelstatus: init at 1.1.1
-Date: Sun, 06 Dec 2026 20:17:36 +0000
-Message-ID: <598443.patch.f3b31bc7282e@nixpkgs.nixlore.dev>
-In-Reply-To: <598443@nixpkgs.nixlore.dev>
-References: <598443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: refresh TLS Groups and prefer server order
+Date: Sun, 06 Dec 2026 20:18:22 +0000
+Message-ID: <598444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598443/commits/f3b31bc7282e37a397614a22008c5d272f22331b
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598444
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ni/nixos-channelstatus/package.nix        | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixos-channelstatus/package.nix
+This introduces the remaining key exchanges from RFC 10024 and offers them as fallbacks in the highest tier we offer. Next we prioritize Ec384 before we offer the remaining compat for EC256.
 
-diff --git a/pkgs/by-name/ni/nixos-channelstatus/package.nix b/pkgs/by-name/ni/nixos-channelstatus/package.nix
-new file mode 100644
-index 000000000000..2eee1b5eef10
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-channelstatus/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nixos-channelstatus";
-+  version = "1.1.1";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "DocBrown101";
-+    repo = "org.kde.plasma.nixos.channelstatus";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sTZW9M76+NXcChIDFRygvmWz9El+A6+sIYpqRYOCB50=";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    widgetDir="$out/share/plasma/plasmoids/org.kde.plasma.nixos.channelstatus"
-+    mkdir -p "$widgetDir"
-+    cp -r . "$widgetDir/"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Plasma/Applet for KDE to show the status of NixOS channels";
-+    homepage = "https://github.com/DocBrown101/org.kde.plasma.nixos.channelstatus";
-+    changelog = "https://github.com/DocBrown101/org.kde.plasma.nixos.channelstatus/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+Reenables server preference, which is a mis-nomer, as it affects ciphers, signatures and curves/groups all the same.
+
+The rationale for the order of the hybrids is that X25519MLKEM768 is recommended per RFC10024 while the SecP256r1/SecP384r1 are not. This may may need to be revisited down the line.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598444
+base-commit: f385997a054cc2c538f8f3f54fabfbf9c0c13843
