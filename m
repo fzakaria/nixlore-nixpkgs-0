@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: add missing opentelemetry-instrumentation-system-metrics
-Date: Sat, 05 Dec 2026 22:51:36 +0000
-Message-ID: <596419.merged.1796511096@nixpkgs.nixlore.dev>
-In-Reply-To: <596419@nixpkgs.nixlore.dev>
-References: <596419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: various build fixes
+Date: Sun, 06 Dec 2026 01:39:40 +0000
+Message-ID: <596420.r6207492426@nixpkgs.nixlore.dev>
+In-Reply-To: <596420@nixpkgs.nixlore.dev>
+References: <596420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596419
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596420#pullrequestreview-6207492426
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3713c829da316b84dd60b78741e3957cc121b7a1.
+Approved.
+
+Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
