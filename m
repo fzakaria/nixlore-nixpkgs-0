@@ -1,39 +1,51 @@
-From: "Mynacol" <git@mynacol.xyz>
+From: "BIOS9" <15035908+BIOS9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] zotero: 10.0.9 -> 10.0.10
-Date: Sun, 06 Dec 2026 17:29:11 +0000
-Message-ID: <598381.patch.8c1510412d30@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] slinktool: 4.5.0 -> 5.1.0
+Date: Sun, 06 Dec 2026 17:29:12 +0000
+Message-ID: <598381.patch.01077a03f53e@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/8c1510412d30f7002b15f9c4592179412a727124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/01077a03f53ea61a3107853d00a7e10b656acec7
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zotero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The slinktool v5 update introduced support for TLS using mbedtls. Attempting to build mbedtls with the `-std=gnu89` compile flag in the `v4.5.0` nix build failed.
 
-diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index bdcc8a2ceece..855d64fe0f77 100644
---- a/pkgs/by-name/zo/zotero/package.nix
-+++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -48,14 +48,14 @@ let
-   };
+The nixpkgs update bot has also been failing to update the package due to the failing build. [e.g.](https://nixpkgs-update-logs.nixos.org/slinktool/2026-12-01.log)
+
+This commit bumps the slink source version to v5.1.0 and also removes the gnu89 compile flag.
+
+[slinktool v5.0.0 release notes](https://github.com/EarthScope/slinktool/releases/tag/v5.0.0)
+[slinktool v5.1.0 release notes](https://github.com/EarthScope/slinktool/releases/tag/v5.1.0)
+---
+ pkgs/by-name/sl/slinktool/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sl/slinktool/package.nix b/pkgs/by-name/sl/slinktool/package.nix
+index b48501bd6eb8..e26d81ebc527 100644
+--- a/pkgs/by-name/sl/slinktool/package.nix
++++ b/pkgs/by-name/sl/slinktool/package.nix
+@@ -8,18 +8,15 @@
  
-   pname = "zotero";
--  version = "10.0.9";
-+  version = "10.0.10";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "slinktool";
+-  version = "4.5.0";
++  version = "5.1.0";
  
    src = fetchFromGitHub {
-     owner = "zotero";
-     repo = "zotero";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-obcPnD+Guryg8i/oI5EpizC20Ev6NNew0abH6yk5KHo=";
-+    hash = "sha256-nPXlJiNib1avRLh3H3fKIqlAmok8QUCCaetsSFSxcro=";
+     owner = "EarthScope";
+     repo = "slinktool";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4UUvjlSqtBTiO200pb4FEFXEvUAmA4OlegrgF4wZII4=";
++    hash = "sha256-C8fgTYbg9sMRppGbigAxvBt4x15bYwbrGO6z7NO4mII=";
    };
  
-   pdf-js = buildNpmPackage {
+-  # slinktool uses K&R-style function pointers in some places; fails with modern GCC
+-  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
+-
+   installPhase = ''
+     runHook preInstall
+ 
