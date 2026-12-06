@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxwm: 0.12.0 -> 0.13.0
-Date: Sun, 06 Dec 2026 00:15:00 +0000
-Message-ID: <595373.c7448209770@nixpkgs.nixlore.dev>
-In-Reply-To: <595373@nixpkgs.nixlore.dev>
-References: <595373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zf: 0.10.3-unstable-2025-10-14 -> 0.11.0
+Date: Sun, 06 Dec 2026 00:15:43 +0000
+Message-ID: <595392.c7448219551@nixpkgs.nixlore.dev>
+In-Reply-To: <595392@nixpkgs.nixlore.dev>
+References: <595392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595373#issuecomment-7448209770
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595392#issuecomment-7448219551
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 595373`
-Commit: `9e24ce47fae389da764140ac18420f2b653d8bc3`
+Command: `nixpkgs-review pr 595392`
+Commit: `8511c203d8d6a681440aa2b92bd3702193a74c2a`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- oxwm
+- zf
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- zf
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- zf
