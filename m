@@ -1,17 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.robot-descriptions: 3.3.0 -> 3.4.0
-Date: Sun, 06 Dec 2026 22:11:35 +0000
-Message-ID: <598484.r6213520084@nixpkgs.nixlore.dev>
-In-Reply-To: <598484@nixpkgs.nixlore.dev>
-References: <598484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/nginx: refresh TLS Groups and prefer server order
+Date: Sun, 06 Dec 2026 22:17:40 +0000
+Message-ID: <598458.merged.1796595460@nixpkgs.nixlore.dev>
+In-Reply-To: <598458@nixpkgs.nixlore.dev>
+References: <598458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598484#pullrequestreview-6213520084
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598458
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Merged into release-26.11 as 4033f37a8e7b2b4629eb1c5b2cbd22d7bdca6226.
