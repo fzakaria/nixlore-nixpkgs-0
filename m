@@ -1,58 +1,48 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] xfce4-panel: enable strictDeps and structuredAttrs
-Date: Sun, 06 Dec 2026 14:54:34 +0000
-Message-ID: <598331.patch.f5535590dff7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] thunar-unwrapped: enable strictDeps and structuredAttrs
+Date: Sun, 06 Dec 2026 14:54:35 +0000
+Message-ID: <598331.patch.b739f0d78859@nixpkgs.nixlore.dev>
 In-Reply-To: <598331@nixpkgs.nixlore.dev>
 References: <598331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598331/commits/f5535590dff7543402af9cc7f7514c9ee6741eb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598331/commits/b739f0d7885960cfe553f55eea90f9cba57c7986
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xf/xfce4-panel/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/th/thunar-unwrapped/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/xf/xfce4-panel/package.nix b/pkgs/by-name/xf/xfce4-panel/package.nix
-index f5bb1602e41b..3ba138e54092 100644
---- a/pkgs/by-name/xf/xfce4-panel/package.nix
-+++ b/pkgs/by-name/xf/xfce4-panel/package.nix
-@@ -7,6 +7,7 @@
-   python3,
-   xfce4-dev-tools,
-   wrapGAppsHook3,
+diff --git a/pkgs/by-name/th/thunar-unwrapped/package.nix b/pkgs/by-name/th/thunar-unwrapped/package.nix
+index 93e6ba3bd7c7..bb7b6fcf303f 100644
+--- a/pkgs/by-name/th/thunar-unwrapped/package.nix
++++ b/pkgs/by-name/th/thunar-unwrapped/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
 +  bashNonInteractive,
-   cairo,
+   docbook_xsl,
+   gettext,
    xfce4-exo,
-   garcon,
-@@ -46,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Q+QV0NFM3vL92o6ApPI9qmkkmZiqyjo/Q+lRHLudtGg=";
+@@ -45,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-jHS59xc1GVLFePaWsT+aQrHi5nwKRwKwzzin24cRVPk=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
+     docbook_xsl
      gettext
-     pkg-config
-@@ -59,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -58,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
    buildInputs = [
-+    bashNonInteractive # Shebangs of xfce4-popup-* scripts
-     cairo
++    bashNonInteractive # Shebang of thunar-settings
      xfce4-exo
-     garcon
-@@ -70,6 +75,9 @@ stdenv.mkDerivation (finalAttrs: {
-     tzdata
-     wayland
-     xfconf
-+  ]
-+  ++ lib.optionals withIntrospection [
-+    vala # For vapigen.pc and share/vala/Makefile.vapigen
-   ];
- 
-   propagatedBuildInputs = [
+     gdk-pixbuf
+     gtk3
