@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] git-chain: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:35 +0000
-Message-ID: <598159.patch.2e718f1e94ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] git-cliff: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:36 +0000
+Message-ID: <598159.patch.956dd04b81d2@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/2e718f1e94ef436b27a039dddc1ef50aa0b30d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/956dd04b81d25ea36212757bca52b6a6a7fbb37e
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 24179d60c3dd3cc45851609cfa06ba29926c7f86)
+(cherry picked from commit cc91d89d9599851d7fdd2797f0b87d560068e7b1)
 ---
- pkgs/by-name/gi/git-chain/package.nix | 4 ++--
+ pkgs/by-name/gi/git-cliff/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-chain/package.nix b/pkgs/by-name/gi/git-chain/package.nix
-index 5105a0f18d20..4962105f88a6 100644
---- a/pkgs/by-name/gi/git-chain/package.nix
-+++ b/pkgs/by-name/gi/git-chain/package.nix
-@@ -3,7 +3,7 @@
-   fetchFromGitHub,
-   rustPlatform,
+diff --git a/pkgs/by-name/gi/git-cliff/package.nix b/pkgs/by-name/gi/git-cliff/package.nix
+index 826784a7a7fe..08ce050f8ec0 100644
+--- a/pkgs/by-name/gi/git-cliff/package.nix
++++ b/pkgs/by-name/gi/git-cliff/package.nix
+@@ -6,7 +6,7 @@
+   installShellFiles,
    pkg-config,
+   libgit2,
 -  libz,
 +  zlib,
-   openssl,
-   git,
-   nix-update-script,
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage {
-   nativeBuildInputs = [ pkg-config ];
+   zstd,
+ }:
+ 
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
    buildInputs = [
+     libgit2
 -    libz
 +    zlib
-     openssl
+     zstd
    ];
  
