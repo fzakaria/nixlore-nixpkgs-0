@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 11.7.15 -> 11.7.16
-Date: Sun, 06 Dec 2026 08:15:10 +0000
-Message-ID: <597880.c7454243623@nixpkgs.nixlore.dev>
-In-Reply-To: <597880@nixpkgs.nixlore.dev>
-References: <597880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wildmidi: enable strictDeps, structuredAttrs, clean up, modernize
+Date: Sun, 06 Dec 2026 08:58:44 +0000
+Message-ID: <597890.r6209641822@nixpkgs.nixlore.dev>
+In-Reply-To: <597890@nixpkgs.nixlore.dev>
+References: <597890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597880#issuecomment-7454243623
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597890#pullrequestreview-6209641822
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #598243
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
