@@ -1,39 +1,35 @@
-From: "preiter93" <preiter93@users.noreply.github.com>
+From: "Philipp Reiter" <p.reiter93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wireman: init at 0.6.0
-Date: Sun, 06 Dec 2026 16:20:09 +0000
-Message-ID: <598363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add preiter93
+Date: Sun, 06 Dec 2026 16:20:10 +0000
+Message-ID: <598363.patch.7b707e02a79b@nixpkgs.nixlore.dev>
+In-Reply-To: <598363@nixpkgs.nixlore.dev>
+References: <598363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598363/commits/7b707e02a79b7cecdae3d87d1d428c81426dcfdb
 X-GitHub-Login: preiter93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wireman is a terminal UI client for gRPC that supports unary and streaming methods. It also comes with a CLI and an MCP server for AI agents.
-
-Homepage: https://github.com/preiter93/wireman
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598363
-base-commit: 9302a7a5c0a93861a0277ddc9bf6e5be3e055ace
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0808d34deb40..8db42d72a867 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24253,6 +24253,12 @@
+     githubId = 11898437;
+     name = "Florian Ströger";
+   };
++  preiter93 = {
++    email = "p.reiter93@gmail.com";
++    github = "preiter93";
++    githubId = 79789337;
++    name = "Philipp Reiter";
++  };
+   presto8 = {
+     name = "Preston Hunt";
+     email = "me@prestonhunt.com";
