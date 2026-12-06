@@ -1,45 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] zfs_2_4: 2.4.4 -> 2.4.5
-Date: Sun, 06 Dec 2026 01:23:09 +0000
-Message-ID: <598159.patch.379dd002b492@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.tlds: 2026102900 -> 2026112100
+Date: Sun, 06 Dec 2026 01:23:10 +0000
+Message-ID: <598159.patch.f1d2f7470f67@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/379dd002b492fa9f22837b9b251d9257d78f02b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/f1d2f7470f672ca9f781a9b60b1d64cbf5b81757
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally.
-
-(cherry picked from commit d35c46353b75fc8cbf242ac8b0b539433749c572)
+(cherry picked from commit 69aa167f0796c7517d3a4db0b8182d53db50ee68)
 ---
- pkgs/os-specific/linux/zfs/2_4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tlds/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
-index b3f4ea1291a5..65dcd62ce85c 100644
---- a/pkgs/os-specific/linux/zfs/2_4.nix
-+++ b/pkgs/os-specific/linux/zfs/2_4.nix
-@@ -12,10 +12,10 @@ callPackage ./generic.nix args {
-   kernelModuleAttribute = "zfs_2_4";
+diff --git a/pkgs/development/python-modules/tlds/default.nix b/pkgs/development/python-modules/tlds/default.nix
+index d276c5ddf522..d15e501267ef 100644
+--- a/pkgs/development/python-modules/tlds/default.nix
++++ b/pkgs/development/python-modules/tlds/default.nix
+@@ -8,14 +8,14 @@
  
-   kernelMinSupportedMajorMinor = "4.18";
--  kernelMaxSupportedMajorMinor = "7.2";
-+  kernelMaxSupportedMajorMinor = "7.3";
+ buildPythonPackage (finalAttrs: {
+   pname = "tlds";
+-  version = "2026102900";
++  version = "2026112100";
+   pyproject = true;
  
-   # this package should point to the latest release.
--  version = "2.4.4";
-+  version = "2.4.5";
+   src = fetchFromGitHub {
+     owner = "kichik";
+     repo = "tlds";
+     tag = finalAttrs.version;
+-    hash = "sha256-n6pY/Qx7/lyqIgq5L4z3aENVk2x1wFHc2uMv5rr03wk=";
++    hash = "sha256-uL8e8qRxc37anAeciICVTGgQp5Uz+CI9Kbo+AyUAXCg=";
+   };
  
-   # if adding a patch here, check if it also needs to be applied to zfs_unstable
-   extraPatches = [ ];
-@@ -32,5 +32,5 @@ callPackage ./generic.nix args {
-     amarshall
-   ];
- 
--  hash = "sha256-ZgfHTPsNoeDq6GKP4Xiti7Keis3vIZLDaTGQjgCItIc=";
-+  hash = "sha256-rKMz08ypffHFvbgcCWW8SYW+xotu65tZ6g1fai4XFu0=";
- }
+   nativeBuildInputs = [ setuptools ];
