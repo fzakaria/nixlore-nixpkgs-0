@@ -1,44 +1,39 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/53] xhosts: regenerate Cargo.lock in updateScript
-Date: Sun, 06 Dec 2026 03:37:42 +0000
-Message-ID: <598188.patch.10d48ed57e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/53] python3Packages.base2048: regenerate Cargo.lock in updateScript
+Date: Sun, 06 Dec 2026 03:37:43 +0000
+Message-ID: <598188.patch.d381e2ad9694@nixpkgs.nixlore.dev>
 In-Reply-To: <598188@nixpkgs.nixlore.dev>
 References: <598188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/10d48ed57e3dce83ed7dce32d5fdc55cebf816dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/d381e2ad96941fd2811eebb2460f7450e5714d97
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xh/xhosts/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/base2048/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/xh/xhosts/package.nix b/pkgs/by-name/xh/xhosts/package.nix
-index 3a2ddd582d37..557ba66ecde2 100644
---- a/pkgs/by-name/xh/xhosts/package.nix
-+++ b/pkgs/by-name/xh/xhosts/package.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/development/python-modules/base2048/default.nix b/pkgs/development/python-modules/base2048/default.nix
+index 693e4af50a9f..c8093116ffbb 100644
+--- a/pkgs/development/python-modules/base2048/default.nix
++++ b/pkgs/development/python-modules/base2048/default.nix
+@@ -9,6 +9,7 @@
+   pytestCheckHook,
+   rustc,
    rustPlatform,
-   fetchFromGitHub,
 +  nix-update-script,
  }:
  
- rustPlatform.buildRustPackage {
-@@ -25,6 +26,13 @@ rustPlatform.buildRustPackage {
+ buildPythonPackage rec {
+@@ -46,6 +47,8 @@ buildPythonPackage rec {
  
-   postFixup = "mv $out/lib/*.so $out/lib/libnss_xhosts.so.2";
+   pythonImportsCheck = [ "base2048" ];
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version=branch"
-+      "--generate-lockfile"
-+    ];
-+  };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 +
    meta = {
-     description = "NSS Module which supports wildcards";
-     homepage = "https://github.com/dvob/nss-xhosts";
+     description = "Binary encoding with base-2048 in Python with Rust";
+     homepage = "https://github.com/ionite34/base2048";
