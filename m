@@ -1,44 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-dynamic-dns: 4.5.16 -> 4.5.18
-Date: Sun, 06 Dec 2026 02:10:09 +0000
-Message-ID: <598172.patch.bf576cd5578b@nixpkgs.nixlore.dev>
-In-Reply-To: <598172@nixpkgs.nixlore.dev>
-References: <598172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bbox,rure: use the upstream Cargo.lock
+Date: Sun, 06 Dec 2026 02:22:13 +0000
+Message-ID: <598173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598172/commits/bf576cd5578b42b3e86e9acf0d8fc31ecd001b97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598173
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Removes the vendored Cargo.lock files from these dependencies, as each of these derivations' upstreams include a lockfile.
+I ended up modernizing the rure derivation in the process.
 
-diff --git a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-index c134dc883785..d4fb69c3c5b5 100644
---- a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-+++ b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-@@ -6,7 +6,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "cloudflare-dynamic-dns";
--  version = "4.5.16";
-+  version = "4.5.18";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
-     owner = "zebradil";
-     repo = "cloudflare-dynamic-dns";
-     tag = finalAttrs.version;
--    hash = "sha256-nQChIAhCyQ4TuP5rUqmWfl3ODNizbBsRWssu3L5URLE=";
-+    hash = "sha256-ajP3JcOe7N8QTnW3ADAbt8Bjb/KFe3QEe4Ia0gzJlF0=";
-   };
- 
--  vendorHash = "sha256-V0o6Zv8lKwDKzFvKdV37pxlHrZZcuzKRsv0kHtHpp2I=";
-+  vendorHash = "sha256-HYDyuhbapOuo7Q8tZqdgqGYCqak2Ln0xVvn3RI4YhD4=";
- 
-   subPackages = ".";
- 
+ -  I think bbox vendored the lockfile in order to handle a git dependency, but fetchCargoVendor handles git deps now
+ -  Upstream rure added a lockfile after it was packaged in nixpkgs
+
+AI was used to determine relevant packages (ie. the packages with Cargo.lock files in nixpkgs whose upstreams include a lockfile).
+
+Split off of #598169
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598173
+base-commit: e155c0251757310b6e327168e99feb40543989e1
