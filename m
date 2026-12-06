@@ -1,17 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghc: use ld.bfd instead of gold
-Date: Sun, 06 Dec 2026 10:55:09 +0000
-Message-ID: <595942.c7456209457@nixpkgs.nixlore.dev>
-In-Reply-To: <595942@nixpkgs.nixlore.dev>
-References: <595942@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 11:04:01 +0000
+Message-ID: <595942.rc4816443354@nixpkgs.nixlore.dev>
+In-Reply-To: <595942.rc4816409694@nixpkgs.nixlore.dev>
+References: <595942@nixpkgs.nixlore.dev> <595942.rc4816409694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595942#issuecomment-7456209457
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595942#discussion_r4816443354
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for LLD increases the complexity of this PR. I'd prefer default to `ld.bfd` as a first, step and continuing to use `ld.gold` where necessary, i.e. ARM 32-bit. We can add support for LLD in the next step.
+> diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
+> @@ -326,9 +326,6 @@ stdenv.mkDerivation {
+>              --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+>        '';
+>  
+> -  # fix for `configure: error: Your linker is affected by binutils #16177`
+> -  preConfigure = lib.optionalString stdenv.targetPlatform.isAarch32 "LD=ld.gold";
 
-aarch32 support in GHC/Haskell is dubious at best, so we can probably even afford to break it on unstable, though it's always unfortunate these days due to the widespread dependency on pandoc and shellcheck.
+There were actually never any aarch32 bindists for 9.0.2 or for 9.8.4, so this doesn't break anything.
