@@ -1,53 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framework-settings: 1.0.0 -> 1.1.0
-Date: Sun, 06 Dec 2026 12:24:42 +0000
-Message-ID: <598296.patch.754fd85a5f1f@nixpkgs.nixlore.dev>
-In-Reply-To: <598296@nixpkgs.nixlore.dev>
-References: <598296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] responsively-app: init at 2.0.0
+Date: Sun, 06 Dec 2026 12:26:23 +0000
+Message-ID: <598297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598296/commits/754fd85a5f1f84d72ce2cc5fb139fb93a16acd8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598297
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/framework-settings/frameworkd.nix | 2 +-
- pkgs/by-name/fr/framework-settings/package.nix    | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Initialises Responsively App again after it has been updated to Electron 44.
 
-diff --git a/pkgs/by-name/fr/framework-settings/frameworkd.nix b/pkgs/by-name/fr/framework-settings/frameworkd.nix
-index 90b6ea0e7417..aa05823746ce 100644
---- a/pkgs/by-name/fr/framework-settings/frameworkd.nix
-+++ b/pkgs/by-name/fr/framework-settings/frameworkd.nix
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage {
-   __structuredAttrs = true;
-   strictDeps = true;
- 
--  cargoHash = "sha256-9ij55dKL6GAcSB+Dh5GsorjF5GWYvdeF1FHMKmT3R+8=";
-+  cargoHash = "sha256-E0VWW/43c/qT/bYUjputx03w5vdl7cM4XM3+/LdjSbI=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-diff --git a/pkgs/by-name/fr/framework-settings/package.nix b/pkgs/by-name/fr/framework-settings/package.nix
-index 07750757a26d..d15f0fbda4cd 100644
---- a/pkgs/by-name/fr/framework-settings/package.nix
-+++ b/pkgs/by-name/fr/framework-settings/package.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "framework-settings";
--  version = "1.0.0";
-+  version = "1.1.0";
-   dontWrapQtApps = !withGui;
- 
-   src = fetchFromGitHub {
-     owner = "flamingspaz";
-     repo = "framework-settings";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HreJQwrk1g6KpA6NTeIEph6ijHNd3jqov1wV2Vb7uh8=";
-+    hash = "sha256-PT16m6qaNsqelpAjKGDgI5BekYbYiqoXu2xeBfhm9y8=";
-   };
- 
-   __structuredAttrs = true;
+https://github.com/responsively-org/responsively-app/releases/tag/v2.0.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598297
+base-commit: 0036815099905dc9ad7ebbe81d7c3e2bbb2ed154
