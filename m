@@ -1,27 +1,27 @@
-From: "lapo-luchini" <lapo-luchini@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcommander: init at 6.1.0
-Date: Sat, 05 Dec 2026 19:45:19 +0000
-Message-ID: <574321.rc4812985958@nixpkgs.nixlore.dev>
-In-Reply-To: <574321.rc4758957989@nixpkgs.nixlore.dev>
-References: <574321@nixpkgs.nixlore.dev> <574321.rc4758957989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kilo: fix build, 7.3.40 -> 7.8.27
+Date: Sun, 06 Dec 2026 15:01:38 +0000
+Message-ID: <574143.c7459494739@nixpkgs.nixlore.dev>
+In-Reply-To: <574143@nixpkgs.nixlore.dev>
+References: <574143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574321#discussion_r4812985958
-X-GitHub-Login: lapo-luchini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574143#issuecomment-7459494739
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcommander/package.nix b/pkgs/by-name/mc/mcommander/package.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +    #endif
-> +    EOF
-> +  '';
-> +
-> +  # Runs autoreconf and generates po/POTFILES.in.
-> +  preConfigure = ''
-> +    ./autogen.sh
-> +  '';
+## `nixpkgs-review` result
 
-Done. (I think it's right, but I didn't find too much docs about that hook)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574143`
+Commit: `e971545d53dbb302153f122828685ff2af6f17e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- kilo
