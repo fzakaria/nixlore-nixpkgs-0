@@ -1,62 +1,47 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] llama-swap: 268 -> 276
-Date: Sun, 06 Dec 2026 17:28:23 +0000
-Message-ID: <598381.patch.c3a53baec285@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.yara-x: 1.23.0 -> 1.25.0
+Date: Sun, 06 Dec 2026 17:28:24 +0000
+Message-ID: <598381.patch.9fb3c83c574a@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/c3a53baec2854993aa9e1b1ed59d8012b910cd4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/9fb3c83c574a20f1536b1715e8cec446f99da84b
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v269
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v270
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v271
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v272
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v273
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v274
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v275
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v276
 ---
- pkgs/by-name/ll/llama-swap/package.nix | 4 ++--
- pkgs/by-name/ll/llama-swap/ui.nix      | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/yara-x/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
-index e0283c6c53ad..0c0c7b577ead 100644
---- a/pkgs/by-name/ll/llama-swap/package.nix
-+++ b/pkgs/by-name/ll/llama-swap/package.nix
-@@ -21,7 +21,7 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "llama-swap";
--  version = "275";
-+  version = "276";
+diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
+index 8f8e4642f772..78ccf0c414fd 100644
+--- a/pkgs/development/python-modules/yara-x/default.nix
++++ b/pkgs/development/python-modules/yara-x/default.nix
+@@ -9,21 +9,21 @@
  
-   outputs = [
-     "out"
-@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
-     owner = "mostlygeek";
-     repo = "llama-swap";
+ buildPythonPackage (finalAttrs: {
+   pname = "yara-x";
+-  version = "1.23.0";
++  version = "1.25.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "VirusTotal";
+     repo = "yara-x";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-DsoBENlTUdXwDweQJzgtKNS6yawSq173xwfgAsBmsJ0=";
-+    hash = "sha256-DP3aYg1cQ4jZKtELBTu9fO7T3mgoRdSLoclUKO9k+XE=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-diff --git a/pkgs/by-name/ll/llama-swap/ui.nix b/pkgs/by-name/ll/llama-swap/ui.nix
-index f928a05ec3ba..ae899db2388e 100644
---- a/pkgs/by-name/ll/llama-swap/ui.nix
-+++ b/pkgs/by-name/ll/llama-swap/ui.nix
-@@ -7,7 +7,7 @@
- buildNpmPackage (finalAttrs: {
-   pname = "${llama-swap.pname}-ui";
-   inherit (llama-swap) version src;
--  npmDepsHash = "sha256-vUYkqIfHE7nbpbDVMk8tCOQOP5c9rdr8dGBBBBKj0rc=";
-+  npmDepsHash = "sha256-GQiBiP5UvrCJeiiHf6JA+PcKhg/SSCQIyECvIsr2/KM=";
+-    hash = "sha256-wLgciyPaDeashJhnlpsKEDFN6H3GdZnTKNiiVLCfD4g=";
++    hash = "sha256-ZznwAyL5OJUAzHSkBs0bd/PxBWxSlcUS2s5XRJrMrVY=";
+   };
  
-   postPatch = ''
-     substituteInPlace vite.config.ts \
+   buildAndTestSubdir = "py";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname src version;
+-    hash = "sha256-MGFtimHxaGe6kJZWIKCD/gGo4gW0yw11zNn7GPL8i70=";
++    hash = "sha256-KkB2Z6i33iv043f9Qi8Iwv+OmY4m1fyKqlJ1DGvNffM=";
+   };
+ 
+   nativeBuildInputs = [
