@@ -1,47 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] fulcio: 1.10.0 -> 1.10.2
-Date: Sun, 06 Dec 2026 17:28:38 +0000
-Message-ID: <598381.patch.1ad3ca0611a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] obs-aitum-stream-suite: init at 1.2.6
+Date: Sun, 06 Dec 2026 17:28:39 +0000
+Message-ID: <598381.patch.c53461de661f@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/1ad3ca0611a0de47af5b348556a1e6df60899718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/c53461de661f41e9bbb9b822035404219d75a250
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fu/fulcio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../obs-aitum-stream-suite/package.nix        | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-aitum-stream-suite/package.nix
 
-diff --git a/pkgs/by-name/fu/fulcio/package.nix b/pkgs/by-name/fu/fulcio/package.nix
-index 220e0bca1fef..c50066a9950c 100644
---- a/pkgs/by-name/fu/fulcio/package.nix
-+++ b/pkgs/by-name/fu/fulcio/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fulcio";
--  version = "1.10.0";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "fulcio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CMcc22fejIKvb7Urlb0Z/YSxFy9SG0PAxn6X+jDPNMo=";
-+    hash = "sha256-r+TwcpM0LxUrrPC9tLi3vKYbTx98si1kdHLe0qqz24w=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-iBDVv8/krQOC1WRBXNB0U5tS4CrIdhr31bcdWoRYjno=";
-+  vendorHash = "sha256-sOATArP05dUuuKGLZv21TRahTuzYBLJhD82huOw0Fso=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-aitum-stream-suite/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-aitum-stream-suite/package.nix
+new file mode 100644
+index 000000000000..83d230d52494
+--- /dev/null
++++ b/pkgs/applications/video/obs-studio/plugins/obs-aitum-stream-suite/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  curl,
++  obs-studio,
++  qt6,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "obs-aitum-stream-suite";
++  version = "1.2.6";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "Aitum";
++    repo = "obs-aitum-stream-suite";
++    tag = finalAttrs.version;
++    hash = "sha256-d+fOj3LGKRlqK3gGZ8qrdVl3uaIC3ViGedUfs7VlsFQ=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    curl
++    obs-studio
++    qt6.qtbase
++  ];
++
++  dontWrapQtApps = true;
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
++  ];
++
++  postInstall = ''
++    rm -rf $out/data
++    rm -rf $out/obs-plugins
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Aitum Stream Suite plugin for OBS Studio";
++    homepage = "https://github.com/Aitum/obs-aitum-stream-suite";
++    maintainers = with lib.maintainers; [ mistyttm ];
++    license = lib.licenses.gpl2Plus;
++    inherit (obs-studio.meta) platforms;
++  };
++})
