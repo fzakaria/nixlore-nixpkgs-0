@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] saunafs: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:55 +0000
-Message-ID: <598159.patch.04b70c0d8c2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] smeagol: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:56 +0000
+Message-ID: <598159.patch.c45754551239@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/04b70c0d8c2dde5fe5a708a318199756040ca527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/c457545512391d750e0a9a20095f994c2d11001f
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da1ccc45f3a261e06d62824a47342a4aa8709727)
+(cherry picked from commit b9cfea4710012b356a5b886d90749a9d0996765b)
 ---
- pkgs/by-name/sa/saunafs/package.nix | 4 ++--
+ pkgs/by-name/sm/smeagol/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sa/saunafs/package.nix b/pkgs/by-name/sa/saunafs/package.nix
-index 61d79763ceec..4d983d49fdce 100644
---- a/pkgs/by-name/sa/saunafs/package.nix
-+++ b/pkgs/by-name/sa/saunafs/package.nix
-@@ -17,7 +17,7 @@
-   isa-l,
-   judy,
-   prometheus-cpp,
+diff --git a/pkgs/by-name/sm/smeagol/package.nix b/pkgs/by-name/sm/smeagol/package.nix
+index 084eef11b8ea..f3016e117835 100644
+--- a/pkgs/by-name/sm/smeagol/package.nix
++++ b/pkgs/by-name/sm/smeagol/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   libgit2,
 -  libz,
 +  zlib,
-   gtest,
- }:
+   zstd,
+   versionCheckHook,
+   nix-update-script,
+@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     isa-l
-     judy
-     prometheus-cpp
+   buildInputs = [
+     libgit2
 -    libz
 +    zlib
-     gtest
+     zstd
    ];
  
