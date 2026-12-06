@@ -1,57 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/46] ty: 0.0.110 -> 0.0.115
-Date: Sun, 06 Dec 2026 05:07:35 +0000
-Message-ID: <598206.patch.b8d038f212db@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/46] ty: 0.0.110 -> 0.0.115 (#593841)
+Date: Sun, 06 Dec 2026 05:07:36 +0000
+Message-ID: <598206.patch.c2f9eb1b4e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <598206@nixpkgs.nixlore.dev>
 References: <598206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598206/commits/b8d038f212db41e4f16da4f2073418a6972b48fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598206/commits/c2f9eb1b4e5be01d0dfac5250e5e971c07a1c696
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- https://github.com/astral-sh/ty/releases/tag/0.0.111
-- https://github.com/astral-sh/ty/releases/tag/0.0.112
-- https://github.com/astral-sh/ty/releases/tag/0.0.113
-- https://github.com/astral-sh/ty/releases/tag/0.0.114
-- https://github.com/astral-sh/ty/releases/tag/0.0.115
-
-Diff: https://github.com/astral-sh/ty/compare/0.0.110...0.0.115
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 86c14e81d3a1..9704e8d6575e 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -20,7 +20,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.110";
-+  version = "0.0.115";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-c/9FGrglGNHy4LbargEtiF1LtSFAxvHtxNmlIu1mMnY=";
-+    hash = "sha256-j7gPCNWEhfZ2XS/CJ/WKuoePbEhXx1w40hIH4e+J2kQ=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-JkbKbhBcXH+39Z9vNJT6FWDLgZ/xFLEWXPMP9pWOmEo=";
-+  cargoHash = "sha256-wNzsB+XV2GZ5jeoCerDsA2Aa4zcxnPsiu6cFRJ45pyE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+[nixlore: commit c2f9eb1b4e5be01d0dfac5250e5e971c07a1c696 is a merge and has no patch of its own.]
