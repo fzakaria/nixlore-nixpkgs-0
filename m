@@ -1,24 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/programs.ssh: add enable option (default true)
-Date: Sun, 06 Dec 2026 21:42:18 +0000
-Message-ID: <534758.rc4819001084@nixpkgs.nixlore.dev>
-In-Reply-To: <534758.patch.f209b0a024eb@nixpkgs.nixlore.dev>
-References: <534758@nixpkgs.nixlore.dev> <534758.patch.f209b0a024eb@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 22:05:07 +0000
+Message-ID: <534758.r6213490465@nixpkgs.nixlore.dev>
+In-Reply-To: <534758@nixpkgs.nixlore.dev>
+References: <534758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534758#discussion_r4819001084
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534758#pullrequestreview-6213490465
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-> @@ -43,6 +43,10 @@ in
->  
->      programs.ssh = {
->  
-> +      enable = lib.mkEnableOption "the system-wide OpenSSH client configuration, installing the `ssh` client and generating {file}`/etc/ssh/ssh_config`" // {
+Thanks for contributing to the documentation.
 
-```suggestion
-      enable = lib.mkEnableOption "the system-wide OpenSSH client configuration" // {
-```
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
