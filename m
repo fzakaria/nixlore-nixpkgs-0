@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] meowlnir: 26.09 -> 26.11, use finalAttrs
-Date: Sun, 06 Dec 2026 20:57:32 +0000
-Message-ID: <598345.merged.1796590652@nixpkgs.nixlore.dev>
-In-Reply-To: <598345@nixpkgs.nixlore.dev>
-References: <598345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hepunits: 2.4.7 -> 2.5.0
+Date: Sun, 06 Dec 2026 20:57:44 +0000
+Message-ID: <598405.merged.1796590664@nixpkgs.nixlore.dev>
+In-Reply-To: <598405@nixpkgs.nixlore.dev>
+References: <598405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598345
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598405
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as a2eb19363ce3146f751d41c3d2d3388189f0acee.
+Merged into master as be8f3ceedc9c24a2aaf78f8cf466c4b14e03c1a3.
