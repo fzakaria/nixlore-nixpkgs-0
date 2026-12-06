@@ -1,52 +1,63 @@
-From: "lajp" <lajp@users.noreply.github.com>
+From: =?utf-8?q?Luukas_P=C3=B6rtfors?= <lajp@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitsas: 5.11.1 -> 5.12
-Date: Sun, 06 Dec 2026 21:46:47 +0000
-Message-ID: <598477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitsas: 5.11.1 -> 5.12
+Date: Sun, 06 Dec 2026 21:46:48 +0000
+Message-ID: <598477.patch.c2e38e079df3@nixpkgs.nixlore.dev>
+In-Reply-To: <598477@nixpkgs.nixlore.dev>
+References: <598477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598477/commits/c2e38e079df321bafad4c9e5e00fd3bd186ffb4e
 X-GitHub-Login: lajp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- updated kitsas (automatic update failed?)
-- run hooks in installPhase
-- supersedes #596623
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598477
-base-commit: 7502f429aeb1cc7ff1cad66e73bf64c1ca2a4f0e
+ pkgs/by-name/ki/kitsas/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kitsas/package.nix b/pkgs/by-name/ki/kitsas/package.nix
+index d54b1f68ad55..020de76af92a 100644
+--- a/pkgs/by-name/ki/kitsas/package.nix
++++ b/pkgs/by-name/ki/kitsas/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kitsas";
+-  version = "5.11.1";
++  version = "5.12";
+ 
+   src = fetchFromGitHub {
+     owner = "artoh";
+     repo = "kitupiikki";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZU6b7Yl/dE0vk8UfyEVXtpt4ANnuKInvJ/RZYbIZj+Y=";
++    tag = "v.${finalAttrs.version}";
++    hash = "sha256-Y+DmyYa/PGe52xcKb8MYLzZrEzKGV4F57X036kM0f50=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,7 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
+   qmakeFlags = [ "../kitsas/kitsas.pro" ];
+ 
+   installPhase =
+-    lib.optionalString stdenv.hostPlatform.isDarwin ''
++    "runHook preInstall\n"
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mkdir -p $out/Applications
+       mv kitsas.app $out/Applications
+     ''
+@@ -52,10 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
+       install -Dm644 ../kitsas.svg -t $out/share/icons/hicolor/scalable/apps
+       install -Dm644 ../kitsas.png -t $out/share/icons/hicolor/256x256/apps
+       install -Dm644 ../kitsas.desktop -t $out/share/applications
+-    '';
++    ''
++    + "runHook postInstall";
+ 
+   meta = {
+-    changelog = "https://github.com/artoh/kitupiikki/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/artoh/kitupiikki/releases/tag/v.${finalAttrs.version}";
+     description = "Accounting tool suitable for Finnish associations and small business";
+     homepage = "https://github.com/artoh/kitupiikki";
+     license = lib.licenses.gpl3Plus;
