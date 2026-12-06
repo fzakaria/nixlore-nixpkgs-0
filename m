@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] zotero: 10.0.9 -> 10.0.10
-Date: Sun, 06 Dec 2026 15:47:13 +0000
-Message-ID: <598318.merged.1796572033@nixpkgs.nixlore.dev>
-In-Reply-To: <598318@nixpkgs.nixlore.dev>
-References: <598318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.firsttris.vscode-jest-runner: 0.4.151 -> 0.4.152
+Date: Sun, 06 Dec 2026 15:57:59 +0000
+Message-ID: <598249.merged.1796572679@nixpkgs.nixlore.dev>
+In-Reply-To: <598249@nixpkgs.nixlore.dev>
+References: <598249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598249
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 90bf506857adcf3cca02dce84eabfd07e5f3073e.
+Merged into master as 29a73eea6ae5be00a6133137cc2bd3fc5fafceee.
