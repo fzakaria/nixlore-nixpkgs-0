@@ -1,72 +1,30 @@
-From: "Nyan" <graphical.target@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] numworks-epsilon: 23.2.3 -> 26.1.0
-Date: Sun, 06 Dec 2026 19:10:08 +0000
-Message-ID: <598420.patch.f39612d23847@nixpkgs.nixlore.dev>
-In-Reply-To: <598420@nixpkgs.nixlore.dev>
-References: <598420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pirate-radio-launcher: init at 0.14.0
+Date: Sun, 06 Dec 2026 19:10:24 +0000
+Message-ID: <598414.c7463125780@nixpkgs.nixlore.dev>
+In-Reply-To: <598414@nixpkgs.nixlore.dev>
+References: <598414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598420/commits/f39612d2384749396cd0341dd4cd2dd96bbaac9d
-X-GitHub-Login: NyanCatForEver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598414#issuecomment-7463125780
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numworks-epsilon/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nu/numworks-epsilon/package.nix b/pkgs/by-name/nu/numworks-epsilon/package.nix
-index bebf15aac0b2..ea71a26a806e 100644
---- a/pkgs/by-name/nu/numworks-epsilon/package.nix
-+++ b/pkgs/by-name/nu/numworks-epsilon/package.nix
-@@ -14,15 +14,15 @@
-   copyDesktopItems,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "numworks-epsilon";
--  version = "23.2.3";
-+  version = "26.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "numworks";
-     repo = "epsilon";
--    rev = version;
--    hash = "sha256-w9ddcULE1MrGnYcXA0qOg1elQv/eBhcXqhMSjWT3Bkk=";
-+    rev = "c2c8d18d1c656ae2b8c058a0ff75dd61c1c201cf";
-+    hash = "sha256-bJZi1GG31mfd0NUp+ERth/gAi/qSCNrTU7xsXdufUKA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [
-     "PLATFORM=simulator"
-+    "epsilon.bin"
-   ];
- 
-   enableParallelBuilding = true;
-@@ -50,10 +51,10 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     mkdir -p $out/bin
--    cp ./output/release/simulator/linux/epsilon.bin $out/bin/epsilon
-+    cp ./epsilon/output/release/linux/epsilon.bin $out/bin/epsilon
- 
-     # Build the logo
--    assets="$src/ion/src/simulator/assets"
-+    assets="$src/shared/ion/src/simulator/assets"
-     logo_dir="$out/share/icons/hicolor/scalable/apps"
-     logo="$logo_dir/numworks.svg"
-     mkdir -p "$logo_dir"
-@@ -62,7 +63,7 @@ stdenv.mkDerivation rec {
-     grep '<svg' "$assets/logo.svg" > "$logo"
- 
-     # Insert path from logo mask and change color
--    grep path "$assets/icon_mask.svg" | sed 's/fill="[^"]*"/fill="#edb14b"/' >> "$logo"
-+    grep path "$assets/icon_mask.svg" | sed 's/fill="[^"]*"/fill="#ffb734"/' >> "$logo"
- 
-     # Add remainder of logo
-     grep -v '<svg' "$assets/logo.svg" >> "$logo"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 598414`
+Commit: [`a859ec8be04943d9d36985793a0bdc09226e9145`](https://github.com/NixOS/nixpkgs/commit/a859ec8be04943d9d36985793a0bdc09226e9145) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a859ec8be04943d9d36985793a0bdc09226e9145..pull/598414/head))
+Merge: [`69340fcc41ce935eec7d4e058902632610b000ee`](https://github.com/NixOS/nixpkgs/commit/69340fcc41ce935eec7d4e058902632610b000ee)
+
+Triggered by @liamthexpl0rer (119797945)
+Logs: https://github.com/liamthexpl0rer/nixpkgs-review-gha/actions/runs/47689524120/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pirateradiolauncher
