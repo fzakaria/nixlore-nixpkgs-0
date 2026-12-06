@@ -1,55 +1,24 @@
-From: "Vincent Haupert" <vincent.haupert@yaxi.tech>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermostLatest: 12.0.2 -> 12.1.0
-Date: Sun, 06 Dec 2026 08:16:51 +0000
-Message-ID: <598245.patch.e0a649c522ed@nixpkgs.nixlore.dev>
-In-Reply-To: <598245@nixpkgs.nixlore.dev>
-References: <598245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mattermostLatest: 12.0.2 -> 12.1.0
+Date: Sun, 06 Dec 2026 08:16:58 +0000
+Message-ID: <598246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598245/commits/e0a649c522edaf8a61e64802912a7020db1b1e70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598246
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream pins exact node and npm versions via `engine-strict`:
-https://github.com/mattermost/mattermost/pull/38265
+Bot-based backport to `release-26.11`, triggered by a label in #597443.
 
-(cherry picked from commit 87a21e147a7dd2592c388a53375ab651df74daa4)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ma/mattermost/package.nix       | 2 ++
- pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 6a3958471c3d..c1b5d5ed6cc1 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -268,6 +268,8 @@ buildMattermost rec {
-       makeCacheWritable = true;
-       forceGitDeps = true;
- 
-+      # Upstream pins exact node and npm versions
-+      npmFlags = [ "--engine-strict=false" ];
-       npmRebuildFlags = [ "--ignore-scripts" ];
- 
-       buildPhase = ''
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 93a638f5deb4..c8cf4d4edf02 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -15,10 +15,10 @@ mattermost.override (
-       # and make sure the version regex is up to date here.
-       # Ensure you also check ../mattermost/package.nix for ESR releases.
-       regex = "^v(12\\.[0-9]+\\.[0-9]+)$";
--      version = "12.0.2";
--      srcHash = "sha256-4Bp9mTEBSnQ5wQsFlme+EPAxgFAKaSVm8pxbC9B8rXc=";
--      vendorHash = "sha256-wN2n/dwWkvz4R0KH/ElqfjHadCtDhHt8e4xgWTRnC3k=";
--      npmDepsHash = "sha256-hx1vW5dovxidAgxQv1vqkR/tQHLzqs7uMxYbB+6w2g8=";
-+      version = "12.1.0";
-+      srcHash = "sha256-OrzQsLehJC+T7ZsWKk+gyqpFLQ9vkwbX/+yrCjXQpn4=";
-+      vendorHash = "sha256-adQf0Of6jyxJU2cmdir4nWEx2wD3C3KIItqDmB5iStk=";
-+      npmDepsHash = "sha256-BoeKbcfxFmEvlpM9U/NEk2LCrP/KaG3aCX9sSDpqH1A=";
-       autoUpdate = ./package.nix;
-     };
-   }
+GitHub: https://github.com/NixOS/nixpkgs/pull/598246
+base-commit: 83441fde4b0eaf1cc1e0c3120dd218f0e474319a
