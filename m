@@ -1,18 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaphor: 3.3.2 -> 3.4.0
-Date: Sat, 05 Dec 2026 11:00:06 +0000
-Message-ID: <594023.r6202538416@nixpkgs.nixlore.dev>
-In-Reply-To: <594023@nixpkgs.nixlore.dev>
-References: <594023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shurectl: init at 2.21.0
+Date: Sun, 06 Dec 2026 13:34:09 +0000
+Message-ID: <594048.rc4816991670@nixpkgs.nixlore.dev>
+In-Reply-To: <594048.patch.e112f93eda29@nixpkgs.nixlore.dev>
+References: <594048@nixpkgs.nixlore.dev> <594048.patch.e112f93eda29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594023#pullrequestreview-6202538416
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048#discussion_r4816991670
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/gaphor/gaphor/blob/3.4.0/CHANGELOG.md
-diff: https://github.com/gaphor/gaphor/blob/3.4.0/CHANGELOG.md
+> diff --git a/pkgs/by-name/sh/shurectl/package.nix b/pkgs/by-name/sh/shurectl/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  ];
+> +
+> +  # The mock-device integration tests need a feature not enabled in release builds.
+> +  checkFeatures = [ "qa" ];
+> +
+> +  # The PTY smoke test uses HOME as the child process's working directory.
+> +  preCheck = ''
+> +    export HOME="$(mktemp -d)"
 
-Overall LGTM.
+Prefer using `writableTmpDirAsHomeHook` in `nativeCheckInputs`.
