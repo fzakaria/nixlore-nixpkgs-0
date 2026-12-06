@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hash-slinger: 3.4 -> 3.6
-Date: Sat, 31 Oct 2026 00:23:34 +0000
-Message-ID: <484136.c6536438186@nixpkgs.nixlore.dev>
-In-Reply-To: <484136@nixpkgs.nixlore.dev>
-References: <484136@nixpkgs.nixlore.dev>
+Subject: Re: meilisearch: missing build information
+Date: Sun, 06 Dec 2026 19:48:43 +0000
+Message-ID: <484141.c7463724429@nixpkgs.nixlore.dev>
+In-Reply-To: <484141@nixpkgs.nixlore.dev>
+References: <484141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484136#issuecomment-6536438186
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484141#issuecomment-7463724429
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickCao I don't think anybody will do that change in this PR. Is it just a matter of replacing `m2crypto` by `cryptography` in the `pythonPath` attribute?
+> Also `VERGEN_GIT_BRANCH`. Point-of-use is here: https://github.com/meilisearch/meilisearch/blob/2fae081e650eca6f1ad8a940aebd4863bf867944/crates/build-info/src/lib.rs#L14-L18
 
-Yes, if you are willing you can open a new PR replacing this one.
+Found this issue picking something open at random, and I've created #598155 to resolve it.
+
+This doesn't include `VERGEN_GIT_BRANCH`, because we're building from a tagged release rather than a branch, but it does cover the other metadata mentioned here.
