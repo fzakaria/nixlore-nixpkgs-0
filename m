@@ -1,95 +1,57 @@
-From: "Nicholas Gigliotti" <ndgigliotti@gmail.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.shopify-spy: 0.5.1 -> 0.7.0
-Date: Sun, 06 Dec 2026 17:28:36 +0000
-Message-ID: <598381.patch.3bc8016a6c06@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] cargo-limit: 0.0.10 -> 0.0.13
+Date: Sun, 06 Dec 2026 17:28:37 +0000
+Message-ID: <598381.patch.cbd23131c9ef@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/3bc8016a6c06dcd7065492eae4ea3c38e3487053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/cbd23131c9ef48cf05422821d0a0ea2dae8cc7e0
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ndgigliotti/shopify-spy/blob/v0.7.0/CHANGELOG.md
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- .../python-modules/shopify-spy/default.nix    | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+Changelog: https://github.com/cargo-limit/cargo-limit/releases
 
-diff --git a/pkgs/development/python-modules/shopify-spy/default.nix b/pkgs/development/python-modules/shopify-spy/default.nix
-index f7e63c57d92c..d182e6790e1d 100644
---- a/pkgs/development/python-modules/shopify-spy/default.nix
-+++ b/pkgs/development/python-modules/shopify-spy/default.nix
-@@ -7,8 +7,9 @@
-   hatchling,
+Upstream adds the cargo-lzigbuild and cargo-llzigbuild binaries.
+
+Run only the library and binary tests. The new tests/editor_data.rs
+integration tests run "cargo install jaq" and build stub projects with
+cargo. These operations need network access, thus they fail in the
+sandbox. The 14 library unit tests continue to run.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ pkgs/by-name/ca/cargo-limit/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-limit/package.nix b/pkgs/by-name/ca/cargo-limit/package.nix
+index df2293d90cd1..46a79557c186 100644
+--- a/pkgs/by-name/ca/cargo-limit/package.nix
++++ b/pkgs/by-name/ca/cargo-limit/package.nix
+@@ -7,16 +7,21 @@
  
-   # dependencies
-+  certifi,
-+  curl-cffi,
-   defusedxml,
--  httpx,
-   platformdirs,
-   protego,
-   pydantic,
-@@ -23,35 +24,35 @@
-   openpyxl,
-   pytest-asyncio,
-   pytestCheckHook,
--  respx,
-+  trustme,
-   writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "shopify-spy";
--  version = "0.5.1";
-+  version = "0.7.0";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-limit";
+-  version = "0.0.10";
++  version = "0.0.13";
  
    src = fetchFromGitHub {
-     owner = "ndgigliotti";
-     repo = "shopify-spy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P7ktj/I9C4OjnIzeHfK/z+/jkbgz88AG9G03qzobk2w=";
-+    hash = "sha256-Ss3BaX0cPP50BK4oEWqRAj0fIIQEYlm9CzIyeRqOk+g=";
+     owner = "cargo-limit";
+     repo = "cargo-limit";
+     tag = finalAttrs.version;
+-    sha256 = "sha256-joWDB9fhCsYVZFZdr+Gfm4JaRlm5kj+CHp34Sx5iQYk=";
++    sha256 = "sha256-mtVH+jvB2S/TLv+hpWXlwux13VTI6aKrXwnSbgRPSas=";
    };
  
-   build-system = [ hatchling ];
- 
-   dependencies = [
-+    certifi
-+    curl-cffi
-     defusedxml
--    httpx
-     platformdirs
-     protego
-     pydantic
-     pyyaml
-     rich
-     typer
--  ]
--  ++ httpx.optional-dependencies.socks;
+-  cargoHash = "sha256-+qXw4svnftjVL7STl1mPfJiYQQkmitHsNm1JT+0HSEk=";
++  cargoHash = "sha256-FQJ5DpA7vKtviwtYfmmvY50vMY21QsJk+9pi0iX9eWY=";
++
++  cargoTestFlags = [
++    "--lib"
++    "--bins"
 +  ];
  
-   optional-dependencies = {
-     excel = [ xlsxwriter ];
-@@ -61,7 +62,7 @@ buildPythonPackage (finalAttrs: {
-     openpyxl
-     pytest-asyncio
-     pytestCheckHook
--    respx
-+    trustme
-     writableTmpDirAsHomeHook
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-@@ -79,7 +80,7 @@ buildPythonPackage (finalAttrs: {
-   pythonImportsCheck = [ "shopify_spy" ];
- 
-   meta = {
--    description = "Python library and CLI to scrape product data, images, and collections from Shopify and WooCommerce stores";
-+    description = "Python library and CLI to scrape product data, images, and collections from Shopify, WooCommerce, Magento, BigCommerce, Squarespace and other stores";
-     homepage = "https://github.com/ndgigliotti/shopify-spy";
-     changelog = "https://github.com/ndgigliotti/shopify-spy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
+   passthru = {
+     updateScript = nix-update-script { };
