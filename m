@@ -1,24 +1,73 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pipdeptree: 4.2.14 -> 4.2.16
-Date: Sun, 06 Dec 2026 19:07:23 +0000
-Message-ID: <598418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pipdeptree: 4.2.14 -> 4.2.16
+Date: Sun, 06 Dec 2026 19:07:24 +0000
+Message-ID: <598418.patch.b56fdf747b6d@nixpkgs.nixlore.dev>
+In-Reply-To: <598418@nixpkgs.nixlore.dev>
+References: <598418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598418/commits/b56fdf747b6da3f0825ec1539bf8d716e9376494
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593718.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/tox-dev/pipdeptree/blob/refs/tags/4.2.16/docs/changelog.rst
+(cherry picked from commit 8c98c8efaaa6db74789be7fafe91bbaf2f9d77a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598418
-base-commit: e1128180c6fc748dc26792a85f2641a61a6b9a80
+ .../python-modules/pipdeptree/default.nix     | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
+index 778bdadbaf72..c5c3cd9d2f5a 100644
+--- a/pkgs/development/python-modules/pipdeptree/default.nix
++++ b/pkgs/development/python-modules/pipdeptree/default.nix
+@@ -15,29 +15,30 @@
+   pytest-mock,
+   pytestCheckHook,
+   python-sbom,
+-  rustc,
+-  rustPlatform,
++  rustPackages_1_100,
+   scikit-build-core,
+   setuptools-scm,
+-  stdenvNoCC,
+   versionCheckHook,
+ }:
+ 
++let
++  rustPackages = rustPackages_1_100;
++in
+ buildPythonPackage (finalAttrs: {
+   pname = "pipdeptree";
+-  version = "4.2.14";
++  version = "4.2.16";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tox-dev";
+     repo = "pipdeptree";
+     tag = finalAttrs.version;
+-    hash = "sha256-kneg+woQFZt1wqTvF/DEqd7OXLZ5vUk2QA0MXUKolEI=";
++    hash = "sha256-MrIhETMECoo1P7v/8KUwgHDq8Apcp3QMWtv6AreK2KE=";
+   };
+ 
+-  cargoDeps = rustPlatform.fetchCargoVendor {
++  cargoDeps = rustPackages.rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-iLeSUqvGf0MsrpQOV52p3uqN9TlW0g71LIxBEqEU8zg=";
++    hash = "sha256-LrhB2L75y/Ejz3TW6++PelMrVWigvV4XAU8ItAE+xQs=";
+   };
+ 
+   postPatch = ''
+@@ -49,8 +50,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cargo
+-    rustc
+-    rustPlatform.cargoSetupHook
++    rustPackages.rustc
++    rustPackages.rustPlatform.cargoSetupHook
+   ];
+ 
+   build-system = [
