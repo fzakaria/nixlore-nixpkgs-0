@@ -1,56 +1,49 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.checked-literals: unbreak, tests need the in-place package db
-Date: Sun, 06 Dec 2026 17:27:26 +0000
-Message-ID: <598376.c7461618624@nixpkgs.nixlore.dev>
-In-Reply-To: <598376@nixpkgs.nixlore.dev>
-References: <598376@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] sqlite: 3.54.0 -> 3.54.1
+Date: Sun, 06 Dec 2026 17:28:09 +0000
+Message-ID: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598376#issuecomment-7461618624
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 598376`
-Commit: `b43a9cc010717e2f07be88a361bd3bde6d2615a1`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 19 packages marked as broken and skipped:
-
-- haskellPackages.clash-finite
-- haskellPackages.clash-multisignal
-- haskellPackages.circuit-notation
-- haskellPackages.clash-verilog
-- haskellPackages.clash-systemverilog
-- haskellPackages.clash-vhdl
-- haskellPackages.clashilator
-- haskellPackages.ice40-prim
-- haskellPackages.clash-prelude-quickcheck
-- haskellPackages.retroclash-lib
-- haskellPackages.lambdaya-bus
-- haskellPackages.risc-v
-- haskellPackages.clash-protocols-base
-- haskellPackages.clash-vexriscv
-- haskellPackages.clash-protocols
-- haskellPackages.clash-lib-hedgehog
-- haskellPackages.clash-lib-hedgehog_1_10_4
-- haskellPackages.lion
-- haskellPackages.retroclash-sim
-
-  ✅ 8 packages built:
-
-- haskell.package-list
-- haskellPackages.checked-literals
-- haskellPackages.clash-shockwaves
-- haskellPackages.clash-prelude
-- haskellPackages.clash-prelude-hedgehog
-- haskellPackages.clash-shake
-- haskellPackages.clash-ghc
-- haskellPackages.clash-lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/598381
+base-commit: d1cabb6ada32e162ba896c33f19d8fa5e9238419
