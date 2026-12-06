@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mistune: disable perf sensitive test
-Date: Sun, 06 Dec 2026 13:12:51 +0000
-Message-ID: <598306.closed.1796562771@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 13:12:53 +0000
+Message-ID: <598306.reopened.1796562773@nixpkgs.nixlore.dev>
 In-Reply-To: <598306@nixpkgs.nixlore.dev>
 References: <598306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
