@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1: 4.1.0 -> 4.3.0
-Date: Tue, 24 Nov 2026 23:49:39 +0000
-Message-ID: <542543.closed.1795564179@nixpkgs.nixlore.dev>
-In-Reply-To: <542543@nixpkgs.nixlore.dev>
-References: <542543@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kilo
+Date: Sun, 06 Dec 2026 15:08:21 +0000
+Message-ID: <542516.closed.1796569701@nixpkgs.nixlore.dev>
+In-Reply-To: <542516@nixpkgs.nixlore.dev>
+References: <542516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542543
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542516
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
