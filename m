@@ -1,15 +1,25 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Inventory of Crypto libraries
-Date: Sun, 06 Dec 2026 16:36:20 +0000
-Message-ID: <598096.c7460871252@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 16:41:25 +0000
+Message-ID: <598096.c7460945493@nixpkgs.nixlore.dev>
 In-Reply-To: <598096@nixpkgs.nixlore.dev>
 References: <598096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7460871252
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7460945493
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re ring/aws-lc being forks of boring: yes, both are forks from boringssl, which is itself a fork of openssl. That itself isn't immediately awful (though that does introduce some potential for symbol collisions and such headache), but i tend to be a little skeptical each time yet another oblivious dev thinks they should hand-roll crypto (that includes forking a massive code base). If the security updates happen and are reasonably quick and make sense, i won't immediately object, but i will always be reserved.
+> How does wireguard deal with PQ?
+
+See ["Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth"](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html). TLDR: PQ today iff you can distribute a symmetric pre-shared key securely. More coming later.
+
+> To my understanding, tailscale is/was working on PQC compat
+
+Indeed, more detail here; https://tailscale.com/docs/concepts/post-quantum-cryptography
+
+> If the security updates happen and are reasonably quick and make sense, i won't immediately object, but i will always be reserved.
+
+👍 A sound policy. I think we should dissuade use of `*ring*` most specifically because of the general maintenance status & the absence of PQ algorithms. That's the driving force behind deprecating it in rustls 0.23.48 and removing it as a first-party provider for 0.24.
