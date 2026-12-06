@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dos2unix: 7.5.5 -> 7.5.7
-Date: Sun, 06 Dec 2026 21:53:14 +0000
-Message-ID: <586113.merged.1796593994@nixpkgs.nixlore.dev>
-In-Reply-To: <586113@nixpkgs.nixlore.dev>
-References: <586113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] googleearth-pro: 7.3.7.1155 -> 7.3.7.1327
+Date: Sun, 06 Dec 2026 23:37:05 +0000
+Message-ID: <586151.c7467164189@nixpkgs.nixlore.dev>
+In-Reply-To: <586151@nixpkgs.nixlore.dev>
+References: <586151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586113
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586151#issuecomment-7467164189
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4a92b53ba91afdb855fa5cd09dc97db06f92a02.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586151 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }' --tests`
+Commit: `466497c9955f27b51d6c864481717012c0a06eb3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- googleearth-pro
