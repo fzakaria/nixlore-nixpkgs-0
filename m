@@ -1,30 +1,74 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.172 -> 2.0.177
-Date: Sun, 06 Dec 2026 12:32:15 +0000
-Message-ID: <598268.c7457445843@nixpkgs.nixlore.dev>
-In-Reply-To: <598268@nixpkgs.nixlore.dev>
-References: <598268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] responsively-app: init at 2.0.0
+Date: Sun, 06 Dec 2026 12:36:06 +0000
+Message-ID: <598297.c7457496833@nixpkgs.nixlore.dev>
+In-Reply-To: <598297@nixpkgs.nixlore.dev>
+References: <598297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598268#issuecomment-7457445843
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598297#issuecomment-7457496833
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maxbrunet wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: maxbrunet is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 598297`
+Commit: [`fa46f167f62f5f19802c454bb0ae970cffb78c8a`](https://github.com/NixOS/nixpkgs/commit/fa46f167f62f5f19802c454bb0ae970cffb78c8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa46f167f62f5f19802c454bb0ae970cffb78c8a..pull/598297/head))
+Merge: [`67daa9305bc96d119e8e7e03635ad8926fe3b581`](https://github.com/NixOS/nixpkgs/commit/67daa9305bc96d119e8e7e03635ad8926fe3b581)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/47649306838/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
+  ' \
+  /nix/store/v1blyhqdx00dcb513vrmccqj8kqik8pd-responsively-app-2.0.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
+  ' \
+  /nix/store/n61f4ihh0msqm2r4gkcip5civa96a87d-responsively-app-2.0.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
+  ' \
+  /nix/store/j29bjk542axh6j9i03h4qxr5343ssisf-responsively-app-2.0.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- responsively-app
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- responsively-app
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- responsively-app
