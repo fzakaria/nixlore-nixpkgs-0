@@ -1,15 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] [Backport staging-nixos-26.05] kernel updates for 2026-12-06 (#598210)
-Date: Sun, 06 Dec 2026 04:44:32 +0000
-Message-ID: <598203.patch.be0dc38bec9b@nixpkgs.nixlore.dev>
-In-Reply-To: <598203@nixpkgs.nixlore.dev>
-References: <598203@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/24] linux_6_18: 6.18.66 -> 6.18.67
+Date: Sun, 06 Dec 2026 04:44:33 +0000
+Message-ID: <598202.patch.3aec458147c6@nixpkgs.nixlore.dev>
+In-Reply-To: <598202@nixpkgs.nixlore.dev>
+References: <598202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598203/commits/be0dc38bec9bd745a0c222419c98d7dd70b452d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598202/commits/3aec458147c6862c0ff0a3897c3bcf8993410d17
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit be0dc38bec9bd745a0c222419c98d7dd70b452d5 is a merge and has no patch of its own.]
+(cherry picked from commit 61e1dd066f37b4eab58cf04cea4e08c8b2a19a1f)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 5a05fb02b0d1..1dd68e4e923b 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -20,8 +20,8 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.66",
+-        "hash": "sha256:1a8i328l9yv6gdawz23avdp47cshsrlshfp9d9jw0mmbrjmv887c",
++        "version": "6.18.67",
++        "hash": "sha256:0k55l31lvh9rbx3aw6bz3gqfbf1kcccgbd8md4zibj4qj75sw0ai",
+         "lts": true
+     },
+     "7.3": {
