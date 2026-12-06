@@ -1,21 +1,15 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Sun, 06 Dec 2026 14:16:33 +0000
-Message-ID: <598263.r6211158819@nixpkgs.nixlore.dev>
-In-Reply-To: <598263@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev>
+Subject: Re: [Cosmic] Some apps takes a lot of time to launch
+Date: Sun, 06 Dec 2026 14:17:30 +0000
+Message-ID: <598309.c7458866961@nixpkgs.nixlore.dev>
+In-Reply-To: <598309@nixpkgs.nixlore.dev>
+References: <598309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#pullrequestreview-6211158819
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598309#issuecomment-7458866961
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It seems to be working fine on my Token2 Dual Octo. Thank you very much! 
-
-Goodbye, P256
-
-Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
+I don't know how to add the Cosmic label
