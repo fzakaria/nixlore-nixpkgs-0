@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mark Wicks" <1709696+mawicks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] btrfs-auto-snapshot: 2.1.1 -> 2.1.2
-Date: Sun, 06 Dec 2026 17:28:42 +0000
-Message-ID: <598381.patch.c3e7661a8dd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] odin: use package version instead of build date for ODIN_VERSION_RAW
+Date: Sun, 06 Dec 2026 17:28:43 +0000
+Message-ID: <598381.patch.633c886ae002@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/c3e7661a8dd49b0f1ff65b72e86d08427d05518c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/633c886ae002e3a6b568905cdd8002ca2ed2910f
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bt/btrfs-auto-snapshot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+build_odin.sh derives ODIN_VERSION_RAW from the git commit date, falling
+back to the current date when .git is missing (as with fetchFromGitHub).
+Builds made after the release month therefore reported the wrong version
+(e.g. dev-2026-12 for dev-2026-11a) and were not reproducible.
 
-diff --git a/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix b/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
-index 698860a09c49..24cc9e8619ca 100644
---- a/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
-+++ b/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
-@@ -14,14 +14,14 @@
+Also add versionCheckHook to catch regressions.
+---
+ pkgs/by-name/od/odin/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+index 4fe772cee451..32ed8b0d0d42 100644
+--- a/pkgs/by-name/od/odin/package.nix
++++ b/pkgs/by-name/od/odin/package.nix
+@@ -7,6 +7,7 @@
+   cmake,
+   nix-update-script,
+   llvmPackages,
++  versionCheckHook,
+   enableBox2d ? true,
  }:
- assert syslogSupport -> util-linux != null;
- stdenv.mkDerivation rec {
--  version = "2.1.1";
-+  version = "2.1.2";
-   pname = "btrfs-auto-snapshot";
  
-   src = fetchFromGitHub {
-     owner = "hunleyd";
-     repo = "btrfs-auto-snapshot";
-     rev = "v${version}";
--    hash = "sha256-QpXD0u593BYONjscXSc7oZGUydygs/Hfk3A7MOpn8jQ=";
-+    hash = "sha256-+BWQz19pmbqminHbz4Cu/q6/bsgQSsxJyFVCZq1gZyw=";
-   };
+@@ -51,6 +52,12 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace src/build_settings.cpp \
+       --replace-fail "arm64-apple-macosx" "arm64-apple-darwin"
  
-   dontBuild = true;
++    # build_odin.sh falls back to the build date for the version string when
++    # there's no .git directory. Use the package version instead.
++    substituteInPlace build_odin.sh \
++      --replace-fail 'GIT_DATE=$(date +"%Y-%m")' \
++                     'GIT_DATE=${lib.removePrefix "dev-" finalAttrs.version}'
++
+     rm -r vendor/raylib/{linux,macos,wasm,windows}
+ 
+     patchShebangs --build build_odin.sh
+@@ -107,6 +114,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++  doInstallCheck = true;
++
+   meta = {
+     description = "Fast, concise, readable, pragmatic and open sourced programming language";
+     downloadPage = "https://github.com/odin-lang/Odin";
