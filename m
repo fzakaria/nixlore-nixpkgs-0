@@ -1,13 +1,13 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql_17 (without sandbox)
-Date: Tue, 10 Nov 2026 23:09:43 +0000
-Message-ID: <448752.closed.1794352183@nixpkgs.nixlore.dev>
-In-Reply-To: <448752@nixpkgs.nixlore.dev>
-References: <448752@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/rpcs3
+Date: Sun, 06 Dec 2026 21:28:42 +0000
+Message-ID: <448667.closed.1796592522@nixpkgs.nixlore.dev>
+In-Reply-To: <448667@nixpkgs.nixlore.dev>
+References: <448667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448752
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448667
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
