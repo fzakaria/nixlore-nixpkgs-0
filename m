@@ -1,27 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchgit: miscellaneous tidying
-Date: Sun, 06 Dec 2026 05:35:11 +0000
-Message-ID: <595660.rc4815326692@nixpkgs.nixlore.dev>
-In-Reply-To: <595660.rc4788568410@nixpkgs.nixlore.dev>
-References: <595660@nixpkgs.nixlore.dev> <595660.rc4788568410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxy-switchboard-server/client: init at 0.3.1
+Date: Sun, 06 Dec 2026 08:02:45 +0000
+Message-ID: <595568.c7454094629@nixpkgs.nixlore.dev>
+In-Reply-To: <595568@nixpkgs.nixlore.dev>
+References: <595568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660#discussion_r4815326692
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595568#issuecomment-7454094629
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-> @@ -788,9 +788,29 @@ Additionally, the following optional arguments can be given:
-> [...]
-> +  }
-> +  ```
-> +  :::
-> +
->  *`postFetch`* (String)
->  
-> -: Shell code executed after the repository has been fetched successfully.
-> +: Shell code executed after the repository has been fetched successfully and immediately before the output hash is calculated.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ahhh, you're right. I had thought this was for `postCheckout`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8133
