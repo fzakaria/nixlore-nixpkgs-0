@@ -1,33 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vitaliymaz.vscode-svg-previewer: 0.7.0 -> 0.8.0
-Date: Sun, 06 Dec 2026 09:17:58 +0000
-Message-ID: <598259.patch.21abacf37cb5@nixpkgs.nixlore.dev>
-In-Reply-To: <598259@nixpkgs.nixlore.dev>
-References: <598259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonplus: 0.6.8 -> 0.6.10
+Date: Sun, 06 Dec 2026 09:26:10 +0000
+Message-ID: <598258.c7455111175@nixpkgs.nixlore.dev>
+In-Reply-To: <598258@nixpkgs.nixlore.dev>
+References: <598258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598259/commits/21abacf37cb54c36c4cbd3d58bb801f963e9042b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598258#issuecomment-7455111175
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f87e2c80e57c..2b2a5ecc5d41 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5153,8 +5153,8 @@ let
-         mktplcRef = {
-           name = "vscode-svg-previewer";
-           publisher = "vitaliymaz";
--          version = "0.7.0";
--          hash = "sha256-iX+Js2Pqz1gLDwrihuYtDwQG4ek7GiOhL3M0j3jHF/Y=";
-+          version = "0.8.0";
-+          hash = "sha256-1+K8k6gGBTUDzVIdIrjldeHzdoyUvSH30QMh4pabfNY=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/vitaliymaz.vscode-svg-previewer/changelog";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 598258`
+Commit: [`cd805319933eb5895c3b47421adf8965ee911e81`](https://github.com/NixOS/nixpkgs/commit/cd805319933eb5895c3b47421adf8965ee911e81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd805319933eb5895c3b47421adf8965ee911e81..pull/598258/head))
+Merge: [`e006b878723469692085b91ad3faff5c038ae231`](https://github.com/NixOS/nixpkgs/commit/e006b878723469692085b91ad3faff5c038ae231)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/47632365084/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- protonplus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- protonplus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
