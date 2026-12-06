@@ -1,15 +1,30 @@
-From: "CoderDayton" <CoderDayton@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nightcap: init at 0.6.0
-Date: Sat, 05 Dec 2026 09:54:55 +0000
-Message-ID: <595036.c7436044283@nixpkgs.nixlore.dev>
-In-Reply-To: <595036@nixpkgs.nixlore.dev>
-References: <595036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-10-25 -> sdk-v0.0.5-unstable-2026-11-29
+Date: Sun, 06 Dec 2026 09:44:28 +0000
+Message-ID: <595050.c7455337359@nixpkgs.nixlore.dev>
+In-Reply-To: <595050@nixpkgs.nixlore.dev>
+References: <595050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#issuecomment-7436044283
-X-GitHub-Login: CoderDayton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595050#issuecomment-7455337359
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mocktail subdirectory is hardcoded (MOCKTAIL_INSTALL_RUNTIME_DIR in CMakeLists.txt, and the RPATH points at it), so $out/libexec/mocktail is expected. Both relicensing consents are in now, so it should be fine to take it out of draft.
+@delafthi wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: delafthi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
