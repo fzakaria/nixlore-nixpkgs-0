@@ -1,46 +1,24 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_qucs-s:_25.2.0_=E2=86=92_26.2.0?=
-Date: Sun, 06 Dec 2026 16:07:49 +0000
-Message-ID: <598358.patch.4ec21450a375@nixpkgs.nixlore.dev>
-In-Reply-To: <598358@nixpkgs.nixlore.dev>
-References: <598358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] zat: 0.5.3 -> 0.5.4
+Date: Sun, 06 Dec 2026 16:10:42 +0000
+Message-ID: <598359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598358/commits/4ec21450a3756a25a43e9e2e752399ba8c21ea63
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598359
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qucs-s/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593751.
 
-diff --git a/pkgs/by-name/qu/qucs-s/package.nix b/pkgs/by-name/qu/qucs-s/package.nix
-index c53546c3ee8a..7d94f047a308 100644
---- a/pkgs/by-name/qu/qucs-s/package.nix
-+++ b/pkgs/by-name/qu/qucs-s/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qucs-s";
--  version = "25.2.0";
-+  version = "26.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "ra3xdh";
-     repo = "qucs_s";
-     tag = finalAttrs.version;
--    hash = "sha256-U5XLjWKOXNjgYtlccNsPT1nUnEGi3NhkJ36jan2OSAw=";
-+    hash = "sha256-k/zQcpovKqbC7upGDHJH7zgf4FjlkGbEuOpjlU2laho=";
-   };
- 
-   postPatch = ''
-@@ -40,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
-       qucs/CMakeLists.txt \
-       qucs-transcalc/CMakeLists.txt \
-       qucs-attenuator/CMakeLists.txt \
--      qucs-s-spar-viewer/CMakeLists.txt \
-       ; do
-       substituteInPlace "$filename" \
-         --replace-fail 'fixup_bundle(' 'message(\"nixpkgs will not fixup_bundle: \" '
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598359
+base-commit: 506c9fb7f8cdffbbdba440ddd847cf7aa782d06e
