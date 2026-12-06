@@ -1,33 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Sun, 06 Dec 2026 17:57:33 +0000
-Message-ID: <597441.rc4818030930@nixpkgs.nixlore.dev>
-In-Reply-To: <597441.patch.e1a9b2941216@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev> <597441.patch.e1a9b2941216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc: Add the ability to cross-compile a stage3 bindist
+Date: Sun, 06 Dec 2026 18:28:05 +0000
+Message-ID: <597366.rc4818150334@nixpkgs.nixlore.dev>
+In-Reply-To: <597366.patch.890eabfe0ffc@nixpkgs.nixlore.dev>
+References: <597366@nixpkgs.nixlore.dev> <597366.patch.890eabfe0ffc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#discussion_r4818030930
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597366#discussion_r4818150334
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-> @@ -584,21 +595,18 @@ let
-> [...]
-> -          if [ -n "$(find accounts -path '*/keys/*.key' -print -quit)" ]; then
-> -            printf 'Y\n' | lego migrate --account-only --path .
-> +          # Saftey belt: check whether the account key exists.
-> +          # If not, something went wrong and we could run into concurrency and permssion issues here,
-> +          # when lego run would try to create the account
-> +          if [ ! -n "$(find accounts -name '${
-> +            lib.escapeShellArg (if (data.email != null) then data.email else placeholderEmail)
-> +          }.key')" ]; then
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -389,6 +393,10 @@ assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == std
+>  assert lib.assertMsg (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+>    "GHC >= 9.6 can't be cross-compiled. If you meant to build a GHC cross-compiler, use `buildPackages`.";
+>  
+> +assert
+> +  enableStage3
+> +  -> lib.versionAtLeast version "10.1.20261114" && stdenv.hostPlatform != stdenv.targetPlatform;
+> +
 
-```suggestion
-          if [ ! -n "$(find accounts -name ${
-            lib.escapeShellArg (if (data.email != null) then data.email else placeholderEmail)
-          }.key)" ]; then
-```
-
-use of `escapeShellArg` makes the quotes obsolete
+Doesn't this essentially mean that the above assert ("can't be cross-compiled") is now wrong? Shouldn't we rather try to hook this up in a way that allows us to build this stage3 via something like `pkgsCross.xxx.haskell.compiler.ghcHEAD` or so?
