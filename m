@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "indium114" <indium114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.twilio: 9.13.1 -> 9.14.0
-Date: Sun, 06 Dec 2026 15:57:00 +0000
-Message-ID: <598353.patch.d214edbc2a92@nixpkgs.nixlore.dev>
-In-Reply-To: <598353@nixpkgs.nixlore.dev>
-References: <598353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pandora-launcher-unwrapped: fix sandboxing support
+Date: Sun, 06 Dec 2026 16:02:41 +0000
+Message-ID: <598354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598353/commits/d214edbc2a92afb8ff23b3faaa528dd90138a13f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598354
+X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twilio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Uses the patch from https://github.com/Moulberry/PandoraLauncher/pull/551 to fix sandboxing
 
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index 6e4d9132169d..601d67a3a63f 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "twilio";
--  version = "9.13.1";
-+  version = "9.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "twilio";
-     repo = "twilio-python";
-     tag = finalAttrs.version;
--    hash = "sha256-UNZCYAFtYjep/qUXJmhnVsjjACSE6QPdM6FgqiBkfhU=";
-+    hash = "sha256-S+WHzNpRqrqAn2TPaRGeWNyq3T27VNbjheoOkjO2pRM=";
-   };
- 
-   # https://github.com/twilio/twilio-python/pull/919
+Modified by me to fix conflicts with the current source
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598354
+base-commit: dda137241bb2ecc034fb780f986f2d0a9f7a4099
