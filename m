@@ -1,17 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zat: 0.5.3 -> 0.5.4
-Date: Sun, 06 Dec 2026 14:46:59 +0000
-Message-ID: <593751.r6211283841@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 16:03:25 +0000
+Message-ID: <593751.c7460391563@nixpkgs.nixlore.dev>
 In-Reply-To: <593751@nixpkgs.nixlore.dev>
 References: <593751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593751#pullrequestreview-6211283841
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593751#issuecomment-7460391563
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/06ab2041-c86a-45fc-beeb-236df224a6c1
+## `nixpkgs-review` result
 
-consider vendoring the patch
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593751`
+Commit: `e0744c34295cbe2592c80521a635fe9ec3fd8ebd`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- zat
