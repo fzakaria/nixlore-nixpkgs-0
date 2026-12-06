@@ -1,12 +1,12 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvectorscale: vendor Cargo.lock and regenerate it in updateScript
-Date: Sun, 06 Dec 2026 04:12:57 +0000
-Message-ID: <598193.c7451311295@nixpkgs.nixlore.dev>
-In-Reply-To: <598193@nixpkgs.nixlore.dev>
-References: <598193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kclvm_cli: vendor Cargo.lock and regenerate it in updateScript, 0.11.0 -> 0.11.2
+Date: Sun, 06 Dec 2026 04:16:38 +0000
+Message-ID: <598194.c7451363196@nixpkgs.nixlore.dev>
+In-Reply-To: <598194@nixpkgs.nixlore.dev>
+References: <598194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598193#issuecomment-7451311295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598194#issuecomment-7451363196
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 598193`
-Commit: `d533b5b55d33a232aa271be6b19b3ba6957adf99`
+Command: `nixpkgs-review pr 598194`
+Commit: `3c7bb0f0df3e3dc2bd8448a0d90c0971923c51f8`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 4 packages built:
+  ✅ 2 packages built:
 
-- postgresql15Packages.pgvectorscale
-- postgresql16Packages.pgvectorscale
-- postgresql17Packages.pgvectorscale
-- postgresqlPackages.pgvectorscale (postgresql18Packages.pgvectorscale)
+- kcl
+- kclvm_cli
