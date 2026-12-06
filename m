@@ -1,42 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowler: 5.53.0 -> 5.54.0
-Date: Sun, 06 Dec 2026 23:57:48 +0000
-Message-ID: <598513.patch.0d8970a936f5@nixpkgs.nixlore.dev>
-In-Reply-To: <598513@nixpkgs.nixlore.dev>
-References: <598513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.221 -> 3.1.222
+Date: Sun, 06 Dec 2026 23:57:56 +0000
+Message-ID: <598514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598513/commits/0d8970a936f57491ee421135bd1fa4f0433e946d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598514
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prowler-cloud/prowler/compare/5.53.0...5.54.0
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.221...3.1.222
 
-Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.54.0
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.222/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pr/prowler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
-index ca1ce05f6889..60b824b52dba 100644
---- a/pkgs/by-name/pr/prowler/package.nix
-+++ b/pkgs/by-name/pr/prowler/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "prowler";
--  version = "5.53.0";
-+  version = "5.54.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "prowler-cloud";
-     repo = "prowler";
-     tag = finalAttrs.version;
--    hash = "sha256-de7yCvuqW9gbOPutiCl5VAl0sBb9DmLYd4CwrGLgCLQ=";
-+    hash = "sha256-GnsSHuEDmrKk8tkW5YVo1et6MrziOQGaCRA/SA/sc7E=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/598514
+base-commit: 78d4db283fc9774569f489427dc772b24bdfa08a
