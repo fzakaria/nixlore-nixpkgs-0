@@ -1,31 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyatmo: 9.9.1 -> 9.9.4
-Date: Sun, 06 Dec 2026 06:20:49 +0000
-Message-ID: <597999.c7452914257@nixpkgs.nixlore.dev>
-In-Reply-To: <597999@nixpkgs.nixlore.dev>
-References: <597999@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_5.19.18_=E2=86=92_5.20.39?=
+Date: Sun, 06 Dec 2026 08:05:37 +0000
+Message-ID: <598018.c7454129387@nixpkgs.nixlore.dev>
+In-Reply-To: <598018@nixpkgs.nixlore.dev>
+References: <598018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597999#issuecomment-7452914257
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598018#issuecomment-7454129387
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 597999`
-Commit: [`5bdd3e1deecd6cd8fca5c0b2fa81dddb58309db7`](https://github.com/NixOS/nixpkgs/commit/5bdd3e1deecd6cd8fca5c0b2fa81dddb58309db7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bdd3e1deecd6cd8fca5c0b2fa81dddb58309db7..pull/597999/head))
-Merge: [`4e89b8fecd77b7c2055d67e4951047355bb8cad5`](https://github.com/NixOS/nixpkgs/commit/4e89b8fecd77b7c2055d67e4951047355bb8cad5)
+Command: `nixpkgs-review pr 598018`
+Commit: [`dedc4348a6afa63becb5410ae0f720da49f3452a`](https://github.com/NixOS/nixpkgs/commit/dedc4348a6afa63becb5410ae0f720da49f3452a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dedc4348a6afa63becb5410ae0f720da49f3452a..pull/598018/head))
+Merge: [`78a55089bfa10dd1a2fe816d478e2267b5d88d4e`](https://github.com/NixOS/nixpkgs/commit/78a55089bfa10dd1a2fe816d478e2267b5d88d4e)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47616140611/attempts/1
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/47624195135/attempts/1
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :x: 2 packages failed to build:
+- nchat
 
-- python313Packages.pyatmo
-- python314Packages.pyatmo
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- nchat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nchat
