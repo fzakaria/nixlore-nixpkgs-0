@@ -1,15 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: firefox-esr-140-unwrapped
-Date: Sun, 06 Dec 2026 01:40:49 +0000
-Message-ID: <595119.closed.1796521249@nixpkgs.nixlore.dev>
-In-Reply-To: <595119@nixpkgs.nixlore.dev>
-References: <595119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastrpc: init at 1.0.10
+Date: Sun, 06 Dec 2026 10:35:33 +0000
+Message-ID: <595228.c7455969748@nixpkgs.nixlore.dev>
+In-Reply-To: <595228@nixpkgs.nixlore.dev>
+References: <595228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595119
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#issuecomment-7455969748
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please add the `Assisted-by` trailer to your commit as per [the "Transparency" section of the AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency)
