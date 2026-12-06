@@ -1,17 +1,15 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.firsttris.vscode-jest-runner: 0.4.151 -> 0.4.152
-Date: Sun, 06 Dec 2026 15:12:23 +0000
-Message-ID: <598249.r6211394196@nixpkgs.nixlore.dev>
-In-Reply-To: <598249@nixpkgs.nixlore.dev>
-References: <598249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] styx-cli: 4.0.0 -> 5.0.0-rc.0
+Date: Sun, 06 Dec 2026 15:12:33 +0000
+Message-ID: <598266.c7459652732@nixpkgs.nixlore.dev>
+In-Reply-To: <598266@nixpkgs.nixlore.dev>
+References: <598266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598249#pullrequestreview-6211394196
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598266#issuecomment-7459652732
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: TheMaxMur <TheMaxMur@users.noreply.github.com>
+Is an rc but is marked stable, im not merging it tho. Marking as draft so bot doesn't open a new pr in the future
