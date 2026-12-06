@@ -1,23 +1,19 @@
-From: "sydneymeyer" <sydneymeyer@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/security/acme: default keyType policy
-Date: Sun, 06 Dec 2026 02:59:25 +0000
-Message-ID: <597512.c7450351959@nixpkgs.nixlore.dev>
-In-Reply-To: <597512@nixpkgs.nixlore.dev>
-References: <597512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lib.systems: add ARM64EC MinGW and i686 LLVM MinGW
+Date: Sun, 06 Dec 2026 06:50:18 +0000
+Message-ID: <597544.rc4815577626@nixpkgs.nixlore.dev>
+In-Reply-To: <597544.rc4803681683@nixpkgs.nixlore.dev>
+References: <597544@nixpkgs.nixlore.dev> <597544.rc4803681683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597512#issuecomment-7450351959
-X-GitHub-Login: sydneymeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544#discussion_r4815577626
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello Lucas, thanks a bunch for the explanation.
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
 
-From a consitency standpoint that makes sense, of course.
+This does actually fix it, YES!! 🥳 
 
-For my part, i run a lot of NixOS containers and therefore have thought about situations running into Let's Encrypts rate limiting issues when rebuilding containers, but this (upstream changing e.g. keytype defaults) might have indeed become a problem in certain situations, weren't it for you guys consideration for issues like this one while developing the module. Love it.
-
-Personally, i'm good with closing the issue.
-
-Again, thank you for your reply.
+Feel free to add `fixes https://github.com/NixOS/nixpkgs/issues/585156`.
