@@ -1,45 +1,73 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] openafs: Add myself as maintainer
-Date: Sun, 06 Dec 2026 22:05:10 +0000
-Message-ID: <598486.patch.ff52249f9c3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] openafs: Remove unneeded /usr/include, /usr/src substitution
+Date: Sun, 06 Dec 2026 22:05:11 +0000
+Message-ID: <598486.patch.f006c5fcf1b0@nixpkgs.nixlore.dev>
 In-Reply-To: <598486@nixpkgs.nixlore.dev>
 References: <598486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598486/commits/ff52249f9c3e6999195609dc69175befa7823309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598486/commits/f006c5fcf1b0880072c5f53e48e3e3c519bc0acc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit b1d3aa011422aa9857759231eef87b5c2ed46ca2)
+(cherry picked from commit c3016a169900e4bbfdfa26847d10b4cb431b9c1a)
 ---
- pkgs/by-name/op/openafs/cellservdb.nix | 1 +
- pkgs/by-name/op/openafs/package.nix    | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/by-name/op/openafs/module.nix  | 8 --------
+ pkgs/by-name/op/openafs/package.nix | 8 --------
+ 2 files changed, 16 deletions(-)
 
-diff --git a/pkgs/by-name/op/openafs/cellservdb.nix b/pkgs/by-name/op/openafs/cellservdb.nix
-index 96956e1d2444..38798b3b4f74 100644
---- a/pkgs/by-name/op/openafs/cellservdb.nix
-+++ b/pkgs/by-name/op/openafs/cellservdb.nix
-@@ -15,6 +15,7 @@ fetchurl {
-     description = "GRAND.CENTRAL.ORG Public CellServDB";
-     homepage = "https://grand.central.org/csdb.html";
-     maintainers = [
-+      lib.maintainers.andersk
-       lib.maintainers.quentin
-     ];
-     # As a database, CellServDB is not copywritten.
+diff --git a/pkgs/by-name/op/openafs/module.nix b/pkgs/by-name/op/openafs/module.nix
+index 1764e8f2ab24..b64d4688c274 100644
+--- a/pkgs/by-name/op/openafs/module.nix
++++ b/pkgs/by-name/op/openafs/module.nix
+@@ -8,7 +8,6 @@
+   flex,
+   bison,
+   kernel,
+-  glibc,
+   perl,
+   libtool_2,
+   libkrb5,
+@@ -50,13 +49,6 @@ stdenv.mkDerivation {
+ 
+   preConfigure = ''
+     patchShebangs .
+-    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
+-      echo "Patch /usr/include and /usr/src in $i"
+-      substituteInPlace $i \
+-        --replace "/usr/include" "${glibc.dev}/include" \
+-        --replace "/usr/src" "${kernelBuildDir}"
+-    done
+-
+     ./regen.sh -q
+   '';
+ 
 diff --git a/pkgs/by-name/op/openafs/package.nix b/pkgs/by-name/op/openafs/package.nix
-index 287a78cbad5f..bcd1f7f86536 100644
+index bcd1f7f86536..d53f14d86925 100644
 --- a/pkgs/by-name/op/openafs/package.nix
 +++ b/pkgs/by-name/op/openafs/package.nix
-@@ -153,6 +153,7 @@ stdenv.mkDerivation {
-     license = lib.licenses.ipl10;
-     platforms = lib.platforms.linux;
-     maintainers = [
-+      lib.maintainers.andersk
-       lib.maintainers.spacefrogg
-     ];
-   };
+@@ -9,7 +9,6 @@
+   automake,
+   flex,
+   bison,
+-  glibc,
+   perl,
+   libkrb5,
+   libxslt,
+@@ -72,13 +71,6 @@ stdenv.mkDerivation {
+ 
+   preConfigure = ''
+     patchShebangs .
+-    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
+-      echo "Patch /usr/include and /usr/src in $i"
+-      substituteInPlace $i \
+-        --replace "/usr/include" "${glibc.dev}/include" \
+-        --replace "/usr/src" "$TMP"
+-    done
+-
+     for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*.xml; do
+       substituteInPlace "''${i}" --replace "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
+         "${docbook_xml_dtd_43}/xml/dtd/docbook/docbookx.dtd"
