@@ -1,47 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.yara-x: 1.23.0 -> 1.25.0
-Date: Sun, 06 Dec 2026 17:28:24 +0000
-Message-ID: <598381.patch.9fb3c83c574a@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] icloudpd: 1.34.0 -> 1.35.0
+Date: Sun, 06 Dec 2026 17:28:25 +0000
+Message-ID: <598381.patch.bab3c29e3b5d@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/9fb3c83c574a20f1536b1715e8cec446f99da84b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/bab3c29e3b5da8ffb59219e92ef417cd9d27353a
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+upstream changelog: https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.35.0
 ---
- pkgs/development/python-modules/yara-x/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ic/icloudpd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
-index 8f8e4642f772..78ccf0c414fd 100644
---- a/pkgs/development/python-modules/yara-x/default.nix
-+++ b/pkgs/development/python-modules/yara-x/default.nix
-@@ -9,21 +9,21 @@
+diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
+index a5b9a42947ca..b1cf539bbe89 100644
+--- a/pkgs/by-name/ic/icloudpd/package.nix
++++ b/pkgs/by-name/ic/icloudpd/package.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "yara-x";
--  version = "1.23.0";
-+  version = "1.25.0";
+ python314Packages.buildPythonApplication (finalAttrs: {
+   pname = "icloudpd";
+-  version = "1.34.0";
++  version = "1.35.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
+     owner = "icloud-photos-downloader";
+     repo = "icloud_photos_downloader";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-wLgciyPaDeashJhnlpsKEDFN6H3GdZnTKNiiVLCfD4g=";
-+    hash = "sha256-ZznwAyL5OJUAzHSkBs0bd/PxBWxSlcUS2s5XRJrMrVY=";
+-    hash = "sha256-wMexR4222bsmZH058uyKngYCORAfgpzU6xBB5i/1FDU=";
++    hash = "sha256-rhX+8RdiwhnwSUEwXBOiABDv67t44PAIcYhlTVLd8Mw=";
    };
  
-   buildAndTestSubdir = "py";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-MGFtimHxaGe6kJZWIKCD/gGo4gW0yw11zNn7GPL8i70=";
-+    hash = "sha256-KkB2Z6i33iv043f9Qi8Iwv+OmY4m1fyKqlJ1DGvNffM=";
-   };
- 
-   nativeBuildInputs = [
+   pythonRelaxDeps = true;
