@@ -1,65 +1,125 @@
-From: "Mika Tammi" <mikatammi@gmail.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] haskellPackages.risc-v: unbreak with upstream bound patch
-Date: Sun, 06 Dec 2026 17:00:23 +0000
-Message-ID: <598371.patch.8d30653c8bad@nixpkgs.nixlore.dev>
-In-Reply-To: <598371@nixpkgs.nixlore.dev>
-References: <598371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] live555: 2026.01.12 -> 2026.12.04
+Date: Sun, 06 Dec 2026 17:01:12 +0000
+Message-ID: <598370.c7461234563@nixpkgs.nixlore.dev>
+In-Reply-To: <598370@nixpkgs.nixlore.dev>
+References: <598370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371/commits/8d30653c8bad7a22b2649df9b4722b15131afd3d
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598370#issuecomment-7461234563
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Signed-off-by: Mika Tammi <mikatammi@gmail.com>
----
- pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml  | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix      | 2 --
- 3 files changed, 7 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9179086e0402..b47848b11b55 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -362,6 +362,13 @@ with haskellLib;
-     hash = "sha256-cf5BTgDcTa8Jr+M8OvwgMvajCfAorZtNlFtH6wCQmMU=";
-   }) super.lion;
- 
-+  # 2026-12-07: Allow clash-prelude 1.10
-+  # https://github.com/strake/risc-v.hs/pull/1
-+  risc-v = appendPatch (fetchpatch {
-+    url = "https://github.com/strake/risc-v.hs/commit/309ff169ff4d0553edb665a9d37fc9a7a44208eb.patch";
-+    hash = "sha256-LxiQAjjNcbn6AZMlHXD5F7/fQiH7UJ5fA7d9eig3MYE=";
-+  }) super.risc-v;
-+
-   # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
-   # https://github.com/phadej/spdx/issues/64
-   spdx = doJailbreak super.spdx;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 680fe40cf33b..eee144c22ec7 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5333,7 +5333,6 @@ broken-packages:
-   - rigel-viz # failure in job https://hydra.nixos.org/build/233251060 at 2023-09-02
-   - ring-buffers # failure in job https://hydra.nixos.org/build/233259860 at 2023-09-02
-   - rings # failure in job https://hydra.nixos.org/build/252730924 at 2024-03-16
--  - risc-v # 2026-03-12 (too strict bound on clash-prelude)
-   - riscv-isa # failure in job https://hydra.nixos.org/build/233192811 at 2023-09-02
-   - risk-weaver # failure in job https://hydra.nixos.org/build/295096664 at 2025-04-22
-   - rison # failure in job https://hydra.nixos.org/build/233231694 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index fa85b9566be2..eb1d1e54b027 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -618379,8 +618379,6 @@ self: {
-       ];
-       description = "RISC-V";
-       license = lib.licenses.bsd3;
--      hydraPlatforms = lib.platforms.none;
--      broken = true;
-     }
-   ) { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review rev 6122ea8218e9` (bump commit, on `master`). The follow-up commit cf51f949c653 only changes `src.urls` and `passthru.updateScript`, and leaves the live555 output path unchanged.
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- animeko
+
+  :x: 2 packages failed to build:
+
+- camera-streamer
+- kphotoalbum
+
+  :white_check_mark: 85 packages built:
+
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- cantata
+- castero
+- cat9-wrapped
+- ctune
+- durden-wrapped
+- eaglemode
+- gemrb
+- gopro-tool
+- ideamaker
+- kdePackages.elisa
+- kdePackages.kasts
+- kdePackages.phonon-vlc
+- libvlc
+- libvlcpp
+- live555
+- megaglest
+- mfaomp
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.distroav
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-advanced-masks
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-aitum-stream-suite
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-bilibili-stream
+- obs-studio-plugins.obs-browser-transition
+- obs-studio-plugins.obs-color-monitor
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-dir-watch-media
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-markdown
+- obs-studio-plugins.obs-media-controls
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-plugin-countdown
+- obs-studio-plugins.obs-recursion-effect
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-rgb-levels
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-scene-as-transition
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-stroke-glow-shadow
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-vnc
+- obs-studio-plugins.obs-wayland-hotkeys
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.pixel-art
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- pipeworld-wrapped
+- prio-wrapped
+- pympress
+- python313Packages.python-vlc
+- python314Packages.python-vlc
+- reaper
+- vlc
+- vlc-bittorrent
+- xarcan
+
+Both failures are unrelated to this PR and also fail on Hydra for `master`:
+- `camera-streamer`: fails in libcamera's `controls.h` (`'span' is not a member of 'std'`), [hydra build 354474981](https://hydra.nixos.org/build/354474981)
+- `kphotoalbum`: fails in phonon's `videowidget.h` (`'AspectRatio' has not been declared`), [hydra build 356373893](https://hydra.nixos.org/build/356373893)
+
+Assisted by Claude Code (Claude Opus 5.5).
