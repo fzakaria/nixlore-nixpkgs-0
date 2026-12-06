@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] igir: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:42 +0000
-Message-ID: <598159.patch.9a3225c5a2f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] inko: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:43 +0000
+Message-ID: <598159.patch.d242c1a50171@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/9a3225c5a2f711d8d8e8fe2b86be87d7b8146f0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/d242c1a5017179435c0aca76de319a6e7ecff6e9
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4de54eccc2926e930c3687ff95277a4c83d666e)
+(cherry picked from commit 616ce6bf177d097cc2f885f9ab09f945eb0cd624)
 ---
- pkgs/by-name/ig/igir/package.nix | 4 ++--
+ pkgs/by-name/in/inko/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index 3a1cbce88f6f..38bcb30ca519 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -10,7 +10,7 @@
- 
-   libusb1,
-   libuv,
+diff --git a/pkgs/by-name/in/inko/package.nix b/pkgs/by-name/in/inko/package.nix
+index 0926cf00221d..ea68ebd95668 100644
+--- a/pkgs/by-name/in/inko/package.nix
++++ b/pkgs/by-name/in/inko/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   llvm,
+   libffi,
 -  libz,
 +  zlib,
-   lz4,
-   sdl2-compat,
-   systemdLibs,
-@@ -40,7 +40,7 @@ buildNpmPackage rec {
-     (lib.getLib stdenv.cc.cc)
-     libusb1
-     libuv
+   libxml2,
+   ncurses,
+   stdenv,
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [
+     libffi
 -    libz
 +    zlib
-     lz4
-     sdl2-compat
-     systemdLibs
+     libxml2
+     ncurses
+     (lib.getLib stdenv.cc.cc)
