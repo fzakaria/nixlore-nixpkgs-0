@@ -1,34 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] nixos/mediagoblin: fix package evaluation
-Date: Sun, 06 Dec 2026 17:29:13 +0000
-Message-ID: <598381.patch.4f1e00b684cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] flexget: 3.22.14 -> 3.22.17
+Date: Sun, 06 Dec 2026 17:29:14 +0000
+Message-ID: <598381.patch.d3fcc1e52c48@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/4f1e00b684cbb632153638e6c7b496de0ea55782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/d3fcc1e52c4837940c9579aab31834f0847dc227
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/mediagoblin.nix | 4 ++--
+ pkgs/by-name/fl/flexget/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/mediagoblin.nix b/nixos/modules/services/web-apps/mediagoblin.nix
-index 934afe082dae..936c82890bec 100644
---- a/nixos/modules/services/web-apps/mediagoblin.nix
-+++ b/nixos/modules/services/web-apps/mediagoblin.nix
-@@ -53,9 +53,9 @@ let
-       ]
-     );
+diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
+index e4c6a5398c6f..46c2acc2383f 100644
+--- a/pkgs/by-name/fl/flexget/package.nix
++++ b/pkgs/by-name/fl/flexget/package.nix
+@@ -7,14 +7,14 @@
  
--  finalPackage = cfg.package.python.buildEnv.override {
-+  finalPackage = cfg.package.pythonPackages.python.buildEnv.override {
-     extraLibs =
--      with cfg.package.python.pkgs;
-+      with cfg.package.pythonPackages;
-       [
-         (toPythonModule cfg.package)
-       ]
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "flexget";
+-  version = "3.22.14";
++  version = "3.22.17";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Flexget";
+     repo = "Flexget";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zWEYO4F2NScFh7U8ybXb0oStW0GPVPjqQ6a7nRhSxEM=";
++    hash = "sha256-UyvF9r5BOVYfQcAvSDlh+rAOSCSIvn4zHIXiKv83sus=";
+   };
+ 
+   pythonRelaxDeps = true;
