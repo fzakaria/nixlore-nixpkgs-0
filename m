@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] prismlauncher: 11.1.1 -> 12.0.0
-Date: Sun, 06 Dec 2026 00:48:25 +0000
-Message-ID: <598147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher: 11.1.1 -> 12.0.0
+Date: Sun, 06 Dec 2026 00:48:26 +0000
+Message-ID: <598147.patch.550a49a2e796@nixpkgs.nixlore.dev>
+In-Reply-To: <598147@nixpkgs.nixlore.dev>
+References: <598147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598147/commits/550a49a2e79608127cc5c8dd0e4cf14d2c3e4bb5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596117.
+Diff: https://github.com/PrismLauncher/PrismLauncher/compare/11.1.1...12.0.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/PrismLauncher/PrismLauncher/releases/tag/12.0.0
+(cherry picked from commit 657d5509bdd678705dd2233ce6dd1540b72f6c94)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598147
-base-commit: 44e7fc5725f6cc9bc021397e62450ea64a665053
+ pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+index 4cf2a6596708..a077f7f7892b 100644
+--- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
++++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+@@ -27,13 +27,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prismlauncher-unwrapped";
+-  version = "11.1.1";
++  version = "12.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "PrismLauncher";
+     repo = "PrismLauncher";
+     tag = finalAttrs.version;
+-    hash = "sha256-vSCiCDatoRnA1vpqLDuelC/2cBCKp+fXGT/O0DYjHuk=";
++    hash = "sha256-+a6KG47bjzExzImkAVWj6wLnERwaMyAraEkp4YxfpOo=";
+   };
+ 
+   postUnpack = ''
