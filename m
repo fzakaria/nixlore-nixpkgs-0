@@ -1,39 +1,24 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] netbsd.libterminfo: set meta.platforms to netbsd
+Subject: [PATCH 0/1] [Backport release-26.11] kryoptic: vendor Cargo.lock and regenerate it in updateScript
 Date: Sun, 06 Dec 2026 20:33:39 +0000
-Message-ID: <598446.patch.70820d337d30@nixpkgs.nixlore.dev>
-In-Reply-To: <598446@nixpkgs.nixlore.dev>
-References: <598446@nixpkgs.nixlore.dev>
+Message-ID: <598447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598446/commits/70820d337d30825b53ed90a76042a49a81c1ab10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598447
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the package never worked on x86_64-linux
-see https://hydra.nixos.org/job/nixpkgs/unstable/netbsd.libterminfo.x86_64-linux/all
+Bot-based backport to `release-26.11`, triggered by a label in #598196.
 
-(cherry picked from commit 021dd7dffbdcf9db98b7c55891e23da07c28f0ea)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/os-specific/bsd/netbsd/pkgs/libterminfo.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/libterminfo.nix b/pkgs/os-specific/bsd/netbsd/pkgs/libterminfo.nix
-index c02410a52ed2..abfe85e5c506 100644
---- a/pkgs/os-specific/bsd/netbsd/pkgs/libterminfo.nix
-+++ b/pkgs/os-specific/bsd/netbsd/pkgs/libterminfo.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   mkDerivation,
-   bsdSetupHook,
-   netbsdSetupHook,
-@@ -41,4 +42,6 @@ mkDerivation {
-     make -C $BSDSRCDIR/share/terminfo $makeFlags BINDIR=$out/share install
-   '';
-   extraPaths = [ "share/terminfo" ];
-+
-+  meta.platforms = lib.platforms.netbsd;
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/598447
+base-commit: e0950a8cc01a424eee1f1873076bcc6fc054e7e2
