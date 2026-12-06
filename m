@@ -1,39 +1,39 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] vscode-extensions.ms-dotnettools.csdevkit: libz -> zlib
-Date: Sun, 06 Dec 2026 01:24:01 +0000
-Message-ID: <598159.patch.2d96fb08c0bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] vscode-extensions.ms-dotnettools.csharp: libz -> zlib
+Date: Sun, 06 Dec 2026 01:24:02 +0000
+Message-ID: <598159.patch.eb32c17ff23f@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/2d96fb08c0bf48322ea77b8b47cd5e346c4887d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/eb32c17ff23f5c41eefa1f1fc1d5b428b835b5f9
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d2aa9af0e54ba7b247d319f682aefa162b16748)
+(cherry picked from commit 01ca37d7ca32ab59c6cd61f434eb3fba62c88751)
 ---
- .../vscode/extensions/ms-dotnettools.csdevkit/default.nix     | 4 ++--
+ .../vscode/extensions/ms-dotnettools.csharp/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-index 96eeea294b2d..f9341d332eb6 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+index e226a6cfca1e..c607d0b79f2b 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+@@ -6,7 +6,7 @@
    autoPatchelfHook,
    icu,
    openssl,
 -  libz,
 +  zlib,
    glibc,
-   libxml2,
    libkrb5,
-@@ -48,7 +48,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   coreutils,
+@@ -63,7 +63,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     (lib.getLib glibc) # libgcc_s.so.1
      (lib.getLib icu) # libicui18n.so libicuuc.so
      (lib.getLib libkrb5) # libgssapi_krb5.so
-     (lib.getLib libxml2) # libxml2.so.2
 -    (lib.getLib libz) # libz.so.1
 +    (lib.getLib zlib) # libz.so.1
      (lib.getLib openssl) # libopenssl.so.3
