@@ -1,15 +1,35 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: enable structuredAttrs
-Date: Sun, 06 Dec 2026 19:11:03 +0000
-Message-ID: <597986.merged.1796584263@nixpkgs.nixlore.dev>
-In-Reply-To: <597986@nixpkgs.nixlore.dev>
-References: <597986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmnl: enable strictDeps, structuredAttrs, modernize
+Date: Sun, 06 Dec 2026 19:39:52 +0000
+Message-ID: <598016.r6212750968@nixpkgs.nixlore.dev>
+In-Reply-To: <598016@nixpkgs.nixlore.dev>
+References: <598016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597986
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598016#pullrequestreview-6212750968
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7ca5c6ea056ab7027d0283ed12f2aa811c8df6dc.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598016 --package libmnl --additional-package libmnl.tests`
+Commit: `797fa4ba3800bce6a07701c1b53c3b04756b758f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- libmnl.tests.pkg-config
+
+  ✅ 1 package built:
+
+- libmnl
+
+Reviewed-by: maevii <maevii@users.noreply.github.com>
