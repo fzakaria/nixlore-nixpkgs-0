@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/13]_openafs:_1.8.16.1_=E2=86=92_1.8.17,_packaging?= =?utf-8?q?_cleanup?=
-Date: Sun, 06 Dec 2026 08:51:08 +0000
-Message-ID: <597211.c7454680692@nixpkgs.nixlore.dev>
-In-Reply-To: <597211@nixpkgs.nixlore.dev>
-References: <597211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update ghc914 attribute to ghc-9.14.2
+Date: Sun, 06 Dec 2026 10:41:26 +0000
+Message-ID: <597156.rc4816365803@nixpkgs.nixlore.dev>
+In-Reply-To: <597156.patch.e50e4b52865b@nixpkgs.nixlore.dev>
+References: <597156@nixpkgs.nixlore.dev> <597156.patch.e50e4b52865b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597211#issuecomment-7454680692
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597156#discussion_r4816365803
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -272482,7 +272482,7 @@ self: {
+>      }
+>    ) { };
+>  
+> -  ghc-exactprint_1_14_3_0 = callPackage (
+> +  ghc-exactprint_1_14_4_0 = callPackage (
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8135
+This is now unfortunate since we can no longer run hackage2nix on haskell-updates without re-instanting this change manually now.
