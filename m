@@ -1,49 +1,89 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.ppx_deriving_hash: 0.1.4 -> 0.1.5
-Date: Sun, 06 Dec 2026 20:01:52 +0000
-Message-ID: <598431.patch.6bc7f2c6e58f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.charon: 2026.08.15 -> 2026.12.06
+Date: Sun, 06 Dec 2026 20:01:53 +0000
+Message-ID: <598431.patch.9f41cde99bd2@nixpkgs.nixlore.dev>
 In-Reply-To: <598431@nixpkgs.nixlore.dev>
 References: <598431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598431/commits/6bc7f2c6e58fc651f41901a8eb87a6ecb31af811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598431/commits/9f41cde99bd2bfc6fe333de7c2d7f5d4b54cafb4
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-assisted by codex
+ocamlPackages.aeneas: 2026.08.15 -> 2026.12.06
 ---
- .../ocaml-modules/ppx_deriving_hash/default.nix      | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/aeneas/default.nix |  4 ++--
+ pkgs/development/ocaml-modules/charon/default.nix | 10 ++++++++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_deriving_hash/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_hash/default.nix
-index a3ebb1afa970..59e9993ac919 100644
---- a/pkgs/development/ocaml-modules/ppx_deriving_hash/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_deriving_hash/default.nix
-@@ -12,8 +12,8 @@ let
-   param =
-     if lib.versionAtLeast ppxlib.version "0.36" then
-       {
--        version = "0.1.4";
--        hash = "sha256-5EYz9DwAdFW+KmE+9B+iTpsBvHJ9sMt3Dhamgz6oLUU=";
-+        version = "0.1.5";
-+        hash = "sha256-zpHpRd54yzMvVb5C5buMXnW8LhP3L4LE2rTkWwmaaU8=";
-       }
-     else
-       {
-@@ -31,6 +31,14 @@ buildDunePackage (finalAttrs: {
-     inherit (param) hash;
+diff --git a/pkgs/development/ocaml-modules/aeneas/default.nix b/pkgs/development/ocaml-modules/aeneas/default.nix
+index 7fe508b5a6d1..92042fcd11cc 100644
+--- a/pkgs/development/ocaml-modules/aeneas/default.nix
++++ b/pkgs/development/ocaml-modules/aeneas/default.nix
+@@ -18,7 +18,7 @@
+ buildDunePackage (finalAttrs: {
+   pname = "aeneas";
+   # Keep aeneas and charon in sync
+-  version = "${charon.version}-daa85d7";
++  version = "${charon.version}-7d2dc39";
+   __structuredAttrs = true;
+ 
+   minimalOCamlVersion = "5.1";
+@@ -27,7 +27,7 @@ buildDunePackage (finalAttrs: {
+     owner = "AeneasVerif";
+     repo = "aeneas";
+     tag = "nightly-${finalAttrs.version}";
+-    hash = "sha256-NuJi6a99GzS/SLvM4wGUTBN4Td2XqD4Ei61eCR8zHWs=";
++    hash = "sha256-m+M+yrAJ/iK/6+xNiQpDKppyhngAG1zcWEFdW51ycgo=";
    };
  
-+  # OCaml 5.5 allocates in these two polymorphic recursive list tests.
-+  postPatch = lib.optionalString (lib.versionAtLeast finalAttrs.version "0.1.4") ''
-+    sed -i '/"list2" >::/i #if OCAML_VERSION < (5, 5, 0) || OCAML_VERSION >= (5, 6, 0)' test/alloc.ml
-+    sed -i '/"list2" >::/a #endif' test/alloc.ml
-+    sed -i '/"list" >::/i #if OCAML_VERSION < (5, 5, 0) || OCAML_VERSION >= (5, 6, 0)' test/giltho/alloc.ml
-+    sed -i '/"list" >::/a #endif' test/giltho/alloc.ml
-+  '';
-+
+   sourceRoot = "${finalAttrs.src.name}/src";
+diff --git a/pkgs/development/ocaml-modules/charon/default.nix b/pkgs/development/ocaml-modules/charon/default.nix
+index db85e9cfaab5..3876534ff57e 100644
+--- a/pkgs/development/ocaml-modules/charon/default.nix
++++ b/pkgs/development/ocaml-modules/charon/default.nix
+@@ -5,34 +5,40 @@
+ 
+   # propagatedBuildInputs,
+   easy_logging,
++  logs,
+   name_matcher_parser,
+   ppx_deriving,
++  ppx_deriving_hash,
+   unionFind,
+   visitors,
+   yojson,
++  zarith,
+ 
+   nix-update-script,
+ }:
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "charon";
+-  version = "2026.08.15";
++  version = "2026.12.06";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "AeneasVerif";
+     repo = "charon";
+     tag = "nightly-${finalAttrs.version}";
+-    hash = "sha256-ecRxops1EdgTulggQDA2yCFxjMp1LNnF5EEWTIsyIZw=";
++    hash = "sha256-5UTpmGmFgsDZyP0LtpBZfgGsGHpuprT27xPMeS3v/xE=";
+   };
+ 
    propagatedBuildInputs = [
-     ppxlib
+     easy_logging
++    logs
+     name_matcher_parser
      ppx_deriving
++    ppx_deriving_hash
+     unionFind
+     visitors
+     yojson
++    zarith
+   ];
+ 
+   # The charon-ml test suite requires pre-generated `.llbc` fixtures produced by
