@@ -1,75 +1,110 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "Tomas Virgl" <739690+tvi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] xmltoman: Fix executable shebangs
-Date: Sun, 06 Dec 2026 17:28:16 +0000
-Message-ID: <598381.patch.ce5ccec21a37@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] reth: 1.9.3 -> 2.11.0
+Date: Sun, 06 Dec 2026 17:28:17 +0000
+Message-ID: <598381.patch.2bb210472ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/ce5ccec21a37bcaf572b7868779e32f38bb5442e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/2bb210472ff1dbffb461f33b2e77b5dde0a61c93
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/paradigmxyz/reth/releases/tag/v2.11.0
+Assisted-by: Codex (GPT-6)
 ---
- pkgs/by-name/xm/xmltoman/package.nix | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ pkgs/by-name/re/reth/package.nix | 37 ++++++++++++++++++++++++++++----
+ 1 file changed, 33 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xm/xmltoman/package.nix b/pkgs/by-name/xm/xmltoman/package.nix
-index 754d33cb61bd..623acca6b97f 100644
---- a/pkgs/by-name/xm/xmltoman/package.nix
-+++ b/pkgs/by-name/xm/xmltoman/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/re/reth/package.nix b/pkgs/by-name/re/reth/package.nix
+index 9ac86127ae94..75889164cbef 100644
+--- a/pkgs/by-name/re/reth/package.nix
++++ b/pkgs/by-name/re/reth/package.nix
+@@ -1,40 +1,66 @@
+ {
    lib,
-   stdenvNoCC,
++  aws-lc,
    fetchFromGitHub,
-+  makeWrapper,
-   perlPackages,
-   perl,
-   installShellFiles,
-@@ -21,6 +22,7 @@ stdenvNoCC.mkDerivation rec {
++  gnum4,
+   libgit2,
++  libxml2,
++  llvmPackages_23,
+   nix-update-script,
++  perl,
+   pkg-config,
+   rust-jemalloc-sys,
+   rustPlatform,
++  writableTmpDirAsHomeHook,
+   zlib,
+   zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "reth";
+-  version = "1.9.3";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "paradigmxyz";
+     repo = "reth";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-zTSwRSSZDINHEkbtTiLP3mgod9lDzFrPxMXq88NTOAM=";
++    hash = "sha256-HA041qzWEN+KfsAyc2vcpcuV5aVWBKoCqMfg9FjtKGk=";
+   };
+ 
+-  cargoHash = "sha256-WDe75Sg7y4GfH3dSfY48aXrIBe89skj1VW0NcgtLEVU=";
++  cargoHash = "sha256-jLupFbptiNn9KpGj+fZSRBzwuUeVSMCxj0wpB5XyKng=";
+ 
    nativeBuildInputs = [
-     perl
-     installShellFiles
-+    makeWrapper
++    gnum4
++    llvmPackages_23.clang
++    perl
+     pkg-config
+     rustPlatform.bindgenHook
    ];
  
    buildInputs = [
-@@ -33,17 +35,31 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
++    aws-lc
+     libgit2
++    libxml2
++    llvmPackages_23.llvm
+     rust-jemalloc-sys
+     zlib
+     zstd
+   ];
  
--    mkdir -p $out
--    perl xmltoman xml/xmltoman.1.xml > xmltoman.1
--    perl xmltoman xml/xmlmantohtml.1.xml > xmlmantohtml.1
--    install -d $out/bin $out/share/xmltoman
--    install -m 0755 xmltoman xmlmantohtml $out/bin
-+    mkdir -p $out/bin $out/share/xmltoman
-+    install -m 0755 xmltoman xmlmantohtml "$out/bin"
-+    patchShebangs "$out/bin/xmltoman" "$out/bin/xmlmantohtml"
-+    wrapProgram "$out/bin/xmltoman" --set PERL5LIB $PERL5LIB
-+    wrapProgram "$out/bin/xmlmantohtml" --set PERL5LIB $PERL5LIB
++  env = {
++    LLVM_SYS_231_PREFIX = "${llvmPackages_23.llvm.dev}";
 +
-+    "$out/bin/xmltoman" xml/xmltoman.1.xml > xmltoman.1
-+    "$out/bin/xmltoman" xml/xmlmantohtml.1.xml > xmlmantohtml.1
-     install -m 0644 xmltoman.dtd xmltoman.css xmltoman.xsl $out/share/xmltoman
-     installManPage *.1
++    # The source archive does not contain Git metadata.
++    VERGEN_GIT_SHA = "0000000000000000000000000000000000000000";
++    VERGEN_GIT_DESCRIBE = "v${finalAttrs.version}";
++    VERGEN_GIT_DIRTY = "false";
++  };
++
++  # The integration tests start local RPC and snapshot servers.
++  __darwinAllowLocalNetworking = true;
++
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
+   # Some tests fail due to I/O that is unfriendly with nix sandbox.
+   checkFlags = [
+     "--skip=builder::tests::block_number_node_config_test"
+@@ -44,11 +70,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=cli::tests::parse_env_filter_directives"
+   ];
  
-     runHook postInstall
-   '';
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$" ];
++  };
  
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheckPhase
-+
-+    "$out/bin/xmltoman" <(echo '<xml/>')
-+    "$out/bin/xmlmantohtml" <(echo '<xml/>')
-+
-+    runHook postInstallCheckPhase
-+  '';
-+
    meta = {
-     description = "Two very simple scripts for converting xml to groff or html";
-     homepage = "https://github.com/atsb/xmltoman";
+     description = "Modular Ethereum execution client in Rust by Paradigm";
+     homepage = "https://github.com/paradigmxyz/reth";
++    changelog = "https://github.com/paradigmxyz/reth/releases/tag/v${finalAttrs.version}";
+     license = with lib.licenses; [
+       mit
+       asl20
