@@ -1,36 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: fix CloseRFCOMM method
-Date: Sun, 06 Dec 2026 23:57:11 +0000
-Message-ID: <598510.c7467454657@nixpkgs.nixlore.dev>
-In-Reply-To: <598510@nixpkgs.nixlore.dev>
-References: <598510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prowler: 5.53.0 -> 5.54.0
+Date: Sun, 06 Dec 2026 23:57:47 +0000
+Message-ID: <598513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598510#issuecomment-7467454657
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598513
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/prowler-cloud/prowler/compare/5.53.0...5.54.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.54.0
 
-Command: `nixpkgs-review pr 598510`
-Commit: [`6938eeb4bea983421f43b94b5a91827266830ef2`](https://github.com/NixOS/nixpkgs/commit/6938eeb4bea983421f43b94b5a91827266830ef2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6938eeb4bea983421f43b94b5a91827266830ef2..pull/598510/head))
-Merge: [`e263eaf3191db1d1d2e2be2cc71295f41f207d06`](https://github.com/NixOS/nixpkgs/commit/e263eaf3191db1d1d2e2be2cc71295f41f207d06)
+## Things done
 
-Triggered by @maxbrunet (32458727)
-Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/47718690864/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- blueman
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- blueman
+GitHub: https://github.com/NixOS/nixpkgs/pull/598513
+base-commit: 4b6f3cbe1ed6a84e0e41babff9502b588c563853
