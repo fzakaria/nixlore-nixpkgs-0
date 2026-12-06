@@ -1,38 +1,55 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pykcs11: 1.5.18 -> 1.5.21
-Date: Sun, 06 Dec 2026 04:16:48 +0000
-Message-ID: <598195.patch.57c101f5fc68@nixpkgs.nixlore.dev>
-In-Reply-To: <598195@nixpkgs.nixlore.dev>
-References: <598195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kryoptic: vendor Cargo.lock and regenerate it in updateScript
+Date: Sun, 06 Dec 2026 04:20:08 +0000
+Message-ID: <598196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598195/commits/57c101f5fc6874deeed8198bde2da78e9a446e22
-X-GitHub-Login: sergioia-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598196
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b89a427730aca27db2de286b12a490d58be7ec6d)
----
- pkgs/development/python-modules/pykcs11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change the vendored lockfile from a patch into the file itself, then have nix-update regenerate it with --generate-lockfile.
 
-diff --git a/pkgs/development/python-modules/pykcs11/default.nix b/pkgs/development/python-modules/pykcs11/default.nix
-index 51a54bdee1d4..dcee581be833 100644
---- a/pkgs/development/python-modules/pykcs11/default.nix
-+++ b/pkgs/development/python-modules/pykcs11/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "pykcs11";
--  version = "1.5.18";
-+  version = "1.5.21";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Ev2HizaYIdgMG+ihQMheig+xNY/Kq6ZspmhpITaS8ic=";
-+    hash = "sha256-WBpS7dKdMzpCC1tCLdoLiKFMXsf6iYtY62lpRFo+RVQ=";
-   };
- 
-   build-system = [ setuptools ];
+This does affect the output derivation, but only because the vendored packages are now available under /build/cargo-vendor-dir/ instead of /build/kryoptic-$version-vendor/.
+
+Cherry-picked from #598188
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598196
+base-commit: 1a2907d8ca13949c1bfc8e29ac415487c7e5cd78
