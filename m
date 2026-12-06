@@ -1,89 +1,39 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell.packages.ghc914.ghc-exactprint: override source in place
-Date: Sun, 06 Dec 2026 11:36:32 +0000
-Message-ID: <598288.patch.7c1cd44e2a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell.packages.ghc914.skeletest: fix ambiguous Seq.toList
+Date: Sun, 06 Dec 2026 11:36:33 +0000
+Message-ID: <598288.patch.9bb06baca5b1@nixpkgs.nixlore.dev>
 In-Reply-To: <598288@nixpkgs.nixlore.dev>
 References: <598288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598288/commits/7c1cd44e2a94def096cae639ed844348f4030c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598288/commits/9bb06baca5b17c188123454a61b7079883aff3a4
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restore the generated Hackage package set and set the ghc-exactprint 1.14.4.0
-version and source hash in the GHC 9.14 override.
+GHC 9.14.2 bundles containers 0.8, whose Data.Sequence exports toList. Hide that export where skeletest already imports Data.Foldable under the same qualifier. This lets toml-reader run its tests and unblocks weeder.
 ---
- .../configuration-ghc-9.14.x.nix              | 33 +++++++++++--------
- .../haskell-modules/hackage-packages.nix      |  6 ++--
- 2 files changed, 23 insertions(+), 16 deletions(-)
+ .../haskell-modules/configuration-ghc-9.14.x.nix         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index 7599a94a9e04..bfbcf85aa598 100644
+index bfbcf85aa598..3ddca40212df 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -84,19 +84,26 @@ with haskellLib;
-   # Version upgrades
-   #
+@@ -128,6 +128,15 @@ with haskellLib;
+   ormolu = doDistribute self.ormolu_0_9_0_0;
+   fourmolu = doDistribute self.fourmolu_0_21_0_0;
  
--  ghc-exactprint_1_14_4_0 = addBuildDepends [
--    # cabal2nix drops conditional block: impl (ghc >= 9.14)
--    self.containers
--    self.Diff
--    self.directory
--    self.filepath
--    self.ghc-paths
--    self.silently
--    self.syb
--    self.HUnit
--  ] super.ghc-exactprint_1_14_4_0;
--
--  ghc-exactprint = doDistribute self.ghc-exactprint_1_14_4_0;
-+  ghc-exactprint = doDistribute (
-+    addBuildDepends
-+      [
-+        # cabal2nix drops conditional block: impl (ghc >= 9.14)
-+        self.containers
-+        self.Diff
-+        self.directory
-+        self.filepath
-+        self.ghc-paths
-+        self.silently
-+        self.syb
-+        self.HUnit
-+      ]
-+      (
-+        overrideCabal (drv: {
-+          version = "1.14.4.0";
-+          sha256 = "0s504pwqd5h488v9gp5sfwk0y0r89myr83vlmcs8cjhbnq5hkfb4";
-+        }) super.ghc-exactprint_1_14_3_0
-+      )
-+  );
-   ghc-lib = doDistribute self.ghc-lib_9_14_1_20251220;
-   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_14_1_20251220;
-   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_14_2_0;
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 21798ef04aec..10a229090ba5 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -272474,7 +272474,7 @@ self: {
-     }
-   ) { };
- 
--  ghc-exactprint_1_14_4_0 = callPackage (
-+  ghc-exactprint_1_14_3_0 = callPackage (
-     {
-       mkDerivation,
-       base,
-@@ -272487,8 +272487,8 @@ self: {
-     }:
-     mkDerivation {
-       pname = "ghc-exactprint";
--      version = "1.14.4.0";
--      sha256 = "0s504pwqd5h488v9gp5sfwk0y0r89myr83vlmcs8cjhbnq5hkfb4";
-+      version = "1.14.3.0";
-+      sha256 = "11kmxnlrs3axz2bsnhxdljhc6pg1pfdbwb53lpklzqrssbrnw6p6";
-       isLibrary = true;
-       isExecutable = true;
-       libraryHaskellDepends = [
++  # With containers 0.8, Data.Sequence and Data.Foldable both export toList.
++  skeletest = overrideCabal (drv: {
++    postPatch = drv.postPatch or "" + ''
++      substituteInPlace src/Skeletest/Internal/{CLI,Snapshot,Spec/Tree}.hs \
++        --replace-fail 'import Data.Sequence qualified as Seq' \
++          'import Data.Sequence qualified as Seq hiding (toList)'
++    '';
++  }) super.skeletest;
++
+   inherit
+     (
+       let
