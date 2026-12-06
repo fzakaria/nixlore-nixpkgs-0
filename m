@@ -1,24 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: lint, format update script, switch to sri hashes
-Date: Sun, 06 Dec 2026 10:27:25 +0000
-Message-ID: <598229.rc4816319434@nixpkgs.nixlore.dev>
-In-Reply-To: <598229.rc4815901638@nixpkgs.nixlore.dev>
-References: <598229@nixpkgs.nixlore.dev> <598229.rc4815901638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rure: use the upstream Cargo.lock
+Date: Sun, 06 Dec 2026 10:38:11 +0000
+Message-ID: <598183.c7456001684@nixpkgs.nixlore.dev>
+In-Reply-To: <598183@nixpkgs.nixlore.dev>
+References: <598183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598229#discussion_r4816319434
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598183#issuecomment-7456001684
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
-> @@ -84,11 +85,31 @@ def get_hash(kernel: KernelRelease):
->          .decode()
->          .strip()
->      )
-> -    return f"sha256:{hash}"
-> +
-> +    sri_hash = (
-
-Changed to nix store prefetch-file to get the sri hash directly.
+Does `rure` now publish a new release every time `regex` (i.e. `rust-regex`) publishes a new release? This has not been the case in the past and it would prevent us from using the latest `rust-regex` for `rure` with this scheme.
