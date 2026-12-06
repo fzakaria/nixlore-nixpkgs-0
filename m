@@ -1,17 +1,15 @@
-From: "SirBerg" <SirBerg@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] volanta: 1.18.1 -> 1.19.2
-Date: Sun, 06 Dec 2026 13:51:37 +0000
-Message-ID: <597966.r6211046741@nixpkgs.nixlore.dev>
-In-Reply-To: <597966@nixpkgs.nixlore.dev>
-References: <597966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_reproxy:_1.7.5_=E2=86=92_1.7.6?=
+Date: Sun, 06 Dec 2026 13:54:29 +0000
+Message-ID: <597993.merged.1796565269@nixpkgs.nixlore.dev>
+In-Reply-To: <597993@nixpkgs.nixlore.dev>
+References: <597993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597966#pullrequestreview-6211046741
-X-GitHub-Login: SirBerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597993
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SirBerg <SirBerg@users.noreply.github.com>
+Merged into master as 152e0318db8214f38a28e1f241138aeccaf704ef.
