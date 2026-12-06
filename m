@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib.systems: add ARM64EC MinGW and i686 LLVM MinGW
-Date: Sun, 06 Dec 2026 11:59:54 +0000
-Message-ID: <597544.merged.1796558394@nixpkgs.nixlore.dev>
-In-Reply-To: <597544@nixpkgs.nixlore.dev>
-References: <597544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ell: enable strictDeps, enable structuredAttrs, modernize
+Date: Sun, 06 Dec 2026 13:34:07 +0000
+Message-ID: <597516.r6210934740@nixpkgs.nixlore.dev>
+In-Reply-To: <597516@nixpkgs.nixlore.dev>
+References: <597516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597544
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597516#pullrequestreview-6210934740
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 238fd9bd5818dfcd0c0acda3b24721a11177c3ec.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
