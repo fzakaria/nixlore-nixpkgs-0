@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] breseq: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:27 +0000
-Message-ID: <598159.patch.5e3167599a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] cargo-bazel: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:28 +0000
+Message-ID: <598159.patch.9b19e4d4c880@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/5e3167599a531434703e67a12677c901683f2c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/9b19e4d4c880913c0e73387d97fccf237526bdbd
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 98e74b1d181c7563ae08c4766820ef5e6629f3ab)
+(cherry picked from commit e1ed107c3d4c9a941a066e2777c584558cd6a19c)
 ---
- pkgs/by-name/br/breseq/package.nix | 4 ++--
+ pkgs/by-name/ca/cargo-bazel/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/br/breseq/package.nix b/pkgs/by-name/br/breseq/package.nix
-index 6a1855c6d588..f170db4e3478 100644
---- a/pkgs/by-name/br/breseq/package.nix
-+++ b/pkgs/by-name/br/breseq/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   callPackage,
-   nix-update-script,
+diff --git a/pkgs/by-name/ca/cargo-bazel/package.nix b/pkgs/by-name/ca/cargo-bazel/package.nix
+index 4b206b6c04d6..e889fde74bdd 100644
+--- a/pkgs/by-name/ca/cargo-bazel/package.nix
++++ b/pkgs/by-name/ca/cargo-bazel/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchCrate,
+   rustPlatform,
 -  libz,
 +  zlib,
-   libtool,
-   bash,
-   perl,
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     bash
-     perl
--    libz
-+    zlib
-     libtool
-   ];
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-KWcxZxzDbiBfBpr37M6HoqHMCYXq6sTVxU9KR3PIiJc=";
+   };
+ 
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libz;
++  buildInputs = lib.optional stdenv.hostPlatform.isDarwin zlib;
+ 
+   cargoHash = "sha256-wNsGggyKL6CyldPsNADwGKm3HGfxQwjCCOdgzWcAx4g=";
  
