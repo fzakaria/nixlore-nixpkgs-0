@@ -1,35 +1,33 @@
 From: "vitalii" <it-finally@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ember5222
-Date: Sun, 06 Dec 2026 18:25:16 +0000
-Message-ID: <598406.patch.a88d5ce2f130@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] taskopen: add ember5222 to maintainers
+Date: Sun, 06 Dec 2026 18:25:17 +0000
+Message-ID: <598406.patch.4c9f9d5d02f3@nixpkgs.nixlore.dev>
 In-Reply-To: <598406@nixpkgs.nixlore.dev>
 References: <598406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598406/commits/a88d5ce2f13082512c0b0909032f660b55e35af8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598406/commits/4c9f9d5d02f36cac92eac206d5aec5d9924f2fe1
 X-GitHub-Login: ember5222
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ta/taskopen/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0808d34deb40..bf9b47c7a87e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8688,6 +8688,12 @@
-     github = "EmanuelM153";
-     githubId = 134736553;
+diff --git a/pkgs/by-name/ta/taskopen/package.nix b/pkgs/by-name/ta/taskopen/package.nix
+index c997243311d3..2c74ff28ab53 100644
+--- a/pkgs/by-name/ta/taskopen/package.nix
++++ b/pkgs/by-name/ta/taskopen/package.nix
+@@ -38,6 +38,9 @@ buildNimPackage (finalAttrs: {
+     homepage = "https://github.com/ValiValpas/taskopen";
+     platforms = lib.platforms.all;
+     license = lib.licenses.gpl2Plus;
+-    maintainers = [ lib.maintainers.winpat ];
++    maintainers = [
++      lib.maintainers.winpat
++      lib.maintainers.ember5222
++    ];
    };
-+  ember5222 = {
-+    email = "ember5222@pm.me";
-+    name = "vitaly s";
-+    github = "ember5222";
-+    githubId = 192795422;
-+  };
-   embr = {
-     email = "hi@liclac.eu";
-     github = "liclac";
+ })
