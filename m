@@ -1,23 +1,23 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
-Date: Sun, 06 Dec 2026 12:02:53 +0000
-Message-ID: <515601.c7457060060@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 14:03:34 +0000
+Message-ID: <515601.c7458670600@nixpkgs.nixlore.dev>
 In-Reply-To: <515601@nixpkgs.nixlore.dev>
 References: <515601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-7457060060
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-7458670600
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  1. Rename the package from `gnupg_25_experimental` to `gnupg_25`.
+Added the pinentry fix, the default keyservers and explicit configuration variables from #597475.
+Also changed the longdescription. 
 
-I'm fine with either, but my preference is to keep the `_experimental` suffix to clearly indicate to our users the rate of change this branch is seeing. Partial RFC 9980 support in 2.5.24 is an improvement, but the concerns raised by FreePG, @dkg and @dvzrv still apply.
+@stigtsp Is there anything else you would like to consider?
 
-We should also wait for the FreePG 2.5.24 patches to be tagged by them as well. Thanks @peti for getting [an updated patch](https://gitlab.com/freepg/gnupg/-/commit/ddb0a95bd4c6ff7d34a3a3fc0b994f816e9c7880) upstreamed there yesterday.
+Given the amount of community interest in this package, I strongly believe should get this merged as soon as possible.
 
-Let's also go through the changes in #597475, I've had a quick look this morning and there are few things we should consider: Keyserver default, pinentry fix. I'm happy to work on this later today.
-
-Thanks @dstremur for your patience and continued work on this. And yes, let's move this along.
+My preference would be to merge it now with the current pinned FreePG revision and update the patches once the official GnuPG 2.5.24 patch set is tagged. 
+The _experimental suffix makes the status of this package clear to users, and we can make further adjustments as the FreePG patches mature.
