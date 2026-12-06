@@ -1,32 +1,44 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.timescaledb: bump postgresql 19 broken check version
-Date: Sun, 06 Dec 2026 16:11:04 +0000
-Message-ID: <598361.patch.85320fc6a742@nixpkgs.nixlore.dev>
-In-Reply-To: <598361@nixpkgs.nixlore.dev>
-References: <598361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] zat: 0.5.3 -> 0.5.4
+Date: Sun, 06 Dec 2026 16:19:03 +0000
+Message-ID: <598359.c7460620641@nixpkgs.nixlore.dev>
+In-Reply-To: <598359@nixpkgs.nixlore.dev>
+References: <598359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598361/commits/85320fc6a7428337f804445f784a9368e41da641
-X-GitHub-Login: munnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598359#issuecomment-7460620641
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 582ea2f7f60eba7fb8c2005a86108960c6cd0c4b)
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result for [#598359](https://github.com/NixOS/nixpkgs/pull/598359)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 4119a517838b..ad2e083d7c49 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -105,7 +105,7 @@ postgresqlBuildExtension (finalAttrs: {
-       lib.versionOlder postgresql.version "16"
-       ||
-         # Check after next package update.
--        lib.warnIf (finalAttrs.version != "2.32.1") "Is postgresql19Packages.timescaledb still broken?" (
-+        lib.warnIf (finalAttrs.version != "2.32.2") "Is postgresql19Packages.timescaledb still broken?" (
-           lib.versionAtLeast postgresql.version "19"
-         );
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 598359`
+Commit: [`c2c0f89c1e3d72628c8aaf0fa0497ea0b4293f8d`](https://github.com/NixOS/nixpkgs/commit/c2c0f89c1e3d72628c8aaf0fa0497ea0b4293f8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2c0f89c1e3d72628c8aaf0fa0497ea0b4293f8d..pull/598359/head))
+Merge: [`5e98f6aa989a580f477c69ca2d0330fac7b6f76c`](https://github.com/NixOS/nixpkgs/commit/5e98f6aa989a580f477c69ca2d0330fac7b6f76c)
+
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/47672363969/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zat
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zat
