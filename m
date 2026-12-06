@@ -1,37 +1,24 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nix-prefetch-git: remove the now-redundant FETCH_HEAD tag naming
-Date: Sun, 06 Dec 2026 17:47:35 +0000
-Message-ID: <598389.patch.6211f18ae642@nixpkgs.nixlore.dev>
-In-Reply-To: <598389@nixpkgs.nixlore.dev>
-References: <598389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.11] fetchgit: fix deep cloning from tag reference when not leaving `.git`
+Date: Sun, 06 Dec 2026 17:47:41 +0000
+Message-ID: <598390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598389/commits/6211f18ae6429fc2c6257341fe257cb787078440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598390
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7940a2f1849d27a9c7ca3fa90df68f2a7ecacac2)
----
- pkgs/build-support/fetchgit/nix-prefetch-git | 7 -------
- 1 file changed, 7 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #589603.
 
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index 2fe6d71291f2..c9608daa4da4 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -308,13 +308,6 @@ clone(){
-         clean_git fetch origin 'refs/tags/*:refs/tags/*' || echo "warning: failed to fetch some tags" >&2
-     fi
- 
--    # Name tag "$ref" to make `git describe` work reproducibly in `NIX_PREFETCH_GIT_CHECKOUT_HOOK`.
--    # Name only when not leaving `.git` for compatibility purposes.
--    if [[ "$ref" =~ ^refs/tags/ ]] && [[ -z "$leaveDotGit" ]]; then
--        echo "refer to FETCH_HEAD as its original name $ref"
--        clean_git update-ref "$ref" FETCH_HEAD
--    fi
--
-     # Checkout linked sources.
-     if test -n "$fetchSubmodules"; then
-         init_submodules
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598390
+base-commit: 5cac23e446f7a0eda552d80e85cbffc6c0f0d8b0
