@@ -1,27 +1,27 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libxfce4ui: enable strictDeps and structuredAttrs
-Date: Sun, 06 Dec 2026 14:54:31 +0000
-Message-ID: <598331.patch.b71a026c95fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] xfconf: enable strictDeps and structuredAttrs
+Date: Sun, 06 Dec 2026 14:54:32 +0000
+Message-ID: <598331.patch.8a5140853700@nixpkgs.nixlore.dev>
 In-Reply-To: <598331@nixpkgs.nixlore.dev>
 References: <598331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598331/commits/b71a026c95faaabd98c1002332bd96509fb909cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598331/commits/8a514085370092a9b883358d8f80cd043169f96a
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxfce4ui/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/xf/xfconf/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libxfce4ui/package.nix b/pkgs/by-name/li/libxfce4ui/package.nix
-index 0a580612e1a0..97b89c2b2aeb 100644
---- a/pkgs/by-name/li/libxfce4ui/package.nix
-+++ b/pkgs/by-name/li/libxfce4ui/package.nix
-@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-NsTrJ2271v8vMMyiEef+4Rs0KBOkSkKPjfoJdgQU0ds=";
+diff --git a/pkgs/by-name/xf/xfconf/package.nix b/pkgs/by-name/xf/xfconf/package.nix
+index f615ff2f9ab1..b25eeb2b9352 100644
+--- a/pkgs/by-name/xf/xfconf/package.nix
++++ b/pkgs/by-name/xf/xfconf/package.nix
+@@ -35,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-U+Sk7ubBr1ZD1GLQXlxrx0NQdhV/WpVBbnLcc94Tjcw=";
    };
  
 +  strictDeps = true;
@@ -30,13 +30,17 @@ index 0a580612e1a0..97b89c2b2aeb 100644
    nativeBuildInputs = [
      gettext
      perl
-@@ -62,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libgudev
-     libstartup_notification
-     xfconf
+@@ -47,7 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
+     vala # vala bindings require GObject introspection
+   ];
+ 
+-  buildInputs = [ libxfce4util ];
++  buildInputs = [
++    libxfce4util
 +  ]
 +  ++ lib.optionals withIntrospection [
 +    vala # For vapigen.pc and share/vala/Makefile.vapigen
-   ];
++  ];
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ glib ];
+ 
