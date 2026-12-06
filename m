@@ -1,110 +1,76 @@
-From: "Tomas Virgl" <739690+tvi@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] reth: 1.9.3 -> 2.11.0
-Date: Sun, 06 Dec 2026 17:28:17 +0000
-Message-ID: <598381.patch.2bb210472ff1@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] bombsquad: 1.7.63 -> 1.8.6
+Date: Sun, 06 Dec 2026 17:28:18 +0000
+Message-ID: <598381.patch.34e6ac95eebd@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/2bb210472ff1dbffb461f33b2e77b5dde0a61c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/34e6ac95eebd3d1fa69f1863cfe65f3f2fa0f9a8
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/paradigmxyz/reth/releases/tag/v2.11.0
-Assisted-by: Codex (GPT-6)
 ---
- pkgs/by-name/re/reth/package.nix | 37 ++++++++++++++++++++++++++++----
- 1 file changed, 33 insertions(+), 4 deletions(-)
+ pkgs/by-name/bo/bombsquad/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/re/reth/package.nix b/pkgs/by-name/re/reth/package.nix
-index 9ac86127ae94..75889164cbef 100644
---- a/pkgs/by-name/re/reth/package.nix
-+++ b/pkgs/by-name/re/reth/package.nix
-@@ -1,40 +1,66 @@
- {
+diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
+index 0de333726602..096f56b6f1b8 100644
+--- a/pkgs/by-name/bo/bombsquad/package.nix
++++ b/pkgs/by-name/bo/bombsquad/package.nix
+@@ -2,8 +2,10 @@
    lib,
-+  aws-lc,
-   fetchFromGitHub,
-+  gnum4,
-   libgit2,
-+  libxml2,
-+  llvmPackages_23,
-   nix-update-script,
-+  perl,
-   pkg-config,
-   rust-jemalloc-sys,
-   rustPlatform,
-+  writableTmpDirAsHomeHook,
-   zlib,
-   zstd,
- }:
+   stdenv,
+   fetchurl,
+-  python313,
+-  SDL2,
++  python314,
++  sdl3,
++  libglvnd,
++  zstd,
+   cairo,
+   pango,
+   libvorbis,
+@@ -25,11 +27,11 @@ let
+     {
+       x86_64-linux = {
+         name = "BombSquad_Linux_x86_64";
+-        hash = "sha256-zKZpRsyBCTYDJbTwjaP/HFXfYvD9zBhetUGzriB9754=";
++        hash = "sha256-7Y29LfPD5xbnmtCscfo7i03QgAnSPGI9WSR1pwBb8kg=";
+       };
+       aarch64-linux = {
+         name = "BombSquad_Linux_Arm64";
+-        hash = "sha256-Q87KbQqwEOaMiJ4uSgZ3eD8AYKQCoJWPzq7rt9Nu9Co=";
++        hash = "sha256-wToTflonUCtZrP5/zYB/6axTBzTkx1W2ZsW9dRtIJ94=";
+       };
+     }
+     .${stdenv.targetPlatform.system} or (throw "${stdenv.targetPlatform.system} is unsupported.");
+@@ -45,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Note: This version trails behind the latest version by one since the latest
+   # version sometimes gets replaced for minor updates. The builds in /old/ are
+   # stable.
+-  version = "1.7.63";
++  version = "1.8.6";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "reth";
--  version = "1.9.3";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "paradigmxyz";
-     repo = "reth";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zTSwRSSZDINHEkbtTiLP3mgod9lDzFrPxMXq88NTOAM=";
-+    hash = "sha256-HA041qzWEN+KfsAyc2vcpcuV5aVWBKoCqMfg9FjtKGk=";
-   };
- 
--  cargoHash = "sha256-WDe75Sg7y4GfH3dSfY48aXrIBe89skj1VW0NcgtLEVU=";
-+  cargoHash = "sha256-jLupFbptiNn9KpGj+fZSRBzwuUeVSMCxj0wpB5XyKng=";
- 
-   nativeBuildInputs = [
-+    gnum4
-+    llvmPackages_23.clang
-+    perl
-     pkg-config
-     rustPlatform.bindgenHook
-   ];
+   src = fetchurl {
+     url = "https://files.ballistica.net/bombsquad/builds/old/${archive.name}_${finalAttrs.version}.tar.gz";
+@@ -55,13 +57,15 @@ stdenv.mkDerivation (finalAttrs: {
+   sourceRoot = "${archive.name}_${finalAttrs.version}";
  
    buildInputs = [
-+    aws-lc
-     libgit2
-+    libxml2
-+    llvmPackages_23.llvm
-     rust-jemalloc-sys
-     zlib
-     zstd
+-    SDL2
++    sdl3
+     cairo
+     libgcc
++    libglvnd
+     libvorbis
+     openal
+     pango
+-    python313
++    python314
++    zstd
    ];
  
-+  env = {
-+    LLVM_SYS_231_PREFIX = "${llvmPackages_23.llvm.dev}";
-+
-+    # The source archive does not contain Git metadata.
-+    VERGEN_GIT_SHA = "0000000000000000000000000000000000000000";
-+    VERGEN_GIT_DESCRIBE = "v${finalAttrs.version}";
-+    VERGEN_GIT_DIRTY = "false";
-+  };
-+
-+  # The integration tests start local RPC and snapshot servers.
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-   # Some tests fail due to I/O that is unfriendly with nix sandbox.
-   checkFlags = [
-     "--skip=builder::tests::block_number_node_config_test"
-@@ -44,11 +70,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=cli::tests::parse_env_filter_directives"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$" ];
-+  };
- 
-   meta = {
-     description = "Modular Ethereum execution client in Rust by Paradigm";
-     homepage = "https://github.com/paradigmxyz/reth";
-+    changelog = "https://github.com/paradigmxyz/reth/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [
-       mit
-       asl20
+   nativeBuildInputs = [
