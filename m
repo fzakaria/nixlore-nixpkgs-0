@@ -1,15 +1,19 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] zlib: build with cmake
-Date: Sun, 06 Dec 2026 04:05:19 +0000
-Message-ID: <597588.c7451210371@nixpkgs.nixlore.dev>
-In-Reply-To: <597588@nixpkgs.nixlore.dev>
-References: <597588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.112.0 -> 0.114.0
+Date: Sun, 06 Dec 2026 18:11:30 +0000
+Message-ID: <597594.r6212296950@nixpkgs.nixlore.dev>
+In-Reply-To: <597594@nixpkgs.nixlore.dev>
+References: <597594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597588#issuecomment-7451210371
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597594#pullrequestreview-6212296950
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build from my x86_64-linux host completed successfully and without incident for cross building zlib. I consider this to be a win on the merits of what it accomplishes. I'll look more through the details of how later.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
