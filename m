@@ -1,49 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktunnel: 2.5.0 -> 2.6.0
-Date: Sun, 06 Dec 2026 03:56:58 +0000
-Message-ID: <598192.patch.46b2421dfef2@nixpkgs.nixlore.dev>
-In-Reply-To: <598192@nixpkgs.nixlore.dev>
-References: <598192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pgvectorscale: vendor Cargo.lock and regenerate it in updateScript
+Date: Sun, 06 Dec 2026 04:01:31 +0000
+Message-ID: <598193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598192/commits/46b2421dfef2eef9bc2410b702ed93bde2b58af6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598193
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kt/ktunnel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Change the vendored lockfile from a patch into the file itself, then have nix-update regenerate it with --generate-lockfile.
 
-diff --git a/pkgs/by-name/kt/ktunnel/package.nix b/pkgs/by-name/kt/ktunnel/package.nix
-index a405214b8ccd..bad8f3417897 100644
---- a/pkgs/by-name/kt/ktunnel/package.nix
-+++ b/pkgs/by-name/kt/ktunnel/package.nix
-@@ -5,7 +5,7 @@
-   writableTmpDirAsHomeHook,
- }:
- let
--  version = "2.5.0";
-+  version = "2.6.0";
- in
- buildGoModule {
-   pname = "ktunnel";
-@@ -15,7 +15,7 @@ buildGoModule {
-     owner = "omrikiei";
-     repo = "ktunnel";
-     rev = "v${version}";
--    sha256 = "sha256-PFlst+i7ixNrs2dxKyEfCMEsslqcFl5ngy9EJrs9LqQ=";
-+    sha256 = "sha256-IsAuA0xn3614PH5gJ4rAEKqlWw/oJemQCGqfS5o2MKc=";
-   };
- 
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule {
-     "-w"
-   ];
- 
--  vendorHash = "sha256-9RT5NtsuhFGXHYoP9YFrNfQQlbeu1DB7gDkKgTn5z7g=";
-+  vendorHash = "sha256-oGHBHvf8pHlo8UVG44Z94zwWr6v2ZUrHc29AjSdP4mg=";
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
+This does change the package in a diffoscope-relevant manner: the vendored directories are now made available under /build/cargo-vendor-dir/ instead of /build/pgvectorscale-$version-vendor/. But that should be the only difference as the lockfiles are the same.
+
+Cherry-picked from #598188
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598193
+base-commit: 1a2907d8ca13949c1bfc8e29ac415487c7e5cd78
