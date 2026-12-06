@@ -1,38 +1,39 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/53] rusty-bash: regenerate Cargo.lock in updateScript
-Date: Sun, 06 Dec 2026 03:37:35 +0000
-Message-ID: <598188.patch.38b0a178fd97@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/53] screen-pipe: regenerate Cargo.lock in updateScript
+Date: Sun, 06 Dec 2026 03:37:36 +0000
+Message-ID: <598188.patch.1a72efe5c9e8@nixpkgs.nixlore.dev>
 In-Reply-To: <598188@nixpkgs.nixlore.dev>
 References: <598188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/38b0a178fd97e1c0c165301f4ee56f97961e0fb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598188/commits/1a72efe5c9e89725ee69d81efebecda08cc67d9f
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rusty-bash/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/sc/screen-pipe/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ru/rusty-bash/package.nix b/pkgs/by-name/ru/rusty-bash/package.nix
-index 9b21227fe1b0..85af3df70814 100644
---- a/pkgs/by-name/ru/rusty-bash/package.nix
-+++ b/pkgs/by-name/ru/rusty-bash/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/sc/screen-pipe/package.nix b/pkgs/by-name/sc/screen-pipe/package.nix
+index c19dfb46cd01..0a7ca3ef9c36 100644
+--- a/pkgs/by-name/sc/screen-pipe/package.nix
++++ b/pkgs/by-name/sc/screen-pipe/package.nix
+@@ -11,6 +11,7 @@
+   stdenv,
+   alsa-lib,
+   libxcb,
 +  nix-update-script,
  }:
+ rustPlatform.buildRustPackage rec {
+   pname = "screen-pipe";
+@@ -60,6 +61,8 @@ rustPlatform.buildRustPackage rec {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -22,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoLock.lockFile = ./Cargo.lock;
+   doCheck = false; # Tests fail to build
  
-   passthru.shellPath = "/bin/sush";
 +  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
- 
++
    meta = {
-     description = "Bash written with Rust, a.k.a. sushi shell";
+     # Marked broken 2025-11-28 because it has failed on Hydra for at least one year.
+     broken = true;
