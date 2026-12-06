@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xemu: 0.8.139 -> 0.8.140
-Date: Sun, 06 Dec 2026 00:20:31 +0000
-Message-ID: <598141.patch.3bb74a6d7ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <598141@nixpkgs.nixlore.dev>
-References: <598141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libphonenumber: 9.0.43 -> 9.0.45
+Date: Sun, 06 Dec 2026 00:30:40 +0000
+Message-ID: <598142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598141/commits/3bb74a6d7ae256c4f7e56fdcb9fe376d97ecac74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598142
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xemu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/google/libphonenumber/releases/tag/v9.0.45
 
-diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
-index c5234206cc92..b13a09f3fab1 100644
---- a/pkgs/by-name/xe/xemu/package.nix
-+++ b/pkgs/by-name/xe/xemu/package.nix
-@@ -40,13 +40,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xemu";
--  version = "0.8.139";
-+  version = "0.8.140";
- 
-   src = fetchFromGitHub {
-     owner = "xemu-project";
-     repo = "xemu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/oOUjR7Yc6JkTW4Mia49g1jjOtaku/s0fS/cG8wvZws=";
-+    hash = "sha256-o5Jl4BjSa3T9bw414UjkVlvYqHiuCHBT1q/aAnlwU3I=";
- 
-     nativeBuildInputs = [
-       git
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598142
+base-commit: 03c138336448e7b3a7c14bacaf97959b823fe2fe
