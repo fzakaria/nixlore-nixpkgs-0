@@ -1,27 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nightcap: init at 0.6.0
-Date: Sun, 06 Dec 2026 16:49:43 +0000
-Message-ID: <595036.rc4817766011@nixpkgs.nixlore.dev>
-In-Reply-To: <595036.rc4816894378@nixpkgs.nixlore.dev>
-References: <595036@nixpkgs.nixlore.dev> <595036.rc4816894378@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 17:53:08 +0000
+Message-ID: <595036.r6212196541@nixpkgs.nixlore.dev>
+In-Reply-To: <595036@nixpkgs.nixlore.dev>
+References: <595036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#discussion_r4817766011
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#pullrequestreview-6212196541
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nightcap/package.nix b/pkgs/by-name/ni/nightcap/package.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +    "-DMOCKTAIL_DEFAULT_COMPATIBILITY_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_compatibility.json"
-> +    "-DMOCKTAIL_DEFAULT_SIGNING_TRUST_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_signing_certificates.json"
-> +    "-DMOCKTAIL_DEFAULT_DOWNLOAD_SOURCES_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_download_sources.json"
-> +    "-DBUILD_TESTING=OFF"
-> +  ];
-> +
-> +  postInstall = ''
-> +    rm $out/bin/mocktail
+Approved.
 
-it is, the cmake generates a duplicate binary which needs to be removed so that we can symlink that path to libexec
+Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
