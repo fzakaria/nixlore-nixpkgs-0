@@ -1,31 +1,24 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CryptJWT: 0.035 -> 0.038
-Date: Sun, 06 Dec 2026 17:45:31 +0000
-Message-ID: <598388.c7461881618@nixpkgs.nixlore.dev>
-In-Reply-To: <598388@nixpkgs.nixlore.dev>
-References: <598388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] fetchgit: fix deep cloning from tag reference when not leaving `.git`
+Date: Sun, 06 Dec 2026 17:47:31 +0000
+Message-ID: <598389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598388#issuecomment-7461881618
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598389
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #589603.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review`
-Commit: `4f83c02a4762d7140a0e571ebd9f79878df57093`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- perlPackages.CryptJWT (perl5Packages.CryptJWT)
-- hydra
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-Assisted by Claude Code (Claude Opus 5.5).
+GitHub: https://github.com/NixOS/nixpkgs/pull/598389
+base-commit: 0cc731369dab21cc9ec03d292e6a7db518ec259e
