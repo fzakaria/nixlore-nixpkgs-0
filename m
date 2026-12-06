@@ -1,29 +1,42 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/proton-vpn: Add module for splitting and Proton protocols
-Date: Sun, 06 Dec 2026 13:49:08 +0000
-Message-ID: <589141.rc4817048548@nixpkgs.nixlore.dev>
-In-Reply-To: <589141.patch.8ddf6a95fdfe@nixpkgs.nixlore.dev>
-References: <589141@nixpkgs.nixlore.dev> <589141.patch.8ddf6a95fdfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] t3code: 0.1.8 -> 0.1.15
+Date: Sun, 06 Dec 2026 16:12:28 +0000
+Message-ID: <589125.c7460524202@nixpkgs.nixlore.dev>
+In-Reply-To: <589125@nixpkgs.nixlore.dev>
+References: <589125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589141#discussion_r4817048548
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#issuecomment-7460524202
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/proton-vpn.nix b/nixos/modules/programs/proton-vpn.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +  };
-> +
-> +  config = lib.mkMerge [
-> +    {
-> +      assertions = [
-> +        {
-> +          assertion = cfg.protonProtocols.enable -> cfg.gui.enable;
-> +          message = "programs.proton-vpn.protonProtocols.enable requires programs.proton-vpn.gui.enable; the CLI does not currently support Stealth or Smart Protocol.";
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-          message = "programs.proton-vpn.protonProtocols.enable requires programs.proton-vpn.gui.enable, because the CLI does not currently support Stealth or Smart Protocol.";
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 589125`
+Commit: [`42f4ded801ecccc9875e776d4c8acdd92b6b73df`](https://github.com/NixOS/nixpkgs/commit/42f4ded801ecccc9875e776d4c8acdd92b6b73df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42f4ded801ecccc9875e776d4c8acdd92b6b73df..pull/589125/head))
+Merge: [`4732396f2db509204e92d73a891dee623f6bf9fa`](https://github.com/NixOS/nixpkgs/commit/4732396f2db509204e92d73a891dee623f6bf9fa)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/47668083848/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- t3code
