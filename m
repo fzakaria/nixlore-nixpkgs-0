@@ -1,15 +1,17 @@
-From: "gigamonster256" <gigamonster256@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uploadserver: 6.0.5 -> 6.0.6
-Date: Sun, 06 Dec 2026 08:18:44 +0000
-Message-ID: <597771.closed.1796545124@nixpkgs.nixlore.dev>
-In-Reply-To: <597771@nixpkgs.nixlore.dev>
-References: <597771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opdshelf: add package and module
+Date: Sun, 06 Dec 2026 08:23:51 +0000
+Message-ID: <597860.c7454347993@nixpkgs.nixlore.dev>
+In-Reply-To: <597860@nixpkgs.nixlore.dev>
+References: <597860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597771
-X-GitHub-Login: gigamonster256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597860#issuecomment-7454347993
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8134
