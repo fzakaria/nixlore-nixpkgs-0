@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dfreedm" <dfreedm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odo: enable structuredAttrs
-Date: Sun, 06 Dec 2026 03:57:47 +0000
-Message-ID: <598129.merged.1796529467@nixpkgs.nixlore.dev>
-In-Reply-To: <598129@nixpkgs.nixlore.dev>
-References: <598129@nixpkgs.nixlore.dev>
+Subject: Re: Inventory of Crypto libraries
+Date: Sun, 06 Dec 2026 04:21:59 +0000
+Message-ID: <598096.c7451433864@nixpkgs.nixlore.dev>
+In-Reply-To: <598096@nixpkgs.nixlore.dev>
+References: <598096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598129
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7451433864
+X-GitHub-Login: dfreedm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a2907d8ca13949c1bfc8e29ac415487c7e5cd78.
+`tailscale` is currently packaged at `v1.104.7`, but requires an update to [`v1.106.3`](https://tailscale.com/changelog#2026-12-02) or greater to enable hybrid `mlkem768+X25519`
