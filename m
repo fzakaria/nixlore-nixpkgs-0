@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: add support for Elbrus 2000 (e2k) architecture
-Date: Sun, 06 Dec 2026 09:46:37 +0000
-Message-ID: <597868.c7455363459@nixpkgs.nixlore.dev>
-In-Reply-To: <597868@nixpkgs.nixlore.dev>
-References: <597868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 11.6.6 -> 11.6.8
+Date: Sun, 06 Dec 2026 09:52:00 +0000
+Message-ID: <597819.merged.1796550720@nixpkgs.nixlore.dev>
+In-Reply-To: <597819@nixpkgs.nixlore.dev>
+References: <597819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597868#issuecomment-7455363459
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/help-with-c-bool-detection-in-configure/81684/1
+Merged into master as 6c4c847d323082d42fe9c109d056ec25fb43ef91.
