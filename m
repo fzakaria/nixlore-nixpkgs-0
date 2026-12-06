@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qbittorrent: 5.3.0 -> 5.3.1
-Date: Sun, 06 Dec 2026 00:44:10 +0000
-Message-ID: <598145.patch.7a9eca8dedbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qbittorrent-nox: migrate to by-name
+Date: Sun, 06 Dec 2026 00:44:11 +0000
+Message-ID: <598145.patch.46d9d087aaef@nixpkgs.nixlore.dev>
 In-Reply-To: <598145@nixpkgs.nixlore.dev>
 References: <598145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598145/commits/7a9eca8dedbff30dd32d3ac1de878f3f8a15bea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598145/commits/46d9d087aaefa2f8720cc204df1ceeef99cafb98
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit be8b28d3034e1e70a3336df6966dea0920e8c0d2)
+(cherry picked from commit ded120fc24d12c72ff371abd03a7762621e617d8)
 ---
- pkgs/by-name/qb/qbittorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/qb/qbittorrent-nox/package.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix             | 2 --
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/qb/qbittorrent-nox/package.nix
 
-diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
-index 69453cf070d2..a34478e25eb2 100644
---- a/pkgs/by-name/qb/qbittorrent/package.nix
-+++ b/pkgs/by-name/qb/qbittorrent/package.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/by-name/qb/qbittorrent-nox/package.nix b/pkgs/by-name/qb/qbittorrent-nox/package.nix
+new file mode 100644
+index 000000000000..ff8d03db0f8f
+--- /dev/null
++++ b/pkgs/by-name/qb/qbittorrent-nox/package.nix
+@@ -0,0 +1,9 @@
++{ qbittorrent }:
++
++# nixpkgs-update: no auto update
++(qbittorrent.override { guiSupport = false; }).overrideAttrs (oldAttrs: {
++  meta = oldAttrs.meta // {
++    # Re-anchor meta.position here so nixpkgs-update sees the opt-out above.
++    inherit (oldAttrs.meta) description;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 605a9369b4a3..8812b72bd6b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8278,8 +8278,6 @@ with pkgs;
+   puredata-with-plugins =
+     plugins: callPackage ../by-name/pu/puredata/wrapper.nix { inherit plugins; };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qbittorrent" + lib.optionalString (!guiSupport) "-nox";
--  version = "5.3.0";
-+  version = "5.3.1";
+-  qbittorrent-nox = qbittorrent.override { guiSupport = false; };
+-
+   qbittorrent-enhanced-nox = qbittorrent-enhanced.override { guiSupport = false; };
  
-   src = fetchFromGitHub {
-     owner = "qbittorrent";
-     repo = "qBittorrent";
-     rev = "release-${finalAttrs.version}";
--    hash = "sha256-kJNl7AaH+vy57vFuofvEgW4fo5JbU9wwQJZJglmUkZA=";
-+    hash = "sha256-43NoIGRffMymytIKMy1xnd4KY7vPf0BjmnTSXwBPtuY=";
-   };
- 
-   nativeBuildInputs = [
+   qemu-python-utils = python3Packages.toPythonApplication (
