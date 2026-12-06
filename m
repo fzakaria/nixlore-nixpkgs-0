@@ -1,42 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "lonnywong" <lonnywong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_qucs-s:_25.2.0_=E2=86=92_26.2.0?=
-Date: Sun, 06 Dec 2026 16:22:36 +0000
-Message-ID: <598358.c7460672441@nixpkgs.nixlore.dev>
-In-Reply-To: <598358@nixpkgs.nixlore.dev>
-References: <598358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] trzsz-ssh: 0.1.24 -> 0.1.29
+Date: Sun, 06 Dec 2026 16:25:44 +0000
+Message-ID: <598364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598358#issuecomment-7460672441
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598364
+X-GitHub-Login: lonnywong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Backport of #598287 to release-26.05.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Updates trzsz-ssh from 0.1.24 to 0.1.29.
 
-Command: `nixpkgs-review pr 598358`
-Commit: [`4ec21450a3756a25a43e9e2e752399ba8c21ea63`](https://github.com/NixOS/nixpkgs/commit/4ec21450a3756a25a43e9e2e752399ba8c21ea63) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ec21450a3756a25a43e9e2e752399ba8c21ea63..pull/598358/head))
-Merge: [`a727f9b4af83bcbb685b5a7aecabec999159ebd6`](https://github.com/NixOS/nixpkgs/commit/a727f9b4af83bcbb685b5a7aecabec999159ebd6)
+This update includes the trzsz-go v1.2.1 dependency, which fixes a path traversal vulnerability in file reception.
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/47671155791/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- qucs-s
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- qucs-s
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- qucs-s
+GitHub: https://github.com/NixOS/nixpkgs/pull/598364
+base-commit: 215978fe429d592c0ba5d414c931ddacfdc5e349
