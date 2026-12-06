@@ -1,44 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glab: 1.133.0 -> 1.135.0
-Date: Sun, 06 Dec 2026 09:42:10 +0000
-Message-ID: <598262.patch.12b7e693f3d4@nixpkgs.nixlore.dev>
-In-Reply-To: <598262@nixpkgs.nixlore.dev>
-References: <598262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
+Date: Sun, 06 Dec 2026 09:44:15 +0000
+Message-ID: <598263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598262/commits/12b7e693f3d402d41138d0b08aaa525a71948120
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Cool Project to manage your Yubikey and OpenSource Token alternatives:
+This commit will:
+- update 0-unstable-2025-06-06 into the current/latest 0.2.3 
+- migrates the abandoned  python project into rust
+- nice native cli and gui app
+- supports beside of yubikeys a wide range of (open source) hardware token
+- prepares nixos for the next steps into new post P256/ECC world :)  
 
-diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
-index 7d0b6426f29f..2105e8ea3086 100644
---- a/pkgs/by-name/gl/glab/package.nix
-+++ b/pkgs/by-name/gl/glab/package.nix
-@@ -13,7 +13,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "glab";
--  version = "1.133.0";
-+  version = "1.135.0";
- 
-   __structuredAttrs = true;
- 
-@@ -21,10 +21,10 @@ buildGo127Module (finalAttrs: {
-     owner = "gitlab-org";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qrGJKxHRgN1/nHKfn0Sr7bMOeBc6T4PJfCfn7iBDbSg=";
-+    hash = "sha256-rXIR2viEFniE7baiu66Dv+snR+E15P+K7LQxBdL1bIo=";
-   };
- 
--  vendorHash = "sha256-GYRTtX79Cah1i7pa7JuFgMeOLkls1w8d9bzjvxC3a3s=";
-+  vendorHash = "sha256-67uotOhkwwO/NwYuvQFB+CsMXrtZsB10Lb5JTxvsVPM=";
- 
-   ldflags = [
-     "-s"
+https://github.com/token2/fido2-manage
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598263
+base-commit: 30f6a86ee02f1c2ed24823738c3d9e2921c28811
