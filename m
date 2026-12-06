@@ -1,27 +1,27 @@
-From: "FraI3mega" <FraI3mega@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcc: 9.6.2 -> 12.0.0
-Date: Wed, 25 Nov 2026 18:09:54 +0000
-Message-ID: <510542.c7170529265@nixpkgs.nixlore.dev>
-In-Reply-To: <510542@nixpkgs.nixlore.dev>
-References: <510542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] saa: init at 1.5.0; ipmicfg: deprecate in favor of saa
+Date: Sun, 06 Dec 2026 17:04:42 +0000
+Message-ID: <510096.rc4817828206@nixpkgs.nixlore.dev>
+In-Reply-To: <510096.patch.1d5f700dcc72@nixpkgs.nixlore.dev>
+References: <510096@nixpkgs.nixlore.dev> <510096.patch.1d5f700dcc72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510542#issuecomment-7170529265
-X-GitHub-Login: FraI3mega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510096#discussion_r4817828206
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sa/saa/package.nix b/pkgs/by-name/sa/saa/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    ln -s "$out/opt/saa/saa" "$out/bin/saa"
+> +    runHook postInstall
+> +  '';
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +  dontPatchShebangs = true;
+> +  autoPatchelfIgnoreMissingDeps = [ "*" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 510542`
-Commit: `b5aef57a6383e91029ecfc92e028c664d9be7208`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- kcc
+please add a comment for these two
