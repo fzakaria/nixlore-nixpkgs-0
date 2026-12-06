@@ -1,57 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dependabot-cli: 1.97.0 -> 1.98.0
+Subject: =?utf-8?q?[PATCH_00/13]_[Backport_release-26.05]_openafs:_1.8.16.1_?= =?utf-8?q?=E2=86=92_1.8.17,_packaging_cleanup?=
 Date: Sun, 06 Dec 2026 22:05:08 +0000
-Message-ID: <598485.patch.8d9e39709c79@nixpkgs.nixlore.dev>
-In-Reply-To: <598485@nixpkgs.nixlore.dev>
-References: <598485@nixpkgs.nixlore.dev>
+Message-ID: <598486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598485/commits/8d9e39709c7955bda3a96c54992b365206ca6dbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dependabot-cli/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #597211.
 
-diff --git a/pkgs/by-name/de/dependabot-cli/package.nix b/pkgs/by-name/de/dependabot-cli/package.nix
-index 9a1d04cb84cb..f0786ada126f 100644
---- a/pkgs/by-name/de/dependabot-cli/package.nix
-+++ b/pkgs/by-name/de/dependabot-cli/package.nix
-@@ -12,20 +12,20 @@
- }:
- let
-   pname = "dependabot-cli";
--  version = "1.97.0";
-+  version = "1.98.0";
- 
-   # `tag` is what `dependabot` uses to find the relevant docker images.
-   tag = "nixpkgs-dependabot-cli-${version}";
- 
-   # Get these hashes from
-   # nix run nixpkgs#nix-prefetch-docker -- --image-name ghcr.io/dependabot/proxy --image-tag latest --final-image-name dependabot-update-job-proxy --final-image-tag ${tag}
--  updateJobProxy.imageDigest = "sha256:1a409718259fad78e1e579b082629066affe0c9c78a862344cc667c2381548f2";
--  updateJobProxy.hash = "sha256-eHiRqq/U5PQAK9qs2rt3lx2aTx8hzuWM4rfx3qldV7g=";
-+  updateJobProxy.imageDigest = "sha256:893ee4313cd69891d5b92f7de0e5804d80c6406be40c3fee6931c2a52778a1c3";
-+  updateJobProxy.hash = "sha256-P7+y+0nU6pgkf+vQD7kxv+/2eadW192GfAKlOc0KjC0=";
- 
-   # Get these hashes from
-   # nix run nixpkgs#nix-prefetch-docker -- --image-name ghcr.io/dependabot/dependabot-updater-github-actions --image-tag latest --final-image-name dependabot-updater-github-actions --final-image-tag ${tag}
--  updaterGitHubActions.imageDigest = "sha256:971ef85970beb429463a232fe1396f6154f09142f51ea9328b63396dffa15f16";
--  updaterGitHubActions.hash = "sha256-E8SW3h8nAnCnMY8f3uF4tRST4lgyCQLJQ1HlEpKSPhk=";
-+  updaterGitHubActions.imageDigest = "sha256:41a71df494b870aea266ec008654b676db6804cc6b67ff0cc87a918d53b59f64";
-+  updaterGitHubActions.hash = "sha256-dwjjrDoffQUbSeIi6GJHag+rJZ4iadIg5VwGZ4qoT6g=";
- in
- buildGoModule {
-   inherit pname version;
-@@ -34,7 +34,7 @@ buildGoModule {
-     owner = "dependabot";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-QmDHfUv4UfudogDGOYr4QlpmeVX2FNt6HdzMgbE/sE4=";
-+    hash = "sha256-j4sPqD8PvonN6iMs9dmSM2GWZHdyM5hXHXJx+dYzYJ0=";
-   };
- 
-   vendorHash = "sha256-19YGTvHC4+jqZC8niAsxl7gH57QPe7CrHakHP4WwrrM=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598486
+base-commit: 0cc731369dab21cc9ec03d292e6a7db518ec259e
