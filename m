@@ -1,17 +1,31 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updatecli: enable structuredAttrs
-Date: Sun, 06 Dec 2026 19:31:01 +0000
-Message-ID: <598140.c7463464421@nixpkgs.nixlore.dev>
-In-Reply-To: <598140@nixpkgs.nixlore.dev>
-References: <598140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meilisearch: set version control metadata in build
+Date: Sun, 06 Dec 2026 19:42:34 +0000
+Message-ID: <598155.c7463633193@nixpkgs.nixlore.dev>
+In-Reply-To: <598155@nixpkgs.nixlore.dev>
+References: <598155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598140#issuecomment-7463464421
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598155#issuecomment-7463633193
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't fix the issue, but the issue is the reference for the difference and the reason for the PR. https://github.com/NixOS/nixpkgs/pull/580477 will enable structuredAttrs by default for go packages and I open separate PRs for the packages that don't produce identical output.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 0239e8531fa85b5e6c75eb4bac462c20a9aae230 → 4340512a60b14e609b710df910507ece5e826324
+```sh
+npb -s aarch64-linux --base 0239e8531fa85b5e6c75eb4bac462c20a9aae230 --head 4340512a60b14e609b710df910507ece5e826324
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-If it fixed the issue I would have added a "Fixes: <issue>" trailer
+### `aarch64-linux`
+
+✅ → ✅ · 2 packages
+- `meilisearch.tests.meilisearch`
+- `meilisearch`
