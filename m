@@ -1,39 +1,44 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] openvr: 2.15.6 -> 2.18.4
-Date: Sun, 06 Dec 2026 17:29:18 +0000
-Message-ID: <598381.patch.7d3d1977912d@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] automatic-timezoned: 2.0.172 -> 2.0.177
+Date: Sun, 06 Dec 2026 17:29:19 +0000
+Message-ID: <598381.patch.c5ddf700cd45@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/7d3d1977912d0022cd6dd8fc0559b1e19dbd4060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/c5ddf700cd457cafeeca5a8126f0cc0836dc456e
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ValveSoftware/openvr/compare/v2.15.6...v2.18.4
 ---
- pkgs/by-name/op/openvr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openvr/package.nix b/pkgs/by-name/op/openvr/package.nix
-index 77f2baeaca4c..df8b576a164d 100644
---- a/pkgs/by-name/op/openvr/package.nix
-+++ b/pkgs/by-name/op/openvr/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
+index de9ecc598b28..efc1bbeaac04 100644
+--- a/pkgs/by-name/au/automatic-timezoned/package.nix
++++ b/pkgs/by-name/au/automatic-timezoned/package.nix
+@@ -7,7 +7,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openvr";
--  version = "2.15.6";
-+  version = "2.18.4";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "automatic-timezoned";
+-  version = "2.0.172";
++  version = "2.0.177";
  
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "openvr";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xtCqro73fWQ6i0PiVmWYCK30DUSq1WeALoUolUjuWlE=";
-+    hash = "sha256-HVQw1OQ+UQzrvGXnS+vbRiq0DM+FgNqsdYXguq3LDYc=";
+   __structuredAttrs = true;
+ 
+@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "maxbrunet";
+     repo = "automatic-timezoned";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BebeF45VwiYBXkDHbG2ypYLrYLWXsT6PsUIfNyW9tz8=";
++    hash = "sha256-Pyega3GDcI83zZvpMldGhBJAYLSSa/VS+inKF2khQLw=";
    };
  
-   postUnpack = ''
+-  cargoHash = "sha256-9ikapptlg+ZuwOHjOaXEsZeqHX8C8onpjIo3Sa+uBIs=";
++  cargoHash = "sha256-/XsjJfXAZOpLDcJgbkCi7Gw9p+d04/FyzdiMBPQ7b+Q=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
