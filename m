@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] changie: 1.26.0 -> 1.27.0
-Date: Sun, 06 Dec 2026 17:29:17 +0000
-Message-ID: <598381.patch.0dba94ed8c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] openvr: 2.15.6 -> 2.18.4
+Date: Sun, 06 Dec 2026 17:29:18 +0000
+Message-ID: <598381.patch.7d3d1977912d@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/0dba94ed8c9872bfeeb66c9aff6b1df238272c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/7d3d1977912d0022cd6dd8fc0559b1e19dbd4060
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/ValveSoftware/openvr/compare/v2.15.6...v2.18.4
 ---
- pkgs/by-name/ch/changie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/openvr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/changie/package.nix b/pkgs/by-name/ch/changie/package.nix
-index 1d80caef3722..f95243805131 100644
---- a/pkgs/by-name/ch/changie/package.nix
-+++ b/pkgs/by-name/ch/changie/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/op/openvr/package.nix b/pkgs/by-name/op/openvr/package.nix
+index 77f2baeaca4c..df8b576a164d 100644
+--- a/pkgs/by-name/op/openvr/package.nix
++++ b/pkgs/by-name/op/openvr/package.nix
+@@ -11,13 +11,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "changie";
--  version = "1.26.0";
-+  version = "1.27.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openvr";
+-  version = "2.15.6";
++  version = "2.18.4";
  
    src = fetchFromGitHub {
-     owner = "miniscruff";
-     repo = "changie";
+     owner = "ValveSoftware";
+     repo = "openvr";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-E0nOrXgP8iT8kkwzAbVBmRJHCOK6cSbS/S8Rur3iFGg=";
-+    hash = "sha256-H155FlUOaAePZJi5Lp8UrD+DCOrxIWlN1W0ZtoA1mFg=";
+-    hash = "sha256-xtCqro73fWQ6i0PiVmWYCK30DUSq1WeALoUolUjuWlE=";
++    hash = "sha256-HVQw1OQ+UQzrvGXnS+vbRiq0DM+FgNqsdYXguq3LDYc=";
    };
  
--  vendorHash = "sha256-+N/h5kNEiSFe1fnzuk/oqf8g0eND4SgHCN/HM9oOgoE=";
-+  vendorHash = "sha256-ahY7HomlemYLtnuNf8+Tn+9TR8DCC9IgkURVSQf67bo=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   postUnpack = ''
