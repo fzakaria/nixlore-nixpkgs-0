@@ -1,55 +1,60 @@
 From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Sun, 06 Dec 2026 15:35:35 +0000
-Message-ID: <552103.c7459982378@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 22:31:52 +0000
+Message-ID: <552103.c7466212510@nixpkgs.nixlore.dev>
 In-Reply-To: <552103@nixpkgs.nixlore.dev>
 References: <552103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7459982378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7466212510
 X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the work on this PR! I'm running it (pinned to `08a36c1`, the current head) together with Stalwart 1.2.0 from nixos-26.11 on a production mail server with `services.stalwart.provision`. While doing so I noticed that Stalwart doesn't log anything at all under 1.x.
+Follow-up to my comment about the missing logging: while reading through `provision.nix`, I noticed two more points. I reproduced both on my mail server with the PR state `08a36c1`.
 
-### Findings
+### 1. A trailing slash in `provision.urls` makes the unit hang indefinitely
 
-- Since the installation, the journal has only held systemd's start and stop lines. There is no log file either, so rejections and delivery errors are invisible.
-- The module sets the `tracer.journal` default only in the branch for versions before 0.16. For 1.x no tracer is configured, because 1.x reads tracers from the database and not from `config.json`.
-- Without a tracer, Stalwart creates a log tracer for `/var/log/stalwart` by itself on first start (`crates/common/src/manager/defaults.rs`).
-- The unit has `ProtectSystem=strict`, only `dataDir` is writable, and there is no `LogsDirectory`. So the default tracer cannot write, and no error message shows up.
+In `provision.nix` (L204–207), the script waits for the server with `curl --fail $url/healthz/live`. If the URL ends in `/` (e.g. `http://host:8080/`), this becomes `//healthz/live`.
 
-### Suggestion
+On my server:
+- `/healthz/live` returns 200
+- `//healthz/live` returns 404
+- `stalwart-cli` itself handles the trailing slash without any problem
 
-Either of the two options (or both) would fix this:
+Consequences:
+- The health check always fails, and the loop runs forever.
+- Because of `&>/dev/null`, there is no output at all.
+- `timeout` defaults to `null`, so the unit hangs indefinitely.
+- Provisioning never happens, and there is no hint of it in the journal.
 
-1. **Create a journal tracer by default for 1.x** (e.g. as a default in `provision`). This matches the previous behaviour from 26.05 on (journal, level `info`).
-2. **Set `LogsDirectory = "stalwart"` in the unit**, so that at least Stalwart's built-in default tracer works.
+My own configuration uses the URL without a slash, so it did not affect me. But the trap is easy to miss, because the CLI works with the same URL.
 
-Optionally, `stalwart.md` could mention that tracers under 1.x are configured via `provision.objects.Tracer`.
+Suggestions:
+- **1a:** strip the trailing slash, e.g. with `map (lib.removeSuffix "/") cfg.provision.urls` or `lib.removeSuffix "/"` at the place where the URL is put together
+- **1b:** alternatively or additionally, mention in the option description that the URL must be given without a trailing `/`
+- optional: print a log line when the health check fails (e.g. `Waiting for $url/healthz/live …`). This would also fit my logging comment and make such cases visible right away.
 
-### Pitfall with the workaround
+### 2. `environment.systemPackages` contains a CLI that does not match the server
 
-If you create a journal tracer through provisioning with `reconcile = true` and `match = "*"`, every provision run adds *another* journal tracer. Stalwart stores default fields (`lossy`, `events`, `eventsPolicy`) that are not in the plan, so the matching doesn't recognise the existing object. From the second run on, the reload then fails with `Only one journal tracer is allowed`, and the provision unit fails.
-
-With `match = [ "enable" ]` it works, because `stalwart-cli` matches within the variant (`@type`). This is the configuration I'm using now:
+In `default.nix` (L409):
 
 ```nix
-services.stalwart.provision.objects.Tracer = {
-  reconcile = true;
-  match = [ "enable" ];
-  objects.journal = {
-    "@type" = "Journal";
-    enable = true;
-    level = "info";
-  };
-};
+environment.systemPackages = [ cfg.package ] ++ (lib.optional since0_16 pkgs.stalwart-cli);
 ```
 
-If the module ships a default (option 1), it should probably use a `match` like this too, so it doesn't run into the same duplicate problem.
+This puts `pkgs.stalwart-cli` on the system path, not `cfg.provision.package`. On 26.05, `pkgs.stalwart-cli` is still version 0.15, but provision uses 2.x. So the shell has a CLI that does not match the running server. Especially when debugging provisioning by hand, this is quickly misleading.
 
----
+I solved this on my side with an overlay that takes `stalwart-cli` from the same pin as the server. But it would be cleaner to solve this in the module itself.
+
+Suggestions:
+- **2a:** put the provision package on the system path:
+  ```nix
+  environment.systemPackages = [ cfg.package ] ++ (lib.optional since0_16 cfg.provision.package);
+  ```
+- **2b:** alternatively, a separate option (e.g. `services.stalwart.cliPackage`) that defaults to `cfg.provision.package`, so it can be overridden separately if needed.
+
+If it helps, I am happy to test an adjusted version on my server.
 
 I used Claude Code to investigate this and to translate my German text.
