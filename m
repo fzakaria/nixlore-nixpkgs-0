@@ -1,47 +1,35 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] meowlnir: use finalAttrs
-Date: Sun, 06 Dec 2026 15:20:47 +0000
-Message-ID: <598345.patch.b28c6c8d5917@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] meowlnir: add logn to maintainers
+Date: Sun, 06 Dec 2026 15:20:48 +0000
+Message-ID: <598345.patch.42aaf6c86844@nixpkgs.nixlore.dev>
 In-Reply-To: <598345@nixpkgs.nixlore.dev>
 References: <598345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598345/commits/b28c6c8d5917675dee1369911055c8d27bcea9bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598345/commits/42aaf6c8684431093a9a42edf7534c0b2d08d617
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ecf8ece025c145cd7e0c9a4365670f8d33a8fd8f)
+(cherry picked from commit d112989e1e4936eb56a62b41848fb28b329be511)
 ---
- pkgs/by-name/me/meowlnir/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/me/meowlnir/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/me/meowlnir/package.nix b/pkgs/by-name/me/meowlnir/package.nix
-index af178d4dc523..1d1596e17504 100644
+index 1d1596e17504..db9a91a84e11 100644
 --- a/pkgs/by-name/me/meowlnir/package.nix
 +++ b/pkgs/by-name/me/meowlnir/package.nix
-@@ -7,15 +7,14 @@
-   versionCheckHook,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "meowlnir";
-   version = "26.11";
--  tag = "v0.2611.0";
- 
-   src = fetchFromGitHub {
-     owner = "maunium";
-     repo = "meowlnir";
--    inherit tag;
-+    tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
-     hash = "sha256-HOh2+ZXR8289XZdydQtD4UjOHvJ5RsEsrbThu7tfwg0=";
-   };
- 
-@@ -36,4 +35,4 @@ buildGoModule rec {
-     maintainers = with lib.maintainers; [ sumnerevans ];
+@@ -32,7 +32,10 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/maunium/meowlnir";
+     description = "Opinionated Matrix moderation bot";
+     license = lib.licenses.agpl3Plus;
+-    maintainers = with lib.maintainers; [ sumnerevans ];
++    maintainers = with lib.maintainers; [
++      sumnerevans
++      logn
++    ];
      mainProgram = "meowlnir";
    };
--}
-+})
+ })
