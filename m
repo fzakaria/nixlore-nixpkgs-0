@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nengo-gui: 0.4.9 -> 0.6.0
-Date: Fri, 04 Dec 2026 11:50:51 +0000
-Message-ID: <526618.closed.1796385051@nixpkgs.nixlore.dev>
-In-Reply-To: <526618@nixpkgs.nixlore.dev>
-References: <526618@nixpkgs.nixlore.dev>
+Subject: Re: nixos/immich: old pg_dump version used by default
+Date: Sun, 06 Dec 2026 11:45:14 +0000
+Message-ID: <526809.c7456833930@nixpkgs.nixlore.dev>
+In-Reply-To: <526809@nixpkgs.nixlore.dev>
+References: <526809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526618
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526809#issuecomment-7456833930
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Was fixed in https://github.com/NixOS/nixpkgs/pull/549618
