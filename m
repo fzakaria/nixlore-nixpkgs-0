@@ -1,12 +1,12 @@
 From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] haskellPackages.retroclash-sim: fix linking on darwin
-Date: Sun, 06 Dec 2026 17:00:17 +0000
-Message-ID: <598371.patch.5a41d3990789@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] haskellPackages.clash-protocols: patch for hedgehog 1.7
+Date: Sun, 06 Dec 2026 17:00:18 +0000
+Message-ID: <598371.patch.f21958365b3a@nixpkgs.nixlore.dev>
 In-Reply-To: <598371@nixpkgs.nixlore.dev>
 References: <598371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371/commits/5a41d3990789e4db7b087b82a5cbada0796344f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371/commits/f21958365b3a14601ef6a2b683b1de21c238b2e8
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,25 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Claude Code (Claude Opus 5.5)
 Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
- pkgs/development/haskell-modules/configuration-darwin.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 44a0baff0e67..eba26b26f2db 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -46,6 +46,9 @@ self: super:
-     # issues finding libcharset.h without libiconv in buildInputs on darwin.
-     with-utf8 = addExtraLibrary pkgs.libiconv super.with-utf8;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 6e974e762afd..cd3b2dc1db36 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3090,6 +3090,14 @@ with haskellLib;
+   # https://github.com/hedgehogqa/haskell-hedgehog-classes/pull/65
+   hedgehog-classes = doJailbreak super.hedgehog-classes;
  
-+    # sdl2's pkg-config flags on darwin add -lSDL2main, which isn't found without SDL2 in buildInputs.
-+    retroclash-sim = addExtraLibrary pkgs.SDL2 super.retroclash-sim;
++  # 2026-12-07: Allow hedgehog 1.6 and 1.7
++  # https://github.com/clash-lang/clash-protocols/pull/208
++  clash-protocols = appendPatch (fetchpatch {
++    url = "https://github.com/clash-lang/clash-protocols/commit/99a612b190bb1692f3750d130ffce66f5dcf0163.patch";
++    relative = "clash-protocols";
++    hash = "sha256-XOHQhyqyMMXA+w7e5FqI8BHRKJ1skpkrbh+qRM3irK8=";
++  }) super.clash-protocols;
 +
-     git-annex = overrideCabal (drv: {
-       # We can't use testFlags since git-annex side steps the Cabal test mechanism
-       preCheck = drv.preCheck or "" + ''
+   # Missing test files in sdist
+   # https://github.com/vmchale/lzlib/issues/1
+   lzlib = dontCheck super.lzlib;
