@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
-Date: Tue, 01 Dec 2026 16:02:21 +0000
-Message-ID: <513841.rc4756997835@nixpkgs.nixlore.dev>
-In-Reply-To: <513841.rc3708095624@nixpkgs.nixlore.dev>
-References: <513841@nixpkgs.nixlore.dev> <513841.rc3708095624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rauthy: init module
+Date: Sun, 06 Dec 2026 12:43:45 +0000
+Message-ID: <513768.closed.1796561025@nixpkgs.nixlore.dev>
+In-Reply-To: <513768@nixpkgs.nixlore.dev>
+References: <513768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r4756997835
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513768
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastflowlm/package.nix b/pkgs/by-name/fa/fastflowlm/package.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +      unfree
-> +    ];
-> +    maintainers = with lib.maintainers; [ JohnMolotov ];
-> +    platforms = [ "x86_64-linux" ];
-> +    mainProgram = "flm";
-> +    sourceProvenance = with lib.sourceTypes; [
-> +      fromSource
-> +      binaryNativeCode
-
-Can you make this change please?
+Closed without merging.
