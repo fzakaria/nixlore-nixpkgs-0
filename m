@@ -1,50 +1,24 @@
-From: "FlashOnFire_" <flashonfire@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: fix cross compilation
-Date: Sun, 06 Dec 2026 19:02:01 +0000
-Message-ID: <598417.patch.14aa61b3face@nixpkgs.nixlore.dev>
-In-Reply-To: <598417@nixpkgs.nixlore.dev>
-References: <598417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pipdeptree: 4.2.14 -> 4.2.16
+Date: Sun, 06 Dec 2026 19:07:23 +0000
+Message-ID: <598418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598417/commits/14aa61b3facec19c86acdda9d48eaa785468088a
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598418
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/applications/virtualization/docker/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593718.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index e3cd0c253105..86ae4c8a1286 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -20,6 +20,7 @@ let
-       initSupport ? false,
-       # package dependencies
-       stdenv,
-+      buildPackages,
-       fetchFromGitHub,
-       buildGoModule,
-       makeBinaryWrapper,
-@@ -299,6 +300,8 @@ let
- 
-         vendorHash = null;
- 
-+        depsBuildBuild = lib.optionals withManPages [ buildPackages.stdenv.cc ];
-+
-         nativeBuildInputs = [
-           makeBinaryWrapper
-           pkg-config
-@@ -336,7 +339,8 @@ let
-           make dynbinary
-         ''
-         + lib.optionalString withManPages ''
--          make manpages
-+          # The man page generator is compiled and run with `go run`
-+          CC="$CC_FOR_BUILD" GOOS= GOARCH= make manpages
-         ''
-         + ''
-           runHook postBuild
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598418
+base-commit: e1128180c6fc748dc26792a85f2641a61a6b9a80
