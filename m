@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "smaeul" <smaeul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghc: Add the ability to cross-compile a stage3 bindist
-Date: Sun, 06 Dec 2026 18:28:05 +0000
-Message-ID: <597366.rc4818150334@nixpkgs.nixlore.dev>
-In-Reply-To: <597366.patch.890eabfe0ffc@nixpkgs.nixlore.dev>
-References: <597366@nixpkgs.nixlore.dev> <597366.patch.890eabfe0ffc@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 18:40:36 +0000
+Message-ID: <597366.rc4818206152@nixpkgs.nixlore.dev>
+In-Reply-To: <597366.rc4818150334@nixpkgs.nixlore.dev>
+References: <597366@nixpkgs.nixlore.dev> <597366.rc4818150334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597366#discussion_r4818150334
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597366#discussion_r4818206152
+X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  -> lib.versionAtLeast version "10.1.20261114" && stdenv.hostPlatform != stdenv.targetPlatform;
 > +
 
-Doesn't this essentially mean that the above assert ("can't be cross-compiled") is now wrong? Shouldn't we rather try to hook this up in a way that allows us to build this stage3 via something like `pkgsCross.xxx.haskell.compiler.ghcHEAD` or so?
+The assertion there (`stdenv.buildPlatform.canExecute stdenv.hostPlatform`) is still accurate, because GHC requires the build machine to be able to execute the _output_ of the stage1 tools when `hostPlatform == targetPlatform`. And GHC still requires `buildPlatform == hostPlatform`: https://gitlab.haskell.org/ghc/ghc/-/blob/8067c2f9b77435a6572c01c306ba3ead867c63e5/configure.ac#L363-376.
+
+So it would be possible to hook a stage3 build up to not-`buildPackages`, but would require lots of shuffling around the platforms to build GHC _as if_ it was `buildPackages`.
+
+Doing that would be useful, but it's probably still valuable to have an output that's the unconfigured stage3 bindist. Because if you run the bindist `./configure` like `installPhase`, then it will point to the `pkgsCross` C toolchain closure. But for use as a bootstrap compiler, ideally `./configure` would run on the target machine, so it would use the target's native C toolchain. It's still possible to decouple the configured/installed stage3 from the `pkgsCross` toolchain, but it requires patching more paths.
