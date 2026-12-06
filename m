@@ -1,26 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renovate: 44.262.1 -> 45.16.1, use versionCheckHook, cleanup
-Date: Sun, 06 Dec 2026 11:25:10 +0000
-Message-ID: <598285.r6210322999@nixpkgs.nixlore.dev>
-In-Reply-To: <598285@nixpkgs.nixlore.dev>
-References: <598285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wrappers: migrate to use overlayfs
+Date: Sun, 06 Dec 2026 13:29:43 +0000
+Message-ID: <570566.c7458208221@nixpkgs.nixlore.dev>
+In-Reply-To: <570566@nixpkgs.nixlore.dev>
+References: <570566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598285#pullrequestreview-6210322999
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570566#issuecomment-7458208221
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Inspired by the etc module, this approach works too.
+```
+{
+  systemd.mounts = [
+    {
+      where = "/run/aaa/meta";
+      what =
+        let
+          dump = pkgs.writeText "dump" ''
+            / 4096 40755 1 0 0 0 0.0 - - -
+            /intel_gpu_top 1 100511 1 0 0 0 1.0 ${
+              lib.removePrefix (builtins.storeDir + "/") pkgs.intel-gpu-tools
+            }/bin/intel_gpu_top - - security.capability=\x01\x00\x00\x02\x00\x01\x00\x00\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00
+          '';
+        in
+        toString (
+          pkgs.runCommandLocal "wrappers.erofs"
+            {
+              nativeBuildInputs = with pkgs.buildPackages; [
+                composefs
+                erofs-utils
+              ];
+            }
+            ''
+              mkcomposefs --from-file ${dump} $out
+              fsck.erofs $out
+            ''
+        );
+      type = "erofs";
+      wantedBy = [ "local-fs.target" ];
+      before = [ "local-fs.target" ];
+    }
+    {
+      where = "/run/aaa/bin";
+      what = "overlay";
+      type = "overlay";
+      options = lib.concatStringsSep "," ([
+        "ro"
+        "relatime"
+        "redirect_dir=on"
+        "metacopy=on"
+        "lowerdir=/run/aaa/meta::${builtins.storeDir}"
+      ]);
+      wantedBy = [ "local-fs.target" ];
+      before = [ "local-fs.target" ];
+      unitConfig.RequiresMountsFor = [
+        "/run/aaa/meta"
+      ];
+    }
+  ];
+}
+```
