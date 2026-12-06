@@ -1,153 +1,97 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Serendipia2" <Serendipia2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_sumo:_1.28.0_=E2=86=92_1.29.0?=
-Date: Sun, 06 Dec 2026 15:28:37 +0000
-Message-ID: <598346.patch.61f4e5df32f4@nixpkgs.nixlore.dev>
-In-Reply-To: <598346@nixpkgs.nixlore.dev>
-References: <598346@nixpkgs.nixlore.dev>
+Subject: orca-slicer: gpu artifacts when opening interface (nvidia nouveau)
+Date: Sun, 06 Dec 2026 15:29:38 +0000
+Message-ID: <598347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598346/commits/61f4e5df32f4dcde8a1d247c49378cd4a6f31ee4
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598347
+X-GitHub-Login: Serendipia2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sumo/package.nix | 59 ++++++++++++++++++++------------
- 1 file changed, 37 insertions(+), 22 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/su/sumo/package.nix b/pkgs/by-name/su/sumo/package.nix
-index b4d6a01fb467..0d8480f87134 100644
---- a/pkgs/by-name/su/sumo/package.nix
-+++ b/pkgs/by-name/su/sumo/package.nix
-@@ -1,64 +1,79 @@
- {
-   lib,
--  bzip2,
-+  stdenv,
-+  fetchFromGitHub,
-   cmake,
-+  gettext,
-+  git,
-+  swig,
-+
-+  # build dependencies
-+  arrow-cpp,
-+  bzip2,
-+  curl,
-   eigen,
--  fetchFromGitHub,
-   ffmpeg,
-   fox_1_6,
-   gdal,
--  git,
-+  geos,
-   gl2ps,
-   gpp,
-   gtest,
-   jdk,
-   libGL,
-   libGLU,
--  libx11,
-   libjpeg,
-   libpng,
-   libtiff,
-+  libx11,
-   libxcrypt,
-+  libxcursor,
-+  libxext,
-+  libxft,
-+  libxfixes,
-+  libxrandr,
-+  libxrender,
-   openscenegraph,
-   proj,
-+  protobuf,
-   python3,
-   python3Packages,
--  stdenv,
--  swig,
-   xercesc,
--  libxrender,
--  libxrandr,
--  libxft,
--  libxfixes,
--  libxext,
--  libxcursor,
-   zlib,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sumo";
--  version = "1.28.0";
-+  version = "1.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse-sumo";
-     repo = "sumo";
-     tag = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-nAQpHe6N0Wl8XeYMqvTJV8f2m9Fjq6s7HxLgYmt57ns=";
-+    hash = "sha256-+6jC9DtumjNpjGdauR4CVVKD4SdcAaI3Nc3sNXB5oAM=";
-     fetchSubmodules = true;
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     cmake
-+    fox_1_6 # for fox-config
-+    gettext
-     git
-+    python3
-     swig
+- Stable (26.11)
+
+### Describe the bug
+
+Version 2.4.2 of Orcaslicer produce artifacts when opening the interface on my laptop. It uses a dual graphical card GeForce GTX 765M and Intel® HD Graphics 4600 with open source drivers (Nouveau). Could happen with other GPUs, I have not tried further.
+
+https://github.com/user-attachments/assets/6a3a630b-ee58-454c-b9ed-bf59618f2338
+
+It did not have an issue with 2.3.2 on 26.05
+
+### Steps to reproduce
+
+Install orca-slicer, Open Orca slicer, enjoy artifacts:
+
+```
+
+...
+  environment.systemPackages = with pkgs; [
+    orca-slicer
    ];
- 
-   buildInputs = [
-+    arrow-cpp
-     bzip2
-+    curl
-     eigen
-     ffmpeg
-     fox_1_6
-     gdal
-+    geos
-     gl2ps
-     gpp
-     gtest
-@@ -68,20 +83,21 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg
-     libpng
-     libtiff
--    libxcrypt
--    openscenegraph
--    proj
--    python3Packages.setuptools
--    xercesc
--    zlib
--    python3
-     libx11
-+    libxcrypt
-     libxcursor
-     libxext
-     libxfixes
-     libxft
-     libxrandr
-     libxrender
-+    openscenegraph
-+    proj
-+    protobuf
-+    python3
-+    python3Packages.setuptools
-+    xercesc
-+    zlib
-   ];
- 
-   meta = {
-@@ -95,7 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://github.com/eclipse/sumo";
-     license = lib.licenses.epl20;
--    maintainers = [ ];
-     teams = [ lib.teams.geospatial ];
-   };
- })
+```
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+I expect to see orca slicer fine with no artifacts.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.7, NixOS, 26.11 (Zokor), 26.11.937.dd3cfcafd316`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `"nixos-26.11"`
+ - nixpkgs: `/nix/store/13yr0nvhaqg4ary9wc90xd2vkdn7ms7y-nixos-26.11/nixos`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/598347
