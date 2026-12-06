@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-m17n: 5.1.8 -> 5.1.9
-Date: Sun, 06 Dec 2026 18:53:38 +0000
-Message-ID: <598413.patch.50f33dfb4730@nixpkgs.nixlore.dev>
-In-Reply-To: <598413@nixpkgs.nixlore.dev>
-References: <598413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pirate-radio-launcher: init at 0.14.0
+Date: Sun, 06 Dec 2026 18:55:50 +0000
+Message-ID: <598414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598413/commits/50f33dfb4730a162c7415c5bd7a1e74a451114be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598414
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-m17n/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding new package that should replace `knockoutcitylauncher` in the future since it's marked as EOL.
 
-diff --git a/pkgs/by-name/fc/fcitx5-m17n/package.nix b/pkgs/by-name/fc/fcitx5-m17n/package.nix
-index ea1f36e4b98e..952f3ce043d7 100644
---- a/pkgs/by-name/fc/fcitx5-m17n/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-m17n/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fcitx5-m17n";
--  version = "5.1.8";
-+  version = "5.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = finalAttrs.pname;
-     tag = finalAttrs.version;
--    hash = "sha256-jjwgTC1B+9fhvj0nau/pkA4l4gAzSTCSf+a9u5Kq3jA=";
-+    hash = "sha256-PtX36x9n1q66jBzUbRve/9eOLmo8Lpp/Rs8U2NzsyjY=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598414
+base-commit: 3d2a2e0498ec84b5ecc8b31f9eb2bef5e0047349
