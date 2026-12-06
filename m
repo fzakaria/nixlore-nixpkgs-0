@@ -1,23 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
-Date: Sun, 06 Dec 2026 13:15:00 +0000
-Message-ID: <598119.rc4816918833@nixpkgs.nixlore.dev>
-In-Reply-To: <598119.patch.9da3f4e6b199@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev> <598119.patch.9da3f4e6b199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssl_oqs, oqs-provider: drop
+Date: Sun, 06 Dec 2026 13:15:30 +0000
+Message-ID: <598125.c7458014909@nixpkgs.nixlore.dev>
+In-Reply-To: <598125@nixpkgs.nixlore.dev>
+References: <598125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4816918833
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598125#issuecomment-7458014909
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sequoia-sqv/package.nix b/pkgs/by-name/se/sequoia-sqv/package.nix
-> @@ -15,12 +16,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    src = fetchFromGitLab {
->      owner = "sequoia-pgp";
->      repo = "sequoia-sqv";
-> -    rev = "v${finalAttrs.version}";
-> +    tag = "v${finalAttrs.version}";
-
-Would have been nice to split changes from this commit a bit.. 1. `rev -> tag`, 2. `__structuredAttrs`. 3. `versionCheckHook`.
+Rebased.
