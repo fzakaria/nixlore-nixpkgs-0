@@ -1,27 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] logstalgia: 1.1.4 -> 1.1.5
-Date: Sun, 06 Dec 2026 22:34:54 +0000
-Message-ID: <496576.rc4819218434@nixpkgs.nixlore.dev>
-In-Reply-To: <496576.rc2884231000@nixpkgs.nixlore.dev>
-References: <496576@nixpkgs.nixlore.dev> <496576.rc2884231000@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 22:40:05 +0000
+Message-ID: <496576.c7466334459@nixpkgs.nixlore.dev>
+In-Reply-To: <496576@nixpkgs.nixlore.dev>
+References: <496576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496576#discussion_r4819218434
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496576#issuecomment-7466334459
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/logstalgia/package.nix b/pkgs/by-name/lo/logstalgia/package.nix
-> @@ -21,20 +21,13 @@
-> [...]
-> -    # Fix build with boost 1.89
-> -    rm m4/ax_boost_system.m4
-> -    substituteInPlace configure.ac \
-> -      --replace-fail "AX_BOOST_SYSTEM" ""
-> -  '';
-> -
->    nativeBuildInputs = [
->      autoreconfHook
+## :white_check_mark: `nixpkgs-review` result
 
-it is fine to keep that :)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 496576`
+Commit: [`d428cb42a94c61c935169d9186436c3a171086d3`](https://github.com/NixOS/nixpkgs/commit/d428cb42a94c61c935169d9186436c3a171086d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d428cb42a94c61c935169d9186436c3a171086d3..pull/496576/head))
+Merge: [`d2610ad121489758406752a1fd53069653ec532c`](https://github.com/NixOS/nixpkgs/commit/d2610ad121489758406752a1fd53069653ec532c)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/47711140751/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- logstalgia
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- logstalgia
