@@ -1,40 +1,69 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_zen: 7.3.7 -> 7.3.8
-Date: Sun, 06 Dec 2026 13:04:55 +0000
-Message-ID: <598305.patch.6eeb69362cea@nixpkgs.nixlore.dev>
-In-Reply-To: <598305@nixpkgs.nixlore.dev>
-References: <598305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mistune: disable perf sensitive test
+Date: Sun, 06 Dec 2026 13:05:42 +0000
+Message-ID: <598306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598305/commits/6eeb69362cea07223a457e48a97ff33d4b8ecc9d
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598306
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Depending on system load you may get this failure
+```
+=================================== FAILURES ===================================
+_____ TestEdgeCaseSecurity.test_unclosed_link_destinations_are_near_linear _____
+self = <tests.test_security_edge_cases.TestEdgeCaseSecurity testMethod=test_unclosed_link_destinations_are_near_linear>
+    def test_unclosed_link_destinations_are_near_linear(self):
+        md = create_markdown()
+        def render(size):
+            return md("[](" * size)
+>       _small, html = assert_near_linear(self, render, 2000, 4000, warmup_size=500)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_security_edge_cases.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/perf_utils.py:26: in assert_near_linear
+    test_case.assertLess(
+E   AssertionError: 0.3345044390007388 not less than 0.28114412098831965 : time growth 4.48x exceeded 3.50x
+=========================== short test summary info ============================
+FAILED tests/test_security_edge_cases.py::TestEdgeCaseSecurity::test_unclosed_link_destinations_are_near_linear - AssertionError: 0.3345044390007388 not less than 0.28114412098831965 : time...
+======================= 1 failed, 1323 passed in 16.03s ========================
+```
+## Things done
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 6823585515d1..a95624287493 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -18,7 +18,7 @@ in
- buildLinux (
-   args
-   // rec {
--    version = "7.3.7";
-+    version = "7.3.8";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "04fwxp2by7dsqjlbbj2l90c1rac3fy5aqjjq3jb5lkz0p0bzwwig";
-+      sha256 = "1b3in4rjzdm5ird9vf015j8y6lxqf1mja6mdsmnkq27jmks1ayqz";
-     };
- 
-     # This is based on the following source:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598306
+base-commit: c4190eb635e30dcefc0244716a28652e47a036a3
