@@ -1,15 +1,27 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] t3code: 0.1.8 -> 0.1.14
-Date: Sun, 06 Dec 2026 12:52:49 +0000
-Message-ID: <598204.c7457712830@nixpkgs.nixlore.dev>
-In-Reply-To: <598204@nixpkgs.nixlore.dev>
-References: <598204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nextcloud-client: backport patch for Qt 6.12.1 support
+Date: Sun, 06 Dec 2026 12:53:06 +0000
+Message-ID: <598219.c7457716426@nixpkgs.nixlore.dev>
+In-Reply-To: <598219@nixpkgs.nixlore.dev>
+References: <598219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598204#issuecomment-7457712830
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598219#issuecomment-7457716426
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Github UI parses `Co-authored-by` only when it's at the very last line of the commit. Amended and force-pushed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598219`
+Commit: `8cc393f321dece9d1bb4562dc3275735a5d65a6d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nextcloud-client
