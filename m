@@ -1,32 +1,24 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pantheon.elementary-settings-daemon: enable strictDeps and structuredAttrs
-Date: Sun, 06 Dec 2026 15:00:40 +0000
-Message-ID: <598333.patch.9a98d68aaea4@nixpkgs.nixlore.dev>
-In-Reply-To: <598333@nixpkgs.nixlore.dev>
-References: <598333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] hydroxide: 0.2.32 -> 0.2.33 (migrated to Codeberg)
+Date: Sun, 06 Dec 2026 15:01:26 +0000
+Message-ID: <598334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598333/commits/9a98d68aaea43dde3d796d8091a5da4b5a9ccb26
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598334
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/services/elementary-settings-daemon/default.nix   | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #598062.
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index c94fd0ef3345..853981a6edb7 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -36,6 +36,9 @@ stdenv.mkDerivation rec {
-     hash = "sha256-npHSj+Zq0fqWVjr5kl/C96gfziLMNOeXxCUgxFGht/s=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     desktop-file-utils
-     gobject-introspection
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598334
+base-commit: 2a9bc34aec36fb50d338cfa1d518a301c8d77549
