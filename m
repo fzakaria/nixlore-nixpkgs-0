@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dtop: 0.11.3 -> 0.11.4
-Date: Sun, 06 Dec 2026 07:05:05 +0000
-Message-ID: <598231.patch.a3e5ad2ad4b2@nixpkgs.nixlore.dev>
-In-Reply-To: <598231@nixpkgs.nixlore.dev>
-References: <598231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] degoog: init at 1.2.0
+Date: Sun, 06 Dec 2026 07:09:39 +0000
+Message-ID: <598221.rc4815646247@nixpkgs.nixlore.dev>
+In-Reply-To: <598221.patch.9dde39e5d928@nixpkgs.nixlore.dev>
+References: <598221@nixpkgs.nixlore.dev> <598221.patch.9dde39e5d928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598231/commits/a3e5ad2ad4b2b11d7b03fd9149037259250d6681
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598221#discussion_r4815646247
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dt/dtop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/de/degoog/package.nix b/pkgs/by-name/de/degoog/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    # Built client assets are gitignored, so npm pack omits them; copy them in.
+> +    cp -r src/public/. $out/lib/node_modules/degoog/src/public/
+> +
+> +    # DEGOOG_DATA_DIR must be set, as it otherwise defaults to inside $out and crashes due to being read-only
+> +    makeWrapper ${lib.getExe bun} $out/bin/degoog \
+> +      --add-flags "run start" \
+> +      --chdir $out/lib/node_modules/degoog \
+> +      --run 'export DEGOOG_DATA_DIR="''${DEGOOG_DATA_DIR:-''${XDG_DATA_HOME:-$HOME/.local/share}/degoog}"; mkdir -p "$DEGOOG_DATA_DIR"' \
 
-diff --git a/pkgs/by-name/dt/dtop/package.nix b/pkgs/by-name/dt/dtop/package.nix
-index 8a4d064a04eb..c3b5b6d6abfc 100644
---- a/pkgs/by-name/dt/dtop/package.nix
-+++ b/pkgs/by-name/dt/dtop/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dtop";
--  version = "0.11.3";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "amir20";
-     repo = "dtop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Xd1w5+gEX9h9trXYR3JzoNrrKisuc3cGTK1Mv5H4ugo=";
-+    hash = "sha256-byRWzqKc5Xl9qAicNT/scuqO9WZSV2z+AFW7zsSnQvU=";
-   };
- 
--  cargoHash = "sha256-4PjSHRvLXkRfJOZXcmCZoZjqU9idefDBexu8czSe6qE=";
-+  cargoHash = "sha256-vTT80iBUAFWqyhGj6bsNgNxqA3TS99FueC07fUyps78=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+Not sure of best practices to handle this.
