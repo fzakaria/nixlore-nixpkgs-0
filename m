@@ -1,27 +1,15 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vips: fix cross compilation
-Date: Sun, 06 Dec 2026 20:48:56 +0000
-Message-ID: <598450.c7464681384@nixpkgs.nixlore.dev>
-In-Reply-To: <598450@nixpkgs.nixlore.dev>
-References: <598450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: refresh TLS Groups and prefer server order
+Date: Sun, 06 Dec 2026 20:54:17 +0000
+Message-ID: <598444.c7464758516@nixpkgs.nixlore.dev>
+In-Reply-To: <598444@nixpkgs.nixlore.dev>
+References: <598444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598450#issuecomment-7464681384
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598444#issuecomment-7464758516
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598450 --package vips`
-Commit: `69571e50ad9bd98a09b27849c357e4a74ba1abf0`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- vips
+I think under current circumstances a backport is appropriate.
