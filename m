@@ -1,117 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] moonshine: 0.20.0 -> 0.21.0
-Date: Sun, 06 Dec 2026 17:29:10 +0000
-Message-ID: <598381.patch.c75758373ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] zotero: 10.0.9 -> 10.0.10
+Date: Sun, 06 Dec 2026 17:29:11 +0000
+Message-ID: <598381.patch.8c1510412d30@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/c75758373ac7d3824a32254e319ee2a34f1af1d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/8c1510412d30f7002b15f9c4592179412a727124
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hgaiser/moonshine/compare/v0.20.0...v0.21.0
-
-Changelog: https://github.com/hgaiser/moonshine/releases/tag/v0.21.0
 ---
- nixos/modules/services/networking/moonshine.nix |  8 +++++---
- pkgs/by-name/mo/moonshine/package.nix           | 14 +++++++-------
- 2 files changed, 12 insertions(+), 10 deletions(-)
+ pkgs/by-name/zo/zotero/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
-index 057f172a1499..816d6a1ccb35 100644
---- a/nixos/modules/services/networking/moonshine.nix
-+++ b/nixos/modules/services/networking/moonshine.nix
-@@ -29,21 +29,22 @@ in
-     settings = lib.mkOption {
-       type = tomlFormat.type;
-       default = { };
--      example = lib.literalExpression ''
-+      example = lib.literalExpression /* nix */ ''
-         {
-           name = "my-desktop";
-           address = "0.0.0.0";
-           application = [
-             {
-               title = "Steam";
--              command = [ "steam" "steam://open/bigpicture" ];
-+              command = [ "steam" "-steamos3" "steam://open/bigpicture" ];
-+              steam_integration = true;
-             }
-           ];
-           application_scanner = [
-             {
-               type = "steam";
-               library = "$HOME/.local/share/Steam";
--              command = [ "steam" "-bigpicture" "steam://rungameid/{game_id}" ];
-+              command = [ "steam" "-steamos3" "-bigpicture" "steam://rungameid/{game_id}" ];
-             }
-           ];
-         }
-@@ -124,6 +125,7 @@ in
-     boot.kernelModules = [
-       "uinput"
-       "uhid"
-+      "cuse" # used by Moonshine's uinput proxy
-     ];
- 
-     environment.systemPackages = [ cfg.package ];
-diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
-index 5d447ac0940a..a5ee19c904e3 100644
---- a/pkgs/by-name/mo/moonshine/package.nix
-+++ b/pkgs/by-name/mo/moonshine/package.nix
-@@ -40,18 +40,18 @@ let
- 
-   ferriscope-wsi = rustPlatform.buildRustPackage (finalAttrs: {
-     pname = "ferriscope-wsi";
--    version = "0.2.2";
-+    version = "0.4.0";
- 
-     src = fetchFromGitHub {
-       owner = "hgaiser";
-       repo = "ferriscope";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-f0yhxc3kNgnx2Iklrb+vNoGXS3WIzJEyOkxQjkAQ1Qw=";
-+      hash = "sha256-TY+ylNiyZwKPeFs1tfgq2hbV72a+41gyyM5eqrx9f4k=";
-     };
- 
-     __structuredAttrs = true;
- 
--    cargoHash = "sha256-hAE3eEX59c0l+nWwhsAXtLFlkqcBCvvJFS+6Bk7aLMs=";
-+    cargoHash = "sha256-ZxqfGRtFpFV2O94CpdGNuj6ROs1FSOmIuafqUbG8Wuw=";
- 
-     nativeBuildInputs = [
-       pkg-config
-@@ -96,18 +96,18 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "moonshine";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "hgaiser";
-     repo = "moonshine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P0VKPqFolIStYrZtWKRH3jUZAeK51jeW1Z2v6ekQRbs=";
-+    hash = "sha256-u2qT68DO14XmL37i87YlkIb/oeICV+rGlIQfuWn3Vvs=";
+diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+index bdcc8a2ceece..855d64fe0f77 100644
+--- a/pkgs/by-name/zo/zotero/package.nix
++++ b/pkgs/by-name/zo/zotero/package.nix
+@@ -48,14 +48,14 @@ let
    };
  
-   __structuredAttrs = true;
+   pname = "zotero";
+-  version = "10.0.9";
++  version = "10.0.10";
  
--  cargoHash = "sha256-Qwi68mC49O40cvtr9WV5F9+Re98d0Nhxpb3/VqNSFxo=";
-+  cargoHash = "sha256-vHyFOb0cR7GVIJTbVAlXkuzEkTw/PKcp95PJSkJQ/4E=";
+   src = fetchFromGitHub {
+     owner = "zotero";
+     repo = "zotero";
+     tag = version;
+     fetchSubmodules = true;
+-    hash = "sha256-obcPnD+Guryg8i/oI5EpizC20Ev6NNew0abH6yk5KHo=";
++    hash = "sha256-nPXlJiNib1avRLh3H3fKIqlAmok8QUCCaetsSFSxcro=";
+   };
  
-   cargoBuildFlags = [
-     "-p"
-@@ -144,7 +144,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     }
- 
-     grep -q 'hgaiser/ferriscope/${ferriscope-wsi.src.tag}' flake.nix || {
--      echo "ERROR: ferriscope-wsi tag needs update (must match flake.lock)"
-+      echo "ERROR: ferriscope-wsi tag needs update (must match flake.nix)"
-       exit 1
-     }
- 
+   pdf-js = buildNpmPackage {
