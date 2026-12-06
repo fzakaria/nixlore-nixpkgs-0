@@ -1,39 +1,39 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minisign: 0.12 -> 2.0.0
-Date: Sun, 06 Dec 2026 08:19:34 +0000
-Message-ID: <598248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minisign: 0.12 -> 2.0.0
+Date: Sun, 06 Dec 2026 08:19:35 +0000
+Message-ID: <598248.patch.4bcfd79fd2cc@nixpkgs.nixlore.dev>
+In-Reply-To: <598248@nixpkgs.nixlore.dev>
+References: <598248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598248/commits/4bcfd79fd2ccd8d3632ad4b078b3c936744f530e
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __minisign__ from 0.12 to 2.0.0.
-
-Built locally with `nix-build -A minisign` and verified `./result/bin/minisign -v`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+Diff: https://github.com/jedisct1/minisign/compare/0.12...2.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598248
-base-commit: f61f31751de0abd1f7adb5c942555054d6bac53c
+ pkgs/by-name/mi/minisign/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/minisign/package.nix b/pkgs/by-name/mi/minisign/package.nix
+index cdd774c7f589..14dd0fc9cbf6 100644
+--- a/pkgs/by-name/mi/minisign/package.nix
++++ b/pkgs/by-name/mi/minisign/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "minisign";
+-  version = "0.12";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     repo = "minisign";
+     owner = "jedisct1";
+     tag = finalAttrs.version;
+-    hash = "sha256-qhAzhht9p4bsa2ntJwhcNurm8QgYYiKi3dA3ifpT8aw=";
++    hash = "sha256-+prpTA2S62NZZiLhy2q48uV99Lr1i/Q1Gl0Yz+urwG0=";
+   };
+ 
+   nativeBuildInputs = [
