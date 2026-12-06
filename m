@@ -1,57 +1,38 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] xmrig-proxy: 6.24.0 -> 6.27.0
-Date: Sun, 06 Dec 2026 17:28:30 +0000
-Message-ID: <598381.patch.6160b457fc89@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] windows.mcfgthreads: 2.5.1 -> 2.5.2
+Date: Sun, 06 Dec 2026 17:28:31 +0000
+Message-ID: <598381.patch.87f37593e316@nixpkgs.nixlore.dev>
 In-Reply-To: <598381@nixpkgs.nixlore.dev>
 References: <598381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/6160b457fc89ed393f698675d49dc6371752d7a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/87f37593e316737dcb19293b1762ff422e5f2f5e
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
 ---
- pkgs/by-name/xm/xmrig-proxy/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/os-specific/windows/mcfgthreads/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xm/xmrig-proxy/package.nix b/pkgs/by-name/xm/xmrig-proxy/package.nix
-index 133f9fde1bd0..1da3411cf165 100644
---- a/pkgs/by-name/xm/xmrig-proxy/package.nix
-+++ b/pkgs/by-name/xm/xmrig-proxy/package.nix
-@@ -6,17 +6,18 @@
-   libuv,
-   libmicrohttpd,
-   openssl,
-+  versionCheckHook,
- }:
- 
+diff --git a/pkgs/os-specific/windows/mcfgthreads/default.nix b/pkgs/os-specific/windows/mcfgthreads/default.nix
+index 26d061abadfb..f185b0d9211a 100644
+--- a/pkgs/os-specific/windows/mcfgthreads/default.nix
++++ b/pkgs/os-specific/windows/mcfgthreads/default.nix
+@@ -13,13 +13,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xmrig-proxy";
--  version = "6.24.0";
-+  version = "6.27.0";
+   pname = "mcfgthread";
+-  version = "2.5.1";
++  version = "2.5.2";
  
    src = fetchFromGitHub {
-     owner = "xmrig";
-     repo = "xmrig-proxy";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-4Kqxf9i5OTplWg72ihTJ4QHvwWC8r73EACErYNZ7wjc=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-D+DViIrS23jr45D0TchIGlNOBFx1yKXmOeAFM3Iw7Uc=";
+     owner = "lhmouse";
+     repo = "mcfgthread";
+     tag = "v${lib.versions.majorMinor finalAttrs.version}-ga.${lib.versions.patch finalAttrs.version}";
+-    hash = "sha256-vQiNWMWpxrun32gyw90jGsWLFQ13f05RpNvX0FbUSug=";
++    hash = "sha256-O8bgRT1qx3h57cMd28LkfW/qbKA9tUirER/963Su1NU=";
    };
  
    postPatch = ''
-@@ -45,7 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-+    changelog = "https://github.com/xmrig/xmrig-proxy/blob/v${finalAttrs.version}/CHANGELOG.md";
-     description = "Monero (XMR) Stratum protocol proxy";
-     mainProgram = "xmrig-proxy";
-     homepage = "https://github.com/xmrig/xmrig-proxy";
