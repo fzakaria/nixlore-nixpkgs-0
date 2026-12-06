@@ -1,15 +1,15 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wordhunter: init at 1.1.0
-Date: Sat, 05 Dec 2026 21:51:34 +0000
-Message-ID: <543250.c7446079006@nixpkgs.nixlore.dev>
-In-Reply-To: <543250@nixpkgs.nixlore.dev>
-References: <543250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liboqs: 0.15.0 -> 0.16.0
+Date: Sun, 06 Dec 2026 16:31:03 +0000
+Message-ID: <543164.closed.1796574663@nixpkgs.nixlore.dev>
+In-Reply-To: <543164@nixpkgs.nixlore.dev>
+References: <543164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543250#issuecomment-7446079006
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543164
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ironship update to the latest upstream 1.1.6
+Closed without merging.
