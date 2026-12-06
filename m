@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/mediagoblin: fix package evaluation
-Date: Sun, 06 Dec 2026 12:23:59 +0000
-Message-ID: <598295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mediagoblin: fix package evaluation
+Date: Sun, 06 Dec 2026 12:24:00 +0000
+Message-ID: <598295.patch.e754fb4729cb@nixpkgs.nixlore.dev>
+In-Reply-To: <598295@nixpkgs.nixlore.dev>
+References: <598295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598295/commits/e754fb4729cb5f909f966e5691fc9fac33b89e4d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598178.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4f1e00b684cbb632153638e6c7b496de0ea55782)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598295
-base-commit: 0af761daa12d31ea4fc2674420e0674bbaab8630
+ nixos/modules/services/web-apps/mediagoblin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/mediagoblin.nix b/nixos/modules/services/web-apps/mediagoblin.nix
+index 934afe082dae..936c82890bec 100644
+--- a/nixos/modules/services/web-apps/mediagoblin.nix
++++ b/nixos/modules/services/web-apps/mediagoblin.nix
+@@ -53,9 +53,9 @@ let
+       ]
+     );
+ 
+-  finalPackage = cfg.package.python.buildEnv.override {
++  finalPackage = cfg.package.pythonPackages.python.buildEnv.override {
+     extraLibs =
+-      with cfg.package.python.pkgs;
++      with cfg.package.pythonPackages;
+       [
+         (toPythonModule cfg.package)
+       ]
