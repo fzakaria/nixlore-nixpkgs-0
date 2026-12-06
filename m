@@ -1,15 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
-Date: Sun, 06 Dec 2026 10:16:26 +0000
-Message-ID: <595331.c7455734097@nixpkgs.nixlore.dev>
-In-Reply-To: <595331@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.11.2 -> 0.13.0
+Date: Sun, 06 Dec 2026 15:27:03 +0000
+Message-ID: <595962.merged.1796570823@nixpkgs.nixlore.dev>
+In-Reply-To: <595962@nixpkgs.nixlore.dev>
+References: <595962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7455734097
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595962
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can't check build on real hardware right now, no `x86_64-linux` / `aarch64-linux` on hands
+Merged into master as 230d038684ee3a2c4a0f9377e2dcb1c9ee9011a2.
