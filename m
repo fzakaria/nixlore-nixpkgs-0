@@ -1,51 +1,50 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "Giacomo Di Clerico" <giacomodiclerico@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] k9s: 0.51.0 -> 0.60.0
-Date: Sun, 06 Dec 2026 18:32:25 +0000
-Message-ID: <598410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] k9s: 0.51.0 -> 0.60.0
+Date: Sun, 06 Dec 2026 18:32:26 +0000
+Message-ID: <598410.patch.a26711f7c823@nixpkgs.nixlore.dev>
+In-Reply-To: <598410@nixpkgs.nixlore.dev>
+References: <598410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598410/commits/a26711f7c8235dadb9904772189bbab29cd139bf
 X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update k9s from 0.51.0 to 0.60.0 and add myself (MishowHD) as maintainer
+Diff: https://github.com/derailed/k9s/compare/v0.51.0...v0.60.0
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/derailed/k9s/releases/tag/v0.60.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598410
-base-commit: 0beac2c8744c66437a07625f7e19fe9783ef50e5
+ pkgs/by-name/k9/k9s/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
+index 1fb2a8b6b23c..54c9432587fb 100644
+--- a/pkgs/by-name/k9/k9s/package.nix
++++ b/pkgs/by-name/k9/k9s/package.nix
+@@ -14,13 +14,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "k9s";
+-  version = "0.51.0";
++  version = "0.60.0";
+ 
+   src = fetchFromGitHub {
+     owner = "derailed";
+     repo = "k9s";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-70Rfu1BVd/QnwWXRRpwIeZ2UJNWIGixpdiOHo4v7adA=";
++    hash = "sha256-Hm6a73cYKjetLe9dfUJObFyzmtdjUrMJ671q0GFsiig=";
+   };
+ 
+   ldflags = [
+@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-PkYDJK2oGl+siCG9p4R8shC0e5BhGFdJsc+ksL9J5zw=";
++  vendorHash = "sha256-TJmkQS/WHL2aNwhhMspsexLFj0h+ByIXd3Q12/xC4Ac=";
+ 
+   # TODO investigate why some config tests are failing
+   doCheck = !stdenv.hostPlatform.isDarwin;
