@@ -1,12 +1,12 @@
 From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] haskellPackages.clash-finite: unbreak with upstream bounds patch
-Date: Sun, 06 Dec 2026 17:00:22 +0000
-Message-ID: <598371.patch.ce329f456922@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] haskellPackages.risc-v: unbreak with upstream bound patch
+Date: Sun, 06 Dec 2026 17:00:23 +0000
+Message-ID: <598371.patch.8d30653c8bad@nixpkgs.nixlore.dev>
 In-Reply-To: <598371@nixpkgs.nixlore.dev>
 References: <598371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371/commits/ce329f456922220dfb08b862806aff128ba5b9f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371/commits/8d30653c8bad7a22b2649df9b4722b15131afd3d
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,43 +21,43 @@ Signed-off-by: Mika Tammi <mikatammi@gmail.com>
  3 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d37032ba8cd3..9179086e0402 100644
+index 9179086e0402..b47848b11b55 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -333,6 +333,13 @@ with haskellLib;
-   # https://codeberg.org/fgaz/changelog-d/pulls/27
-   changelog-d = doJailbreak super.changelog-d;
+@@ -362,6 +362,13 @@ with haskellLib;
+     hash = "sha256-cf5BTgDcTa8Jr+M8OvwgMvajCfAorZtNlFtH6wCQmMU=";
+   }) super.lion;
  
-+  # 2026-12-07: Allow clash-prelude 1.10, GHC 9.12 and the current typelits plugins
-+  # https://github.com/kleinreact/clash-finite/pull/1
-+  clash-finite = appendPatch (fetchpatch {
-+    url = "https://github.com/kleinreact/clash-finite/commit/9adee8bcb1c0d16e855ee8b20c4da23e329193be.patch";
-+    hash = "sha256-7QNYLNSeuz34TvXJ2D1l/xLxyX2eqJvG2qZ1AR1h2hc=";
-+  }) super.clash-finite;
++  # 2026-12-07: Allow clash-prelude 1.10
++  # https://github.com/strake/risc-v.hs/pull/1
++  risc-v = appendPatch (fetchpatch {
++    url = "https://github.com/strake/risc-v.hs/commit/309ff169ff4d0553edb665a9d37fc9a7a44208eb.patch";
++    hash = "sha256-LxiQAjjNcbn6AZMlHXD5F7/fQiH7UJ5fA7d9eig3MYE=";
++  }) super.risc-v;
 +
-   # 2026-12-07: Allow clash-prelude 1.10 (unreleased upstream) and base 4.21
-   # https://github.com/standardsemiconductor/ice40-prim/pull/16
-   ice40-prim = appendPatches [
+   # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
+   # https://github.com/phadej/spdx/issues/64
+   spdx = doJailbreak super.spdx;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 1bf7c7d922a7..680fe40cf33b 100644
+index 680fe40cf33b..eee144c22ec7 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -818,7 +818,6 @@ broken-packages:
-   - clanki # failure in job https://hydra.nixos.org/build/233196970 at 2023-09-02
-   - clarifai # failure in job https://hydra.nixos.org/build/233229480 at 2023-09-02
-   - CLASE # failure in job https://hydra.nixos.org/build/233234459 at 2023-09-02
--  - clash-finite # failure in job https://hydra.nixos.org/build/295092297 at 2025-04-22
-   - clash-multisignal # failure in job https://hydra.nixos.org/build/273463331 at 2024-10-01
-   - clash-prelude-quickcheck # failure in job https://hydra.nixos.org/build/273453747 at 2024-10-01
-   - Clash-Royale-Hack-Cheats # failure in job https://hydra.nixos.org/build/233216034 at 2023-09-02
+@@ -5333,7 +5333,6 @@ broken-packages:
+   - rigel-viz # failure in job https://hydra.nixos.org/build/233251060 at 2023-09-02
+   - ring-buffers # failure in job https://hydra.nixos.org/build/233259860 at 2023-09-02
+   - rings # failure in job https://hydra.nixos.org/build/252730924 at 2024-03-16
+-  - risc-v # 2026-03-12 (too strict bound on clash-prelude)
+   - riscv-isa # failure in job https://hydra.nixos.org/build/233192811 at 2023-09-02
+   - risk-weaver # failure in job https://hydra.nixos.org/build/295096664 at 2025-04-22
+   - rison # failure in job https://hydra.nixos.org/build/233231694 at 2023-09-02
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index fc4165a27599..fa85b9566be2 100644
+index fa85b9566be2..eb1d1e54b027 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -147860,8 +147860,6 @@ self: {
+@@ -618379,8 +618379,6 @@ self: {
        ];
-       description = "A class for types with only finitely many inhabitants";
-       license = lib.meta.getLicenseFromSpdxId "MIT";
+       description = "RISC-V";
+       license = lib.licenses.bsd3;
 -      hydraPlatforms = lib.platforms.none;
 -      broken = true;
      }
