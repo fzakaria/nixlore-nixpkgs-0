@@ -1,16 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/boot: Fix ubootExtlinux test
-Date: Sun, 22 Nov 2026 11:39:04 +0000
-Message-ID: <586064.c7078580781@nixpkgs.nixlore.dev>
-In-Reply-To: <586064@nixpkgs.nixlore.dev>
-References: <586064@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_font-awesome{,=5F7}:_7.2.1_=E2=86=92_7.3.1?=
+Date: Sun, 06 Dec 2026 13:54:30 +0000
+Message-ID: <586058.r6211057873@nixpkgs.nixlore.dev>
+In-Reply-To: <586058@nixpkgs.nixlore.dev>
+References: <586058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586064#issuecomment-7078580781
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586058#pullrequestreview-6211057873
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found one patch: https://patchwork.ozlabs.org/project/uboot/patch/20191203054006.1822512-1-benwolsieffer@gmail.com/
-I'll try to submit a similar patch then.
+Approved.
+
+Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
