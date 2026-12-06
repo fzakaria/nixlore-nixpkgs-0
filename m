@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] kryoptic: vendor Cargo.lock and regenerate it in updateScript
-Date: Sun, 06 Dec 2026 20:33:39 +0000
-Message-ID: <598447@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] netbsd.locale: set meta.platforms to netbsd
+Date: Sun, 06 Dec 2026 20:33:40 +0000
+Message-ID: <598446.patch.2a2245fe5d2d@nixpkgs.nixlore.dev>
+In-Reply-To: <598446@nixpkgs.nixlore.dev>
+References: <598446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598446/commits/2a2245fe5d2d55c7897a922efb87e6fe577ff247
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598196.
+the package never worked on x86_64-linux
+see https://hydra.nixos.org/job/nixpkgs/unstable/netbsd.locale.x86_64-linux/all
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 64226f59ededf873945b76bf5c7f7e08fda2c33e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598447
-base-commit: e0950a8cc01a424eee1f1873076bcc6fc054e7e2
+ pkgs/os-specific/bsd/netbsd/pkgs/locale/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/locale/package.nix b/pkgs/os-specific/bsd/netbsd/pkgs/locale/package.nix
+index e3e06ba1a152..771335f668aa 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/locale/package.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/locale/package.nix
+@@ -1,7 +1,9 @@
+-{ mkDerivation }:
++{ lib, mkDerivation }:
+ 
+ mkDerivation {
+   path = "usr.bin/locale";
+   patches = [ ./locale.patch ];
+   env.NIX_CFLAGS_COMPILE = "-DYESSTR=__YESSTR -DNOSTR=__NOSTR";
++
++  meta.platforms = lib.platforms.netbsd;
+ }
