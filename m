@@ -1,54 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/24] ruff, ty: add passthru.test for run-nspawn
+Subject: [PATCH 11/16] linux_7_3: 7.3.7 -> 7.3.8
 Date: Sun, 06 Dec 2026 04:44:27 +0000
-Message-ID: <598202.patch.b9a0eb0dc49b@nixpkgs.nixlore.dev>
-In-Reply-To: <598202@nixpkgs.nixlore.dev>
-References: <598202@nixpkgs.nixlore.dev>
+Message-ID: <598203.patch.e39eeb833177@nixpkgs.nixlore.dev>
+In-Reply-To: <598203@nixpkgs.nixlore.dev>
+References: <598203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598202/commits/b9a0eb0dc49bd89736b90e10f543a02d60edfaa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598203/commits/e39eeb833177d7ed7cb317cd539d437559c17859
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also mention run-virtiofsd-qemu
-
-(cherry picked from commit 70324dae4380ef3766e5b3f82db5bfde8e194a94)
+(cherry picked from commit 7e195515edea756536cb51032eeb33aa05f54b01)
 ---
- pkgs/by-name/ru/ruff/package.nix | 3 +++
- pkgs/by-name/ty/ty/package.nix   | 4 +++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 069b5c7c62fa..7f3cd9d43877 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -87,7 +87,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru = {
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
-       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
-+      # ensure that an update doesn't break run-nspawn.
-+      nixos-test-simple-container = nixosTests.simple-container;
-     };
-     # Updating `ruff` needs to be done on staging due to NixOS tests. Disabling r-ryantm update bot:
-     # nixpkgs-update: no auto update
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 5f8ff401fd63..2b7d4e6a2493 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -106,9 +106,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru = {
-     updateScript = nix-update-script { };
- 
--    # ensure that an update doesn't break the test-driver.
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
-       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
-+      # ensure that an update doesn't break run-nspawn.
-+      nixos-test-simple-container = nixosTests.simple-container;
-     };
-   };
- 
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 4cd5ffa6474d..5a05fb02b0d1 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -25,8 +25,8 @@
+         "lts": true
+     },
+     "7.3": {
+-        "version": "7.3.7",
+-        "hash": "sha256:17g561ms26y8q1dxwvnmbp0y0zbvbq5spf90jgj5j3gr286bkjy4",
++        "version": "7.3.8",
++        "hash": "sha256:1v1fwbh6496fh6b10q4zi7vlmb3zj32lq54i1yr1p5y9gvriiqcj",
+         "lts": false
+     }
+ }
