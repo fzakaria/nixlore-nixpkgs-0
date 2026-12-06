@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-e2k: init at 1.2
-Date: Sun, 06 Dec 2026 06:54:09 +0000
-Message-ID: <598066.c7453296167@nixpkgs.nixlore.dev>
-In-Reply-To: <598066@nixpkgs.nixlore.dev>
-References: <598066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grok-build: 1.0.92 -> 1.0.104
+Date: Sun, 06 Dec 2026 07:21:31 +0000
+Message-ID: <598085.r6209189130@nixpkgs.nixlore.dev>
+In-Reply-To: <598085@nixpkgs.nixlore.dev>
+References: <598085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598066#issuecomment-7453296167
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598085#pullrequestreview-6209189130
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8132
+Reviewed-by: crertel <crertel@users.noreply.github.com>
