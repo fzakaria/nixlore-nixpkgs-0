@@ -1,50 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ricardson" <ricardsonwilliams@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] powershell: 7.6.9 -> 7.7.0
+Subject: [PATCH 1/1] microfetch: 1.2.0 -> 1.2.3
 Date: Sun, 06 Dec 2026 17:28:33 +0000
-Message-ID: <598381.patch.fdc2e24e32b5@nixpkgs.nixlore.dev>
-In-Reply-To: <598381@nixpkgs.nixlore.dev>
-References: <598381@nixpkgs.nixlore.dev>
+Message-ID: <598383.patch.09c8bdf76f66@nixpkgs.nixlore.dev>
+In-Reply-To: <598383@nixpkgs.nixlore.dev>
+References: <598383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598381/commits/fdc2e24e32b5e67a20b6823c1dff925ff6ceaea4
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598383/commits/09c8bdf76f660fb6b15a74cbf447332b7cd6026a
+X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/powershell/package.nix | 8 ++++----
+ pkgs/by-name/mi/microfetch/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/po/powershell/package.nix b/pkgs/by-name/po/powershell/package.nix
-index 226783e80a7c..44dcf00376bb 100644
---- a/pkgs/by-name/po/powershell/package.nix
-+++ b/pkgs/by-name/po/powershell/package.nix
-@@ -31,7 +31,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "powershell";
--  version = "7.6.9";
-+  version = "7.7.0";
+diff --git a/pkgs/by-name/mi/microfetch/package.nix b/pkgs/by-name/mi/microfetch/package.nix
+index 6ce77db31bfe..7516afccc0e3 100644
+--- a/pkgs/by-name/mi/microfetch/package.nix
++++ b/pkgs/by-name/mi/microfetch/package.nix
+@@ -9,16 +9,16 @@
  
-   src =
-     passthru.sources.${stdenv.hostPlatform.system}
-@@ -96,15 +96,15 @@ stdenv.mkDerivation rec {
-     sources = {
-       aarch64-darwin = fetchurl {
-         url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-osx-arm64.tar.gz";
--        hash = "sha256-ocfpisQD2kvlunXBxYVa8nLed4epHUeMQmdGb+WPwa8=";
-+        hash = "sha256-dkSfB48wGT/OnN9mELd/2hT0Ikyvy98jAkXsDaue8Q0=";
-       };
-       aarch64-linux = fetchurl {
-         url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-linux-arm64.tar.gz";
--        hash = "sha256-AuuZka9EfH5/6IGs3hlZYa/Tl8QLjrHCs4VrhOwthfI=";
-+        hash = "sha256-5ZyJd26qWXkNRLPt0UJ3Q1Ilqwi252A3YxAbid6D2TU=";
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-linux-x64.tar.gz";
--        hash = "sha256-HabW1gNdZR8g5w3e58TBWsari5+0DukiQNkSY/KKiEs=";
-+        hash = "sha256-yJ2caC0sQD3+cm89+UjjWWdSNaW9b6tTV3beaXKcoMs=";
-       };
-     };
-     tests.version = testers.testVersion {
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "microfetch";
+-  version = "1.2.0";
++  version = "1.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "NotAShelf";
+     repo = "microfetch";
+-    tag = "${finalAttrs.version}";
+-    hash = "sha256-Hi9U1WqCCoXnZx8ZgT5+fT2grTdNPC73fTAn0l9kzkg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6HinqqKWiZaM5MHVYn2ifFMfgUgWL2/7FF6bMaedLbo=";
+   };
+ 
+-  cargoHash = "sha256-7tN5E95uEJBUT1OMAnjkXnbSZjO23KWi8Vc3Cic9nek=";
++  cargoHash = "sha256-kJ8W9CBrVKPOhbefpYXnSyb9OVAAFY16WAwFhzp5J2A=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ mold ];
+ 
