@@ -1,35 +1,50 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] meowlnir: add logn to maintainers
-Date: Sun, 06 Dec 2026 15:20:48 +0000
-Message-ID: <598345.patch.42aaf6c86844@nixpkgs.nixlore.dev>
-In-Reply-To: <598345@nixpkgs.nixlore.dev>
-References: <598345@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sumo:_1.28.0_=E2=86=92_1.29.0?=
+Date: Sun, 06 Dec 2026 15:28:36 +0000
+Message-ID: <598346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598345/commits/42aaf6c8684431093a9a42edf7534c0b2d08d617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598346
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d112989e1e4936eb56a62b41848fb28b329be511)
----
- pkgs/by-name/me/meowlnir/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+https://github.com/eclipse-sumo/sumo/compare/v1_28_0...v1_29_0
 
-diff --git a/pkgs/by-name/me/meowlnir/package.nix b/pkgs/by-name/me/meowlnir/package.nix
-index 1d1596e17504..db9a91a84e11 100644
---- a/pkgs/by-name/me/meowlnir/package.nix
-+++ b/pkgs/by-name/me/meowlnir/package.nix
-@@ -32,7 +32,10 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/maunium/meowlnir";
-     description = "Opinionated Matrix moderation bot";
-     license = lib.licenses.agpl3Plus;
--    maintainers = with lib.maintainers; [ sumnerevans ];
-+    maintainers = with lib.maintainers; [
-+      sumnerevans
-+      logn
-+    ];
-     mainProgram = "meowlnir";
-   };
- })
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598346
+base-commit: 4a7fe8f26df449d2ddad411f7f4c108a14e5bd8d
