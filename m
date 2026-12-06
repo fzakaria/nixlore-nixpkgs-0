@@ -1,8 +1,8 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jiter: use the upstream Cargo.lock
-Date: Sun, 06 Dec 2026 02:50:44 +0000
-Message-ID: <598169.closed.1796525444@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 02:51:04 +0000
+Message-ID: <598169.reopened.1796525464@nixpkgs.nixlore.dev>
 In-Reply-To: <598169@nixpkgs.nixlore.dev>
 References: <598169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
