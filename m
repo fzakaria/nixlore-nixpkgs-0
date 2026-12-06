@@ -1,68 +1,56 @@
-From: "Skye Soss" <skye@soss.website>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] haskell.lib.linkWithGold: remove
-Date: Fri, 04 Dec 2026 21:12:03 +0000
-Message-ID: <597660.patch.16f60cc66aae@nixpkgs.nixlore.dev>
-In-Reply-To: <597660@nixpkgs.nixlore.dev>
-References: <597660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] binutils: 2.46.1 -> 2.47
+Date: Sun, 06 Dec 2026 13:02:33 +0000
+Message-ID: <598304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597660/commits/16f60cc66aae433287a38838fc1084826bb5ec18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598304
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261206130233.Vl34wg0a8FXy78e5eiByS4pzUvhkoMkFigCjEDvojH4@z>
 
-gold is no longer part of binutils, so linkWithGold can only produce
-link failures. Turn the deprecation warning into an eval error.
+Updates binutils to the most recent version
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+https://lists.gnu.org/archive/html/info-gnu/2026-07/msg00006.html
+
+Depends on https://github.com/NixOS/nixpkgs/pull/597660
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- doc/release-notes/rl-2705.section.md             | 2 +-
- pkgs/development/haskell-modules/lib/compose.nix | 8 +-------
- pkgs/development/haskell-modules/lib/default.nix | 1 -
- 3 files changed, 2 insertions(+), 9 deletions(-)
-
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index b0f9b5932c45..d229df7625db 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -58,7 +58,7 @@
- - `binutils` no longer includes the gold linker (`ld.gold`), which upstream deprecated in binutils 2.44.
-   Packages that pass `-fuse-ld=gold` or call `ld.gold` need to use the default linker (`ld.bfd`), or another linker such as `lld` or `mold`.
-   The `dwp` tool, which is part of gold, is gone as well; `llvm-dwp` from `llvmPackages.llvm` can be used instead.
--  The `enableGold` and `enableGoldDefault` arguments of `binutils-unwrapped`, the `"gold"` value of `stdenv.hostPlatform.linker`, and `stdenvAdapters.useGoldLinker` have been removed, and `binutils_nogold` is now a deprecated alias of `binutils`.
-+  The `enableGold` and `enableGoldDefault` arguments of `binutils-unwrapped`, the `"gold"` value of `stdenv.hostPlatform.linker`, `stdenvAdapters.useGoldLinker` and `haskell.lib.linkWithGold` have been removed, and `binutils_nogold` is now a deprecated alias of `binutils`.
- 
- - `perlPackages.buildPerlPackage` and `perlPackages.buildPerlModule` now enable `strictDeps` and `__structuredAttrs` by default.
- 
-diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
-index 29884c3fc638..e61f0ea99365 100644
---- a/pkgs/development/haskell-modules/lib/compose.nix
-+++ b/pkgs/development/haskell-modules/lib/compose.nix
-@@ -445,13 +445,7 @@ rec {
-       '';
-     });
- 
--  /*
--    Use the gold linker. Deprecated: gold is deprecated in GNU binutils and
--    will be removed from Nixpkgs. GHC uses ld.bfd by default.
--  */
--  linkWithGold = lib.warn "haskell.lib.linkWithGold is deprecated, since the gold linker is deprecated in GNU binutils and will be removed from Nixpkgs. Drop the call to use GHC's default linker." (
--    appendConfigureFlag "--ghc-option=-optl-fuse-ld=gold --ld-option=-fuse-ld=gold --with-ld=ld.gold"
--  );
-+  linkWithGold = throw "haskell.lib.linkWithGold has been removed, since the gold linker has been removed from GNU binutils in Nixpkgs. Drop the call to use GHC's default linker."; # Added 2026-12-03
- 
-   /*
-     link executables statically against haskell libs to reduce
-diff --git a/pkgs/development/haskell-modules/lib/default.nix b/pkgs/development/haskell-modules/lib/default.nix
-index 08f4f5554d01..f69821918adc 100644
---- a/pkgs/development/haskell-modules/lib/default.nix
-+++ b/pkgs/development/haskell-modules/lib/default.nix
-@@ -263,7 +263,6 @@ rec {
-   */
-   documentationTarball = compose.documentationTarball;
- 
--  # Use the gold linker. Deprecated, see `haskell.lib.compose.linkWithGold`.
-   linkWithGold = compose.linkWithGold;
- 
-   /*
+GitHub: https://github.com/NixOS/nixpkgs/pull/598304
+base-commit: 566dd9f1a8a34125f7c3697b50f3472411941b59
