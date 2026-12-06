@@ -1,23 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update ghc914 attribute to ghc-9.14.2
-Date: Sun, 06 Dec 2026 10:41:26 +0000
-Message-ID: <597156.rc4816365803@nixpkgs.nixlore.dev>
-In-Reply-To: <597156.patch.e50e4b52865b@nixpkgs.nixlore.dev>
-References: <597156@nixpkgs.nixlore.dev> <597156.patch.e50e4b52865b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: use package version instead of build date for ODIN_VERSION_RAW
+Date: Sun, 06 Dec 2026 11:00:20 +0000
+Message-ID: <597240.r6210208058@nixpkgs.nixlore.dev>
+In-Reply-To: <597240@nixpkgs.nixlore.dev>
+References: <597240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597156#discussion_r4816365803
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597240#pullrequestreview-6210208058
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -272482,7 +272482,7 @@ self: {
->      }
->    ) { };
->  
-> -  ghc-exactprint_1_14_3_0 = callPackage (
-> +  ghc-exactprint_1_14_4_0 = callPackage (
+Approved.
 
-This is now unfortunate since we can no longer run hackage2nix on haskell-updates without re-instanting this change manually now.
+Reviewed-by: Astavie <Astavie@users.noreply.github.com>
