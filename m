@@ -1,36 +1,45 @@
-From: "chgardener" <chgardener@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: switch after a Nix bump hangs forever on the store migration when a long-lived daemon client (nix-serve/nixd) is connected
-Date: Sun, 06 Dec 2026 10:24:56 +0000
-Message-ID: <598271.c7455839768@nixpkgs.nixlore.dev>
-In-Reply-To: <598271@nixpkgs.nixlore.dev>
-References: <598271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.133.0 -> 1.135.0
+Date: Sun, 06 Dec 2026 10:28:12 +0000
+Message-ID: <598262.c7455880131@nixpkgs.nixlore.dev>
+In-Reply-To: <598262@nixpkgs.nixlore.dev>
+References: <598262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598271#issuecomment-7455839768
-X-GitHub-Login: chgardener
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598262#issuecomment-7455880131
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up on the same host: there is a **second, independent trigger**, and neither `--no-reexec` nor `NIX_REMOTE=daemon` avoids it.
+## :white_check_mark: `nixpkgs-review` result
 
-After working around the client-side deadlock with `NIX_REMOTE=daemon`, the switch evaluated, built, set the profile (generation 426 -> the new 26.11 system), and started activation. Activation then parked in the same wait:
-```
-switch-to-configuration switch
-└─ install-systemd-boot.sh <new system>
-   └─ systemd-boot (python)
-      └─ nix-env --list-generations -p /nix/var/nix/profiles/system   <- blocked
-```
-`/proc/locks` (inode 126877710 = `/nix/var/nix/db/big-lock`):
-```
-FLOCK  ADVISORY  READ  74318 fe:00:126877710 0 EOF
--> FLOCK ADVISORY WRITE 2087713 fe:00:126877710 0 EOF
-```
-- `74318` = the daemon worker serving `nix-serve`
-- `2087713` = the `nix-env` (nix 2.35.6) run by the bootloader installer
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Why this one cannot be worked around with the env var / re-exec: the activation runs in a transient `systemd-run` unit, which does not inherit `NIX_REMOTE` (nixos-rebuild-ng only forwards `LOCALE_ARCHIVE`, `NIXOS_INSTALL_BOOTLOADER`, `NIXOS_NO_CHECK`), and the bootloader installer comes from the *new* system, so it runs the new nix (`/nix/store/ijvvbnzx...-nix-2.35.6/bin/nix-env`) regardless of `--no-reexec`.
+Command: `nixpkgs-review pr 598262 --tests`
+Commit: [`12b7e693f3d402d41138d0b08aaa525a71948120`](https://github.com/NixOS/nixpkgs/commit/12b7e693f3d402d41138d0b08aaa525a71948120) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12b7e693f3d402d41138d0b08aaa525a71948120..pull/598262/head))
+Merge: [`9fefaf60ec92a2fdf736ac3c600cc44a69afed23`](https://github.com/NixOS/nixpkgs/commit/9fefaf60ec92a2fdf736ac3c600cc44a69afed23)
 
-The reliable remedy is to let the migration run **once**: stop the long-lived daemon client (e.g. `systemctl stop nix-serve`) or kill the daemon worker holding the read lock. The waiting `nix-env` then applies `20260309-drop-redundant-indexreferrer` (just `drop index if exists IndexReferrer`, harmless for the still-running old daemon), activation continues, and no later client needs the exclusive lock again.
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/47637445375/attempts/1
 
-So the workarounds in the report should be read as: `NIX_REMOTE=daemon` / `--no-reexec` avoid the *first* trigger only; the reliable workaround is releasing the lock once so the migration is applied.
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- glab
+- glab-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- glab
+- glab-tui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- glab
+- glab-tui
