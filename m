@@ -1,66 +1,56 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symengine: 0.14.0 -> 0.15.0
-Date: Sun, 06 Dec 2026 08:45:17 +0000
-Message-ID: <598253.patch.ad3145fe43a6@nixpkgs.nixlore.dev>
-In-Reply-To: <598253@nixpkgs.nixlore.dev>
-References: <598253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oh-my-agentic-coder: init at 0.15.0
+Date: Sun, 06 Dec 2026 08:48:45 +0000
+Message-ID: <598254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598253/commits/ad3145fe43a69dcab5736531f86206bc8372d977
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598254
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/symengine/symengine/compare/v0.14.0...v0.15.0
----
- pkgs/by-name/sy/symengine/package.nix | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+Add package for https://github.com/TNG/oh-my-agentic-coder
 
-diff --git a/pkgs/by-name/sy/symengine/package.nix b/pkgs/by-name/sy/symengine/package.nix
-index 5b55cbe4a867..fb895763c767 100644
---- a/pkgs/by-name/sy/symengine/package.nix
-+++ b/pkgs/by-name/sy/symengine/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   cmake,
-   gmp,
-   flint,
-@@ -13,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "symengine";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "symengine";
-     repo = "symengine";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WriVcYt3fkObR2U4J6a4KGGc2HgyyFyFpdrwxBD+AHA=";
-+    hash = "sha256-+CTOqD2RITDk1Q3g/00kqcjmoGyCiL4ue7wAtf8Ud2w=";
-   };
- 
-   outputs = [
-@@ -27,18 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
--  # upgrade supported cmake version in SymEngineConfig.cmake
--  patches = [
--    (fetchpatch2 {
--      url = "https://github.com/symengine/symengine/commit/c149b874b8ff947e51e8e58670a0d37daf588f86.patch?full_index=1";
--      hash = "sha256-LqkJRPdsbE8OE8G6AkpWX9B+GqnOQjUNPHpKKIcCL3Q=";
--    })
--    (fetchpatch2 {
--      url = "https://github.com/symengine/symengine/commit/186f72e208220efd12362c336a49378076f63f30.patch?full_index=1";
--      hash = "sha256-CuQra9K3MTxm8M0bt3LooJz9HgW0/Jy6ydRBCvEgkO4=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
+I added an "allowUDP" option since some software requires UDP connections. It leaves a pretty big hole in the sandbox so it is off by default.
+The other patch allows access to the store directory, which should be safe. (The default allows /bin /usr and similar.)
+
+## Things done
+
+Only tested on Linux
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598254
+base-commit: 142250b8a28196beb10ef71f0a255a2f1c50b4f0
