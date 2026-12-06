@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-pack: enable structuredAttrs
-Date: Sat, 05 Dec 2026 13:54:35 +0000
-Message-ID: <594374.r6203475069@nixpkgs.nixlore.dev>
-In-Reply-To: <594374@nixpkgs.nixlore.dev>
-References: <594374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/xpra: 7.0 fixes
+Date: Sun, 06 Dec 2026 11:04:15 +0000
+Message-ID: <594383.c7456322213@nixpkgs.nixlore.dev>
+In-Reply-To: <594383@nixpkgs.nixlore.dev>
+References: <594383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594374#pullrequestreview-6203475069
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594383#issuecomment-7456322213
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Nice, good test
