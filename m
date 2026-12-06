@@ -1,66 +1,52 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "davidkna" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wrappers: migrate to use overlayfs
-Date: Sun, 06 Dec 2026 13:29:43 +0000
-Message-ID: <570566.c7458208221@nixpkgs.nixlore.dev>
-In-Reply-To: <570566@nixpkgs.nixlore.dev>
-References: <570566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 1.27.0 -> 1.28.0
+Date: Sun, 06 Dec 2026 14:49:44 +0000
+Message-ID: <598329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570566#issuecomment-7458208221
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598329
+X-GitHub-Login: davidkna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inspired by the etc module, this approach works too.
-```
-{
-  systemd.mounts = [
-    {
-      where = "/run/aaa/meta";
-      what =
-        let
-          dump = pkgs.writeText "dump" ''
-            / 4096 40755 1 0 0 0 0.0 - - -
-            /intel_gpu_top 1 100511 1 0 0 0 1.0 ${
-              lib.removePrefix (builtins.storeDir + "/") pkgs.intel-gpu-tools
-            }/bin/intel_gpu_top - - security.capability=\x01\x00\x00\x02\x00\x01\x00\x00\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00
-          '';
-        in
-        toString (
-          pkgs.runCommandLocal "wrappers.erofs"
-            {
-              nativeBuildInputs = with pkgs.buildPackages; [
-                composefs
-                erofs-utils
-              ];
-            }
-            ''
-              mkcomposefs --from-file ${dump} $out
-              fsck.erofs $out
-            ''
-        );
-      type = "erofs";
-      wantedBy = [ "local-fs.target" ];
-      before = [ "local-fs.target" ];
-    }
-    {
-      where = "/run/aaa/bin";
-      what = "overlay";
-      type = "overlay";
-      options = lib.concatStringsSep "," ([
-        "ro"
-        "relatime"
-        "redirect_dir=on"
-        "metacopy=on"
-        "lowerdir=/run/aaa/meta::${builtins.storeDir}"
-      ]);
-      wantedBy = [ "local-fs.target" ];
-      before = [ "local-fs.target" ];
-      unitConfig.RequiresMountsFor = [
-        "/run/aaa/meta"
-      ];
-    }
-  ];
-}
-```
+## Things done
+
+CL: https://github.com/starship/starship/releases/tag/v1.28.0
+Security: This release contains fixes for GHSA-pm3v-fg6w-qmc6, GHSA-r2hw-7cvg-2mf3, and GHSA-xx2g-fvcw-25r5.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598329
+base-commit: 617474828c51f3935c3e87f4d1ea0b8686b5b0f9
