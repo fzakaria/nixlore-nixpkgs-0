@@ -1,56 +1,57 @@
-From: "danielrousseaug" <danielrousseaug@users.noreply.github.com>
+From: "danielrousseaug" <danielrousseaug@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-full: fix libsodium detection
-Date: Sun, 06 Dec 2026 23:24:15 +0000
-Message-ID: <598501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-full: fix libsodium detection
+Date: Sun, 06 Dec 2026 23:24:16 +0000
+Message-ID: <598501.patch.b9723648f613@nixpkgs.nixlore.dev>
+In-Reply-To: <598501@nixpkgs.nixlore.dev>
+References: <598501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598501/commits/b9723648f6136ef3b4b31f465056cff813cbd84d
 X-GitHub-Login: danielrousseaug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #596096
-```console
-$ ./result/bin/vim --version | grep -o '[+-]sodium'
-+sodium
-```
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598501
-base-commit: 065da099a9bcc0e218b974414ab48e1ba3506755
+ pkgs/applications/editors/vim/full.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/full.nix b/pkgs/applications/editors/vim/full.nix
+index ae21d1401f50..7e529e73a43d 100644
+--- a/pkgs/applications/editors/vim/full.nix
++++ b/pkgs/applications/editors/vim/full.nix
+@@ -1,6 +1,7 @@
+ {
+   source ? "default",
+   callPackage,
++  fetchpatch,
+   lib,
+   stdenv,
+   ncurses,
+@@ -105,7 +106,15 @@ stdenv.mkDerivation {
+     default = common.src; # latest release
+   };
+ 
+-  patches = [ ./cflags-prune.diff ];
++  patches = [
++    ./cflags-prune.diff
++    # https://github.com/vim/vim/pull/22103
++    (fetchpatch {
++      name = "configure-fix-libsodium-check.patch";
++      url = "https://github.com/vim/vim/commit/fb10ae9f17bbc6cd9d2814a6a8a21614b4990183.patch";
++      hash = "sha256-y13D8JCtsq5zZD4giiGf2WnHlJvvR45sCndTx7aEr4I=";
++    })
++  ];
+ 
+   configureFlags = [
+     "--with-features=${features}"
+@@ -164,7 +173,7 @@ stdenv.mkDerivation {
+   ++ lib.optional cscopeSupport "--enable-cscope"
+   ++ lib.optional netbeansSupport "--enable-netbeans"
+   ++ lib.optional ximSupport "--enable-xim"
+-  ++ lib.optional sodiumSupport "--enable-sodium";
++  ++ lib.optional sodiumSupport "--enable-libsodium";
+ 
+   nativeBuildInputs = [
+     pkg-config
