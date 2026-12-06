@@ -1,28 +1,30 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tinygo:_0.44.0_=E2=86=92_0.45.0?=
-Date: Sun, 06 Dec 2026 12:12:01 +0000
-Message-ID: <598111.c7457179608@nixpkgs.nixlore.dev>
-In-Reply-To: <598111@nixpkgs.nixlore.dev>
-References: <598111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: 6.0.2 -> 6.1.1
+Date: Sun, 06 Dec 2026 12:18:47 +0000
+Message-ID: <598086.c7457268332@nixpkgs.nixlore.dev>
+In-Reply-To: <598086@nixpkgs.nixlore.dev>
+References: <598086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598111#issuecomment-7457179608
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598086#issuecomment-7457268332
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@novalkun wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: novalkun is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: novalkun is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 598111`
-Commit: `524d846eaff1520bd6de87e03835bee6286a25d9`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- tinygo
-- go-away
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
