@@ -1,69 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-notify_push: 1.4.1 -> 1.4.2
-Date: Sun, 06 Dec 2026 07:41:55 +0000
-Message-ID: <598236.patch.adce00b7ad12@nixpkgs.nixlore.dev>
-In-Reply-To: <598236@nixpkgs.nixlore.dev>
-References: <598236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
+Date: Sun, 06 Dec 2026 18:05:16 +0000
+Message-ID: <597271.rc4818060965@nixpkgs.nixlore.dev>
+In-Reply-To: <597271.rc4798837296@nixpkgs.nixlore.dev>
+References: <597271@nixpkgs.nixlore.dev> <597271.rc4798837296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598236/commits/adce00b7ad1262eee7ad8704e668233252d44a0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4818060965
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud-notify_push/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -6,38 +6,103 @@
+> [...]
+> +    quadradical
+> +    rntpts
+> +  ];
+> +
+> +  imports = [
+> +    (mkRenamedOptionModule
+> +      [ "services" "lk-jwt-service" "port" ]
+> +      [ "services" "lk-jwt-service" "environment" "LIVEKIT_JWT_PORT" ]
 
-diff --git a/pkgs/by-name/ne/nextcloud-notify_push/package.nix b/pkgs/by-name/ne/nextcloud-notify_push/package.nix
-index 18ae85789e93..70c0484c0030 100644
---- a/pkgs/by-name/ne/nextcloud-notify_push/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-notify_push/package.nix
-@@ -16,16 +16,16 @@ rustPlatform.buildRustPackage rec {
-   # in nixpkgs!
-   # For that, check the `<dependencies>` section of `appinfo/info.xml`
-   # in the app (https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml)
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = "notify_push";
-     tag = "v${version}";
--    hash = "sha256-lg/gffgfUJHLCL1TOPdYAw7DtRZeGDH+jO9deQSUbEY=";
-+    hash = "sha256-xkPcE01gtzbE95XimBWjvV500+rnAeb5we+iRce00o8=";
-   };
- 
--  cargoHash = "sha256-skKOCJBtpvtdc594eOxbvSIl+SucaH0jl1gFv9kfvNA=";
-+  cargoHash = "sha256-2tJ1rIw+NoVo9sh8qOtPszD55Gg8vjuX0jI2z9bunxo=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
-     app = fetchNextcloudApp {
-       appName = "notify_push";
-       appVersion = version;
--      hash = "sha256-C/2jXLpuIbxjWO3kMb3nkLA5762uVLuzk1YPz/YSfjY=";
-+      hash = "sha256-S9LWLeLeOBTjmSl7wkQ+0SejynMOVAl2qVnAtaicw4A=";
-       license = "agpl3Plus";
-       homepage = "https://github.com/nextcloud/notify_push";
-       url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
-@@ -53,7 +53,7 @@ rustPlatform.buildRustPackage rec {
- 
-       buildAndTestSubdir = "test_client";
- 
--      cargoHash = "sha256-skKOCJBtpvtdc594eOxbvSIl+SucaH0jl1gFv9kfvNA=";
-+      cargoHash = "sha256-2tJ1rIw+NoVo9sh8qOtPszD55Gg8vjuX0jI2z9bunxo=";
- 
-       meta = meta // {
-         mainProgram = "test_client";
-@@ -62,7 +62,7 @@ rustPlatform.buildRustPackage rec {
-     tests =
-       lib.mapAttrs' (
-         k: { with-postgresql-and-redis, ... }: lib.nameValuePair k with-postgresql-and-redis
--      ) nixosTests.nextcloud
-+      ) (lib.filterAttrs (n: v: !lib.isBool v) nixosTests.nextcloud)
-       // {
-         inherit test_client;
-       };
+Figured out how to do this non-breaking (I really don't like unannounced breaking changes). Less nice but sufficient as a transition mechanism imo. Also opens the door to backporting this to close https://github.com/NixOS/nixpkgs/issues/597583 instead of doing a less invasive change like https://github.com/NixOS/nixpkgs/pull/576264 there.
