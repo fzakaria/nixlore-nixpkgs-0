@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noriskclient-launcher-unwrapped: 0.6.24 -> 0.6.31
-Date: Sun, 06 Dec 2026 14:10:04 +0000
-Message-ID: <562957.merged.1796566204@nixpkgs.nixlore.dev>
-In-Reply-To: <562957@nixpkgs.nixlore.dev>
-References: <562957@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sun, 06 Dec 2026 18:07:05 +0000
+Message-ID: <562905.c7462203020@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562957
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-7462203020
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2d9e54ca5f5afa684f1c6a559f6efbdc6377d39.
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/47683124131).
