@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epic-games-launcher: 0.122.0 -> 0.127.0
-Date: Sat, 05 Dec 2026 22:23:29 +0000
-Message-ID: <597353.closed.1796509409@nixpkgs.nixlore.dev>
-In-Reply-To: <597353@nixpkgs.nixlore.dev>
-References: <597353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterircd: 0.35.0 -> 0.36.0
+Date: Sun, 06 Dec 2026 08:09:23 +0000
+Message-ID: <597301.r6209437945@nixpkgs.nixlore.dev>
+In-Reply-To: <597301@nixpkgs.nixlore.dev>
+References: <597301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597353
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597301#pullrequestreview-6209437945
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
