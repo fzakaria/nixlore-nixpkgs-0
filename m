@@ -1,17 +1,15 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvsneslib: 4.2.0 -> 4.8.0
-Date: Sun, 06 Dec 2026 13:18:51 +0000
-Message-ID: <596844.r6210773350@nixpkgs.nixlore.dev>
-In-Reply-To: <596844@nixpkgs.nixlore.dev>
-References: <596844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.22-unstable-2026-11-07 -> 1.0.22-unstable-2026-11-26
+Date: Sun, 06 Dec 2026 20:06:05 +0000
+Message-ID: <596924.merged.1796587565@nixpkgs.nixlore.dev>
+In-Reply-To: <596924@nixpkgs.nixlore.dev>
+References: <596924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596844#pullrequestreview-6210773350
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596924
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-There are breaking changes in this package according to their Github releases. Breaking changes should be written in the [Nixpkgs Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes).
+Merged into staging as 288c5ce93d20545af1022d72af406bc025157d2c.
