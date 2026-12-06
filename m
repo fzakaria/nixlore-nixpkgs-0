@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] azahar: 2126.2 -> 2127.1
-Date: Sun, 06 Dec 2026 12:01:32 +0000
-Message-ID: <594842.merged.1796558492@nixpkgs.nixlore.dev>
-In-Reply-To: <594842@nixpkgs.nixlore.dev>
-References: <594842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] swiftPackages.swift-asn1: 1.7.4 -> 1.7.5
+Date: Sun, 06 Dec 2026 13:52:26 +0000
+Message-ID: <594825.merged.1796565146@nixpkgs.nixlore.dev>
+In-Reply-To: <594825@nixpkgs.nixlore.dev>
+References: <594825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594842
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594825
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5907d417a793f1dc7b2e6aed0893e14cdf0d1dd6.
+Merged into release-26.11 as 45340bb43bd77b5c97dd036b81155c6cfe278499.
