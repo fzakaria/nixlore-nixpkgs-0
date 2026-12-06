@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] spatialite-tools: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:58 +0000
-Message-ID: <598159.patch.ab6fffa81935@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] todesk: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:59 +0000
+Message-ID: <598159.patch.883e6b91ce6d@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/ab6fffa819354f34f125b2cff2cf1ea5cd4ea21a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/883e6b91ce6d98d18a42d700b730fd115ebdc810
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e9442a9b5bfa4584d0348ca25f082b6dff1d32ee)
+(cherry picked from commit 644a142dddf8e53713054aebd38a019f30ba9988)
 ---
- pkgs/by-name/sp/spatialite-tools/package.nix | 4 ++--
+ pkgs/by-name/to/todesk/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spatialite-tools/package.nix b/pkgs/by-name/sp/spatialite-tools/package.nix
-index bd1bc0bacd45..69c17dbd0e6c 100644
---- a/pkgs/by-name/sp/spatialite-tools/package.nix
-+++ b/pkgs/by-name/sp/spatialite-tools/package.nix
-@@ -9,7 +9,7 @@
-   librttopo,
-   libspatialite,
-   libxml2,
+diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
+index af90b505eaae..eb3db621737b 100644
+--- a/pkgs/by-name/to/todesk/package.nix
++++ b/pkgs/by-name/to/todesk/package.nix
+@@ -31,7 +31,7 @@
+   gtk3,
+   gdk-pixbuf,
+   pango,
 -  libz,
 +  zlib,
-   minizip,
-   proj,
-   readosm,
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     librttopo
-     libspatialite
-     libxml2
+   libayatana-appindicator,
+ }:
+ 
+@@ -81,7 +81,7 @@ buildFHSEnv {
+     libxi
+     systemdMinimal
+     glib
 -    libz
 +    zlib
-     minizip
-     proj
-     readosm
+     bash
+     coreutils
+     libx11
