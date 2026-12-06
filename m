@@ -1,21 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "maxbronnikov10" <maxbronnikov10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.pure: 4.19.0 -> 4.19.4
-Date: Sun, 06 Dec 2026 16:29:56 +0000
-Message-ID: <572298.r6211819287@nixpkgs.nixlore.dev>
-In-Reply-To: <572298@nixpkgs.nixlore.dev>
-References: <572298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgresqlPackages.pg_local_cache: init at 3.1.1
+Date: Sun, 06 Dec 2026 21:28:41 +0000
+Message-ID: <572290.c7465279303@nixpkgs.nixlore.dev>
+In-Reply-To: <572290@nixpkgs.nixlore.dev>
+References: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572298#pullrequestreview-6211819287
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#issuecomment-7465279303
+X-GitHub-Login: maxbronnikov10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed upstream diff: a few bug fixes, no new dependency.
-Tested using wrapFish, all good.
-Looks good to me 👍
-
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+ @Ma27 Added passthru.tests.extension using postgresqlTestExtension and tested it on aarch64-linux.
