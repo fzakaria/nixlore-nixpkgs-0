@@ -1,19 +1,16 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "PRESFIL" <PRESFIL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Sat, 05 Dec 2026 15:45:25 +0000
-Message-ID: <576743.rc4811773989@nixpkgs.nixlore.dev>
-In-Reply-To: <576743.rc4809533619@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev> <576743.rc4809533619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.r8168: modernize, install modules through modules_install
+Date: Sun, 06 Dec 2026 14:09:59 +0000
+Message-ID: <576650.c7458761422@nixpkgs.nixlore.dev>
+In-Reply-To: <576650@nixpkgs.nixlore.dev>
+References: <576650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4811773989
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576650#issuecomment-7458761422
+X-GitHub-Login: PRESFIL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mitos/package.nix b/pkgs/by-name/mi/mitos/package.nix
-
-Is needed because of: https://github.com/mitos-editor/mitos/issues/869
-
-So yes, only if you need VCS but I would argue that its part of the core features
+@vpayno , could you take a look?
+I already built it in a local overlay a couple of weeks ago, and everything is working correctly.
