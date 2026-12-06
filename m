@@ -1,21 +1,41 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: use ld.bfd instead of gold
-Date: Sat, 05 Dec 2026 19:40:27 +0000
-Message-ID: <595942.c7444179499@nixpkgs.nixlore.dev>
-In-Reply-To: <595942@nixpkgs.nixlore.dev>
-References: <595942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bugdom: 1.3.4 -> 1.3.4-unstable-2025-03-08
+Date: Sun, 06 Dec 2026 00:34:56 +0000
+Message-ID: <595810.c7448484175@nixpkgs.nixlore.dev>
+In-Reply-To: <595810@nixpkgs.nixlore.dev>
+References: <595810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595942#issuecomment-7444179499
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595810#issuecomment-7448484175
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm feeling like that the ld.bfd -> lld change is only necessary for GHC 9.12 on loongarch64-linux? GHC 9.10 does not enable the medium code model (so no such relocation issues), and GHC 9.14+ uses the NCG backend...
+## `nixpkgs-review` result
 
-Maybe, though Debian currently ships 9.10.3 and still has the "loongarch uses lld" logic ([link](https://salsa.debian.org/haskell-team/DHG_packages/-/blob/master/p/ghc/debian/control?ref_type=heads)). They could be wrong though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> (Also, we're using ld.bfd on loongarch64-linux all the time, since gold isn't even supported there.)
+Command: `nixpkgs-review pr 595810`
+Commit: `424b3e04a7d2be725394195c94f00b010a918da9`
 
-Ah, I guess in that case it may be best to just keep LoongArch on ld.bfd for now -- even if there is an issue with relocations, it could be fixed in a follow-up PR.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bugdom
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- bugdom
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- bugdom
