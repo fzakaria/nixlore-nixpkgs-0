@@ -1,41 +1,41 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] racket-minimal: libz -> zlib
-Date: Sun, 06 Dec 2026 01:23:54 +0000
-Message-ID: <598159.patch.a92d3d0a778b@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] saunafs: libz -> zlib
+Date: Sun, 06 Dec 2026 01:23:55 +0000
+Message-ID: <598159.patch.04b70c0d8c2d@nixpkgs.nixlore.dev>
 In-Reply-To: <598159@nixpkgs.nixlore.dev>
 References: <598159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/a92d3d0a778b0b915462b7d08562fa69c712757e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598159/commits/04b70c0d8c2dde5fe5a708a318199756040ca527
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ffd7ab184e2b9c7b3277eb181efd5a7a86df413d)
+(cherry picked from commit da1ccc45f3a261e06d62824a47342a4aa8709727)
 ---
- pkgs/by-name/ra/racket/minimal.nix | 4 ++--
+ pkgs/by-name/sa/saunafs/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/racket/minimal.nix b/pkgs/by-name/ra/racket/minimal.nix
-index 6b047e3e8f06..f69b7a59f454 100644
---- a/pkgs/by-name/ra/racket/minimal.nix
-+++ b/pkgs/by-name/ra/racket/minimal.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
- 
-   libiconvReal,
+diff --git a/pkgs/by-name/sa/saunafs/package.nix b/pkgs/by-name/sa/saunafs/package.nix
+index 61d79763ceec..4d983d49fdce 100644
+--- a/pkgs/by-name/sa/saunafs/package.nix
++++ b/pkgs/by-name/sa/saunafs/package.nix
+@@ -17,7 +17,7 @@
+   isa-l,
+   judy,
+   prometheus-cpp,
 -  libz,
 +  zlib,
-   lz4,
-   ncurses,
-   openssl,
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   gtest,
+ }:
  
-   buildInputs = [
-     libiconvReal
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     isa-l
+     judy
+     prometheus-cpp
 -    libz
 +    zlib
-     lz4
-     ncurses
-     openssl
+     gtest
+   ];
+ 
