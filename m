@@ -1,15 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "BIOS9" <BIOS9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jiter: use the upstream Cargo.lock
-Date: Sun, 06 Dec 2026 02:51:04 +0000
-Message-ID: <598169.reopened.1796525464@nixpkgs.nixlore.dev>
-In-Reply-To: <598169@nixpkgs.nixlore.dev>
-References: <598169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slinktool: 4.5.0 -> 5.1.0
+Date: Sun, 06 Dec 2026 02:54:08 +0000
+Message-ID: <598175.c7450292858@nixpkgs.nixlore.dev>
+In-Reply-To: <598175@nixpkgs.nixlore.dev>
+References: <598175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598169
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598175#issuecomment-7450292858
+X-GitHub-Login: BIOS9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598175`
+Commit: `01077a03f53ea61a3107853d00a7e10b656acec7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- slinktool
