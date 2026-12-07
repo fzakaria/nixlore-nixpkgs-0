@@ -1,113 +1,55 @@
-From: "Anund" <anundm@gmail.com>
+From: "etrobert" <etrobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/66] rocmPackages_10.rocsparse: 7.2.4 -> 10.0
+Subject: [PATCH 0/4] nixos/networkmanager: write ensureProfiles before NetworkManager starts
 Date: Mon, 07 Dec 2026 13:05:32 +0000
-Message-ID: <598757.patch.3a81a249371c@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Message-ID: <598758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/3a81a249371c80c322bc326b72dfd4d87495f531
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598758
+X-GitHub-Login: etrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocm-modules/10/default.nix    |  2 +-
- .../rocm-modules/10/rocsparse/default.nix       | 17 +++++++++++------
- 2 files changed, 12 insertions(+), 7 deletions(-)
+NetworkManager-ensure-profiles is ordered after NetworkManager.service (since 847a53742c, the fix for #296450). /run/NetworkManager/system-connections is empty at boot, so NetworkManager starts with no declarative profiles, reports startup complete, and NetworkManager-wait-online returns. The profiles only arrive afterwards, through nmcli connection reload. As a result network-online.target doesn't wait for declarative profiles, and connection.wait-device-timeout has no effect on them. I hit this on my machine whose NIC appears about 5s after NetworkManager starts: every unit after network-online.target started without a network.
 
-diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 7786d38edf5c..b7bb0c8da2cc 100644
---- a/pkgs/development/rocm-modules/10/default.nix
-+++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -112,7 +112,7 @@ let
- 
-       rocprim = self.callPackage ./rocprim { };
- 
--      #rocsparse = self.callPackage ./rocsparse { };
-+      rocsparse = self.callPackage ./rocsparse { };
- 
-       rocthrust = self.callPackage ./rocthrust { };
- 
-diff --git a/pkgs/development/rocm-modules/10/rocsparse/default.nix b/pkgs/development/rocm-modules/10/rocsparse/default.nix
-index db7b0b156850..ceaca95d61ad 100644
---- a/pkgs/development/rocm-modules/10/rocsparse/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocsparse/default.nix
-@@ -9,6 +9,7 @@
-   rocprim,
-   rocblas,
-   clr,
-+  roctracer,
-   gfortran,
-   gtest,
-   boost,
-@@ -16,11 +17,13 @@
-   buildTests ? false,
-   buildBenchmarks ? false, # Seems to depend on tests
-   gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
-+  # for tests
-+  rocsparse,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocsparse${clr.gpuArchSuffix}";
--  version = "7.2.4";
-+  version = "10.0";
- 
-   outputs = [
-     "out"
-@@ -35,12 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ROCm";
-     repo = "rocm-libraries";
--    tag = "rocm-${finalAttrs.version}";
-+    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocsparse"
-       "shared"
-     ];
--    hash = "sha256-hkfBTcLig39al2w8zFTSQQnouaou9wlD6VlvIyFTNMg=";
-+    hash = "sha256-EJMDypjRu/+v5aj21TAKWpCUsdL80mnEYHCZCf7LpVw=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocsparse";
- 
-@@ -55,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     rocprim
-     rocblas
-+    roctracer
-   ]
-   ++ lib.optionals (buildTests || buildBenchmarks) [
-     gtest
-@@ -72,11 +76,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-   ]
-   ++ lib.optionals (gpuTargets != [ ]) [
--    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-   ]
-   ++ lib.optionals (buildTests || buildBenchmarks) [
-     "-DBUILD_CLIENTS_TESTS=ON"
--    "-DCMAKE_MATRICES_DIR=/build/source/matrices"
-+    "-DCMAKE_MATRICES_DIR=matrices"
-     "-Dpython=python3"
-   ]
-   ++ lib.optionals buildBenchmarks [
-@@ -135,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
-       mkdir -p $test/bin
-       mv $out/bin/* $test/bin
-       rm $test/bin/rocsparse-bench || true
--      mv /build/source/matrices $test
-+      mv /build/source/projects/rocsparse/matrices $test
-       rmdir $out/bin
-     '';
- 
-@@ -147,6 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
-     };
- 
-     updateScript = rocmUpdateScript { inherit finalAttrs; };
-+    tests.rocsparseTested = rocsparse.override{ buildTests = true; buildBenchmarks = true; };
-   };
- 
-   meta = {
+This PR orders the unit before NetworkManager.service, so the profiles are there when NetworkManager starts. It only reloads when NetworkManager is already running, as before 847a53742c. The ordering avoids the startup race from #296450. The new lateDevice test loads the NIC driver 5s into boot and checks that a unit after network-online.target sees the configured address. It fails on master and passes with this change.
+
+Units that customize ensure-profiles and need NetworkManager running (nmcli in postStart, or an explicit after = [ "NetworkManager.service" ], which now forms a cycle) break, so there's a release note.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598758
+base-commit: 30f6a86ee02f1c2ed24823738c3d9e2921c28811
