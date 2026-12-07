@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.17.4 -> 0.17.6
-Date: Wed, 11 Nov 2026 11:20:30 +0000
-Message-ID: <580964.merged.1794396030@nixpkgs.nixlore.dev>
-In-Reply-To: <580964@nixpkgs.nixlore.dev>
-References: <580964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: inject nixosVersionSuffix instead of writing .version-suffix
+Date: Mon, 07 Dec 2026 19:47:42 +0000
+Message-ID: <580966.c7494046359@nixpkgs.nixlore.dev>
+In-Reply-To: <580966@nixpkgs.nixlore.dev>
+References: <580966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580964
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580966#issuecomment-7494046359
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fc8a26e70d4d9d714f7ee21c73862c2aedd82b5.
+CC @dnr for testing (since you're the author of https://github.com/NixOS/nixpkgs/pull/474438).
+CC @r-vdp for review.
