@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vscodium: fix loongarch64-linux build
-Date: Mon, 07 Dec 2026 01:49:04 +0000
-Message-ID: <598534.merged.1796608144@nixpkgs.nixlore.dev>
-In-Reply-To: <598534@nixpkgs.nixlore.dev>
-References: <598534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: 0.13.0 -> 0.13.1
+Date: Mon, 07 Dec 2026 01:49:54 +0000
+Message-ID: <598483.r6214634962@nixpkgs.nixlore.dev>
+In-Reply-To: <598483@nixpkgs.nixlore.dev>
+References: <598483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598534
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598483#pullrequestreview-6214634962
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as adedabfb01e36faafd6c2207de8f73308ca1ecac.
+Approved.
+
+Reviewed-by: azuwis <azuwis@users.noreply.github.com>
