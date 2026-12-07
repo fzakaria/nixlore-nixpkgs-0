@@ -1,27 +1,30 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustledger: init at 0.25.0
-Date: Mon, 07 Dec 2026 17:42:00 +0000
-Message-ID: <598567.rc4829498445@nixpkgs.nixlore.dev>
-In-Reply-To: <598567.patch.1592532cc2a0@nixpkgs.nixlore.dev>
-References: <598567@nixpkgs.nixlore.dev> <598567.patch.1592532cc2a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcpomatic: 2.18.52 -> 2.18.53
+Date: Mon, 07 Dec 2026 17:44:13 +0000
+Message-ID: <598562.c7490827555@nixpkgs.nixlore.dev>
+In-Reply-To: <598562@nixpkgs.nixlore.dev>
+References: <598562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598567#discussion_r4829498445
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598562#issuecomment-7490827555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustledger/package.nix b/pkgs/by-name/ru/rustledger/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  doInstallCheck = true;
-> +
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    installShellCompletion --cmd rledger \
-> +      --bash <($out/bin/rledger completions bash) \
-> +      --fish <($out/bin/rledger completions fish) \
-> +      --zsh <($out/bin/rledger completions zsh)
-> +  '';
+@thetayloredman wants to merge this PR.
 
-Could you make this more like the shell completion install in [`pkgs.avalanche`](https://github.com/NixOS/nixpkgs/blob/c555305170f8bdcc9d420912c04cdf3d6d61d08c/pkgs/by-name/av/avalanche-cli/package.nix#L59-L78)?  The way this is written will produce very different results when cross-compiling vs. regularly-compiling (there will be no shell completion in the cross-compiled version without emulation enabled).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thetayloredman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: thetayloredman is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
