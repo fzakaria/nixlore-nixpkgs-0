@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecpdap: 0.3.0 -> 0.4.0
-Date: Mon, 07 Dec 2026 21:46:48 +0000
-Message-ID: <598539.merged.1796680008@nixpkgs.nixlore.dev>
-In-Reply-To: <598539@nixpkgs.nixlore.dev>
-References: <598539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-11-26 -> 0-unstable-2026-12-03
+Date: Mon, 07 Dec 2026 21:48:51 +0000
+Message-ID: <598491.merged.1796680131@nixpkgs.nixlore.dev>
+In-Reply-To: <598491@nixpkgs.nixlore.dev>
+References: <598491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598491
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b26f952b0d15c4f1f34fce0e8615c8c72b5d003.
+Merged into master as e1bbe16ffafe8c32fbcdc5df7e13c35d828f60a4.
