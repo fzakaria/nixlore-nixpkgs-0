@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ueransim: 3.3.0 -> 3.4.0
-Date: Mon, 07 Dec 2026 18:06:53 +0000
-Message-ID: <598856.patch.64b38fb85538@nixpkgs.nixlore.dev>
-In-Reply-To: <598856@nixpkgs.nixlore.dev>
-References: <598856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] postgresqlPackages.citus: 14.2.0 -> 14.4.1
+Date: Mon, 07 Dec 2026 18:06:57 +0000
+Message-ID: <598857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598856/commits/64b38fb85538ad6337e6a77da5bdfc2a5fb32af7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598857
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ue/ueransim/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release Notes:
+- https://github.com/citusdata/citus/releases/tag/v14.3.0
+- https://github.com/citusdata/citus/releases/tag/v14.4.1
 
-diff --git a/pkgs/by-name/ue/ueransim/package.nix b/pkgs/by-name/ue/ueransim/package.nix
-index fc273bc34371..c739e39dae10 100644
---- a/pkgs/by-name/ue/ueransim/package.nix
-+++ b/pkgs/by-name/ue/ueransim/package.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ueransim";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "aligungr";
-     repo = "ueransim";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lTo/XYkRddyNdOpNO7MIAwq5mKMHDarCVzXjDomeXec=";
-+    hash = "sha256-fIWHnoqpC4qUBW4PXaYG9B9Ix0XmwkdMeHd5t3aAkfg=";
-   };
- 
-   nativeBuildInputs = [
+PG15 is updated to 13.6.0:
+- https://github.com/citusdata/citus/releases/tag/v13.5.0
+- https://github.com/citusdata/citus/releases/tag/v13.6.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598857
+base-commit: 2ce2db82f22978dcc7f7fc6a731b9f5b6d99e516
