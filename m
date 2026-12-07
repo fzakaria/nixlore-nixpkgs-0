@@ -1,91 +1,99 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/51] radcli: 1.5.2 -> 2.0.2, modernize
-Date: Mon, 07 Dec 2026 22:58:03 +0000
-Message-ID: <598990.patch.7aedc8df2f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/51] ocserv: 1.4.1 -> 1.6.1
+Date: Mon, 07 Dec 2026 22:58:04 +0000
+Message-ID: <598990.patch.bfdb5229b654@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/7aedc8df2f806510ab6b9468b65234aac997ea06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/bfdb5229b654eaeecda9d2b6ec16e9baba321070
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/radcli/package.nix | 40 +++++++++++++++++++-----------
- 1 file changed, 26 insertions(+), 14 deletions(-)
+ pkgs/by-name/oc/ocserv/package.nix | 32 +++++++++++++++++++++++-------
+ 1 file changed, 25 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radcli/package.nix b/pkgs/by-name/ra/radcli/package.nix
-index c76513b4171d..923d082a8a33 100644
---- a/pkgs/by-name/ra/radcli/package.nix
-+++ b/pkgs/by-name/ra/radcli/package.nix
-@@ -1,42 +1,54 @@
- {
+diff --git a/pkgs/by-name/oc/ocserv/package.nix b/pkgs/by-name/oc/ocserv/package.nix
+index d8adf9c6105b..826b7c2b1565 100644
+--- a/pkgs/by-name/oc/ocserv/package.nix
++++ b/pkgs/by-name/oc/ocserv/package.nix
+@@ -2,10 +2,10 @@
    lib,
    stdenv,
+   fetchFromGitLab,
 -  autoreconfHook,
--  doxygen,
 +  meson,
-   fetchFromGitHub,
--  gettext,
-   gnutls,
--  libabigail,
+   pkg-config,
+   ipcalc,
 -  nettle,
 +  nettle_4,
-   pkg-config,
+   gnutls,
+   libev,
+   protobufc,
+@@ -19,31 +19,41 @@
+   pam,
+   libxcrypt,
+   oath-toolkit,
++  radcli,
++  krb5,
++  libtasn1,
++  libnl,
++  libmaxminddb,
++  systemdLibs,
 +  ninja,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "radcli";
--  version = "1.5.2";
-+  version = "2.0.2";
+   pname = "ocserv";
+-  version = "1.4.1";
++  version = "1.6.1";
  
-   src = fetchFromGitHub {
-     owner = "radcli";
-     repo = "radcli";
+   src = fetchFromGitLab {
+     owner = "openconnect";
+     repo = "ocserv";
      tag = finalAttrs.version;
--    hash = "sha256-8lumfZXIYeFTjtakj1s+gxoVaDMzoKlQMYgpq4BIc+U=";
-+    hash = "sha256-WJ+kURAdAFr8JGIZQIapeRp7emURtx2cQtBQRHUi/cw=";
+-    hash = "sha256-CaMUQd4J4g9gPWfJyUqO+IVFE1O3LjiODxFkDXSm9io=";
++    hash = "sha256-OthfOWjfPs/KLh6Tn04QgGq2ijiTl3unt4sBfFdlLnw=";
    };
- 
--  postUnpack = ''
--    touch ${finalAttrs.src.name}/config.rpath
-+  postPatch = ''
-+    patchShebangs tests
-   '';
  
    nativeBuildInputs = [
 -    autoreconfHook
 +    meson
+     gperf
      pkg-config
+     ronn
 +    ninja
++    protobufc
++    libtasn1
    ];
- 
    buildInputs = [
--    doxygen
--    gettext
-     gnutls
--    libabigail
++    libtasn1
+     ipcalc
 -    nettle
 +    nettle_4
-+  ];
-+
-+  mesonFlags = [
-+    (lib.mesonEnable "docs" false) # ERROR: Program 'doxy2man' not found or not executable
-+  ];
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  doCheck = true;
-+
-+  disabledTests = [
-+    "radcli:request"
-+    "radcli:aaa2"
-+    "radcli:config-unit"
-+    "radcli:request-set-timeout"
+     gnutls
+     libev
+-    protobufc
+     guile
+     geoip
+     libseccomp
+@@ -52,8 +62,16 @@ stdenv.mkDerivation (finalAttrs: {
+     pam
+     libxcrypt
+     oath-toolkit
++    radcli
++    krb5
++    libnl
++    libmaxminddb
++    systemdLibs
    ];
  
++  strictDeps = true;
++  __structuredAttrs = true;
++
    meta = {
+     homepage = "https://gitlab.com/openconnect/ocserv";
+     license = lib.licenses.gpl2Plus;
