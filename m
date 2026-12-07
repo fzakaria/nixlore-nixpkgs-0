@@ -1,54 +1,40 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/51] octavePackages.general: nettle -> nettle_4
-Date: Mon, 07 Dec 2026 22:58:25 +0000
-Message-ID: <598990.patch.c1ceeeb20317@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/51] dcpomatic: nettle -> nettle_4
+Date: Mon, 07 Dec 2026 22:58:26 +0000
+Message-ID: <598990.patch.bf0baf08fdcb@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/c1ceeeb203170ac491fe45a39cae1ae712e2f1e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/bf0baf08fdcb4452df7dc00942fc34a28a3b8d27
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/octave-modules/general/default.nix | 4 ++--
- pkgs/top-level/octave-packages.nix                  | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dc/dcpomatic/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/octave-modules/general/default.nix b/pkgs/development/octave-modules/general/default.nix
-index b0f8ece425b1..86bf51f4d498 100644
---- a/pkgs/development/octave-modules/general/default.nix
-+++ b/pkgs/development/octave-modules/general/default.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   pkg-config,
-   autoreconfHook,
+diff --git a/pkgs/by-name/dc/dcpomatic/package.nix b/pkgs/by-name/dc/dcpomatic/package.nix
+index 06f9bfe249c6..db54f97f9737 100644
+--- a/pkgs/by-name/dc/dcpomatic/package.nix
++++ b/pkgs/by-name/dc/dcpomatic/package.nix
+@@ -26,7 +26,7 @@
+   xercesc,
+   ffmpeg-headless,
+   fmt,
 -  nettle,
 +  nettle_4,
- }:
- 
- buildOctavePackage rec {
-@@ -22,7 +22,7 @@ buildOctavePackage rec {
-   ];
- 
-   buildInputs = [
+   libjpeg,
+   sqlite,
+   wxwidgets_3_2,
+@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ffmpeg-headless
+     fmt
+     libsub
 -    nettle
 +    nettle_4
-   ];
- 
-   # autoreconfHook provides an autoreconfPhase that is run as a
-diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 4d1a19bdf688..3c123a56c5f9 100644
---- a/pkgs/top-level/octave-packages.nix
-+++ b/pkgs/top-level/octave-packages.nix
-@@ -107,7 +107,7 @@ makeScope newScope (
-     ga = callPackage ../development/octave-modules/ga { };
- 
-     general = callPackage ../development/octave-modules/general {
--      nettle = pkgs.nettle;
-+      nettle_4 = pkgs.nettle_4;
-     };
- 
-     generate_html = callPackage ../development/octave-modules/generate_html { };
+     libjpeg
+     sqlite
+     wxwidgets_3_2
