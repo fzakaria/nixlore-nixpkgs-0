@@ -1,30 +1,24 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: take meta.mainProgram from the compiler, not the wrapper name
-Date: Mon, 07 Dec 2026 07:29:03 +0000
-Message-ID: <598641.patch.7d7cda2e3cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <598641@nixpkgs.nixlore.dev>
-References: <598641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.11] {_2ship2harkinian,shipwright,lighthouse-bk64,spaghettikart}: simplify fetchFromGithub
+Date: Mon, 07 Dec 2026 07:29:23 +0000
+Message-ID: <598642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598641/commits/7d7cda2e3cc1f3d36883e1eff166a6e3073e5b77
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598642
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598488.
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 91c0cd496b52..b7ad1b0ec73e 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -1057,6 +1057,6 @@ stdenvNoCC.mkDerivation {
-     // {
-       description = attrByPath [ "meta" "description" ] "System C compiler" cc_ + " (wrapper script)";
-       priority = 10;
--      mainProgram = if name != "" then name else "${targetPrefix}${ccName}";
-+      mainProgram = "${targetPrefix}${ccName}";
-     };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598642
+base-commit: 6fcbc4909ea4261760c83362a30edcc434a4f3b1
