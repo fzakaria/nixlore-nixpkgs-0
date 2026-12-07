@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panoply: 5.10.4 -> 5.10.5
-Date: Mon, 07 Dec 2026 12:26:08 +0000
-Message-ID: <598742.patch.88d814baed3a@nixpkgs.nixlore.dev>
-In-Reply-To: <598742@nixpkgs.nixlore.dev>
-References: <598742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyxel: 3.0.4 -> 3.0.6
+Date: Mon, 07 Dec 2026 12:28:03 +0000
+Message-ID: <598734.c7482016291@nixpkgs.nixlore.dev>
+In-Reply-To: <598734@nixpkgs.nixlore.dev>
+References: <598734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598742/commits/88d814baed3ada84d7dc68329b39324603564983
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598734#issuecomment-7482016291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panoply/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@MiniHarinn wants to merge this PR.
 
-diff --git a/pkgs/by-name/pa/panoply/package.nix b/pkgs/by-name/pa/panoply/package.nix
-index 5f959122fdae..92bfc7de9279 100644
---- a/pkgs/by-name/pa/panoply/package.nix
-+++ b/pkgs/by-name/pa/panoply/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "panoply";
--  version = "5.10.4";
-+  version = "5.10.5";
- 
-   src = fetchurl {
-     url = "https://www.giss.nasa.gov/tools/panoply/download/PanoplyJ-${version}.tgz";
--    hash = "sha256-6z9Sb6OmAE4KL+ZMlfE2QiFcRHnvdR6MKffg6+l7IPY=";
-+    hash = "sha256-/9nWSGe1RcakC0vXt7qrSJuY6S6rHzW8oz9lC4g7+hM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
