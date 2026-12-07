@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] bazelisk: 1.30.0 -> 1.31.0
-Date: Mon, 07 Dec 2026 10:46:30 +0000
-Message-ID: <598707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.30.1 -> 0.31.0
+Date: Mon, 07 Dec 2026 10:46:31 +0000
+Message-ID: <598612.c7479566260@nixpkgs.nixlore.dev>
+In-Reply-To: <598612@nixpkgs.nixlore.dev>
+References: <598612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598707
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598612#issuecomment-7479566260
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593920.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/598707
-base-commit: fd5afddf6e55a9559e4ce09baf935b83d9910fa2
+@NixOS/nixpkgs-merge-bot merge
