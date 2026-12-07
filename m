@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _4ti2: fix static builds
-Date: Sun, 06 Dec 2026 00:29:39 +0000
-Message-ID: <585571.merged.1796516979@nixpkgs.nixlore.dev>
-In-Reply-To: <585571@nixpkgs.nixlore.dev>
-References: <585571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bifroest: init at 1.0.0, nixos/bifroest: init
+Date: Mon, 07 Dec 2026 15:49:12 +0000
+Message-ID: <585575.r6224504169@nixpkgs.nixlore.dev>
+In-Reply-To: <585575@nixpkgs.nixlore.dev>
+References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585571
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575#pullrequestreview-6224504169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0108030f2f2b7b59d769e2305529cd14fc208a0b.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
