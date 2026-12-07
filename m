@@ -1,119 +1,24 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scopebuddy: init at 1.5.1
-Date: Mon, 07 Dec 2026 22:37:36 +0000
-Message-ID: <598984.patch.e64358160e88@nixpkgs.nixlore.dev>
-In-Reply-To: <598984@nixpkgs.nixlore.dev>
-References: <598984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ifstate: 2.5.3 -> 2.5.4
+Date: Mon, 07 Dec 2026 22:39:03 +0000
+Message-ID: <598985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598984/commits/e64358160e8897b083fcd804a1797c23faa8bbac
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598985
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scopebuddy/package.nix | 94 ++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/sc/scopebuddy/package.nix
+Bot-based backport to `release-26.11`, triggered by a label in #598942.
 
-diff --git a/pkgs/by-name/sc/scopebuddy/package.nix b/pkgs/by-name/sc/scopebuddy/package.nix
-new file mode 100644
-index 000000000000..3acc3e0547e2
---- /dev/null
-+++ b/pkgs/by-name/sc/scopebuddy/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  bashNonInteractive,
-+  coreutils,
-+  fetchFromGitHub,
-+  gamescope,
-+  gawk,
-+  gnugrep,
-+  gnome-randr,
-+  gnused,
-+  jq,
-+  makeWrapper,
-+  nix-update-script,
-+  perl,
-+  procps,
-+  stdenvNoCC,
-+  wlr-randr,
-+  withGamescope ? true,
-+  withGnomeRandr ? true,
-+  withWlrRandr ? true,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "scopebuddy";
-+  version = "1.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenGamingCollective";
-+    repo = "ScopeBuddy";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+O+DifgDFLg0OEJPdFb6EcgfGmQu/uDycNWsTzDm+pc=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    bashNonInteractive
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  # The SCB_AUTO_* display detection uses kscreen-doctor, gdctl, gnome-randr or
-+  # wlr-randr. kscreen-doctor and gdctl come with KDE Plasma and GNOME and are
-+  # taken from PATH.
-+  #
-+  # gamescope, gnome-randr and wlr-randr are appended to PATH as fallbacks, so
-+  # copies already in PATH take precedence, e.g. the capSysNice gamescope
-+  # wrapper of the NixOS `programs.gamescope` module.
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 bin/scopebuddy $out/bin/scopebuddy
-+    wrapProgram $out/bin/scopebuddy \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          gawk
-+          gnugrep
-+          gnused
-+          jq
-+          perl
-+          procps
-+        ]
-+      } \
-+      --suffix PATH : ${
-+        lib.makeBinPath (
-+          lib.optional withGamescope gamescope
-+          ++ lib.optional withGnomeRandr gnome-randr
-+          ++ lib.optional withWlrRandr wlr-randr
-+        )
-+      }
-+    ln -s scopebuddy $out/bin/scb
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Manager script to make gamescope easier to use on the desktop";
-+    homepage = "https://github.com/OpenGamingCollective/ScopeBuddy";
-+    changelog = "https://github.com/OpenGamingCollective/ScopeBuddy/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    mainProgram = "scopebuddy";
-+    maintainers = with lib.maintainers; [ ilkecan ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598985
+base-commit: 7dff46ca33da116de363158f3b5720a0094b0d1c
