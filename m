@@ -1,39 +1,24 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] vimPlugins.oklch-color-picker-nvim: 5.0.6 -> 5.0.7
+Subject: [PATCH 0/1] [Backport release-26.11] dcpomatic: 2.18.52 -> 2.18.53
 Date: Mon, 07 Dec 2026 17:51:44 +0000
-Message-ID: <598848.patch.79b5da860682@nixpkgs.nixlore.dev>
-In-Reply-To: <598848@nixpkgs.nixlore.dev>
-References: <598848@nixpkgs.nixlore.dev>
+Message-ID: <598849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598848/commits/79b5da860682f8d9cec68fc13780856dd7298325
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598849
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eero-lehtinen/oklch-color-picker.nvim/releases/tag/v5.0.7
----
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598562.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 5193f9e244a7..b322e7911624 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -14589,12 +14589,12 @@ final: prev: {
- 
-   oklch-color-picker-nvim = buildVimPlugin {
-     pname = "oklch-color-picker.nvim";
--    version = "5.0.6";
-+    version = "5.0.7";
-     src = fetchFromGitHub {
-       owner = "eero-lehtinen";
-       repo = "oklch-color-picker.nvim";
--      tag = "v5.0.6";
--      hash = "sha256-3rlmUXqFpxIvSSWSHmFb9eYGq91tuUREp1d2280ci2s=";
-+      tag = "v5.0.7";
-+      hash = "sha256-HKh4cnK6zajYQEKeTDMHfkj3evtgg13o0O7xEvjOP+w=";
-     };
-     meta.homepage = "https://github.com/eero-lehtinen/oklch-color-picker.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598849
+base-commit: 494ca62cf72c3e1aa674fffe158c20c2efa624b8
