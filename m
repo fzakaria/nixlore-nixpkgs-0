@@ -1,42 +1,105 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.157.0 -> 1.158.0
-Date: Mon, 07 Dec 2026 21:20:02 +0000
-Message-ID: <598934.patch.2cb35eb7a56c@nixpkgs.nixlore.dev>
-In-Reply-To: <598934@nixpkgs.nixlore.dev>
-References: <598934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.hex: 2.7.0 -> 2.8.0
+Date: Mon, 07 Dec 2026 21:20:22 +0000
+Message-ID: <598918.c7496483065@nixpkgs.nixlore.dev>
+In-Reply-To: <598918@nixpkgs.nixlore.dev>
+References: <598918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598934/commits/2cb35eb7a56c082e492c178d3e71b6dd04ea9e0e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598918#issuecomment-7496483065
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.158.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.157.0...v1.158.0
+## `nixpkgs-review` result
 
-(cherry picked from commit 3a346949440691547c238df5739610b5e4d33d2d)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598918`
+Commit: `2c593ed7c9a1a3054a8460ed9bdf30e22a07c762`
+
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 268adfc5becf..dd291edf1828 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.157.0";
-+  version = "1.158.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YZlU8AMmwETC0QwQPnL3RomKrdCTnMJ/KTE9wsXnxko=";
-+    hash = "sha256-NjT3jE23WHt+j7I+aw6wJx4+VstrQDwIPfjZ56mPdRo=";
-   };
- 
-   vendorHash = null;
+  ⏩ 1 package marked as broken and skipped:
+
+- pinchflat
+
+  ✅ 34 packages built:
+
+- akkoma
+- beam27Packages.expert
+- beam27Packages.livebook
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.hex
+- beam29Packages.livebook
+- beam27Packages.hex
+- beam27Packages.ex_doc
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.livebook
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.livebook
+- firezone-server (firezone-server-domain)
+- beamMinimal27Packages.ex_doc
+- firezone-server-web
+- beamMinimal27Packages.expert
+- paseo-relay
+- firezone-server-api
+- plausible
+- pinchflat-ngx
+- protoc-gen-elixir
+- pleroma
+- mobilizon
+
+---
+### `aarch64-darwin`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- pinchflat
+
+  ✅ 31 packages built:
+
+- beam27Packages.hex
+- beam27Packages.livebook
+- akkoma
+- beam28Packages.hex
+- beam27Packages.ex_doc
+- beam29Packages.ex_doc
+- beam28Packages.livebook
+- beam29Packages.hex
+- beam29Packages.livebook
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.livebook
+- beamMinimal28Packages.ex_doc
+- beam27Packages.expert
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.livebook
+- beam28Packages.ex_doc
+- paseo-relay
+- beam28Packages.expert
+- beam29Packages.expert
+- beamMinimal28Packages.expert
+- protoc-gen-elixir
+- plausible
+- mobilizon
+- pleroma
+- pinchflat-ngx
