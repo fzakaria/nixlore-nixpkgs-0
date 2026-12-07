@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jcal: add kamadorueda to maintainers
-Date: Mon, 07 Dec 2026 21:50:37 +0000
-Message-ID: <598956.patch.ec20b0e00121@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jcal: 0.5.1 -> 0.6.0
+Date: Mon, 07 Dec 2026 21:50:38 +0000
+Message-ID: <598956.patch.96e0bf3ceb34@nixpkgs.nixlore.dev>
 In-Reply-To: <598956@nixpkgs.nixlore.dev>
 References: <598956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598956/commits/ec20b0e001219a7250e8fe40f8b6819fc2174e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598956/commits/96e0bf3ceb3446a04c9db981fff89149f14357d0
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/jc/jcal/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/jc/jcal/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/jc/jcal/package.nix b/pkgs/by-name/jc/jcal/package.nix
-index ab11c8a203ba..c4ee36d6a4b9 100644
+index c4ee36d6a4b9..d5753f2efe34 100644
 --- a/pkgs/by-name/jc/jcal/package.nix
 +++ b/pkgs/by-name/jc/jcal/package.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -1,31 +1,31 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
++  fetchurl,
+   readline,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jcal";
+-  version = "0.5.1";
++  version = "0.6.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "persiancal";
+-    repo = "jcal";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-vJc5uijZlvohEtiS03LYlqtswVE38S9/ejlHrmZ0wqA=";
++  src = fetchurl {
++    url = "https://download.savannah.nongnu.org/releases/jcal/jcal-${finalAttrs.version}.tar.gz";
++    hash = "sha256-H/MLVcKqqEg84TZ0we0IxKbMoxvKpZi9I4icF9uypBk=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ readline ];
+ 
+-  preAutoreconf = "cd sources/";
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "-V";
+ 
+   meta = {
      description = "Jalali calendar is a small and portable free software library to manipulate date and time in Jalali calendar system";
      homepage = "http://nongnu.org/jcal/";
      license = lib.licenses.gpl3;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ kamadorueda ];
++    mainProgram = "jcal";
+     maintainers = with lib.maintainers; [ kamadorueda ];
      platforms = lib.platforms.all;
    };
- })
