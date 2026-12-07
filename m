@@ -1,27 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impacket-rs: 0.7.2 -> 0.10.0
-Date: Mon, 07 Dec 2026 00:35:17 +0000
-Message-ID: <598521.c7468075941@nixpkgs.nixlore.dev>
-In-Reply-To: <598521@nixpkgs.nixlore.dev>
-References: <598521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-network-connectivity: 2.18.0 -> 2.19.0
+Date: Mon, 07 Dec 2026 00:35:55 +0000
+Message-ID: <598466.r6214240886@nixpkgs.nixlore.dev>
+In-Reply-To: <598466@nixpkgs.nixlore.dev>
+References: <598466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598521#issuecomment-7468075941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598466#pullrequestreview-6214240886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 598521`
-Commit: `b7a1c1c149275ef4860bf35d2893bbfeb1bcbaa0`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- impacket-rs
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
