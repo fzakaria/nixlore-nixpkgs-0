@@ -1,49 +1,42 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omp: 19.4.6 -> 19.4.8
-Date: Mon, 07 Dec 2026 14:42:13 +0000
-Message-ID: <598787.patch.3e21a1de572c@nixpkgs.nixlore.dev>
-In-Reply-To: <598787@nixpkgs.nixlore.dev>
-References: <598787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: 2026.11.27-8770.gea99cee -> 2026.12.7-8827.gfddcef3
+Date: Mon, 07 Dec 2026 14:50:38 +0000
+Message-ID: <598775.c7485804478@nixpkgs.nixlore.dev>
+In-Reply-To: <598775@nixpkgs.nixlore.dev>
+References: <598775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598787/commits/3e21a1de572cc4cb2d6b72a8b7ae92af472dd0eb
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598775#issuecomment-7485804478
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/can1357/oh-my-pi/compare/v19.4.6...v19.4.8
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.4.8
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 598775`
+Commit: [`613b391f4d55588a49f69c7ab35ada36dd7f0b62`](https://github.com/NixOS/nixpkgs/commit/613b391f4d55588a49f69c7ab35ada36dd7f0b62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/613b391f4d55588a49f69c7ab35ada36dd7f0b62..pull/598775/head))
+Merge: [`00687945addd963080b281de8f5220bf7b262f8f`](https://github.com/NixOS/nixpkgs/commit/00687945addd963080b281de8f5220bf7b262f8f)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/47839058375/attempts/2
+
 ---
- pkgs/by-name/om/omp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index 34edb968a986..38028fae11e5 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -31,7 +31,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "19.4.6";
-+  version = "19.4.8";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -40,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vFuXx9YAUCjb0QklY3GDoXxA42b5lEEogfNBTBigYxA=";
-+    hash = "sha256-hh4XprSO9s9y7TZNAssz6pE23bFa6bHqOZbDEnJCFQU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-e40sNqJY7ZIObRaJThCE1Pu+XL1RHPW8tUWcKqlbQ3A=";
-+    hash = "sha256-g3aaz7SSjeSxr8fDiLL/Br4UPxmc+VTXflWgVFguA0w=";
-   };
- 
-   postPatch = ''
+- rsshub
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rsshub
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- rsshub
