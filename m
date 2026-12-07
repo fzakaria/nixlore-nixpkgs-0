@@ -1,26 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pvsneslib: 4.2.0 -> 4.8.0
-Date: Mon, 07 Dec 2026 13:40:45 +0000
-Message-ID: <596844.r6222279646@nixpkgs.nixlore.dev>
-In-Reply-To: <596844@nixpkgs.nixlore.dev>
-References: <596844@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 13:45:36 +0000
+Message-ID: <596844.rc4826208674@nixpkgs.nixlore.dev>
+In-Reply-To: <596844.rc4816883936@nixpkgs.nixlore.dev>
+References: <596844@nixpkgs.nixlore.dev> <596844.rc4816883936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596844#pullrequestreview-6222279646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596844#discussion_r4826208674
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/pv/pvsneslib/package.nix b/pkgs/by-name/pv/pvsneslib/package.nix
+> @@ -3,79 +3,71 @@
+> [...]
+> +    hash = "sha256-buk4U/h65tnIl0obEXz6E8iS8CuEsX6+IGKZHRb7YyQ=";
+>      fetchSubmodules = true;
+>    };
+>  
+>    nativeBuildInputs = [
+> -    gcc
+>      cmake
+> +    which
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+It actually is needed for the darwin build, configure falls back to gcc when which cc returns nothing, but there's an `which: not found` in the log. `compiler/tcc/configure` does `cc=$(which cc)`
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+stdenv has gcc so linux continues, but darwin fails with `gcc: command not found`.
