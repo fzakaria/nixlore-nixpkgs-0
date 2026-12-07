@@ -1,39 +1,24 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openvswitch: fix bash completion autoloading
-Date: Sun, 06 Dec 2026 23:44:21 +0000
-Message-ID: <598508.patch.7a55e51962a8@nixpkgs.nixlore.dev>
-In-Reply-To: <598508@nixpkgs.nixlore.dev>
-References: <598508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] pleroma: 2.11.1 -> 2.12.0
+Date: Mon, 07 Dec 2026 02:09:31 +0000
+Message-ID: <598556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598508/commits/7a55e51962a831634dde4f7181a1379bcea49249
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598556
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex, GPT-6.1-Sol high
----
- pkgs/by-name/op/openvswitch/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #597885.
 
-diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
-index 0cf56e84bd81..29ed0b5e82c7 100644
---- a/pkgs/by-name/op/openvswitch/package.nix
-+++ b/pkgs/by-name/op/openvswitch/package.nix
-@@ -102,8 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     # Install bash completions in correct location
-     rm -f $out/etc/bash_completion.d/ovs-*.bash
--    installShellCompletion utilities/ovs-appctl-bashcomp.bash
--    installShellCompletion utilities/ovs-vsctl-bashcomp.bash
-+    installShellCompletion --cmd ovs-appctl utilities/ovs-appctl-bashcomp.bash
-+    installShellCompletion --cmd ovs-vsctl utilities/ovs-vsctl-bashcomp.bash
-+
-+    # These commands share the ovs-appctl completion script.
-+    for command in ovs-dpctl ovs-ofctl ovsdb-tool; do
-+      ln -s ovs-appctl.bash "$out/share/bash-completion/completions/$command.bash"
-+    done
- 
-     mkdir -p $tools/{bin,share/openvswitch/scripts}
-     mv $out/share/openvswitch/scripts/ovs-{check-dead-ifs,monitor-ipsec,vtep} $tools/share/openvswitch/scripts
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598556
+base-commit: ad754f81efd7a0b0bb1a27fab466e4480e60a7f3
