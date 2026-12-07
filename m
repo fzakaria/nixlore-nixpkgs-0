@@ -1,21 +1,19 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.r8168: modernize, install modules through modules_install
-Date: Sun, 06 Dec 2026 21:40:57 +0000
-Message-ID: <576650.c7465463205@nixpkgs.nixlore.dev>
-In-Reply-To: <576650@nixpkgs.nixlore.dev>
-References: <576650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
+Date: Mon, 07 Dec 2026 17:16:01 +0000
+Message-ID: <576743.c7490053320@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576650#issuecomment-7465463205
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-7490053320
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PRESFIL you could post a message like this
-
-```text
-PR https://github.com/NixOS/nixpkgs/pull/576650 for `linuxPackages.r8168` looks ready for merge. What's the next step?
-```
-
-to the original issue, https://github.com/NixOS/nixpkgs/issues/575192 .
+This new version crashes for me on svelte files with html tags, steps to reproduce
+1. Open editor
+2. Write any html tags
+3. Segfault
+I tried the appImage provided by upstream, it did not have this issue
