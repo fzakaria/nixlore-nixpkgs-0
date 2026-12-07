@@ -1,33 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.coffea: skip failing test (after vector bump to 1.9.1)
-Date: Mon, 07 Dec 2026 23:42:38 +0000
-Message-ID: <599007.patch.47db758f2eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <599007@nixpkgs.nixlore.dev>
-References: <599007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] snapper: 0.13.1 -> 0.13.2
+Date: Mon, 07 Dec 2026 23:42:43 +0000
+Message-ID: <599008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599007/commits/47db758f2eb9e32d560953d686cf1342bdfd7a42
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coffea/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #596903.
 
-diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
-index a5b30bd312fa..b7fabb29bc96 100644
---- a/pkgs/development/python-modules/coffea/default.nix
-+++ b/pkgs/development/python-modules/coffea/default.nix
-@@ -106,6 +106,10 @@ buildPythonPackage (finalAttrs: {
-     # https://github.com/scikit-hep/coffea/issues/1246
-     "test_packed_selection_cutflow_dak" # cutflow.npz
-     "test_packed_selection_nminusone_dak" # nminusone.npz
-+
-+    # vector>=1.9.1 no longer "overtouches" phi columns (scikit-hep/vector#773),
-+    # but the expected column list still includes Electron_phi and Muon_phi
-+    "test_tracing_nanoevents"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599008
+base-commit: fd116be08209a3f069022d221f71960eadeb4919
