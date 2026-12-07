@@ -1,19 +1,26 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nh: installs incompatible autoloaded nushell completion script
-Date: Mon, 07 Dec 2026 16:36:05 +0000
-Message-ID: <598216.c7488914760@nixpkgs.nixlore.dev>
-In-Reply-To: <598216@nixpkgs.nixlore.dev>
-References: <598216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab-tui: 0.9.1 -> 0.10.0
+Date: Mon, 07 Dec 2026 20:48:22 +0000
+Message-ID: <598174.c7495673226@nixpkgs.nixlore.dev>
+In-Reply-To: <598174@nixpkgs.nixlore.dev>
+References: <598174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598216#issuecomment-7488914760
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598174#issuecomment-7495673226
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > until upstream nh gets updated.
->
-> [https://avatars.githubusercontent.com/NotAShelf?size=32@NotAShelf](https://github.com/NotAShelf) I think we can just file a 4.5.3 for this, what do you think?
-
-Looks like we'll need to publish a 4.5.3 either way.
+```
+  glab-tui> failures:
+  glab-tui>     backend::gh::tests::local_pr_diff_fetches_missing_commits_without_touching_the_clone
+  glab-tui>     backend::logged_command::tests::rerun_of_a_failing_call_reports_its_stderr
+  glab-tui>     backend::logged_command::tests::rerun_of_a_large_output_keeps_the_logged_prefix_and_marks_it_truncated
+  glab-tui>     backend::logged_command::tests::rerun_replays_arguments_and_stdin_and_records_the_output
+  glab-tui>     handlers::overlays::selector::tests::switching_repository_marks_cached_branches_and_environments_restored
+  glab-tui>     handlers::overlays::selector::tests::switching_repository_onto_a_cached_branches_tab_shows_it_without_loading
+  glab-tui>     utils::cache::tests::test_get_available_groups_derives_from_cache_repos
+  glab-tui> 
+  glab-tui> test result: FAILED. 1578 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+```
