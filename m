@@ -1,95 +1,24 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grav: make the pre-start script run privileged
-Date: Mon, 07 Dec 2026 18:09:08 +0000
-Message-ID: <598860.patch.0a85d4ee506a@nixpkgs.nixlore.dev>
-In-Reply-To: <598860@nixpkgs.nixlore.dev>
-References: <598860@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ngx: PDF conversion fails due to gotenberg version
+Date: Mon, 07 Dec 2026 18:09:14 +0000
+Message-ID: <598858.c7491498398@nixpkgs.nixlore.dev>
+In-Reply-To: <598858@nixpkgs.nixlore.dev>
+References: <598858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598860/commits/0a85d4ee506a3a94930e6aee6ee7d633b0c93122
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598858#issuecomment-7491498398
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows it to run successfully despite the additional hardening
-given to phpfpm services.
----
- nixos/modules/services/web-apps/grav.nix | 63 +++++++++++++-----------
- 1 file changed, 34 insertions(+), 29 deletions(-)
+I fixed this by pinning the gotenberg version to the one from 26.05 (8.40.0).
 
-diff --git a/nixos/modules/services/web-apps/grav.nix b/nixos/modules/services/web-apps/grav.nix
-index 671fd60737b0..204a05793bd3 100644
---- a/nixos/modules/services/web-apps/grav.nix
-+++ b/nixos/modules/services/web-apps/grav.nix
-@@ -286,36 +286,41 @@ in
-           servedRoot
-           systemSettingsYaml
-         ];
--
-         serviceConfig = {
--          ExecStartPre = pkgs.writeShellScript "grav-pre-start" ''
--            function setPermits() {
--              chmod -R o-rx "$1"
--              chown -R grav:grav "$1"
--            }
--
--            tmpDir=/var/tmp/grav
--            dataDir=/var/lib/grav
--
--            mkdir $tmpDir
--            setPermits $tmpDir
--
--            for path in config/site.yaml pages plugins themes; do
--              fullPath="$dataDir/user/$path"
--              if [[ ! -e $fullPath ]]; then
--                cp --reflink=auto --no-preserve=mode -r \
--                  ${cfg.package}/user/$path $fullPath
--              fi
--              setPermits $fullPath
--            done
--
--            systemConfigDir=$dataDir/system/config
--            if [[ ! -e $systemConfigDir/system.yaml ]]; then
--              cp --reflink=auto --no-preserve=mode -r \
--                ${cfg.package}/system/config/* $systemConfigDir/
--            fi
--            setPermits $systemConfigDir
--          '';
-+          ExecStartPre =
-+            let
-+              # This pre-start script makes sure that the runtime directories
-+              # expected by Grav are created and set up with the correct
-+              # ownership and permissions.
-+              #
-+              # We run it with the "+" prefix to indicate that it should run
-+              # with full privileges.
-+              script = pkgs.writeShellScript "grav-pre-start" ''
-+                function setPermits() {
-+                  chmod -R o-rx "$1"
-+                  chown -R grav:grav "$1"
-+                }
-+
-+                dataDir=/var/lib/grav
-+
-+                for path in config/site.yaml pages plugins themes; do
-+                  fullPath="$dataDir/user/$path"
-+                  if [[ ! -e $fullPath ]]; then
-+                    cp --reflink=auto --no-preserve=mode -r \
-+                      ${cfg.package}/user/$path $fullPath
-+                  fi
-+                  setPermits $fullPath
-+                done
-+
-+                systemConfigDir=$dataDir/system/config
-+                if [[ ! -e $systemConfigDir/system.yaml ]]; then
-+                  cp --reflink=auto --no-preserve=mode -r \
-+                    ${cfg.package}/system/config/* $systemConfigDir/
-+                fi
-+                setPermits $systemConfigDir
-+              '';
-+            in
-+            "+${script}";
-         };
-       };
-     };
+```nix
+services.gotenberg.package = (builtins.getFlake "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst?narHash=sha256-TrIgIRbebWgLXtGxWebQQ3+/421M7x6bwvyOfuLiz8o=").legacyPackages.${pkgs.stdenv.hostPlatform.system}.gotenberg;
+```
+
+
+
+Would it make sense to add a `gotenberg_8` package and set it as the default for paperless-ngx?
+Although I can see this causing issues if there are other services that are only compatible with gotenberg 9.
