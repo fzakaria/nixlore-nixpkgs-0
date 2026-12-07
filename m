@@ -1,17 +1,62 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhk-agent: 11.0.0 -> 11.0.1
-Date: Mon, 07 Dec 2026 22:55:38 +0000
-Message-ID: <598987.r6231074149@nixpkgs.nixlore.dev>
-In-Reply-To: <598987@nixpkgs.nixlore.dev>
-References: <598987@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/51] nettle: point attr to nettle 4.x
+Date: Mon, 07 Dec 2026 22:57:46 +0000
+Message-ID: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598987#pullrequestreview-6231074149
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fedora, Arch and OpenSUSE already did this switch a while ago, allowing us to fetch patches for most of the things that would break. The exception is `nettle-sys` crate, mostly used for `sequoia-` crate dependencies in rust. We can switch that to openssl wherever upstream exposes knobs, and need to pin to `nettle_3` where that is not the case.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Migrated everything, but some changes in here make more sense as individual PRs, this one is getting quite large.
+
+## Depends on:
+- https://github.com/NixOS/nixpkgs/pull/598119
+- https://github.com/NixOS/nixpkgs/pull/599224
+- https://github.com/NixOS/nixpkgs/pull/599239
+- https://github.com/NixOS/nixpkgs/pull/599242
+- https://github.com/NixOS/nixpkgs/pull/599246
+- https://github.com/NixOS/nixpkgs/pull/599247
+- https://github.com/NixOS/nixpkgs/pull/599249
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598990
+base-commit: 64caa4caec62eed000bd7f85e09a48576c945b36
