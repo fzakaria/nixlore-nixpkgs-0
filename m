@@ -1,77 +1,62 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linphonePackages.linphone-desktop: 6.2.0 -> 6.2.4
-Date: Mon, 07 Dec 2026 09:20:37 +0000
-Message-ID: <598670.patch.85adb8bc0490@nixpkgs.nixlore.dev>
-In-Reply-To: <598670@nixpkgs.nixlore.dev>
-References: <598670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbittorrent: drop GUI and build-only runtime dependencies from -nox
+Date: Mon, 07 Dec 2026 09:21:36 +0000
+Message-ID: <598671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598670/commits/85adb8bc049089c440eb263662941a0ff8f5a203
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598671
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eafcedd07326d01871ded1c8196438b2f0ea464f)
----
- .../linphone/linphone-desktop/default.nix            | 12 +++++-------
- .../linphone-desktop/record-in-wav-format.patch      |  7 ++++---
- 2 files changed, 9 insertions(+), 10 deletions(-)
+qbittorrent-nox currently bundles desktop dependencies in the closure. This PR puts these dependencies after `guiSupport` guards.
 
-diff --git a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
-index 0be31b94af5a..f2e5f176e2e2 100644
---- a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
-@@ -9,7 +9,7 @@
-   boost,
-   cmake,
-   doxygen,
--  fetchFromGitLab,
-+  fetchFromGitHub,
-   lib,
-   liblinphone,
-   lime,
-@@ -42,15 +42,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "linphone-desktop";
--  version = "6.2.0";
-+  version = "6.2.4";
- 
--  src = fetchFromGitLab {
--    domain = "gitlab.linphone.org";
--    owner = "public";
--    group = "BC";
-+  src = fetchFromGitHub {
-+    owner = "BelledonneCommunications";
-     repo = "linphone-desktop";
-     tag = finalAttrs.version;
--    hash = "sha256-JtNYeMu174afzuWSVIuLyI5M16iC5XGr2qTcTsixRg8=";
-+    hash = "sha256-cWwnMmrLsN0R7hxwhuIosuSeIZL9vi68F/5ImwObuDM=";
-   };
- 
-   patches = [
-diff --git a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/record-in-wav-format.patch b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/record-in-wav-format.patch
-index b32a05f3257e..ca1da20a4b3c 100644
---- a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/record-in-wav-format.patch
-+++ b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/record-in-wav-format.patch
-@@ -2,15 +2,16 @@ diff --git a/Linphone/model/call/CallModel.cpp b/Linphone/model/call/CallModel.c
- index 366bbe86f..7bac43ad5 100644
- --- a/Linphone/model/call/CallModel.cpp
- +++ b/Linphone/model/call/CallModel.cpp
--@@ -56,7 +56,7 @@ void CallModel::accept(bool withVideo) {
-+@@ -64,7 +64,7 @@ std::shared_ptr<linphone::CallParams> CallModel::createAcceptParams(const std::s
-+ 	auto params = core->createCallParams(call);
-  	params->setRecordFile(
-  	    Paths::getCapturesDirPath()
-- 	        .append(Utils::generateSavedFilename(QString::fromStdString(mMonitor->getToAddress()->getUsername()), ""))
-+ 	        .append(Utils::generateSavedFilename(QString::fromStdString(call->getToAddress()->getUsername()), ""))
- -	        .append(".mkv")
- +	        .append(".wav")
-  	        .toStdString());
-  	// Answer with local call address.
-- 	auto localAddress = mMonitor->getCallLog()->getLocalAddress();
-+ 	auto localAddress = call->getCallLog()->getLocalAddress();
- diff --git a/Linphone/model/recorder/RecorderModel.cpp b/Linphone/model/recorder/RecorderModel.cpp
- index 7883ed150..1b1820620 100644
- --- a/Linphone/model/recorder/RecorderModel.cpp
+I have been using this for a few days with my `qbittorrent-nox` deployment.
+
+Some comparison on `x86_64-linux`:
+
+| Attribute | Before | After | Delta | Removed direct references |
+| --- | ---: | ---: | ---: | --- |
+| `qbittorrent-nox` | 835.9 MiB | 602.4 MiB | -233.5 MiB | `gtk+3`, `librsvg`, `gsettings-desktop-schemas`, `dconf`, `qtsvg`, `qttools`, `qtdeclarative` |
+| `qbittorrent` | 847.3 MiB | 818.0 MiB | -29.3 MiB | `qttools` |
+| `qbittorrent-enhanced` | 846.1 MiB | 816.8 MiB | -29.3 MiB | `qttools` |
+| `qbittorrent-enhanced-nox` | 834.9 MiB | 601.4 MiB | -233.5 MiB | `gtk+3`, `librsvg`, `gsettings-desktop-schemas`, `dconf`, `qtsvg`, `qttools`, `qtdeclarative` |
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598671
+base-commit: 4fd56b20bc3bdcfd0a14163ee48e71644e63c0b4
