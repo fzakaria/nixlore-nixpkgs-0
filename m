@@ -1,65 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium-desktop: 0.107.0 -> 0.108.0
-Date: Mon, 07 Dec 2026 20:26:07 +0000
-Message-ID: <598912.patch.df52064fed3b@nixpkgs.nixlore.dev>
-In-Reply-To: <598912@nixpkgs.nixlore.dev>
-References: <598912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtorch-bin: rewrite every libomp reference on darwin
+Date: Mon, 07 Dec 2026 20:28:25 +0000
+Message-ID: <598913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598912/commits/df52064fed3bf61e2ba44e64b58898fbddfdce38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598913
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trilium-desktop/package.nix | 8 ++++----
- pkgs/by-name/tr/trilium-server/package.nix  | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+On darwin, `libtorch_cpu.dylib` from the 2.9.0 binaries loads libomp from `/opt/homebrew/opt/libomp/lib/libomp.dylib`. The fixup only rewrote `@rpath/libomp.dylib`, so that path stays. Anything that loads libtorch-bin then fails without Homebrew's libomp, or picks up a library from outside Nix with it:
+```
+dyld: Library not loaded: /opt/homebrew/opt/libomp/lib/libomp.dylib
+```
+This rewrites every libomp reference to `llvmPackages.openmp`, whatever its path. On Linux the derivation stays the same.
 
-diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-index c5ed8c7eab19..5a86562b5466 100644
---- a/pkgs/by-name/tr/trilium-desktop/package.nix
-+++ b/pkgs/by-name/tr/trilium-desktop/package.nix
-@@ -15,7 +15,7 @@
- 
- let
-   pname = "trilium-desktop";
--  version = "0.107.0";
-+  version = "0.108.0";
- 
-   triliumSource = os: arch: hash: {
-     url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-v${version}-${os}-${arch}.zip";
-@@ -26,9 +26,9 @@ let
-   darwinSource = triliumSource "macos";
- 
-   # exposed like this for update.sh
--  x86_64-linux.hash = "sha256-pv6WquROAy8YJFLC7zmm/VZGIVO/FRvQu6ezvgaTebo=";
--  aarch64-linux.hash = "sha256-p5naczop+OoL9u/vGrnJ/Io47s0R1XgKMLPuWDllow8=";
--  aarch64-darwin.hash = "sha256-I5xRMcKSJWvePRd665/V4Ypcn30Q1ffbZ435jH8zjs0=";
-+  x86_64-linux.hash = "sha256-fE53HAdfrZotDWxqJ3AC5UnWs9HFQ+ibnJSUp7ebTGE=";
-+  aarch64-linux.hash = "sha256-e+8Ow4nL86FGHAY//UoqniMsgwqXTPtUJC3mrpDzVp0=";
-+  aarch64-darwin.hash = "sha256-aR3CPetPleT/YbEevgh9vrAYSvTcwcK0DabQVdSea1M=";
- 
-   sources = {
-     x86_64-linux = linuxSource "x64" x86_64-linux.hash;
-diff --git a/pkgs/by-name/tr/trilium-server/package.nix b/pkgs/by-name/tr/trilium-server/package.nix
-index 9107bfc428d2..ee37a270a42b 100644
---- a/pkgs/by-name/tr/trilium-server/package.nix
-+++ b/pkgs/by-name/tr/trilium-server/package.nix
-@@ -8,12 +8,12 @@
- }:
- 
- let
--  version = "0.107.0";
-+  version = "0.108.0";
- 
-   serverSource_x64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-x64.tar.xz";
--  serverSource_x64.hash = "sha256-ohe1rHAuS9nUAc/VxunuJfCm9KDGc0XGW9Z9yGY9Pc4=";
-+  serverSource_x64.hash = "sha256-5hR1KIMkaRNFKgOqX+glurxur8QZY1K+zE/dNxhffzk=";
-   serverSource_arm64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-arm64.tar.xz";
--  serverSource_arm64.hash = "sha256-XdWgbTUPT4cuvsC3Fw6u9ImVX3a6YtmekyVpeMyQIoE=";
-+  serverSource_arm64.hash = "sha256-JLwJhVE6Dz8b7KwZtnPyCq/NnpsLEP8WpZO9Zo61ANA=";
- 
-   serverSource =
-     if stdenv.hostPlatform.isx86_64 then
+Tested on aarch64-darwin: `otool -L` shows `libtorch_cpu.dylib` loading nixpkgs' openmp now, and `passthru.tests.cmake` passes, where it aborted with the error above before. Under CMake 4, that test also needs #598931.
+
+haskellPackages.libtorch-ffi (hasktorch) needs this on darwin too, together with #598927 on the Haskell side.
+
+AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598913
+base-commit: a8a50e4d55a859f331647d7249e68f318971f496
