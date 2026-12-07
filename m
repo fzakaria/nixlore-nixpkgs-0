@@ -1,15 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] k3s: update all packages
-Date: Mon, 07 Dec 2026 22:24:29 +0000
-Message-ID: <598663.merged.1796682269@nixpkgs.nixlore.dev>
-In-Reply-To: <598663@nixpkgs.nixlore.dev>
-References: <598663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: 1.9.0-Jumbo-1-unstable-2026-11-04 -> 1.9.0-Jumbo-1-unstable-2026-12-02
+Date: Mon, 07 Dec 2026 22:26:27 +0000
+Message-ID: <598644.merged.1796682387@nixpkgs.nixlore.dev>
+In-Reply-To: <598644@nixpkgs.nixlore.dev>
+References: <598644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598663
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598644
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f28e0bff052396408d9ef792c2c51b95c10477d6.
+Merged into master as 9d931df029249f94a208b9c5e76db007c32420b5.
