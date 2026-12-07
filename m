@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pat: 1.0.1 -> 1.1.0
-Date: Mon, 07 Dec 2026 04:44:50 +0000
-Message-ID: <598601.patch.acc27110ff7a@nixpkgs.nixlore.dev>
-In-Reply-To: <598601@nixpkgs.nixlore.dev>
-References: <598601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch-unwrapped: 2.71.0 -> 2.72.0
+Date: Mon, 07 Dec 2026 04:45:00 +0000
+Message-ID: <598566.c7472049808@nixpkgs.nixlore.dev>
+In-Reply-To: <598566@nixpkgs.nixlore.dev>
+References: <598566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598601/commits/acc27110ff7aede752e26086e1edfe08b592477a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598566#issuecomment-7472049808
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/pat/package.nix b/pkgs/by-name/pa/pat/package.nix
-index 33efa05429ff..761629045753 100644
---- a/pkgs/by-name/pa/pat/package.nix
-+++ b/pkgs/by-name/pa/pat/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pat";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "la5nta";
-     repo = "pat";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5pWah0l/JuSh6ZmqPOLXFGkFwzY3avmo2fjHf2N1O6U=";
-+    hash = "sha256-ziD+cUZiq5ClkIwVUqgHPm7KxnM13nULTvbReB95Vl0=";
-   };
- 
--  vendorHash = "sha256-NOqfU58+8ty3xHcwoMd7xRlbHdS11eioAfmBhWMz6cw=";
-+  vendorHash = "sha256-tJq0ujAJT8/EJG5thyr5ascvG2qse5bD2u+vl52t7IU=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598566`
+Commit: `3cabbb67e07403b9b420662ee21542d28c01b87f`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- fastfetch-unwrapped
+- fastfetch
+- fetch
+- durdraw
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- fastfetch-unwrapped
+- fastfetch
+- fetch
+- durdraw
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- fastfetch-unwrapped
+- fastfetch
+- fetch
+- durdraw
