@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forecast: 0-unstable-2026-10-01 -> 0-unstable-2026-12-06
-Date: Mon, 07 Dec 2026 20:30:22 +0000
-Message-ID: <598754.merged.1796675422@nixpkgs.nixlore.dev>
-In-Reply-To: <598754@nixpkgs.nixlore.dev>
-References: <598754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.157.0 -> 1.158.0
+Date: Mon, 07 Dec 2026 21:20:04 +0000
+Message-ID: <598816.c7496476082@nixpkgs.nixlore.dev>
+In-Reply-To: <598816@nixpkgs.nixlore.dev>
+References: <598816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598754
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598816#issuecomment-7496476082
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3afe8e5e19ba0b9fad618b007603b98e0d8621d3.
+Successfully created backport PR for `release-26.05`:
+- #598934
