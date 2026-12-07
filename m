@@ -1,31 +1,55 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] uradvd: clear unused dependencies from its <pkg>.override interface
-Date: Mon, 07 Dec 2026 02:03:24 +0000
-Message-ID: <598553.patch.510f727e939d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] vkd3d-proton: src: run git describe cleanly inside postCheckout
+Date: Mon, 07 Dec 2026 02:03:25 +0000
+Message-ID: <598553.patch.bc4b9d1c687a@nixpkgs.nixlore.dev>
 In-Reply-To: <598553@nixpkgs.nixlore.dev>
 References: <598553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598553/commits/510f727e939da5d9b810ef0741bfaca8d8db84a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598553/commits/bc4b9d1c687a89ecc70a4d12f6490b531b41aa6a
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+git describe in postFetch with implicit leaveDotGit == false saw a dirty repo.
+It now sees a clean one in postCheckout, hence the output hash change.
 ---
- pkgs/by-name/ur/uradvd/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/vk/vkd3d-proton/sources.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
-index 36a83e7aa4d3..705567298d1a 100644
---- a/pkgs/by-name/ur/uradvd/package.nix
-+++ b/pkgs/by-name/ur/uradvd/package.nix
-@@ -2,8 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  gitMinimal,
--  uradvd,
-   versionCheckHook,
- }:
- 
+diff --git a/pkgs/by-name/vk/vkd3d-proton/sources.nix b/pkgs/by-name/vk/vkd3d-proton/sources.nix
+index 3fe7a7ca8b35..0efa64527f0a 100644
+--- a/pkgs/by-name/vk/vkd3d-proton/sources.nix
++++ b/pkgs/by-name/vk/vkd3d-proton/sources.nix
+@@ -17,21 +17,18 @@
+           # More info at `checkout_ref` function in nix-prefetch-git.
+           # However, `.git` is a bit nondeterministic (and Git itself makes no
+           # guarantees whatsoever).
+-          # Then, in order to enhance reproducibility, what we will do here is:
+-          #
+-          # - Execute the desired Git commands;
+-          # - Save the obtained info into files;
+-          # - Remove `.git` afterwards.
+-          #
++          # Place these Git commands inside postCheckout and don't leave `.git`.
+           deepClone = true;
+-          postFetch = ''
+-            cd $out
++          fetchTags = true;
++          leaveDotGit = false;
++          postCheckout = ''
++            pushd $out
+             mkdir -p .nixpkgs-auxfiles/
+-            git describe --always --exclude='*' --abbrev=15 --dirty=0 > .nixpkgs-auxfiles/vkd3d_build
+-            git describe --always --tags --dirty=+ > .nixpkgs-auxfiles/vkd3d_version
+-            find $out -name .git -print0 | xargs -0 rm -fr
++            git describe --always --exclude='*' --abbrev=15 > .nixpkgs-auxfiles/vkd3d_build
++            git describe --always --tags > .nixpkgs-auxfiles/vkd3d_version
++            popd
+           '';
+-          hash = "sha256-4hhNPs5ZPSPO/Ctinunzz4SsNMVTEFW8jPLWrnHHMxA=";
++          hash = "sha256-BxuvMuV2ol92Z2QxYVLYUDfZtndjshIlZrMKgvK8flw=";
+         };
+       };
+     in
