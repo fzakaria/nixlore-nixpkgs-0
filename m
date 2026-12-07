@@ -1,46 +1,26 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lasuite-docs-collaboration-server: fix build
-Date: Mon, 07 Dec 2026 13:06:16 +0000
-Message-ID: <598760.patch.6fed42209825@nixpkgs.nixlore.dev>
-In-Reply-To: <598760@nixpkgs.nixlore.dev>
-References: <598760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/networkmanager: write ensureProfiles before NetworkManager starts
+Date: Mon, 07 Dec 2026 13:06:24 +0000
+Message-ID: <598758.r6221758584@nixpkgs.nixlore.dev>
+In-Reply-To: <598758@nixpkgs.nixlore.dev>
+References: <598758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598760/commits/6fed42209825a1dc086002aca344782146bac075
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598758#pullrequestreview-6221758584
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #589842
----
- .../la/lasuite-docs-collaboration-server/package.nix     | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-index fe6d4a6011ec..1b00fb673313 100644
---- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-@@ -38,6 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-   ];
- 
-+  # 6.1.0 & 6.1.1 had new cases of these and this package is only here to allow people to migrate
-+  # away from it, so let's take the easy route here.
-+  dontCheckForBrokenSymlinks = true;
-+
-   yarnBuildScript = "COLLABORATION_SERVER";
-   yarnBuildFlags = "run build";
- 
-@@ -55,11 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --add-flags "$out/lib/servers/y-provider/dist/start-server.js" \
-       --set NODE_PATH "$out/lib/node_modules"
- 
--    # Rm broken symlinks
--    rm \
--      $out/lib/node_modules/@sentry/nextjs/node_modules/@sentry/bundler-plugins/node_modules/.bin/webpack \
--      $out/lib/node_modules/@sentry/nextjs/node_modules/@sentry/bundler-plugins/node_modules/.bin/rollup
--
-     runHook postInstall
-   '';
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
