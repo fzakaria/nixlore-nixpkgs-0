@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/51] sequoia-wot: 0.15.0-unstable-2026-02-25 -> 0.15.4, use OpenSSL crypto backend
-Date: Mon, 07 Dec 2026 22:58:00 +0000
-Message-ID: <598990.patch.b2a0064d73b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/51] sequoia-git: 0.6.0 -> 0.6.1, use OpenSSL crypto backend
+Date: Mon, 07 Dec 2026 22:58:01 +0000
+Message-ID: <598990.patch.6b1182e368be@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/b2a0064d73b9fe19edb25ad213414f20d0bc919a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/6b1182e368be088c4a93c17b9a652e907aefe6d2
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../se/sequoia-wot/openssl-backend.patch      | 249 ++++++++++++++++++
- pkgs/by-name/se/sequoia-wot/package.nix       |  28 +-
- 2 files changed, 266 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/by-name/se/sequoia-wot/openssl-backend.patch
+ .../se/sequoia-git/openssl-backend.patch      | 300 ++++++++++++++++++
+ pkgs/by-name/se/sequoia-git/package.nix       |  15 +-
+ 2 files changed, 310 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/se/sequoia-git/openssl-backend.patch
 
-diff --git a/pkgs/by-name/se/sequoia-wot/openssl-backend.patch b/pkgs/by-name/se/sequoia-wot/openssl-backend.patch
+diff --git a/pkgs/by-name/se/sequoia-git/openssl-backend.patch b/pkgs/by-name/se/sequoia-git/openssl-backend.patch
 new file mode 100644
-index 000000000000..053001c9f13b
+index 000000000000..b1b305ef3749
 --- /dev/null
-+++ b/pkgs/by-name/se/sequoia-wot/openssl-backend.patch
-@@ -0,0 +1,249 @@
++++ b/pkgs/by-name/se/sequoia-git/openssl-backend.patch
+@@ -0,0 +1,300 @@
 +diff --git a/Cargo.lock b/Cargo.lock
-+index 4998b95..fd0f634 100644
++index 6062b12..a1f72cf 100644
 +--- a/Cargo.lock
 ++++ b/Cargo.lock
-+@@ -56,6 +56,16 @@ dependencies = [
++@@ -26,6 +26,16 @@ dependencies = [
 +  "libc",
 + ]
 + 
@@ -46,7 +46,7 @@ index 000000000000..053001c9f13b
 + [[package]]
 + name = "anstream"
 + version = "1.0.0"
-+@@ -224,10 +234,13 @@ version = "0.72.1"
++@@ -173,10 +183,13 @@ version = "0.72.1"
 + source = "registry+https://github.com/rust-lang/crates.io-index"
 + checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
 + dependencies = [
@@ -60,8 +60,8 @@ index 000000000000..053001c9f13b
 +  "proc-macro2",
 +  "quote",
 +  "regex",
-+@@ -722,6 +735,16 @@ dependencies = [
-+  "rand_core 0.10.1",
++@@ -527,6 +540,16 @@ dependencies = [
++  "hybrid-array",
 + ]
 + 
 ++[[package]]
@@ -75,9 +75,9 @@ index 000000000000..053001c9f13b
 ++]
 ++
 + [[package]]
-+ name = "ctr"
-+ version = "0.9.2"
-+@@ -1060,7 +1083,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
++ name = "digest"
++ version = "0.10.7"
++@@ -649,7 +672,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 + checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 + dependencies = [
 +  "libc",
@@ -86,7 +86,7 @@ index 000000000000..053001c9f13b
 + ]
 + 
 + [[package]]
-+@@ -1914,6 +1937,18 @@ dependencies = [
++@@ -1435,6 +1458,18 @@ dependencies = [
 +  "vcpkg",
 + ]
 + 
@@ -105,16 +105,50 @@ index 000000000000..053001c9f13b
 + [[package]]
 + name = "linux-raw-sys"
 + version = "0.12.1"
-+@@ -2100,7 +2135,7 @@ version = "0.50.3"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
-+ dependencies = [
-+- "windows-sys 0.61.2",
-++ "windows-sys 0.59.0",
++@@ -1513,33 +1548,6 @@ dependencies = [
++  "windows-sys 0.61.2",
 + ]
 + 
++-[[package]]
++-name = "nettle"
++-version = "7.5.0"
++-source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "2578a3627c28fefb60f1680e20e85f38bd8c8bf98c288b370489a573b0640907"
++-dependencies = [
++- "getrandom 0.4.3",
++- "libc",
++- "nettle-sys",
++- "thiserror 1.0.69",
++- "typenum",
++-]
++-
++-[[package]]
++-name = "nettle-sys"
++-version = "2.3.2"
++-source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "f35502358aa77e598570bbf9a79ad19c4985a1bcd157b5d70197688dafca9b48"
++-dependencies = [
++- "bindgen",
++- "cc",
++- "libc",
++- "pkg-config",
++- "tempfile",
++- "vcpkg",
++-]
++-
 + [[package]]
-+@@ -2218,12 +2253,38 @@ version = "0.2.2"
++ name = "new_debug_unreachable"
++ version = "1.0.6"
++@@ -1600,7 +1608,7 @@ dependencies = [
++  "sha1collisiondetection",
++  "sha2",
++  "tempfile",
++- "thiserror 1.0.69",
+++ "thiserror 2.0.21",
++  "walkdir",
++  "windows-sys 0.61.2",
++ ]
++@@ -1611,12 +1619,38 @@ version = "0.2.2"
 + source = "registry+https://github.com/rust-lang/crates.io-index"
 + checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 + 
@@ -151,11 +185,11 @@ index 000000000000..053001c9f13b
 ++]
 ++
 + [[package]]
-+ name = "p256"
-+ version = "0.13.2"
-+@@ -2454,6 +2515,16 @@ dependencies = [
-+  "termtree",
-+ ]
++ name = "parking_lot"
++ version = "0.12.5"
++@@ -1719,6 +1753,16 @@ version = "0.1.1"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++ checksum = "925383efa346730478fb4838dbe9137d2a47675ad789c546d150a6e1dd4ab31c"
 + 
 ++[[package]]
 ++name = "prettyplease"
@@ -168,9 +202,9 @@ index 000000000000..053001c9f13b
 ++]
 ++
 + [[package]]
-+ name = "primeorder"
-+ version = "0.13.6"
-+@@ -2535,7 +2606,7 @@ dependencies = [
++ name = "proc-macro2"
++ version = "1.0.107"
++@@ -1782,7 +1826,7 @@ dependencies = [
 +  "once_cell",
 +  "socket2",
 +  "tracing",
@@ -179,7 +213,7 @@ index 000000000000..053001c9f13b
 + ]
 + 
 + [[package]]
-+@@ -2812,7 +2883,7 @@ dependencies = [
++@@ -2002,7 +2046,7 @@ dependencies = [
 +  "errno",
 +  "libc",
 +  "linux-raw-sys",
@@ -188,7 +222,7 @@ index 000000000000..053001c9f13b
 + ]
 + 
 + [[package]]
-+@@ -2869,7 +2940,7 @@ dependencies = [
++@@ -2059,7 +2103,7 @@ dependencies = [
 +  "security-framework",
 +  "security-framework-sys",
 +  "webpki-root-certs",
@@ -197,24 +231,57 @@ index 000000000000..053001c9f13b
 + ]
 + 
 + [[package]]
-+@@ -3025,6 +3096,7 @@ dependencies = [
-+  "cbc",
-+  "cfb-mode",
-+  "cipher",
++@@ -2154,7 +2198,7 @@ dependencies = [
++  "rusqlite",
++  "sequoia-openpgp",
++  "smallvec",
++- "thiserror 1.0.69",
+++ "thiserror 2.0.21",
++  "url",
++ ]
++ 
++@@ -2191,7 +2235,7 @@ dependencies = [
++  "serde",
++  "serde_json",
++  "tempfile",
++- "thiserror 1.0.69",
+++ "thiserror 2.0.21",
++  "tokio",
++  "toml",
++ ]
++@@ -2222,7 +2266,7 @@ dependencies = [
++  "percent-encoding",
++  "reqwest",
++  "sequoia-openpgp",
++- "thiserror 1.0.69",
+++ "thiserror 2.0.21",
++  "url",
++  "windows-sys 0.61.2",
++  "z-base-32",
++@@ -2239,6 +2283,7 @@ dependencies = [
++  "base64 0.22.1",
++  "buffered-reader",
++  "bzip2",
 ++ "ctor",
-+  "cx448",
-+  "des",
-+  "digest 0.10.7",
-+@@ -3051,6 +3123,8 @@ dependencies = [
-+  "num-bigint-dig",
-+  "num-integer",
-+  "ocb3",
++  "dyn-clone",
++  "flate2",
++  "getrandom 0.2.17",
++@@ -2249,11 +2294,12 @@ dependencies = [
++  "lalrpop-util",
++  "libc",
++  "memsec",
++- "nettle",
 ++ "openssl-sys",
 ++ "ossl",
-+  "p256",
-+  "p384",
-+  "p521",
-+@@ -3495,7 +3569,7 @@ dependencies = [
++  "regex",
++  "regex-syntax",
++  "sha1collisiondetection",
++- "thiserror 1.0.69",
+++ "thiserror 2.0.21",
++  "xxhash-rust",
++ ]
++ 
++@@ -2534,7 +2580,7 @@ dependencies = [
 +  "getrandom 0.4.3",
 +  "once_cell",
 +  "rustix",
@@ -223,25 +290,7 @@ index 000000000000..053001c9f13b
 + ]
 + 
 + [[package]]
-+@@ -3504,7 +3578,7 @@ version = "1.2.1"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "d8c27177b12a6399ffc08b98f76f7c9a1f4fe9fc967c784c5a071fa8d93cf7e1"
-+ dependencies = [
-+- "windows-sys 0.61.2",
-++ "windows-sys 0.59.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -3514,7 +3588,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "230a1b821ccbd75b185820a1f1ff7b14d21da1e442e22c0863ea5f08771a8874"
-+ dependencies = [
-+  "rustix",
-+- "windows-sys 0.61.2",
-++ "windows-sys 0.59.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -3739,6 +3813,12 @@ version = "1.0.27"
++@@ -2785,6 +2831,12 @@ version = "1.0.27"
 + source = "registry+https://github.com/rust-lang/crates.io-index"
 + checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 + 
@@ -254,95 +303,82 @@ index 000000000000..053001c9f13b
 + [[package]]
 + name = "unicode-xid"
 + version = "0.2.6"
-+@@ -4019,7 +4099,7 @@ version = "0.1.11"
++@@ -2970,7 +3022,7 @@ version = "0.1.11"
 + source = "registry+https://github.com/rust-lang/crates.io-index"
 + checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 + dependencies = [
 +- "windows-sys 0.61.2",
-++ "windows-sys 0.52.0",
+++ "windows-sys 0.48.0",
 + ]
 + 
 + [[package]]
-+diff --git a/lib/Cargo.toml b/lib/Cargo.toml
-+index 487bd38..e450abb 100644
-+--- a/lib/Cargo.toml
-++++ b/lib/Cargo.toml
-+@@ -53,3 +53,6 @@ workspace = true
-+ [package.metadata.docs.rs]
-+ # Enables a crypto backend for the docs.rs generation:
-+ features = ["sequoia-openpgp/default"]
-++
-++[features]
-++crypto-openssl = ["sequoia-openpgp/crypto-openssl"]
-diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
-index a93d6d031ad5..d46f7eaf99d2 100644
---- a/pkgs/by-name/se/sequoia-wot/package.nix
-+++ b/pkgs/by-name/se/sequoia-wot/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
++diff --git a/Cargo.toml b/Cargo.toml
++index dedf7c5..68e9eb8 100644
++--- a/Cargo.toml
+++++ b/Cargo.toml
++@@ -35,7 +35,7 @@ serde = { version = "1.0", features = ["derive"] }
++ serde_json = "1"
++ sequoia-directories = "0.1"
++ sequoia-net = { version = "0.32" }
++-sequoia-openpgp = { version = "2" }
+++sequoia-openpgp = { version = "2", default-features = false, features = ["compression", "crypto-openssl"] }
++ sequoia-cert-store = { version = "0.7", default-features = false }
++ tempfile = "3.20"
++ thiserror = { version = ">=1, <3" }
+diff --git a/pkgs/by-name/se/sequoia-git/package.nix b/pkgs/by-name/se/sequoia-git/package.nix
+index b86b4e6b35d2..1c0ac1c6d567 100644
+--- a/pkgs/by-name/se/sequoia-git/package.nix
++++ b/pkgs/by-name/se/sequoia-git/package.nix
+@@ -1,13 +1,14 @@
+ {
+   lib,
++  aws-lc,
+   libgit2,
    rustPlatform,
    fetchFromGitLab,
-+  aws-lc,
-   installShellFiles,
+   openssl,
+-  nettle,
+   sqlite,
    pkg-config,
-   nettle,
-@@ -12,16 +13,19 @@
+   installShellFiles,
++  cacert,
+   gnupg,
+   gitMinimal,
+   libfaketime,
+@@ -15,21 +16,24 @@
  }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sequoia-wot";
--  version = "0.15.0-unstable-2026-02-25";
-+  version = "0.15.4";
+ rustPlatform.buildRustPackage (final: {
+   pname = "sequoia-git";
+-  version = "0.6.0";
++  version = "0.6.1";
  
    src = fetchFromGitLab {
      owner = "sequoia-pgp";
-     repo = "sequoia-wot";
--    rev = "47a8fe9fe42319cae7a1185a2370e2e07f7e2898";
--    hash = "sha256-yL5Rod35M+wWfK3Ido+EPtyRKsOqEYmUW7v17oF6iZs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-14OcJHxpNDhd4EPYL2vLShc7FDNTQAihH4VCNP5z32g=";
+     repo = "sequoia-git";
+     rev = "v${final.version}";
+-    hash = "sha256-1nSFzpz0Rl9uoE59teP3o7PduSmA20QEhe+fvTM6JGA=";
++    hash = "sha256-5NLzT0l/yCYcOIcI9Eu3CFgSzGriTzwqxFCGoRIRvlE=";
    };
  
--  cargoHash = "sha256-ykQbFoMH9+HILSlqhPuuW0xaNnUpXiSbhzQfNo66IKc=";
-+  cargoHash = "sha256-zdDsl78uxhD3J+xaWTKEEeLduE02elywWJFPYWweVw0=";
+-  cargoHash = "sha256-/9/nTqCRi74TMToWQjtnnzQ8en+nqKT8gUipNcHTxvs=";
++  cargoHash = "sha256-tINrQwhwfvitTaZg9BQY83ZyKWn05nHxnQdVZlSl3gY=";
 +
-+  # upstream has no crypto-openssl feature
++  # no backend features upstream, use OpenSSL for PQC support
 +  cargoPatches = [ ./openssl-backend.patch ];
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -30,26 +34,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
  
    buildInputs = [
 +    aws-lc
-     openssl
-     sqlite
--  ]
--  ++ lib.optionals (!stdenv.targetPlatform.isWindows) [
-+  ];
-+
-+  # dev-dependencies force crypto-nettle for tests
-+  checkInputs = lib.optionals (!stdenv.targetPlatform.isWindows) [
-     nettle
+     libgit2
+     openssl.dev
+-    nettle.dev
+     sqlite.dev
    ];
  
-   buildFeatures = [
-     # Upstream uses the sequoia-openpgp crate, which doesn't force you to use a
--    # specific crypto backend. As recommended by sequoia-openpgp's crate
--    # docs[1], upstream uses `target.'cfg(not(windows))'.dev-dependencies` to
--    # choose a different backend when the target platform is Windows or not. We
--    # propagate this logic here as well.
-+    # specific crypto backend[1]. We use OpenSSL, which unlike Nettle supports
-+    # post-quantum cryptography (RFC 9980), and CNG on Windows like upstream's
-+    # `target.'cfg(windows)'.dev-dependencies`.
-     #
-     # [1]: https://crates.io/crates/sequoia-openpgp#user-content-intermediate-crate
-     (
-       if stdenv.targetPlatform.isWindows then
-         "sequoia-openpgp/crypto-cng"
-       else
--        "sequoia-openpgp/crypto-nettle"
-+        "sequoia-openpgp/crypto-openssl"
-     )
+@@ -40,6 +44,7 @@ rustPlatform.buildRustPackage (final: {
    ];
  
+   nativeCheckInputs = [
++    cacert
+     gnupg
+     gitMinimal
+     libfaketime
