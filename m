@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] vscodium: fix loongarch64-linux build
-Date: Mon, 07 Dec 2026 01:50:30 +0000
-Message-ID: <598535.merged.1796608230@nixpkgs.nixlore.dev>
-In-Reply-To: <598535@nixpkgs.nixlore.dev>
-References: <598535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{circuit-notation,clash-protocols}: unbreak
+Date: Mon, 07 Dec 2026 01:50:34 +0000
+Message-ID: <598547.c7469250588@nixpkgs.nixlore.dev>
+In-Reply-To: <598547@nixpkgs.nixlore.dev>
+References: <598547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598535
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598547#issuecomment-7469250588
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ad754f81efd7a0b0bb1a27fab466e4480e60a7f3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598547`
+Commit: `2bdbbc0afca5f98321fd6a13e4d49e55186ae046`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- haskellPackages.clash-protocols
+- haskellPackages.clash-vexriscv
+- haskell.package-list
