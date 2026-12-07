@@ -1,58 +1,178 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darktable: remove all unused deps
-Date: Mon, 07 Dec 2026 01:33:13 +0000
-Message-ID: <598544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darktable: remove all unused deps
+Date: Mon, 07 Dec 2026 01:33:14 +0000
+Message-ID: <598544.patch.cf7409dcbc36@nixpkgs.nixlore.dev>
+In-Reply-To: <598544@nixpkgs.nixlore.dev>
+References: <598544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598544/commits/cf7409dcbc369e7de3016b2a23d57dd2db232385
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-makes it use nixpkgs' libraw, so it reflects all changes to nixpkgs' libraw packaging, and switches to explicitly using libjpeg_turbo, since I feel that using the `libjpeg` bare alias is an anti-pattern
+Also use system libraw, so it reflects all changes to nixpkgs' libraw
+packaging
 
-Tracking for libgcrypt removal(part of above deps cleanup): #573961
-
-Modernization things done:
-- `rec` -> `finalAttrs`
-- enabling `strictDeps` + `structuredAttrs`
-- fixing all the cmake flags to be properly defined
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Switches to explicitly using libjpeg_turbo, since I feel that using the
+`libjpeg` bare alias is an anti-pattern
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598544
-base-commit: cb0825c061d17a0112b0dadcf49b680a896fefc4
+ pkgs/by-name/da/darktable/package.nix | 52 ++++-----------------------
+ 1 file changed, 6 insertions(+), 46 deletions(-)
+
+diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
+index b67c0f99fe59..ffca73acc92c 100644
+--- a/pkgs/by-name/da/darktable/package.nix
++++ b/pkgs/by-name/da/darktable/package.nix
+@@ -13,17 +13,12 @@
+   perl,
+   pkg-config,
+   wrapGAppsHook3,
+-  saxon,
+ 
+   # buildInputs
+   SDL2,
+-  adwaita-icon-theme,
+-  alsa-lib,
+-  cairo,
+   curl,
+   exiv2,
+   glib,
+-  glib-networking,
+   gmic,
+   graphicsmagick,
+   gtk3,
+@@ -33,35 +28,25 @@
+   json-glib,
+   lcms2,
+   lensfun,
+-  lerc,
+-  libaom,
+   libarchive,
+   libavif,
+-  libdatrie,
+-  libepoxy,
+-  libexif,
+-  libgcrypt,
+-  libgpg-error,
+   libgphoto2,
+   libheif,
+-  libjpeg,
++  libjpeg_turbo,
+   libjxl,
+   libpng,
++  libraw,
+   librsvg,
+   libsecret,
+-  libsysprof-capture,
+-  libthai,
+   libtiff,
+   libwebp,
+   libxml2,
+   libxslt,
+   lua5_4,
+   onnxruntime,
+-  util-linux,
+   openexr,
+   openjpeg,
+   osm-gps-map,
+-  pcre2,
+   portmidi,
+   potrace,
+   pugixml,
+@@ -69,12 +54,7 @@
+   # Linux only
+   colord,
+   colord-gtk,
+-  libselinux,
+   libsepol,
+-  libx11,
+-  libxdmcp,
+-  libxkbcommon,
+-  libxtst,
+   ocl-icd,
+   # Darwin only
+   gtk-mac-integration,
+@@ -104,17 +84,13 @@ stdenv.mkDerivation rec {
+     perl
+     pkg-config
+     wrapGAppsHook3
+-    saxon # Use Saxon instead of libxslt to fix XSLT generate-id() consistency issues
+   ];
+ 
+   buildInputs = [
+     SDL2
+-    adwaita-icon-theme
+-    cairo
+     curl
+     exiv2
+     glib
+-    glib-networking
+     gmic
+     graphicsmagick
+     gtk3
+@@ -124,23 +100,16 @@ stdenv.mkDerivation rec {
+     json-glib
+     lcms2
+     lensfun
+-    lerc
+-    libaom
++    libarchive
+     libavif
+-    libdatrie
+-    libepoxy
+-    libexif
+-    libgcrypt
+-    libgpg-error
+     libgphoto2
+     libheif
+-    libjpeg
++    libjpeg_turbo
+     libjxl
+     libpng
++    libraw
+     librsvg
+     libsecret
+-    libsysprof-capture
+-    libthai
+     libtiff
+     libwebp
+     libxml2
+@@ -148,28 +117,18 @@ stdenv.mkDerivation rec {
+     openexr
+     openjpeg
+     osm-gps-map
+-    pcre2
+     portmidi
+     potrace
+     pugixml-shared
+     sqlite
+   ]
+   ++ lib.optionals withAi [
+-    libarchive
+     onnxruntime
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib
+     colord
+     colord-gtk
+-    libselinux
+     libsepol
+-    libx11
+-    libxdmcp
+-    libxkbcommon
+-    libxtst
+-    ocl-icd
+-    util-linux
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration
+   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+@@ -179,6 +138,7 @@ stdenv.mkDerivation rec {
+     "-DBINARY_PACKAGE_BUILD=1"
+     "-DBUILD_USERMANUAL=False"
+     "-DRAWSPEED_MARCH=-mtune=generic"
++    (lib.cmakeBool "DONT_USE_INTERNAL_LIBRAW" true)
+   ]
+   ++ lib.optionals withAi [
+     (lib.cmakeBool "USE_AI" true)
