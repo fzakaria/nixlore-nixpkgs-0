@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vi-mongo: 0.3.2 -> 0.3.3
-Date: Mon, 07 Dec 2026 14:31:11 +0000
-Message-ID: <598768.c7485230599@nixpkgs.nixlore.dev>
-In-Reply-To: <598768@nixpkgs.nixlore.dev>
-References: <598768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 8.1.3 -> 8.1.4
+Date: Mon, 07 Dec 2026 14:31:38 +0000
+Message-ID: <598767.rc4826797248@nixpkgs.nixlore.dev>
+In-Reply-To: <598767.rc4826562787@nixpkgs.nixlore.dev>
+References: <598767@nixpkgs.nixlore.dev> <598767.rc4826562787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598768#issuecomment-7485230599
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598767#discussion_r4826797248
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -525,8 +525,12 @@ stdenv.mkDerivation (
+> [...]
+>          })
+>        ]
+> -      ++ optionals (lib.versionAtLeast version "8") [
+> -        # compatibility with openapv 1.1. remove when >8.1.3 and >9.0.2
+> +      ++ optionals (
+> +        (lib.versionAtLeast version "8" && lib.versionOlder version "8.1.4")
+> +        || (lib.versionAtLeast version "9" && lib.versionOlder version "9.0.3")
+> +      ) [
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: genga898 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I'll rebase and de-conflict.
