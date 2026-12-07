@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tile38: 1.38.0 -> 1.39.0
-Date: Mon, 07 Dec 2026 11:40:31 +0000
-Message-ID: <598728.patch.acd1491f9b7e@nixpkgs.nixlore.dev>
-In-Reply-To: <598728@nixpkgs.nixlore.dev>
-References: <598728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] needle: 0.24.0 -> 0.25.1, migrate to fetchSwiftPMDeps
+Date: Mon, 07 Dec 2026 11:43:03 +0000
+Message-ID: <598729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598728/commits/acd1491f9b7ec0eec68575f1390931847fb590bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598729
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tile38/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Migrating this Swift package to the new way of fetching dependencies for Swift packages (`fetchSwiftPMDeps`), introduced by #557896.
 
-diff --git a/pkgs/by-name/ti/tile38/package.nix b/pkgs/by-name/ti/tile38/package.nix
-index 7d165e68a0bd..0617dd3b3713 100644
---- a/pkgs/by-name/ti/tile38/package.nix
-+++ b/pkgs/by-name/ti/tile38/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tile38";
--  version = "1.38.0";
-+  version = "1.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "tidwall";
-     repo = "tile38";
-     tag = finalAttrs.version;
--    hash = "sha256-jmUvsSOA16tGp1nAam8ae3cqHU6K2Lfiukfj16N3Hy0=";
-+    hash = "sha256-DdhaepmlMbPMgXHrkd+dGxp7jLv27xqy1PnU1EeucTo=";
-   };
- 
--  vendorHash = "sha256-zSH5/AQFS73YJpy7kVxHXTF4kPuaxVl4aNdKUq1aqDM=";
-+  vendorHash = "sha256-KRfRWkoIJQR8bgHCbmTgkTs+TpPNVG4Ea6QZ9kqbLzA=";
- 
-   subPackages = [
-     "cmd/tile38-cli"
+Changelog: https://github.com/uber/needle/releases/tag/v0.25.1
+
+AI disclosure: the code was written with Claude Code (claude-opus-5-5).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598729
+base-commit: 8a7adbe294f423e528d999d9e4136996fc735701
