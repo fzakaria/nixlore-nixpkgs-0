@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.preshed: 3.0.15 -> 3.0.16
-Date: Mon, 07 Dec 2026 22:53:50 +0000
-Message-ID: <598813.merged.1796684030@nixpkgs.nixlore.dev>
-In-Reply-To: <598813@nixpkgs.nixlore.dev>
-References: <598813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
+Date: Mon, 07 Dec 2026 23:03:26 +0000
+Message-ID: <598757.rc4833350916@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.patch.0f830e55b0b1@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.patch.0f830e55b0b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598813
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4833350916
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f14ee91289b553046b4ca55803f81df5e29c6969.
+> diff --git a/pkgs/by-name/li/libdivide/package.nix b/pkgs/by-name/li/libdivide/package.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  lib,
+> +  pkgs,
+> +  clangStdenv,
+> +  cmake,
+> +}:
+> +
+> +clangStdenv.mkDerivation rec {
+
+```suggestion
+clangStdenv.mkDerivation (finalAttrs: {
+```
