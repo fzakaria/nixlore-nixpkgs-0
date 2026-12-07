@@ -1,27 +1,15 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel-launcher: fix source hash
-Date: Mon, 07 Dec 2026 03:58:28 +0000
-Message-ID: <598587.c7471289882@nixpkgs.nixlore.dev>
-In-Reply-To: <598587@nixpkgs.nixlore.dev>
-References: <598587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] linux_testing: 7.4-rc5 -> 7.4-rc6
+Date: Mon, 07 Dec 2026 03:58:45 +0000
+Message-ID: <598585.merged.1796615925@nixpkgs.nixlore.dev>
+In-Reply-To: <598585@nixpkgs.nixlore.dev>
+References: <598585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598587#issuecomment-7471289882
-X-GitHub-Login: WheelsForReals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598585
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598587`
-Commit: `5fd52f1e080575b5ece4f71a172dd1cd445043df`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- parallel-launcher
+Merged into release-26.11 as 8c4b7d7e3758302637f8779c4042870f724287a1.
