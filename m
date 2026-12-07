@@ -1,15 +1,41 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhk-agent: 11.0.0 -> 11.0.1
-Date: Mon, 07 Dec 2026 23:05:05 +0000
-Message-ID: <598987.merged.1796684705@nixpkgs.nixlore.dev>
-In-Reply-To: <598987@nixpkgs.nixlore.dev>
-References: <598987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iets: 0.3.0 -> 0.4.1
+Date: Mon, 07 Dec 2026 23:05:16 +0000
+Message-ID: <598989.c7498963893@nixpkgs.nixlore.dev>
+In-Reply-To: <598989@nixpkgs.nixlore.dev>
+References: <598989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598987
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598989#issuecomment-7498963893
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d41d8058a89068e9b486d7fff46d521e8a785e8e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598989`
+Commit: `f24f6865f72203e43305cb0f3d5c7f29b90875cd`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- iets
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- iets
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- iets
