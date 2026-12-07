@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] ci/github-script: minor security fixes
-Date: Mon, 07 Dec 2026 18:00:15 +0000
-Message-ID: <598854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ci/github-script/commits: prevent malicious PRs from dismissing cherry-pick reviews
+Date: Mon, 07 Dec 2026 18:00:16 +0000
+Message-ID: <598854.patch.c9e227fdf664@nixpkgs.nixlore.dev>
+In-Reply-To: <598854@nixpkgs.nixlore.dev>
+References: <598854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598854/commits/c9e227fdf66444bf1466e67cba650784c3d2711b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598803.
+Anthropic reported an issue in this code. (Report ANT-2026-CP0KXYN8)
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Strictly interpreting the first paragraph and the "reproduction" section of the
+report, it's based on a false premise: it says that "review keys incorporate
+attacker-controlled content such as commit message text", which is just false
+(it's hardcoded, basically the name of the github-script file that is calling
+the function).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+However, it does gesture in the direction of a real problem in the code:
+it is possible to craft a diff or Not-cherry-picked-because message to contain
+the special text "<!-- nixpkgs review key: [...]; resolved: true -->",
+which, if included in a comment, would cause the review to be dismissed
+automatically in the future.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Fix this by not rendering that text.
 
+P.S. the report contains the word "gate" not one, not two, not three,
+but four times! Oh, Claude...
+
+(cherry picked from commit 5230bf6cc9019d7b5bb8f6a6f8a7f60f7f86d887)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598854
-base-commit: edc22c0bf730ef3da5bc1dcce50dc429d250eef8
+ ci/github-script/commits.ts | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/ci/github-script/commits.ts b/ci/github-script/commits.ts
+index 75a2d36f3bcd..8b560d7684b2 100644
+--- a/ci/github-script/commits.ts
++++ b/ci/github-script/commits.ts
+@@ -400,7 +400,16 @@ export default async ({
+         `\n\n_Hint: The full diffs are also available in the [runner logs](${job_url}) with slightly better highlighting._`,
+       )
+ 
+-    const body = core.summary.stringify()
++    let body = core.summary.stringify()
++    // Malicious diffs could contain a "nixpkgs review key" comment,
++    // which would allow an attacker to dismiss the review.
++    if (body.includes('nixpkgs review key: ')) {
++      body = body.replaceAll(
++        'nixpkgs review key: ',
++        '[redacted, see https://github.com/NixOS/nixpkgs/pull/598803]',
++      )
++    }
++
+     core.summary.write()
+ 
+     // Posting a review could fail for very long comments. This can only happen with
