@@ -1,15 +1,27 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-x11: 620.73.04: nvidia_drv.so can't load libnvidia-allocator.so.1, which breaks PRIME sync
-Date: Mon, 07 Dec 2026 17:10:51 +0000
-Message-ID: <598676.c7489908656@nixpkgs.nixlore.dev>
-In-Reply-To: <598676@nixpkgs.nixlore.dev>
-References: <598676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager-sstp: 1.3.2 -> 1.3.3
+Date: Mon, 07 Dec 2026 17:14:59 +0000
+Message-ID: <598690.rc4829147520@nixpkgs.nixlore.dev>
+In-Reply-To: <598690.patch.645ce6b58640@nixpkgs.nixlore.dev>
+References: <598690@nixpkgs.nixlore.dev> <598690.patch.645ce6b58640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598676#issuecomment-7489908656
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598690#discussion_r4829147520
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed when https://github.com/NixOS/nixpkgs/pull/595555 gets merged
+> diff --git a/pkgs/by-name/ne/networkmanager-sstp/package.nix b/pkgs/by-name/ne/networkmanager-sstp/package.nix
+> @@ -69,11 +70,11 @@ stdenv.mkDerivation rec {
+> [...]
+>    configureFlags = [
+> -    "--with-gnome=${lib.boolToYesNo withGnome}"
+>      "--with-gtk4=${lib.boolToYesNo withGnome}"
+>      "--with-pppd-plugin-dir=$(out)/lib/pppd/2.5.0"
+>      "--enable-absolute-paths"
+> -  ];
+> +  ]
+> +  ++ (lib.optionals (!withGnome) [ "--without-gnome" ]);
+
+Why this change?
