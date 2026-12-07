@@ -1,19 +1,15 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "PRESFIL" <PRESFIL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.35.0
-Date: Mon, 07 Dec 2026 20:20:14 +0000
-Message-ID: <598869.c7494937207@nixpkgs.nixlore.dev>
-In-Reply-To: <598869@nixpkgs.nixlore.dev>
-References: <598869@nixpkgs.nixlore.dev>
+Subject: Re: linux: aggregateModules fails when external kernel modules lack .ko.cer files
+Date: Mon, 07 Dec 2026 20:24:36 +0000
+Message-ID: <575192.c7495061614@nixpkgs.nixlore.dev>
+In-Reply-To: <575192@nixpkgs.nixlore.dev>
+References: <575192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#issuecomment-7494937207
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-7495061614
+X-GitHub-Login: PRESFIL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this PR!
-
-I tested this on x86, ARM and Mac M5, and it's all good!
-
-I don't really understand the Mac, but maybe the file system "remembers" the case sensitivity, and so the comment should say "case-insensitive", rather than "case-sensitive"?
+PR https://github.com/NixOS/nixpkgs/pull/576650 for `linuxPackages.r8168` looks ready for merge. What's the next step?
