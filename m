@@ -1,32 +1,31 @@
 From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zfs-autobackup: fix typo in meta.description
-Date: Mon, 07 Dec 2026 21:45:15 +0000
-Message-ID: <598943.patch.0d430fd0a61d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zfs-autobackup: add meta.mainProgram
+Date: Mon, 07 Dec 2026 21:45:16 +0000
+Message-ID: <598943.patch.c7ae4a605804@nixpkgs.nixlore.dev>
 In-Reply-To: <598943@nixpkgs.nixlore.dev>
 References: <598943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598943/commits/0d430fd0a61d8a1a521ce66e66ed85f2dfb64729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598943/commits/c7ae4a60580451ae6c7e9645ecf55252c0887fba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6a8049486318300ffa39e888e36b056b0594216)
+(cherry picked from commit dac1b02071ab85ac9a44d30f122e7f80b2aae35b)
 ---
- pkgs/by-name/zf/zfs-autobackup/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/zf/zfs-autobackup/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/zf/zfs-autobackup/package.nix b/pkgs/by-name/zf/zfs-autobackup/package.nix
-index 9edf3ba1de68..e73d9aa3cd83 100644
+index e73d9aa3cd83..2bb927170585 100644
 --- a/pkgs/by-name/zf/zfs-autobackup/package.nix
 +++ b/pkgs/by-name/zf/zfs-autobackup/package.nix
-@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pythonImportsCheck = [ "zfs_autobackup" ];
- 
-   meta = {
--    description = "ZFS backup, replicationand snapshot tool";
-+    description = "ZFS backup, replication and snapshot tool";
+@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
      homepage = "https://github.com/psy0rz/zfs_autobackup";
      changelog = "https://github.com/psy0rz/zfs_autobackup/releases/tag/v${finalAttrs.version}";
      license = lib.licenses.gpl3Only;
++    mainProgram = "zfs-autobackup";
+     maintainers = [ ];
+   };
+ })
