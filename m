@@ -1,27 +1,28 @@
 From: "hpenney2" <hpenney2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slimetora: init at 1.5.3
-Date: Mon, 07 Dec 2026 03:15:25 +0000
-Message-ID: <593281.rc4820504245@nixpkgs.nixlore.dev>
-In-Reply-To: <593281.rc4819214925@nixpkgs.nixlore.dev>
-References: <593281@nixpkgs.nixlore.dev> <593281.rc4819214925@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 03:27:54 +0000
+Message-ID: <593281.rc4820564928@nixpkgs.nixlore.dev>
+In-Reply-To: <593281.rc4819214032@nixpkgs.nixlore.dev>
+References: <593281@nixpkgs.nixlore.dev> <593281.rc4819214032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593281#discussion_r4820504245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593281#discussion_r4820564928
 X-GitHub-Login: hpenney2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slimetora/package.nix b/pkgs/by-name/sl/slimetora/package.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/by-name/sl/slimetora/server-addr.patch b/pkgs/by-name/sl/slimetora/server-addr.patch
+> @@ -0,0 +1,13 @@
 > [...]
-> +    owner = "OCSYT";
-> +    repo = "SlimeTora";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-x95UvFIDFDT9cMhIRSONnIBktEpzIZazCDENs9ESG00=";
-> +  };
-> +
-> +  npmDepsHash = "sha256-Ob2LvAbp0lxmLC9HSRPvwi1TSgJUGmrvXlMFU0pXCLM=";
-> +  nodejs = nodejs_22;
+> +index 67644b0..c0c74fb 100644
+> +--- a/src/main.ts
+> ++++ b/src/main.ts
+> +@@ -48,7 +48,7 @@ let firstLaunch = false;
+> + let isClosing = false;
+> + let hasInitializedLogDir = false;
+> + let foundSlimeVR = false;
+> +-let serverAddress = "255.255.255.255";
 
-Anything newer causes node-gyp to fail to build, which I believe is because of the version of usocket that it depends on (fixed at https://github.com/jhs67/usocket/commit/9ad06f12eec10dc2ed21d9e23803f336195a56f9)
+I believe so, yes, and normally it's the default SlimeVR server address it sends tracking data to. It seems like it works on Windows, but not on NixOS (since I believe multicast is on for loopback by default there, but not on Linux) so 127.0.0.1 seemed like a better default.
+If it'd be better to not change how it behaves by default though, I can remove the patch.
