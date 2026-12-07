@@ -1,16 +1,28 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mezura: init at 3.4.0
-Date: Sun, 06 Dec 2026 18:51:28 +0000
-Message-ID: <587531.c7462851975@nixpkgs.nixlore.dev>
-In-Reply-To: <587531@nixpkgs.nixlore.dev>
-References: <587531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
+Date: Mon, 07 Dec 2026 11:35:57 +0000
+Message-ID: <580073.rc4824710060@nixpkgs.nixlore.dev>
+In-Reply-To: <580073.patch.8f398021b5f8@nixpkgs.nixlore.dev>
+References: <580073@nixpkgs.nixlore.dev> <580073.patch.8f398021b5f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587531#issuecomment-7462851975
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073#discussion_r4824710060
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207113557.SjytgmPezUdIIDzFfUrBBrK5cQZ-h0buKYTpfkfS2wk@z>
 
-Contribution guidelines have been addressed, so now it is just a case as to whether this warrants addition to nixpkgs.
-Going to leave this opened so that if anyone else attempts to find this package they will land here, and then can throw a reaction on the PR to indicate interest, which can be a signal it may be worth adding the package.
+> diff --git a/pkgs/by-name/bi/biliup-unwrapped/package.nix b/pkgs/by-name/bi/biliup-unwrapped/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    frontendDist = buildNpmPackage {
+> +      pname = "biliup-frontend";
+> +      inherit (finalAttrs) version src;
+> +
+> +      __structuredAttrs = true;
+> +      strictDeps = true;
+> +
+> +      # Needs to bind to a local port.
+
+This comment is useless as it just literally describes the line below. A useful comment should explain why.
