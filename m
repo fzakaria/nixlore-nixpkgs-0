@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.snuffleupagus: unbreak on PHP 8.6
-Date: Mon, 07 Dec 2026 15:05:54 +0000
-Message-ID: <598795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.snuffleupagus: unbreak on PHP 8.6
+Date: Mon, 07 Dec 2026 15:05:55 +0000
+Message-ID: <598795.patch.9aaeb8f165f6@nixpkgs.nixlore.dev>
+In-Reply-To: <598795@nixpkgs.nixlore.dev>
+References: <598795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598795/commits/9aaeb8f165f60fb27be042514db020f15c67af93
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597653.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 139f5680f9bd76346fc88425f8a8fbf1733892c8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598795
-base-commit: 6c87b9016cfb6e2169edcc39622e49185728954f
+ pkgs/development/php-packages/snuffleupagus/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
+index 8dcc5f7ce2c8..a8caea6d9382 100644
+--- a/pkgs/development/php-packages/snuffleupagus/default.nix
++++ b/pkgs/development/php-packages/snuffleupagus/default.nix
+@@ -37,7 +37,6 @@ buildPecl (finalAttrs: {
+   '';
+ 
+   meta = {
+-    broken = lib.versionAtLeast php.version "8.6";
+     description = "Security module for php7 and php8 - Killing bugclasses and virtual-patching the rest";
+     homepage = "https://github.com/jvoisin/snuffleupagus";
+     license = lib.licenses.lgpl3Only;
