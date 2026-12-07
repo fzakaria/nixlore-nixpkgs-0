@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pigeons: 0.2.4 -> 0.2.5
-Date: Mon, 07 Dec 2026 14:23:12 +0000
-Message-ID: <597900.merged.1796653392@nixpkgs.nixlore.dev>
-In-Reply-To: <597900@nixpkgs.nixlore.dev>
-References: <597900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-mahjongg: 51.0 -> 51.1
+Date: Mon, 07 Dec 2026 14:40:25 +0000
+Message-ID: <597933.r6223251567@nixpkgs.nixlore.dev>
+In-Reply-To: <597933@nixpkgs.nixlore.dev>
+References: <597933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597900
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597933#pullrequestreview-6223251567
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f773353ebf9cef0e538f0230615d0f53fb615c1.
+Approved.
+
+LGTM! Tested on x86_64-linux, builds and runs fine.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
