@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] silo: 2026-11-12T00-00-00Z -> 2026-12-07T07-00-00Z
-Date: Mon, 07 Dec 2026 11:31:19 +0000
-Message-ID: <598722.patch.971ed95cddaf@nixpkgs.nixlore.dev>
-In-Reply-To: <598722@nixpkgs.nixlore.dev>
-References: <598722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pelican-panel: 1.0.0-rc.4 -> 1.0.0-rc.5 + fix update script
+Date: Mon, 07 Dec 2026 11:32:21 +0000
+Message-ID: <598704.c7480682702@nixpkgs.nixlore.dev>
+In-Reply-To: <598704@nixpkgs.nixlore.dev>
+References: <598704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598722/commits/971ed95cddaf5e012aa64b5113cc2200840ad98c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598704#issuecomment-7480682702
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/silo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/silo/package.nix b/pkgs/by-name/si/silo/package.nix
-index dd70fa0822fb..ec526a0fce6f 100644
---- a/pkgs/by-name/si/silo/package.nix
-+++ b/pkgs/by-name/si/silo/package.nix
-@@ -36,16 +36,16 @@ buildGo127Module (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "silo";
--  version = "2026-11-12T00-00-00Z";
-+  version = "2026-12-07T07-00-00Z";
- 
-   src = fetchFromGitHub {
-     owner = "pgsty";
-     repo = "silo";
-     tag = "RELEASE.${finalAttrs.version}";
--    hash = "sha256-29Mm2gvnZEZ71Ib0hP8hMGmpn7EiWu7KnMVPj1sJP8U=";
-+    hash = "sha256-3gnlS2e/LAugPGBy+8wDKnSECe8wyWvgdsChuCPsTNQ=";
-   };
- 
--  vendorHash = "sha256-OuyZPq8bgg7hOJOymbZX9536KAaCUvQ4N1GkqbhbkZE=";
-+  vendorHash = "sha256-ULYF41hcca/8ojeACplLo+ZxMgu4Ydt5IbPw+8gJNlY=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598704`
+Commit: `d31ef16087d98c57bd92d13acf4d053916f05329`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pelican-panel
