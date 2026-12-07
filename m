@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt-atlantis-config: 1.26.3 -> 1.26.5
-Date: Mon, 07 Dec 2026 15:25:57 +0000
-Message-ID: <598801.patch.5579ee633aef@nixpkgs.nixlore.dev>
-In-Reply-To: <598801@nixpkgs.nixlore.dev>
-References: <598801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.4.6 -> 19.4.8
+Date: Mon, 07 Dec 2026 15:26:14 +0000
+Message-ID: <598787.c7486851182@nixpkgs.nixlore.dev>
+In-Reply-To: <598787@nixpkgs.nixlore.dev>
+References: <598787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598801/commits/5579ee633aefd94b27fb1d8278669adb95df8cd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598787#issuecomment-7486851182
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt-atlantis-config/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-index 836d72cdcecf..8636f26f675e 100644
---- a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-+++ b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "terragrunt-atlantis-config";
--  version = "1.26.3";
-+  version = "1.26.5";
- 
-   src = fetchFromGitHub {
-     owner = "dbccompany";
-     repo = "terragrunt-atlantis-config";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MR+r1FEF1805SggIanM8S9N0/L8YuU8OA9vW0S0ZfVg=";
-+    hash = "sha256-/VsFs0u38xKrV6SEpINnUwInvQycyVmKn58kbSGhobA=";
-   };
- 
-   vendorHash = "sha256-K+K0PhgD+TnyNt0LkTu8DhbFlsDwb6QDzq+GU6u3bhw=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598787`
+Commit: `3e21a1de572cc4cb2d6b72a8b7ae92af472dd0eb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- omp
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- omp
