@@ -1,54 +1,49 @@
-From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
+From: "Stefano Ponzi" <CharliePrm88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intellij-idea: 2026.3.0.1 -> 2026.3.1
-Date: Mon, 07 Dec 2026 07:38:20 +0000
-Message-ID: <598645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intellij-idea: 2026.3.0.1 -> 2026.3.1
+Date: Mon, 07 Dec 2026 07:38:21 +0000
+Message-ID: <598645.patch.cb5e6a478f84@nixpkgs.nixlore.dev>
+In-Reply-To: <598645@nixpkgs.nixlore.dev>
+References: <598645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598645/commits/cb5e6a478f8487454a32d24e76ab43fd61c78494
 X-GitHub-Login: CharliePrm88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated Intellij from 2026.3.0.1 to 2026.3.1
-
-## Things done
-- Updated version and build;
-- Updated link to tar;
-- Updated sha.
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598645
-base-commit: e497a77da5768c4597a382b54a12587900e96a82
+ pkgs/by-name/in/intellij-idea/version.json | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/in/intellij-idea/version.json b/pkgs/by-name/in/intellij-idea/version.json
+index 5b9108f46876..5c1aa82d8509 100644
+--- a/pkgs/by-name/in/intellij-idea/version.json
++++ b/pkgs/by-name/in/intellij-idea/version.json
+@@ -1,18 +1,18 @@
+ {
+-  "version": "2026.3.0.1",
+-  "buildNumber": "263.7307.353",
++  "version": "2026.3.1",
++  "buildNumber": "263.8311.190",
+   "urls": {
+     "x86_64-linux": {
+-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1.tar.gz",
+-      "hash": "sha256-3vhpzAEJJz9aFErGacc5Ap6b1ReNE3ITuNFSmMAFWFg="
++      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1.tar.gz",
++      "hash": "sha256-TH0mvZJB4Yj2pBnCLSLOCFEP0KdpSJVzYmmHvtFepPU="
+     },
+     "aarch64-linux": {
+-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1-aarch64.tar.gz",
+-      "hash": "sha256-cs1WGM7OLQbkz6b7S2kvzcfm1ZqvgR5n6bpIceAklbY="
++      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1-aarch64.tar.gz",
++      "hash": "sha256-vvXf0jJGTw0KhyzlIOxHPooLFvqp5u0jFhDXPY9YxTg="
+     },
+     "aarch64-darwin": {
+-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1-aarch64.dmg",
+-      "hash": "sha256-uFU0UJnuhALi5sUp1pRn0Vgd2QplR356drCxGfIf2k4="
++      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1-aarch64.dmg",
++      "hash": "sha256-idjCHqQCK7l/SRy4vsI+TfIpC9nOu0FZGyym6UbybTA="
+     }
+   }
+ }
