@@ -1,28 +1,34 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Mon, 07 Dec 2026 13:32:17 +0000
-Message-ID: <598757.rc4826048998@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.patch.4b6c3e5ae49f@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.patch.4b6c3e5ae49f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: 8.1.3 -> 8.1.4
+Date: Mon, 07 Dec 2026 13:32:23 +0000
+Message-ID: <598767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4826048998
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598767
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
-> @@ -212,6 +212,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # Upstream installs opencl in /etc to support their CI, remove it from $out
-> +    # https://github.com/ROCm/rocm-systems/blob/therock-10.1/projects/clr/opencl/CMakeLists.txt#L124-L143
-> +    rm -r $out/etc/OpenCL  $out/etc/ld.so.conf.d
-> +    rmdir $out/etc
-> +
->      # Replace rocm-opencl-icd functionality
->      mkdir -p $icd/etc/OpenCL/vendors
->      echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
+Bumps ffmpeg_8 for CVE resolution. Also would like to backport.
 
-The first part is something we need, we write/overwrite this file in the paragraph below.
-I think we should patch less if possible. So, we can rm `$out/etc/ld.so.conf.d` but keep the rest (i.e. not remove them here).
+## Things done
+
+Removed patches no longer needed
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598767
+base-commit: 8af0aad4cbcb68ebdaa8ed3b72d0d7700fa8f5a6
