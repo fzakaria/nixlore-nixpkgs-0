@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.event: 3.2.0 -> 4.0.2
-Date: Mon, 07 Dec 2026 16:36:46 +0000
-Message-ID: <598616.c7488934552@nixpkgs.nixlore.dev>
-In-Reply-To: <598616@nixpkgs.nixlore.dev>
-References: <598616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-gopass: 1.17.5 -> 1.17.6
+Date: Mon, 07 Dec 2026 16:36:50 +0000
+Message-ID: <598580.r6225365814@nixpkgs.nixlore.dev>
+In-Reply-To: <598580@nixpkgs.nixlore.dev>
+References: <598580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598616#issuecomment-7488934552
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598580#pullrequestreview-6225365814
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #598819
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
