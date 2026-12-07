@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] pelican-panel: 1.0.0-rc.4 -> 1.0.0-rc.5 + fix update script
-Date: Mon, 07 Dec 2026 15:04:33 +0000
-Message-ID: <598794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pelican-panel: fix update script to work with r-ryantm
+Date: Mon, 07 Dec 2026 15:04:34 +0000
+Message-ID: <598794.patch.9705fd5ef729@nixpkgs.nixlore.dev>
+In-Reply-To: <598794@nixpkgs.nixlore.dev>
+References: <598794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598794/commits/9705fd5ef7294ee2a1c658b55f53b3660913862b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598704.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 95bd5120c29b863eed562804913aeb0cae749213)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598794
-base-commit: 6c87b9016cfb6e2169edcc39622e49185728954f
+ pkgs/by-name/pe/pelican-panel/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pe/pelican-panel/package.nix b/pkgs/by-name/pe/pelican-panel/package.nix
+index 057655b13289..e23c43a97815 100644
+--- a/pkgs/by-name/pe/pelican-panel/package.nix
++++ b/pkgs/by-name/pe/pelican-panel/package.nix
+@@ -40,15 +40,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       pname
+       src
+       version
++      vendorHash
+       ;
+     strictDeps = true;
+-    vendorHash = "sha256-dljZJ800563NHufyXrJfD/TLGRtyVrc0LYQp1Cr7eRY=";
+   };
+ 
++  vendorHash = "sha256-dljZJ800563NHufyXrJfD/TLGRtyVrc0LYQp1Cr7eRY=";
++
+   # Disable plugin page until support is added in NixOS module
+   patches = lib.optional (!enablePlugins) ./disable-plugin-page.patch;
+ 
+-  offlineCache = fetchYarnDeps {
++  yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+     hash = "sha256-SJInvbGjDg3Ook8HDTBoiJqfRN1rN2pi9YBSGgDfv58=";
+   };
