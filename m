@@ -1,41 +1,50 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/38] viking: pin nettle_3
-Date: Mon, 07 Dec 2026 22:58:00 +0000
-Message-ID: <598990.patch.445fc95584f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/38] pike: pin to nettle_3
+Date: Mon, 07 Dec 2026 22:58:01 +0000
+Message-ID: <598990.patch.348e96ccbfe8@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/445fc95584f914fc9cb2a353a8ec8a73117439c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/348e96ccbfe88670590837a633e96b70943402f3
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207225800.r4LHEIxWtGJsdq3-kMQcXPBVjQfDt-S1c9iMZNEz0UE@z>
+Message-ID: <20261207225801.U4VzWw3PMzSN4b55wHF8Gt6728tmPxoDBXIUiQnE9q8@z>
 
 ---
- pkgs/by-name/vi/viking/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pi/pike/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vi/viking/package.nix b/pkgs/by-name/vi/viking/package.nix
-index fc726f7b40ae..60d4c4a7b42e 100644
---- a/pkgs/by-name/vi/viking/package.nix
-+++ b/pkgs/by-name/vi/viking/package.nix
-@@ -30,7 +30,7 @@
-   withMBTiles ? true,
-   sqlite,
-   withMd5Hash ? true,
+diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
+index 39326377a568..87faf4eed54c 100644
+--- a/pkgs/by-name/pi/pike/package.nix
++++ b/pkgs/by-name/pi/pike/package.nix
+@@ -11,7 +11,7 @@
+   flex,
+   gmp,
+   pcre2,
 -  nettle,
 +  nettle_3,
-   withOAuth ? true,
-   liboauth,
-   withRealtimeGPSTracking ? (!stdenv.hostPlatform.isDarwin),
-@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional withMagic file
-   ++ lib.optional withMapnik mapnik
-   ++ lib.optional withMBTiles sqlite
--  ++ lib.optional withMd5Hash nettle
-+  ++ lib.optional withMd5Hash nettle_3
-   ++ lib.optional withOAuth liboauth
-   ++ lib.optional withRealtimeGPSTracking gpsd;
+   libjpeg,
+   libpng,
+   libtiff,
+@@ -65,7 +65,7 @@ let
+       zlib
+       ncurses
+       libxcrypt-legacy # for libcrypt.so.1
+-      nettle # for libnettle and libhogweed
++      nettle_3 # for libnettle and libhogweed
+       libnsl # for libnsl.so
+     ];
  
+@@ -142,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     gmp
+     pcre2
+-    nettle
++    nettle_3
+     libjpeg
+     libpng
+     libtiff
