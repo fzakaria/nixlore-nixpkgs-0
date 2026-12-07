@@ -1,30 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ripplerx: 1.5.19 -> 1.5.20
-Date: Mon, 07 Dec 2026 17:52:51 +0000
-Message-ID: <598826.c7491058948@nixpkgs.nixlore.dev>
-In-Reply-To: <598826@nixpkgs.nixlore.dev>
-References: <598826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl5Packages.PDFAPI2: 2.045 -> 2.049
+Date: Mon, 07 Dec 2026 17:53:13 +0000
+Message-ID: <598851.c7491068595@nixpkgs.nixlore.dev>
+In-Reply-To: <598851@nixpkgs.nixlore.dev>
+References: <598851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598826#issuecomment-7491058948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598851#issuecomment-7491068595
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: eljamm is a maintainer of all touched packages on the release-26.11 branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Command: `nixpkgs-review rev HEAD`
+Commit: `15de8a06514adf183a7be5ccaeab4b29e38b7f4c`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- perlPackages.PDFAPI2 (perl5Packages.PDFAPI2)
+- perlPackages.TextLayout (perl5Packages.TextLayout)
+- perlPackages.AppMusicChordPro (perl5Packages.AppMusicChordPro)
+
+---
+
+Assisted by Claude Code (Claude Opus 5.5).
