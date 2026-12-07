@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vsure: 2.10.1 -> 2.10.2
-Date: Mon, 07 Dec 2026 18:52:52 +0000
-Message-ID: <598808.merged.1796669572@nixpkgs.nixlore.dev>
-In-Reply-To: <598808@nixpkgs.nixlore.dev>
-References: <598808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.157.0 -> 1.158.0
+Date: Mon, 07 Dec 2026 19:03:15 +0000
+Message-ID: <598816.merged.1796670195@nixpkgs.nixlore.dev>
+In-Reply-To: <598816@nixpkgs.nixlore.dev>
+References: <598816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598808
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598816
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b837ecf6271023e257a4f9c9e8d29c2a77aeead.
+Merged into master as 0e94c543e2becb57c93e9ef3266dda45b0d56e69.
