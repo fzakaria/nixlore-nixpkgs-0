@@ -1,29 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wine64: build with LLVM from Nixpkgs instead of a binary distribution
-Date: Mon, 07 Dec 2026 14:30:38 +0000
-Message-ID: <598316.c7485212269@nixpkgs.nixlore.dev>
-In-Reply-To: <598316@nixpkgs.nixlore.dev>
-References: <598316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mistune: disable perf sensitive test
+Date: Mon, 07 Dec 2026 14:34:26 +0000
+Message-ID: <598306.r6223149790@nixpkgs.nixlore.dev>
+In-Reply-To: <598306@nixpkgs.nixlore.dev>
+References: <598306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#issuecomment-7485212269
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598306#pullrequestreview-6223149790
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am against unconditional switch to llvm-mingw for x86_64-linux. Better put that change behind the flag, to allow install both builds side by side, and test well.
+Approved.
 
-Just to confirm how this could work:
-- Keep `mingwSupport` as-is; but
-- Add `llvmSupport`, which will cause Wine’s PE DLLs to be cross-compiled with LLVM instead of GCC when `mingwSupport` is enabled and do nothing otherwise; and
-- Make aarch64 (both -linux and -darwin) require `mingwSupport` and `llvmSupport` be enabled.
+Change looks good, and built successfully for me on an aarch64-linux system that was previously hitting this failure.
 
-Breaking it down in a table:
-|Platform|`mingwSupport`|`llvmSupport`|
-|--------|--------------|-------------|
-|aarch64-darwin|Required|Required|
-|aarch64-linux|Required|Required|
-|x86_64-linux|Optional (Default enabled)|Optional (Default disabled)|
-
-This would maintain the current defaults, but x86_64-linux users and maintainers could opt to use LLVM in place of GCC for testing or general usage.
+Reviewed-by: me-and <me-and@users.noreply.github.com>
