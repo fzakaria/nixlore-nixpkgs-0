@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.warp-lang: 1.19.0 -> 1.20.0
-Date: Mon, 07 Dec 2026 10:40:32 +0000
-Message-ID: <598703.patch.db30c1a4b1b9@nixpkgs.nixlore.dev>
-In-Reply-To: <598703@nixpkgs.nixlore.dev>
-References: <598703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] expr: 1.17.8 -> 1.18.1
+Date: Mon, 07 Dec 2026 10:40:38 +0000
+Message-ID: <598680.c7479422640@nixpkgs.nixlore.dev>
+In-Reply-To: <598680@nixpkgs.nixlore.dev>
+References: <598680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598703/commits/db30c1a4b1b970be75e8b1668b37454b1a942791
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598680#issuecomment-7479422640
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/warp-lang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
-index 034ffcd1e811..fac3e81ed75e 100644
---- a/pkgs/development/python-modules/warp-lang/default.nix
-+++ b/pkgs/development/python-modules/warp-lang/default.nix
-@@ -45,14 +45,14 @@ let
- in
- buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-   pname = "warp-lang";
--  version = "1.19.0";
-+  version = "1.20.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "warp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-I5x5dx5N1QdRVHHJ18lYC+FObpT/oTzAWuHhA3FE+Sw=";
-+    hash = "sha256-5oN4jW+F10ZjN5/z2px1/cWbRHqStGn9h8jOLXiXYnY=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
