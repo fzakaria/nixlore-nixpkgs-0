@@ -1,17 +1,25 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable V8 Maglev on riscv64
-Date: Mon, 07 Dec 2026 18:55:04 +0000
-Message-ID: <598695.c7492802563@nixpkgs.nixlore.dev>
-In-Reply-To: <598695@nixpkgs.nixlore.dev>
-References: <598695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_7/10.aotriton: add filtered log build log output
+Date: Mon, 07 Dec 2026 19:19:51 +0000
+Message-ID: <598716.rc4830764590@nixpkgs.nixlore.dev>
+In-Reply-To: <598716.rc4827815458@nixpkgs.nixlore.dev>
+References: <598716@nixpkgs.nixlore.dev> <598716.rc4827815458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598695#issuecomment-7492802563
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598716#discussion_r4830764590
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you try with `nodejs_27`?
+> diff --git a/pkgs/development/rocm-modules/10/aotriton/default.nix b/pkgs/development/rocm-modules/10/aotriton/default.nix
+> @@ -139,7 +139,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    # This builds+installs
+>    installPhase = ''
+>      runHook preInstall
+> -    ninja install -j$NIX_BUILD_CORES
+> +    # hydra's 64 MiB log limit workaround
+> +    ninja -j$NIX_BUILD_CORES install
+> +      | awk '/^\[[0-9]+\/[0-9]+\] / && ++n % 1000 { next } { print; fflush() }'
 
-not yet since it is still alpha
+there is a typo: you missed the trailing backslash **\\** at the end of `ninja -j$NIX_BUILD_CORES install \`, so awk part is a separate command right now
