@@ -1,40 +1,40 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_yaziPlugins.mount:_0-unstable-2026-11-09_=E2=86=92_?= =?utf-8?q?0-unstable-2026-12-02?=
-Date: Mon, 07 Dec 2026 17:56:50 +0000
-Message-ID: <598852.patch.6bd8240bf484@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_yaziPlugins.projects:_0-unstable-2026-11-02_?= =?utf-8?q?=E2=86=92_0-unstable-2026-11-30?=
+Date: Mon, 07 Dec 2026 17:56:51 +0000
+Message-ID: <598852.patch.8cf4cb3e537e@nixpkgs.nixlore.dev>
 In-Reply-To: <598852@nixpkgs.nixlore.dev>
 References: <598852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598852/commits/6bd8240bf484ce4d52cb821d005dab1fa89bb76c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598852/commits/8cf4cb3e537eb2966298a23668ca295cbd7b836e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/yazi-rs/plugins/compare/70e03737ef91546e33114f94eabaad90d3b75c5f...97fc4fe162280bbb9bc0d9d77c3c46a1f2518036
+Compare: https://github.com/MasouShizuka/projects.yazi/compare/991501f5a5d5fc037a7143c65ec6efdbeee46426...65357d3e76a33c4d1320133323da93b14bd7edcc
 ---
- pkgs/by-name/ya/yazi/plugins/mount/default.nix | 6 +++---
+ pkgs/by-name/ya/yazi/plugins/projects/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/mount/default.nix b/pkgs/by-name/ya/yazi/plugins/mount/default.nix
-index 3f6415343681..00cdc00164bf 100644
---- a/pkgs/by-name/ya/yazi/plugins/mount/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/mount/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/projects/default.nix b/pkgs/by-name/ya/yazi/plugins/projects/default.nix
+index 923930b9d996..898ae33f51c1 100644
+--- a/pkgs/by-name/ya/yazi/plugins/projects/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/projects/default.nix
 @@ -5,13 +5,13 @@
  }:
  mkYaziPlugin {
-   pname = "mount.yazi";
--  version = "0-unstable-2026-11-09";
-+  version = "0-unstable-2026-12-02";
+   pname = "projects.yazi";
+-  version = "0-unstable-2026-11-02";
++  version = "0-unstable-2026-11-30";
  
    src = fetchFromGitHub {
-     owner = "yazi-rs";
-     repo = "plugins";
--    rev = "70e03737ef91546e33114f94eabaad90d3b75c5f";
--    hash = "sha256-a4oddfENYnRD1AhDSBPBRMHgl+MPFnWELuO5uepOsqA=";
-+    rev = "97fc4fe162280bbb9bc0d9d77c3c46a1f2518036";
-+    hash = "sha256-yOdK1DM7SQEhtF4sjVZUxrsftvcNS5dD23dC90zb5y4=";
+     owner = "MasouShizuka";
+     repo = "projects.yazi";
+-    rev = "991501f5a5d5fc037a7143c65ec6efdbeee46426";
+-    hash = "sha256-N8pb/hdWU5XSChadBbZGkcKkUq/9iY+FfrBZ7ffn+E4=";
++    rev = "65357d3e76a33c4d1320133323da93b14bd7edcc";
++    hash = "sha256-1BwcuHxkq6rSSxTGHhIIF+R+6H0AVd0gomp04GsRhVA=";
    };
  
    meta = {
