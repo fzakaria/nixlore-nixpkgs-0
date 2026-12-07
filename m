@@ -1,62 +1,66 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "Merrkry" <merrkry@tsubasa.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbittorrent: drop GUI and build-only runtime dependencies from -nox
-Date: Mon, 07 Dec 2026 09:21:36 +0000
-Message-ID: <598671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbittorrent: drop GUI and build-only runtime dependencies from -nox
+Date: Mon, 07 Dec 2026 09:21:37 +0000
+Message-ID: <598671.patch.f64db332f62f@nixpkgs.nixlore.dev>
+In-Reply-To: <598671@nixpkgs.nixlore.dev>
+References: <598671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598671/commits/f64db332f62fae83b4a7c308a879ccbbed5aa06e
 X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qbittorrent-nox currently bundles desktop dependencies in the closure. This PR puts these dependencies after `guiSupport` guards.
-
-I have been using this for a few days with my `qbittorrent-nox` deployment.
-
-Some comparison on `x86_64-linux`:
-
-| Attribute | Before | After | Delta | Removed direct references |
-| --- | ---: | ---: | ---: | --- |
-| `qbittorrent-nox` | 835.9 MiB | 602.4 MiB | -233.5 MiB | `gtk+3`, `librsvg`, `gsettings-desktop-schemas`, `dconf`, `qtsvg`, `qttools`, `qtdeclarative` |
-| `qbittorrent` | 847.3 MiB | 818.0 MiB | -29.3 MiB | `qttools` |
-| `qbittorrent-enhanced` | 846.1 MiB | 816.8 MiB | -29.3 MiB | `qttools` |
-| `qbittorrent-enhanced-nox` | 834.9 MiB | 601.4 MiB | -233.5 MiB | `gtk+3`, `librsvg`, `gsettings-desktop-schemas`, `dconf`, `qtsvg`, `qttools`, `qtdeclarative` |
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Assisted-by: Antigravity (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598671
-base-commit: 4fd56b20bc3bdcfd0a14163ee48e71644e63c0b4
+ pkgs/by-name/qb/qbittorrent/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
+index a34478e25eb2..1b965c19946c 100644
+--- a/pkgs/by-name/qb/qbittorrent/package.nix
++++ b/pkgs/by-name/qb/qbittorrent/package.nix
+@@ -30,23 +30,27 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-43NoIGRffMymytIKMy1xnd4KY7vPf0BjmnTSXwBPtuY=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    wrapGAppsHook3
++    qt6.qttools
+     qt6.wrapQtAppsHook
+-  ];
++  ]
++  ++ lib.optionals guiSupport [ wrapGAppsHook3 ];
+ 
+   buildInputs = [
+     boost
+     libtorrent-rasterbar
+     openssl
+     qt6.qtbase
+-    qt6.qtsvg
+-    qt6.qttools
+     zlib
+   ]
+-  ++ lib.optionals guiSupport [ dbus ]
++  ++ lib.optionals guiSupport [
++    dbus
++    qt6.qtsvg
++  ]
+   ++ lib.optionals (guiSupport && stdenv.hostPlatform.isLinux) [ qt6.qtwayland ]
+   ++ lib.optionals trackerSearch [ python3 ];
+ 
+@@ -76,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper $out/{Applications/$APP_NAME.app/Contents/MacOS,bin}/$APP_NAME
+   '';
+ 
+-  preFixup = ''
++  preFixup = lib.optionalString guiSupport ''
+     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+ 
