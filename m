@@ -1,28 +1,17 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.risc-v: unbreak
-Date: Mon, 07 Dec 2026 15:33:13 +0000
-Message-ID: <598804.c7487088408@nixpkgs.nixlore.dev>
-In-Reply-To: <598804@nixpkgs.nixlore.dev>
-References: <598804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] pelican-panel: 1.0.0-rc.4 -> 1.0.0-rc.5 + fix update script
+Date: Mon, 07 Dec 2026 15:33:29 +0000
+Message-ID: <598794.r6224231044@nixpkgs.nixlore.dev>
+In-Reply-To: <598794@nixpkgs.nixlore.dev>
+References: <598794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598804#issuecomment-7487088408
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598794#pullrequestreview-6224231044
+X-GitHub-Login: oskardotglobal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598804`
-Commit: `efdf4eff913a8ca7f4e3f93797842f3fa5fe4e09`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- haskell.package-list
-- haskellPackages.risc-v
+Reviewed-by: oskardotglobal <oskardotglobal@users.noreply.github.com>
