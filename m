@@ -1,29 +1,27 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] justbuild: 1.6.6 -> 1.6.7, fix cross-compilation
-Date: Mon, 07 Dec 2026 14:11:11 +0000
-Message-ID: <598771.c7484661425@nixpkgs.nixlore.dev>
-In-Reply-To: <598771@nixpkgs.nixlore.dev>
-References: <598771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 8.1.3 -> 8.1.4
+Date: Mon, 07 Dec 2026 14:13:52 +0000
+Message-ID: <598767.rc4826562787@nixpkgs.nixlore.dev>
+In-Reply-To: <598767.patch.781d5a4ef980@nixpkgs.nixlore.dev>
+References: <598767@nixpkgs.nixlore.dev> <598767.patch.781d5a4ef980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598771#issuecomment-7484661425
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598767#discussion_r4826562787
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -525,8 +525,12 @@ stdenv.mkDerivation (
+> [...]
+>          })
+>        ]
+> -      ++ optionals (lib.versionAtLeast version "8") [
+> -        # compatibility with openapv 1.1. remove when >8.1.3 and >9.0.2
+> +      ++ optionals (
+> +        (lib.versionAtLeast version "8" && lib.versionOlder version "8.1.4")
+> +        || (lib.versionAtLeast version "9" && lib.versionOlder version "9.0.3")
+> +      ) [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598771 --package justbuild.tests.version --package justbuild --package justbuild.tests.cross`
-Commit: `6af41189854c49940097c87525a2a5e7ab7ecf16`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- justbuild
-- justbuild.tests.cross
-- justbuild.tests.version
+Note: This is conflicting with changes already in staging and would require a manual staging merge
