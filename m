@@ -1,27 +1,34 @@
-From: "grishy" <grishy@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-avahi-cname: 2.7.0 -> 3.0.0
-Date: Mon, 07 Dec 2026 17:50:38 +0000
-Message-ID: <598264.rc4829613337@nixpkgs.nixlore.dev>
-In-Reply-To: <598264.rc4829337671@nixpkgs.nixlore.dev>
-References: <598264@nixpkgs.nixlore.dev> <598264.rc4829337671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] openvr: 2.15.6 -> 2.18.4
+Date: Mon, 07 Dec 2026 18:27:20 +0000
+Message-ID: <598308.c7491984632@nixpkgs.nixlore.dev>
+In-Reply-To: <598308@nixpkgs.nixlore.dev>
+References: <598308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598264#discussion_r4829613337
-X-GitHub-Login: grishy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598308#issuecomment-7491984632
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-avahi-cname/package.nix b/pkgs/by-name/go/go-avahi-cname/package.nix
-> @@ -7,37 +7,35 @@
-> [...]
->      description = "Lightweight mDNS publisher of subdomains for your machine";
->      homepage = "https://github.com/grishy/go-avahi-cname";
->      changelog = "https://github.com/grishy/go-avahi-cname/releases/tag/${finalAttrs.src.tag}";
->      license = lib.licenses.mit;
-> -    maintainers = with lib.maintainers; [ sarahec ];
-> +    maintainers = with lib.maintainers; [
-> +      sarahec
-> +      grishy
+## `nixpkgs-review` result
 
-thx, corrected
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598308`
+Commit: `23f8b14d6be890041b6e12bf10904db751776cd6`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- openvr
+- oscavmgr
+- ogre-next
+- alvr
+- sview
+- wayvr
+- stuntrally
+- monado
