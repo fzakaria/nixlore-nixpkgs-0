@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jags: 4.3.2 -> 5.0.2
-Date: Mon, 07 Dec 2026 20:12:44 +0000
-Message-ID: <598613.closed.1796674364@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 20:12:46 +0000
+Message-ID: <598613.reopened.1796674366@nixpkgs.nixlore.dev>
 In-Reply-To: <598613@nixpkgs.nixlore.dev>
 References: <598613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
