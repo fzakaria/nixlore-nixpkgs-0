@@ -1,55 +1,30 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.memprof-limits:_0.2.1_=E2=86=92_0.3.0?=
-Date: Mon, 07 Dec 2026 10:23:15 +0000
-Message-ID: <598694.patch.1d61070adc20@nixpkgs.nixlore.dev>
-In-Reply-To: <598694@nixpkgs.nixlore.dev>
-References: <598694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: pin Electron 43
+Date: Mon, 07 Dec 2026 10:26:31 +0000
+Message-ID: <598659.c7479077769@nixpkgs.nixlore.dev>
+In-Reply-To: <598659@nixpkgs.nixlore.dev>
+References: <598659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598694/commits/1d61070adc2003b637c533d50e7879925da1df89
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598659#issuecomment-7479077769
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/memprof-limits/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+@fugidev wants to merge this PR.
 
-diff --git a/pkgs/development/ocaml-modules/memprof-limits/default.nix b/pkgs/development/ocaml-modules/memprof-limits/default.nix
-index 2ced27cce3d3..1919e0ed4623 100644
---- a/pkgs/development/ocaml-modules/memprof-limits/default.nix
-+++ b/pkgs/development/ocaml-modules/memprof-limits/default.nix
-@@ -3,26 +3,29 @@
-   buildDunePackage,
-   fetchFromGitLab,
-   ocaml,
-+  cppo,
- }:
- 
- buildDunePackage (finalAttrs: {
-   pname = "memprof-limits";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
-   src = fetchFromGitLab {
-     owner = "gadmm";
-     repo = "memprof-limits";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Pmuln5TihPoPZuehZlqPfERif6lf7O+0454kW9y3aKc=";
-+    hash = "sha256-k/uB1jDQtE/PkVPU8zg8cpOmlPttTWVpKerQ0HuWfuI=";
-   };
- 
-   minimalOCamlVersion = "4.12";
- 
-+  nativeBuildInputs = [ cppo ];
-+
-   meta = {
-     homepage = "https://ocaml.org/p/memprof-limits/latest";
-     description = "Memory limits, allocation limits, and thread cancellation for OCaml";
-     license = lib.licenses.lgpl3;
-     maintainers = with lib.maintainers; [ alizter ];
--    broken = !(lib.versionOlder ocaml.version "5.0.0");
-+    broken = lib.versionAtLeast ocaml.version "5.0" && lib.versionOlder ocaml.version "5.3";
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: fugidev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: fugidev is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
