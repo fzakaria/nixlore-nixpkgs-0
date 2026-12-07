@@ -1,12 +1,12 @@
 From: "Ricardson" <ricardsonwilliams@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] hyprtoolkit: 0.7.0 -> 0.8.0
-Date: Mon, 07 Dec 2026 23:41:45 +0000
-Message-ID: <599005.patch.0aae8aa78a6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] hyprscreenshot: init at 0.1.0
+Date: Mon, 07 Dec 2026 23:41:46 +0000
+Message-ID: <599005.patch.b924980dc862@nixpkgs.nixlore.dev>
 In-Reply-To: <599005@nixpkgs.nixlore.dev>
 References: <599005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005/commits/0aae8aa78a6f6a5870ec91ee7d16534f4c4e11df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005/commits/b924980dc862f7491a83aaa3c31ef07d571be597
 X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,115 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: ChatGPT (GPT-6.2)
 ---
- pkgs/by-name/hy/hyprtoolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hyprscreenshot/package.nix | 102 +++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyprscreenshot/package.nix
 
-diff --git a/pkgs/by-name/hy/hyprtoolkit/package.nix b/pkgs/by-name/hy/hyprtoolkit/package.nix
-index 618e3f53adde..5564e51e88a2 100644
---- a/pkgs/by-name/hy/hyprtoolkit/package.nix
-+++ b/pkgs/by-name/hy/hyprtoolkit/package.nix
-@@ -20,13 +20,13 @@
- 
- gcc16Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprtoolkit";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprtoolkit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8gcXtO1YwjFBT0c0dBPlcd5+JugonvKPruKnUzP4zHQ=";
-+    hash = "sha256-lz0FiUWYaguQrIT2R3MKNiT5uQ+l8eclz9SRDWFMp9k=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/by-name/hy/hyprscreenshot/package.nix b/pkgs/by-name/hy/hyprscreenshot/package.nix
+new file mode 100644
+index 000000000000..5f32e9e76166
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprscreenshot/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  gcc16Stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  cairo,
++  hyprtoolkit,
++  hyprutils,
++  libdrm,
++  libpng,
++  libxkbcommon,
++  pixman,
++  makeBinaryWrapper,
++  wl-clipboard,
++  libnotify,
++  tesseract5,
++  gtest,
++  ocrLanguages ? [ ],
++}:
++
++let
++  tesseract = tesseract5.override {
++    enableLanguages = lib.unique ([ "eng" ] ++ ocrLanguages);
++  };
++in
++
++gcc16Stdenv.mkDerivation (finalAttrs: {
++  pname = "hyprscreenshot";
++  version = "0.1.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "hyprwm";
++    repo = "hyprscreenshot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EuAXaDaZKIhgbDkSTRe5HjBANTQlgZPzIkAJ7zqvdDE=";
++  };
++
++  # Allow running tests in Release builds.
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "set(BUILD_TESTING OFF)" ""
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [
++    cairo
++    hyprtoolkit
++    hyprutils
++    libdrm
++    libpng
++    libxkbcommon
++    pixman
++  ];
++
++  checkInputs = [
++    gtest
++    tesseract
++  ];
++
++  doCheck = true;
++
++  preCheck = ''
++    export PATH="${lib.makeBinPath [ tesseract ]}:$PATH"
++    export LD_LIBRARY_PATH="${lib.makeLibraryPath [ tesseract ]}:$LD_LIBRARY_PATH"
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
++  ];
++
++  strictDeps = true;
++
++  postFixup = ''
++    wrapProgram $out/bin/hyprscreenshot \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          wl-clipboard
++          libnotify
++          tesseract
++        ]
++      }
++    # Tesseract is loaded dynamically at runtime.
++    patchelf --add-rpath ${lib.makeLibraryPath [ tesseract ]} $out/bin/.hyprscreenshot-wrapped
++  '';
++
++  meta = {
++    description = "Screenshot utility for Wayland";
++    homepage = "https://github.com/hyprwm/hyprscreenshot";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ r1w1s1 ];
++    teams = [ lib.teams.hyprland ];
++    mainProgram = "hyprscreenshot";
++    platforms = lib.platforms.linux;
++  };
++})
