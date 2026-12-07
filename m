@@ -1,15 +1,19 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] trzsz-ssh: 0.1.24 -> 0.1.29
-Date: Mon, 07 Dec 2026 02:10:13 +0000
-Message-ID: <598364.merged.1796609413@nixpkgs.nixlore.dev>
-In-Reply-To: <598364@nixpkgs.nixlore.dev>
-References: <598364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 26.1123.101703 -> 26.1201.41126
+Date: Mon, 07 Dec 2026 02:30:53 +0000
+Message-ID: <598436.r6214885899@nixpkgs.nixlore.dev>
+In-Reply-To: <598436@nixpkgs.nixlore.dev>
+References: <598436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598364
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598436#pullrequestreview-6214885899
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f0747f047aa783fe35ee778dc3d9c566fc0c0711.
+Approved.
+
+LGTM, thank you!
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
