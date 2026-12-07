@@ -1,54 +1,51 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.clash-prelude: enable tests
-Date: Mon, 07 Dec 2026 01:39:50 +0000
-Message-ID: <598541.c7469083417@nixpkgs.nixlore.dev>
-In-Reply-To: <598541@nixpkgs.nixlore.dev>
-References: <598541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isabelle.cvc5: fix build with cmake 4.5
+Date: Mon, 07 Dec 2026 01:42:29 +0000
+Message-ID: <598546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598541#issuecomment-7469083417
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598546
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pulls out the cvc5 fix that is in #596822 (thanks @ETCaton ) so that it can be merged quickly, and easily backported. The patch applies cleanly to the older version, and I've verified that it builds isabelle on aarch64-linux.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 598541`
-Commit: `3a0dcab91248a2a3daba4fbf21a0660b64c38781`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  ⏩ 19 packages marked as broken and skipped:
-
-- haskellPackages.circuit-notation
-- haskellPackages.clash-finite
-- haskellPackages.clash-multisignal
-- haskellPackages.clash-vhdl
-- haskellPackages.clashilator
-- haskellPackages.ice40-prim
-- haskellPackages.clash-systemverilog
-- haskellPackages.clash-verilog
-- haskellPackages.retroclash-lib
-- haskellPackages.clash-prelude-quickcheck
-- haskellPackages.risc-v
-- haskellPackages.clash-protocols-base
-- haskellPackages.lambdaya-bus
-- haskellPackages.lion
-- haskellPackages.clash-protocols
-- haskellPackages.clash-vexriscv
-- haskellPackages.clash-lib-hedgehog_1_10_4
-- haskellPackages.retroclash-sim
-- haskellPackages.clash-lib-hedgehog
-
-  ✅ 6 packages built:
-
-- haskellPackages.clash-prelude
-- haskellPackages.clash-prelude-hedgehog
-- haskellPackages.clash-shockwaves
-- haskellPackages.clash-lib
-- haskellPackages.clash-ghc
-- haskellPackages.clash-shake
+GitHub: https://github.com/NixOS/nixpkgs/pull/598546
+base-commit: cb0825c061d17a0112b0dadcf49b680a896fefc4
