@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo-rs: 0.2.15 -> 0.2.16
-Date: Mon, 07 Dec 2026 20:25:57 +0000
-Message-ID: <598911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo-rs: 0.2.15 -> 0.2.16
+Date: Mon, 07 Dec 2026 20:25:58 +0000
+Message-ID: <598911.patch.723881e4b4fb@nixpkgs.nixlore.dev>
+In-Reply-To: <598911@nixpkgs.nixlore.dev>
+References: <598911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598911/commits/723881e4b4fbde4970e420343a0c24f54ec08278
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/trifectatechfoundation/sudo-rs/releases/tag/v0.2.16
 Diff: https://github.com/trifectatechfoundation/sudo-rs/compare/v0.2.15...v0.2.16
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598911
-base-commit: a8a50e4d55a859f331647d7249e68f318971f496
+ pkgs/by-name/su/sudo-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
+index cb2df6acdda6..3ac55f527407 100644
+--- a/pkgs/by-name/su/sudo-rs/package.nix
++++ b/pkgs/by-name/su/sudo-rs/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sudo-rs";
+-  version = "0.2.15";
++  version = "0.2.16";
+ 
+   src = fetchFromGitHub {
+     owner = "trifectatechfoundation";
+     repo = "sudo-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3uuBoFfhnwUCpoxkvv4chd4+i7bD81QSbAQE7iqgucE=";
++    hash = "sha256-Cw58mZPZoXv3kwT/f/dYjgPFm+ja0vqdljzhszXaSJg=";
+   };
+ 
+-  cargoHash = "sha256-9dnMiCrMkV+5oy6MdLjuR26dp1vPj8aSETWJk9+b5sk=";
++  cargoHash = "sha256-W/NifbnBqArhyNTX79aRPr0xhy1GstU/Y9Ca528cJE4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
