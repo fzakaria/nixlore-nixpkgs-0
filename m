@@ -1,19 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] security-wrappers: build with -static-pie
-Date: Mon, 07 Dec 2026 01:21:50 +0000
-Message-ID: <597236.r6214475793@nixpkgs.nixlore.dev>
-In-Reply-To: <597236@nixpkgs.nixlore.dev>
-References: <597236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plugdata: 0.9.3-2 -> 0.9.4-test1
+Date: Mon, 07 Dec 2026 08:04:06 +0000
+Message-ID: <597196.c7475734622@nixpkgs.nixlore.dev>
+In-Reply-To: <597196@nixpkgs.nixlore.dev>
+References: <597196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597236#pullrequestreview-6214475793
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597196#issuecomment-7475734622
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixosTests.wrappers` built fine on aarch64-linux for me, at least after rebasing on current nixos-unstable (c5553051)
-
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+would fix the compile issue but it's a testing release, so closing for now
