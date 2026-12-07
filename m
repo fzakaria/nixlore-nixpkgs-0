@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpiboot: 20261103-150646 -> 20261202-080006
-Date: Mon, 07 Dec 2026 09:32:35 +0000
-Message-ID: <598675.patch.f7e84e8ed5cc@nixpkgs.nixlore.dev>
-In-Reply-To: <598675@nixpkgs.nixlore.dev>
-References: <598675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] throne: 1.4.5 -> 1.4.6
+Date: Mon, 07 Dec 2026 09:33:01 +0000
+Message-ID: <598568.c7477771436@nixpkgs.nixlore.dev>
+In-Reply-To: <598568@nixpkgs.nixlore.dev>
+References: <598568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598675/commits/f7e84e8ed5cc507027c3c9ebc4dedd162a9cd199
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598568#issuecomment-7477771436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpiboot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Mahdi-zarei wants to merge this PR.
 
-diff --git a/pkgs/by-name/rp/rpiboot/package.nix b/pkgs/by-name/rp/rpiboot/package.nix
-index 6d8a7e5055a8..0af7095e7e53 100644
---- a/pkgs/by-name/rp/rpiboot/package.nix
-+++ b/pkgs/by-name/rp/rpiboot/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rpiboot";
--  version = "20261103-150646";
-+  version = "20261202-080006";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "usbboot";
-     tag = finalAttrs.version;
--    hash = "sha256-9h7oqg5QHIWJfp6oUYvJ+y6yzJp+Hd7WVFGerr2a7TM=";
-+    hash = "sha256-oEgXxxHpa7ujLsQH3Q3dGuEMh2V6ShLo30ltI3wBx1M=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Mahdi-zarei is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Mahdi-zarei is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
