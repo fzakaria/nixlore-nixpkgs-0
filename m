@@ -1,45 +1,31 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] uradvd: extract version with fetchgit's postCheckout
-Date: Mon, 07 Dec 2026 02:03:23 +0000
-Message-ID: <598553.patch.86be5bb39367@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] uradvd: clear unused dependencies from its <pkg>.override interface
+Date: Mon, 07 Dec 2026 02:03:24 +0000
+Message-ID: <598553.patch.510f727e939d@nixpkgs.nixlore.dev>
 In-Reply-To: <598553@nixpkgs.nixlore.dev>
 References: <598553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598553/commits/86be5bb393676d6bca005fbaa43b0ace80e0fdc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598553/commits/510f727e939da5d9b810ef0741bfaca8d8db84a6
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ur/uradvd/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/by-name/ur/uradvd/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
-index 580099af782c..36a83e7aa4d3 100644
+index 36a83e7aa4d3..705567298d1a 100644
 --- a/pkgs/by-name/ur/uradvd/package.nix
 +++ b/pkgs/by-name/ur/uradvd/package.nix
-@@ -17,14 +17,18 @@ stdenv.mkDerivation {
-     repo = "uradvd";
-     rev = "1e64364d323acb8c71285a6fb85d384334e7007d";
-     deepClone = true;
--    hash = "sha256-+MDhBuCPJ/dcKw4/z4PnXXGoNomIz/0QI32XfLR6fK0=";
-+    leaveDotGit = false;
-+    hash = "sha256-/FgXd6CxOa/YAvRmGq/hVrTwYl6CSUAUmS1olaFgYn0=";
-+    postCheckout = ''
-+      make -C"$out" version | grep "Version: " | sed 's/Version: //p' | tee "$out"/VERSION
-+    '';
-   };
+@@ -2,8 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  gitMinimal,
+-  uradvd,
+   versionCheckHook,
+ }:
  
-   strictDeps = true;
- 
--  nativeBuildInputs = [
--    gitMinimal
--  ];
-+  preConfigure = ''
-+    appendToVar makeFlags "VERSION=$(<VERSION)"
-+  '';
- 
-   installPhase = ''
-     runHook preInstall
