@@ -1,12 +1,12 @@
 From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.{ice40-prim,lion}: unbreak
-Date: Mon, 07 Dec 2026 14:37:43 +0000
-Message-ID: <598783.c7485418537@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 14:37:54 +0000
+Message-ID: <598783.c7485423893@nixpkgs.nixlore.dev>
 In-Reply-To: <598783@nixpkgs.nixlore.dev>
 References: <598783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598783#issuecomment-7485418537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598783#issuecomment-7485423893
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,10 +20,10 @@ Command: `nixpkgs-review pr 598783`
 Commit: `560bfd3821f1cb2d887c933b9b6df49ab3938b65`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   ✅ 3 packages built:
 
+- haskell.package-list
 - haskellPackages.ice40-prim
 - haskellPackages.lion
-- haskell.package-list
