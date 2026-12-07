@@ -1,10 +1,12 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefoxpwa-unwrapped: 2.20.1 -> 2.21.0
-Date: Mon, 07 Dec 2026 10:47:23 +0000
-Message-ID: <598708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxpwa-unwrapped: 2.20.1 -> 2.21.0
+Date: Mon, 07 Dec 2026 10:47:24 +0000
+Message-ID: <598708.patch.82940369531b@nixpkgs.nixlore.dev>
+In-Reply-To: <598708@nixpkgs.nixlore.dev>
+References: <598708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598708/commits/82940369531bc460c0b1ee9e54a98b52c4c70592
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,34 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/filips123/PWAsForFirefox/compare/v2.20.1...v2.21.0
 
 Changelog: https://github.com/filips123/PWAsForFirefox/releases/tag/v2.21.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/firefoxpwa --version`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598708
-base-commit: e21e0f41ecda29d23e30ef53e4f39d3c609a8f60
+ pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+index 803736aab366..0a3f70ac11fb 100644
+--- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+@@ -18,19 +18,19 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "firefoxpwa-unwrapped";
+-  version = "2.20.1";
++  version = "2.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "filips123";
+     repo = "PWAsForFirefox";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kOtdGRW2DN0qQLrtvbsywBdGlM/1cboQGu2NM7cO8E8=";
++    hash = "sha256-y8nmriRWd2flopxuuq87Zr+mpBR/ZfIONuVayuQ2gE8=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/native";
+   buildFeatures = [ "immutable-runtime" ];
+ 
+-  cargoHash = "sha256-Uxi/ujhtRK8TbRZTj7cQB9P7hD5Qao7K2rqeNXWLhXQ=";
++  cargoHash = "sha256-WxkFYKB/uPIhUOobKHr7mO3dydEUjEYAETgtcBn9jJs=";
+ 
+   preConfigure = ''
+     sed -i 's;version = "0.0.0";version = "${finalAttrs.version}";' Cargo.toml
