@@ -1,29 +1,27 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
-Date: Mon, 07 Dec 2026 10:04:50 +0000
-Message-ID: <564975.rc4823658791@nixpkgs.nixlore.dev>
-In-Reply-To: <564975.patch.973cb2edbfb6@nixpkgs.nixlore.dev>
-References: <564975@nixpkgs.nixlore.dev> <564975.patch.973cb2edbfb6@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 10:06:15 +0000
+Message-ID: <564975.rc4823674412@nixpkgs.nixlore.dev>
+In-Reply-To: <564975.patch.b3b616fcbf3f@nixpkgs.nixlore.dev>
+References: <564975@nixpkgs.nixlore.dev> <564975.patch.b3b616fcbf3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#discussion_r4823658791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#discussion_r4823674412
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/theme-forge-nebular-fusion/package.nix b/pkgs/by-name/th/theme-forge-nebular-fusion/package.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/pkgs/by-name/th/theme-forge-solar-sail/package.nix b/pkgs/by-name/th/theme-forge-solar-sail/package.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> +        __structuredAttrs = true;
-> +        strictDeps = true;
-> +        nativeBuildInputs = [ python3 ];
-> +      }
-> +      ''
-> +        export HOME="$TMPDIR/home"
-> +        mkdir -p "$HOME"
-> +        python ${./smoke-test.py} ${finalAttrs.finalPackage} ${finalAttrs.src}
+> +
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/Knowledge-Forge-AI/theme-forge-solar-sail/releases/download/v0.1.0/knowledge-forge-ai-theme-forge-solar-sail-0.1.0.tgz";
+> +    hash = "sha256-E70mcQ877ZVVXgQKatLhPv2RQkQC7Ya+KTTIru0Y5oQ=";
+> +  };
 
-```suggestion
-        ${lib.getExe python} ${./smoke-test.py} ${finalAttrs.finalPackage} ${finalAttrs.src}
-```
+You'll have to use `fetchFromGithub`
