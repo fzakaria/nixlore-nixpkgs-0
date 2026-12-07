@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] perl5Packages.PDFAPI2: 2.045 -> 2.049
-Date: Mon, 07 Dec 2026 18:40:21 +0000
-Message-ID: <598880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl5Packages.PDFAPI2: 2.045 -> 2.049
+Date: Mon, 07 Dec 2026 18:40:22 +0000
+Message-ID: <598880.patch.8572c935e4b9@nixpkgs.nixlore.dev>
+In-Reply-To: <598880@nixpkgs.nixlore.dev>
+References: <598880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598880/commits/8572c935e4b9f6321790c238c649a654cfde55ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598851.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 15de8a06514adf183a7be5ccaeab4b29e38b7f4c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598880
-base-commit: a0c2d817d3599def11145a45d5c191332ab49376
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index e94ade74b9da..d67df61852b6 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -28035,10 +28035,10 @@ with self;
+ 
+   PDFAPI2 = buildPerlPackage {
+     pname = "PDF-API2";
+-    version = "2.045";
++    version = "2.049";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SS/SSIMMS/PDF-API2-2.045.tar.gz";
+-      hash = "sha256-tr204NDNZSYQP91YwXHgVgw2uEO3/jyk3cm7HkyDJAY=";
++      url = "mirror://cpan/authors/id/S/SS/SSIMMS/PDF-API2-2.049.tar.gz";
++      hash = "sha256-aI8+fCSpfK1C651KfI8LWDAZHwKNLpTKLbxRYQcKHN8=";
+     };
+     buildInputs = [
+       TestException
