@@ -1,17 +1,17 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.canopen: disable flaky timing tests
-Date: Sun, 06 Dec 2026 13:46:30 +0000
-Message-ID: <592744.r6211020358@nixpkgs.nixlore.dev>
-In-Reply-To: <592744@nixpkgs.nixlore.dev>
-References: <592744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbedit: 16.1 -> 16.1.1
+Date: Mon, 07 Dec 2026 11:27:54 +0000
+Message-ID: <592814.c7480576742@nixpkgs.nixlore.dev>
+In-Reply-To: <592814@nixpkgs.nixlore.dev>
+References: <592814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592744#pullrequestreview-6211020358
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592814#issuecomment-7480576742
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: sorki <sorki@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3569
