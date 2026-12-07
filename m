@@ -1,53 +1,50 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.35.0
-Date: Mon, 07 Dec 2026 18:24:37 +0000
-Message-ID: <598869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snowflake-cli: 3.33.0 -> 3.35.0
+Date: Mon, 07 Dec 2026 18:24:38 +0000
+Message-ID: <598869.patch.7f66eca1cf4e@nixpkgs.nixlore.dev>
+In-Reply-To: <598869@nixpkgs.nixlore.dev>
+References: <598869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869/commits/7f66eca1cf4e0bfff53f32e535963f6559bf2c79
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump. Disables a broken test on Darwin (ironically, it tests git metadata handling on case-sensitive filesystems and fails on Darwin's case-insensitive filesystem).
-
-Supersedes #593471
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598869
-base-commit: e863ba139ad7b5957ba3b0cc4760a7419af87b0e
+ pkgs/by-name/sn/snowflake-cli/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+index e33dc1d844ed..d0a07142e12b 100644
+--- a/pkgs/by-name/sn/snowflake-cli/package.nix
++++ b/pkgs/by-name/sn/snowflake-cli/package.nix
+@@ -89,14 +89,14 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "snowflake-cli";
+-  version = "3.33.0";
++  version = "3.35.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "snowflakedb";
+     repo = "snowflake-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9E/TYnCC3+1hsZvkN4ceL+N/xmvJoWv3OJJc+G3tPPM=";
++    hash = "sha256-oY01bxaxT4WbZDl1PCHBPzdvKYVPUKK/TdsdJcm/eYg=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -210,6 +210,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     # Upstream release tooling
+     "tests/packaging"
+     "tests/test_assemble_channel.py"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Darwin's file system is case-sensitive which, ironically, breaks this test
++    "tests/dbt/test_exclusions.py::test_gitignore_matches_git[case-sensitive]"
+   ];
+ 
+   pythonRelaxDeps = true;
