@@ -1,17 +1,15 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Amend description to match PostgreSQL version in the configuration example
-Date: Mon, 07 Dec 2026 14:20:59 +0000
-Message-ID: <597648.r6222923547@nixpkgs.nixlore.dev>
-In-Reply-To: <597648@nixpkgs.nixlore.dev>
-References: <597648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.snuffleupagus: unbreak on PHP 8.6
+Date: Mon, 07 Dec 2026 15:05:19 +0000
+Message-ID: <597653.merged.1796655919@nixpkgs.nixlore.dev>
+In-Reply-To: <597653@nixpkgs.nixlore.dev>
+References: <597653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597648#pullrequestreview-6222923547
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597653
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
+Merged into master as ef540b3daf5e4a394b27548a4666cb20b9ee5469.
