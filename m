@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sourcemapper: 0-unstable-2024-03-22 -> 0-unstable-2026-07-24
-Date: Mon, 07 Dec 2026 01:13:44 +0000
-Message-ID: <557499.closed.1796606024@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 01:13:48 +0000
+Message-ID: <557499.reopened.1796606028@nixpkgs.nixlore.dev>
 In-Reply-To: <557499@nixpkgs.nixlore.dev>
 References: <557499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
