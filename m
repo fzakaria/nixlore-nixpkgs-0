@@ -1,30 +1,24 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.NetMQTTSimple: add myself as maintainer
-Date: Mon, 07 Dec 2026 18:15:52 +0000
-Message-ID: <598862.patch.3f0df28b1019@nixpkgs.nixlore.dev>
-In-Reply-To: <598862@nixpkgs.nixlore.dev>
-References: <598862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] radicle-artifact: 0.23.3 -> 0.24.0
+Date: Mon, 07 Dec 2026 18:16:02 +0000
+Message-ID: <598863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598862/commits/3f0df28b101915e30c71c486cc8d0c470c5d0c53
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #598837.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b83421e06cb9..5ef656538f66 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -26294,6 +26294,7 @@ with self;
-         artistic1
-         gpl1Plus
-       ];
-+      maintainers = with lib.maintainers; [ polyfloyd ];
-     };
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598863
+base-commit: 243ac0a8255ce887d7ab8b70d77d6f55670dabbb
