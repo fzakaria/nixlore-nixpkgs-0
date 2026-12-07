@@ -1,17 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "aashiks" <aashiks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiomelcloudhome: 0.3.2 -> 0.3.3
-Date: Mon, 07 Dec 2026 22:10:20 +0000
-Message-ID: <598970.r6230508552@nixpkgs.nixlore.dev>
-In-Reply-To: <598970@nixpkgs.nixlore.dev>
-References: <598970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-smc-malini: update hash
+Date: Mon, 07 Dec 2026 22:10:42 +0000
+Message-ID: <598972.c7497720718@nixpkgs.nixlore.dev>
+In-Reply-To: <598972@nixpkgs.nixlore.dev>
+References: <598972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598970#pullrequestreview-6230508552
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598972#issuecomment-7497720718
+X-GitHub-Login: aashiks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598972`
+Commit: `af9bfa411162e197ec50bfdbf8918888dfa569cb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- font-smc-malini
