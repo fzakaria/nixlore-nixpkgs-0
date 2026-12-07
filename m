@@ -1,15 +1,15 @@
-From: "aashiks" <aashiks@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-smc-malini: update hash
-Date: Mon, 07 Dec 2026 22:36:32 +0000
-Message-ID: <598972.c7498326900@nixpkgs.nixlore.dev>
-In-Reply-To: <598972@nixpkgs.nixlore.dev>
-References: <598972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomelcloudhome: 0.3.2 -> 0.3.3
+Date: Mon, 07 Dec 2026 22:37:54 +0000
+Message-ID: <598970.merged.1796683074@nixpkgs.nixlore.dev>
+In-Reply-To: <598970@nixpkgs.nixlore.dev>
+References: <598970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598972#issuecomment-7498326900
-X-GitHub-Login: aashiks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598970
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lassulus ping :sweat_smile:
+Merged into master as 1f83272496e7bac15c627c27a80bae27fd170125.
