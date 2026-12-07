@@ -1,37 +1,24 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl5Packages.JSONXS: 4.04 -> 4.06 (#588576)
-Date: Mon, 07 Dec 2026 16:56:03 +0000
-Message-ID: <598825.patch.253163fb93a4@nixpkgs.nixlore.dev>
-In-Reply-To: <598825@nixpkgs.nixlore.dev>
-References: <598825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ripplerx: 1.5.19 -> 1.5.20
+Date: Mon, 07 Dec 2026 17:00:28 +0000
+Message-ID: <598826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598825/commits/253163fb93a416e75bd996a77546b8e70c46f397
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598617.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 276f518ff2fc..53c7259edf6e 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -18831,10 +18831,10 @@ with self;
- 
-   JSONXS = buildPerlPackage {
-     pname = "JSON-XS";
--    version = "4.04";
-+    version = "4.06";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.04.tar.gz";
--      hash = "sha256-jv8enzBMViW1mre0IlhBX20+NoHB3atrclUYoBin9eA=";
-+      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.06.tar.gz";
-+      hash = "sha256-B/CbNp9kV1yyaafWVy+yU/50fej6sd2cG6RuWuGc0qA=";
-     };
-     propagatedBuildInputs = [ TypesSerialiser ];
-     buildInputs = [ CanaryStability ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598826
+base-commit: 494ca62cf72c3e1aa674fffe158c20c2efa624b8
