@@ -1,31 +1,22 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asn1scc: 4.9.170.0 -> 4.9.193.0
-Date: Mon, 07 Dec 2026 09:10:29 +0000
-Message-ID: <598479.r6218387326@nixpkgs.nixlore.dev>
-In-Reply-To: <598479@nixpkgs.nixlore.dev>
-References: <598479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-server: fix resets on unauthorized clients
+Date: Mon, 07 Dec 2026 09:27:44 +0000
+Message-ID: <598503.r6218618343@nixpkgs.nixlore.dev>
+In-Reply-To: <598503@nixpkgs.nixlore.dev>
+References: <598503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598479#pullrequestreview-6218387326
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598503#pullrequestreview-6218618343
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+Tested against chromium & nspawn-interactive.
+For the latter I did the old hyperfine dance I did last time.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+No issues surfaced, thanks a lot ❤️
 
-Command: `nixpkgs-review pr 598479`
-Commit: `95becba5906ead7da8dcc2c54bc4aab62239f24d`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- asn1scc
-
-Reviewed-by: cvengler <cvengler@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
