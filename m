@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswanNM: 6.1.0 -> 6.2.0
+Subject: [PATCH 1/3] strongswan: 6.1.0 -> 6.2.0
 Date: Mon, 07 Dec 2026 19:18:17 +0000
-Message-ID: <598894.patch.aab126d2aea2@nixpkgs.nixlore.dev>
-In-Reply-To: <598894@nixpkgs.nixlore.dev>
-References: <598894@nixpkgs.nixlore.dev>
+Message-ID: <598895.patch.34b287a06c05@nixpkgs.nixlore.dev>
+In-Reply-To: <598895@nixpkgs.nixlore.dev>
+References: <598895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598894/commits/aab126d2aea208e62d6bd14cf4235a5099851118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598895/commits/34b287a06c05194cbc8565b48c0ae92ca83fc5d2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
