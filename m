@@ -1,38 +1,27 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "robcohen" <robcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/h2o: use recommended key exchange when opted into
-Date: Mon, 07 Dec 2026 05:46:06 +0000
-Message-ID: <598618.patch.1d623b221c30@nixpkgs.nixlore.dev>
-In-Reply-To: <598618@nixpkgs.nixlore.dev>
-References: <598618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustledger: init at 0.25.0
+Date: Mon, 07 Dec 2026 05:52:27 +0000
+Message-ID: <598567.c7473194781@nixpkgs.nixlore.dev>
+In-Reply-To: <598567@nixpkgs.nixlore.dev>
+References: <598567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598618/commits/1d623b221c30b02ce33c06b99133a81576162a2a
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598567#issuecomment-7473194781
+X-GitHub-Login: robcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In wake of the post-quantum craze, I found that this key is provided but
-not used byt the TLS recommendations
----
- nixos/modules/services/web-servers/h2o/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
-index fc715832a3c7..66b8d952e05f 100644
---- a/nixos/modules/services/web-servers/h2o/default.nix
-+++ b/nixos/modules/services/web-servers/h2o/default.nix
-@@ -180,6 +180,13 @@ let
-                       min-version = builtins.head recs.tls_versions;
-                       cipher-preference = "server";
-                       "cipher-suite-tls1.3" = recs.ciphersuites;
-+                      "key-exchange-tls1.3" =
-+                        let
-+                          # some keys in the guidelines don’t match names used
-+                          # by the OpenSSL + H2O combo
-+                          rename = crv: if crv == "prime256v1" then "secp256r1" else crv;
-+                        in
-+                        map rename recs.tls_curves;
-                     }
-                     // lib.optionalAttrs (recs.ciphers.openssl != [ ]) {
-                       cipher-suite = lib.concatStringsSep ":" recs.ciphers.openssl;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598567`
+Commit: `0154a03e785c66937e0f9dba8bcd27a4ce2306e9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustledger
