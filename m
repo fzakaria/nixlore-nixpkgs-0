@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] databricks-cli: 1.28.0 -> 1.30.0
-Date: Mon, 07 Dec 2026 13:24:52 +0000
-Message-ID: <598766.patch.d578b90d6234@nixpkgs.nixlore.dev>
-In-Reply-To: <598766@nixpkgs.nixlore.dev>
-References: <598766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
+Date: Mon, 07 Dec 2026 13:28:40 +0000
+Message-ID: <598757.rc4826004953@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.patch.3ae6b4a55f48@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.patch.3ae6b4a55f48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598766/commits/d578b90d6234a18058798107c9ce025e8a8a6c3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4826004953
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/databricks-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/rocm-modules/10/hipblaslt/default.nix b/pkgs/development/rocm-modules/10/hipblaslt/default.nix
+> @@ -117,53 +138,88 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # memory foot print patches based on past work
+>      # https://github.com/ROCm/rocm-libraries/pull/2073
+> -    ./TensileCreateLibrary-refactor.patch
+> -    ./Tensile-interning.patch
+> +    ./0001-memory-usage-logging.patch
+> +    ./0002-skip-compression-on-assembled_kernels.patch
+> +    ./0003-intern-strings.patch
+> +    ./0004-cache-parse-results.patch
 
-diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
-index 0a2775c94739..be3a857111fb 100644
---- a/pkgs/by-name/da/databricks-cli/package.nix
-+++ b/pkgs/by-name/da/databricks-cli/package.nix
-@@ -9,7 +9,7 @@
- }:
- buildGoLatestModule (finalAttrs: {
-   pname = "databricks-cli";
--  version = "1.28.0";
-+  version = "1.30.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ buildGoLatestModule (finalAttrs: {
-     owner = "databricks";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RUSSl99qHtiUyOwHo3QjLz7O6cYvB0qv2PuhuJFycYQ=";
-+    hash = "sha256-RrAAaBkqj0eh6rqKl0ZpDtYzvKPDPrYllAF6DbGbAJg=";
-   };
- 
--  vendorHash = "sha256-LfBXpwXloyIYaWlw4J+ydlcSy5o584k8UZKVTBKbqrQ=";
-+  vendorHash = "sha256-lefjXwC63yKiVOkJ2vuIjo4s5694FRvKHZ6/NlT2Ics=";
- 
-   subPackages = [ "." ];
- 
+Patches keep memory down to ~45-55 GB under the 64GB bar that keeps this locally build-able in theory. Splitting the build would avoid holding the 40GB+ of yaml files in memory as part of a full build.
