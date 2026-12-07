@@ -1,47 +1,77 @@
-From: "airone01" <airone01@proton.me>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] docker-compose: 5.6.1 -> 5.7.0
-Date: Mon, 07 Dec 2026 13:05:48 +0000
-Message-ID: <598759.patch.2c5ff1325d04@nixpkgs.nixlore.dev>
-In-Reply-To: <598759@nixpkgs.nixlore.dev>
-References: <598759@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/66] rocmPackages_10: add back several architectures
+Date: Mon, 07 Dec 2026 13:05:49 +0000
+Message-ID: <598757.patch.4b6c3e5ae49f@nixpkgs.nixlore.dev>
+In-Reply-To: <598757@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/2c5ff1325d04f98f8f3074ab34b4813c46e543ca
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/4b6c3e5ae49feee1c2147c72bc150f1e409d250f
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/docker/compose/compare/v5.6.1...v5.7.0
+Notes:
+- therock builds these targets while they are outside the official
+  compatability matrix
+- missed removing 1010 completely (still in the generic list) that was
+  a bug
 
-Changelog: https://github.com/docker/compose/releases/tag/v5.7.0
-(cherry picked from commit 9d4b1e658fce08f3e1dc8f0a7400cecc27fec316)
+See:
+https://github.com/ROCm/TheRock/blob/therock-10.0/SUPPORTED_GPUS.md
+https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html
 ---
- pkgs/by-name/do/docker-compose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/clr/default.nix     | 12 ++++++------
+ .../rocm-modules/10/composable_kernel/base.nix       |  3 +++
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
-index 82186564908b..c7d48b564414 100644
---- a/pkgs/by-name/do/docker-compose/package.nix
-+++ b/pkgs/by-name/do/docker-compose/package.nix
-@@ -7,17 +7,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "docker-compose";
--  version = "5.6.1";
-+  version = "5.7.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ytWNGOs7tWDEFXBU0OuldyCHM0Qr+1PKbYc9hYe9w10=";
-+    hash = "sha256-GMXHVWZaJ/fx/jhe3HOkLaKIRHvjiUvlrq9/FrWde6M=";
-   };
- 
--  vendorHash = "sha256-ErD+4a2U+Zl+egI1O3sjXetfKGCw9xbZ+w8MRyttK3o=";
-+  vendorHash = "sha256-FWTZtRToK47uii081j9PeW+Jkjd4kMTL3sU6FNH8OAg=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
+index bf3f634303ce..7da3c7b98fd4 100644
+--- a/pkgs/development/rocm-modules/10/clr/default.nix
++++ b/pkgs/development/rocm-modules/10/clr/default.nix
+@@ -244,24 +244,24 @@ stdenv.mkDerivation (finalAttrs: {
+     # All known and valid general GPU targets
+     # We cannot use this for each ROCm library, as each defines their own supported targets
+     # See:
+-    # https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html?fam=instinct&gpu=amd-instinct-mi355x&os=ubuntu&gfx=gfx950
+-    # https://github.com/ROCm/rocm-docs/blob/docs/10.0.0/docs/data/gpus.yaml
++    # https://github.com/ROCm/TheRock/blob/therock-10.0/SUPPORTED_GPUS.md (reference list used)
++    # https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html (official support)
+     gpuTargets = lib.forEach [
+       # "9-generic" # can handle all Vega variants
+-      # "900" # MI25, Vega 56/64
++      "900" # MI25, Vega 56/64
+       # "902" # Vega 8
+       # "909" # Renoir Vega APU
+       # "90c" # Renoir Vega APU
+       # Past this point cards need their own kernels for perf despite gfx9-generic compat
+-      #"906" # MI50/60, Radeon VII - adds dot product & mixed precision FMA ops
+-      #"908" # MI100 - adds MFMA (matrix fused multiply-add) ops
++      "906" # MI50/60, Radeon VII - adds dot product & mixed precision FMA ops
++      "908" # MI100 - adds MFMA (matrix fused multiply-add) ops
+       "90a" # MI210/MI250 - additional MFMA variants
+       # "9-4-generic" - since only 942 is valid for 6.4 target it directly
+       # 940/1 - never released publicly, maybe HPE cray specific MI3xx?
+       "942" # MI300A/X, MI325X
+       "950" # MI350X, MI355X
+       # "10-1-generic" # fine for all RDNA1 cards
+-      #"1010"
++      "1010"
+       # "10-3-generic"
+       "1030" # W6800, various Radeon cards
+       # 1100 through 1103 = RDNA3
+diff --git a/pkgs/development/rocm-modules/10/composable_kernel/base.nix b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+index 4655df123496..3c7c34fb0a21 100644
+--- a/pkgs/development/rocm-modules/10/composable_kernel/base.nix
++++ b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
+@@ -23,6 +23,9 @@
+   dlKernels ? false,
+   gpuTargets ? (
+     clr.localGpuTargets or [
++      "gfx900"
++      "gfx906"
++      "gfx908"
+       "gfx90a"
+       "gfx942"
+       "gfx950"
