@@ -1,37 +1,30 @@
 From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.NetMQTTSimple: 1.28 -> 1.33
-Date: Mon, 07 Dec 2026 18:15:51 +0000
-Message-ID: <598862.patch.ee29ab4541e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.NetMQTTSimple: add myself as maintainer
+Date: Mon, 07 Dec 2026 18:15:52 +0000
+Message-ID: <598862.patch.3f0df28b1019@nixpkgs.nixlore.dev>
 In-Reply-To: <598862@nixpkgs.nixlore.dev>
 References: <598862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598862/commits/ee29ab4541e3e14b27d313f7cdb5bc880be1e451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598862/commits/3f0df28b101915e30c71c486cc8d0c470c5d0c53
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 585706ed62b4..b83421e06cb9 100644
+index b83421e06cb9..5ef656538f66 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -26280,10 +26280,10 @@ with self;
- 
-   NetMQTTSimple = buildPerlPackage {
-     pname = "Net-MQTT-Simple";
--    version = "1.28";
-+    version = "1.33";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JU/JUERD/Net-MQTT-Simple-1.28.tar.gz";
--      hash = "sha256-Sp6hB+a8IuJrUzZ4oKPMbEI7N4TsP8ROjjM5t8Vr7gM=";
-+      url = "mirror://cpan/authors/id/J/JU/JUERD/Net-MQTT-Simple-1.33.tar.gz";
-+      hash = "sha256-WFOcHCeU0lhyZS14omyf0mtie9rRuRNKFZhpwbKCKqc=";
+@@ -26294,6 +26294,7 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
++      maintainers = with lib.maintainers; [ polyfloyd ];
      };
-     propagatedBuildInputs = [
-       IOSocketSSL
+   };
+ 
