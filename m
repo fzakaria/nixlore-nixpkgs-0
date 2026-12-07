@@ -1,17 +1,15 @@
-From: "stfl" <stfl@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcap-cli: add passthru.tests.full
-Date: Sun, 06 Dec 2026 15:41:49 +0000
-Message-ID: <560711.r6211593855@nixpkgs.nixlore.dev>
-In-Reply-To: <560711@nixpkgs.nixlore.dev>
-References: <560711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxcaml: init at 5.2.0+ox
+Date: Mon, 07 Dec 2026 05:49:21 +0000
+Message-ID: <560591.merged.1796622561@nixpkgs.nixlore.dev>
+In-Reply-To: <560591@nixpkgs.nixlore.dev>
+References: <560591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#pullrequestreview-6211593855
-X-GitHub-Login: stfl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560591
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stfl <stfl@users.noreply.github.com>
+Merged into master as 08f5c4f16de47c564094ead8acae63bc1ec9433e.
