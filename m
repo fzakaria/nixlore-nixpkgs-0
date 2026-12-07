@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumiPackages.pulumi-java: 1.40.4 -> 1.40.5
-Date: Mon, 07 Dec 2026 06:45:15 +0000
-Message-ID: <598632.patch.23f1a0bc5b04@nixpkgs.nixlore.dev>
-In-Reply-To: <598632@nixpkgs.nixlore.dev>
-References: <598632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
+Date: Mon, 07 Dec 2026 10:00:24 +0000
+Message-ID: <564975.rc4823608107@nixpkgs.nixlore.dev>
+In-Reply-To: <564975.patch.973cb2edbfb6@nixpkgs.nixlore.dev>
+References: <564975@nixpkgs.nixlore.dev> <564975.patch.973cb2edbfb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598632/commits/23f1a0bc5b04e10e74cc105e74e079a1d1ae413e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#discussion_r4823608107
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/th/theme-forge-nebular-fusion/package.nix b/pkgs/by-name/th/theme-forge-nebular-fusion/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/Knowledge-Forge-AI/theme-forge-nebular-fusion/releases/download/v0.4.0/theme-forge-nebular-fusion-v0.4.0-aarch64-apple-darwin.tar.gz";
+> +    hash = "sha256-z0JZjav6G3icOJwMZ/sEIPvz6cOUfdk/hHi2DsJlKJE=";
+> +  };
 
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix
-index c2a2cfd8416b..d7b8d0a31e6d 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pulumi-java";
--  version = "1.40.4";
-+  version = "1.40.5";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumi-java";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PJVfLBGa77xKMqGDs5ZeLQdooPbA7eFowfAW2xkfax8=";
-+    hash = "sha256-gUSPQDSRz2XRAUu/q8ynez2ir9bQvBeArtLwH2EtYPg=";
-     fetchSubmodules = true;
-   };
- 
+This has to use `fetchFromGithub`
