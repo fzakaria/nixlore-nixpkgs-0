@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: type-check both platforms on every build
-Date: Mon, 07 Dec 2026 10:30:14 +0000
-Message-ID: <598518.merged.1796639414@nixpkgs.nixlore.dev>
-In-Reply-To: <598518@nixpkgs.nixlore.dev>
-References: <598518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air: 1.67.4 -> 1.67.5
+Date: Mon, 07 Dec 2026 10:37:42 +0000
+Message-ID: <598524.r6219639301@nixpkgs.nixlore.dev>
+In-Reply-To: <598524@nixpkgs.nixlore.dev>
+References: <598524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598518
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598524#pullrequestreview-6219639301
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 9671e2ea77a00a9ff5764538cafdbacf931f3af0.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
