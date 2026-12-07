@@ -1,41 +1,53 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo: drop obsolete comment about system libgit2
-Date: Mon, 07 Dec 2026 18:46:08 +0000
-Message-ID: <598883.patch.e329ae82d96a@nixpkgs.nixlore.dev>
-In-Reply-To: <598883@nixpkgs.nixlore.dev>
-References: <598883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
+Date: Mon, 07 Dec 2026 18:46:13 +0000
+Message-ID: <598884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598883/commits/e329ae82d96a58a16163772aa46b255a081e9545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this hasn't been true for some time, and since
-2b9f1c9bb7455612d76382f3191fd1a4a7e6818c, cargo links to our nixpkgs
-libgit2 anyway.
+Closes #592546.
 
-(cherry picked from commit 9014feae8f546c74c00825230ee00f3aec17329b)
+cc @yzhou216
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/compilers/rust/cargo.nix | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 5155e41c4578..0fcdb265ea1c 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -61,13 +61,8 @@ rustPlatform.buildRustPackage.override
-     ];
- 
-     env = {
--      # cargo uses git-rs which is made for a version of libgit2 from recent master that
--      # is not compatible with the current version in nixpkgs.
--      #LIBGIT2_SYS_USE_PKG_CONFIG = 1;
--
-       # fixes: the cargo feature `edition` requires a nightly version of Cargo, but this is the `stable` channel
-       RUSTC_BOOTSTRAP = 1;
--
-     }
-     // lib.optionalAttrs (stdenv.hostPlatform.rust.rustcTargetSpec == "x86_64-unknown-linux-gnu") {
-       # Upstream defaults to lld on x86_64-unknown-linux-gnu, we want to use our linker
+GitHub: https://github.com/NixOS/nixpkgs/pull/598884
+base-commit: 09afaa48c3f9a1b87c160459c53258613af7072b
