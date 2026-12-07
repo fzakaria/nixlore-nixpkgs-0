@@ -1,36 +1,55 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/docker: enable strictDeps, enable structuredAttrs
-Date: Mon, 07 Dec 2026 14:55:29 +0000
-Message-ID: <598776.c7485940158@nixpkgs.nixlore.dev>
-In-Reply-To: <598776@nixpkgs.nixlore.dev>
-References: <598776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.clash-finite: unbreak
+Date: Mon, 07 Dec 2026 14:56:47 +0000
+Message-ID: <598789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598776#issuecomment-7485940158
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598789
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+clash-finite 1.0.0.0's bounds rule out clash-prelude 1.10, GHC 9.12 and the current typelits plugins, so this applies kleinreact/clash-finite#1, which raises them, instead of a jailbreak. All 522 tests pass.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It also needs the ghc-typelits-natnormalise fix from #598403, without which GHC loops while compiling it. So this PR is on top of #598403, and only its last commit is new.
 
-Command: `nixpkgs-review pr 598776 --package nixosTests.docker --package nixosTests.docker-tools --package nixosTests.docker-tools-cross --package nixosTests.docker-registry --package nixosTests.docker-tools-nix-shell --package nixosTests.docker-tools-overlay --package nixosTests.docker-autoprune --package nixosTests.docker-rootless`
-Commit: `275d98bcc5d2b33f346df6a59263d4af34035893`
+AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- nixosTests.docker-tools-cross
-
-  ✅ 6 tests built:
-
-- nixosTests.docker-rootless
-- nixosTests.docker
-- nixosTests.docker-tools-overlay
-- nixosTests.docker-autoprune
-- nixosTests.docker-registry
-- nixosTests.docker-tools
+GitHub: https://github.com/NixOS/nixpkgs/pull/598789
+base-commit: ace70a818664f6a4b0d96e9ab786063cdd1fb087
