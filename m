@@ -1,17 +1,58 @@
-From: "awebeer256" <awebeer256@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg: remove trailing slash from basedir default values
-Date: Mon, 07 Dec 2026 20:36:04 +0000
-Message-ID: <598909.c7495361220@nixpkgs.nixlore.dev>
-In-Reply-To: <598909@nixpkgs.nixlore.dev>
-References: <598909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foxotron: Drop
+Date: Mon, 07 Dec 2026 20:36:28 +0000
+Message-ID: <598917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598909#issuecomment-7495361220
-X-GitHub-Login: awebeer256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598917
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping maintainers @SandaruKasa @jtojnar @Hythera @hesiod
+It is not actively maintained enough upstream to keep up with vulnerabilities found in its vendored version of ASSIMP.
 
-I couldn't find any NixOS tests that looked like they would be relevant.
+---
+
+https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+state%3Aopen+label%3A"1.severity%3A+security"+assimp
+
+It has also been FTBFS on Linux since October, prolly due to a GCC bump messing something up in its stale version of assimp.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human :green_heart:, `#NoAI`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598917
+base-commit: 0fc362b2b3acc7f84632c2926aa507c4b4ed9cd3
