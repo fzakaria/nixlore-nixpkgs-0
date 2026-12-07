@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turborepo-remote-cache: 3.0.4 -> 3.0.5
-Date: Mon, 07 Dec 2026 10:45:56 +0000
-Message-ID: <598706.patch.bb766380ee25@nixpkgs.nixlore.dev>
-In-Reply-To: <598706@nixpkgs.nixlore.dev>
-References: <598706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] bazelisk: 1.30.0 -> 1.31.0
+Date: Mon, 07 Dec 2026 10:46:30 +0000
+Message-ID: <598707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598706/commits/bb766380ee25eb2a42ecce9f450ddcaa7c0bbacd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598707
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turborepo-remote-cache/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593920.
 
-diff --git a/pkgs/by-name/tu/turborepo-remote-cache/package.nix b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-index dea5b76038de..6cf1de672e48 100644
---- a/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-+++ b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-@@ -13,13 +13,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "turborepo-remote-cache";
--  version = "3.0.4";
-+  version = "3.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "ducktors";
-     repo = "turborepo-remote-cache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6JnOc1J9IgMIoSod5+2BIO4DFvW2ZxOkZ3qgqRdnYys=";
-+    hash = "sha256-nT5GUU+uCTjJpoy/tR3LQ9S0T1DogV7W8yen6HW77v4=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598707
+base-commit: fd5afddf6e55a9559e4ce09baf935b83d9910fa2
