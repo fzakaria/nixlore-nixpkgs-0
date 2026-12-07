@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.execnb: 0.3.4 -> 0.4.1
-Date: Mon, 07 Dec 2026 14:53:53 +0000
-Message-ID: <598788.patch.16f8c376b63a@nixpkgs.nixlore.dev>
-In-Reply-To: <598788@nixpkgs.nixlore.dev>
-References: <598788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/docker: enable strictDeps, enable structuredAttrs
+Date: Mon, 07 Dec 2026 14:55:29 +0000
+Message-ID: <598776.c7485940158@nixpkgs.nixlore.dev>
+In-Reply-To: <598776@nixpkgs.nixlore.dev>
+References: <598776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598788/commits/16f8c376b63a42629295d4ddb7ceef5ef6fa7463
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598776#issuecomment-7485940158
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/execnb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/execnb/default.nix b/pkgs/development/python-modules/execnb/default.nix
-index b0089cbae7bb..aba59897c365 100644
---- a/pkgs/development/python-modules/execnb/default.nix
-+++ b/pkgs/development/python-modules/execnb/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "execnb";
--  version = "0.3.4";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-2ttR/KDOeXYnnCKQ1/5+ZLEWrlz6nmWFly496nWZbAw=";
-+    hash = "sha256-gmr5+c2sgL23jIdb80v7gMxrWdqPHdY6DjK/DQ9s9oM=";
-   };
- 
-   pythonRelaxDeps = [ "fastcore" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598776 --package nixosTests.docker --package nixosTests.docker-tools --package nixosTests.docker-tools-cross --package nixosTests.docker-registry --package nixosTests.docker-tools-nix-shell --package nixosTests.docker-tools-overlay --package nixosTests.docker-autoprune --package nixosTests.docker-rootless`
+Commit: `275d98bcc5d2b33f346df6a59263d4af34035893`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- nixosTests.docker-tools-cross
+
+  ✅ 6 tests built:
+
+- nixosTests.docker-rootless
+- nixosTests.docker
+- nixosTests.docker-tools-overlay
+- nixosTests.docker-autoprune
+- nixosTests.docker-registry
+- nixosTests.docker-tools
