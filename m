@@ -1,23 +1,33 @@
-From: "Merded" <Merded@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wiki-js_3: init at 3.6.1
-Date: Sun, 06 Dec 2026 19:31:50 +0000
-Message-ID: <593662.rc4818431744@nixpkgs.nixlore.dev>
-In-Reply-To: <593662.rc4800156451@nixpkgs.nixlore.dev>
-References: <593662@nixpkgs.nixlore.dev> <593662.rc4800156451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.7.7 -> 5.0.0
+Date: Mon, 07 Dec 2026 11:55:55 +0000
+Message-ID: <593697.c7481232883@nixpkgs.nixlore.dev>
+In-Reply-To: <593697@nixpkgs.nixlore.dev>
+References: <593697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662#discussion_r4818431744
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593697#issuecomment-7481232883
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/wiki-js.nix b/nixos/modules/services/web-apps/wiki-js.nix
-> @@ -18,6 +40,10 @@ in
->    options.services.wiki-js = {
->      enable = mkEnableOption "wiki-js";
->  
-> +    package = mkPackageOption pkgs "wiki-js" {
-> +      default = "wiki-js_3";
+## `nixpkgs-review` result
 
-Made wiki-js_3 default when stateVersion > 27.05, otherwise it throws
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593697 --tests`
+Commit: `917401c307fe208d28ea61d642128c15d6cbdf83`
+
+---
+### `aarch64-linux`
+
+  ✅ 2 tests built:
+
+- mastodon.tests.mastodon.standard
+- mastodon.tests.mastodon.remote-databases
+
+  ✅ 2 packages built:
+
+- chuckya
+- mastodon
