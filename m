@@ -1,49 +1,39 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] vimPlugins: update on 2026-12-07
-Date: Mon, 07 Dec 2026 17:51:28 +0000
-Message-ID: <598848@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] vimPlugins.aerial-nvim: 4.0.0 -> 4.1.0
+Date: Mon, 07 Dec 2026 17:51:29 +0000
+Message-ID: <598848.patch.bfc9e66923f9@nixpkgs.nixlore.dev>
+In-Reply-To: <598848@nixpkgs.nixlore.dev>
+References: <598848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598848/commits/bfc9e66923f934173eca3cf00924032d570a113b
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/stevearc/aerial.nvim/releases/tag/v4.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598848
-base-commit: fd7a870206d43452ff2668188a11cf49df5e99fd
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index f08971b4bfee..27af9a8c955a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -770,12 +770,12 @@ final: prev: {
+ 
+   aerial-nvim = buildVimPlugin {
+     pname = "aerial.nvim";
+-    version = "4.0.0";
++    version = "4.1.0";
+     src = fetchFromGitHub {
+       owner = "stevearc";
+       repo = "aerial.nvim";
+-      tag = "v4.0.0";
+-      hash = "sha256-rFVYNwNkIYqJxH6bSNmXJ/e2T919NTeH+Uz1nF/JC+0=";
++      tag = "v4.1.0";
++      hash = "sha256-oPPaRzM9aKHFPykaLk1TfbZiweoIzBNYd27lF0kPNcE=";
+       fetchSubmodules = true;
+     };
+     meta.homepage = "https://github.com/stevearc/aerial.nvim/";
