@@ -1,36 +1,24 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.libtorch-ffi: skip the libtorch download explicitly
-Date: Mon, 07 Dec 2026 21:09:30 +0000
-Message-ID: <598927.c7496205026@nixpkgs.nixlore.dev>
-In-Reply-To: <598927@nixpkgs.nixlore.dev>
-References: <598927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] zammad: 7.2.3 -> 7.3.1
+Date: Mon, 07 Dec 2026 21:10:01 +0000
+Message-ID: <598932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598927#issuecomment-7496205026
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #598102.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 598927`
-Commit: `d64e81dbdd170665a5dcf9447ffc4cefa4c08ff4`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ❌ 4 packages failed to build:
-
-- haskellPackages.dataframe-hasktorch
-- haskellPackages.hasktorch-CudaHashMap
-- haskellPackages.hasktorch
-- haskellPackages.ihaskell-dataframe
-
-  ✅ 1 package built:
-
-- haskellPackages.libtorch-ffi
-
-The four failures are not built at all: hasktorch depends on finite-typelits through vector-sized, which fails on haskell-updates (`Duplicate instance declarations: instance Arbitrary Natural`), fixed by #598796; the others depend on hasktorch.
+GitHub: https://github.com/NixOS/nixpkgs/pull/598932
+base-commit: 4cc66d4a736443e368d35301b8d13cc5707f3943
