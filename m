@@ -1,31 +1,44 @@
-From: "Anund" <anundm@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/66] rocmPackages_10.aotriton: enable for package set
+Subject: [PATCH 03/11] docker-compose: 5.5.0 -> 5.5.1
 Date: Mon, 07 Dec 2026 13:05:43 +0000
-Message-ID: <598757.patch.377a32258136@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Message-ID: <598759.patch.265b4eee9f63@nixpkgs.nixlore.dev>
+In-Reply-To: <598759@nixpkgs.nixlore.dev>
+References: <598759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/377a322581361d1f326d533a56e9cda470a3d773
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/265b4eee9f63ea47522ba54b2edbcf5b0cebbe22
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 75096f0d6e0f409c9a99e6fc4c52c955b5f06feb)
 ---
- pkgs/development/rocm-modules/10/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/virtualization/docker/compose.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index c82e502b37fd..1eaacb4c082f 100644
---- a/pkgs/development/rocm-modules/10/default.nix
-+++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -85,7 +85,7 @@ let
+diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
+index 2b0f3d80176d..f924baad13bf 100644
+--- a/pkgs/applications/virtualization/docker/compose.nix
++++ b/pkgs/applications/virtualization/docker/compose.nix
+@@ -7,17 +7,17 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "docker-compose";
+-  version = "5.5.0";
++  version = "5.5.1";
+   __structuredAttrs = true;
  
-       rocm-docs-core = python3Packages.callPackage ./rocm-docs-core { };
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "compose";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EUPf76jj4Wc287zZNiDzSljAnwl8adSkUAz8JJaT1es=";
++    hash = "sha256-f4lIO9zSONHSQoZy80NSg3pcXyDfT5GXRcB3RkXC9sw=";
+   };
  
--      #aotriton = self.callPackage ./aotriton { stdenv = origStdenv; };
-+      aotriton = self.callPackage ./aotriton { stdenv = origStdenv; };
+-  vendorHash = "sha256-3Jlc/0g/IjH7hhnx70PgZ76Dl8nPzv9M2Gee3TXOGCg=";
++  vendorHash = "sha256-8I+gPz7gdNKjuqLi0AnW4NjaONKxoYIhHZR064QYt6g=";
  
-       hipify = self.callPackage ./hipify {
-         stdenv = origStdenv;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
