@@ -1,17 +1,41 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
-Date: Mon, 07 Dec 2026 11:38:08 +0000
-Message-ID: <598119.rc4824734830@nixpkgs.nixlore.dev>
-In-Reply-To: <598119.patch.9da3f4e6b199@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev> <598119.patch.9da3f4e6b199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-11-23 -> 2026-11-30
+Date: Mon, 07 Dec 2026 12:01:15 +0000
+Message-ID: <598116.r6220813041@nixpkgs.nixlore.dev>
+In-Reply-To: <598116@nixpkgs.nixlore.dev>
+References: <598116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4824734830
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598116#pullrequestreview-6220813041
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sequoia-sqv/package.nix b/pkgs/by-name/se/sequoia-sqv/package.nix
+Approved.
 
-https://gitlab.com/sequoia-pgp/sequoia-wot/-/tags/v0.15.4 this also seems to have a new version, maybe we can get rid of the big patch
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598116 --tests`
+Commit: `c7d2f3988b21b3610fb9b2604d0fad3dc68f5453`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- rust-analyzer-unwrapped.tests.neovim-lsp
+
+  ✅ 7 packages built:
+
+- luajitPackages.rustaceanvim
+- lua51Packages.rustaceanvim
+- rust-analyzer-unwrapped
+- rust-analyzer
+- vimPlugins.rustaceanvim
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
