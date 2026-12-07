@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-mit: 6.6.1 -> 6.6.2
-Date: Mon, 07 Dec 2026 15:00:04 +0000
-Message-ID: <598791.patch.6b5830a280dc@nixpkgs.nixlore.dev>
-In-Reply-To: <598791@nixpkgs.nixlore.dev>
-References: <598791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: 2026.11.27-8770.gea99cee -> 2026.12.7-8827.gfddcef3
+Date: Mon, 07 Dec 2026 15:00:45 +0000
+Message-ID: <598775.c7486089592@nixpkgs.nixlore.dev>
+In-Reply-To: <598775@nixpkgs.nixlore.dev>
+References: <598775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598791/commits/6b5830a280dcd57b34c0e621bcf5da72a4c3b08c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598775#issuecomment-7486089592
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-mit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@DaVinci42 wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/git-mit/package.nix b/pkgs/by-name/gi/git-mit/package.nix
-index 25368d20b46a..351e28163050 100644
---- a/pkgs/by-name/gi/git-mit/package.nix
-+++ b/pkgs/by-name/gi/git-mit/package.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "6.6.1";
-+  version = "6.6.2";
- in
- rustPlatform.buildRustPackage {
-   pname = "git-mit";
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
-     owner = "PurpleBooth";
-     repo = "git-mit";
-     tag = "v${version}";
--    hash = "sha256-Lb4exaY036T7w6o8PIt/u+MEvqbSkWa17IY/4hhfv+E=";
-+    hash = "sha256-EmHKYZIZO3nK5eS1eDzaWpDTC8akmJDpqDjazrlVJWA=";
-   };
- 
--  cargoHash = "sha256-72moNRf55TNAwOeXJGwxbv7HTtE4viyEP0V4uCf10SA=";
-+  cargoHash = "sha256-juAVWK6O33YLNap0FYjZRTv5BJJ0mPOVlQMTVEC3elI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DaVinci42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DaVinci42 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
