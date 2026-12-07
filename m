@@ -1,36 +1,55 @@
-From: "airone01" <airone01@proton.me>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] docker-compose: disable compose-relay build
-Date: Mon, 07 Dec 2026 13:05:46 +0000
-Message-ID: <598759.patch.86649e200d59@nixpkgs.nixlore.dev>
-In-Reply-To: <598759@nixpkgs.nixlore.dev>
-References: <598759@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/66] libdivide: fix mistakes in packaging
+Date: Mon, 07 Dec 2026 13:05:47 +0000
+Message-ID: <598757.patch.0f830e55b0b1@nixpkgs.nixlore.dev>
+In-Reply-To: <598757@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/86649e200d5982e2839875e4d128b6356c571e3b
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/0f830e55b0b1fd6a7755ca5aa29df1f4ca4caf0e
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63bf69e757227faebb3a182a88c91595af38185e)
 ---
- pkgs/by-name/do/docker-compose/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/libdivide/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
-index 19c723e982c0..95760ef99c77 100644
---- a/pkgs/by-name/do/docker-compose/package.nix
-+++ b/pkgs/by-name/do/docker-compose/package.nix
-@@ -32,6 +32,12 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/li/libdivide/package.nix b/pkgs/by-name/li/libdivide/package.nix
+index 7f5e0da520b8..14ce9c53b34c 100644
+--- a/pkgs/by-name/li/libdivide/package.nix
++++ b/pkgs/by-name/li/libdivide/package.nix
+@@ -5,7 +5,7 @@
+   cmake,
+ }:
  
-   doCheck = false;
-   doInstallCheck = true;
-+  excludedPackages = [
-+    # New module `compose-relay` introduced in this release.
-+    # Compiling compose-relay is unnecessary for `docker-compose`, hence the exclusion.
-+    # See [the compose-relay README](https://github.com/docker/compose/blob/524a36d2cf2deaf9eed1c3671d7cb93f07671b48/relay/README.md).
-+    "relay"
-+  ];
-   installPhase = ''
-     runHook preInstall
-     install -D $GOPATH/bin/cmd $out/libexec/docker/cli-plugins/docker-compose
+-clangStdenv.mkDerivation rec {
++clangStdenv.mkDerivation (finalAttrs: {
+   pname = "libdivide";
+   version = "5.4.0";
+ 
+@@ -15,7 +15,7 @@ clangStdenv.mkDerivation rec {
+   src = pkgs.fetchFromGitHub {
+     owner = "ridiculousfish";
+     repo = "libdivide";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-caEHdgSW3I0onp/XErXtduckpFCXwrcCvMctdtJKfh8=";
+   };
+ 
+@@ -24,11 +24,12 @@ clangStdenv.mkDerivation rec {
+   meta = {
+     description = "Fast integer division by constants";
+     homepage = "https://github.com/ridiculousfish/libdivide";
++    changelog = "https://github.com/ridiculousfish/libdivide/releases/tag/${finalAttrs.src.tag}";
+     license = [
+       lib.licenses.boost
+       lib.licenses.zlib
+     ];
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    teams = [ lib.teams.rocm ];
+   };
+-}
++})
