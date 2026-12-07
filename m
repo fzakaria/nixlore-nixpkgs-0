@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.alcotest: 1.10.0 -> 1.10.2
-Date: Mon, 07 Dec 2026 06:10:19 +0000
-Message-ID: <591326.merged.1796623819@nixpkgs.nixlore.dev>
-In-Reply-To: <591326@nixpkgs.nixlore.dev>
-References: <591326@nixpkgs.nixlore.dev>
+Subject: Re: intellij-idea: 2026.3 version does not load libraries from jna.library.path
+Date: Mon, 07 Dec 2026 16:09:58 +0000
+Message-ID: <591300.closed.1796659798@nixpkgs.nixlore.dev>
+In-Reply-To: <591300@nixpkgs.nixlore.dev>
+References: <591300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591326
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591300
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4feb95a1080602a4c4d1cbf14d39627151621e69.
+Closed.
