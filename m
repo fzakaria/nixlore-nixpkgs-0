@@ -1,41 +1,24 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart_1: 1.2.3 -> 1.2.4; stalwart_1.webui: 2.1.3 -> 2.2.0
-Date: Mon, 07 Dec 2026 19:03:08 +0000
-Message-ID: <598834.c7493016649@nixpkgs.nixlore.dev>
-In-Reply-To: <598834@nixpkgs.nixlore.dev>
-References: <598834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] victoriametrics: 1.157.0 -> 1.158.0
+Date: Mon, 07 Dec 2026 19:03:49 +0000
+Message-ID: <598888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598834#issuecomment-7493016649
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598888
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #598816.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 598834`
-Commit: `340739dc7e30b35d1aa8254f93bd1969ce052b25`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- stalwart_1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- stalwart_1
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- stalwart_1
+GitHub: https://github.com/NixOS/nixpkgs/pull/598888
+base-commit: 3d82bd35186fa8b64671a44a8d214d21ade35299
