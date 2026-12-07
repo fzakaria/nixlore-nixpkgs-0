@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-applet-qalculate: init at 0.11.3
-Date: Sun, 06 Dec 2026 22:00:43 +0000
-Message-ID: <568875.merged.1796594443@nixpkgs.nixlore.dev>
-In-Reply-To: <568875@nixpkgs.nixlore.dev>
-References: <568875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: split dev output
+Date: Mon, 07 Dec 2026 15:06:10 +0000
+Message-ID: <568868.rc4827263544@nixpkgs.nixlore.dev>
+In-Reply-To: <568868.patch.c5ba6e51b2ab@nixpkgs.nixlore.dev>
+References: <568868@nixpkgs.nixlore.dev> <568868.patch.c5ba6e51b2ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568868#discussion_r4827263544
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e226f3c8c70364b9be1a7756d6218dd1ebd5fd00.
+> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+> @@ -305,13 +310,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      ''
+> -      rm -rf $out/lib/cmake/vtk/patches
+> -      rm $out/lib/cmake/vtk/Find{EXPAT,Freetype,utf8cpp,LibXml2,FontConfig,TBB}.cmake
+> +    # Libraries are in out, no longer relative to the CMake module prefix.
+> +    + ''
+> +      substituteInPlace $dev/lib/cmake/vtk/*-targets-*.cmake \
+> +        --replace-quiet "\''${_IMPORT_PREFIX}/lib/" "$out/lib/" \
+> +        --replace-quiet "\''${_IMPORT_PREFIX}/bin/" "$out/bin/"
+
+I think `--replace-fail` would be preferable here. If the `*.cmake` file provided by upstream changes, we will immediately notice the failure here, instead of in dependent packages.
