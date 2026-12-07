@@ -1,15 +1,20 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] fromager: 0.103.0 -> 0.105.0
-Date: Mon, 07 Dec 2026 01:20:20 +0000
-Message-ID: <596867.merged.1796606420@nixpkgs.nixlore.dev>
-In-Reply-To: <596867@nixpkgs.nixlore.dev>
-References: <596867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kani: init at 0.68.0-unstable-2026-10-12
+Date: Mon, 07 Dec 2026 01:22:59 +0000
+Message-ID: <596902.c7468819117@nixpkgs.nixlore.dev>
+In-Reply-To: <596902@nixpkgs.nixlore.dev>
+References: <596902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596867
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596902#issuecomment-7468819117
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 4ee68f305ba87be0dd8cf7ef15005efcd110a492.
+@SuperSandro2000 
+Updated so we always use a rustup-style toolchain (kaniRustToolchain, built from nixpkgs' rustc by default). Removed versionInfo, since regular overrideAttrs is not too verbose, and dropped the nightly patch check (nightly users set patches = [ ]).
+
+This retains the ability to use nightly without any explicit nightly conditionals.
+
+I was thinking we should ensure that overriding the rust toolchain or kani source always forced the user to update the other, but you're right `overrideAttrs` is not too verbose and cargoHash is already checked for staleness.
