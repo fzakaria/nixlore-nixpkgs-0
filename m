@@ -1,102 +1,70 @@
-From: "Anund" <anundm@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/66] rocmPackages_10.mivisionx: init at 3.6.0
+Subject: [PATCH 02/11] docker-compose: cleanup
 Date: Mon, 07 Dec 2026 13:05:42 +0000
-Message-ID: <598757.patch.3e142a4a5a59@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Message-ID: <598759.patch.d05edacdad34@nixpkgs.nixlore.dev>
+In-Reply-To: <598759@nixpkgs.nixlore.dev>
+References: <598759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/3e142a4a5a59f0d3a13ad187b2ccf4a85b632b54
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/d05edacdad34aa995aa3a452182184a56633d1a7
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: mivisionx did not get included in therock 10.0 work. At time of
-commit there is coordination to get the vision libraries integrated in
-therock.
-See: https://github.com/ROCm/TheRock/pull/8079
+(cherry picked from commit 4ca016a0f95b4a59a07d7a52c180ebf902da32be)
 ---
- pkgs/development/rocm-modules/10/default.nix  | 36 ++++++++++---------
- .../rocm-modules/10/mivisionx/default.nix     |  9 ++---
- 2 files changed, 24 insertions(+), 21 deletions(-)
+ .../applications/virtualization/docker/compose.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 1bee0f7ca395..c82e502b37fd 100644
---- a/pkgs/development/rocm-modules/10/default.nix
-+++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -4,7 +4,7 @@
-   callPackage,
-   newScope,
-   boost179,
--  #opencv,
-+  opencv,
-   python3Packages,
-   openmpi,
-   stdenv,
-@@ -202,22 +202,24 @@ let
- 
-       rpp-cpu = self.rpp.override { useCPU = true; };
- 
--      #mivisionx = self.callPackage ./mivisionx {
--      #  stdenv = origStdenv;
--      #  opencv = opencv.override { enablePython = true; };
--      #};
--
--      #mivisionx-hip = self.mivisionx.override {
--      #  rpp = self.rpp-hip;
--      #  useOpenCL = false;
--      #  useCPU = false;
--      #};
--
--      #mivisionx-cpu = self.mivisionx.override {
--      #  rpp = self.rpp-cpu;
--      #  useOpenCL = false;
--      #  useCPU = true;
--      #};
-+      # No therock release available as of 10.0
-+      # see: https://github.com/ROCm/TheRock/pull/8079
-+      mivisionx = self.callPackage ./mivisionx {
-+        stdenv = origStdenv;
-+        opencv = opencv.override { enablePython = true; };
-+      };
-+
-+      mivisionx-hip = self.mivisionx.override {
-+        rpp = self.rpp-hip;
-+        useOpenCL = false;
-+        useCPU = false;
-+      };
-+
-+      mivisionx-cpu = self.mivisionx.override {
-+        rpp = self.rpp-cpu;
-+        useOpenCL = false;
-+        useCPU = true;
-+      };
- 
-       ## Even if config.rocmSupport is false we need rocmSupport true
-       ## version of ucc/ucx in openmpi in this package set
-diff --git a/pkgs/development/rocm-modules/10/mivisionx/default.nix b/pkgs/development/rocm-modules/10/mivisionx/default.nix
-index a7eb4e647e44..cbadcf16e3cb 100644
---- a/pkgs/development/rocm-modules/10/mivisionx/default.nix
-+++ b/pkgs/development/rocm-modules/10/mivisionx/default.nix
-@@ -38,15 +38,16 @@ stdenv.mkDerivation (finalAttrs: {
-         "opencl"
-       else
-         "cpu"
--    );
-+    )
-+    + "${clr.gpuArchSuffix}";
- 
--  version = "7.2.4";
-+  version = "3.6.0";
+diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
+index c4920c840048..2b0f3d80176d 100644
+--- a/pkgs/applications/virtualization/docker/compose.nix
++++ b/pkgs/applications/virtualization/docker/compose.nix
+@@ -3,15 +3,17 @@
+   buildGoModule,
+   fetchFromGitHub,
+   versionCheckHook,
++  nix-update-script,
+ }:
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "docker-compose";
+   version = "5.5.0";
++  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "ROCm";
-     repo = "MIVisionX";
--    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-LyiPcZi4vU0R+eI/AbYk8ioewuqET5lCtArtPltJ+Gw=";
-+    tag = "mivisionx-${finalAttrs.version}";
-+    hash = "sha256-Y4rMvM2aQV8beeb1W7XxRUfuStYKCbhtLiEwwra5yV8=";
+     owner = "docker";
+     repo = "compose";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-EUPf76jj4Wc287zZNiDzSljAnwl8adSkUAz8JJaT1es=";
    };
  
-   patches = [
+@@ -24,9 +26,8 @@ buildGoModule rec {
+   '';
+ 
+   ldflags = [
+-    "-X github.com/docker/compose/v5/internal.Version=${version}"
++    "-X github.com/docker/compose/v5/internal.Version=${finalAttrs.version}"
+     "-s"
+-    "-w"
+   ];
+ 
+   doCheck = false;
+@@ -40,11 +41,14 @@ buildGoModule rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Docker CLI plugin to define and run multi-container applications with Docker";
+     mainProgram = "docker-compose";
+     homepage = "https://github.com/docker/compose";
++    changelog = "https://github.com/docker/compose/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ airone01 ];
+   };
+-}
++})
