@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "awebeer256" <awebeer256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxModules.vod: 1.11.2 -> 1.11.3
-Date: Mon, 07 Dec 2026 20:14:59 +0000
-Message-ID: <598908.patch.a990e9862919@nixpkgs.nixlore.dev>
-In-Reply-To: <598908@nixpkgs.nixlore.dev>
-References: <598908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xdg: remove trailing slash from basedir default values
+Date: Mon, 07 Dec 2026 20:15:08 +0000
+Message-ID: <598909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598908/commits/a990e986291965f3e6df750694251b2eea3d0c18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598909
+X-GitHub-Login: awebeer256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules/vod/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[The spec](https://specifications.freedesktop.org/basedir/latest/) does not directly discuss the question of trailing slashes, but all of the default values specified there, except the one for `XDG_DATA_DIRS`, are presented without trailing slashes.
 
-diff --git a/pkgs/servers/http/nginx/modules/vod/package.nix b/pkgs/servers/http/nginx/modules/vod/package.nix
-index 465e3b9c0be4..7595e98654d2 100644
---- a/pkgs/servers/http/nginx/modules/vod/package.nix
-+++ b/pkgs/servers/http/nginx/modules/vod/package.nix
-@@ -12,13 +12,13 @@
- 
- mkNginxPlugin (finalAttrs: {
-   pname = "vod";
--  version = "1.11.2";
-+  version = "1.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "dio-az";
-     repo = "nginx-vod-module";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ysgNA3pp4+ycFmHQoHvPF8UvXBqQmI80+w/VHEM5W/Y=";
-+    hash = "sha256-TrfwOEcwgPBd/5VdOAzLjEJn9BXlNwOyW02HJL1vqWs=";
-   };
- 
-   postPatch = ''
+I noticed that if `XDG_CACHE_HOME` has a trailing slash, [Zsh for Humans](https://github.com/romkatv/zsh4humans) can't read its own cache files (yes, even after clearing the cache), and so it always falls back to recovery mode.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598909
+base-commit: 0fe2d2102a47c8e87b40f62131c8854736fc90fe
