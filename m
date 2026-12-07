@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dosage-tracker: 2.1.9 -> 2.1.10
-Date: Mon, 07 Dec 2026 03:18:10 +0000
-Message-ID: <598572.patch.c14001493acb@nixpkgs.nixlore.dev>
-In-Reply-To: <598572@nixpkgs.nixlore.dev>
-References: <598572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] firefly-iii-data-importer: 2.3.8 -> 2.3.10
+Date: Mon, 07 Dec 2026 03:26:36 +0000
+Message-ID: <598573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598572/commits/c14001493acb773b8972cfb369d1fb05ba7d4ed6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598573
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dosage-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598412.
 
-diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
-index 67ec1658476a..537d28b647c7 100644
---- a/pkgs/by-name/do/dosage-tracker/package.nix
-+++ b/pkgs/by-name/do/dosage-tracker/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dosage";
--  version = "2.1.9";
-+  version = "2.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "diegopvlk";
-     repo = "Dosage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M6wKG6PGL6YIO71XoX3bW8gu38WZidi8cqieQ0hfU9k=";
-+    hash = "sha256-Uy61kG3+E2oTtgFyFXO4iqJRQk9N0HNUcZ3oUk6wLyg=";
-   };
- 
-   # https://github.com/NixOS/nixpkgs/issues/318830
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598573
+base-commit: 20d59786233f60e7e7e8f78a0de9c80a43ec8bf6
