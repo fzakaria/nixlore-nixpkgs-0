@@ -1,28 +1,17 @@
-From: "iridiae" <iridiae@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
-Date: Sat, 05 Dec 2026 11:44:34 +0000
-Message-ID: <597062.c7437407383@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 16:40:23 +0000
+Message-ID: <597062.c7489037547@nixpkgs.nixlore.dev>
 In-Reply-To: <597062@nixpkgs.nixlore.dev>
 References: <597062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#issuecomment-7437407383
-X-GitHub-Login: iridiae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#issuecomment-7489037547
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@collares `sage` and `sageWithDoc` both build, tests pass (from my end), and the resulting executable seems to work just fine.  Is there anything else that needs to happen?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597062`
-Commit: `c853a0be6c081e82b611d6e5bd961e1e60ea7bcf`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- sage
-- sageWithDoc
+(Btw if your local build takes forever to fetch the new files with tons of 4XX errors, cherry-picking the commit from #595915 should speed that up by quite a bit)
