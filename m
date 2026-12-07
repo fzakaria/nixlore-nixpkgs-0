@@ -1,20 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "temperaturethat" <temperaturethat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freehand: init at 0.1.2
-Date: Mon, 07 Dec 2026 14:24:08 +0000
-Message-ID: <598095.r6222973402@nixpkgs.nixlore.dev>
-In-Reply-To: <598095@nixpkgs.nixlore.dev>
-References: <598095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blowfish-tools: 3.2.0 -> 3.12.0
+Date: Mon, 07 Dec 2026 14:29:54 +0000
+Message-ID: <598148.c7485191351@nixpkgs.nixlore.dev>
+In-Reply-To: <598148@nixpkgs.nixlore.dev>
+References: <598148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095#pullrequestreview-6222973402
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598148#issuecomment-7485191351
+X-GitHub-Login: temperaturethat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-code looks good to me, tho it'd be nice if we didn't need to inline the SDK library down the road.
-i don't have an API key to properly try this, but its CLI otherwise seems to work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
+Command: `nixpkgs-review pr 598148`
+Commit: `171746c4bbb8a66d2366ff00d06f1afde650b5d4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- blowfish-tools
