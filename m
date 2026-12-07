@@ -1,78 +1,58 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ci/github-script: minor security fixes
-Date: Mon, 07 Dec 2026 15:30:24 +0000
-Message-ID: <598803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ci/github-script/commits: prevent malicious PRs from dismissing cherry-pick reviews
+Date: Mon, 07 Dec 2026 15:30:25 +0000
+Message-ID: <598803.patch.5230bf6cc901@nixpkgs.nixlore.dev>
+In-Reply-To: <598803@nixpkgs.nixlore.dev>
+References: <598803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598803/commits/5230bf6cc9019d7b5bb8f6a6f8a7f60f7f86d887
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **ci/github-script/commits: prevent malicious PRs from dismissing cherry-pick reviews**
-  Anthropic reported an issue in this code. (Report ANT-2026-CP0KXYN8)
+Anthropic reported an issue in this code. (Report ANT-2026-CP0KXYN8)
 
-  Strictly interpreting the first paragraph and the "reproduction" section of the
-  report, it's based on a false premise: it says that "review keys incorporate
-  attacker-controlled content such as commit message text", which is just false
-  (it's hardcoded, basically the name of the github-script file that is calling
-  the function).
+Strictly interpreting the first paragraph and the "reproduction" section of the
+report, it's based on a false premise: it says that "review keys incorporate
+attacker-controlled content such as commit message text", which is just false
+(it's hardcoded, basically the name of the github-script file that is calling
+the function).
 
-  However, it does gesture in the direction of a real problem in the code:
-  it is possible to craft a diff or Not-cherry-picked-because message to contain
-  the special text ``,
-  which, if included in a comment, would cause the review to be dismissed
-  automatically in the future.
+However, it does gesture in the direction of a real problem in the code:
+it is possible to craft a diff or Not-cherry-picked-because message to contain
+the special text "<!-- nixpkgs review key: [...]; resolved: true -->",
+which, if included in a comment, would cause the review to be dismissed
+automatically in the future.
 
-  Fix this by not rendering that text.
+Fix this by not rendering that text.
 
-  P.S. the report contains the word "gate" not one, not two, not three,
-  but four times! Oh, Claude...
-
-- **ci/github-script/bot: prevent ReDOS via commit subjects**
-  Anthropic reported an issue in this code. (Report ANT-2026-R9D95FGT).
-
-  The report was actually correct (although it said it was medium-severity, which is delusional).
-  Congrats to Claude, I guess.
-
-- **ci/github-script/merge: prevent ReDOS via comments**
-  Mentioned in Anthropic's report no. ANT-2026-R9D95FGT.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+P.S. the report contains the word "gate" not one, not two, not three,
+but four times! Oh, Claude...
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598803
-base-commit: ec17a7780675d2a6897c41d41b9913d8d6f1b621
+ ci/github-script/commits.ts | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/ci/github-script/commits.ts b/ci/github-script/commits.ts
+index 75a2d36f3bcd..8b560d7684b2 100644
+--- a/ci/github-script/commits.ts
++++ b/ci/github-script/commits.ts
+@@ -400,7 +400,16 @@ export default async ({
+         `\n\n_Hint: The full diffs are also available in the [runner logs](${job_url}) with slightly better highlighting._`,
+       )
+ 
+-    const body = core.summary.stringify()
++    let body = core.summary.stringify()
++    // Malicious diffs could contain a "nixpkgs review key" comment,
++    // which would allow an attacker to dismiss the review.
++    if (body.includes('nixpkgs review key: ')) {
++      body = body.replaceAll(
++        'nixpkgs review key: ',
++        '[redacted, see https://github.com/NixOS/nixpkgs/pull/598803]',
++      )
++    }
++
+     core.summary.write()
+ 
+     // Posting a review could fail for very long comments. This can only happen with
