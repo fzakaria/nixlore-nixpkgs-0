@@ -1,27 +1,27 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brokkr-flash: init at 2.5.0
-Date: Mon, 07 Dec 2026 22:23:44 +0000
-Message-ID: <557450.rc4832930555@nixpkgs.nixlore.dev>
-In-Reply-To: <557450.rc4121202559@nixpkgs.nixlore.dev>
-References: <557450@nixpkgs.nixlore.dev> <557450.rc4121202559@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 22:59:29 +0000
+Message-ID: <557450.c7498837447@nixpkgs.nixlore.dev>
+In-Reply-To: <557450@nixpkgs.nixlore.dev>
+References: <557450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557450#discussion_r4832930555
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557450#issuecomment-7498837447
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brokkr-flash/package.nix b/pkgs/by-name/br/brokkr-flash/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    owner = "Gabriel2392";
-> +    repo = "brokkr-flash";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Tz/PFreOvxBSfTeMnVyK4dLKr9A7BcnddoBqlSSNwcY=";
-> +  };
-> +
-> +  patches = [
-> +    ./fix-cmake-install.patch
+## `nixpkgs-review` result
 
-I have added a comment. Does it look good to you?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557450`
+Commit: `420cc32e3a54a601300aecb2092fcc0684b0c689`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- brokkr-flash
