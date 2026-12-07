@@ -1,12 +1,12 @@
 From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.clash-finite: unbreak
-Date: Mon, 07 Dec 2026 14:58:38 +0000
-Message-ID: <598789.c7486030640@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 14:58:58 +0000
+Message-ID: <598789.c7486039927@nixpkgs.nixlore.dev>
 In-Reply-To: <598789@nixpkgs.nixlore.dev>
 References: <598789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598789#issuecomment-7486030640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598789#issuecomment-7486039927
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,42 +20,41 @@ Command: `nixpkgs-review pr 598789`
 Commit: `210d6ea1b695f06024a65160517658de94254ae7`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  ⏩ 59 packages marked as broken and skipped:
+  ⏩ 58 packages marked as broken and skipped:
 
-- haskellPackages.circuit-notation
 - haskellPackages.caps
 - haskellPackages.clash-multisignal
+- haskellPackages.circuit-notation
 - haskellPackages.calamity
-- haskellPackages.brush-strokes
 - haskellPackages.clash-prelude-quickcheck
+- haskellPackages.brush-strokes
 - haskellPackages.clash-protocols-base
 - haskellPackages.clash-systemverilog
 - haskellPackages.clash-verilog
-- haskellPackages.brush-stroking
 - haskellPackages.clash-vhdl
 - haskellPackages.clashilator
 - haskellPackages.colour-space
 - haskellPackages.compaREST
-- haskellPackages.computational-algebra
+- haskellPackages.brush-stroking
 - haskellPackages.dahdit
 - haskellPackages.dahdit-audio
 - haskellPackages.dahdit-midi
 - haskellPackages.dahdit-network
 - haskellPackages.dahdit-test
+- haskellPackages.computational-algebra
 - haskellPackages.discord-register
 - haskellPackages.finitary-derive
-- haskellPackages.goal-core
+- haskellPackages.finitary-optics
 - haskellPackages.goal-geometry
 - haskellPackages.goal-graphical
-- haskellPackages.hamilton
 - haskellPackages.goal-probability
-- haskellPackages.finitary-optics
+- haskellPackages.goal-core
+- haskellPackages.hamilton
 - haskellPackages.hasktorch-indef
 - haskellPackages.hasktorch-zoo
 - haskellPackages.hedgehog-gen
-- haskellPackages.clash-protocols
 - haskellPackages.ice40-prim
 - haskellPackages.lambdaya-bus
 - haskellPackages.linear-code
@@ -63,13 +62,12 @@ Commit: `210d6ea1b695f06024a65160517658de94254ae7`
 - haskellPackages.lion
 - haskellPackages.manifold-random
 - haskellPackages.manifolds
-- haskellPackages.mezzo
 - haskellPackages.neural
 - haskellPackages.poke
 - haskellPackages.posable
 - haskellPackages.retroclash-lib
-- haskellPackages.clash-vexriscv
-- haskellPackages.clash-lib-hedgehog_1_10_4
+- haskellPackages.risc-v
+- haskellPackages.clash-protocols
 - haskellPackages.sized-vector
 - haskellPackages.sparse-tensor
 - haskellPackages.taiwan-id
@@ -77,24 +75,27 @@ Commit: `210d6ea1b695f06024a65160517658de94254ae7`
 - haskellPackages.tropical-geometry
 - haskellPackages.type-indexed-queues
 - haskellPackages.type-natural
-- haskellPackages.clash-lib-hedgehog
-- haskellPackages.typedflow
-- haskellPackages.risc-v
-- haskellPackages.typed-streams
 - haskellPackages.sized
+- haskellPackages.typedflow
+- haskellPackages.typed-streams
+- haskellPackages.clash-vexriscv
+- haskellPackages.clash-lib-hedgehog_1_10_4
+- haskellPackages.clash-lib-hedgehog
 - haskellPackages.retroclash-sim
 
-  ❌ 27 packages failed to build:
+  ❌ 29 packages failed to build:
 
 - haskellPackages.bins
 - haskellPackages.acts
-- haskellPackages.finitary
-- haskellPackages.a-piece-of-flake
 - haskellPackages.emd
+- haskellPackages.finitary
 - haskellPackages.fir
+- haskellPackages.a-piece-of-flake
 - haskellPackages.hmatrix-backprop
 - haskellPackages.hmatrix-vector-sized
-- haskellPackages.ihp-datasync
+- haskellPackages.horde-ad
+- haskellPackages.ihp
+- haskellPackages.ihp-datasync-typescript
 - haskellPackages.ihp-graphql
 - haskellPackages.ihp-hspec
 - haskellPackages.ihp-ide
@@ -106,34 +107,56 @@ Commit: `210d6ea1b695f06024a65160517658de94254ae7`
 - haskellPackages.ihp-typed-sql
 - haskellPackages.ihp-welcome
 - haskellPackages.ihp-zip
+- haskellPackages.ox-arrays
 - haskellPackages.roc-id
-- haskellPackages.ihp
-- haskellPackages.ihp-datasync-typescript
+- haskellPackages.ihp-datasync
 - haskellPackages.hasktorch
-- haskellPackages.hasktorch-CudaHashMap
 - haskellPackages.dataframe-hasktorch
 - haskellPackages.ihaskell-dataframe
+- haskellPackages.hasktorch-CudaHashMap
 
-  ✅ 21 packages built:
+  ✅ 19 packages built:
 
-- haskellPackages.checked-literals
-- haskellPackages.clash-prelude
-- haskellPackages.clash-shockwaves
-- haskellPackages.ghc-typelits-extra
+- haskell.package-list
 - haskellPackages.ghc-typelits-knownnat
 - haskellPackages.ghc-typelits-natnormalise
-- haskellPackages.clash-prelude-hedgehog
-- haskellPackages.horde-ad
-- haskellPackages.ihp-context
+- haskellPackages.ghc-typelits-extra
+- haskellPackages.checked-literals
+- haskellPackages.clash-prelude
 - haskellPackages.clash-finite
+- haskellPackages.ihp-context
 - haskellPackages.ihp-modal
 - haskellPackages.ihp-pagehead
 - haskellPackages.matrix-static
 - haskellPackages.modular
 - haskellPackages.non-negative-time-diff
-- haskellPackages.ox-arrays
-- haskellPackages.clash-lib
+- haskellPackages.clash-prelude-hedgehog
 - haskellPackages.typerep-map
+- haskellPackages.clash-shockwaves
+- haskellPackages.clash-lib
 - haskellPackages.clash-ghc
-- haskell.package-list
 - haskellPackages.clash-shake
+
+---
+
+haskellPackages.ox-arrays
+<pre>[5 of 7] Compiling Data.Array.Strided.Arith.Internal ( ops/Data/Array/Strided/Arith/Internal.hs, dist/build/strided-array-ops/Data/Array/Strided/Arith/Internal.o, dist/build/strided-array-ops/Data/Array/Strided/Arith/Internal.dyn_o )
+[6 of 7] Compiling Data.Array.Strided.Arith ( ops/Data/Array/Strided/Arith.hs, dist/build/strided-array-ops/Data/Array/Strided/Arith.o, dist/build/strided-array-ops/Data/Array/Strided/Arith.dyn_o )
+[7 of 7] Compiling Data.Array.Strided ( ops/Data/Array/Strided.hs, dist/build/strided-array-ops/Data/Array/Strided.o, dist/build/strided-array-ops/Data/Array/Strided.dyn_o )
+[1 of 7] Compiling Data.Array.Strided.Arith.Internal.Lists.TH ( ops/Data/Array/Strided/Arith/Internal/Lists/TH.hs, dist/build/strided-array-ops/Data/Array/Strided/Arith/Internal/Lists/TH.p_o )
+[2 of 7] Compiling Data.Array.Strided.Arith.Internal.Lists ( ops/Data/Array/Strided/Arith/Internal/Lists.hs, dist/build/strided-array-ops/Data/Array/Strided/Arith/Internal/Lists.p_o )
+[3 of 7] Compiling Data.Array.Strided.Arith.Internal.Foreign ( ops/Data/Array/Strided/Arith/Internal/Foreign.hs, dist/build/strided-array-ops/Data/Array/Strided/Arith/Internal/Foreign.p_o )
+[4 of 7] Compiling Data.Array.Strided.Array ( ops/Data/Array/Strided/Array.hs, dist/build/strided-array-ops/Data/Array/Strided/Array.p_o )
+[5 of 7] Compiling Data.Array.Strided.Arith.Internal ( ops/Data/Array/Strided/Arith/Internal.hs, dist/build/strided-array-ops/Data/Array/Strided/Arith/Internal.p_o )
+[6 of 7] Compiling Data.Array.Strided.Arith ( ops/Data/Array/Strided/Arith.hs, dist/build/strided-array-ops/Data/Array/Strided/Arith.p_o )
+[7 of 7] Compiling Data.Array.Strided ( ops/Data/Array/Strided.hs, dist/build/strided-array-ops/Data/Array/Strided.p_o )
+cbits/arith.c:9:10: error:
+     fatal error: &#x27;threads.h&#x27; file not found
+        9 | #include &lt;threads.h&gt;
+          |          ^~~~~~~~~~~
+  |
+9 | #include &lt;threads.h&gt;
+  |          ^
+
+1 error generated.
+`clang&#x27; failed in phase `C Compiler&#x27;. (Exit code: 1)</pre>
