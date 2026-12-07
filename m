@@ -1,33 +1,27 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] justbuild: add ilkecan to maintainers
-Date: Mon, 07 Dec 2026 13:49:00 +0000
-Message-ID: <598771.patch.6af41189854c@nixpkgs.nixlore.dev>
-In-Reply-To: <598771@nixpkgs.nixlore.dev>
-References: <598771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
+Date: Mon, 07 Dec 2026 13:49:23 +0000
+Message-ID: <598757.rc4826255354@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.patch.e9d2c51f2bf9@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.patch.e9d2c51f2bf9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598771/commits/6af41189854c49940097c87525a2a5e7ab7ecf16
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4826255354
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/justbuild/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/rocm-modules/10/rccl/default.nix b/pkgs/development/rocm-modules/10/rccl/default.nix
+> @@ -116,15 +112,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    env.LDFLAGS = "${san}";
+>    postPatch = ''
+>      patchShebangs src tools
+> -    substituteInPlace CMakeLists.txt \
+> -      --replace-fail '${"\${HOST_OS_ID}"}' '"ubuntu"' \
+> -      --replace-fail 'target_include_directories(rccl PRIVATE ''${ROCM_SMI_INCLUDE_DIR})' \
+> -      'target_include_directories(rccl PRIVATE ''${ROCM_SMI_INCLUDE_DIRS})'
+> +    ${lib.optionalString buildTests ''
 
-diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
-index c16377f206e2..a00b60be8afe 100644
---- a/pkgs/by-name/ju/justbuild/package.nix
-+++ b/pkgs/by-name/ju/justbuild/package.nix
-@@ -208,6 +208,9 @@ stdenv.mkDerivation rec {
-     changelog = "https://github.com/just-buildsystem/justbuild/releases/tag/v${version}";
-     mainProgram = "just";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ clkamp ];
-+    maintainers = with lib.maintainers; [
-+      clkamp
-+      ilkecan
-+    ];
-   };
- }
+Where testing code is added I keep it separated as such. During the initial work I removed several instances of `substitueInPlace` that only applied when building tests. Here is an example where one needed to be added back. I did not attempt to isolate all the optional build deps/flags/fixes for all packages. Only for ones that had broken builds.
