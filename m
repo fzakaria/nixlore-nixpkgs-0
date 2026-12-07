@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geonkick: 3.9.0 -> 3.9.1
-Date: Mon, 07 Dec 2026 01:25:50 +0000
-Message-ID: <598542.patch.9f39bd89975f@nixpkgs.nixlore.dev>
-In-Reply-To: <598542@nixpkgs.nixlore.dev>
-References: <598542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.clash-prelude: enable tests
+Date: Mon, 07 Dec 2026 01:30:37 +0000
+Message-ID: <598541.c7468936429@nixpkgs.nixlore.dev>
+In-Reply-To: <598541@nixpkgs.nixlore.dev>
+References: <598541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598542/commits/9f39bd89975f8addf01d1544c1f824bba9a4a696
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598541#issuecomment-7468936429
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geonkick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/geonkick/package.nix b/pkgs/by-name/ge/geonkick/package.nix
-index a7a154ca1891..0eddaf4e70d9 100644
---- a/pkgs/by-name/ge/geonkick/package.nix
-+++ b/pkgs/by-name/ge/geonkick/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "geonkick";
--  version = "3.9.0";
-+  version = "3.9.1";
- 
-   src = fetchFromGitLab {
-     owner = "Geonkick-Synthesizer";
-     repo = "geonkick";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ihTj17r1hIWBT5yyOHycXYefaYdDs8jN5rTF0iy88GE=";
-+    hash = "sha256-hvkj2fUNqn2ZR0rt19pvd5H/HHh+9ZNfvbhjxGR1WNM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598541`
+Commit: `3a0dcab91248a2a3daba4fbf21a0660b64c38781`
+
+---
+### `x86_64-linux`
+
+  ⏩ 19 packages marked as broken and skipped:
+
+- haskellPackages.circuit-notation
+- haskellPackages.clash-verilog
+- haskellPackages.clash-finite
+- haskellPackages.clash-vhdl
+- haskellPackages.clashilator
+- haskellPackages.ice40-prim
+- haskellPackages.clash-systemverilog
+- haskellPackages.clash-prelude-quickcheck
+- haskellPackages.clash-multisignal
+- haskellPackages.retroclash-lib
+- haskellPackages.risc-v
+- haskellPackages.clash-protocols-base
+- haskellPackages.clash-vexriscv
+- haskellPackages.clash-protocols
+- haskellPackages.clash-lib-hedgehog_1_10_4
+- haskellPackages.lion
+- haskellPackages.lambdaya-bus
+- haskellPackages.retroclash-sim
+- haskellPackages.clash-lib-hedgehog
+
+  ✅ 6 packages built:
+
+- haskellPackages.clash-lib
+- haskellPackages.clash-prelude
+- haskellPackages.clash-prelude-hedgehog
+- haskellPackages.clash-ghc
+- haskellPackages.clash-shake
+- haskellPackages.clash-shockwaves
