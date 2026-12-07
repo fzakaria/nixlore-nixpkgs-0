@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_textsearch: 1.6.0 -> 1.6.1
-Date: Mon, 07 Dec 2026 12:06:03 +0000
-Message-ID: <598669.merged.1796645163@nixpkgs.nixlore.dev>
-In-Reply-To: <598669@nixpkgs.nixlore.dev>
-References: <598669@nixpkgs.nixlore.dev>
+Subject: Re: podman-tui: Podman cannot find any default service to connect
+Date: Mon, 07 Dec 2026 12:08:02 +0000
+Message-ID: <598595.c7481515840@nixpkgs.nixlore.dev>
+In-Reply-To: <598595@nixpkgs.nixlore.dev>
+References: <598595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598669
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598595#issuecomment-7481515840
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40378fb92b0e844eadb2c68c6ac5b8d433921f0d.
+Thanks for the info/pointers.
+
+In my case, because I'm running Podman rootless, executing `podman system connection add --default local unix:///run/user/$(id -u)/podman/podman.sock` solved the issue.
+
+I can see a default connection now created.
