@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/13]_openafs:_1.8.16.1_=E2=86=92_1.8.17,_packaging?= =?utf-8?q?_cleanup?=
-Date: Sun, 06 Dec 2026 22:05:22 +0000
-Message-ID: <597211.c7465820341@nixpkgs.nixlore.dev>
-In-Reply-To: <597211@nixpkgs.nixlore.dev>
-References: <597211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] security-wrappers: build with -static-pie
+Date: Mon, 07 Dec 2026 01:21:50 +0000
+Message-ID: <597236.r6214475793@nixpkgs.nixlore.dev>
+In-Reply-To: <597236@nixpkgs.nixlore.dev>
+References: <597236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597211#issuecomment-7465820341
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597236#pullrequestreview-6214475793
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #598487
+Approved.
+
+`nixosTests.wrappers` built fine on aarch64-linux for me, at least after rebasing on current nixos-unstable (c5553051)
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
