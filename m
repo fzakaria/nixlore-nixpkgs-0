@@ -1,94 +1,32 @@
-From: "Anund" <anundm@gmail.com>
+From: "Etienne Robert" <etiennerobert33@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/66] rocmPackages_10.rocalution: 7.2.4 -> 10.0
+Subject: [PATCH 3/4] nixos/networkmanager: reword ensureProfiles ordering release note
 Date: Mon, 07 Dec 2026 13:05:35 +0000
-Message-ID: <598757.patch.c4af27706409@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Message-ID: <598758.patch.9bb189b54f08@nixpkgs.nixlore.dev>
+In-Reply-To: <598758@nixpkgs.nixlore.dev>
+References: <598758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/c4af27706409d96c600030aa71a356b91c12da3e
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598758/commits/9bb189b54f08a933f5a27f997c35c7d6ee28689d
+X-GitHub-Login: etrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/rocm-modules/10/default.nix  |  2 +-
- .../rocm-modules/10/rocalution/default.nix    | 26 ++++++++++++++-----
- 2 files changed, 21 insertions(+), 7 deletions(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 64419a3ed83e..2dfee1a143c2 100644
---- a/pkgs/development/rocm-modules/10/default.nix
-+++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -151,7 +151,7 @@ let
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index e3bcf4977316..a67d916f9333 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -22,7 +22,7 @@
  
-       rocwmma = self.callPackage ./rocwmma { };
+ - The `boot.loader.refind` module and the `refind` package have been removed because upstream rEFInd was unmaintained.
  
--      #rocalution = self.callPackage ./rocalution { };
-+      rocalution = self.callPackage ./rocalution { };
+-- `NetworkManager-ensure-profiles.service`, which writes [](#opt-networking.networkmanager.ensureProfiles.profiles), now runs before `NetworkManager.service` instead of after it, so `network-online.target` waits for declarative profiles as it does for profiles in `/etc`. Customizations of this unit that need NetworkManager to be running, such as `nmcli` calls in its `postStart` or `after = [ "NetworkManager.service" ]` (which now forms an ordering cycle), should move to a separate unit ordered after `NetworkManager.service`.
++- `NetworkManager-ensure-profiles.service`, which writes [](#opt-networking.networkmanager.ensureProfiles.profiles), now runs before `NetworkManager.service` instead of after it, so `network-online.target` waits for declarative profiles like it does for profiles in `/etc`. Remove any `systemd.services.NetworkManager-ensure-profiles.after = [ "NetworkManager.service" ]` from your configuration: it now forms an ordering cycle. Move `nmcli` calls in this unit's `postStart` to a separate unit ordered after `NetworkManager.service`.
  
-       rocmlir = self.rocmlir-rock;
-       # 2026-10-20: no 10.0 update available
-diff --git a/pkgs/development/rocm-modules/10/rocalution/default.nix b/pkgs/development/rocm-modules/10/rocalution/default.nix
-index 8fd50e6fc589..beae8e2d3ec7 100644
---- a/pkgs/development/rocm-modules/10/rocalution/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocalution/default.nix
-@@ -17,12 +17,15 @@
-   buildTests ? false,
-   buildBenchmarks ? false,
-   buildSamples ? false,
--  gpuTargets ? clr.localGpuTargets or [ ], # gpuTargets = [ "gfx803" "gfx900:xnack-" "gfx906:xnack-" ... ]
-+  # gpuTargets = [ "gfx803" "gfx900:xnack-" "gfx906:xnack-" ... ]
-+  gpuTargets ? clr.localGpuTargets or [ ],
-+  # for tests
-+  rocalution,
- }:
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
  
- stdenv.mkDerivation (finalAttrs: {
--  pname = "rocalution";
--  version = "7.2.4";
-+  pname = "rocalution${clr.gpuArchSuffix}";
-+  version = "10.0";
- 
-   outputs = [
-     "out"
-@@ -39,10 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchFromGitHub {
-     owner = "ROCm";
--    repo = "rocALUTION";
--    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-yPM26e8tGNpPScIriAPRb+6OZfdpX4PgE0E9bmc3FkU=";
-+    repo = "rocm-libraries";
-+    tag = "therock-${finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocalution"
-+      "shared"
-+    ];
-+    hash = "sha256-fIntHp+NCC7v1tOnRq8W3tOSuSpdreC7CpUhkhui8xs=";
-   };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocalution";
- 
-   nativeBuildInputs = [
-     cmake
-@@ -90,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall =
-     lib.optionalString buildTests ''
-       mkdir -p $test/bin
-+      mv $out/bin/rocalution $test/bin
-       mv $out/bin/rocalution-test $test/bin
-     ''
-     + lib.optionalString buildBenchmarks ''
-@@ -111,6 +120,11 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
- 
-   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+  passthru.tests.rocalutionTested = rocalution.override {
-+    buildTests = true;
-+    buildBenchmarks = true;
-+    buildSamples = true;
-+  };
- 
-   meta = {
-     description = "Iterative sparse solvers for ROCm";
