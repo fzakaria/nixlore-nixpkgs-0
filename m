@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] nettle: point attr to nettle 4.x
+Subject: [PATCH 24/38] {lib,}filezilla: nettle -> nettle_4
 Date: Mon, 07 Dec 2026 22:58:10 +0000
-Message-ID: <598990.closed.1796684290@nixpkgs.nixlore.dev>
+Message-ID: <598990.patch.a4b2a9335384@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/a4b2a933538454a763a28268ed1cb70feb558bed
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207225810.2bvQuifZihDz37uACZATcsYk6Gb6W-i9quc59NFxhjY@z>
 
-Closed without merging.
+[nixlore: commit a4b2a933538454a763a28268ed1cb70feb558bed is not available, so this message has no patch.]
