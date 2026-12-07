@@ -1,37 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.13.1 -> 9.14.0
-Date: Mon, 07 Dec 2026 23:27:15 +0000
-Message-ID: <598353.c7499442105@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 23:38:06 +0000
+Message-ID: <598353.r6231539863@nixpkgs.nixlore.dev>
 In-Reply-To: <598353@nixpkgs.nixlore.dev>
 References: <598353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598353#issuecomment-7499442105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598353#pullrequestreview-6231539863
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> ❌ 3 packages failed to build:
+> 
+> * python314Packages.openai-agents
+> * agentic-radar
+> * python313Packages.openai-agents
 
-Command: `nixpkgs-review pr 598353`
-Commit: `d214edbc2a92afb8ff23b3faaa528dd90138a13f`
+also broken in master
 
----
-### `x86_64-linux`
-
-  ❌ 3 packages failed to build:
-
-- python314Packages.openai-agents
-- agentic-radar
-- python313Packages.openai-agents
-
-  ✅ 5 packages built:
-
-- python313Packages.twilio
-- python314Packages.twilio
-- tests.home-assistant-components.twilio
-- tests.home-assistant-components.twilio_call
-- authentik
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
