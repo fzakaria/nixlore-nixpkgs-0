@@ -1,17 +1,15 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-m17n: 5.1.8 -> 5.1.9
-Date: Mon, 07 Dec 2026 09:28:17 +0000
-Message-ID: <598413.r6218626752@nixpkgs.nixlore.dev>
-In-Reply-To: <598413@nixpkgs.nixlore.dev>
-References: <598413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sumo:_1.28.0_=E2=86=92_1.29.0?=
+Date: Mon, 07 Dec 2026 09:32:17 +0000
+Message-ID: <598346.merged.1796635937@nixpkgs.nixlore.dev>
+In-Reply-To: <598346@nixpkgs.nixlore.dev>
+References: <598346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598413#pullrequestreview-6218626752
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598346
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Holiu618 <Holiu618@users.noreply.github.com>
+Merged into master as fcc9b69fa9f9cbe61b74e8ae67d93268b1b74efe.
