@@ -1,59 +1,17 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "ttherealdev" <ttherealdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jags: 4.3.2 -> 5.0.2
-Date: Mon, 07 Dec 2026 05:28:43 +0000
-Message-ID: <598613.patch.d954cd289be1@nixpkgs.nixlore.dev>
-In-Reply-To: <598613@nixpkgs.nixlore.dev>
-References: <598613@nixpkgs.nixlore.dev>
+Subject: Re: obsidian: crash at startup "Cannot read properties of undefined (reading 'origin')" on Electron 45
+Date: Mon, 07 Dec 2026 05:32:21 +0000
+Message-ID: <598604.c7472841481@nixpkgs.nixlore.dev>
+In-Reply-To: <598604@nixpkgs.nixlore.dev>
+References: <598604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598613/commits/d954cd289be1a15a3915979101712b77c259ce86
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598604#issuecomment-7472841481
+X-GitHub-Login: ttherealdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jags/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+Screenshot of the error dialog:
 
-diff --git a/pkgs/by-name/ja/jags/package.nix b/pkgs/by-name/ja/jags/package.nix
-index 23e27b6e4c88..bc6cffed2e7d 100644
---- a/pkgs/by-name/ja/jags/package.nix
-+++ b/pkgs/by-name/ja/jags/package.nix
-@@ -5,29 +5,28 @@
-   gfortran,
-   blas,
-   lapack,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "JAGS";
--  version = "4.3.2";
-+  version = "5.0.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mcmc-jags/JAGS-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-hx9VavQDp8LOag8C8Vz4WlcnY+CT0mZY66xVxKtHL8g=";
-+    sha256 = "sha256-gBQ+I/xv7KAdTM5ED9j2qoZaAzM+02uvngzjCo+eOuo=";
-   };
- 
--  nativeBuildInputs = [ gfortran ];
-+  nativeBuildInputs = [
-+    gfortran
-+    pkg-config
-+  ];
- 
-   buildInputs = [
-     blas
-     lapack
-   ];
- 
--  configureFlags = [
--    "--with-blas=-lblas"
--    "--with-lapack=-llapack"
--  ];
--
-   meta = {
-     description = "Just Another Gibbs Sampler";
-     mainProgram = "jags";
+https://github.com/user-attachments/assets/7e2d2b0d-e1cc-4a07-978a-a4eab980c239
