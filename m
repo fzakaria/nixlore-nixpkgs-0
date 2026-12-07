@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymiele: 0.6.3 -> 0.6.4
-Date: Mon, 07 Dec 2026 21:48:00 +0000
-Message-ID: <598762.r6230207088@nixpkgs.nixlore.dev>
-In-Reply-To: <598762@nixpkgs.nixlore.dev>
-References: <598762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wyoming: 1.11.0 -> 1.12.0
+Date: Mon, 07 Dec 2026 21:49:24 +0000
+Message-ID: <598769.r6230226022@nixpkgs.nixlore.dev>
+In-Reply-To: <598769@nixpkgs.nixlore.dev>
+References: <598769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598762#pullrequestreview-6230207088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598769#pullrequestreview-6230226022
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
