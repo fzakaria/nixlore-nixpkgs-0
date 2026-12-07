@@ -1,40 +1,54 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/51] fzssh: nettle -> nettle_4
-Date: Mon, 07 Dec 2026 22:58:24 +0000
-Message-ID: <598990.patch.239d20942e07@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/51] octavePackages.general: nettle -> nettle_4
+Date: Mon, 07 Dec 2026 22:58:25 +0000
+Message-ID: <598990.patch.c1ceeeb20317@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/239d20942e07185ee21382405d14c0028a46c87f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/c1ceeeb203170ac491fe45a39cae1ae712e2f1e6
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fz/fzssh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/octave-modules/general/default.nix | 4 ++--
+ pkgs/top-level/octave-packages.nix                  | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fz/fzssh/package.nix b/pkgs/by-name/fz/fzssh/package.nix
-index fa0b1ac2cc6a..57fe499c49fe 100644
---- a/pkgs/by-name/fz/fzssh/package.nix
-+++ b/pkgs/by-name/fz/fzssh/package.nix
-@@ -5,7 +5,7 @@
-   libargon2,
-   libfilezilla,
-   meson,
+diff --git a/pkgs/development/octave-modules/general/default.nix b/pkgs/development/octave-modules/general/default.nix
+index b0f8ece425b1..86bf51f4d498 100644
+--- a/pkgs/development/octave-modules/general/default.nix
++++ b/pkgs/development/octave-modules/general/default.nix
+@@ -4,7 +4,7 @@
+   fetchurl,
+   pkg-config,
+   autoreconfHook,
 -  nettle,
 +  nettle_4,
-   ninja,
-   pkg-config,
-   stdenv,
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+ }:
+ 
+ buildOctavePackage rec {
+@@ -22,7 +22,7 @@ buildOctavePackage rec {
+   ];
+ 
    buildInputs = [
-     libargon2
-     libfilezilla
 -    nettle
 +    nettle_4
    ];
  
-   doCheck = true;
+   # autoreconfHook provides an autoreconfPhase that is run as a
+diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
+index 4d1a19bdf688..3c123a56c5f9 100644
+--- a/pkgs/top-level/octave-packages.nix
++++ b/pkgs/top-level/octave-packages.nix
+@@ -107,7 +107,7 @@ makeScope newScope (
+     ga = callPackage ../development/octave-modules/ga { };
+ 
+     general = callPackage ../development/octave-modules/general {
+-      nettle = pkgs.nettle;
++      nettle_4 = pkgs.nettle_4;
+     };
+ 
+     generate_html = callPackage ../development/octave-modules/generate_html { };
