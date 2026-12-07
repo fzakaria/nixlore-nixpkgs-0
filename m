@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fractuscontext" <fractuscontext@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: 3.96.3 -> 3.97.1
-Date: Sun, 06 Dec 2026 18:56:35 +0000
-Message-ID: <596521.merged.1796583395@nixpkgs.nixlore.dev>
-In-Reply-To: <596521@nixpkgs.nixlore.dev>
-References: <596521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex-dlls: init at 2612
+Date: Mon, 07 Dec 2026 05:03:49 +0000
+Message-ID: <596488.c7472349286@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596521
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7472349286
+X-GitHub-Login: fractuscontext
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ac553a6686db26c1b8e901bed47565edf369d5a.
+> Can we compile them offline and bundle the compiled files with the derivation? My concern with using the OS service is whether the compiled shaders are specific to the build machine’s GPU (meaning ones built on an M5 may not work on an M1). Though maybe for DXMT, that won’t matterin practice.
+
+Short Answer: Yes
+Long Answer: https://github.com/fractuscontext/wine-darwin-nix/blob/main/pkgs/dxmt_0_81/shaders-from-source.patch
