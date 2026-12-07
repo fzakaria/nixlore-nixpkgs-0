@@ -1,33 +1,27 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl5Packages.PDFAPI2: 2.045 -> 2.049
-Date: Mon, 07 Dec 2026 17:53:13 +0000
-Message-ID: <598851.c7491068595@nixpkgs.nixlore.dev>
-In-Reply-To: <598851@nixpkgs.nixlore.dev>
-References: <598851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duperemove: modernize
+Date: Mon, 07 Dec 2026 17:55:04 +0000
+Message-ID: <598832.rc4829674018@nixpkgs.nixlore.dev>
+In-Reply-To: <598832.patch.c8a93fdf07ac@nixpkgs.nixlore.dev>
+References: <598832@nixpkgs.nixlore.dev> <598832.patch.c8a93fdf07ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598851#issuecomment-7491068595
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598832#discussion_r4829674018
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/du/duperemove/package.nix b/pkgs/by-name/du/duperemove/package.nix
+> @@ -42,18 +40,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      xxhash
+>    ];
+>  
+> -  makeFlags = [
+> -    "PREFIX=${placeholder "out"}"
+> -    "VERSION=v${finalAttrs.version}"
+> -  ];
+> +  env = {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review rev HEAD`
-Commit: `15de8a06514adf183a7be5ccaeab4b29e38b7f4c`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- perlPackages.PDFAPI2 (perl5Packages.PDFAPI2)
-- perlPackages.TextLayout (perl5Packages.TextLayout)
-- perlPackages.AppMusicChordPro (perl5Packages.AppMusicChordPro)
-
----
-
-Assisted by Claude Code (Claude Opus 5.5).
+Is env instead of make flags the new standard?
