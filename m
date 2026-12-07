@@ -1,42 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.finetuning-scheduler: 2.14.1 -> 2.15.0
-Date: Mon, 07 Dec 2026 23:53:17 +0000
-Message-ID: <599016.patch.d9cf3e2a51b6@nixpkgs.nixlore.dev>
-In-Reply-To: <599016@nixpkgs.nixlore.dev>
-References: <599016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.canopen: disable flaky timing tests
+Date: Mon, 07 Dec 2026 23:54:17 +0000
+Message-ID: <599009.c7500013225@nixpkgs.nixlore.dev>
+In-Reply-To: <599009@nixpkgs.nixlore.dev>
+References: <599009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599016/commits/d9cf3e2a51b6c9b26eb1bfeac8f692af87450299
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599009#issuecomment-7500013225
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/speediedan/finetuning-scheduler/compare/v2.14.1...v2.15.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/speediedan/finetuning-scheduler/blob/v2.15.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599009`
+Commit: [`dd529e0ccfab24a55dee27efadc1e2fa57ce2af1`](https://github.com/NixOS/nixpkgs/commit/dd529e0ccfab24a55dee27efadc1e2fa57ce2af1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd529e0ccfab24a55dee27efadc1e2fa57ce2af1..pull/599009/head))
+Merge: [`196227bed5c6aed9b764cbf5525687790517e84e`](https://github.com/NixOS/nixpkgs/commit/196227bed5c6aed9b764cbf5525687790517e84e)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/47948085549/attempts/1
+
 ---
- .../python-modules/finetuning-scheduler/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/development/python-modules/finetuning-scheduler/default.nix b/pkgs/development/python-modules/finetuning-scheduler/default.nix
-index 418a32beb1a1..c1bb331ef6d9 100644
---- a/pkgs/development/python-modules/finetuning-scheduler/default.nix
-+++ b/pkgs/development/python-modules/finetuning-scheduler/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "finetuning-scheduler";
--  version = "2.14.1";
-+  version = "2.15.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "speediedan";
-     repo = "finetuning-scheduler";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OUDYqruMHBmr8ZMIg9A/VnOjf6REyxVsMYX4EdO7WHo=";
-+    hash = "sha256-6WIX9tj+AJ2ksznpo7hLHqwei0i/YnSsgu2P/koLwwg=";
-   };
- 
-   build-system = [ setuptools ];
+- python314Packages.canopen
+- python313Packages.canopen
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.canopen
+- python314Packages.canopen
