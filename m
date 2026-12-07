@@ -1,56 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: rename from nixos-rebuild-ng
-Date: Wed, 09 Dec 2026 22:35:57 +0000
-Message-ID: <599922.c7568144148@nixpkgs.nixlore.dev>
-In-Reply-To: <599922@nixpkgs.nixlore.dev>
-References: <599922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iets: 0.3.0 -> 0.4.1
+Date: Mon, 07 Dec 2026 22:12:39 +0000
+Message-ID: <598974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599922#issuecomment-7568144148
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598974
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/numtide/iets/releases/tag/v0.4.0
+Changelog: https://github.com/numtide/iets/releases/tag/v0.4.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 599922 --additional-package nixos-rebuild.tests`
-Commit: `0a8b1cd0622603ce7eab37050bf491676f910a57`
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 6 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- lixPackageSets.lix_2_95.nixos-rebuild-ng
-- lixPackageSets.lix_2_96.nixos-rebuild-ng
-- lixPackageSets.stable.nixos-rebuild-ng
-- nixos-rebuild-ng
-- lixPackageSets.git.nixos-rebuild-ng
-- lixPackageSets.latest.nixos-rebuild-ng
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 5 tests built:
-
-- nixos-rebuild.tests.linters
-- nixos-rebuild.tests.repl
-- nixos-rebuild.tests.nixos-rebuild-specialisations
-- nixos-rebuild.tests.nixos-rebuild-store-path
-- nixos-rebuild.tests.nixos-rebuild-target-host
-
-  ✅ 8 packages built:
-
-- lixPackageSets.git.nixos-rebuild
-- lixPackageSets.lix_2_96.nixos-rebuild
-- lixPackageSets.stable.nixos-rebuild (lixPackageSets.latest.nixos-rebuild, lixPackageSets.lix_2_95.nixos-rebuild)
-- nixos-rebuild
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
+GitHub: https://github.com/NixOS/nixpkgs/pull/598974
+base-commit: aba4e3b655afb023e6efafca18302604de8fe583
