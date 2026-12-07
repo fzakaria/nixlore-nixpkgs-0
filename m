@@ -1,50 +1,67 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [26.11] chatgpt: 26.1117.41037 -> 26.1201.41126
-Date: Mon, 07 Dec 2026 02:44:33 +0000
-Message-ID: <598565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] chatgpt: 26.1117.41037 -> 26.1120.50957
+Date: Mon, 07 Dec 2026 02:44:34 +0000
+Message-ID: <598565.patch.712ee1ad463a@nixpkgs.nixlore.dev>
+In-Reply-To: <598565@nixpkgs.nixlore.dev>
+References: <598565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598565/commits/712ee1ad463ac07ce3449f754e9c66edacf63dc2
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://learn.chatgpt.com/docs/changelog?type=codex-app
+(cherry picked from commit d125f89af3f56e45365e36015d17759d338cc420)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598565
-base-commit: ad754f81efd7a0b0bb1a27fab466e4480e60a7f3
+ pkgs/by-name/ch/chatgpt/source.json | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chatgpt/source.json b/pkgs/by-name/ch/chatgpt/source.json
+index c4bd113b522e..35d7840ae5ef 100644
+--- a/pkgs/by-name/ch/chatgpt/source.json
++++ b/pkgs/by-name/ch/chatgpt/source.json
+@@ -1,30 +1,30 @@
+ {
+   "aarch64-darwin": {
+-    "version": "26.1117.41037",
++    "version": "26.1120.50957",
+     "src": {
+-      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1117.41037.zip",
+-      "hash": "sha256-vApC0Bqb3t4cHCuHYVGoGFYNax6vH0WuQC09IinDQiA="
++      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1120.50957.zip",
++      "hash": "sha256-LBZnH8qtUpGi9r4TXhKClh1TQmOcPbVVFKGvGogd3m8="
+     }
+   },
+   "aarch64-linux": {
+-    "version": "26.1117.41037",
++    "version": "26.1120.50957",
+     "src": {
+-      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1117.41037_arm64.deb",
+-      "hash": "sha256-cUFG6cZnsmob1OV2M8VEM0qe1Hw5mYm/2Yz3ZBQL3FM="
++      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1120.50957_arm64.deb",
++      "hash": "sha256-0RrbmhPSG8X1FIhZJCB68OhompeDKFUOOkOJWmlgPYk="
+     },
+     "primaryRuntime": null
+   },
+   "x86_64-linux": {
+-    "version": "26.1117.41037",
++    "version": "26.1120.50957",
+     "src": {
+-      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1117.41037_amd64.deb",
+-      "hash": "sha256-gw4lG2ykrUX+aQQSenkOjwD3wm7UyAOUc/cyPHxOJpI="
++      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1120.50957_amd64.deb",
++      "hash": "sha256-6Ks435bWBw/V1FgqYGSQY3coJDu1Kentrhmz8KbmZNI="
+     },
+     "primaryRuntime": {
+-      "version": "26.1119.11507",
++      "version": "26.1123.11515",
+       "src": {
+-        "url": "https://persistent.oaistatic.com/codex-primary-runtime/26.1119.11507/codex-primary-runtime-linux-x64-26.1119.11507.tar.xz",
+-        "hash": "sha256-0vxX4MO9Fm++ofbjzFZf0UQygLDRplX3V8ldwg74lBQ="
++        "url": "https://persistent.oaistatic.com/codex-primary-runtime/26.1123.11515/codex-primary-runtime-linux-x64-26.1123.11515.tar.xz",
++        "hash": "sha256-IOJD95HPCqhzgLp8eseXcQDRE63Bl+32XilEp2XQC4k="
+       }
+     }
+   }
