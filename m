@@ -1,38 +1,40 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/51] opendht: remove explicit nettle dependency
-Date: Mon, 07 Dec 2026 22:57:50 +0000
-Message-ID: <598990.patch.1152d478d520@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/51] gpclient: remove unused nettle dependency
+Date: Mon, 07 Dec 2026 22:57:51 +0000
+Message-ID: <598990.patch.999fb6e76390@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/1152d478d52042a2701607ac1f09e10de79f7d97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/999fb6e76390dfb4687e15e6b318099ebc3495eb
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opendht/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/gp/gpclient/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/opendht/package.nix b/pkgs/by-name/op/opendht/package.nix
-index 3b7072ef5167..0c703e54fa2c 100644
---- a/pkgs/by-name/op/opendht/package.nix
-+++ b/pkgs/by-name/op/opendht/package.nix
-@@ -5,7 +5,6 @@
-   cmake,
-   pkg-config,
-   asio,
+diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
+index f4792effbeba..394aea30b66f 100644
+--- a/pkgs/by-name/gp/gpclient/package.nix
++++ b/pkgs/by-name/gp/gpclient/package.nix
+@@ -24,7 +24,7 @@
+   lz4,
+   makeBinaryWrapper,
+   net-tools,
 -  nettle,
-   gnutls,
-   msgpack-cxx,
-   readline,
-@@ -40,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     asio
-     fmt
++  nettle_4,
+   nix-update-script,
+   openresolv,
+   openssl,
+@@ -109,7 +109,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # used for vendored openconnect
+     libxml2
+     lz4
 -    nettle
-     gnutls
-     msgpack-cxx
-     readline
++    nettle_4
+     openssl
+     p11-kit
+     zlib
