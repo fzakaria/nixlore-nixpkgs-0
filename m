@@ -1,53 +1,57 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitfocus-companion: 5.1.3 -> 5.1.4
-Date: Mon, 07 Dec 2026 16:37:58 +0000
-Message-ID: <598823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitfocus-companion: 5.1.3 -> 5.1.4
+Date: Mon, 07 Dec 2026 16:37:59 +0000
+Message-ID: <598823.patch.6d712343186a@nixpkgs.nixlore.dev>
+In-Reply-To: <598823@nixpkgs.nixlore.dev>
+References: <598823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598823/commits/6d712343186acfc7e26dfe155d26d01530e1a87e
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to [changolog](https://github.com/bitfocus/companion/releases/tag/v5.1.4)
-
-Also removed "v" from the version info patch to avoid printing `vv5.1.4` in the bottom left corner of the webinterface. Tbh this edit was a bit of a shot in the blue, so maybe have an extra eye if that might have unforseen consequences.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598823
-base-commit: 7dee6b01c1dd7fdeb26ef13916b4c10bf1ed64cf
+ pkgs/by-name/bi/bitfocus-companion/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
+index 09f6c4a2f696..7f568a802ba2 100644
+--- a/pkgs/by-name/bi/bitfocus-companion/package.nix
++++ b/pkgs/by-name/bi/bitfocus-companion/package.nix
+@@ -40,7 +40,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "bitfocus-companion";
+-  version = "5.1.3";
++  version = "5.1.4";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -49,14 +49,14 @@ stdenv.mkDerivation rec {
+     owner = "bitfocus";
+     repo = "companion";
+     tag = "v${version}";
+-    hash = "sha256-drg4hvKL2yB+kg4BjOo7yg38UgOE0gUupMee4PAQD2w=";
++    hash = "sha256-MOlSAO5A38UXSr9ZIUEBPhaZOBCGgs1PlAvi5S95eSs=";
+   };
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+   postPatch = ''
+     # patch out git calls to generate version strings.
+-    substituteInPlace tools/lib.mts --replace-fail "return await fcn()" "return \"v${version}\" as unknown as T"
++    substituteInPlace tools/lib.mts --replace-fail "return await fcn()" "return \"${version}\" as unknown as T"
+ 
+     # remove yarn config options which require network access at install time
+     printf "nodeLinker: node-modules\nenableScripts: false\n" > .yarnrc.yml
+@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
+ 
+   offlineCache = yarn-berry.fetchYarnBerryDeps {
+     inherit src missingHashes;
+-    hash = "sha256-tUSNx846Lc3Gjgd+mgUfWFmsYgbnrDtd2aW1d2VhcUk=";
++    hash = "sha256-XqplNcR/if+lsAJai9AGTMfcrvxH5AAAsAwbQP/Hqa8=";
+   };
+ 
+   env = {
