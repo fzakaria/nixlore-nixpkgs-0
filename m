@@ -1,51 +1,54 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openloco: 26.11 -> 26.12
-Date: Mon, 07 Dec 2026 01:32:30 +0000
-Message-ID: <598543.patch.bbf2a01c84e7@nixpkgs.nixlore.dev>
-In-Reply-To: <598543@nixpkgs.nixlore.dev>
-References: <598543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.clash-prelude: enable tests
+Date: Mon, 07 Dec 2026 01:32:46 +0000
+Message-ID: <598541.c7468969852@nixpkgs.nixlore.dev>
+In-Reply-To: <598541@nixpkgs.nixlore.dev>
+References: <598541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598543/commits/bbf2a01c84e70efe8dd40ab12d16158b12bf4ed0
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598541#issuecomment-7468969852
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenLoco/OpenLoco/releases/tag/v26.12
-https://github.com/OpenLoco/OpenLoco/compare/v26.11...v26.12
----
- pkgs/by-name/op/openloco/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openloco/package.nix b/pkgs/by-name/op/openloco/package.nix
-index 19846f6c3bee..0717da39e538 100644
---- a/pkgs/by-name/op/openloco/package.nix
-+++ b/pkgs/by-name/op/openloco/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openloco";
--  version = "26.11";
-+  version = "26.12";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "OpenLoco";
-     repo = "OpenLoco";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kMOpyiinfvaxpBPmkuPlbtfyrMiXvV1AKgVvVYxc8hE=";
-+    hash = "sha256-efC2r79NFAwSnw7IRB2KsPBY99Yc07vs5mP5LIddsfY=";
-   };
- 
-   postPatch = ''
-@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
-   versionCheckKeepEnvironment = lib.optionals stdenv.hostPlatform.isDarwin [ "CFFIXED_USER_HOME" ];
- 
-   passthru = {
--    commit = "972a18d";
-+    commit = "9850301";
-     objects-version = "0.1.13";
-     sfl-version = "2.2.0";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598541`
+Commit: `3a0dcab91248a2a3daba4fbf21a0660b64c38781`
+
+---
+### `aarch64-darwin`
+
+  ⏩ 19 packages marked as broken and skipped:
+
+- haskellPackages.circuit-notation
+- haskellPackages.clash-finite
+- haskellPackages.clash-verilog
+- haskellPackages.clash-vhdl
+- haskellPackages.clashilator
+- haskellPackages.ice40-prim
+- haskellPackages.clash-systemverilog
+- haskellPackages.clash-prelude-quickcheck
+- haskellPackages.retroclash-lib
+- haskellPackages.clash-multisignal
+- haskellPackages.risc-v
+- haskellPackages.clash-protocols-base
+- haskellPackages.lambdaya-bus
+- haskellPackages.lion
+- haskellPackages.clash-protocols
+- haskellPackages.retroclash-sim
+- haskellPackages.clash-vexriscv
+- haskellPackages.clash-lib-hedgehog_1_10_4
+- haskellPackages.clash-lib-hedgehog
+
+  ✅ 6 packages built:
+
+- haskellPackages.clash-prelude
+- haskellPackages.clash-prelude-hedgehog
+- haskellPackages.clash-shockwaves
+- haskellPackages.clash-lib
+- haskellPackages.clash-ghc
+- haskellPackages.clash-shake
