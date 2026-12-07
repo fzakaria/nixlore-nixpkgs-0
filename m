@@ -1,15 +1,15 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clion,rider: can no longer be updated due to dependencies on unmaintained components
-Date: Sun, 06 Dec 2026 14:31:47 +0000
-Message-ID: <590447.c7459070860@nixpkgs.nixlore.dev>
-In-Reply-To: <590447@nixpkgs.nixlore.dev>
-References: <590447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb_118: 11.8.9 -> 11.8.10
+Date: Mon, 07 Dec 2026 09:50:13 +0000
+Message-ID: <590444.closed.1796637013@nixpkgs.nixlore.dev>
+In-Reply-To: <590444@nixpkgs.nixlore.dev>
+References: <590444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590447#issuecomment-7459070860
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590444
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream says this issue will be resolved in the next 2026.3 release: https://youtrack.jetbrains.com/issue/RIDER-145928/
+Closed without merging.
