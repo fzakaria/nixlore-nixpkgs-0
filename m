@@ -1,40 +1,40 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/51] wslay: pin to nettle_3
-Date: Mon, 07 Dec 2026 22:58:12 +0000
-Message-ID: <598990.patch.edba1ce4e8e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/51] viking: pin nettle_3
+Date: Mon, 07 Dec 2026 22:58:13 +0000
+Message-ID: <598990.patch.a81164ab88bb@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/edba1ce4e8e9dcc6079601a35ed72d7ac5deb9c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/a81164ab88bbf274b92751ddc6176a875107f3e7
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ws/wslay/package.nix | 4 ++--
+ pkgs/by-name/vi/viking/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ws/wslay/package.nix b/pkgs/by-name/ws/wslay/package.nix
-index 229d1e335859..6d4a29c432c8 100644
---- a/pkgs/by-name/ws/wslay/package.nix
-+++ b/pkgs/by-name/ws/wslay/package.nix
-@@ -6,7 +6,7 @@
-   cunit,
-   sphinx,
-   autoreconfHook,
+diff --git a/pkgs/by-name/vi/viking/package.nix b/pkgs/by-name/vi/viking/package.nix
+index fc726f7b40ae..60d4c4a7b42e 100644
+--- a/pkgs/by-name/vi/viking/package.nix
++++ b/pkgs/by-name/vi/viking/package.nix
+@@ -30,7 +30,7 @@
+   withMBTiles ? true,
+   sqlite,
+   withMd5Hash ? true,
 -  nettle,
 +  nettle_3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sphinx
-   ];
- 
--  buildInputs = [ nettle ];
-+  buildInputs = [ nettle_3 ];
- 
-   doCheck = true;
+   withOAuth ? true,
+   liboauth,
+   withRealtimeGPSTracking ? (!stdenv.hostPlatform.isDarwin),
+@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional withMagic file
+   ++ lib.optional withMapnik mapnik
+   ++ lib.optional withMBTiles sqlite
+-  ++ lib.optional withMd5Hash nettle
++  ++ lib.optional withMd5Hash nettle_3
+   ++ lib.optional withOAuth liboauth
+   ++ lib.optional withRealtimeGPSTracking gpsd;
  
