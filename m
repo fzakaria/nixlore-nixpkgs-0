@@ -1,92 +1,49 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "declarative-dale" <declarative-dale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] fetchgit: warn for implicit leaveDotGit == true and encourage postCheckout
-Date: Mon, 07 Dec 2026 02:03:28 +0000
-Message-ID: <598553.patch.ce1b3c8c18f0@nixpkgs.nixlore.dev>
-In-Reply-To: <598553@nixpkgs.nixlore.dev>
-References: <598553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add libvhdi
+Date: Mon, 07 Dec 2026 02:03:53 +0000
+Message-ID: <598554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598553/commits/ce1b3c8c18f05fdc5da283fb9efb5228a231e4a7
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598554
+X-GitHub-Login: declarative-dale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgit/default.nix  | 7 ++++++-
- pkgs/build-support/fetchgit/tests.nix    | 6 ++++--
- pkgs/build-support/fetchgithub/tests.nix | 3 +--
- 3 files changed, 11 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index cb5243496138..a64608947cee 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -219,7 +219,12 @@ lib.makeOverridable (
-                   * `leaveDotGit = true` for the legacy behaviour.
-                 '' true
-               else
--                true
-+                lib.warn ''
-+                  ${name} ${url}@${(lib.revOrTag rev tag)}:
-+                  `leaveDotGit` is implicitly switched on when switching on `deepClone` or `fetchTags` without a non-empty `postCheckout`, which makes the result FOD less reproducible.
-+                  * Set `leaveDotGit = false` and place extra Git commands inside `postCheckout` to enhance reproducibility, or
-+                  * Set `leaveDotGit = true` explicitly to silence this warning.
-+                '' true
-             else
-               false;
-           nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
-diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
-index 375a9fe5d61f..8245152edced 100644
---- a/pkgs/build-support/fetchgit/tests.nix
-+++ b/pkgs/build-support/fetchgit/tests.nix
-@@ -62,6 +62,7 @@
-     url = "https://github.com/NixOS/nix";
-     rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
-     deepClone = true;
-+    leaveDotGit = true;
-     hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
-     postFetch = ''
-       rm -r $out/.git
-@@ -82,6 +83,7 @@
-     url = "https://github.com/NixOS/nix";
-     rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
-     deepClone = true;
-+    leaveDotGit = true;
-     postFetch = ''
-       { git -C "$out" rev-parse HEAD~1 || echo "git rev-parse HEAD~1 failed"; } | tee "$out"/parent_commit.txt
-       rm -r $out/.git
-@@ -106,6 +108,7 @@
-     url = "https://github.com/NixOS/nix";
-     tag = "2.3.15";
-     deepClone = true;
-+    leaveDotGit = true;
-     postFetch = ''
-       rm -r "$out"/.git
-     '';
-@@ -200,9 +203,8 @@
-     rev = "26473335b84ead88ee0a3b649b1c7fa4a91cfd4a";
-     sha256 = "sha256-3zWogs6EZBnzUfz6gBnigETTKGYl9KFKFgsy6Bl4DME=";
-     deepClone = true;
-+    leaveDotGit = true;
-     fetchSubmodules = true;
--    # deepClone implies leaveDotGit, so delete the .git directory after
--    # fetching to distinguish from the submodule-leave-git-deep test.
-     postFetch = "rm -r $out/.git";
-   };
- 
-diff --git a/pkgs/build-support/fetchgithub/tests.nix b/pkgs/build-support/fetchgithub/tests.nix
-index 443bd052fcb6..0efafd13f4da 100644
---- a/pkgs/build-support/fetchgithub/tests.nix
-+++ b/pkgs/build-support/fetchgithub/tests.nix
-@@ -87,9 +87,8 @@
-     rev = "26473335b84ead88ee0a3b649b1c7fa4a91cfd4a";
-     sha256 = "sha256-3zWogs6EZBnzUfz6gBnigETTKGYl9KFKFgsy6Bl4DME=";
-     deepClone = true;
-+    leaveDotGit = true;
-     fetchSubmodules = true;
--    # deepClone implies leaveDotGit, so delete the .git directory after
--    # fetching to distinguish from the submodule-leave-git-deep test.
-     postFetch = "rm -r $out/.git";
-   };
- 
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598554
+base-commit: b3bb3fe0a2f147ef01f4bed37cfba69088d8f6d8
