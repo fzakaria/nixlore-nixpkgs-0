@@ -1,51 +1,55 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isabelle.cvc5: fix build with cmake 4.5
-Date: Mon, 07 Dec 2026 01:42:29 +0000
-Message-ID: <598546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isabelle.cvc5: fix build with cmake 4.5
+Date: Mon, 07 Dec 2026 01:42:30 +0000
+Message-ID: <598546.patch.2ebab8796b07@nixpkgs.nixlore.dev>
+In-Reply-To: <598546@nixpkgs.nixlore.dev>
+References: <598546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598546/commits/2ebab8796b073900b7192b74e8835447cf956a24
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pulls out the cvc5 fix that is in #596822 (thanks @ETCaton ) so that it can be merged quickly, and easily backported. The patch applies cleanly to the older version, and I've verified that it builds isabelle on aarch64-linux.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-Authored-By: Eamon Caton <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598546
-base-commit: cb0825c061d17a0112b0dadcf49b680a896fefc4
+ pkgs/by-name/is/isabelle/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+index 364d1613c35a..277fa5e14b7d 100644
+--- a/pkgs/by-name/is/isabelle/package.nix
++++ b/pkgs/by-name/is/isabelle/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   callPackage,
+   fetchurl,
++  fetchpatch,
+   fetchFromGitHub,
+   gcc14Stdenv,
+   coreutils,
+@@ -126,7 +127,7 @@ let
+         __intentionallyOverridingVersion = true;
+       };
+     }).overrideAttrs
+-      {
++      (old: {
+         version = "1.2.0";
+         src = fetchFromGitHub {
+           owner = "cvc5";
+@@ -134,7 +135,13 @@ let
+           tag = "cvc5-1.2.0";
+           hash = "sha256-Um1x+XgQ5yWSoqtx1ZWbVAnNET2C4GVasIbn0eNfico=";
+         };
+-      };
++        patches = (old.patches or [ ]) ++ [
++          (fetchpatch {
++            url = "https://github.com/cvc5/cvc5/commit/afabed488b81710676fa81df408989d550779988.patch";
++            hash = "sha256-uNq9sUD/46RtprCRby1UqRQwHXNJNR1wc0uTSiE5yDQ=";
++          })
++        ];
++      });
+ 
+ in
+ stdenv.mkDerivation (finalAttrs: {
