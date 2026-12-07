@@ -1,15 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbomit: 0.3.0 -> 0.3.1
-Date: Mon, 07 Dec 2026 00:04:00 +0000
-Message-ID: <597899.merged.1796601840@nixpkgs.nixlore.dev>
-In-Reply-To: <597899@nixpkgs.nixlore.dev>
-References: <597899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pleroma: 2.11.1 -> 2.12.0
+Date: Mon, 07 Dec 2026 02:02:46 +0000
+Message-ID: <597885.c7469441464@nixpkgs.nixlore.dev>
+In-Reply-To: <597885@nixpkgs.nixlore.dev>
+References: <597885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597899
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597885#issuecomment-7469441464
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c55cd0e87bbb823095d0cc34416cd95538bcc89a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597885 --tests`
+Commit: `dba66eb2313e894794964a3320be6d5d44d2d49f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- pleroma.tests.pleroma
+
+  ✅ 1 package built:
+
+- pleroma
