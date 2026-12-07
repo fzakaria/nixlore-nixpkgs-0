@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] katawa-shoujo-re-engineered: 2.0.5 -> 2.0.5-unstable-2026-11-28
-Date: Mon, 07 Dec 2026 00:08:28 +0000
-Message-ID: <598516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] katawa-shoujo-re-engineered: 2.0.5 -> 2.0.5-unstable-2026-11-28
+Date: Mon, 07 Dec 2026 00:08:29 +0000
+Message-ID: <598516.patch.8dbeb063f2e7@nixpkgs.nixlore.dev>
+In-Reply-To: <598516@nixpkgs.nixlore.dev>
+References: <598516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598516/commits/8dbeb063f2e7f83056352d053df29bc76d60776d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594823.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
+(cherry picked from commit 81f405f727a58aa7960fcecd2d15ced917e77573)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598516
-base-commit: 010f6833cf41ce578a94c594c9f805f6888386f8
+ pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+index 0b021c7e8f1c..141bc2ce3c81 100644
+--- a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
++++ b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+@@ -10,14 +10,15 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "katawa-shoujo-re-engineered";
+-  version = "2.0.5";
++  # Use unstable to fix https://codeberg.org/fhs/katawa-shoujo-re-engineered/issues/238
++  version = "2.0.5-unstable-2026-11-28";
+ 
+   src = fetchFromCodeberg {
+     # GitHub mirror at fleetingheart/ksre
+     owner = "fhs";
+     repo = "katawa-shoujo-re-engineered";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-x04Hv9m50q/QCSPnMP/HHxtjvmQeS3G00kUVeqtdV2k=";
++    rev = "dc09f031ec210f69a7f88c7d1a8544fc30d02f32";
++    hash = "sha256-nxQltMiuf/+M90MdTePt3mabVAXmPvodsAf7N4wmyzc=";
+   };
+ 
+   desktopItems = [
