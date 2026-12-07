@@ -1,32 +1,29 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.custom-brand-icons: install chunked files
-Date: Mon, 07 Dec 2026 16:27:11 +0000
-Message-ID: <598814.patch.ee9aea484170@nixpkgs.nixlore.dev>
-In-Reply-To: <598814@nixpkgs.nixlore.dev>
-References: <598814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] jetbrains.*: add platform required FFM library to LD_LIBRARY_PATH
+Date: Mon, 07 Dec 2026 16:28:11 +0000
+Message-ID: <598810.c7488685859@nixpkgs.nixlore.dev>
+In-Reply-To: <598810@nixpkgs.nixlore.dev>
+References: <598810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598814/commits/ee9aea48417041d31af2b1643e5e825fa4da5fe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598810#issuecomment-7488685859
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6065fb8a571abf0c45b2c36291866323dde7ed5)
----
- .../custom-lovelace-modules/custom-brand-icons/package.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@theCapypara wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-index d1147d458b60..2b94be8f8d37 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-@@ -29,7 +29,7 @@ buildNpmPackage (finalAttrs: {
-     runHook preInstall
- 
-     mkdir $out/
--    cp -v dist/custom-brand-icons.js -t $out/
-+    cp -v dist/*.js -t $out/
- 
-     runHook postInstall
-   '';
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
