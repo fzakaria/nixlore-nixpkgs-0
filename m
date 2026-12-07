@@ -1,26 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: enable polkit by default
-Date: Mon, 07 Dec 2026 23:17:20 +0000
-Message-ID: <598522.rc4833486248@nixpkgs.nixlore.dev>
-In-Reply-To: <598522.rc4832960918@nixpkgs.nixlore.dev>
-References: <598522@nixpkgs.nixlore.dev> <598522.rc4832960918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bencher-cli: 0.6.17 -> 0.6.19
+Date: Mon, 07 Dec 2026 23:21:49 +0000
+Message-ID: <598506.merged.1796685709@nixpkgs.nixlore.dev>
+In-Reply-To: <598506@nixpkgs.nixlore.dev>
+References: <598506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598522#discussion_r4833486248
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598506
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blueman/package.nix b/pkgs/by-name/bl/blueman/package.nix
-> @@ -17,7 +17,9 @@
->    wrapGAppsHook3,
->    gobject-introspection,
->    networkmanager,
-> +  polkit,
->    withPulseAudio ? stdenv.hostPlatform.isLinux,
-> +  withPolkit ? true,
->    libpulseaudio,
->    procps,
-
-Thank you for the review, addressed!
+Merged into master as 7a8164568af836d9e2aba225104bfd2c28743cd9.
