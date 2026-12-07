@@ -1,55 +1,42 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.finite-typelits: patch for QuickCheck 2.17
-Date: Mon, 07 Dec 2026 15:06:30 +0000
-Message-ID: <598796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.finite-typelits: patch for QuickCheck 2.17
+Date: Mon, 07 Dec 2026 15:06:31 +0000
+Message-ID: <598796.patch.08ba946655eb@nixpkgs.nixlore.dev>
+In-Reply-To: <598796@nixpkgs.nixlore.dev>
+References: <598796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598796/commits/08ba946655eb7cdf5922743a42b6fa1765bb1b43
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-finite-typelits' test suite defines an `Arbitrary Natural` instance, which QuickCheck 2.17 now provides itself, so finite-typelits fails to build on haskell-updates, and with it vector-sized and the packages that depend on it, such as hasktorch and dataframe-hasktorch. This applies mniip/finite-typelits#28, merged upstream but not released yet, which skips that instance for QuickCheck >= 2.17 and raises the QuickCheck bound, instead of the jailbreak.
-
-ihaskell-dataframe still fails, for an unrelated reason: dataframe 3.8 no longer exports `HtmlPlot(..)` from `DataFrame.Display.Web.Plot`.
-
-AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598796
-base-commit: 287797c7ff1eee39a4d9f3bda19eb01222f5d2c3
+ .../haskell-modules/configuration-common.nix          | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b4c30311b33d..f9e0a1379d0b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1646,9 +1646,14 @@ with haskellLib;
+   # Break infinite recursion via optparse-applicative (alternatively, dontCheck syb)
+   prettyprinter-ansi-terminal = dontCheck super.prettyprinter-ansi-terminal;
+ 
+-  # 2026-05-18: allow QuickCheck 2.16
+-  # Already updated upstream, but not released on hackage, yet.
+-  finite-typelits = warnAfterVersion "0.2.1.0" (doJailbreak super.finite-typelits);
++  # 2026-12-07: allow QuickCheck 2.17, which now provides the tests' Arbitrary Natural instance
++  # https://github.com/mniip/finite-typelits/pull/28
++  finite-typelits = warnAfterVersion "0.2.1.0" (
++    appendPatch (fetchpatch {
++      url = "https://github.com/mniip/finite-typelits/commit/32a3db13378a93266eff1bbe4b8c2a348d715463.patch";
++      hash = "sha256-t0TtwW1e7ch7LoGBn/VkskwNUFETAJgx4JKDXsRViQA=";
++    }) super.finite-typelits
++  );
+ 
+   # 2026-05-17: allow QuickCheck 2.16
+   # https://github.com/fizruk/http-api-data/issues/157
