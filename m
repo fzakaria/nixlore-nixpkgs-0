@@ -1,53 +1,66 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ryelang: init at 0.2.86
-Date: Mon, 07 Dec 2026 10:48:31 +0000
-Message-ID: <598709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ryelang: init at 0.2.86
+Date: Mon, 07 Dec 2026 10:48:32 +0000
+Message-ID: <598709.patch.682eddb674fc@nixpkgs.nixlore.dev>
+In-Reply-To: <598709@nixpkgs.nixlore.dev>
+References: <598709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598709/commits/682eddb674fc431a91d7ce411dd10be32f2fc557
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds https://ryelang.org/ which is a high-level, dynamic programming language.
-
-https://github.com/refaktor/rye
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598709
-base-commit: afcb949da43c137ee5d88bb81424207b991525d2
+ pkgs/by-name/ry/ryelang/package.nix | 41 +++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ry/ryelang/package.nix
+
+diff --git a/pkgs/by-name/ry/ryelang/package.nix b/pkgs/by-name/ry/ryelang/package.nix
+new file mode 100644
+index 000000000000..ddfea6863cce
+--- /dev/null
++++ b/pkgs/by-name/ry/ryelang/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "ryelang";
++  version = "0.2.86";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "refaktor";
++    repo = "rye";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-2lyYMTdxDKmw8EXd9G4OLu8ZjBJEnMES7Qvx1IaJ3/8=";
++  };
++
++  vendorHash = "sha256-XExmExVxivQhjD8Ttvl4uB03+eqKm4Tj7PqWMKMaXSs=";
++
++  subPackages = [ "." ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X"
++    "github.com/refaktor/rye/runner.Version=${finalAttrs.version}"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "High-level, dynamic programming language inspired by Rebol, Factor, Linux shells, and Go";
++    homepage = "https://ryelang.org/";
++    changelog = "https://github.com/refaktor/rye/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ amadejkastelic ];
++    mainProgram = "rye";
++  };
++})
