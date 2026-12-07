@@ -1,27 +1,26 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Mon, 07 Dec 2026 13:30:43 +0000
-Message-ID: <598757.rc4826030060@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.patch.7f0ca228b018@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.patch.7f0ca228b018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Nixos/boot: make tmpfiles generation backend switchable; Nixos/boot: added tmpfiles generator seedfiles; nixos/tests: tmpfiles switchable behaviour test; seedfiles: added passthru tests to verify tmpfiles generation behaviour
+Date: Mon, 07 Dec 2026 13:31:47 +0000
+Message-ID: <598753.r6222144788@nixpkgs.nixlore.dev>
+In-Reply-To: <598753@nixpkgs.nixlore.dev>
+References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4826030060
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753#pullrequestreview-6222144788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/hipfft/default.nix b/pkgs/development/rocm-modules/10/hipfft/default.nix
-> @@ -64,22 +69,25 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
->    cmakeFlags = [
->      "-DCMAKE_C_COMPILER=hipcc"
->      "-DCMAKE_CXX_COMPILER=hipcc"
->      "-DCMAKE_MODULE_PATH=${clr}/lib/cmake/hip"
->      "-DHIP_ROOT_DIR=${clr}"
-> -    "-DHIP_PATH=${clr}"
+Thanks for contributing to the documentation.
 
-`HIP_` are generally legacy paths. Removed where I noticed.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
