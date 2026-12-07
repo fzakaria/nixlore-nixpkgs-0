@@ -1,48 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyxel: 3.0.4 -> 3.0.6
-Date: Mon, 07 Dec 2026 12:14:47 +0000
-Message-ID: <598734.patch.227ac5bb747c@nixpkgs.nixlore.dev>
-In-Reply-To: <598734@nixpkgs.nixlore.dev>
-References: <598734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] incus-ui-canonical: 0.23.1.1 -> 0.23.1.2
+Date: Mon, 07 Dec 2026 12:16:20 +0000
+Message-ID: <598735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598734/commits/227ac5bb747cd93223671f4272a88edb21cf5519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyxel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598689.
 
-diff --git a/pkgs/by-name/py/pyxel/package.nix b/pkgs/by-name/py/pyxel/package.nix
-index 598582964a79..e7aa3b6d0783 100644
---- a/pkgs/by-name/py/pyxel/package.nix
-+++ b/pkgs/by-name/py/pyxel/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pyxel";
--  version = "3.0.4";
-+  version = "3.0.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kitao";
-     repo = "pyxel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oQtHcws7vUM4ZIiVeN7H6+TCeHuCwzGzhjtiXwEN1w0=";
-+    hash = "sha256-WWbaJHTdD8OccZ9UmLydxMOEdtN982E7E20YratsM20=";
-   };
- 
-   cargoRoot = "crates";
-@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       version
-       cargoRoot
-       ;
--    hash = "sha256-q4lL3PtELEHkNbycxzjm6VbDrTWCHsXTzDghpuvtMTk=";
-+    hash = "sha256-rLDhAdTuQcM1qK7bPAOVCswDaxsYNSAsh7191eU5wXY=";
-   };
- 
-   buildAndTestSubdir = "python";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598735
+base-commit: d4ff33e36866e42cc50c28e4b0c264a77c60825a
