@@ -1,55 +1,55 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] vkd3d-proton: src: run git describe cleanly inside postCheckout
-Date: Mon, 07 Dec 2026 02:00:17 +0000
-Message-ID: <598551.patch.bc4b9d1c687a@nixpkgs.nixlore.dev>
-In-Reply-To: <598551@nixpkgs.nixlore.dev>
-References: <598551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taglib: add kodi team as maintainer
+Date: Mon, 07 Dec 2026 02:02:07 +0000
+Message-ID: <598552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551/commits/bc4b9d1c687a89ecc70a4d12f6490b531b41aa6a
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598552
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git describe in postFetch with implicit leaveDotGit == false saw a dirty repo.
-It now sees a clean one in postCheckout, hence the output hash change.
----
- pkgs/by-name/vk/vkd3d-proton/sources.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+@aanderse volunteered the @NixOS/kodi Team in https://github.com/NixOS/nixpkgs/pull/519041#issuecomment-7469215211
 
-diff --git a/pkgs/by-name/vk/vkd3d-proton/sources.nix b/pkgs/by-name/vk/vkd3d-proton/sources.nix
-index 3fe7a7ca8b35..0efa64527f0a 100644
---- a/pkgs/by-name/vk/vkd3d-proton/sources.nix
-+++ b/pkgs/by-name/vk/vkd3d-proton/sources.nix
-@@ -17,21 +17,18 @@
-           # More info at `checkout_ref` function in nix-prefetch-git.
-           # However, `.git` is a bit nondeterministic (and Git itself makes no
-           # guarantees whatsoever).
--          # Then, in order to enhance reproducibility, what we will do here is:
--          #
--          # - Execute the desired Git commands;
--          # - Save the obtained info into files;
--          # - Remove `.git` afterwards.
--          #
-+          # Place these Git commands inside postCheckout and don't leave `.git`.
-           deepClone = true;
--          postFetch = ''
--            cd $out
-+          fetchTags = true;
-+          leaveDotGit = false;
-+          postCheckout = ''
-+            pushd $out
-             mkdir -p .nixpkgs-auxfiles/
--            git describe --always --exclude='*' --abbrev=15 --dirty=0 > .nixpkgs-auxfiles/vkd3d_build
--            git describe --always --tags --dirty=+ > .nixpkgs-auxfiles/vkd3d_version
--            find $out -name .git -print0 | xargs -0 rm -fr
-+            git describe --always --exclude='*' --abbrev=15 > .nixpkgs-auxfiles/vkd3d_build
-+            git describe --always --tags > .nixpkgs-auxfiles/vkd3d_version
-+            popd
-           '';
--          hash = "sha256-4hhNPs5ZPSPO/Ctinunzz4SsNMVTEFW8jPLWrnHHMxA=";
-+          hash = "sha256-BxuvMuV2ol92Z2QxYVLYUDfZtndjshIlZrMKgvK8flw=";
-         };
-       };
-     in
+Not a member of that team. I simply think not having a listed maintainer is bad. Opening this to get hat hopefully done :)
+
+(Didn't add the handle to the `taglib_1` package. I would however appreciate if we would get rid of that if there are any takers to inform dependents that it will be removed.)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598552
+base-commit: b3bb3fe0a2f147ef01f4bed37cfba69088d8f6d8
