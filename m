@@ -1,70 +1,94 @@
-From: "Etienne Robert" <etiennerobert33@gmail.com>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tests/networkmanager: test network-online with a late device
-Date: Mon, 07 Dec 2026 13:05:34 +0000
-Message-ID: <598758.patch.703ed3e2d76f@nixpkgs.nixlore.dev>
-In-Reply-To: <598758@nixpkgs.nixlore.dev>
-References: <598758@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/66] rocmPackages_10.rocalution: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:35 +0000
+Message-ID: <598757.patch.c4af27706409@nixpkgs.nixlore.dev>
+In-Reply-To: <598757@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598758/commits/703ed3e2d76f5cf933f450692e175b3fd77a7cb1
-X-GitHub-Login: etrobert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/c4af27706409d96c600030aa71a356b91c12da3e
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- nixos/tests/networking/networkmanager.nix | 40 +++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ pkgs/development/rocm-modules/10/default.nix  |  2 +-
+ .../rocm-modules/10/rocalution/default.nix    | 26 ++++++++++++++-----
+ 2 files changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/tests/networking/networkmanager.nix b/nixos/tests/networking/networkmanager.nix
-index b6581f244841..510c4b92b779 100644
---- a/nixos/tests/networking/networkmanager.nix
-+++ b/nixos/tests/networking/networkmanager.nix
-@@ -207,6 +207,46 @@ let
-         client.wait_until_succeeds("ping -c 1 fd00:1234:5678:1::23")
-       '';
-     };
-+    lateDevice = {
-+      name = "lateDevice";
-+      nodes.client = clientConfig {
-+        # Like a NIC whose driver loads late: keep virtio_net from autoloading, load it 5s into boot.
-+        boot.kernelParams = [ "modprobe.blacklist=virtio_net" ];
-+        systemd.services.load-nic = {
-+          wantedBy = [ "multi-user.target" ];
-+          serviceConfig.Type = "oneshot";
-+          script = "sleep 5; ${pkgs.kmod}/bin/modprobe virtio_net";
-+        };
-+        networking.networkmanager.ensureProfiles.profiles.default = {
-+          connection.wait-device-timeout = 30000;
-+          ipv4.method = "manual";
-+          ipv4.addresses = "192.168.1.42/24";
-+        };
-+        systemd.services.after-network-online = {
-+          wantedBy = [ "multi-user.target" ];
-+          wants = [ "network-online.target" ];
-+          after = [ "network-online.target" ];
-+          serviceConfig = {
-+            Type = "oneshot";
-+            RemainAfterExit = true;
-+          };
-+          script = "${pkgs.iproute2}/bin/ip addr show dev eth1 | grep -q 192.168.1.42";
-+        };
-+      };
-+      testScript = ''
-+        client.wait_for_unit("multi-user.target")
-+
-+        with subtest("network-online.target waits for the late device of a declarative profile"):
-+            client.succeed("systemctl is-active after-network-online.service")
-+
-+        with subtest("Profiles are reloaded when NetworkManager is already running"):
-+            client.succeed("rm /run/NetworkManager/system-connections/default.nmconnection")
-+            client.succeed("nmcli connection reload")
-+            client.fail("nmcli connection show default")
-+            client.succeed("systemctl restart NetworkManager-ensure-profiles.service")
-+            client.succeed("nmcli connection show default")
-+      '';
-+    };
-     eap =
-       let
-         toBase64Blob =
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 64419a3ed83e..2dfee1a143c2 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -151,7 +151,7 @@ let
+ 
+       rocwmma = self.callPackage ./rocwmma { };
+ 
+-      #rocalution = self.callPackage ./rocalution { };
++      rocalution = self.callPackage ./rocalution { };
+ 
+       rocmlir = self.rocmlir-rock;
+       # 2026-10-20: no 10.0 update available
+diff --git a/pkgs/development/rocm-modules/10/rocalution/default.nix b/pkgs/development/rocm-modules/10/rocalution/default.nix
+index 8fd50e6fc589..beae8e2d3ec7 100644
+--- a/pkgs/development/rocm-modules/10/rocalution/default.nix
++++ b/pkgs/development/rocm-modules/10/rocalution/default.nix
+@@ -17,12 +17,15 @@
+   buildTests ? false,
+   buildBenchmarks ? false,
+   buildSamples ? false,
+-  gpuTargets ? clr.localGpuTargets or [ ], # gpuTargets = [ "gfx803" "gfx900:xnack-" "gfx906:xnack-" ... ]
++  # gpuTargets = [ "gfx803" "gfx900:xnack-" "gfx906:xnack-" ... ]
++  gpuTargets ? clr.localGpuTargets or [ ],
++  # for tests
++  rocalution,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  pname = "rocalution";
+-  version = "7.2.4";
++  pname = "rocalution${clr.gpuArchSuffix}";
++  version = "10.0";
+ 
+   outputs = [
+     "out"
+@@ -39,10 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm";
+-    repo = "rocALUTION";
+-    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-yPM26e8tGNpPScIriAPRb+6OZfdpX4PgE0E9bmc3FkU=";
++    repo = "rocm-libraries";
++    tag = "therock-${finalAttrs.version}";
++    sparseCheckout = [
++      "projects/rocalution"
++      "shared"
++    ];
++    hash = "sha256-fIntHp+NCC7v1tOnRq8W3tOSuSpdreC7CpUhkhui8xs=";
+   };
++  sourceRoot = "${finalAttrs.src.name}/projects/rocalution";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -90,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall =
+     lib.optionalString buildTests ''
+       mkdir -p $test/bin
++      mv $out/bin/rocalution $test/bin
+       mv $out/bin/rocalution-test $test/bin
+     ''
+     + lib.optionalString buildBenchmarks ''
+@@ -111,6 +120,11 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
++  passthru.tests.rocalutionTested = rocalution.override {
++    buildTests = true;
++    buildBenchmarks = true;
++    buildSamples = true;
++  };
+ 
+   meta = {
+     description = "Iterative sparse solvers for ROCm";
