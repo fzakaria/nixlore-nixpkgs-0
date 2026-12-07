@@ -1,15 +1,26 @@
-From: "ItsAzM8" <ItsAzM8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_580: fix fabricmanager hash
-Date: Mon, 07 Dec 2026 03:37:17 +0000
-Message-ID: <596941.c7470956395@nixpkgs.nixlore.dev>
-In-Reply-To: <596941@nixpkgs.nixlore.dev>
-References: <596941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvsneslib: 4.2.0 -> 4.8.0
+Date: Mon, 07 Dec 2026 13:40:45 +0000
+Message-ID: <596844.r6222279646@nixpkgs.nixlore.dev>
+In-Reply-To: <596844@nixpkgs.nixlore.dev>
+References: <596844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596941#issuecomment-7470956395
-X-GitHub-Login: ItsAzM8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596844#pullrequestreview-6222279646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet, just needs a backport MR opened.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
