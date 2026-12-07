@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 26.2.5.2 -> 26.3.0
-Date: Mon, 07 Dec 2026 16:57:47 +0000
-Message-ID: <598391.c7489524845@nixpkgs.nixlore.dev>
-In-Reply-To: <598391@nixpkgs.nixlore.dev>
-References: <598391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] haskellPackages: bunch of Clash related fixes
+Date: Mon, 07 Dec 2026 17:42:27 +0000
+Message-ID: <598371.c7490780438@nixpkgs.nixlore.dev>
+In-Reply-To: <598371@nixpkgs.nixlore.dev>
+References: <598371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598391#issuecomment-7489524845
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371#issuecomment-7490780438
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+> Would one big PR be easier for the Haskell team than the small ones?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-598391-to-release-26.11 origin/release-26.11
-cd .worktree/backport-598391-to-release-26.11
-git switch --create backport-598391-to-release-26.11
-git cherry-pick -x d9e580231ccc0b9e81a26425b4861e459e5d8912
-```
+I'd assume it doesn't make much difference. Possibly even easier to review a single big PR, when the commits are split well.
+
+However it's really annoying for me to get all the notifications, because I have to unsubscribe manually from every one of these PRs - we unfortunately don't have a feature to avoid requesting review for AI PRs. Of course, getting these notifications is just part of the deal to some degree. I just posted here, because all these changes were already contained in *this* PR and splitting them out to many other PRs without being asked to do so is just noise, nothing else.
