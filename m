@@ -1,56 +1,119 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.finetuning-scheduler: 2.14.1 -> 2.15.0
-Date: Mon, 07 Dec 2026 23:53:16 +0000
-Message-ID: <599016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.venngram: init at 0.1.0
+Date: Mon, 07 Dec 2026 23:53:17 +0000
+Message-ID: <599016.patch.e464277e7fce@nixpkgs.nixlore.dev>
+In-Reply-To: <599016@nixpkgs.nixlore.dev>
+References: <599016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599016/commits/e464277e7fce777ce2b71330c98a967585ad6f82
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207235316.1Qs3cUCpQaslXZzEn1DoxAl_CnYS0YjiTrmXPPHhvKQ@z>
-
-
-Diff: https://github.com/speediedan/finetuning-scheduler/compare/v2.14.1...v2.15.0
-Changelog: https://github.com/speediedan/finetuning-scheduler/blob/v2.15.0/CHANGELOG.md
-
-cc @bcdarwin
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599016
-base-commit: e1da7586ccfdf6681b13dba269a4af2e46716695
+ .../python-modules/venngram/default.nix       | 80 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/venngram/default.nix
+
+diff --git a/pkgs/development/python-modules/venngram/default.nix b/pkgs/development/python-modules/venngram/default.nix
+new file mode 100644
+index 000000000000..6e1cbaacfe20
+--- /dev/null
++++ b/pkgs/development/python-modules/venngram/default.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  huggingface-hub,
++  pyarrow,
++  pyyaml,
++  torch,
++
++  # optional-dependencies
++  transformers,
++
++  # tests
++  docutils,
++  peft,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "venngram";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "speediedan";
++    repo = "venngram";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4AUggsDDtQp4tvT1BABC46yK1b+z5pUnyTPWOpT9Ggc=";
++  };
++
++  # pyarrow 24 infers hive partitions (`kind=...`) from the path of a single file, clashing with the
++  # file's own `kind` column: "ArrowTypeError: Unable to merge: Field kind has incompatible types"
++  postPatch = ''
++    substituteInPlace src/venngram/registry.py \
++      --replace-fail \
++        "pq.read_table(path)" \
++        "pq.read_table(path, partitioning=None)"
++    substituteInPlace tests/test_schema_evolution.py \
++      --replace-fail \
++        "pq.read_table(part)" \
++        "pq.read_table(part, partitioning=None)"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    huggingface-hub
++    pyarrow
++    pyyaml
++    torch
++  ];
++
++  optional-dependencies = {
++    hf = [ transformers ];
++  };
++
++  pythonImportsCheck = [ "venngram" ];
++
++  nativeCheckInputs = [
++    docutils
++    peft
++    pytestCheckHook
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "Set-algebraic protocol for model addressing";
++    homepage = "https://github.com/speediedan/venngram";
++    changelog = "https://github.com/speediedan/venngram/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 72bf3ddfadcd..b0efae879445 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -22738,6 +22738,8 @@ self: super: with self; {
+ 
+   velbus-aio = callPackage ../development/python-modules/velbus-aio { };
+ 
++  venngram = callPackage ../development/python-modules/venngram { };
++
+   venstarcolortouch = callPackage ../development/python-modules/venstarcolortouch { };
+ 
+   venusian = callPackage ../development/python-modules/venusian { };
