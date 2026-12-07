@@ -1,67 +1,52 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "spacedough" <spacedough@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyrefly: 1.4.1 -> 1.5.2
-Date: Tue, 01 Dec 2026 06:54:18 +0000
-Message-ID: <595980.patch.fbd6e44ca343@nixpkgs.nixlore.dev>
-In-Reply-To: <595980@nixpkgs.nixlore.dev>
-References: <595980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclear: 0.6.48 -> 1.58.0
+Date: Mon, 07 Dec 2026 23:03:40 +0000
+Message-ID: <598993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595980/commits/fbd6e44ca343c44ade3095798f2e41f5c9832c15
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598993
+X-GitHub-Login: spacedough
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207230340.TvFvSWgKqK0N_DDnZGpFPYNsQtdNkCdVxmmlCpHV4KM@z>
+
+##### Description
+
+Update `nuclear` from 0.6.48 to 1.58.0.
+
+Upstream rewrote the application (now "Nuclear Player", Tauri-based) and moved releases to the `player@<version>` tag scheme, so the `v<version>` AppImage this package used no longer exists. This carries forward the packaging from #586518 — new tag and asset naming, the homepage move to `nuclearplayer.com`, and the runtime fixes for the bundled GLib — with the version bumped to the current release and the hash verified against the published asset.
+
+#586518 has had no author activity since 11 November, and #522744 since June, so I'm proposing this as the way to land the update rather than leave the package at 0.6.48. The commit credits @Dev380 as co-author for the packaging work; I'm happy to close this if either author returns to their PR.
+
+Also adds `sourceProvenance = [ binaryNativeCode ]`, since this wraps a prebuilt binary. Building from source (as attempted in #522744) is out of scope here.
+
+Upstream release notes: https://github.com/nukeop/nuclear/releases/tag/player%401.58.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in `nixos/tests`.
+  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+`nix-build -A nuclear` succeeds and the wrapper produces `bin/nuclear` plus a desktop entry. It also launches under a Wayland session: the stream proxy binds `127.0.0.1:9100`, the Tauri webview loads its bundled plugins, and the yt-dlp setup runs, with no crash. Clicking through playback is still untested.
+
+`libgpg-error` is no longer passed through `extraPkgs`; appimageTools includes it in the default FHS environment since #583037.
+
+The release-note entry is left unchecked: this branch is based on `master` at `ec6904f79`, which predates `doc/release-notes/rl-2705.section.md`. Happy to add one after rebasing if reviewers want it.
 
 ---
- pkgs/by-name/py/pyrefly/fix-shebang.patch | 10 +++++-----
- pkgs/by-name/py/pyrefly/package.nix       |  6 +++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/py/pyrefly/fix-shebang.patch b/pkgs/by-name/py/pyrefly/fix-shebang.patch
-index 78146ffaba82..32505ad2ef54 100644
---- a/pkgs/by-name/py/pyrefly/fix-shebang.patch
-+++ b/pkgs/by-name/py/pyrefly/fix-shebang.patch
-@@ -1,12 +1,12 @@
- diff --git a/pyrefly/lib/test/python_env.rs b/pyrefly/lib/test/python_env.rs
- --- a/pyrefly/lib/test/python_env.rs
- +++ b/pyrefly/lib/test/python_env.rs
--@@ -279,7 +279,7 @@ impl PythonEnv {
-+@@ -327,7 +327,7 @@ impl TestVenv {
-+     #[cfg(unix)]
-+     fn write_mock_interpreter(&self, query_response: &str) -> PathBuf {
-          let script = format!(
- -            r#"#!/usr/bin/env bash
- +            r#"#!@bash@
-- if [[ "$1" == "-c" && "$2" == *"import importlib.metadata, json, sys, sysconfig"* ]]; then
--     cat << 'EOF'
-- {response}
-- EOF
-+ if [[ "$1" == "-c" && "$2" == *"distribution_urls"* ]]; then
-+ {query_response}
-  else
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index dc10e8a3ede1..fbf397e3cc15 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -14,18 +14,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "1.4.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "pyrefly-org";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-hzHMT9xZnBT8tYt7JeJd4dglCKmOc/2sfJmPHI2o4uU=";
-+    hash = "sha256-JcA/UGve8s0BjRj88NfE71ePvGTBNXtgqXkS66mfFkA=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
- 
--  cargoHash = "sha256-PQ4O4gBDXouiKaBgH7RFrWSdM9gcBFBGJxcSA+n/BwI=";
-+  cargoHash = "sha256-cA/eaPjPaifQ8/Di7d949nKHJieuqVbytDeGYfgP/Uk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/598993
+base-commit: afcc6a963697d1c6dfc34e40c3d1f63a76b23b39
