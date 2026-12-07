@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arma3-unix-launcher: 420 -> 461, modernize
-Date: Mon, 07 Dec 2026 23:02:44 +0000
-Message-ID: <598455.closed.1796684564@nixpkgs.nixlore.dev>
-In-Reply-To: <598455@nixpkgs.nixlore.dev>
-References: <598455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitsas: 5.11.1 -> 5.12
+Date: Mon, 07 Dec 2026 23:10:48 +0000
+Message-ID: <598477.merged.1796685048@nixpkgs.nixlore.dev>
+In-Reply-To: <598477@nixpkgs.nixlore.dev>
+References: <598477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598455
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598477
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f02172b2b56544b871d5e0e8957f8729c4697db0.
