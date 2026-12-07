@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] expr: 1.17.8 -> 1.18.1
-Date: Mon, 07 Dec 2026 10:46:43 +0000
-Message-ID: <598680.merged.1796640403@nixpkgs.nixlore.dev>
-In-Reply-To: <598680@nixpkgs.nixlore.dev>
-References: <598680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.30.1 -> 0.31.0
+Date: Mon, 07 Dec 2026 10:46:53 +0000
+Message-ID: <598612.c7479575497@nixpkgs.nixlore.dev>
+In-Reply-To: <598612@nixpkgs.nixlore.dev>
+References: <598612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598680
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598612#issuecomment-7479575497
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cdcac067d24e1655eea680c01873e6760423e649.
+Works on my machine ™
