@@ -1,26 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inform7: 6M62 -> 10.1.2, fix build on aarch64-{linux,darwin}, adopt
+Subject: [PATCH 1/1] databricks-cli: 1.28.0 -> 1.30.0
 Date: Mon, 07 Dec 2026 13:24:52 +0000
-Message-ID: <598764.r6222032323@nixpkgs.nixlore.dev>
-In-Reply-To: <598764@nixpkgs.nixlore.dev>
-References: <598764@nixpkgs.nixlore.dev>
+Message-ID: <598766.patch.d578b90d6234@nixpkgs.nixlore.dev>
+In-Reply-To: <598766@nixpkgs.nixlore.dev>
+References: <598766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598764#pullrequestreview-6222032323
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598766/commits/d578b90d6234a18058798107c9ce025e8a8a6c3e
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+---
+ pkgs/by-name/da/databricks-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
+index 0a2775c94739..be3a857111fb 100644
+--- a/pkgs/by-name/da/databricks-cli/package.nix
++++ b/pkgs/by-name/da/databricks-cli/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ buildGoLatestModule (finalAttrs: {
+   pname = "databricks-cli";
+-  version = "1.28.0";
++  version = "1.30.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,10 +17,10 @@ buildGoLatestModule (finalAttrs: {
+     owner = "databricks";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RUSSl99qHtiUyOwHo3QjLz7O6cYvB0qv2PuhuJFycYQ=";
++    hash = "sha256-RrAAaBkqj0eh6rqKl0ZpDtYzvKPDPrYllAF6DbGbAJg=";
+   };
+ 
+-  vendorHash = "sha256-LfBXpwXloyIYaWlw4J+ydlcSy5o584k8UZKVTBKbqrQ=";
++  vendorHash = "sha256-lefjXwC63yKiVOkJ2vuIjo4s5694FRvKHZ6/NlT2Ics=";
+ 
+   subPackages = [ "." ];
+ 
