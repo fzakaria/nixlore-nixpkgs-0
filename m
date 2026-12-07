@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: 20260923.616da16 -> 20261129.8291b01
-Date: Mon, 07 Dec 2026 12:25:21 +0000
-Message-ID: <597048.merged.1796646321@nixpkgs.nixlore.dev>
-In-Reply-To: <597048@nixpkgs.nixlore.dev>
-References: <597048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.read-file: init at 0.0.3
+Date: Mon, 07 Dec 2026 14:42:12 +0000
+Message-ID: <597023.c7485550526@nixpkgs.nixlore.dev>
+In-Reply-To: <597023@nixpkgs.nixlore.dev>
+References: <597023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597048
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597023#issuecomment-7485550526
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3847d45ba955a59f9c7677e01dff5a6c105a15b8.
+this is ready @vbgl 
+
+green here and at https://github.com/rocq-community/coq-nix-toolbox/pull/549
