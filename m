@@ -1,72 +1,53 @@
-From: "Anund" <anundm@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/66] rocmPackages_10.miopen: remove gpuTarget filtering
-Date: Mon, 07 Dec 2026 13:05:52 +0000
-Message-ID: <598757.patch.10a6c1a45181@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lasuite-docs-collaboration-server: fix build
+Date: Mon, 07 Dec 2026 13:06:15 +0000
+Message-ID: <598760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/10a6c1a45181310dcd3971fdfb6bd29283b9c072
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598760
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../rocm-modules/10/miopen/default.nix        | 22 +++----------------
- 1 file changed, 3 insertions(+), 19 deletions(-)
+Closes #589842
 
-diff --git a/pkgs/development/rocm-modules/10/miopen/default.nix b/pkgs/development/rocm-modules/10/miopen/default.nix
-index ca6454a4a1ed..f32d35968fc5 100644
---- a/pkgs/development/rocm-modules/10/miopen/default.nix
-+++ b/pkgs/development/rocm-modules/10/miopen/default.nix
-@@ -58,21 +58,6 @@ let
-   ];
-   version = "10.0";
- 
--  # https://github.com/ROCm/rocm-libraries/blob/therock-10.0/projects/miopen/CMakeLists.txt#L729
--  supportedTargets = lib.intersectLists [
--    "gfx803"
--    "gfx900"
--    "gfx906"
--    "gfx908"
--    "gfx90a"
--    "gfx942"
--    "gfx950"
--    "gfx1030"
--    "gfx1100"
--    "gfx1102"
--    "gfx1201"
--  ] gpuTargets;
--
-   latex = lib.optionalAttrs buildDocs (
-     texliveSmall.withPackages (
-       ps: with ps; [
-@@ -113,7 +98,7 @@ let
-     '';
- 
-   kdbs = lib.mapAttrs fetchKdb (
--    lib.filterAttrs (name: _: lib.elem name supportedTargets) (import ./kdbs.nix)
-+    lib.filterAttrs (name: _: lib.elem name gpuTargets) (import ./kdbs.nix)
-   );
- 
-   linkKDBsTo =
-@@ -204,8 +189,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" supportedTargets))
--    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" supportedTargets))
-+    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" gpuTargets))
-+    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" gpuTargets))
-     (lib.cmakeFeature "CMAKE_VERBOSE_MAKEFILE" "ON")
-     (lib.cmakeFeature "CMAKE_MODULE_PATH" "${clr}/hip/cmake")
- 
-@@ -330,7 +315,6 @@ stdenv.mkDerivation (finalAttrs: {
-     miopenTested = miopen.override { buildTests = true; };
-   };
-   passthru.updateScript = ./update.sh;
--  passthru.supportedTargets = supportedTargets;
- 
-   meta = {
-     description = "Machine intelligence library for ROCm";
+cc @boogiewoogit
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598760
+base-commit: 30f6a86ee02f1c2ed24823738c3d9e2921c28811
