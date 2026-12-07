@@ -1,127 +1,27 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/bifroest: init
-Date: Mon, 09 Nov 2026 16:52:05 +0000
-Message-ID: <585575.patch.a38a3c4a7d8b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bifroest: init at 1.1.2, nixos/bifroest: init
+Date: Mon, 07 Dec 2026 15:49:12 +0000
+Message-ID: <585575.r6224504169@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/a38a3c4a7d8bea1ab731ed6e596fdc971ef8048e
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575#pullrequestreview-6224504169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207154912.JckI7KBrEHd-v7wdjHFnhCCILBvVdv3lZlod9jeg8oA@z>
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
----
- .../manual/release-notes/rl-2705.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../modules/services/networking/bifroest.nix  | 74 +++++++++++++++++++
- 3 files changed, 77 insertions(+)
- create mode 100644 nixos/modules/services/networking/bifroest.nix
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f5dfe90c7fbb..11d067512cef 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -14,6 +14,8 @@
- 
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
- 
-+- [Bifröst](https://bifroest.engity.org/), highly customizable SSH server with several ways to authorize a user and where and how to execute its session. Available as [services.bifroest](#opt-services.bifroest.enable).
-+
- - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
- 
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f94da27e010a..fc2e666a41fb 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1204,6 +1204,7 @@
-   ./services/networking/babeld.nix
-   ./services/networking/bee.nix
-   ./services/networking/biboumi.nix
-+  ./services/networking/bifroest.nix
-   ./services/networking/bind.nix
-   ./services/networking/bird-lg.nix
-   ./services/networking/bird.nix
-diff --git a/nixos/modules/services/networking/bifroest.nix b/nixos/modules/services/networking/bifroest.nix
-new file mode 100644
-index 000000000000..68f516596a2e
---- /dev/null
-+++ b/nixos/modules/services/networking/bifroest.nix
-@@ -0,0 +1,74 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib)
-+    getExe
-+    mapAttrsToList
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    singleton
-+    ;
-+
-+  inherit (lib.types) attrsOf str;
-+
-+  cfg = config.services.bifroest;
-+  yaml = pkgs.formats.yaml { };
-+in
-+{
-+  options.services.bifroest = {
-+    enable = mkEnableOption "Engity's Bifröst, a feature-rich SSH server";
-+    pakckage = mkPackageOption pkgs "bifroest" { };
-+    settings = mkOption {
-+      inherit (yaml) type;
-+      description = "Structured settings for Bifröst. Please see the [configuration reference](https://bifroest.engity.org/reference/configuration/) upstream.";
-+      default = { };
-+    };
-+    tests = mkOption {
-+      type = attrsOf str;
-+      descruption = "Lua tests for Bifröst to be checked before the system is activated. Please see the [testing guide](https://bifroest.engity.org/guides/testing/) upstream.";
-+      default = { };
-+    };
-+  };
-+  config =
-+    let
-+      bifroest = getExe cfg.package;
-+      configFile = yaml.generate "bifroest.yaml" cfg.settings;
-+      testDir = pkgs.symlinkJoin {
-+        name = "bifroest-tests-directory";
-+        paths = mapAttrsToList (name: code: pkgs.writeText "bifroest-test-${name}" code) cfg.tests;
-+      };
-+    in
-+    mkIf cfg.enable {
-+      assertions = singleton {
-+        assertion = cfg.settings != { };
-+        message = "The Bifröst server has not been configured. Use 'services.bifroest.settings' to define a configuration for the server to use.";
-+      };
-+
-+      system.checks = lib.mkIf (cfg.tests != { }) [
-+        (pkgs.runCommand "bifroest-tests-runner" { } ''
-+          "${bifroest} test --configuration=${configFile} ${testDir}"
-+        '')
-+      ];
-+
-+      systemd.services.bifroest = {
-+        wants = [ "network.target" ];
-+        after = [ "network.target" ];
-+        wantedBy = [ "multi-user.target" ];
-+        unitConfig = {
-+          Description = "Bifröst Server";
-+          Documentation = "https://bifroest.engity.org";
-+        };
-+        serviceConfig = {
-+          ExecStart = "${bifroest} run --configuration=${configFile}";
-+          Restart = "always";
-+          Type = "simple";
-+        };
-+      };
-+    };
-+}
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
