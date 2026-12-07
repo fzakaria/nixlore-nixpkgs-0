@@ -1,30 +1,34 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] home-assistant-custom-lovelace-modules.custom-brand-icons: install chunked files
-Date: Mon, 07 Dec 2026 17:57:22 +0000
-Message-ID: <598814.c7491179659@nixpkgs.nixlore.dev>
-In-Reply-To: <598814@nixpkgs.nixlore.dev>
-References: <598814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forecast: 0-unstable-2026-10-01 -> 0-unstable-2026-12-06
+Date: Mon, 07 Dec 2026 17:58:27 +0000
+Message-ID: <598754.c7491209174@nixpkgs.nixlore.dev>
+In-Reply-To: <598754@nixpkgs.nixlore.dev>
+References: <598754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598814#issuecomment-7491179659
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598754#issuecomment-7491209174
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 598814`
-Commit: [`ee9aea48417041d31af2b1643e5e825fa4da5fe9`](https://github.com/NixOS/nixpkgs/commit/ee9aea48417041d31af2b1643e5e825fa4da5fe9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee9aea48417041d31af2b1643e5e825fa4da5fe9..pull/598814/head))
-Merge: [`d076b80238913a4d1d74b2b4f92d5986aa858956`](https://github.com/NixOS/nixpkgs/commit/d076b80238913a4d1d74b2b4f92d5986aa858956)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/47884449823/attempts/1
+Command: `nixpkgs-review pr 598754`
+Commit: `e8f8a1345f39039f0998860a2c5e0f88da0cb27b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- home-assistant-custom-lovelace-modules.custom-brand-icons
+- forecast
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- forecast
