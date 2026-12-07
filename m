@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sublime4: openssl-1.1.1w is marked as insecure
-Date: Mon, 07 Dec 2026 01:26:59 +0000
-Message-ID: <595459.closed.1796606819@nixpkgs.nixlore.dev>
-In-Reply-To: <595459@nixpkgs.nixlore.dev>
-References: <595459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 07 Dec 2026 03:01:43 +0000
+Message-ID: <595414.c7470381360@nixpkgs.nixlore.dev>
+In-Reply-To: <595414@nixpkgs.nixlore.dev>
+References: <595414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595459
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595414#issuecomment-7470381360
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Oh, I missed this PR. This change is the same as #587363, so LGTM.
