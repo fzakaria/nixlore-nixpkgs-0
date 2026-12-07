@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 2.0.5 -> 2.0.5-unstable-2026-11-28
-Date: Mon, 07 Dec 2026 00:08:31 +0000
-Message-ID: <594823.c7467628782@nixpkgs.nixlore.dev>
-In-Reply-To: <594823@nixpkgs.nixlore.dev>
-References: <594823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.goblint-cil: 2.1.1 -> 2.2.1
+Date: Mon, 07 Dec 2026 11:37:09 +0000
+Message-ID: <594879.r6220496060@nixpkgs.nixlore.dev>
+In-Reply-To: <594879@nixpkgs.nixlore.dev>
+References: <594879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594823#issuecomment-7467628782
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594879#pullrequestreview-6220496060
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #598516
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
