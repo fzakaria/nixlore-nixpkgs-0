@@ -1,53 +1,51 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl5Packages.SQLAbstract: 2.000001 -> 2.000003
-Date: Mon, 07 Dec 2026 18:08:55 +0000
-Message-ID: <598859.c7491489856@nixpkgs.nixlore.dev>
-In-Reply-To: <598859@nixpkgs.nixlore.dev>
-References: <598859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/grav: make the pre-start script run privileged
+Date: Mon, 07 Dec 2026 18:09:07 +0000
+Message-ID: <598860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598859#issuecomment-7491489856
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598860
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This allows it to run with the additional hardening given to phpfpm services.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review`
-Commit: `3a6f6ebc0a392387eef0ce5eca739fde2d5a7724`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 24 packages built:
-
-- perlPackages.CatalystModelDBICSchema (perl5Packages.CatalystModelDBICSchema)
-- perlPackages.DBIxClass (perl5Packages.DBIxClass)
-- perlPackages.DBIxClassCandy (perl5Packages.DBIxClassCandy)
-- perlPackages.DBIxClassCursorCached (perl5Packages.DBIxClassCursorCached)
-- perlPackages.CatalystViewCSV (perl5Packages.CatalystViewCSV)
-- perlPackages.CatalystAuthenticationStoreDBIxClass (perl5Packages.CatalystAuthenticationStoreDBIxClass)
-- perlPackages.DBIxClassHelpers (perl5Packages.DBIxClassHelpers)
-- perlPackages.DBIxClassInflateColumnSerializer (perl5Packages.DBIxClassInflateColumnSerializer)
-- perlPackages.DBIxClassIntrospectableM2M (perl5Packages.DBIxClassIntrospectableM2M)
-- perlPackages.DBIxClassSchemaLoader (perl5Packages.DBIxClassSchemaLoader)
-- perlPackages.MinionBackendSQLite (perl5Packages.MinionBackendSQLite)
-- perlPackages.DBIxClassHTMLWidget (perl5Packages.DBIxClassHTMLWidget)
-- perlPackages.MinionBackendmysql (perl5Packages.MinionBackendmysql)
-- perlPackages.MojoSQLite (perl5Packages.MojoSQLite)
-- perlPackages.Mojomysql (perl5Packages.Mojomysql)
-- perlPackages.SQLAbstract (perl5Packages.SQLAbstract)
-- perlPackages.SQLAbstractClassic (perl5Packages.SQLAbstractClassic)
-- perlPackages.SQLAbstractLimit (perl5Packages.SQLAbstractLimit)
-- perlPackages.SQLAbstractPg (perl5Packages.SQLAbstractPg)
-- perlPackages.DBICxTestDatabase (perl5Packages.DBICxTestDatabase)
-- perlPackages.DBIxClassDynamicDefault (perl5Packages.DBIxClassDynamicDefault)
-- perlPackages.MojoPg (perl5Packages.MojoPg)
-- perlPackages.TaskCatalystTutorial (perl5Packages.TaskCatalystTutorial)
-- hydra
-
----
-Assisted by Claude Code (Claude Opus 5.5).
+GitHub: https://github.com/NixOS/nixpkgs/pull/598860
+base-commit: 4af105f56014f23671523bad6683a056433716c5
