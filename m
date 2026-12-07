@@ -1,19 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/proton-vpn: Add module for splitting and Proton protocols
-Date: Sun, 06 Dec 2026 17:19:49 +0000
-Message-ID: <589141.r6212059055@nixpkgs.nixlore.dev>
-In-Reply-To: <589141@nixpkgs.nixlore.dev>
-References: <589141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] t3code: 0.1.8 -> 0.1.15
+Date: Mon, 07 Dec 2026 15:27:44 +0000
+Message-ID: <589125.rc4827590585@nixpkgs.nixlore.dev>
+In-Reply-To: <589125.rc4762499202@nixpkgs.nixlore.dev>
+References: <589125@nixpkgs.nixlore.dev> <589125.rc4762499202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589141#pullrequestreview-6212059055
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#discussion_r4827590585
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/t3/t3code/capture-helper.nix b/pkgs/by-name/t3/t3code/capture-helper.nix
 
-As previously mentioned: I haven't tested the package and not looked into the eBPF stuff.
-
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+can we resolve this as not a blocker? other than this, do we have anything stopping this? or are we just missing a commiter
