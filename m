@@ -1,55 +1,36 @@
-From: "Svenum" <s.ziegler@holypenguin.net>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pelican-panel: 1.0.0-rc.4 -> 1.0.0-rc.5
-Date: Mon, 07 Dec 2026 10:43:16 +0000
-Message-ID: <598704.patch.d31ef16087d9@nixpkgs.nixlore.dev>
-In-Reply-To: <598704@nixpkgs.nixlore.dev>
-References: <598704@nixpkgs.nixlore.dev>
+Subject: Tracking: drop taglib_1
+Date: Mon, 07 Dec 2026 10:43:52 +0000
+Message-ID: <598705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598704/commits/d31ef16087d98c57bd92d13acf4d053916f05329
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598705
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pelican-panel/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Prompted due to #598476 i became aware of our `taglib_1` package.
 
-diff --git a/pkgs/by-name/pe/pelican-panel/package.nix b/pkgs/by-name/pe/pelican-panel/package.nix
-index e23c43a97815..f9935c3ec203 100644
---- a/pkgs/by-name/pe/pelican-panel/package.nix
-+++ b/pkgs/by-name/pe/pelican-panel/package.nix
-@@ -16,13 +16,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   name = "${finalAttrs.pname}-${finalAttrs.version}";
- 
-   pname = "pelican-panel";
--  version = "1.0.0-rc.4";
-+  version = "1.0.0-rc.5";
- 
-   src = fetchFromGitHub {
-     owner = "pelican";
-     repo = "panel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ic3ldf0W2FLGFA9v2Oq+1NVj/m7tcnnZyhoo0MYCq7U=";
-+    hash = "sha256-dcKw8pEfLNj0twWbmTykag7GNAJuTmLehaXpgwvJcaQ=";
-   };
- 
-   buildInputs = [ php85 ];
-@@ -45,14 +45,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     strictDeps = true;
-   };
- 
--  vendorHash = "sha256-dljZJ800563NHufyXrJfD/TLGRtyVrc0LYQp1Cr7eRY=";
-+  vendorHash = "sha256-tGdFsF4ONYpQH8AfVrBfBPMMzS8n6Cdm12iw9Iy9U+M=";
- 
-   # Disable plugin page until support is added in NixOS module
-   patches = lib.optional (!enablePlugins) ./disable-plugin-page.patch;
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-SJInvbGjDg3Ook8HDTBoiJqfRN1rN2pi9YBSGgDfv58=";
-+    hash = "sha256-y5f9zHFAtM+b//FN/soQN0adrBmDeIldK2ueub4zDf8=";
-   };
- 
-   installPhase = ''
+The last v1 release was published on 2023-07-01
+The first v2 release was published on 2024-01-24
+
+I would say that seems like a long enough grace period and i would consider v1 well past it's EoL.
+We should drop it until our next release.
+
+The following packages still reference it:
+
+- [ ] `vlc` @nick-linux8 #598529
+- [ ] `chickenPackages_5.chickenEggs.taglib` @corngood @nagy @konst-aa @Xophmeister - [fine to mark broken](https://github.com/NixOS/nixpkgs/issues/598705#issuecomment-7518104636)
+- [ ] `ocamlPackages.taglib` @D4ndellion
+- [ ] `kdePackages.kasts` @NixOS/qt-kde #598529
+- [ ] `animeko` @pokon548
+- [ ] `cantata` @peterhoeg
+- [x] `clementine` @phanirithvij #593637 (was already done, i seemingly used an old checkout 🙈)
+- [ ] `easytag`
+- [ ] `loudgain`
+
+Please verify if it is actually still needed and ideally remove that dependency.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/598705
