@@ -1,27 +1,34 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/doc/manual: added entry to rl-2705
-Date: Mon, 07 Dec 2026 12:51:08 +0000
-Message-ID: <598753.patch.b06716105e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/doc/manual: added redirect links
+Date: Mon, 07 Dec 2026 12:51:09 +0000
+Message-ID: <598753.patch.2b2c9623e13e@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/b06716105e78bb1142d9e38e21c4c26ca5df74c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/2b2c9623e13e52cfdc85a6b5669e82b738fe712c
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/doc/manual/redirects.json | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f5dfe90c7fbb..bcf87d854755 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -47,3 +47,4 @@
- - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
- 
- - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
-+- `boot.tmpfiles.<name>.enable` has been added to enable tmpfile generation backend switchability.
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 0d3767a0d5c3..73bc52e6897e 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -3109,5 +3109,11 @@
+   ],
+   "module-services-falco-best-practices": [
+     "index.html#module-services-falco-best-practices"
++  ],
++  "module-boot-tmpfiles-backends": [
++    "index.html#module-boot-tmpfiles-backends"
++  ],
++  "module-boot-tmpfiles-backends-examples": [
++    "index.html#module-boot-tmpfiles-backends-examples"
+   ]
+ }
