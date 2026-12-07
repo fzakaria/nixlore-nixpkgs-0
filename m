@@ -1,32 +1,25 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xscreensaver: enable strictDeps, structuredAttrs
-Date: Mon, 07 Dec 2026 13:24:14 +0000
-Message-ID: <598765.patch.629fba0e089a@nixpkgs.nixlore.dev>
-In-Reply-To: <598765@nixpkgs.nixlore.dev>
-References: <598765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
+Date: Mon, 07 Dec 2026 13:24:46 +0000
+Message-ID: <598757.rc4825959077@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.patch.4b6c3e5ae49f@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.patch.4b6c3e5ae49f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598765/commits/629fba0e089a58a162cfdeffc79c34fb45856b7c
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4825959077
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xs/xscreensaver/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
+> @@ -238,33 +243,37 @@ stdenv.mkDerivation (finalAttrs: {
+>    passthru = {
+>      # All known and valid general GPU targets
+>      # We cannot use this for each ROCm library, as each defines their own supported targets
+> -    # See: https://github.com/ROCm/ROCm/blob/77cbac4abab13046ee93d8b5bf410684caf91145/README.md#library-target-matrix
+> +    # See:
+> +    # https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html?fam=instinct&gpu=amd-instinct-mi355x&os=ubuntu&gfx=gfx950
+> +    # https://github.com/ROCm/rocm-docs/blob/docs/10.0.0/docs/data/gpus.yaml
 
-diff --git a/pkgs/by-name/xs/xscreensaver/package.nix b/pkgs/by-name/xs/xscreensaver/package.nix
-index 52101fd46dce..b973367701d8 100644
---- a/pkgs/by-name/xs/xscreensaver/package.nix
-+++ b/pkgs/by-name/xs/xscreensaver/package.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "xscreensaver";
-   version = "6.15";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchurl {
-     url = "https://www.jwz.org/xscreensaver/xscreensaver-${finalAttrs.version}.tar.gz";
-     hash = "sha256-0uaH5WJj+/2Pyh+5zHyTMf1PCWq1fT90glZf4BLDYtM=";
+Technically possible to fish the list out of here. Finding the right version of the file is the only hard part.
