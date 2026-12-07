@@ -1,37 +1,29 @@
-From: "highghlow" <highghlow@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libewf: 20231119 -> 20260924
-Date: Mon, 07 Dec 2026 06:54:33 +0000
-Message-ID: <598635.patch.9b6d147b1dc4@nixpkgs.nixlore.dev>
-In-Reply-To: <598635@nixpkgs.nixlore.dev>
-References: <598635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 4.3.2 -> 4.3.3
+Date: Mon, 07 Dec 2026 06:56:51 +0000
+Message-ID: <598591.c7474411717@nixpkgs.nixlore.dev>
+In-Reply-To: <598591@nixpkgs.nixlore.dev>
+References: <598591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598635/commits/9b6d147b1dc46dfe056f389f46ec9fd5d1e39f43
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598591#issuecomment-7474411717
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libewf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@saschagrunert wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libewf/package.nix b/pkgs/by-name/li/libewf/package.nix
-index eccdff0594fe..35a95d531462 100644
---- a/pkgs/by-name/li/libewf/package.nix
-+++ b/pkgs/by-name/li/libewf/package.nix
-@@ -10,12 +10,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "20231119";
-+  version = "20260924";
-   pname = "libewf";
- 
-   src = fetchurl {
-     url = "https://github.com/libyal/libewf/releases/download/${finalAttrs.version}/libewf-experimental-${finalAttrs.version}.tar.gz";
--    hash = "sha256-7AjUEaXasOzJV9ErZK2a4HMTaqhcBbLKd8M+A5SbKrc=";
-+    hash = "sha256-4tpP24mZuFWUiGPRvLEelCevlZ54kJNJHtlNyjl5BbU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
