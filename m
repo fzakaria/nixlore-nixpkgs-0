@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] {_2ship2harkinian,shipwright,lighthouse-bk64,spaghettikart}: simplify fetchFromGithub
-Date: Mon, 07 Dec 2026 07:29:13 +0000
-Message-ID: <598488.c7475035181@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 07:29:21 +0000
+Message-ID: <598488.c7475037856@nixpkgs.nixlore.dev>
 In-Reply-To: <598488@nixpkgs.nixlore.dev>
 References: <598488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598488#issuecomment-7475035181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598488#issuecomment-7475037856
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
