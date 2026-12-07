@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dexter: 0.7.2 -> 0.8.1
-Date: Mon, 07 Dec 2026 16:49:28 +0000
-Message-ID: <598807.merged.1796662168@nixpkgs.nixlore.dev>
-In-Reply-To: <598807@nixpkgs.nixlore.dev>
-References: <598807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servarr-ffmpeg: drop
+Date: Mon, 07 Dec 2026 16:51:30 +0000
+Message-ID: <598761.r6225629644@nixpkgs.nixlore.dev>
+In-Reply-To: <598761@nixpkgs.nixlore.dev>
+References: <598761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598807
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598761#pullrequestreview-6225629644
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d433fc2c20aa9a0f3390d68d7eec08c2e468b80b.
+Approved.
+
+Overall LGTM.  The CI is failing because it's out of alphabetical order, but once you fix that (move it to in front of the `server*` entry, it should pass.
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
