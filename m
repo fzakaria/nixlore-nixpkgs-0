@@ -1,17 +1,28 @@
-From: "shmul95" <shmul95@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: fix rendering with non-C numeric locales
-Date: Mon, 07 Dec 2026 09:06:02 +0000
-Message-ID: <539457.c7477110500@nixpkgs.nixlore.dev>
-In-Reply-To: <539457@nixpkgs.nixlore.dev>
-References: <539457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
+Date: Mon, 07 Dec 2026 11:35:57 +0000
+Message-ID: <580073.rc4824710060@nixpkgs.nixlore.dev>
+In-Reply-To: <580073.patch.b9a6549de3c8@nixpkgs.nixlore.dev>
+References: <580073@nixpkgs.nixlore.dev> <580073.patch.b9a6549de3c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539457#issuecomment-7477110500
-X-GitHub-Login: shmul95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073#discussion_r4824710060
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207113557.hJhTzPF2bWdZEShPRlax2cYR6C01ac_KeCdJyQ3Cg34@z>
 
-Hi @Xu-jinhua, you have a PR open on nixpkgs for an issue I also ran into, and I fixed the merge conflict on your PR in https://github.com/Xu-jinhua/nixpkgs/pull/1. Would you be able to look at it and merge it so the fix can land in nixpkgs, or should I open a standalone PR that supersedes this one?
+> diff --git a/pkgs/by-name/bi/biliup-unwrapped/package.nix b/pkgs/by-name/bi/biliup-unwrapped/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    frontendDist = buildNpmPackage {
+> +      pname = "biliup-frontend";
+> +      inherit (finalAttrs) version src;
+> +
+> +      __structuredAttrs = true;
+> +      strictDeps = true;
+> +
+> +      # Needs to bind to a local port.
 
-To fix it I basically just took current master's `linux.nix` (the `makeShellWrapper` version) and added the one line `--set LC_NUMERIC C`. Built it, ran it under `LC_NUMERIC=fr_FR.UTF-8`, and the icons and window controls render. Heads up that the PR diff will look big, since your branch is based on July master; against current master it's just that one line.
+This comment is useless as it just literally describes the line below. A useful comment should explain why.
