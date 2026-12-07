@@ -1,78 +1,30 @@
-From: "fazzi" <faaris.ansari@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mpd-notification: 0.9.3 -> 0.9.4
-Date: Mon, 07 Dec 2026 13:59:37 +0000
-Message-ID: <598773.patch.b9cc1100fc9d@nixpkgs.nixlore.dev>
-In-Reply-To: <598773@nixpkgs.nixlore.dev>
-References: <598773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 1.28.0 -> 1.30.0
+Date: Mon, 07 Dec 2026 14:00:24 +0000
+Message-ID: <598766.c7484365483@nixpkgs.nixlore.dev>
+In-Reply-To: <598766@nixpkgs.nixlore.dev>
+References: <598766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598773/commits/b9cc1100fc9df75ab88dc198642c1443ace30076
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598766#issuecomment-7484365483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpd-notification/package.nix | 26 ++++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+@taranarmo wants to merge this PR.
 
-diff --git a/pkgs/by-name/mp/mpd-notification/package.nix b/pkgs/by-name/mp/mpd-notification/package.nix
-index 83a24c21c042..8f172398b6fc 100644
---- a/pkgs/by-name/mp/mpd-notification/package.nix
-+++ b/pkgs/by-name/mp/mpd-notification/package.nix
-@@ -15,17 +15,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mpd-notification";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "eworm-de";
-     repo = "mpd-notification";
-     rev = finalAttrs.version;
--    hash = "sha256-1xTIqJtTz7vfg34JvlwNe6kNZuPfd3KnAT0rI8ZYk2U=";
-+    hash = "sha256-MzQX4rR+aGUNkKCGE+NuFTOM1TnPvT1dgYqSXZOD+GA=";
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
-+    discount
-   ];
- 
-   buildInputs = [
-@@ -34,24 +35,23 @@ stdenv.mkDerivation (finalAttrs: {
-     file
-     ffmpeg
-     libmpdclient
--    discount
-+  ]
-+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [
-     systemdLibs
-   ];
- 
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    mv mpd-notification $out/bin
--
--    mkdir -p $out/lib/systemd/user
--    cp systemd/mpd-notification.service $out/lib/systemd/user
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "DESTDIR=${placeholder "out"}"
-+  ];
- 
--    runHook postInstall
-+  postInstall = ''
-+    mv $out/usr/* $out
-+    rmdir $out/usr
-   '';
- 
-   postPatch = ''
--    substituteInPlace systemd/mpd-notification.service --replace /usr $out
-+    substituteInPlace systemd/mpd-notification.service --replace-fail /usr $out
-   '';
- 
-   passthru.updateScript = nix-update-script { };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: taranarmo is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
