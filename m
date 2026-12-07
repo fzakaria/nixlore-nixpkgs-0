@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] onlykey: 5.5.0 -> 6.0.0
-Date: Mon, 07 Dec 2026 00:18:11 +0000
-Message-ID: <598437.merged.1796602691@nixpkgs.nixlore.dev>
-In-Reply-To: <598437@nixpkgs.nixlore.dev>
-References: <598437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.miniflux: 1.1.6 -> 1.2.0
+Date: Mon, 07 Dec 2026 00:30:41 +0000
+Message-ID: <598407.merged.1796603441@nixpkgs.nixlore.dev>
+In-Reply-To: <598407@nixpkgs.nixlore.dev>
+References: <598407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598437
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598407
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 092cfa7787b0332d6a95a8f05dc6ed3a69b3262d.
+Merged into master as e2985554b3289d3db6c7b4ba58cd68b062335356.
