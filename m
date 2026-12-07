@@ -1,70 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] docker-compose: cleanup
-Date: Mon, 07 Dec 2026 13:05:42 +0000
-Message-ID: <598759.patch.d05edacdad34@nixpkgs.nixlore.dev>
-In-Reply-To: <598759@nixpkgs.nixlore.dev>
-References: <598759@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/66] rocmPackages_10.aotriton: enable for package set
+Date: Mon, 07 Dec 2026 13:05:43 +0000
+Message-ID: <598757.patch.377a32258136@nixpkgs.nixlore.dev>
+In-Reply-To: <598757@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/d05edacdad34aa995aa3a452182184a56633d1a7
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/377a322581361d1f326d533a56e9cda470a3d773
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ca016a0f95b4a59a07d7a52c180ebf902da32be)
 ---
- .../applications/virtualization/docker/compose.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index c4920c840048..2b0f3d80176d 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -3,15 +3,17 @@
-   buildGoModule,
-   fetchFromGitHub,
-   versionCheckHook,
-+  nix-update-script,
- }:
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "docker-compose";
-   version = "5.5.0";
-+  __structuredAttrs = true;
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index c82e502b37fd..1eaacb4c082f 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -85,7 +85,7 @@ let
  
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-EUPf76jj4Wc287zZNiDzSljAnwl8adSkUAz8JJaT1es=";
-   };
+       rocm-docs-core = python3Packages.callPackage ./rocm-docs-core { };
  
-@@ -24,9 +26,8 @@ buildGoModule rec {
-   '';
+-      #aotriton = self.callPackage ./aotriton { stdenv = origStdenv; };
++      aotriton = self.callPackage ./aotriton { stdenv = origStdenv; };
  
-   ldflags = [
--    "-X github.com/docker/compose/v5/internal.Version=${version}"
-+    "-X github.com/docker/compose/v5/internal.Version=${finalAttrs.version}"
-     "-s"
--    "-w"
-   ];
- 
-   doCheck = false;
-@@ -40,11 +41,14 @@ buildGoModule rec {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Docker CLI plugin to define and run multi-container applications with Docker";
-     mainProgram = "docker-compose";
-     homepage = "https://github.com/docker/compose";
-+    changelog = "https://github.com/docker/compose/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ airone01 ];
-   };
--}
-+})
+       hipify = self.callPackage ./hipify {
+         stdenv = origStdenv;
