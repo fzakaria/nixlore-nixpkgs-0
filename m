@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valeStyles.write-good: 0.5.0 -> 0.5.1
-Date: Mon, 07 Dec 2026 20:50:42 +0000
-Message-ID: <598922.patch.3ef2edad49e1@nixpkgs.nixlore.dev>
-In-Reply-To: <598922@nixpkgs.nixlore.dev>
-References: <598922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] opensaml-cpp: 3.3.1 -> 3.3.2
+Date: Mon, 07 Dec 2026 20:50:56 +0000
+Message-ID: <598923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598922/commits/3ef2edad49e11c6b71f022cedbc0e5b4e94501cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598923
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vale/styles.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598161.
 
-diff --git a/pkgs/by-name/va/vale/styles.nix b/pkgs/by-name/va/vale/styles.nix
-index 25bcbf2d10d0..4045e311d6f2 100644
---- a/pkgs/by-name/va/vale/styles.nix
-+++ b/pkgs/by-name/va/vale/styles.nix
-@@ -159,12 +159,12 @@ in
- 
-   write-good = buildStyle rec {
-     name = "write-good";
--    version = "0.5.0";
-+    version = "0.5.1";
-     src = fetchFromGitHub {
-       owner = "errata-ai";
-       repo = "write-good";
-       rev = "v${version}";
--      hash = "sha256-8Tz8F94ZrL8gGWkhWiUiWWNrPSmJghE6jBwguijskHk=";
-+      hash = "sha256-ae0cj1hzFdJ5ztBAMGGV9aKuwOFeW/Tv+1572ds5iGA=";
-     };
-     meta = {
-       description = "Vale-compatible implementation of the write-good linter";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598923
+base-commit: 4ccf5c0a6a615176c5f9b02d339d44ab6d7073bf
