@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.mongodb: 2.5.9 -> 2.5.10
-Date: Mon, 07 Dec 2026 15:09:25 +0000
-Message-ID: <598797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.mongodb: 2.5.9 -> 2.5.10
+Date: Mon, 07 Dec 2026 15:09:26 +0000
+Message-ID: <598797.patch.8039b4163ebb@nixpkgs.nixlore.dev>
+In-Reply-To: <598797@nixpkgs.nixlore.dev>
+References: <598797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598797/commits/8039b4163ebbbf33c30965a029603ffdac6de360
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598281.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 044b7a791ca50ab40c7b7b49883df4e22d83f4ae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598797
-base-commit: 6c87b9016cfb6e2169edcc39622e49185728954f
+ pkgs/development/php-packages/mongodb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
+index 4129bf3bc0c3..e02e46fe6476 100644
+--- a/pkgs/development/php-packages/mongodb/default.nix
++++ b/pkgs/development/php-packages/mongodb/default.nix
+@@ -15,13 +15,13 @@
+ 
+ buildPecl (finalAttrs: {
+   pname = "mongodb";
+-  version = "2.5.9";
++  version = "2.5.10";
+ 
+   src = fetchFromGitHub {
+     owner = "mongodb";
+     repo = "mongo-php-driver";
+     tag = finalAttrs.version;
+-    hash = "sha256-vaM7p2ATwkT3Myna7EqswX1ANMoY3BO+kv2EB4FoLAQ=";
++    hash = "sha256-zFvoJuPhkxOHsecXjNKWg53uNgRMtZDCbRMCBC/l28Q=";
+     fetchSubmodules = true;
+   };
+ 
