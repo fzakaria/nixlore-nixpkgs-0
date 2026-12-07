@@ -1,51 +1,95 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grav: make the pre-start script run privileged
-Date: Mon, 07 Dec 2026 18:09:07 +0000
-Message-ID: <598860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grav: make the pre-start script run privileged
+Date: Mon, 07 Dec 2026 18:09:08 +0000
+Message-ID: <598860.patch.0a85d4ee506a@nixpkgs.nixlore.dev>
+In-Reply-To: <598860@nixpkgs.nixlore.dev>
+References: <598860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598860/commits/0a85d4ee506a3a94930e6aee6ee7d633b0c93122
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows it to run with the additional hardening given to phpfpm services.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This allows it to run successfully despite the additional hardening
+given to phpfpm services.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598860
-base-commit: 4af105f56014f23671523bad6683a056433716c5
+ nixos/modules/services/web-apps/grav.nix | 63 +++++++++++++-----------
+ 1 file changed, 34 insertions(+), 29 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/grav.nix b/nixos/modules/services/web-apps/grav.nix
+index 671fd60737b0..204a05793bd3 100644
+--- a/nixos/modules/services/web-apps/grav.nix
++++ b/nixos/modules/services/web-apps/grav.nix
+@@ -286,36 +286,41 @@ in
+           servedRoot
+           systemSettingsYaml
+         ];
+-
+         serviceConfig = {
+-          ExecStartPre = pkgs.writeShellScript "grav-pre-start" ''
+-            function setPermits() {
+-              chmod -R o-rx "$1"
+-              chown -R grav:grav "$1"
+-            }
+-
+-            tmpDir=/var/tmp/grav
+-            dataDir=/var/lib/grav
+-
+-            mkdir $tmpDir
+-            setPermits $tmpDir
+-
+-            for path in config/site.yaml pages plugins themes; do
+-              fullPath="$dataDir/user/$path"
+-              if [[ ! -e $fullPath ]]; then
+-                cp --reflink=auto --no-preserve=mode -r \
+-                  ${cfg.package}/user/$path $fullPath
+-              fi
+-              setPermits $fullPath
+-            done
+-
+-            systemConfigDir=$dataDir/system/config
+-            if [[ ! -e $systemConfigDir/system.yaml ]]; then
+-              cp --reflink=auto --no-preserve=mode -r \
+-                ${cfg.package}/system/config/* $systemConfigDir/
+-            fi
+-            setPermits $systemConfigDir
+-          '';
++          ExecStartPre =
++            let
++              # This pre-start script makes sure that the runtime directories
++              # expected by Grav are created and set up with the correct
++              # ownership and permissions.
++              #
++              # We run it with the "+" prefix to indicate that it should run
++              # with full privileges.
++              script = pkgs.writeShellScript "grav-pre-start" ''
++                function setPermits() {
++                  chmod -R o-rx "$1"
++                  chown -R grav:grav "$1"
++                }
++
++                dataDir=/var/lib/grav
++
++                for path in config/site.yaml pages plugins themes; do
++                  fullPath="$dataDir/user/$path"
++                  if [[ ! -e $fullPath ]]; then
++                    cp --reflink=auto --no-preserve=mode -r \
++                      ${cfg.package}/user/$path $fullPath
++                  fi
++                  setPermits $fullPath
++                done
++
++                systemConfigDir=$dataDir/system/config
++                if [[ ! -e $systemConfigDir/system.yaml ]]; then
++                  cp --reflink=auto --no-preserve=mode -r \
++                    ${cfg.package}/system/config/* $systemConfigDir/
++                fi
++                setPermits $systemConfigDir
++              '';
++            in
++            "+${script}";
+         };
+       };
+     };
