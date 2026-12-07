@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitsas: 5.11.1 -> 5.12
-Date: Mon, 07 Dec 2026 23:10:48 +0000
-Message-ID: <598477.merged.1796685048@nixpkgs.nixlore.dev>
-In-Reply-To: <598477@nixpkgs.nixlore.dev>
-References: <598477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bencher-cli: 0.6.17 -> 0.6.19
+Date: Mon, 07 Dec 2026 23:13:56 +0000
+Message-ID: <598506.c7499156126@nixpkgs.nixlore.dev>
+In-Reply-To: <598506@nixpkgs.nixlore.dev>
+References: <598506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598477
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598506#issuecomment-7499156126
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f02172b2b56544b871d5e0e8957f8729c4697db0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598506`
+Commit: `54f1f2f084230b0742df9224ba19e85211e6f57e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bencher-cli
