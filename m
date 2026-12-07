@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mani: 0.32.1 -> 0.33.0
-Date: Mon, 07 Dec 2026 02:48:31 +0000
-Message-ID: <598151.merged.1796611711@nixpkgs.nixlore.dev>
-In-Reply-To: <598151@nixpkgs.nixlore.dev>
-References: <598151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.139 -> 0.8.140
+Date: Mon, 07 Dec 2026 07:50:51 +0000
+Message-ID: <598141.merged.1796629851@nixpkgs.nixlore.dev>
+In-Reply-To: <598141@nixpkgs.nixlore.dev>
+References: <598141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598151
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598141
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffa86a641e6bd8644d47bf7511ceb321a916e21d.
+Merged into master as 4c68d60995db132841f054359767a77427005791.
