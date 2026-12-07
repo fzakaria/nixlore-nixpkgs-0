@@ -1,43 +1,102 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] docker-compose: 5.4.0 -> 5.5.0
-Date: Mon, 07 Dec 2026 13:05:41 +0000
-Message-ID: <598759.patch.d6522fe4331a@nixpkgs.nixlore.dev>
-In-Reply-To: <598759@nixpkgs.nixlore.dev>
-References: <598759@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/66] rocmPackages_10.mivisionx: init at 3.6.0
+Date: Mon, 07 Dec 2026 13:05:42 +0000
+Message-ID: <598757.patch.3e142a4a5a59@nixpkgs.nixlore.dev>
+In-Reply-To: <598757@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/d6522fe4331a43a3407b160477d40a039015dd00
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/3e142a4a5a59f0d3a13ad187b2ccf4a85b632b54
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f6bb5ed1d619a7af433d06949caa330f1700f47)
+Note: mivisionx did not get included in therock 10.0 work. At time of
+commit there is coordination to get the vision libraries integrated in
+therock.
+See: https://github.com/ROCm/TheRock/pull/8079
 ---
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  | 36 ++++++++++---------
+ .../rocm-modules/10/mivisionx/default.nix     |  9 ++---
+ 2 files changed, 24 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index bd3751b5d19d..c4920c840048 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "docker-compose";
--  version = "5.4.0";
-+  version = "5.5.0";
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 1bee0f7ca395..c82e502b37fd 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -4,7 +4,7 @@
+   callPackage,
+   newScope,
+   boost179,
+-  #opencv,
++  opencv,
+   python3Packages,
+   openmpi,
+   stdenv,
+@@ -202,22 +202,24 @@ let
+ 
+       rpp-cpu = self.rpp.override { useCPU = true; };
+ 
+-      #mivisionx = self.callPackage ./mivisionx {
+-      #  stdenv = origStdenv;
+-      #  opencv = opencv.override { enablePython = true; };
+-      #};
+-
+-      #mivisionx-hip = self.mivisionx.override {
+-      #  rpp = self.rpp-hip;
+-      #  useOpenCL = false;
+-      #  useCPU = false;
+-      #};
+-
+-      #mivisionx-cpu = self.mivisionx.override {
+-      #  rpp = self.rpp-cpu;
+-      #  useOpenCL = false;
+-      #  useCPU = true;
+-      #};
++      # No therock release available as of 10.0
++      # see: https://github.com/ROCm/TheRock/pull/8079
++      mivisionx = self.callPackage ./mivisionx {
++        stdenv = origStdenv;
++        opencv = opencv.override { enablePython = true; };
++      };
++
++      mivisionx-hip = self.mivisionx.override {
++        rpp = self.rpp-hip;
++        useOpenCL = false;
++        useCPU = false;
++      };
++
++      mivisionx-cpu = self.mivisionx.override {
++        rpp = self.rpp-cpu;
++        useOpenCL = false;
++        useCPU = true;
++      };
+ 
+       ## Even if config.rocmSupport is false we need rocmSupport true
+       ## version of ucc/ucx in openmpi in this package set
+diff --git a/pkgs/development/rocm-modules/10/mivisionx/default.nix b/pkgs/development/rocm-modules/10/mivisionx/default.nix
+index a7eb4e647e44..cbadcf16e3cb 100644
+--- a/pkgs/development/rocm-modules/10/mivisionx/default.nix
++++ b/pkgs/development/rocm-modules/10/mivisionx/default.nix
+@@ -38,15 +38,16 @@ stdenv.mkDerivation (finalAttrs: {
+         "opencl"
+       else
+         "cpu"
+-    );
++    )
++    + "${clr.gpuArchSuffix}";
+ 
+-  version = "7.2.4";
++  version = "3.6.0";
  
    src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     tag = "v${version}";
--    hash = "sha256-BLApJ1RWI2nUM3EDFLWBPwIbT+wUUCqxCRjc7QlkFd4=";
-+    hash = "sha256-EUPf76jj4Wc287zZNiDzSljAnwl8adSkUAz8JJaT1es=";
+     owner = "ROCm";
+     repo = "MIVisionX";
+-    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-LyiPcZi4vU0R+eI/AbYk8ioewuqET5lCtArtPltJ+Gw=";
++    tag = "mivisionx-${finalAttrs.version}";
++    hash = "sha256-Y4rMvM2aQV8beeb1W7XxRUfuStYKCbhtLiEwwra5yV8=";
    };
  
--  vendorHash = "sha256-NCHNe+aLNsJNtKdgQxyL6cMuu9XxA5ycleHf9gToEks=";
-+  vendorHash = "sha256-3Jlc/0g/IjH7hhnx70PgZ76Dl8nPzv9M2Gee3TXOGCg=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+   patches = [
