@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] taglib: add kodi team as maintainer
-Date: Mon, 07 Dec 2026 05:12:43 +0000
-Message-ID: <598608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taglib: add kodi team as maintainer
+Date: Mon, 07 Dec 2026 05:12:44 +0000
+Message-ID: <598608.patch.ac1c6cd994fc@nixpkgs.nixlore.dev>
+In-Reply-To: <598608@nixpkgs.nixlore.dev>
+References: <598608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598608/commits/ac1c6cd994fc7a92883c6ad9d7b402acbdfdf72d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598552.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 57a1347d0fa4608b6a15120e840bcea9d2bf6fb7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598608
-base-commit: 8c4b7d7e3758302637f8779c4042870f724287a1
+ pkgs/by-name/ta/taglib/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ta/taglib/package.nix b/pkgs/by-name/ta/taglib/package.nix
+index 7c6b2fca01b5..bcb648f1e005 100644
+--- a/pkgs/by-name/ta/taglib/package.nix
++++ b/pkgs/by-name/ta/taglib/package.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+       lgpl21Only
+       mpl11
+     ];
+-    maintainers = [ ];
++    teams = [ lib.teams.kodi ];
+     pkgConfigModules = [
+       "taglib"
+       "taglib_c"
