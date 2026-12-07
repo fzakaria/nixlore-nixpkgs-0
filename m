@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart_1: 1.2.3 -> 1.2.4; stalwart_1.webui: 2.1.3 -> 2.2.0
-Date: Mon, 07 Dec 2026 22:59:55 +0000
-Message-ID: <598834.merged.1796684395@nixpkgs.nixlore.dev>
-In-Reply-To: <598834@nixpkgs.nixlore.dev>
-References: <598834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 2.7.8 -> 2.7.9
+Date: Mon, 07 Dec 2026 23:01:20 +0000
+Message-ID: <598933.c7498877839@nixpkgs.nixlore.dev>
+In-Reply-To: <598933@nixpkgs.nixlore.dev>
+References: <598933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598834
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598933#issuecomment-7498877839
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffa0e45512f2df9f3125ef420d2aedaf88b413e3.
+@NixOS/nixpkgs-merge-bot merge
