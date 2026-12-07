@@ -1,44 +1,19 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab-tui: 0.9.1 -> 0.10.0
-Date: Mon, 07 Dec 2026 15:55:05 +0000
-Message-ID: <598174.c7487733808@nixpkgs.nixlore.dev>
-In-Reply-To: <598174@nixpkgs.nixlore.dev>
-References: <598174@nixpkgs.nixlore.dev>
+Subject: Re: nh: installs incompatible autoloaded nushell completion script
+Date: Mon, 07 Dec 2026 16:36:05 +0000
+Message-ID: <598216.c7488914760@nixpkgs.nixlore.dev>
+In-Reply-To: <598216@nixpkgs.nixlore.dev>
+References: <598216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598174#issuecomment-7487733808
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598216#issuecomment-7488914760
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result for [#598174](https://github.com/NixOS/nixpkgs/pull/598174)
+> > until upstream nh gets updated.
+>
+> [https://avatars.githubusercontent.com/NotAShelf?size=32@NotAShelf](https://github.com/NotAShelf) I think we can just file a 4.5.3 for this, what do you think?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 598174`
-Commit: [`ad7fbcb612bf380864c34b9db78bdac88af22ac9`](https://github.com/NixOS/nixpkgs/commit/ad7fbcb612bf380864c34b9db78bdac88af22ac9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad7fbcb612bf380864c34b9db78bdac88af22ac9..pull/598174/head))
-Merge: [`743c3551d844b1411ebd546a97e8fd5e67cd1c81`](https://github.com/NixOS/nixpkgs/commit/743c3551d844b1411ebd546a97e8fd5e67cd1c81)
-
-Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/47812935683/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- glab-tui
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- glab-tui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- glab-tui
+Looks like we'll need to publish a 4.5.3 either way.
