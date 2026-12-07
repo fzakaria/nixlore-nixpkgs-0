@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] youtubeuploader: restrict updateScript to v* tags
-Date: Mon, 07 Dec 2026 22:40:24 +0000
-Message-ID: <598965.merged.1796683224@nixpkgs.nixlore.dev>
-In-Reply-To: <598965@nixpkgs.nixlore.dev>
-References: <598965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] zammad: 7.2.3 -> 7.3.1
+Date: Mon, 07 Dec 2026 22:41:02 +0000
+Message-ID: <598932.merged.1796683262@nixpkgs.nixlore.dev>
+In-Reply-To: <598932@nixpkgs.nixlore.dev>
+References: <598932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37a9ab8f927c6afd6be843ffa161c25520539291.
+Merged into release-26.11 as f63322e01364798edcdb84f1a25ae7c8fe61f96d.
