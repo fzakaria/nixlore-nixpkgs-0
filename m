@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl5Packages.SQLAbstract: 2.000001 -> 2.000003
-Date: Mon, 07 Dec 2026 18:44:57 +0000
-Message-ID: <598859.c7492490745@nixpkgs.nixlore.dev>
-In-Reply-To: <598859@nixpkgs.nixlore.dev>
-References: <598859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cargo: drop obsolete comment about system libgit2
+Date: Mon, 07 Dec 2026 18:46:07 +0000
+Message-ID: <598883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598859#issuecomment-7492490745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598883
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #598882
+Bot-based backport to `release-26.11`, triggered by a label in #598465.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598883
+base-commit: a0c2d817d3599def11145a45d5c191332ab49376
