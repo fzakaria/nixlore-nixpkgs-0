@@ -1,17 +1,17 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridline: 0.7.8 -> 0.7.9
-Date: Mon, 07 Dec 2026 07:59:08 +0000
-Message-ID: <598355.r6217513281@nixpkgs.nixlore.dev>
-In-Reply-To: <598355@nixpkgs.nixlore.dev>
-References: <598355@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sumo:_1.28.0_=E2=86=92_1.29.0?=
+Date: Mon, 07 Dec 2026 09:25:32 +0000
+Message-ID: <598346.r6218588216@nixpkgs.nixlore.dev>
+In-Reply-To: <598346@nixpkgs.nixlore.dev>
+References: <598346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598355#pullrequestreview-6217513281
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598346#pullrequestreview-6218588216
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aln730 <aln730@users.noreply.github.com>
+Reviewed-by: imincik <imincik@users.noreply.github.com>
