@@ -1,55 +1,54 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] vkd3d-proton: src: run git describe cleanly inside postCheckout
-Date: Mon, 07 Dec 2026 02:00:13 +0000
-Message-ID: <598551.patch.d3a4467b7604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
+Date: Mon, 07 Dec 2026 08:05:41 +0000
+Message-ID: <598551.c7475769713@nixpkgs.nixlore.dev>
 In-Reply-To: <598551@nixpkgs.nixlore.dev>
 References: <598551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551/commits/d3a4467b7604060216ab41bfc7f38e4b39933862
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551#issuecomment-7475769713
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207080541.CAp1CwtuDGSD9WHsbFJk3u97PDhHE7zwAbPbxwJBxVA@z>
 
-git describe in postFetch with implicit leaveDotGit == false saw a dirty repo.
-It now sees a clean one in postCheckout, hence the output hash change.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 598551`
+Commit: [`510dc1c64d7b752fa3a9a964cf51be729226584b`](https://github.com/NixOS/nixpkgs/commit/510dc1c64d7b752fa3a9a964cf51be729226584b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/510dc1c64d7b752fa3a9a964cf51be729226584b..pull/598551/head))
+Merge: [`f9dcc55b83b991f4dad1ae05b35f64ea79f351de`](https://github.com/NixOS/nixpkgs/commit/f9dcc55b83b991f4dad1ae05b35f64ea79f351de)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/47771135611/attempts/1
+
 ---
- pkgs/by-name/vk/vkd3d-proton/sources.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 6 packages built:
 
-diff --git a/pkgs/by-name/vk/vkd3d-proton/sources.nix b/pkgs/by-name/vk/vkd3d-proton/sources.nix
-index 3fe7a7ca8b35..0efa64527f0a 100644
---- a/pkgs/by-name/vk/vkd3d-proton/sources.nix
-+++ b/pkgs/by-name/vk/vkd3d-proton/sources.nix
-@@ -17,21 +17,18 @@
-           # More info at `checkout_ref` function in nix-prefetch-git.
-           # However, `.git` is a bit nondeterministic (and Git itself makes no
-           # guarantees whatsoever).
--          # Then, in order to enhance reproducibility, what we will do here is:
--          #
--          # - Execute the desired Git commands;
--          # - Save the obtained info into files;
--          # - Remove `.git` afterwards.
--          #
-+          # Place these Git commands inside postCheckout and don't leave `.git`.
-           deepClone = true;
--          postFetch = ''
--            cd $out
-+          fetchTags = true;
-+          leaveDotGit = false;
-+          postCheckout = ''
-+            pushd $out
-             mkdir -p .nixpkgs-auxfiles/
--            git describe --always --exclude='*' --abbrev=15 --dirty=0 > .nixpkgs-auxfiles/vkd3d_build
--            git describe --always --tags --dirty=+ > .nixpkgs-auxfiles/vkd3d_version
--            find $out -name .git -print0 | xargs -0 rm -fr
-+            git describe --always --exclude='*' --abbrev=15 > .nixpkgs-auxfiles/vkd3d_build
-+            git describe --always --tags > .nixpkgs-auxfiles/vkd3d_version
-+            popd
-           '';
--          hash = "sha256-4hhNPs5ZPSPO/Ctinunzz4SsNMVTEFW8jPLWrnHHMxA=";
-+          hash = "sha256-BxuvMuV2ol92Z2QxYVLYUDfZtndjshIlZrMKgvK8flw=";
-         };
-       };
-     in
+- python313Packages.trailbase
+- python314Packages.trailbase
+- styluslabs-write
+- trailbase
+- uradvd
+- vkd3d-proton
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- python313Packages.trailbase
+- python314Packages.trailbase
+- styluslabs-write
+- trailbase
+- uradvd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- python313Packages.trailbase
+- python314Packages.trailbase
+- trailbase
