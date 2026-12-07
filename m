@@ -1,34 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.event: 3.2.0 -> 4.0.2
-Date: Mon, 07 Dec 2026 16:36:45 +0000
-Message-ID: <598819.patch.c3f6c5099431@nixpkgs.nixlore.dev>
-In-Reply-To: <598819@nixpkgs.nixlore.dev>
-References: <598819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dexter: 0.7.2 -> 0.8.1
+Date: Mon, 07 Dec 2026 16:43:19 +0000
+Message-ID: <598807.c7489120495@nixpkgs.nixlore.dev>
+In-Reply-To: <598807@nixpkgs.nixlore.dev>
+References: <598807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598819/commits/c3f6c50994311beadc51c195bf7653ebb77d6f05
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598807#issuecomment-7489120495
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b45fd6b227eccbd0dc50ee3161c3d07172a01e4a)
----
- pkgs/development/php-packages/event/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/event/default.nix b/pkgs/development/php-packages/event/default.nix
-index a45350a202c0..5dd66d32165d 100644
---- a/pkgs/development/php-packages/event/default.nix
-+++ b/pkgs/development/php-packages/event/default.nix
-@@ -9,8 +9,8 @@
- buildPecl {
-   pname = "event";
- 
--  version = "3.2.0";
--  sha256 = "sha256-+z1OPJ/ceRJSdPK0ZGFJKSPt7GtIntcHeXP35l9B3Bw=";
-+  version = "4.0.2";
-+  sha256 = "sha256-dnclj13DJHUrMQzXw8X2S682tJqJcIJHv+Cj0yGLAGk=";
- 
-   configureFlags = [
-     "--with-event-libevent-dir=${libevent.dev}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598807`
+Commit: `996d3d253749e518b5f5721a148a4e96a1a9d071`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- dexter
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- dexter
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- dexter
