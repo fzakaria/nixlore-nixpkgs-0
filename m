@@ -1,30 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.certifi: use system certificate bundle
-Date: Mon, 07 Dec 2026 08:00:48 +0000
-Message-ID: <589174.rc4822417260@nixpkgs.nixlore.dev>
-In-Reply-To: <589174.rc4756926223@nixpkgs.nixlore.dev>
-References: <589174@nixpkgs.nixlore.dev> <589174.rc4756926223@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 16:33:55 +0000
+Message-ID: <589174.rc4828537148@nixpkgs.nixlore.dev>
+In-Reply-To: <589174.rc4800814303@nixpkgs.nixlore.dev>
+References: <589174@nixpkgs.nixlore.dev> <589174.rc4800814303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589174#discussion_r4822417260
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589174#discussion_r4828537148
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-> @@ -19,26 +19,19 @@ buildPythonPackage (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/certifi/core.py b/pkgs/development/python-modules/certifi/core.py
+> @@ -0,0 +1,35 @@
 > [...]
-> -
-> +  # Use NIX_SSL_CERT_FILE or the system CA bundle
->    postPatch = ''
-> -    # Use our system-wide ca-bundle instead of the bundled one
-> -    rm -v "certifi/cacert.pem"
-> -    ln -snvf "${cacert}/etc/ssl/certs/ca-bundle.crt" "certifi/cacert.pem"
-> +    rm -v certifi/{core.py,cacert.pem}
-> +    cp "${./core.py}" "certifi/core.py"
+> +    "/etc/ssl/certs/ca-certificates.crt",
+> +    "/etc/ssl/ca-bundle.pem",
+> +    "/etc/ssl/certs/ca-bundle.crt",
+> +    "/etc/pki/tls/certs/ca-bundle.crt",
+> +    "/etc/ssl/cert.pem",
+> +)
+> +
+> +@functools.cache
 
-A two-stage test might be best, to see the difference:
-
-- Assert that `curl` returns the exit code corresponding to a TLS certificate verification failure _before_ adding the snake oil cert to the store.
-- Assert that `curl` succeeds _after_ adding the snake oil cert to the store, in the same test.
+Actually, maybe the existing logic is a reason to do the certificate lookup at startup, instead of on the first call to one of these functions. For example, a dependency could rely on where() not performing any  I/O (though I have a hard time imagining such a client).
