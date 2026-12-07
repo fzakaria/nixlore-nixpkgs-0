@@ -1,41 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-36 -> 7.1.2-37
-Date: Mon, 07 Dec 2026 07:54:31 +0000
-Message-ID: <598650.patch.3d68e153e65d@nixpkgs.nixlore.dev>
-In-Reply-To: <598650@nixpkgs.nixlore.dev>
-References: <598650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 4.3.2 -> 4.3.3
+Date: Mon, 07 Dec 2026 07:55:14 +0000
+Message-ID: <598591.r6217468673@nixpkgs.nixlore.dev>
+In-Reply-To: <598591@nixpkgs.nixlore.dev>
+References: <598591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598650/commits/3d68e153e65d265394d9a275c9847cefd2dda25a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598591#pullrequestreview-6217468673
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-36...7.1.2-37
+Approved.
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
----
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index 941e1e1adadb..489851595e9d 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -69,13 +69,13 @@ assert libraqmSupport -> freetypeSupport;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-36";
-+  version = "7.1.2-37";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-yoyMyk6sDEF2Ee5Q60gZw6G7zKOr59ktE24wbg1KK4o=";
-+    hash = "sha256-pHnh/LzyxTYIkvrBu4L4ZsnWA1ZmnSPNyVjNYSvwLas=";
-   };
- 
-   outputs = [
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
