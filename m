@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] john: 1.9.0-Jumbo-1-unstable-2026-11-04 -> 1.9.0-Jumbo-1-unstable-2026-12-02
-Date: Mon, 07 Dec 2026 07:34:12 +0000
-Message-ID: <598644.patch.f3199def335c@nixpkgs.nixlore.dev>
-In-Reply-To: <598644@nixpkgs.nixlore.dev>
-References: <598644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intellij-idea: 2026.3.0.1 -> 2026.3.1
+Date: Mon, 07 Dec 2026 07:38:20 +0000
+Message-ID: <598645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598644/commits/f3199def335cf11adbb930a305ece7339d10ba77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598645
+X-GitHub-Login: CharliePrm88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/john/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updated Intellij from 2026.3.0.1 to 2026.3.1
 
-diff --git a/pkgs/by-name/jo/john/package.nix b/pkgs/by-name/jo/john/package.nix
-index fa0bca9c44db..db933addb51d 100644
---- a/pkgs/by-name/jo/john/package.nix
-+++ b/pkgs/by-name/jo/john/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation {
-   pname = "john";
--  version = "1.9.0-Jumbo-1-unstable-2026-11-04";
-+  version = "1.9.0-Jumbo-1-unstable-2026-12-02";
- 
-   src = fetchFromGitHub {
-     owner = "openwall";
-     repo = "john";
--    rev = "37bebbe4b6442c8dd3888e5848ef062c0783e9f3";
--    hash = "sha256-B+YWlq2j5O46mePsOB8Hr/WJT/PBc2Q18GG/GQ3uHuM=";
-+    rev = "a83fc6f5a6a47293cb0eeb9d2ed15f66beafc5a3";
-+    hash = "sha256-dCjI/lQaZKw7hybzCAJVKX6ZNlJkm8kQG8BJ8d6J6jU=";
-   };
- 
-   patches = lib.optionals withOpenCL [
+## Things done
+- Updated version and build;
+- Updated link to tar;
+- Updated sha.
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598645
+base-commit: e497a77da5768c4597a382b54a12587900e96a82
