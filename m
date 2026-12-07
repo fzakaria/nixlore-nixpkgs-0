@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pygsl: 2.6.5 -> 2.6.7
-Date: Mon, 07 Dec 2026 13:17:02 +0000
-Message-ID: <598763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pygsl: 2.6.5 -> 2.6.7
+Date: Mon, 07 Dec 2026 13:17:03 +0000
+Message-ID: <598763.patch.98785ba06fd1@nixpkgs.nixlore.dev>
+In-Reply-To: <598763@nixpkgs.nixlore.dev>
+References: <598763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598763/commits/98785ba06fd15847cb4e69f0e14f245e319f4eb9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598067.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e21b879a752f30276304fcb382e3cf7741cb3a8e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598763
-base-commit: 62d77d6f9fa3eebc0c74ffe3eac52a66edff9c79
+ pkgs/development/python-modules/pygsl/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygsl/default.nix b/pkgs/development/python-modules/pygsl/default.nix
+index 77658e68af7f..350e2104350b 100644
+--- a/pkgs/development/python-modules/pygsl/default.nix
++++ b/pkgs/development/python-modules/pygsl/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygsl";
+-  version = "2.6.5";
++  version = "2.6.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pygsl";
+     repo = "pygsl";
+     tag = "v${version}";
+-    hash = "sha256-o1bJUebv9nP7oMI/UscLe7Bya82wwl3NPr8WerZ1K9I=";
++    hash = "sha256-rr34Xvnwq5OvZUa2BqkpUgj8w1GGgKUMxVHDioJ7G0o=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,14 +31,6 @@ buildPythonPackage rec {
+     gsl
+   ];
+ 
+-  patches = [
+-    # Fix gcc 15 -Wincompatible-pointer-types errors in arraycopy.c.
+-    (fetchpatch2 {
+-      url = "https://src.fedoraproject.org/rpms/pygsl/raw/c35177ef7f8f5104a2b96a87d909248140ee6009/f/pygsl-incompatible-pointer.patch";
+-      hash = "sha256-o7hZScnRqD7rxRn2EOxoys2F1U4GVOS9BmcxjTsh/vc=";
+-    })
+-  ];
+-
+   build-system = [
+     meson-python
+     numpy
