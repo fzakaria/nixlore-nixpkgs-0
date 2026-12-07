@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dictu: 0.25.0 -> 0.31.0
-Date: Sun, 06 Dec 2026 14:39:17 +0000
-Message-ID: <595169.merged.1796567957@nixpkgs.nixlore.dev>
-In-Reply-To: <595169@nixpkgs.nixlore.dev>
-References: <595169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dav1d: Include nasm only when targeting x86 arch
+Date: Mon, 07 Dec 2026 03:35:24 +0000
+Message-ID: <595211.r6215299996@nixpkgs.nixlore.dev>
+In-Reply-To: <595211@nixpkgs.nixlore.dev>
+References: <595211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595169
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595211#pullrequestreview-6215299996
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ff1fbbda68fb0d0ba07df39c8c2c5abfb615e73.
+Approved.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
