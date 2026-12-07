@@ -1,119 +1,92 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.venngram: init at 0.1.0
-Date: Mon, 07 Dec 2026 23:53:17 +0000
-Message-ID: <599016.patch.e464277e7fce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.finetuning-scheduler: 2.14.1 -> 2.15.0
+Date: Mon, 07 Dec 2026 23:53:18 +0000
+Message-ID: <599016.patch.aa3cd10a496b@nixpkgs.nixlore.dev>
 In-Reply-To: <599016@nixpkgs.nixlore.dev>
 References: <599016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599016/commits/e464277e7fce777ce2b71330c98a967585ad6f82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599016/commits/aa3cd10a496b9a86bdff3ec417ac1b121bfb8a58
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/venngram/default.nix       | 80 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/venngram/default.nix
+Diff: https://github.com/speediedan/finetuning-scheduler/compare/v2.14.1...v2.15.0
 
-diff --git a/pkgs/development/python-modules/venngram/default.nix b/pkgs/development/python-modules/venngram/default.nix
-new file mode 100644
-index 000000000000..6e1cbaacfe20
---- /dev/null
-+++ b/pkgs/development/python-modules/venngram/default.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+Changelog: https://github.com/speediedan/finetuning-scheduler/blob/v2.15.0/CHANGELOG.md
+---
+ .../finetuning-scheduler/default.nix          | 33 +++++++++++++++++--
+ 1 file changed, 31 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/finetuning-scheduler/default.nix b/pkgs/development/python-modules/finetuning-scheduler/default.nix
+index 418a32beb1a1..80fac1fef07e 100644
+--- a/pkgs/development/python-modules/finetuning-scheduler/default.nix
++++ b/pkgs/development/python-modules/finetuning-scheduler/default.nix
+@@ -10,6 +10,7 @@
+   # dependencies
+   pytorch-lightning,
+   torch,
++  venngram,
+ 
+   # tests
+   pytestCheckHook,
+@@ -18,14 +19,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "finetuning-scheduler";
+-  version = "2.14.1";
++  version = "2.15.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "speediedan";
+     repo = "finetuning-scheduler";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OUDYqruMHBmr8ZMIg9A/VnOjf6REyxVsMYX4EdO7WHo=";
++    hash = "sha256-6WIX9tj+AJ2ksznpo7hLHqwei0i/YnSsgu2P/koLwwg=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -37,13 +38,41 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     pytorch-lightning
+     torch
++    venngram
+   ];
+ 
+   # needed while lightning is installed as package `pytorch-lightning` rather than`lightning`:
+   env.PACKAGE_NAME = "pytorch";
+ 
++  postPatch =
++    # The standalone conversion only rewrites imports, not hardcoded `lightning.pytorch` logger names
++    ''
++      substituteInPlace \
++        src/finetuning_scheduler/lightning/fts.py \
++        src/finetuning_scheduler/strategy_adapters/fsdp.py \
++        tests/conftest.py \
++        tests/test_core_characterization.py \
++        tests/test_core_dist_exceptions.py \
++        tests/test_phase_characterization.py \
++        --replace-fail '"lightning.pytorch' '"pytorch_lightning'
++    '';
 +
-+  # build-system
-+  setuptools,
++  preCheck =
++    # /usr/bin/env is not available in the sandbox
++    ''
++      patchShebangs scripts
++      substituteInPlace tests/test_gpu_lease_retry.py \
++        --replace-fail "#!/usr/bin/env bash" "#!${stdenv.shell}"
++    '';
 +
-+  # dependencies
-+  huggingface-hub,
-+  pyarrow,
-+  pyyaml,
-+  torch,
-+
-+  # optional-dependencies
-+  transformers,
-+
-+  # tests
-+  docutils,
-+  peft,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "venngram";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "speediedan";
-+    repo = "venngram";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4AUggsDDtQp4tvT1BABC46yK1b+z5pUnyTPWOpT9Ggc=";
-+  };
-+
-+  # pyarrow 24 infers hive partitions (`kind=...`) from the path of a single file, clashing with the
-+  # file's own `kind` column: "ArrowTypeError: Unable to merge: Field kind has incompatible types"
-+  postPatch = ''
-+    substituteInPlace src/venngram/registry.py \
-+      --replace-fail \
-+        "pq.read_table(path)" \
-+        "pq.read_table(path, partitioning=None)"
-+    substituteInPlace tests/test_schema_evolution.py \
-+      --replace-fail \
-+        "pq.read_table(part)" \
-+        "pq.read_table(part, partitioning=None)"
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    huggingface-hub
-+    pyarrow
-+    pyyaml
-+    torch
+   nativeCheckInputs = [ pytestCheckHook ];
+   enabledTestPaths = [ "tests" ];
++  disabledTestPaths = [
++    # ModuleNotFoundError: No module named 'gpu_epsilon' (upstream GPU CI tooling)
++    "tests/test_phase_evidence_config.py"
++    "tests/test_release_eligibility.py"
++    "tests/test_special_tests_config.py"
 +  ];
-+
-+  optional-dependencies = {
-+    hf = [ transformers ];
-+  };
-+
-+  pythonImportsCheck = [ "venngram" ];
-+
-+  nativeCheckInputs = [
-+    docutils
-+    peft
-+    pytestCheckHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "Set-algebraic protocol for model addressing";
-+    homepage = "https://github.com/speediedan/venngram";
-+    changelog = "https://github.com/speediedan/venngram/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 72bf3ddfadcd..b0efae879445 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22738,6 +22738,8 @@ self: super: with self; {
- 
-   velbus-aio = callPackage ../development/python-modules/velbus-aio { };
- 
-+  venngram = callPackage ../development/python-modules/venngram { };
-+
-   venstarcolortouch = callPackage ../development/python-modules/venstarcolortouch { };
- 
-   venusian = callPackage ../development/python-modules/venusian { };
+   disabledTests = [
+     # AssertionError: assert 'lightning @ git+' in 'lightning>=2.5.0,<2.5.6'
+     "test_get_lightning_requirement"
