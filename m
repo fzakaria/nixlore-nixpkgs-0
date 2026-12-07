@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: remove superfluous LIBGIT2_NO_VENDOR = 1/true
-Date: Thu, 03 Dec 2026 16:09:03 +0000
-Message-ID: <584460.merged.1796314143@nixpkgs.nixlore.dev>
-In-Reply-To: <584460@nixpkgs.nixlore.dev>
-References: <584460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cel-go: 0.33.0 -> 0.33.4
+Date: Mon, 07 Dec 2026 11:15:43 +0000
+Message-ID: <584466.c7480264839@nixpkgs.nixlore.dev>
+In-Reply-To: <584466@nixpkgs.nixlore.dev>
+References: <584466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584460
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584466#issuecomment-7480264839
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c12881f9ff646b4f52ce84994eb8c359b3110725.
+@NixOS/nixpkgs-merge-bot merge
