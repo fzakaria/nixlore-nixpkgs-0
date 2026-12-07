@@ -1,17 +1,15 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 4.3.2 -> 4.3.3
-Date: Mon, 07 Dec 2026 07:55:14 +0000
-Message-ID: <598591.r6217468673@nixpkgs.nixlore.dev>
-In-Reply-To: <598591@nixpkgs.nixlore.dev>
-References: <598591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-36 -> 7.1.2-37
+Date: Mon, 07 Dec 2026 07:56:33 +0000
+Message-ID: <598650.closed.1796630193@nixpkgs.nixlore.dev>
+In-Reply-To: <598650@nixpkgs.nixlore.dev>
+References: <598650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598591#pullrequestreview-6217468673
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598650
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+Closed without merging.
