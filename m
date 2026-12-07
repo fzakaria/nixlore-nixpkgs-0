@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.opera: 0-unstable-2026-11-17 -> 0-unstable-2026-11-30
-Date: Mon, 07 Dec 2026 21:53:42 +0000
-Message-ID: <598442.merged.1796680422@nixpkgs.nixlore.dev>
-In-Reply-To: <598442@nixpkgs.nixlore.dev>
-References: <598442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] xmltoman: Fix executable shebangs
+Date: Mon, 07 Dec 2026 22:15:47 +0000
+Message-ID: <598342.c7497842145@nixpkgs.nixlore.dev>
+In-Reply-To: <598342@nixpkgs.nixlore.dev>
+References: <598342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598442
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598342#issuecomment-7497842145
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9fbe62583193a30a05502b38ff7ad82488485b5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598342`
+Commit: `b21c7a820751c39a0834e52bbeb81e9a8a5d83a8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- xmltoman
