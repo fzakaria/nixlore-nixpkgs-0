@@ -1,17 +1,22 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvmetcfg: 0.1.0 -> 0.2.0
-Date: Sun, 06 Dec 2026 13:30:59 +0000
-Message-ID: <585870.r6210910431@nixpkgs.nixlore.dev>
-In-Reply-To: <585870@nixpkgs.nixlore.dev>
-References: <585870@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 23:35:39 +0000
+Message-ID: <585870.rc4833656108@nixpkgs.nixlore.dev>
+In-Reply-To: <585870.rc4816956095@nixpkgs.nixlore.dev>
+References: <585870@nixpkgs.nixlore.dev> <585870.rc4816956095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585870#pullrequestreview-6210910431
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585870#discussion_r4833656108
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/nvmetcfg.nix b/nixos/tests/nvmetcfg.nix
+> @@ -35,11 +35,13 @@
+>          server.succeed("nvmet namespace add ${subsystem} 1 /dev/vdb")
+>  
+>        with subtest("Bind subsystem to port"):
+> +        server.systemctl("start network-online.target")
 
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+Nope, no unit depends on it.
