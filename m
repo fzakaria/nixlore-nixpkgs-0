@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gitlab-runner: 19.5.3 -> 19.6.2
-Date: Mon, 07 Dec 2026 09:09:41 +0000
-Message-ID: <598665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: 19.5.3 -> 19.6.2
+Date: Mon, 07 Dec 2026 09:09:42 +0000
+Message-ID: <598665.patch.3a5a697f41e8@nixpkgs.nixlore.dev>
+In-Reply-To: <598665@nixpkgs.nixlore.dev>
+References: <598665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598665/commits/3a5a697f41e8d5cb010849c4df2fe2f7c5430eca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #598610.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9a193faaf10d663a894d3c3ad96eea1be5305d01)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598665
-base-commit: 50be75eebdd356eca807588a23891b5111cf9579
+ pkgs/by-name/gi/gitlab-runner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+index 4ccc5692a3e2..16521c739b46 100644
+--- a/pkgs/by-name/gi/gitlab-runner/package.nix
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -12,16 +12,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-runner";
+-  version = "19.5.3";
++  version = "19.6.2";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-O7HAmoF3b3RdWgfxN+R6zgyvyidTwqzpV7xZd+CIBpU=";
++    hash = "sha256-LocwIb9BBiSIxFDFfKaw81ckrJGD3pdUUgr2s4+TThQ=";
+   };
+ 
+-  vendorHash = "sha256-Op1yK76t/v6zNn0D7hAf8QDdRPK0VcQP0Voy8Zt8J7c=";
++  vendorHash = "sha256-tUs0vvUX39pA/meBuhI9GGN000OX6nG0kohh7jtNoTk=";
+ 
+   # For patchShebangs
+   buildInputs = [ bash ];
