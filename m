@@ -1,55 +1,78 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] vkd3d-proton: src: run git describe cleanly inside postCheckout
-Date: Mon, 07 Dec 2026 02:03:25 +0000
-Message-ID: <598553.patch.bc4b9d1c687a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] fetchgit: move leaveDotGit's rootDir assertion to meta.problems and extend to finalAttrs
+Date: Mon, 07 Dec 2026 02:03:26 +0000
+Message-ID: <598553.patch.e719d8bd5163@nixpkgs.nixlore.dev>
 In-Reply-To: <598553@nixpkgs.nixlore.dev>
 References: <598553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598553/commits/bc4b9d1c687a89ecc70a4d12f6490b531b41aa6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598553/commits/e719d8bd51639f5fb0877abec98c2d00909e80a7
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git describe in postFetch with implicit leaveDotGit == false saw a dirty repo.
-It now sees a clean one in postCheckout, hence the output hash change.
----
- pkgs/by-name/vk/vkd3d-proton/sources.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+Move the assertion to meta.problems for evaluation performance
+and the broader coverage.
 
-diff --git a/pkgs/by-name/vk/vkd3d-proton/sources.nix b/pkgs/by-name/vk/vkd3d-proton/sources.nix
-index 3fe7a7ca8b35..0efa64527f0a 100644
---- a/pkgs/by-name/vk/vkd3d-proton/sources.nix
-+++ b/pkgs/by-name/vk/vkd3d-proton/sources.nix
-@@ -17,21 +17,18 @@
-           # More info at `checkout_ref` function in nix-prefetch-git.
-           # However, `.git` is a bit nondeterministic (and Git itself makes no
-           # guarantees whatsoever).
--          # Then, in order to enhance reproducibility, what we will do here is:
--          #
--          # - Execute the desired Git commands;
--          # - Save the obtained info into files;
--          # - Remove `.git` afterwards.
--          #
-+          # Place these Git commands inside postCheckout and don't leave `.git`.
-           deepClone = true;
--          postFetch = ''
--            cd $out
-+          fetchTags = true;
-+          leaveDotGit = false;
-+          postCheckout = ''
-+            pushd $out
-             mkdir -p .nixpkgs-auxfiles/
--            git describe --always --exclude='*' --abbrev=15 --dirty=0 > .nixpkgs-auxfiles/vkd3d_build
--            git describe --always --tags --dirty=+ > .nixpkgs-auxfiles/vkd3d_version
--            find $out -name .git -print0 | xargs -0 rm -fr
-+            git describe --always --exclude='*' --abbrev=15 > .nixpkgs-auxfiles/vkd3d_build
-+            git describe --always --tags > .nixpkgs-auxfiles/vkd3d_version
-+            popd
-           '';
--          hash = "sha256-4hhNPs5ZPSPO/Ctinunzz4SsNMVTEFW8jPLWrnHHMxA=";
-+          hash = "sha256-BxuvMuV2ol92Z2QxYVLYUDfZtndjshIlZrMKgvK8flw=";
-         };
-       };
-     in
+For coverage,
+such assertion only covers the explicitly-specified
+`leaveDotGit` argument before this change.
+Extend such assertion to cover the implicit default.
+Reference from the `finalAttrs` instead of the argument.
+---
+ pkgs/build-support/fetchgit/default.nix | 27 ++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index d3cfa441c50c..16e22b3e9e67 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -109,7 +109,7 @@ lib.makeOverridable (
+           # It is typically for derived fetchers to pass down additional arguments,
+           # and the specified arguments have lower precedence than other mkDerivation arguments.
+           derivationArgs ? { },
+-        }:
++        }@args:
+ 
+         /*
+           NOTE:
+@@ -203,12 +203,7 @@ lib.makeOverridable (
+             rootDir
+             gitConfigFile
+             ;
+-          leaveDotGit =
+-            if leaveDotGit != null then
+-              assert rootDir != "" -> !leaveDotGit;
+-              leaveDotGit
+-            else
+-              deepClone || fetchTags;
++          leaveDotGit = if leaveDotGit != null then leaveDotGit else deepClone || fetchTags;
+           nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
+           inherit tag;
+           revCustom = rev;
+@@ -266,6 +261,24 @@ lib.makeOverridable (
+               };
+             }
+             // meta.identifiers or { };
++            problems = meta.problems or { } // {
++              ${
++                if finalAttrs.leaveDotGit && finalAttrs.rootDir != "" then
++                  "fetchgit-internal-leaveDotGit-rootDir"
++                else
++                  null
++              } =
++                {
++                  kind = "broken";
++                  message =
++                    let
++                      happenToArgs = leaveDotGit && rootDir != "";
++                      pos = if happenToArgs then lib.unsafeGetAttrPos "leaveDotGit" args else null;
++                    in
++                    "fetchgit's `leaveDotGit` argument must be `false` when `rootDir` is not empty."
++                    + lib.optionalString (pos != null) " At ${pos.file}:${toString pos.line}";
++                };
++            };
+           };
+ 
+           env = derivationArgs.env or { } // {
