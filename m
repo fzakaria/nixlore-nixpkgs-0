@@ -1,53 +1,46 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lasuite-docs-collaboration-server: fix build
-Date: Mon, 07 Dec 2026 13:06:15 +0000
-Message-ID: <598760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lasuite-docs-collaboration-server: fix build
+Date: Mon, 07 Dec 2026 13:06:16 +0000
+Message-ID: <598760.patch.6fed42209825@nixpkgs.nixlore.dev>
+In-Reply-To: <598760@nixpkgs.nixlore.dev>
+References: <598760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598760/commits/6fed42209825a1dc086002aca344782146bac075
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #589842
-
-cc @boogiewoogit
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598760
-base-commit: 30f6a86ee02f1c2ed24823738c3d9e2921c28811
+ .../la/lasuite-docs-collaboration-server/package.nix     | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+index fe6d4a6011ec..1b00fb673313 100644
+--- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+@@ -38,6 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+   ];
+ 
++  # 6.1.0 & 6.1.1 had new cases of these and this package is only here to allow people to migrate
++  # away from it, so let's take the easy route here.
++  dontCheckForBrokenSymlinks = true;
++
+   yarnBuildScript = "COLLABORATION_SERVER";
+   yarnBuildFlags = "run build";
+ 
+@@ -55,11 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --add-flags "$out/lib/servers/y-provider/dist/start-server.js" \
+       --set NODE_PATH "$out/lib/node_modules"
+ 
+-    # Rm broken symlinks
+-    rm \
+-      $out/lib/node_modules/@sentry/nextjs/node_modules/@sentry/bundler-plugins/node_modules/.bin/webpack \
+-      $out/lib/node_modules/@sentry/nextjs/node_modules/@sentry/bundler-plugins/node_modules/.bin/rollup
+-
+     runHook postInstall
+   '';
+ 
