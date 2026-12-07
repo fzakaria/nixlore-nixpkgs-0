@@ -1,72 +1,36 @@
-From: "Anund" <anundm@gmail.com>
+From: "airone01" <airone01@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/66] opencl-cts: v2025-08-12-00 -> v2026-10-21-00
+Subject: [PATCH 06/11] docker-compose: disable compose-relay build
 Date: Mon, 07 Dec 2026 13:05:46 +0000
-Message-ID: <598757.patch.93faf7766d62@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Message-ID: <598759.patch.86649e200d59@nixpkgs.nixlore.dev>
+In-Reply-To: <598759@nixpkgs.nixlore.dev>
+References: <598759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/93faf7766d62d4b9c860744e0d3318063482a7ee
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/86649e200d5982e2839875e4d128b6356c571e3b
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: also fixed a unnecessary overide as both the /7 /10 tests for
-rocmPackages that reference this pakcage succeed
+(cherry picked from commit 63bf69e757227faebb3a182a88c91595af38185e)
 ---
- pkgs/by-name/op/opencl-cts/package.nix              |  4 ++--
- .../rocm-modules/10/clr/test-opencl-cts.nix         | 13 +------------
- 2 files changed, 3 insertions(+), 14 deletions(-)
+ pkgs/by-name/do/docker-compose/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/op/opencl-cts/package.nix b/pkgs/by-name/op/opencl-cts/package.nix
-index f60f6f2f683e..a1653ecb431f 100644
---- a/pkgs/by-name/op/opencl-cts/package.nix
-+++ b/pkgs/by-name/op/opencl-cts/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
+index 19c723e982c0..95760ef99c77 100644
+--- a/pkgs/by-name/do/docker-compose/package.nix
++++ b/pkgs/by-name/do/docker-compose/package.nix
+@@ -32,6 +32,12 @@ buildGoModule (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opencl-cts";
--  version = "2025-08-21-00";
-+  version = "2026-10-21-00";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCL-CTS";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/VVT7Q45OvVivbZvULInXf78//Tb3EeV8zqbcDR2Pf4=";
-+    hash = "sha256-wFsmS+PxQJMZxqKGUUU0ZatLH6WAv/h0zeovMUiTjtM=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
-index b78216b5c768..0ef9297adc88 100644
---- a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
-+++ b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
-@@ -3,7 +3,6 @@
-   makeImpureTest,
-   opencl-cts,
-   clr,
--  fetchFromGitHub,
- }:
- 
- makeImpureTest {
-@@ -17,17 +16,7 @@ makeImpureTest {
-   ];
- 
-   nativeBuildInputs = [
--    opencl-cts.overrideAttrs
--    (old: rec {
--      version = "2026-10-21-00";
--
--      src = fetchFromGitHub {
--        owner = "KhronosGroup";
--        repo = "OpenCL-CTS";
--        rev = "v${version}";
--        hash = "sha256-wFsmS+PxQJMZxqKGUUU0ZatLH6WAv/h0zeovMUiTjtM=";
--      };
--    })
-+    opencl-cts
-   ];
-   OCL_ICD_VENDORS = "${clr.icd}/etc/OpenCL/vendors";
- 
+   doCheck = false;
+   doInstallCheck = true;
++  excludedPackages = [
++    # New module `compose-relay` introduced in this release.
++    # Compiling compose-relay is unnecessary for `docker-compose`, hence the exclusion.
++    # See [the compose-relay README](https://github.com/docker/compose/blob/524a36d2cf2deaf9eed1c3671d7cb93f07671b48/relay/README.md).
++    "relay"
++  ];
+   installPhase = ''
+     runHook preInstall
+     install -D $GOPATH/bin/cmd $out/libexec/docker/cli-plugins/docker-compose
