@@ -1,54 +1,53 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resvg: split output
-Date: Mon, 07 Dec 2026 09:01:24 +0000
-Message-ID: <598660.patch.7cf1ccf0fb95@nixpkgs.nixlore.dev>
-In-Reply-To: <598660@nixpkgs.nixlore.dev>
-References: <598660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitMinimal: build without gettext
+Date: Mon, 07 Dec 2026 09:01:51 +0000
+Message-ID: <598661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598660/commits/7cf1ccf0fb9548653171e7c6eab7b2e1c68aef0b
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/resvg/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+3c6687c88905 (git: streamline gettext usage via withGettext, 2026-10-05) / #569476 added a `withGettext` argument to the `git` package definition.  We want to keep the closure size for `gitMinimal` down, and given it primarily exists for use in unattended settings like `fetchgit`, it doesn't need to have translations of the various user-visible texts.  Save a bit of extra build time and space by disabling gettext for `gitMinimal`.
 
-diff --git a/pkgs/by-name/re/resvg/package.nix b/pkgs/by-name/re/resvg/package.nix
-index d49c59c5118a..a2d30e2702c8 100644
---- a/pkgs/by-name/re/resvg/package.nix
-+++ b/pkgs/by-name/re/resvg/package.nix
-@@ -22,6 +22,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-GWdP3R36YGZeu///XEHLuRMT6jqgH5ogWk4/tLzDJY4=";
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   cargoBuildFlags = [
-     "--package=resvg"
-     "--package=resvg-capi"
-@@ -39,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --frozen \
-       --release \
-       --prefix=$out \
-+      --includedir=$dev/include \
-       --target=${stdenv.hostPlatform.rust.rustcTarget}
-   '';
- 
-@@ -48,9 +54,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --frozen \
-       --release \
-       --prefix=$out \
-+      --includedir=$dev/include \
-       --target=${stdenv.hostPlatform.rust.rustcTarget}
- 
--    install -Dm644 -t $out/include crates/c-api/*.h
-+    moveToOutput "lib/libresvg.a" "$dev"
-   '';
- 
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+On aarch64-linux, as reported by `nix path-info -Sh`, this takes gitMinimal from 166.6 MiB to 126.5 MiB.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598661
+base-commit: 4feb95a1080602a4c4d1cbf14d39627151621e69
