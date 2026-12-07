@@ -1,55 +1,69 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtorch-bin: 2.9.0 -> 2.9.1
-Date: Mon, 07 Dec 2026 22:28:53 +0000
-Message-ID: <598979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtorch-bin: 2.9.0 -> 2.9.1
+Date: Mon, 07 Dec 2026 22:28:54 +0000
+Message-ID: <598979.patch.86f7d850bd69@nixpkgs.nixlore.dev>
+In-Reply-To: <598979@nixpkgs.nixlore.dev>
+References: <598979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598979/commits/86f7d850bd69ccd598f740ba015588afec69e7f5
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bugfix release in the 2.9 series: https://github.com/pytorch/pytorch/releases/tag/v2.9.1. libtorch-ffi and hasktorch target libtorch 2.9, and libtorch-ffi's Setup.hs defaults to 2.9.1. All three binary hashes (darwin cpu, linux cpu, linux cu130) come from `prefetch.sh`.
-
-Tested on x86_64-linux: libtorch-bin, its passthru test, haskellPackages.libtorch-ffi (test suite passes), haskellPackages.hasktorch (spec and doctests pass) and in-formant all build. The cu130 variant builds too. On aarch64-darwin, libtorch-bin builds, and its passthru test passes together with #598913 and #598931.
-
-AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598979
-base-commit: 9d931df029249f94a208b9c5e76db007c32420b5
+ .../by-name/li/libtorch-bin/binary-hashes.nix | 20 +++++++++----------
+ pkgs/by-name/li/libtorch-bin/package.nix      |  2 +-
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/li/libtorch-bin/binary-hashes.nix b/pkgs/by-name/li/libtorch-bin/binary-hashes.nix
+index 94b37ea729a6..a5ee08999127 100644
+--- a/pkgs/by-name/li/libtorch-bin/binary-hashes.nix
++++ b/pkgs/by-name/li/libtorch-bin/binary-hashes.nix
+@@ -1,20 +1,20 @@
+ version:
+ builtins.getAttr version {
+-  "2.9.0" = {
++  "2.9.1" = {
+     aarch64-darwin-cpu = {
+-      name = "libtorch-macos-arm64-2.9.0.zip";
+-      url = "https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.9.0.zip";
+-      hash = "sha256-inwzvGPPKK6KVBoMijpXVKV+V3QcmQbBhYdFlZbZ/ho=";
++      name = "libtorch-macos-arm64-2.9.1.zip";
++      url = "https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.9.1.zip";
++      hash = "sha256-qcoId3GU8oIMhFryRgQDCWvQGchg+pFArnfPcce6voc=";
+     };
+     x86_64-linux-cpu = {
+-      name = "libtorch-shared-with-deps-2.9.0-cpu.zip";
+-      url = "https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.9.0%2Bcpu.zip";
+-      hash = "sha256-GrfTahXLCOeMQD07+yEU4K6WCbmQMjv0GXc+EMS95e0=";
++      name = "libtorch-shared-with-deps-2.9.1-cpu.zip";
++      url = "https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.9.1%2Bcpu.zip";
++      hash = "sha256-BZnDdUZ/lYteHJFc2TykfdVkPwo5VhGebz+bOAGiSnA=";
+     };
+     x86_64-linux-cuda = {
+-      name = "libtorch-shared-with-deps-2.9.0-cu130.zip";
+-      url = "https://download.pytorch.org/libtorch/cu130/libtorch-shared-with-deps-2.9.0%2Bcu130.zip";
+-      hash = "sha256-u8l7JIy2rdk6nxv6UxNmFcfOVcpjvZnIEr5CczVNRDQ=";
++      name = "libtorch-shared-with-deps-2.9.1-cu130.zip";
++      url = "https://download.pytorch.org/libtorch/cu130/libtorch-shared-with-deps-2.9.1%2Bcu130.zip";
++      hash = "sha256-PtjzeqJAdcew3ck5mtbOUF/ZmQU+eWqQr1AeGFsK6lk=";
+     };
+   };
+ }
+diff --git a/pkgs/by-name/li/libtorch-bin/package.nix b/pkgs/by-name/li/libtorch-bin/package.nix
+index ac54b6eb455e..f15098417db2 100644
+--- a/pkgs/by-name/li/libtorch-bin/package.nix
++++ b/pkgs/by-name/li/libtorch-bin/package.nix
+@@ -22,7 +22,7 @@ let
+   # this derivation. However, we should ensure on version bumps
+   # that the CUDA toolkit for `passthru.tests` is still
+   # up-to-date.
+-  version = "2.9.0";
++  version = "2.9.1";
+   device = if cudaSupport then "cuda" else "cpu";
+   srcs = import ./binary-hashes.nix version;
+   unavailable = throw "libtorch is not available for this platform";
