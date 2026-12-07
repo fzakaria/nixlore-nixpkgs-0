@@ -1,46 +1,51 @@
-From: "Mika Tammi" <mikatammi@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.libtorch-ffi: skip the libtorch download explicitly
-Date: Mon, 07 Dec 2026 20:58:30 +0000
-Message-ID: <598927.patch.d64e81dbdd17@nixpkgs.nixlore.dev>
-In-Reply-To: <598927@nixpkgs.nixlore.dev>
-References: <598927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] umbriel: 0-unstable-2026-12-01 -> 0-unstable-2026-12-07
+Date: Mon, 07 Dec 2026 20:58:38 +0000
+Message-ID: <598928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598927/commits/d64e81dbdd170665a5dcf9447ffc4cefa4c08ff4
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598928
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Signed-off-by: Mika Tammi <mikatammi@gmail.com>
----
- .../haskell-modules/configuration-nix.nix         | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Also updates the portal, incorporates some breaking changes wrt workspace config, but I don't think this needs a release note.
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 98d9a6d7f1e8..9b1f600ccd05 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -2389,11 +2389,16 @@ builtins.intersectAttrs super {
-         ])
-       )
-       (
--        super.libtorch-ffi.override {
--          c10 = pkgs.libtorch-bin;
--          torch = pkgs.libtorch-bin;
--          torch_cpu = pkgs.libtorch-bin;
--        }
-+        (overrideCabal (drv: {
-+          preConfigure = (drv.preConfigure or "") + ''
-+            export LIBTORCH_SKIP_DOWNLOAD=1
-+          '';
-+        }) super.libtorch-ffi).override
-+          {
-+            c10 = pkgs.libtorch-bin;
-+            torch = pkgs.libtorch-bin;
-+            torch_cpu = pkgs.libtorch-bin;
-+          }
-       );
- 
-   # Upper bounds of text and bytestring too strict: https://github.com/zsedem/haskell-cpython/pull/24
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598928
+base-commit: b1a249de7988e1cbb97439c1156e3a845a5832b3
