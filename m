@@ -1,19 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable V8 Maglev on riscv64
-Date: Mon, 07 Dec 2026 18:14:25 +0000
-Message-ID: <598695.r6227026228@nixpkgs.nixlore.dev>
-In-Reply-To: <598695@nixpkgs.nixlore.dev>
-References: <598695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.tds_fdw: 2.0.5-unstable-2026-07-21 -> 2.0.6
+Date: Mon, 07 Dec 2026 18:18:29 +0000
+Message-ID: <598717.merged.1796667509@nixpkgs.nixlore.dev>
+In-Reply-To: <598717@nixpkgs.nixlore.dev>
+References: <598717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598695#pullrequestreview-6227026228
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598717
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Did you try with `nodejs_27`?
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+Merged into master as e863ba139ad7b5957ba3b0cc4760a7419af87b0e.
