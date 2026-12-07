@@ -1,43 +1,53 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ci/github-script/merge: prevent ReDOS via comments
-Date: Mon, 07 Dec 2026 15:30:27 +0000
-Message-ID: <598803.patch.6fa2b20782a1@nixpkgs.nixlore.dev>
-In-Reply-To: <598803@nixpkgs.nixlore.dev>
-References: <598803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.risc-v: unbreak
+Date: Mon, 07 Dec 2026 15:31:22 +0000
+Message-ID: <598804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598803/commits/6fa2b20782a106b15872cadaa1360fc80885b937
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598804
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mentioned in Anthropic's report no. ANT-2026-R9D95FGT.
----
- ci/github-script/merge.ts | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+risc-v has been marked broken since March, because its `clash-prelude ^>= 1` bound rules out every Clash release after 1.0. This applies strake/risc-v.hs#1, which raises it to `< 1.11`, instead of a jailbreak. Nothing depends on risc-v.
 
-diff --git a/ci/github-script/merge.ts b/ci/github-script/merge.ts
-index 5b3f1e741c9b..e4bbeceaf3d6 100644
---- a/ci/github-script/merge.ts
-+++ b/ci/github-script/merge.ts
-@@ -174,8 +174,17 @@ function runChecklist({
- // The merge command must be on a separate line and not within codeblocks or html comments.
- // Codeblocks can have any number of ` larger than 3 to open/close. We only look at code
- // blocks that are not indented, because the later regex wouldn't match those anyway.
--function hasMergeCommand(body: string | null | undefined) {
--  return (body ?? '')
-+function hasMergeCommand(
-+  body: string | null | undefined,
-+): RegExpMatchArray | null {
-+  body = body ?? ''
-+
-+  // Prevent ReDOS by only testing bodies that are a semi-reasonable length.
-+  // Comments containing more than 50k characters probably don't contain a
-+  // merge command, and if they do, the user can put the command in its own comment instead.
-+  if (body.length > 50_000) return null
-+
-+  return body
-     .replace(/<!--.*?-->/gms, '')
-     .replace(/(^`{3,})[^`].*?\1/gms, '')
-     .match(/^@NixOS\/nixpkgs-merge-bot merge\s*$/im)
+AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598804
+base-commit: 287797c7ff1eee39a4d9f3bda19eb01222f5d2c3
