@@ -1,54 +1,52 @@
 From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cc-switch-cli: skip some darwin tests
-Date: Mon, 07 Dec 2026 18:46:15 +0000
-Message-ID: <598884.patch.9b8f11659b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cc-switch-cli: fix flaky daily-buckets test via upstream patch
+Date: Mon, 07 Dec 2026 18:46:16 +0000
+Message-ID: <598884.patch.9bb8cddd5e09@nixpkgs.nixlore.dev>
 In-Reply-To: <598884@nixpkgs.nixlore.dev>
 References: <598884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884/commits/9b8f11659b2ee45f353f8bc9036f9c128fd914f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884/commits/9bb8cddd5e096e750628378b525c4a52083c5f43
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207184615.Oo9bMP07F0sQoU1bcRLN-vdpP57GpZv0sibBSXvWSKw@z>
 
-Two sets of unit tests fail on darwin builds:
-
-- init_rejects_unsafe_config_dir: /tmp is a symlink to
-  /private/tmp on macOS, so Database::init() fails on the
-  symlink check before reaching the CC_SWITCH_CONFIG_DIR
-  validation the test asserts on.
-
-- the chflags-based tests using the Immutable helper
-  (a_publish_that_fails_midway_keeps_its_staged_file_and_
-  rolls_forward_later, a_publish_that_fails_on_the_first_
-  file_changes_nothing): the darwin nix sandbox does not
-  mount /usr/bin, so /usr/bin/chflags cannot be spawned;
-  the first failure panics in Drop during cleanup and
-  SIGABRTs the whole --lib test process.
+The test inserts a yesterday row at now - 26h, which lands on
+today - 2 when run between 00:00 and 02:00 local time. Replace the
+skip with the upstream fix anchoring usage bucket rows to local day
+boundaries (SaladDay/cc-switch-cli#611).
 ---
- pkgs/by-name/cc/cc-switch-cli/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/cc/cc-switch-cli/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/by-name/cc/cc-switch-cli/package.nix b/pkgs/by-name/cc/cc-switch-cli/package.nix
-index c4c75137ebbd..210c6abd9240 100644
+index 210c6abd9240..651aa7790dc7 100644
 --- a/pkgs/by-name/cc/cc-switch-cli/package.nix
 +++ b/pkgs/by-name/cc/cc-switch-cli/package.nix
-@@ -84,6 +84,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch2,
+   versionCheckHook,
+   stdenv,
+   installShellFiles,
+@@ -27,6 +28,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-     # flaky: concurrency bug depends on the builder cores
-     "--skip=parser_results_are_delivered_in_completion_order"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # darwin: /tmp is a symlink to /private/tmp, so init fails on the
-+    # symlink check before reaching the CC_SWITCH_CONFIG_DIR validation
-+    "--skip=init_rejects_unsafe_config_dir"
+   cargoHash = "sha256-2shi1FVCTmVY/9oJuXWj9QX/ATGG9Fs4T1TmNLMgb8o=";
+ 
++  patches = [
++    (fetchpatch2 {
++      # not yet merged, fixed a flaky test
++      # https://github.com/SaladDay/cc-switch-cli/pull/611
++      name = "cc-switch-cli-anchor-usage-bucket-rows-to-local-day-boundaries.patch";
++      url = "https://github.com/SaladDay/cc-switch-cli/commit/85656940f59998adfcc334c4f574a49a0708a119.patch?full_index=1";
++      relative = "src-tauri";
++      hash = "sha256-XBAZ6F/dgJPIeLtNgV/VV83R4BDqZMDF5G3QG+0hwHE=";
++    })
++  ];
 +
-+    # darwin sandbox: /usr/bin is not mounted, so /usr/bin/chflags,
-+    # used by the Immutable test helper, is unavailable
-+    "--skip=a_publish_that_fails_midway_keeps_its_staged_file_and_rolls_forward_later"
-+    "--skip=a_publish_that_fails_on_the_first_file_changes_nothing"
-   ];
- 
-   meta = {
+   nativeBuildInputs = [
+     installShellFiles
+     pkg-config
