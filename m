@@ -1,88 +1,50 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrefly: 1.4.1 -> 1.5.1
-Date: Sun, 06 Dec 2026 21:38:01 +0000
-Message-ID: <595980.c7465418035@nixpkgs.nixlore.dev>
-In-Reply-To: <595980@nixpkgs.nixlore.dev>
-References: <595980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
+Date: Mon, 07 Dec 2026 01:14:06 +0000
+Message-ID: <595331.c7468679087@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595980#issuecomment-7465418035
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7468679087
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright I have no idea how to fix this
+## :x: `nixpkgs-review` result
 
-On Sun, Dec 6, 2026 at 1:37 PM nixpkgs-review-gha ***@***.***>
-wrote:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-> *nixpkgs-review-gha* left a comment (NixOS/nixpkgs#595980)
-> <https://github.com/NixOS/nixpkgs/pull/595980#issuecomment-7465400846>
-> ❌ nixpkgs-review result
->
-> Generated using nixpkgs-review-gha
-> <https://github.com/Defelo/nixpkgs-review-gha> (dfefdaa
-> <https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf>
-> )
->
-> Command: nixpkgs-review pr 595980
-> Commit: e29b6b050bad14607252f69976aea8e532cd3102
-> <https://github.com/NixOS/nixpkgs/commit/e29b6b050bad14607252f69976aea8e532cd3102>
-> (subsequent changes
-> <https://github.com/NixOS/nixpkgs/compare/e29b6b050bad14607252f69976aea8e532cd3102..pull/595980/head>
-> )
-> Merge: f1a5e309f1df8a91704f74cc5ccf6b81fb941b04
-> <https://github.com/NixOS/nixpkgs/commit/f1a5e309f1df8a91704f74cc5ccf6b81fb941b04>
->
-> Triggered by @evanwporter <https://github.com/evanwporter> (115374841)
-> Logs:
-> https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/47696914371/attempts/1
-> ------------------------------
-> x86_64-linux✅ 7 packages built:
->
->    - pyrefly
->    - python313Packages.shacl2code
->    - python313Packages.spdx-python-model
->    - python314Packages.shacl2code
->    - python314Packages.spdx-python-model
->    - vscode-extensions.meta.pyrefly
->    - sbom-cve-check
->
-> ------------------------------
-> aarch64-linux❌ 7 packages failed to build:
->
->    - pyrefly
->    - python314Packages.shacl2code
->    - python314Packages.spdx-python-model
->    - sbom-cve-check
->    - vscode-extensions.meta.pyrefly
->    - python313Packages.shacl2code
->    - python313Packages.spdx-python-model
->
-> ------------------------------
-> aarch64-darwin (sandbox = relaxed)✅ 7 packages built:
->
->    - pyrefly
->    - python313Packages.shacl2code
->    - python313Packages.spdx-python-model
->    - python314Packages.shacl2code
->    - python314Packages.spdx-python-model
->    - sbom-cve-check
->    - vscode-extensions.meta.pyrefly
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/595980#issuecomment-7465400846> or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/A3QHV6MFW6ZPOIZD4KSMZNT54XGQXBFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DOMJUGQ2TMOBTGCSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGU2TQMBWG44TIMRQUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK44ZQKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWUTEOBWGEYTGOBVGGSG4YLNMWUGCY3UN5ZF62LEQKSXMYLMOVS2SMRZGAYTEMRYGE42I3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNJG4ZTCNZTGM4TEM5ENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWUTOMZRG4ZTKMRSGKSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKJXGQYDOMJUHEYTJJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVMYTCNJUGQ4TMMJYG44KI3TBNVS2S2DBONPWYYLCMVWKY43VMJVGKY3UL52HS4DFVREXG43VMVBW63LNMVXHJJ3UOJUWOZ3FOKTGG4TFMF2GK>
-> .
-> You are receiving this email because you were mentioned.
->
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
-> .
->
->
+Command: `nixpkgs-review pr 595331`
+Commit: [`43dc236683000957d9e0834915aaefe4ed2adc98`](https://github.com/NixOS/nixpkgs/commit/43dc236683000957d9e0834915aaefe4ed2adc98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43dc236683000957d9e0834915aaefe4ed2adc98..pull/595331/head))
+Merge: [`ce5654dfede1d945cde9ad976dc582a26fe4786d`](https://github.com/NixOS/nixpkgs/commit/ce5654dfede1d945cde9ad976dc582a26fe4786d)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/47699594265/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 7 packages built:
+
+- tinyasr
+- tinylid
+- tmarkdown
+- tmath
+- wallet-engine
+- telegram-desktop
+- _64gram
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 3 packages failed to build:
+
+- _64gram
+- telegram-desktop
+- tmath
+:white_check_mark: 4 packages built:
+
+- tinyasr
+- tinylid
+- tmarkdown
+- wallet-engine
