@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-docs-collaboration-server: fix build
+Subject: Re: [PATCH 0/1] devin-desktop: 3.15.14 -> 3.16.16
 Date: Mon, 07 Dec 2026 17:08:15 +0000
-Message-ID: <598760.merged.1796663295@nixpkgs.nixlore.dev>
-In-Reply-To: <598760@nixpkgs.nixlore.dev>
-References: <598760@nixpkgs.nixlore.dev>
+Message-ID: <598780.merged.1796663295@nixpkgs.nixlore.dev>
+In-Reply-To: <598780@nixpkgs.nixlore.dev>
+References: <598780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598760
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee4c489149a0751d8c019590ac7642778f19eeb7.
+Merged into master as bc94ce8a21d694fa7e25ebb624cf2b796f7a08a5.
