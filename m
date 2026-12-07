@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-css-languageserver: 1.139.0 -> 1.149.0
-Date: Sun, 06 Dec 2026 21:59:16 +0000
-Message-ID: <592080.merged.1796594356@nixpkgs.nixlore.dev>
-In-Reply-To: <592080@nixpkgs.nixlore.dev>
-References: <592080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tuya-device-handlers: 0.0.34 -> 2026.12.2
+Date: Mon, 07 Dec 2026 22:48:56 +0000
+Message-ID: <592093.closed.1796683736@nixpkgs.nixlore.dev>
+In-Reply-To: <592093@nixpkgs.nixlore.dev>
+References: <592093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592080
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592093
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16d6ffa51dda11c1d703c64d5af75435f768de7b.
+Closed without merging.
