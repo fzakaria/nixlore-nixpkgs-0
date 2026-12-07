@@ -1,28 +1,27 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] doc/release-notes: mentions the changes in the release notes
-Date: Mon, 07 Dec 2026 12:51:07 +0000
-Message-ID: <598753.patch.cee414e7c745@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/doc/manual: added entry to rl-2705
+Date: Mon, 07 Dec 2026 12:51:08 +0000
+Message-ID: <598753.patch.b06716105e78@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/cee414e7c74567238b5132ab33dafbac38b6c408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/b06716105e78bb1142d9e38e21c4c26ca5df74c8
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2705.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 1398cd082f29..e89f7ad2e13c 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -78,4 +78,4 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index f5dfe90c7fbb..bcf87d854755 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -47,3 +47,4 @@
+ - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
  
- ### Additions and Improvements {#sec-nixpkgs-release-27.05-lib-additions-improvements}
- 
--- Create the first release note entry in this section!
-+- tmpfile generatioon backend can now be changed through the option `boot.tmpfiles.<name>.enable`. `systemd` and `seedfiles` are included options.
+ - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
++- `boot.tmpfiles.<name>.enable` has been added to enable tmpfile generation backend switchability.
