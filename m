@@ -1,15 +1,33 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chuckya: 0-unstable-2026-11-19 -> 0-unstable-2026-12-07
-Date: Mon, 07 Dec 2026 18:59:48 +0000
-Message-ID: <597046.merged.1796669988@nixpkgs.nixlore.dev>
-In-Reply-To: <597046@nixpkgs.nixlore.dev>
-References: <597046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixops_unstable_minimal: 2.0.0 (2025-12-28) -> 2.0.0 (2026-12-02)
+Date: Mon, 07 Dec 2026 21:30:27 +0000
+Message-ID: <597004.c7496740082@nixpkgs.nixlore.dev>
+In-Reply-To: <597004@nixpkgs.nixlore.dev>
+References: <597004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597046
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597004#issuecomment-7496740082
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 500e0f87e37a5ebd5aa3a9f72fdc1dbad189a9e0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597004`
+Commit: `10bd4515e4fb1690b7bdcbb1f2ed4cd9b39291a5`
+
+---
+### `aarch64-linux`
+
+  ✅ 7 packages built:
+
+- nixops_unstablePlugins.nixops-digitalocean
+- nixops_unstablePlugins.nixos-modules-contrib
+- nixops_unstablePlugins.nixopsvbox (nixops_unstablePlugins.nixops-vbox)
+- nixops_unstable_minimal
+- nixops_unstablePlugins.nixops-hercules-ci
+- nixops_unstablePlugins.nixops-encrypted-links
+- nixops_unstable_full
