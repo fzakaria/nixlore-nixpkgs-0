@@ -1,27 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/nixos: fix postgres version in manual text
-Date: Fri, 04 Dec 2026 20:52:41 +0000
-Message-ID: <597648.r6196643005@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 14:20:59 +0000
+Message-ID: <597648.r6222923547@nixpkgs.nixlore.dev>
 In-Reply-To: <597648@nixpkgs.nixlore.dev>
 References: <597648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597648#pullrequestreview-6196643005
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597648#pullrequestreview-6222923547
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204205241.U5oHd_0l0_pG6Gi7Dccsh8tbt84TsO5wOH5oTCjnDSk@z>
+Message-ID: <20261207142059.HeGA1b-WIgtQE8vXD67tL1v6hk-mLemN14tnwKTqiQ0@z>
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
