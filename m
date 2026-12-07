@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] txtpbfmt: 0-unstable-2026-11-16 -> 0-unstable-2026-12-04
-Date: Mon, 07 Dec 2026 12:39:07 +0000
-Message-ID: <598747.patch.d9251d724ba3@nixpkgs.nixlore.dev>
-In-Reply-To: <598747@nixpkgs.nixlore.dev>
-References: <598747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ultrastar-manager: 2019-04-23 -> 2.4.0; add ulysseszhan to maintainers
+Date: Mon, 07 Dec 2026 12:42:11 +0000
+Message-ID: <598748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598747/commits/d9251d724ba30e45e18b7731631dc1484375ca3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598748
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tx/txtpbfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Assisted-By: codex / gpt-6.1-sol
 
-diff --git a/pkgs/by-name/tx/txtpbfmt/package.nix b/pkgs/by-name/tx/txtpbfmt/package.nix
-index 616985f13da0..320fdc6bb914 100644
---- a/pkgs/by-name/tx/txtpbfmt/package.nix
-+++ b/pkgs/by-name/tx/txtpbfmt/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "txtpbfmt";
--  version = "0-unstable-2026-11-16";
-+  version = "0-unstable-2026-12-04";
- 
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "txtpbfmt";
--    rev = "f6f26894e7692737e6cdcb6cd08c84c1a10664e1";
--    hash = "sha256-VwdARtSU2o2d/LJZfl/yxYGACzkGHc0gXvxyw3liQnc=";
-+    rev = "c14cacc311d3414a9d8549b2cc894afbbe55a6e9";
-+    hash = "sha256-Y5pFF9LwNxweAN0JVm/SJe2H6INgH4yM+1Z0Qtgpryc=";
-   };
- 
-   vendorHash = "sha256-aeYa7a/oKH2dxXHRkkqyh7f04citRDGQxAaKQTJst4o=";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598748
+base-commit: 3aa9bb128a42c3e6684e5684a83eb520f6d024aa
