@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc, kdePackages.kasts: switch from taglib_1 to taglib
-Date: Mon, 07 Dec 2026 17:02:27 +0000
-Message-ID: <598529.c7489658865@nixpkgs.nixlore.dev>
-In-Reply-To: <598529@nixpkgs.nixlore.dev>
-References: <598529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archisteamfarm: 6.3.11.7 -> 7.0.0.11
+Date: Mon, 07 Dec 2026 17:06:57 +0000
+Message-ID: <598527.rc4829033276@nixpkgs.nixlore.dev>
+In-Reply-To: <598527.rc4826668984@nixpkgs.nixlore.dev>
+References: <598527@nixpkgs.nixlore.dev> <598527.rc4826668984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598529#issuecomment-7489658865
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598527#discussion_r4829033276
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`kdePackages.kasts` should probably also be updated here, otherwise there will be link errors.
+> diff --git a/pkgs/by-name/ar/archisteamfarm/package.nix b/pkgs/by-name/ar/archisteamfarm/package.nix
+> @@ -21,17 +21,17 @@ in
+>  buildDotnetModule rec {
+>    pname = "archisteamfarm";
+>    # nixpkgs-update: no auto update
+> -  version = "6.3.11.7";
+> +  version = "7.0.1.0";
+
+grrr, since nix-update is kinda broken right now and my remote building also being half broken, I needed to do some things by hand ...
