@@ -1,55 +1,40 @@
-From: "Anund" <anundm@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/66] libdivide: fix mistakes in packaging
+Subject: [PATCH 07/11] docker-compose: 5.6.0 -> 5.6.1
 Date: Mon, 07 Dec 2026 13:05:47 +0000
-Message-ID: <598757.patch.0f830e55b0b1@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Message-ID: <598759.patch.45b241580adf@nixpkgs.nixlore.dev>
+In-Reply-To: <598759@nixpkgs.nixlore.dev>
+References: <598759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/0f830e55b0b1fd6a7755ca5aa29df1f4ca4caf0e
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/45b241580adf60f81791710577a35dfea4a37bf6
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit e4912629cee86476cccdaa1043a37e197bfe0ed1)
 ---
- pkgs/by-name/li/libdivide/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/do/docker-compose/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdivide/package.nix b/pkgs/by-name/li/libdivide/package.nix
-index 7f5e0da520b8..14ce9c53b34c 100644
---- a/pkgs/by-name/li/libdivide/package.nix
-+++ b/pkgs/by-name/li/libdivide/package.nix
-@@ -5,7 +5,7 @@
-   cmake,
+diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
+index 95760ef99c77..82186564908b 100644
+--- a/pkgs/by-name/do/docker-compose/package.nix
++++ b/pkgs/by-name/do/docker-compose/package.nix
+@@ -7,14 +7,14 @@
  }:
+ buildGoModule (finalAttrs: {
+   pname = "docker-compose";
+-  version = "5.6.0";
++  version = "5.6.1";
+   __structuredAttrs = true;
  
--clangStdenv.mkDerivation rec {
-+clangStdenv.mkDerivation (finalAttrs: {
-   pname = "libdivide";
-   version = "5.4.0";
- 
-@@ -15,7 +15,7 @@ clangStdenv.mkDerivation rec {
-   src = pkgs.fetchFromGitHub {
-     owner = "ridiculousfish";
-     repo = "libdivide";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-caEHdgSW3I0onp/XErXtduckpFCXwrcCvMctdtJKfh8=";
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "compose";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yhaJA7dxNMLt0Bo7Hv6lo/FXpOoOcgs8hNLU+pM1C1w=";
++    hash = "sha256-ytWNGOs7tWDEFXBU0OuldyCHM0Qr+1PKbYc9hYe9w10=";
    };
  
-@@ -24,11 +24,12 @@ clangStdenv.mkDerivation rec {
-   meta = {
-     description = "Fast integer division by constants";
-     homepage = "https://github.com/ridiculousfish/libdivide";
-+    changelog = "https://github.com/ridiculousfish/libdivide/releases/tag/${finalAttrs.src.tag}";
-     license = [
-       lib.licenses.boost
-       lib.licenses.zlib
-     ];
-     platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    teams = [ lib.teams.rocm ];
-   };
--}
-+})
+   vendorHash = "sha256-ErD+4a2U+Zl+egI1O3sjXetfKGCw9xbZ+w8MRyttK3o=";
