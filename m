@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "abc12345d" <abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reth: 1.9.3 -> 2.11.0
-Date: Sun, 06 Dec 2026 14:16:28 +0000
-Message-ID: <589681.merged.1796566588@nixpkgs.nixlore.dev>
-In-Reply-To: <589681@nixpkgs.nixlore.dev>
-References: <589681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keifu: use system oniguruma and use vendored libgit2
+Date: Mon, 07 Dec 2026 21:17:36 +0000
+Message-ID: <589694.c7496413019@nixpkgs.nixlore.dev>
+In-Reply-To: <589694@nixpkgs.nixlore.dev>
+References: <589694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589681
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589694#issuecomment-7496413019
+X-GitHub-Login: abc12345d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82f3503c72afaf3cbba5263e832a0654dc644197.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589694`
+Commit: `d7a6a2f56e815eb9c2a6a7c50dd8baf61f8c13af`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- keifu
