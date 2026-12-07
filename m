@@ -1,35 +1,48 @@
-From: "Sorin Iclanzan" <sorin@iclanzan.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/frigate: add AF_NETLINK to RestrictAddressFamilies
-Date: Mon, 07 Dec 2026 09:42:46 +0000
-Message-ID: <598684.patch.5869d30fc25e@nixpkgs.nixlore.dev>
-In-Reply-To: <598684@nixpkgs.nixlore.dev>
-References: <598684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] linphonePackages.linphone-desktop: 6.2.0 -> 6.2.4, build against OpenSSL instead of mbedtls
+Date: Mon, 07 Dec 2026 09:44:00 +0000
+Message-ID: <598670.c7478038828@nixpkgs.nixlore.dev>
+In-Reply-To: <598670@nixpkgs.nixlore.dev>
+References: <598670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598684/commits/5869d30fc25ebf5ce24c112f70a9a9f8f605394f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598670#issuecomment-7478038828
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to add `AF_NETLINK` to `RestrictAddressFamilies` in order for Frigate to be able to access my Coral over USB.
+## `nixpkgs-review` result
 
-(cherry picked from commit 01fc70c65b9fe755224e938c1e88a069467e2009)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598670`
+Commit: `85adb8bc049089c440eb263662941a0ff8f5a203`
+
 ---
- nixos/modules/services/video/frigate.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 64410ee9d4b7..7e613794e6f3 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -853,7 +853,8 @@ in
-           "AF_INET"
-           "AF_INET6"
-           "AF_UNIX"
--        ];
-+        ]
-+        ++ optionals withCoralUSB [ "AF_NETLINK" ];
- 
-         # Deny namespace creation
-         RestrictNamespaces = true;
+  ✅ 22 packages built:
+
+- linphonePackages.bcunit
+- linphonePackages.bctoolbox
+- libosmoabis
+- linphonePackages.ortp
+- osmo-bts
+- osmo-hlr
+- osmo-sgsn
+- osmo-mgw
+- osmo-hnodeb
+- linphonePackages.bzrtp
+- osmo-msc
+- linphonePackages.belr
+- linphonePackages.belle-sip
+- linphonePackages.lime
+- osmo-bsc
+- linphonePackages.belcard
+- trx
+- linphonePackages.mediastreamer2
+- linphonePackages.msopenh264
+- linphonePackages.liblinphone
+- msilbc
+- linphonePackages.linphone-desktop
