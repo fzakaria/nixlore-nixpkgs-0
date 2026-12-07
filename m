@@ -1,22 +1,43 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "juangiordana" <juangiordana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Mon, 07 Dec 2026 13:58:20 +0000
-Message-ID: <598757.rc4826366859@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.patch.7f0ca228b018@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.patch.7f0ca228b018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbake: 1.4.6 -> 1.5.0
+Date: Mon, 07 Dec 2026 13:58:29 +0000
+Message-ID: <598772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4826366859
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598772
+X-GitHub-Login: juangiordana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/rocsolver/default.nix b/pkgs/development/rocm-modules/10/rocsolver/default.nix
-> @@ -15,29 +15,14 @@
->    lapack-reference,
->    buildTests ? false,
->    buildBenchmarks ? false,
-> -  gpuTargets ? (
+Version bump.
 
-Dropped to let configure step do the testing and avoid needing to update this list each update.
+Two tests remain disabled due to a known GNU Make 4.x incompatibility with .RECIPEPREFIX handling (see upstream issue).
+
+Changelog: https://github.com/EbodShojaei/bake/blob/v1.5.0/CHANGELOG.md
+
+CC: @amadejkastelic
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598772
+base-commit: 2610b126a83c34d9dfb49c2981860d1699d885ae
