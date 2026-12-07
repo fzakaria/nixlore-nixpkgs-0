@@ -1,17 +1,27 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: 2026-11-12T00-00-00Z -> 2026-12-07T07-00-00Z
-Date: Mon, 07 Dec 2026 18:30:00 +0000
-Message-ID: <598722.r6227269201@nixpkgs.nixlore.dev>
-In-Reply-To: <598722@nixpkgs.nixlore.dev>
-References: <598722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pat: 1.0.1 -> 1.1.0
+Date: Mon, 07 Dec 2026 18:33:31 +0000
+Message-ID: <598601.c7492147894@nixpkgs.nixlore.dev>
+In-Reply-To: <598601@nixpkgs.nixlore.dev>
+References: <598601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598722#pullrequestreview-6227269201
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598601#issuecomment-7492147894
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: randoneering <randoneering@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598601`
+Commit: `acc27110ff7aede752e26086e1edfe08b592477a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pat
