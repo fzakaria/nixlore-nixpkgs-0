@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ase: 3.29.0 -> 3.30.0
-Date: Mon, 07 Dec 2026 08:37:43 +0000
-Message-ID: <598656.patch.a5d05d7a867a@nixpkgs.nixlore.dev>
-In-Reply-To: <598656@nixpkgs.nixlore.dev>
-References: <598656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5.out: remove reference to gcc wrapper
+Date: Mon, 07 Dec 2026 08:45:45 +0000
+Message-ID: <598639.rc4822813482@nixpkgs.nixlore.dev>
+In-Reply-To: <598639.patch.e94f1ad84ef3@nixpkgs.nixlore.dev>
+References: <598639@nixpkgs.nixlore.dev> <598639.patch.e94f1ad84ef3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598656/commits/a5d05d7a867a32b7cf6748a70cf01c16192725f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598639#discussion_r4822813482
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
+> @@ -194,12 +196,23 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "HDF5_ENABLE_NONSTANDARD_FEATURE_FLOAT16" (
+>        with stdenv.hostPlatform; !(isDarwin && isx86_64)
+>      ))
+> +
+> +    (lib.cmakeFeature "HDF5_H5CC_CXX_COMPILER" "c++")
+> +    (lib.cmakeFeature "HDF5_H5CC_C_COMPILER" "cc")
 
-diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
-index ad2617bfbf34..0c8678de5350 100644
---- a/pkgs/development/python-modules/ase/default.nix
-+++ b/pkgs/development/python-modules/ase/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "ase";
--  version = "3.29.0";
-+  version = "3.30.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "ase";
-     repo = "ase";
-     tag = version;
--    hash = "sha256-hMeGeQFoC+eWfHkJize21IdxLKAR7Oc0Txwg2BQIvWg=";
-+    hash = "sha256-CEVWkNS30j8UNzDUKMsWqxGmu2F13BfkfjPsHDsfjAA=";
-   };
- 
-   build-system = [ setuptools ];
+If eventually you have to use `removeReferencesTo`, what is this for? To reduce a few _more_ `removeReferencesTo` calls? Please explain that in a Nix comment in the code.
