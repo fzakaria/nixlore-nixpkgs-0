@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.google-cloud-core: 2.5.0 -> 2.8.0, adopt
-Date: Mon, 07 Dec 2026 20:22:53 +0000
-Message-ID: <595880.c7495013222@nixpkgs.nixlore.dev>
-In-Reply-To: <595880@nixpkgs.nixlore.dev>
-References: <595880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: isolate and clean containers with cgroup v2
+Date: Mon, 07 Dec 2026 20:52:12 +0000
+Message-ID: <595905.rc4831865741@nixpkgs.nixlore.dev>
+In-Reply-To: <595905.patch.235c79f51580@nixpkgs.nixlore.dev>
+References: <595905@nixpkgs.nixlore.dev> <595905.patch.235c79f51580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595880#issuecomment-7495013222
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595905#discussion_r4831865741
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can migrate it in this PR and it'd be fine
+> diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
+> @@ -30,8 +31,81 @@ def run_ip(*args: str) -> None:
+> [...]
+> +    events_file = cgroup / "cgroup.events"
+> +    deadline = time.monotonic() + 5
+> +    while time.monotonic() < deadline:
+> +        try:
+> +            if "populated 0" in events_file.read_text("utf-8"):
+> +                break
+> +        except FileNotFoundError:
+> +            return
+
+While this shouldn't happen, I wonder if we should make sure the cgroup dir is actually cleaned here.
