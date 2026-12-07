@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] necesse-server: 1.4.0-27036130 -> 1.4.0-27112537
-Date: Mon, 07 Dec 2026 14:58:26 +0000
-Message-ID: <598790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] necesse-server: 1.4.0-27036130 -> 1.4.0-27112537
+Date: Mon, 07 Dec 2026 14:58:27 +0000
+Message-ID: <598790.patch.f070cae0543d@nixpkgs.nixlore.dev>
+In-Reply-To: <598790@nixpkgs.nixlore.dev>
+References: <598790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598790/commits/f070cae0543d65e730e523de09a2f7ade26fd11d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #598060.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4a9e4e49374ad3c071e29dc9a7eb683674032f65)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598790
-base-commit: be25abf4d28651b245017b4e59a8bca33fdc851f
+ pkgs/by-name/ne/necesse-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
+index fc036c3f0431..520e4f2dd9e6 100644
+--- a/pkgs/by-name/ne/necesse-server/package.nix
++++ b/pkgs/by-name/ne/necesse-server/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  version = "1.4.0-27036130";
++  version = "1.4.0-27112537";
+   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
+ 
+ in
+@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
+ 
+   src = fetchzip {
+     url = "https://necessegame.com/server/download/necesse-server-linux64-${urlVersion}.zip";
+-    hash = "sha256-XQ1U2vy+ZN4EQcwgQ5Cg9cf0pjnzYPIwXyEhEESVMpk=";
++    hash = "sha256-0/j9UlTeNKPgTNrLK+NX4l7lmTAE5QOTBCfJpoqa/Zk=";
+   };
+ 
+   # removing packaged jre since we use our own
