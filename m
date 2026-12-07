@@ -1,36 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.phart: 2.1.0 -> 2.3.1
-Date: Mon, 07 Dec 2026 12:49:35 +0000
-Message-ID: <598752.patch.d472aef013b3@nixpkgs.nixlore.dev>
-In-Reply-To: <598752@nixpkgs.nixlore.dev>
-References: <598752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Nixos/boot: make tmpfiles generation backend switchable; Nixos/boot: added tmpfiles generator seedfiles; nixos/tests: tmpfiles switchable behaviour test; seedfiles: added passthru tests to verify tmpfiles generation behaviour
+Date: Mon, 07 Dec 2026 12:51:02 +0000
+Message-ID: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598752/commits/d472aef013b38d0ca3a8f2279761d01da4f7cfcb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phart/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+### I've added optional behavior the tempfiles generation unit through:
+```nix
+boot.tmpfiles.<name>.enable = true;
+```
+The default is `boot.tmpfiles.systemd.enable=true`.
 
-diff --git a/pkgs/development/python-modules/phart/default.nix b/pkgs/development/python-modules/phart/default.nix
-index 3b0dbc6d937b..2e3c25adc809 100644
---- a/pkgs/development/python-modules/phart/default.nix
-+++ b/pkgs/development/python-modules/phart/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "phart";
--  version = "2.1.0";
-+  version = "2.3.1";
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-t9hna8eZReHKtho/mniLOVgG1j5sRYFDGD3on2v3x2M=";
-+    hash = "sha256-0FOyHczynv/l4QSHF0zcvma4CDtbvY5k0m9KmfjIZQY=";
-   };
- 
-   pyproject = true;
+### added new tempfiles generation backend through
+`/nixos/modules/system/boot/tmpfiles/seedfiles.nix`
+this tempfiles generation backend also inclues the new option
+```nix
+boot.tmpfiles.seedfiles.enable = true;
+```
+### added NixosTests
+to
+```sh
+/nixos/tests/all-tests.nix
+/nixos/tests/tmpfiles.nix
+```
+### Added notes to `rl-2705.section.md
+
+## Additional Notes **Vision Statement**
+I noticed that in other Nix-based operating systems—such as `finix`, for example—the generation of temporary files can only be handled via the `systemd-tmpfiles` generator. I wanted to change that. Essentially, this new option allows anyone to plug in their own backend for generating temporary files.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598753
+base-commit: 2063c5c7bf5119f1412f42d7d5d2ec5b479855a3
