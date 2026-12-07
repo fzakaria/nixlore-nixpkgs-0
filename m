@@ -1,41 +1,63 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/38] dnsmasq: nettle -> nettle_4
-Date: Mon, 07 Dec 2026 22:58:14 +0000
-Message-ID: <598990.patch.e3e15a71b1d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/38] rtmpdump: fix for nettle_4
+Date: Mon, 07 Dec 2026 22:58:15 +0000
+Message-ID: <598990.patch.7f38461b47b0@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/e3e15a71b1d7112203cc92a7d5551628c9f42b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/7f38461b47b0149caf8020b3248030ebd6830d3c
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207225814.yPNmFljRjxt2BTliT8rRJXv_1NrbEw__X4ihQzgV7e0@z>
+Message-ID: <20261207225815.I7JjNFb-fZ-80YZg-wRqytLOBtGy-mzuYivQ3Wcd_yY@z>
 
 ---
- pkgs/by-name/dn/dnsmasq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/rt/rtmpdump/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/dn/dnsmasq/package.nix b/pkgs/by-name/dn/dnsmasq/package.nix
-index e757543b412a..60905a9809a2 100644
---- a/pkgs/by-name/dn/dnsmasq/package.nix
-+++ b/pkgs/by-name/dn/dnsmasq/package.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/by-name/rt/rtmpdump/package.nix b/pkgs/by-name/rt/rtmpdump/package.nix
+index 12590109a1fd..abdc5ef86e02 100644
+--- a/pkgs/by-name/rt/rtmpdump/package.nix
++++ b/pkgs/by-name/rt/rtmpdump/package.nix
+@@ -2,12 +2,12 @@
+   lib,
    stdenv,
-   fetchurl,
-   pkg-config,
+   fetchgit,
++  fetchpatch,
+   testers,
+   versionCheckHook,
+   zlib,
+   gnutlsSupport ? false,
+   gnutls,
 -  nettle,
-+  nettle_4,
-   libidn2,
-   libnetfilter_conntrack,
-   nftables,
-@@ -90,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+   opensslSupport ? true,
+   openssl,
+ }:
+@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-rwMA9eougKnkpG+fe6vZIwOBt2CC1d9qI9a079EbE5o=";
+   };
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
--    nettle
-+    nettle_4
-     libidn2
++  patches = [
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/rtmpdump/raw/4d382e199e486cd5b6bc0385cda916bda3b54753/f/rtmpdump-nettle4.patch";
++      hash = "sha256-hwo2Rjr9SlRqkgxplolIMetWKVrYj/7tkgYS5p/oQy4=";
++    })
++  ];
++
+   postPatch = ''
+     for file in rtmp{dump.1,gw.8}{,.html} librtmp/librtmp.3{,.html}; do
+       substituteInPlace "$file" \
+@@ -52,10 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   propagatedBuildInputs = [
+     zlib
    ]
-   ++ lib.optionals dbusSupport [ dbus ]
+-  ++ lib.optionals gnutlsSupport [
+-    gnutls
+-    nettle
+-  ]
++  ++ lib.optional gnutlsSupport gnutls
+   ++ lib.optional opensslSupport openssl;
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
