@@ -1,31 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pleroma: 2.11.1 -> 2.12.0
-Date: Mon, 07 Dec 2026 02:02:46 +0000
-Message-ID: <597885.c7469441464@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 02:09:12 +0000
+Message-ID: <597885.merged.1796609352@nixpkgs.nixlore.dev>
 In-Reply-To: <597885@nixpkgs.nixlore.dev>
 References: <597885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597885#issuecomment-7469441464
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597885
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597885 --tests`
-Commit: `dba66eb2313e894794964a3320be6d5d44d2d49f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- pleroma.tests.pleroma
-
-  ✅ 1 package built:
-
-- pleroma
+Merged into master as cc793a30e077ff6af2fdf64767d1aac3a0728cfb.
