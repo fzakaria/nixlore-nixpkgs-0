@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcpomatic: 2.18.52 -> 2.18.53
-Date: Mon, 07 Dec 2026 17:44:13 +0000
-Message-ID: <598562.c7490827555@nixpkgs.nixlore.dev>
-In-Reply-To: <598562@nixpkgs.nixlore.dev>
-References: <598562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.tds_fdw: 2.0.5-unstable-2026-07-21 -> 2.0.6
+Date: Mon, 07 Dec 2026 17:50:02 +0000
+Message-ID: <598717.rc4829605259@nixpkgs.nixlore.dev>
+In-Reply-To: <598717.rc4824976825@nixpkgs.nixlore.dev>
+References: <598717@nixpkgs.nixlore.dev> <598717.rc4824976825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598562#issuecomment-7490827555
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598717#discussion_r4829605259
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thetayloredman wants to merge this PR.
+> diff --git a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
+> @@ -8,15 +8,15 @@
+>  
+>  postgresqlBuildExtension (finalAttrs: {
+>    pname = "tds_fdw";
+> -  version = "2.0.5-unstable-2026-07-21";
+> +  version = "2.0.6-unstable-2026-12-04";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: thetayloredman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: thetayloredman is a maintainer of all touched packages on the master branch.
+Yeah, that was https://github.com/NixOS/nixpkgs/pull/590556/changes/909003da5e51672201ac3fca6fb4f747c155f414. I should have added a code comment, or even better just fetched the patch to apply the relevant changes instead. That would have kept the update path correct and failed the build in an obvious way for feedback.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Will push the relevant change in a minute.
