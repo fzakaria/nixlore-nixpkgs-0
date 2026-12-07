@@ -1,77 +1,77 @@
 From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] linphonePackages.linphone-sdk: 5.5.13 -> 5.5.36
-Date: Mon, 07 Dec 2026 09:20:36 +0000
-Message-ID: <598670.patch.806127313f97@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] linphonePackages.linphone-desktop: 6.2.0 -> 6.2.4
+Date: Mon, 07 Dec 2026 09:20:37 +0000
+Message-ID: <598670.patch.85adb8bc0490@nixpkgs.nixlore.dev>
 In-Reply-To: <598670@nixpkgs.nixlore.dev>
 References: <598670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598670/commits/806127313f97c5cb02fdc6cef79796d1ef0455cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598670/commits/85adb8bc049089c440eb263662941a0ff8f5a203
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f034514b27dda0e870f39b4e658b4297fc680bb)
+(cherry picked from commit eafcedd07326d01871ded1c8196438b2f0ea464f)
 ---
- .../instant-messengers/linphone/default.nix   |  4 +--
- .../mk-linphone-derivation/default.nix        | 26 ++++++-------------
- 2 files changed, 10 insertions(+), 20 deletions(-)
+ .../linphone/linphone-desktop/default.nix            | 12 +++++-------
+ .../linphone-desktop/record-in-wav-format.patch      |  7 ++++---
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-index 96d1cc091726..43a4fef32893 100644
---- a/pkgs/applications/networking/instant-messengers/linphone/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-@@ -8,8 +8,8 @@ makeScopeWithSplicing' {
-   extra = self: {
-     mkLinphoneDerivation = self.mk-linphone-derivation;
- 
--    linphoneSdkVersion = "5.5.13";
--    linphoneSdkHash = "sha256-RsSMLO7wZ7azWF7/KcERkd5et73w0kUZpwsqj9QxZgc=";
-+    linphoneSdkVersion = "5.5.36";
-+    linphoneSdkHash = "sha256-o1n5kA4SEcNyLTj3IOBEgxCjlQBjV/2yelW61jl4U80=";
-   };
-   f =
-     self:
-diff --git a/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix b/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
-index 81b8e9e05279..f500dd12602a 100644
---- a/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
-@@ -8,29 +8,19 @@
- }:
- let
-   # linphone-sdk is hosted on BC's Gitlab instance, however since it imposes
--  # a heavy rate limit / throttling when attempting to fetch submodules, we use their
--  # GitHub mirror instead.
-+  # a heavy rate limit / throttling, we use their GitHub mirror instead.
-+  #
-+  # Note that `linphone-sdk` has many submodules, some of which include
-+  # vendored forks of third-party packages. However, we intentionally
-+  # do _not_ use them, since those that are forks of third-party projects
-+  # _only_ exist on BC's GitLab.
-+  #
-+  # Instead, we use the upstream packages from nixpkgs instead wherever possible.
-   src = fetchFromGitHub {
-     owner = "BelledonneCommunications";
-     repo = "linphone-sdk";
-     tag = linphoneSdkVersion;
-     hash = linphoneSdkHash;
--    leaveDotGit = true;
--    postFetch = ''
--      cd $out
--      git remote add origin https://github.com/BelledonneCommunications/linphone-sdk.git
--      git reset --hard HEAD
--      # `external` submodules are hardcoded to resolve to BC's Gitlab instance,
--      # however, since we manually package all required external modules anyway,
--      # we do not need to also fetch them here.
--      #
--      # We also use `--jobs 1` to avoid hitting BC's rate limit for the handful of
--      # hardcoded submodules that we _do_ need.
--      for submodule in $(git config --file .gitmodules --get-regexp path | awk '{print $2}' | grep -v '^external/.*$'); do
--        git submodule update --init --recursive --jobs 1 "$submodule"
--      done
--      find "$out" -name .git -type d -print0 | xargs -0 rm -rf
--    '';
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
+index 0be31b94af5a..f2e5f176e2e2 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
+@@ -9,7 +9,7 @@
+   boost,
+   cmake,
+   doxygen,
+-  fetchFromGitLab,
++  fetchFromGitHub,
+   lib,
+   liblinphone,
+   lime,
+@@ -42,15 +42,13 @@ let
  in
- lib.extendMkDerivation {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "linphone-desktop";
+-  version = "6.2.0";
++  version = "6.2.4";
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.linphone.org";
+-    owner = "public";
+-    group = "BC";
++  src = fetchFromGitHub {
++    owner = "BelledonneCommunications";
+     repo = "linphone-desktop";
+     tag = finalAttrs.version;
+-    hash = "sha256-JtNYeMu174afzuWSVIuLyI5M16iC5XGr2qTcTsixRg8=";
++    hash = "sha256-cWwnMmrLsN0R7hxwhuIosuSeIZL9vi68F/5ImwObuDM=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/record-in-wav-format.patch b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/record-in-wav-format.patch
+index b32a05f3257e..ca1da20a4b3c 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/record-in-wav-format.patch
++++ b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/record-in-wav-format.patch
+@@ -2,15 +2,16 @@ diff --git a/Linphone/model/call/CallModel.cpp b/Linphone/model/call/CallModel.c
+ index 366bbe86f..7bac43ad5 100644
+ --- a/Linphone/model/call/CallModel.cpp
+ +++ b/Linphone/model/call/CallModel.cpp
+-@@ -56,7 +56,7 @@ void CallModel::accept(bool withVideo) {
++@@ -64,7 +64,7 @@ std::shared_ptr<linphone::CallParams> CallModel::createAcceptParams(const std::s
++ 	auto params = core->createCallParams(call);
+  	params->setRecordFile(
+  	    Paths::getCapturesDirPath()
+- 	        .append(Utils::generateSavedFilename(QString::fromStdString(mMonitor->getToAddress()->getUsername()), ""))
++ 	        .append(Utils::generateSavedFilename(QString::fromStdString(call->getToAddress()->getUsername()), ""))
+ -	        .append(".mkv")
+ +	        .append(".wav")
+  	        .toStdString());
+  	// Answer with local call address.
+- 	auto localAddress = mMonitor->getCallLog()->getLocalAddress();
++ 	auto localAddress = call->getCallLog()->getLocalAddress();
+ diff --git a/Linphone/model/recorder/RecorderModel.cpp b/Linphone/model/recorder/RecorderModel.cpp
+ index 7883ed150..1b1820620 100644
+ --- a/Linphone/model/recorder/RecorderModel.cpp
