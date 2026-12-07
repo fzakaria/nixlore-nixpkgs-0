@@ -1,45 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ci/github-script/merge: prevent ReDOS via comments
-Date: Mon, 07 Dec 2026 18:00:03 +0000
-Message-ID: <598853.patch.2be536a686e7@nixpkgs.nixlore.dev>
-In-Reply-To: <598853@nixpkgs.nixlore.dev>
-References: <598853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] ci/github-script: minor security fixes
+Date: Mon, 07 Dec 2026 18:00:15 +0000
+Message-ID: <598854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598853/commits/2be536a686e7409108a062b78d09d4d6a2dda53d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598854
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mentioned in Anthropic's report no. ANT-2026-R9D95FGT.
+Bot-based backport to `release-26.11`, triggered by a label in #598803.
 
-(cherry picked from commit 6fa2b20782a106b15872cadaa1360fc80885b937)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- ci/github-script/merge.ts | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/ci/github-script/merge.ts b/ci/github-script/merge.ts
-index 5b3f1e741c9b..e4bbeceaf3d6 100644
---- a/ci/github-script/merge.ts
-+++ b/ci/github-script/merge.ts
-@@ -174,8 +174,17 @@ function runChecklist({
- // The merge command must be on a separate line and not within codeblocks or html comments.
- // Codeblocks can have any number of ` larger than 3 to open/close. We only look at code
- // blocks that are not indented, because the later regex wouldn't match those anyway.
--function hasMergeCommand(body: string | null | undefined) {
--  return (body ?? '')
-+function hasMergeCommand(
-+  body: string | null | undefined,
-+): RegExpMatchArray | null {
-+  body = body ?? ''
-+
-+  // Prevent ReDOS by only testing bodies that are a semi-reasonable length.
-+  // Comments containing more than 50k characters probably don't contain a
-+  // merge command, and if they do, the user can put the command in its own comment instead.
-+  if (body.length > 50_000) return null
-+
-+  return body
-     .replace(/<!--.*?-->/gms, '')
-     .replace(/(^`{3,})[^`].*?\1/gms, '')
-     .match(/^@NixOS\/nixpkgs-merge-bot merge\s*$/im)
+GitHub: https://github.com/NixOS/nixpkgs/pull/598854
+base-commit: edc22c0bf730ef3da5bc1dcce50dc429d250eef8
