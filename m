@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nitypes: 1.1.0 -> 1.2.0.dev0
-Date: Mon, 07 Dec 2026 06:29:32 +0000
-Message-ID: <598626.patch.912982d95846@nixpkgs.nixlore.dev>
-In-Reply-To: <598626@nixpkgs.nixlore.dev>
-References: <598626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
+Date: Mon, 07 Dec 2026 11:35:57 +0000
+Message-ID: <580073.rc4824710060@nixpkgs.nixlore.dev>
+In-Reply-To: <580073.patch.fc409d538dcc@nixpkgs.nixlore.dev>
+References: <580073@nixpkgs.nixlore.dev> <580073.patch.fc409d538dcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598626/commits/912982d9584676e6c4eb3ebee1c63ce0ab55b00f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073#discussion_r4824710060
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nitypes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bi/biliup-unwrapped/package.nix b/pkgs/by-name/bi/biliup-unwrapped/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    frontendDist = buildNpmPackage {
+> +      pname = "biliup-frontend";
+> +      inherit (finalAttrs) version src;
+> +
+> +      __structuredAttrs = true;
+> +      strictDeps = true;
+> +
+> +      # Needs to bind to a local port.
 
-diff --git a/pkgs/development/python-modules/nitypes/default.nix b/pkgs/development/python-modules/nitypes/default.nix
-index 50354c10b3c2..308a0b25453b 100644
---- a/pkgs/development/python-modules/nitypes/default.nix
-+++ b/pkgs/development/python-modules/nitypes/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "nitypes";
--  version = "1.1.0";
-+  version = "1.2.0.dev0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ni";
-     repo = "nitypes-python";
-     tag = finalAttrs.version;
--    hash = "sha256-gUHu5Bp9qJGX3gTRVmE5J/86zpcSrlypKBkan9LZY2s=";
-+    hash = "sha256-+do+RhBaFnMfVh30VbGyvWej6h8ogxMsK5HgRdxbdnc=";
-   };
- 
-   build-system = [
+This comment is useless as it just literally describes the line below. A useful comment should explain why.
