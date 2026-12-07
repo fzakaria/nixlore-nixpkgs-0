@@ -1,66 +1,31 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/51] unvanquished: fix for nettle_4
-Date: Mon, 07 Dec 2026 22:58:35 +0000
-Message-ID: <598990.patch.c37e8721d567@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/51] nettle: point attribute to nettle_4
+Date: Mon, 07 Dec 2026 22:58:36 +0000
+Message-ID: <598990.patch.18149a1e0b62@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/c37e8721d5678e4c1da882357eb326d88cb57b7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/18149a1e0b622af0013942dddfa791463acdd9d4
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unvanquished/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/un/unvanquished/package.nix b/pkgs/by-name/un/unvanquished/package.nix
-index e907c722d4cb..36ac8a87e652 100644
---- a/pkgs/by-name/un/unvanquished/package.nix
-+++ b/pkgs/by-name/un/unvanquished/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchzip,
-   fetchFromGitHub,
-+  fetchpatch,
-   sdl3,
-   buildFHSEnv,
-   cmake,
-@@ -24,7 +25,7 @@
-   lua5_2_compat,
-   makeDesktopItem,
-   ncurses,
--  nettle,
-+  nettle_4,
-   openal,
-   opusfile,
-   zlib,
-@@ -152,6 +153,17 @@ stdenv.mkDerivation rec {
-     copyDesktopItems
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a705650692e..99a7a2a4cc81 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5747,7 +5747,7 @@ with pkgs;
  
-+  patches = [
-+    (fetchpatch {
-+      # nettle 4 compat
-+      # https://github.com/DaemonEngine/Daemon/pull/1973
-+      url = "https://github.com/DaemonEngine/Daemon/commit/379d88a0687995b6cb6074368fcc68c163e5242d.patch";
-+      hash = "sha256-E6Uu9k+w5FifUSE4M5LYODJwKDPWCGSfOmFvSLmAFiI=";
-+      stripLen = 1;
-+      extraPrefix = "daemon/";
-+    })
-+  ];
-+
-   buildInputs = [
-     gmp
-     libGL
-@@ -159,7 +171,7 @@ stdenv.mkDerivation rec {
-     ncurses
-     geoip
-     lua5_2_compat
--    nettle
-+    nettle_4
-     curl
-     sdl3
-     freetype
+   nettle_3 = import ../development/libraries/nettle { inherit callPackage fetchurl; };
+   nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
+-  nettle = nettle_3;
++  nettle = nettle_4;
+ 
+   libnghttp2 = nghttp2.lib;
+ 
