@@ -1,35 +1,35 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] styluslabs-write: src: simplify fetching with postCheckout
-Date: Mon, 07 Dec 2026 02:00:11 +0000
-Message-ID: <598551.patch.0be79bfbf32a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] ultimate-doom-builder: simplify src fetching with postCheckout
+Date: Mon, 07 Dec 2026 02:00:12 +0000
+Message-ID: <598551.patch.559c59d987d7@nixpkgs.nixlore.dev>
 In-Reply-To: <598551@nixpkgs.nixlore.dev>
 References: <598551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551/commits/0be79bfbf32ae45a015f3f0fc025f7372bd3d6db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551/commits/559c59d987d7b5fe7282a30b385f47fb23c9e67d
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/styluslabs-write/package.nix | 4 ++--
+ pkgs/by-name/ul/ultimate-doom-builder/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/styluslabs-write/package.nix b/pkgs/by-name/st/styluslabs-write/package.nix
-index d5bcfbdef7e7..0366b3fd914f 100644
---- a/pkgs/by-name/st/styluslabs-write/package.nix
-+++ b/pkgs/by-name/st/styluslabs-write/package.nix
-@@ -23,10 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-m0Z4UI5J2ZOLx/VP/mjbVL4iJNOmHBOTdxi6PkwYo9I=";
-     fetchSubmodules = true;
+diff --git a/pkgs/by-name/ul/ultimate-doom-builder/package.nix b/pkgs/by-name/ul/ultimate-doom-builder/package.nix
+index e90574b75d89..2b452a0df57b 100644
+--- a/pkgs/by-name/ul/ultimate-doom-builder/package.nix
++++ b/pkgs/by-name/ul/ultimate-doom-builder/package.nix
+@@ -27,10 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-6L8dND/QGK4j5rllO7RyErPDb4x04vAbIZC1BYJME9c=";
+     # The build embeds the commit count and short hash, which upstream reads from git
      deepClone = true;
 -    postFetch = ''
 +    leaveDotGit = false;
 +    postCheckout = ''
-       git --git-dir=$out/.git rev-parse --short HEAD > $out/GITREV
-       git --git-dir=$out/.git rev-list --count HEAD > $out/GITCOUNT
--      find "$out" -name .git -prune -exec rm -rf {} \+
+       git -C "$out" rev-list --count HEAD > "$out/COMMIT_COUNT"
+       git -C "$out" rev-parse --short=7 HEAD > "$out/COMMIT_HASH"
+-      rm -rf "$out/.git"
      '';
    };
  
