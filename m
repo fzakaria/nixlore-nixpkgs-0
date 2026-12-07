@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] zfs-autobackup: fix typo in meta.description, add meta.mainProgram
-Date: Mon, 07 Dec 2026 21:45:14 +0000
-Message-ID: <598943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfs-autobackup: fix typo in meta.description
+Date: Mon, 07 Dec 2026 21:45:15 +0000
+Message-ID: <598943.patch.0d430fd0a61d@nixpkgs.nixlore.dev>
+In-Reply-To: <598943@nixpkgs.nixlore.dev>
+References: <598943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598943/commits/0d430fd0a61d8a1a521ce66e66ed85f2dfb64729
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598519.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d6a8049486318300ffa39e888e36b056b0594216)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598943
-base-commit: 8ce892acd34b6193303e3367e222e8f51cee667a
+ pkgs/by-name/zf/zfs-autobackup/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/zf/zfs-autobackup/package.nix b/pkgs/by-name/zf/zfs-autobackup/package.nix
+index 9edf3ba1de68..e73d9aa3cd83 100644
+--- a/pkgs/by-name/zf/zfs-autobackup/package.nix
++++ b/pkgs/by-name/zf/zfs-autobackup/package.nix
+@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   pythonImportsCheck = [ "zfs_autobackup" ];
+ 
+   meta = {
+-    description = "ZFS backup, replicationand snapshot tool";
++    description = "ZFS backup, replication and snapshot tool";
+     homepage = "https://github.com/psy0rz/zfs_autobackup";
+     changelog = "https://github.com/psy0rz/zfs_autobackup/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
