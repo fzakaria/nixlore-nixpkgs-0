@@ -1,52 +1,53 @@
-From: "Juan Giordana" <juangiordana@gmail.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbake: 1.4.6 -> 1.5.0
-Date: Mon, 07 Dec 2026 13:58:30 +0000
-Message-ID: <598772.patch.e5d872625de5@nixpkgs.nixlore.dev>
-In-Reply-To: <598772@nixpkgs.nixlore.dev>
-References: <598772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mpd-notification: 0.9.3 -> 0.9.4
+Date: Mon, 07 Dec 2026 13:59:34 +0000
+Message-ID: <598773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598772/commits/e5d872625de52e687147928fbd3b078a2a8d9e80
-X-GitHub-Login: juangiordana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598773
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/EbodShojaei/bake/blob/v1.5.0/CHANGELOG.md
----
- pkgs/by-name/mb/mbake/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/mb/mbake/package.nix b/pkgs/by-name/mb/mbake/package.nix
-index a8b98fec5639..543c78425f28 100644
---- a/pkgs/by-name/mb/mbake/package.nix
-+++ b/pkgs/by-name/mb/mbake/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mbake";
--  version = "1.4.6";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EbodShojaei";
-     repo = "bake";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pA72tKQ3ji2VlW+7rFGNW3yPZmBS9JHqVF0/gpUUqAk=";
-+    hash = "sha256-kn3aYkU8j3GD33MNjEFFldI295hKZHbkTHYcHMI1Z7k=";
-   };
- 
-   build-system = [
-@@ -29,6 +29,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     typer
-   ];
- 
-+  disabledTests = [
-+    "test_make_runs_input_and_output_the_same"
-+    "test_template_rule_works_after_repair"
-+  ];
-+
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd mbake \
-       --bash <($out/bin/mbake completions bash) \
+add myself as a maintainer of the package, add an update script for the package, and bump the package version too.
+
+changelog: https://github.com/eworm-de/mpd-notification/compare/0.9.3...0.9.4
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598773
+base-commit: dcd491bea01d0dcfd9113175d58f3fccfb470e25
