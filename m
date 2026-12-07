@@ -1,38 +1,38 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/51] webkitgtk_{6_0,4_1}: remove unused nettle dependency
-Date: Mon, 07 Dec 2026 22:57:48 +0000
-Message-ID: <598990.patch.eeb1262b1470@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/51] mir: remove unused nettle dependency
+Date: Mon, 07 Dec 2026 22:57:49 +0000
+Message-ID: <598990.patch.9d18b3383b4e@nixpkgs.nixlore.dev>
 In-Reply-To: <598990@nixpkgs.nixlore.dev>
 References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/eeb1262b1470df3ee36cf2454d3acb30dbc7865a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990/commits/9d18b3383b4e246cf479dd6b44f4021ff8b8cdfa
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/webkitgtk_6_0/package.nix | 2 --
+ pkgs/servers/mir/common.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/we/webkitgtk_6_0/package.nix b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-index e248510e3843..595b2bb10f3c 100644
---- a/pkgs/by-name/we/webkitgtk_6_0/package.nix
-+++ b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-@@ -38,7 +38,6 @@
-   icu,
-   libsysprof-capture,
-   libpthread-stubs,
+diff --git a/pkgs/servers/mir/common.nix b/pkgs/servers/mir/common.nix
+index 8148736a3b81..fdf2b4119a24 100644
+--- a/pkgs/servers/mir/common.nix
++++ b/pkgs/servers/mir/common.nix
+@@ -33,7 +33,6 @@
+   lttng-ust,
+   libgbm,
+   mesa,
 -  nettle,
-   libtasn1,
-   p11-kit,
-   libedit,
-@@ -176,7 +175,6 @@ clangStdenv.mkDerivation (finalAttrs: {
-     libxml2
-     libxslt
-     libbacktrace
--    nettle
-     p11-kit
-     sqlite
-   ]
+   pixman,
+   udev,
+   wayland,
+@@ -165,7 +164,6 @@ stdenv.mkDerivation (
+       yaml-cpp
+       lttng-ust
+       libgbm
+-      nettle
+       udev
+       wayland
+       libx11
