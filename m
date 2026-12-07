@@ -1,16 +1,28 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.lixPackageSets.lix_2_96.lix
-Date: Mon, 07 Dec 2026 00:45:27 +0000
-Message-ID: <598256.c7468234212@nixpkgs.nixlore.dev>
-In-Reply-To: <598256@nixpkgs.nixlore.dev>
-References: <598256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rustdesk: init module
+Date: Mon, 07 Dec 2026 01:36:28 +0000
+Message-ID: <598289.rc4819996826@nixpkgs.nixlore.dev>
+In-Reply-To: <598289.rc4818097982@nixpkgs.nixlore.dev>
+References: <598289@nixpkgs.nixlore.dev> <598289.rc4818097982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598256#issuecomment-7468234212
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598289#discussion_r4819996826
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems caused by the meson bump which has changed the rules on how to detect the build compilers. Your fix is probably the best thing to do here, can you send a change? Thanks.
-Longer term, we may want to change in upstream Lix how we deal with the rustc_for_build and simplify things as the build triple is usually known.
+> diff --git a/nixos/modules/programs/rustdesk.nix b/nixos/modules/programs/rustdesk.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    hardware.uinput.enable = lib.mkIf cfg.uinput.enable true;
+> +
+> +    environment.sessionVariables = lib.mkIf cfg.gstreamer.enable {
+> +      GST_PLUGIN_SYSTEM_PATH_1_0 = lib.mkDefault gstreamerPluginPath;
+
+Good catch — it would have. GST_PLUGIN_SYSTEM_PATH_1_0 replaces the default path: gstregistry.c only falls back to the compiled-in path and ~/.local/share/gstreamer-1.0/plugins when the variable is unset, so every other app in the session would lose its plugins. Switched to GST_PLUGIN_PATH, which is scanned in addition to the system paths.
+The session variable is only needed because the root --service re-executes the real binary through run_as_user instead of going through the wrapper, so the wrapper's own GStreamer paths never reach the per-user server.
