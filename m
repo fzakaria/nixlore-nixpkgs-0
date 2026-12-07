@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubioath-flutter: 7.5.0 -> 7.5.1
-Date: Mon, 07 Dec 2026 00:29:23 +0000
-Message-ID: <594643.c7467981108@nixpkgs.nixlore.dev>
-In-Reply-To: <594643@nixpkgs.nixlore.dev>
-References: <594643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sjmcl: init at 1.5.0
+Date: Mon, 07 Dec 2026 08:31:29 +0000
+Message-ID: <594593.c7476346198@nixpkgs.nixlore.dev>
+In-Reply-To: <594593@nixpkgs.nixlore.dev>
+References: <594593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594643#issuecomment-7467981108
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594593#issuecomment-7476346198
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs rebase after #562933
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3568
