@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rom: 0.6.1 -> 0.6.2
-Date: Mon, 07 Dec 2026 02:30:40 +0000
-Message-ID: <598560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rom: 0.6.1 -> 0.6.2
+Date: Mon, 07 Dec 2026 02:30:41 +0000
+Message-ID: <598560.patch.8cf19daee9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <598560@nixpkgs.nixlore.dev>
+References: <598560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598560/commits/8cf19daee9cecb67e581fe7af6fe0fe94ad8baff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595570.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8b51a1044d3b4fda9bc1bc69055853fdaeddad9a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598560
-base-commit: ad754f81efd7a0b0bb1a27fab466e4480e60a7f3
+ pkgs/by-name/ro/rom/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ro/rom/package.nix b/pkgs/by-name/ro/rom/package.nix
+index 3642f5182af5..e6ac4a66549c 100644
+--- a/pkgs/by-name/ro/rom/package.nix
++++ b/pkgs/by-name/ro/rom/package.nix
+@@ -7,7 +7,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rom";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "manic-systems";
+     repo = "rom";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KRYqHqIOlfcpkxDTQJT7FDlmNpucexRlgWF24AvajuI=";
++    hash = "sha256-NbXo/IRrHKsDzfx4LcuAknl8yE0bQgaKy6PurVjDd7M=";
+   };
+ 
+-  cargoHash = "sha256-XcFgDZQQGY9HMGEf6K8RSEOS5bRcjo4wdWIrlbMOhtw=";
++  cargoHash = "sha256-KfuWCnh8O6/z5HOh+k+QYWpE+JFGUhM7U8VcTNpoiaI=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
