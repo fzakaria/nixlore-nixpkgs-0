@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immudb: 1.12.1 -> 1.12.3
-Date: Mon, 07 Dec 2026 19:07:52 +0000
-Message-ID: <598872.merged.1796670472@nixpkgs.nixlore.dev>
-In-Reply-To: <598872@nixpkgs.nixlore.dev>
-References: <598872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] immudb: 1.12.1 -> 1.12.3
+Date: Mon, 07 Dec 2026 19:08:19 +0000
+Message-ID: <598889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598889
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdd686e4ed65887c1cf572dd03a10efca2be9cd2.
+Bot-based backport to `release-26.11`, triggered by a label in #598872.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598889
+base-commit: 3d82bd35186fa8b64671a44a8d214d21ade35299
