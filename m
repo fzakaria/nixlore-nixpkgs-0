@@ -1,17 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: use a valid version string in boot entries
-Date: Sun, 29 Nov 2026 21:59:48 +0000
-Message-ID: <584625.c7263318696@nixpkgs.nixlore.dev>
-In-Reply-To: <584625@nixpkgs.nixlore.dev>
-References: <584625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mailmerge: init at 2.3.0
+Date: Mon, 07 Dec 2026 17:44:16 +0000
+Message-ID: <584653.c7490828730@nixpkgs.nixlore.dev>
+In-Reply-To: <584653@nixpkgs.nixlore.dev>
+References: <584653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584625#issuecomment-7263318696
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584653#issuecomment-7490828730
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would this be backportable to 26.11?
+## `nixpkgs-review` result
 
-Yes, but I want to give it some time on nixos-unstable first. I don't want to backport a change to our main bootloader script to the new release branch just a couple of days before the release.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584653`
+Commit: `44b79556036088d49f72de24ddade201b869d2da`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mailmerge
