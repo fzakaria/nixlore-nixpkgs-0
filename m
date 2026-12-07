@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "james-atkins" <james-atkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-11-04
-Date: Mon, 30 Nov 2026 08:40:40 +0000
-Message-ID: <591501.merged.1796028040@nixpkgs.nixlore.dev>
-In-Reply-To: <591501@nixpkgs.nixlore.dev>
-References: <591501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] throttled: add upower runtime dependency
+Date: Mon, 07 Dec 2026 05:17:42 +0000
+Message-ID: <591509.r6215990619@nixpkgs.nixlore.dev>
+In-Reply-To: <591509@nixpkgs.nixlore.dev>
+References: <591509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591509#pullrequestreview-6215990619
+X-GitHub-Login: james-atkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 404664e4429ed2da16c39749a317a78aac0bf8cc.
+Approved.
+
+Reviewed-by: james-atkins <james-atkins@users.noreply.github.com>
