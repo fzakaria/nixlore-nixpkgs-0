@@ -1,15 +1,25 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openh264: Include nasm only when targeting x86 arch
-Date: Mon, 07 Dec 2026 03:43:39 +0000
-Message-ID: <595811.merged.1796615019@nixpkgs.nixlore.dev>
-In-Reply-To: <595811@nixpkgs.nixlore.dev>
-References: <595811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.google-cloud-core: 2.5.0 -> 2.8.0, adopt
+Date: Mon, 07 Dec 2026 20:22:19 +0000
+Message-ID: <595880.r6228978096@nixpkgs.nixlore.dev>
+In-Reply-To: <595880@nixpkgs.nixlore.dev>
+References: <595880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595880#pullrequestreview-6228978096
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6b1e6f67667ac4b9564c8b51a1f001669271ea9f.
+Changes requested.
+
+Confirmed upstream archival and migration to the new repo used. Verified FOD hashes and builds.
+
+Checked a few select packages:
+
+- [ ] qemuFull
+- [ ] sambaFull
+- [x] snakemake
+
+The former two failed due to a checkPhase failure in `python3.14-google-cloud-bigquery` that does look like it could be relevant as it mentions grpc. Looking upstream it looks like it also migrated to this new repo.
