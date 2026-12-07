@@ -1,33 +1,46 @@
-From: "Sorin Iclanzan" <sorin@iclanzan.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/frigate: add AF_NETLINK to RestrictAddressFamilies
-Date: Mon, 07 Dec 2026 00:38:08 +0000
-Message-ID: <598523.patch.01fc70c65b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <598523@nixpkgs.nixlore.dev>
-References: <598523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman: enable polkit by default
+Date: Mon, 07 Dec 2026 00:38:15 +0000
+Message-ID: <598522.c7468122413@nixpkgs.nixlore.dev>
+In-Reply-To: <598522@nixpkgs.nixlore.dev>
+References: <598522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598523/commits/01fc70c65b9fe755224e938c1e88a069467e2009
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598522#issuecomment-7468122413
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to add `AF_NETLINK` to `RestrictAddressFamilies` in order for Frigate to be able to access my Coral over USB.
----
- nixos/modules/services/video/frigate.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 64410ee9d4b7..7e613794e6f3 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -853,7 +853,8 @@ in
-           "AF_INET"
-           "AF_INET6"
-           "AF_UNIX"
--        ];
-+        ]
-+        ++ optionals withCoralUSB [ "AF_NETLINK" ];
- 
-         # Deny namespace creation
-         RestrictNamespaces = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 598522`
+Commit: [`24c3b0538ee58389f6288107bbf73d0290afbdb5`](https://github.com/NixOS/nixpkgs/commit/24c3b0538ee58389f6288107bbf73d0290afbdb5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24c3b0538ee58389f6288107bbf73d0290afbdb5..pull/598522/head))
+Merge: [`3672841f6367d42bf686f610cece3e3f03393dd6`](https://github.com/NixOS/nixpkgs/commit/3672841f6367d42bf686f610cece3e3f03393dd6)
+
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/47723020407/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- blueman
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- blueman
+- nixpkgs-manual
