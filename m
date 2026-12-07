@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] why3: remove spurious dependencies
-Date: Mon, 07 Dec 2026 05:35:35 +0000
-Message-ID: <598615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] why3: remove spurious dependencies
+Date: Mon, 07 Dec 2026 05:35:36 +0000
+Message-ID: <598615.patch.0312cd0b489a@nixpkgs.nixlore.dev>
+In-Reply-To: <598615@nixpkgs.nixlore.dev>
+References: <598615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598615/commits/0312cd0b489a89d8492dde7d6af0f6cafc1bd47a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594327.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ba8cfcbe308ab3fdcf702e32c5d8bea5ec9b3502)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598615
-base-commit: 8c4b7d7e3758302637f8779c4042870f724287a1
+ pkgs/applications/science/logic/why3/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+index 8e5b54b3cd1e..09b5027832b6 100644
+--- a/pkgs/applications/science/logic/why3/default.nix
++++ b/pkgs/applications/science/logic/why3/default.nix
+@@ -5,9 +5,6 @@
+   stdenv,
+   ocamlPackages,
+   coqPackages,
+-  rubber,
+-  hevea,
+-  emacs,
+   version ? "1.8.2",
+   ideSupport ? true,
+   wrapGAppsHook3,
+@@ -50,11 +47,6 @@ stdenv.mkDerivation rec {
+     [
+       ocamlgraph
+       zarith
+-      # Emacs compilation of why3.el
+-      emacs
+-      # Documentation
+-      rubber
+-      hevea
+     ]
+     ++
+       lib.optional ideSupport
