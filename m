@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "agustinmista" <agustinmista@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-audit: 0.22.2 -> 0.23.0
-Date: Sun, 06 Dec 2026 15:22:46 +0000
-Message-ID: <590856.merged.1796570566@nixpkgs.nixlore.dev>
-In-Reply-To: <590856@nixpkgs.nixlore.dev>
-References: <590856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtp-mount: 0.5.0 -> 0.6.0
+Date: Mon, 07 Dec 2026 11:37:21 +0000
+Message-ID: <590848.r6220498657@nixpkgs.nixlore.dev>
+In-Reply-To: <590848@nixpkgs.nixlore.dev>
+References: <590848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590856
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590848#pullrequestreview-6220498657
+X-GitHub-Login: agustinmista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40b8c193005edb49b82962bd26ca84e475352f28.
+Approved.
+
+LGTM
+
+Reviewed-by: agustinmista <agustinmista@users.noreply.github.com>
