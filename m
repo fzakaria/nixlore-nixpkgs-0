@@ -1,82 +1,38 @@
-From: "hashelq" <hashelq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: telegram-desktop: Remove and change to binary build.
-Date: Mon, 07 Dec 2026 16:10:50 +0000
-Message-ID: <598811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.warp-lang: 1.19.0 -> 1.20.0
+Date: Mon, 07 Dec 2026 16:11:15 +0000
+Message-ID: <598745.c7488203382@nixpkgs.nixlore.dev>
+In-Reply-To: <598745@nixpkgs.nixlore.dev>
+References: <598745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598811
-X-GitHub-Login: hashelq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598745#issuecomment-7488203382
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Currently the package `telegram-desktop` poses severe risks to users, because of the underlying CVE/RCEs found every single week.
-
-Despite of that, the developers prefer introducing new CVE's inside new libraries every single week, which complicates maintaining and building the whole telegram desktop.
-
-IG it should be better removed with a static-binary replacement they offer directly from github, or simply removed to protect users against inadequate and harmful ai-rce-slop they push.
-
-### Steps to reproduce
-
-Install.
-Get hacked + doxxed.
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-package annihilation
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-does not need here
-
-### Notify maintainers
-
-@NickCao 
+Command: `nixpkgs-review pr 598745 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `9ac59b1e7b3e504d4fc59bde3d0c1e25be79afee`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ⏩ 1 package marked as broken and skipped:
 
+- python313Packages.torchrl
 
-### I assert that this issue is relevant for Nixpkgs
+  ✅ 8 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/598811
+- python314Packages.warp-lang
+- python313Packages.warp-lang
+- python314Packages.warp-nn
+- python314Packages.torchmd-net
+- python313Packages.warp-nn
+- python313Packages.torchmd-net
+- python313Packages.mujoco-warp
+- python313Packages.skrl
