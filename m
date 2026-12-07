@@ -1,15 +1,24 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jags: 4.3.2 -> 5.0.2
-Date: Mon, 07 Dec 2026 05:34:24 +0000
-Message-ID: <598613.c7472876687@nixpkgs.nixlore.dev>
-In-Reply-To: <598613@nixpkgs.nixlore.dev>
-References: <598613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] why3: remove spurious dependencies
+Date: Mon, 07 Dec 2026 05:35:35 +0000
+Message-ID: <598615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598613#issuecomment-7472876687
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598615
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be better to do as part of r-updates (#598093) since jasp-desktop will be broken until we bump rjags.
+Bot-based backport to `release-26.11`, triggered by a label in #594327.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598615
+base-commit: 8c4b7d7e3758302637f8779c4042870f724287a1
