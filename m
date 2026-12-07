@@ -1,26 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: enable polkit by default
-Date: Mon, 07 Dec 2026 00:31:50 +0000
-Message-ID: <598522.r6214220574@nixpkgs.nixlore.dev>
-In-Reply-To: <598522@nixpkgs.nixlore.dev>
-References: <598522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.clashilator: unbreak with upstream Cabal 3.14 patches
+Date: Mon, 07 Dec 2026 00:31:52 +0000
+Message-ID: <598520.c7468021722@nixpkgs.nixlore.dev>
+In-Reply-To: <598520@nixpkgs.nixlore.dev>
+References: <598520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598522#pullrequestreview-6214220574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598520#issuecomment-7468021722
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 598520`
+Commit: `f30a0a058424c497d98f53bc893bace0a2ec8a91`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- haskell.package-list
+- haskellPackages.clashilator
