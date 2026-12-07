@@ -1,15 +1,15 @@
-From: "rub-br" <rub-br@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ga4gh: 2.3.3 -> 2.4.0-a6
-Date: Mon, 07 Dec 2026 15:10:17 +0000
-Message-ID: <598275.closed.1796656217@nixpkgs.nixlore.dev>
-In-Reply-To: <598275@nixpkgs.nixlore.dev>
-References: <598275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine64: build with LLVM from Nixpkgs instead of a binary distribution
+Date: Mon, 07 Dec 2026 15:15:53 +0000
+Message-ID: <598316.c7486532360@nixpkgs.nixlore.dev>
+In-Reply-To: <598316@nixpkgs.nixlore.dev>
+References: <598316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598275
-X-GitHub-Login: rub-br
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#issuecomment-7486532360
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I fixed the formatting issue and updated the PR description to represent the changes made.
