@@ -1,85 +1,52 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] darktable: modernize
-Date: Mon, 07 Dec 2026 01:33:15 +0000
-Message-ID: <598544.patch.bb311e0f101c@nixpkgs.nixlore.dev>
-In-Reply-To: <598544@nixpkgs.nixlore.dev>
-References: <598544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrct2: 0.5.7 -> 0.5.8
+Date: Mon, 07 Dec 2026 01:39:41 +0000
+Message-ID: <598545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598544/commits/bb311e0f101cde11a58711837aa941ac788d6a31
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598545
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things done:
-- `rec` -> `finalAttrs`
-- enabling `strictDeps` + `structuredAttrs`
-- fixing all the cmake flags
----
- pkgs/by-name/da/darktable/package.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8
+https://github.com/OpenRCT2/OpenRCT2/compare/v0.5.7...v0.5.8
 
-diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
-index ffca73acc92c..b40f879a5542 100644
---- a/pkgs/by-name/da/darktable/package.nix
-+++ b/pkgs/by-name/da/darktable/package.nix
-@@ -65,12 +65,14 @@
- let
-   pugixml-shared = pugixml.override { shared = true; };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   version = "5.6.2";
-   pname = "darktable";
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   src = fetchurl {
--    url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
-+    url = "https://github.com/darktable-org/darktable/releases/download/release-${finalAttrs.version}/darktable-${finalAttrs.version}.tar.xz";
-     hash = "sha256-0tqSxnBAHTULV2Qx8h5YvuQDSOH1B4IBqKG4wnBYWDQ=";
-   };
- 
-@@ -134,19 +136,20 @@ stdenv.mkDerivation rec {
-   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
- 
-   cmakeFlags = [
--    # Prevents -march=native.
--    "-DBINARY_PACKAGE_BUILD=1"
--    "-DBUILD_USERMANUAL=False"
--    "-DRAWSPEED_MARCH=-mtune=generic"
-+    # Prevents architecture-specific optimizations.
-+    (lib.cmakeBool "BINARY_PACKAGE_BUILD" true)
-+    (lib.cmakeFeature "RAWSPEED_MARCH" "-mtune=generic")
-+    # Ensure we always use nixpkgs' versions of libraw and lua
-     (lib.cmakeBool "DONT_USE_INTERNAL_LIBRAW" true)
-+    (lib.cmakeBool "DONT_USE_INTERNAL_LUA" true)
-   ]
-   ++ lib.optionals withAi [
-     (lib.cmakeBool "USE_AI" true)
-     (lib.cmakeBool "ONNXRUNTIME_OFFLINE" true)
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    "-DUSE_COLORD=OFF"
--    "-DUSE_KWALLET=OFF"
-+    (lib.cmakeBool "USE_COLORD" false)
-+    (lib.cmakeBool "USE_KWALLET" false)
-   ];
- 
-   # darktable changed its rpath handling in commit
-@@ -191,7 +194,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Virtual lighttable and darkroom for photographers";
-     homepage = "https://www.darktable.org";
--    changelog = "https://github.com/darktable-org/darktable/releases/tag/release-${version}";
-+    changelog = "https://github.com/darktable-org/darktable/releases/tag/release-${finalAttrs.version}";
-     mainProgram = "darktable";
-     license = lib.licenses.gpl3Plus;
-     platforms = with lib.platforms; linux ++ darwin;
-@@ -201,4 +204,4 @@ stdenv.mkDerivation rec {
-       freyacodes
-     ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598545
+base-commit: cb0825c061d17a0112b0dadcf49b680a896fefc4
