@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "edouard-lopez" <edouard-lopez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feat(fish): add fishtape 4.x.x / 4.1.1
-Date: Sun, 06 Dec 2026 22:52:32 +0000
-Message-ID: <597024.reopened.1796597552@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 10:42:55 +0000
+Message-ID: <597024.c7479477187@nixpkgs.nixlore.dev>
 In-Reply-To: <597024@nixpkgs.nixlore.dev>
 References: <597024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024#issuecomment-7479477187
+X-GitHub-Login: edouard-lopez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@HigherOrderLogic @pacien Would you mind reviewing this PR that add package for Fishtape 4.x? (I'm not a Nix user)
