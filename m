@@ -1,37 +1,49 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] eduke32: simplify src fetching with postCheckout
-Date: Mon, 07 Dec 2026 02:00:07 +0000
-Message-ID: <598551.patch.f69ac3641425@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] gn: src: ensure .git is always cleared with postCheckout
+Date: Mon, 07 Dec 2026 02:00:08 +0000
+Message-ID: <598551.patch.1dbde3399044@nixpkgs.nixlore.dev>
 In-Reply-To: <598551@nixpkgs.nixlore.dev>
 References: <598551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551/commits/f69ac3641425ab62bfcb26a5080697f9ee281e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551/commits/1dbde339904460a14d0538febf62500846315156
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ed/eduke32/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/gn/gn/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ed/eduke32/package.nix b/pkgs/by-name/ed/eduke32/package.nix
-index 64fd056fff3d..db2416e03858 100644
---- a/pkgs/by-name/ed/eduke32/package.nix
-+++ b/pkgs/by-name/ed/eduke32/package.nix
-@@ -36,11 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
-     rev = "0baaeaab4d4169e6842a45002298b4458aff49a0";
-     hash = "sha256-oy/kGIXkVw6II/RMy+P79dw75iAevCggaTojgqQp36o=";
-     deepClone = true;
+diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
+index 3cc315badcd7..c9a93164e956 100644
+--- a/pkgs/by-name/gn/gn/package.nix
++++ b/pkgs/by-name/gn/gn/package.nix
+@@ -25,14 +25,22 @@ stdenv.mkDerivation {
+   src = fetchgit {
+     url = "https://gn.googlesource.com/gn";
+     inherit rev hash;
 -    leaveDotGit = true;
--    postFetch = ''
--      cd $out
--      git rev-list --count HEAD > VC_REV
--      rm -rf .git
 +    leaveDotGit = false;
+     deepClone = true;
+-    postFetch = ''
+-      cd "$out"
++    # deepClone used to imply fetchTags in nix-prefetch-git (fetchgit)'s implementation.
++    # Such behaviour was dropped when leaveDotGit == false following the introduction of postCheckout.
++    # `git describe` need tags when the tag is not specified,
++    # so set manually.
++    # TODO(@ShamrockLee): Count the revision without `git describe` and disable fetchTags.
++    fetchTags = true;
 +    postCheckout = ''
-+      git -C "$out" rev-list --count HEAD > "$out/VC_REV"
++      pushd "$out"
+       mkdir .nix-files
+       git rev-parse --short=12 HEAD > .nix-files/REV_SHORT
+       git describe --match initial-commit | cut -d- -f3 > .nix-files/REV_NUM
+-      find "$out" -name .git -print0 | xargs -0 rm -rf
++      cat .nix-files/REV_NUM
++      rm -rf .git
++      popd
      '';
    };
  
