@@ -1,51 +1,42 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] umbriel: 0-unstable-2026-12-01 -> 0-unstable-2026-12-07
-Date: Mon, 07 Dec 2026 20:58:38 +0000
-Message-ID: <598928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xdg-desktop-portal-umbriel: 0-unstable-2026-12-01 -> 0-unstable-2026-12-06
+Date: Mon, 07 Dec 2026 20:58:39 +0000
+Message-ID: <598928.patch.d80327b7538d@nixpkgs.nixlore.dev>
+In-Reply-To: <598928@nixpkgs.nixlore.dev>
+References: <598928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598928/commits/d80327b7538d527a31499e871ccb336320786b9b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also updates the portal, incorporates some breaking changes wrt workspace config, but I don't think this needs a release note.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598928
-base-commit: b1a249de7988e1cbb97439c1156e3a845a5832b3
+ pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
+index d1d6401d407f..eaee11579cdf 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
+@@ -31,7 +31,7 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "xdg-desktop-portal-umbriel";
+-  version = "0-unstable-2026-12-01";
++  version = "0-unstable-2026-12-06";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -40,8 +40,8 @@ stdenv.mkDerivation {
+     owner = "noctalia-dev";
+     repo = "xdg-desktop-portal-umbriel";
+     # No tagged releases yet
+-    rev = "f3803323d16fb61b64784444e7c97047c50cd718";
+-    hash = "sha256-gizUcoVrTjY6rUauXpWc6PecS1LgZ/eOv2N1OWsOLkQ=";
++    rev = "62bb04560bd8a073049259c130533ac8d3126607";
++    hash = "sha256-sQZr6xZa+NdxJfNYOTesTMFHvRc9jOhpgCb3Ks0GfpE=";
+   };
+ 
+   nativeBuildInputs = [
