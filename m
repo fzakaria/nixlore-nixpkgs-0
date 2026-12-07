@@ -1,15 +1,24 @@
-From: "augustomelo" <augustomelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fuse: fileSystems entries fail after fuse2 removal: nothing provides mount.fuse
-Date: Mon, 07 Dec 2026 12:23:01 +0000
-Message-ID: <598736.c7481891240@nixpkgs.nixlore.dev>
-In-Reply-To: <598736@nixpkgs.nixlore.dev>
-References: <598736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] linux: lint, format update script, switch to sri hashes
+Date: Mon, 07 Dec 2026 12:23:53 +0000
+Message-ID: <598740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598736#issuecomment-7481891240
-X-GitHub-Login: augustomelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598740
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @mweinelt, sorry for the ping. Since you led #526161, I think this is related. My fuse.* fileSystems mount stopped working around October 30, but I only noticed after rebooting the VM, because the share stayed mounted until then. libmount no longer finds a mount.fuse helper; only mount.fuse3 is installed.
+Bot-based backport to `release-26.05`, triggered by a label in #598229.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598740
+base-commit: cdcac067d24e1655eea680c01873e6760423e649
