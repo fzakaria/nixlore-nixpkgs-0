@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: 26.1123.101703 -> 26.1201.41126
-Date: Mon, 07 Dec 2026 02:39:09 +0000
-Message-ID: <598436.merged.1796611149@nixpkgs.nixlore.dev>
-In-Reply-To: <598436@nixpkgs.nixlore.dev>
-References: <598436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] trzsz-ssh: 0.1.27 -> 0.1.29
+Date: Mon, 07 Dec 2026 02:41:42 +0000
+Message-ID: <598362.r6214973564@nixpkgs.nixlore.dev>
+In-Reply-To: <598362@nixpkgs.nixlore.dev>
+References: <598362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598436
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598362#pullrequestreview-6214973564
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8489ea446726aace1404e98e3ead4ee0ae277977.
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>
