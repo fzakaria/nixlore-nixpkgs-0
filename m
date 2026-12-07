@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "grishy" <grishy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go-avahi-cname: 2.7.0 -> 3.0.0
-Date: Mon, 07 Dec 2026 17:29:34 +0000
-Message-ID: <598264.rc4829337671@nixpkgs.nixlore.dev>
-In-Reply-To: <598264.patch.89e149e394aa@nixpkgs.nixlore.dev>
-References: <598264@nixpkgs.nixlore.dev> <598264.patch.89e149e394aa@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 17:50:38 +0000
+Message-ID: <598264.rc4829613337@nixpkgs.nixlore.dev>
+In-Reply-To: <598264.rc4829337671@nixpkgs.nixlore.dev>
+References: <598264@nixpkgs.nixlore.dev> <598264.rc4829337671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598264#discussion_r4829337671
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598264#discussion_r4829613337
+X-GitHub-Login: grishy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      sarahec
 > +      grishy
 
-nit: please keep lists sorted
+thx, corrected
