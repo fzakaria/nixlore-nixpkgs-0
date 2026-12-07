@@ -1,36 +1,51 @@
-From: "conao3" <conao3@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: restore wrapper flags dropped by #596428
-Date: Mon, 07 Dec 2026 20:57:33 +0000
-Message-ID: <598925.patch.95c964470452@nixpkgs.nixlore.dev>
-In-Reply-To: <598925@nixpkgs.nixlore.dev>
-References: <598925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.27.0 -> 1.28.0
+Date: Mon, 07 Dec 2026 22:28:28 +0000
+Message-ID: <598329.c7498141081@nixpkgs.nixlore.dev>
+In-Reply-To: <598329@nixpkgs.nixlore.dev>
+References: <598329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598925/commits/95c964470452b5809d9a33937222a804af688816
-X-GitHub-Login: conao3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598329#issuecomment-7498141081
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 6199c76f81d2 ("discord: Fix updater patch to align with the new updater") accidentally removed `--run '[ -t 1 ] || exec > /dev/null 2>&1'` and `--add-flags ${lib.escapeShellArg commandLineArgs}` from `wrapProgramShell` in `pkgs/by-name/di/discord/linux.nix`, leaving a trailing backslash on `--suffix VK_ADD_DRIVER_FILES`.
+## `nixpkgs-review` result
 
-Restore both lines so `commandLineArgs` overrides work again and non-TTY launches redirect stdout and stderr as before.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assisted-by: Antigravity:gemini-4-neon
+Command: `nixpkgs-review pr 598329 --additional-package nixosTests.starship`
+Commit: `8aaf6924a1c54fccd66e4c63b12ce619b69142f7`
+
 ---
- pkgs/by-name/di/discord/linux.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/di/discord/linux.nix b/pkgs/by-name/di/discord/linux.nix
-index b0185ec2fd77..d4489326f66f 100644
---- a/pkgs/by-name/di/discord/linux.nix
-+++ b/pkgs/by-name/di/discord/linux.nix
-@@ -246,6 +246,8 @@ stdenv.mkDerivation (finalAttrs: {
-         --prefix LD_LIBRARY_PATH : $out/opt/${binaryName}:${addDriverRunpath.driverLink}/lib \
-         ${lib.strings.optionalString (!useFHSEnv) "--prefix LD_LIBRARY_PATH : ${finalAttrs.libPath}"} \
-         --suffix VK_ADD_DRIVER_FILES : "${addDriverRunpath.driverLink}/share/vulkan/icd.d" \
-+        --run '[ -t 1 ] || exec > /dev/null 2>&1' \
-+        --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-     ln -s $out/opt/${binaryName}/${binaryName} $out/bin/
-     # Without || true the install would fail on case-insensitive filesystems
+  ❌ 2 packages failed to build:
+
+- starship
+- nixosTests.starship
+
+---
+
+starship
+<pre>[TRACE] - (starship::config): Parsing color_string: red
+[TRACE] - (starship::config): Read predefined color: red
+[TRACE] - (starship::utils): Executing command &quot;bash&quot; with args [&quot;--norc&quot;, &quot;--noprofile&quot;, &quot;-i&quot;, &quot;-c&quot;, &quot;[ -n \&quot;$BASH_VERSION\&quot; ] &amp;&amp; printf &#x27;%s&#x27; \&quot;${1@P}\&quot;&quot;, &quot;bash&quot;, &quot;\\[\u{1b}]8;;https://x\u{1b}\\\\\\\\\\]a\\\\\\\\b\\\\$c\\\\`d\\[\u{1b}]8;;\u{1b}\\\\\\\\\\] \\[\u{1b}[31m\u{1b}]8;;https://x\u{1b}\\\\\\\\\\]v\\\\\\\\1\\\\$x\\[\u{1b}]8;;\u{7}\u{1b}[1m\\]%\\[\u{1b}[0m\u{1b}[0m\u{1b}]8;;\u{7}\\]\\\\\\\\a\\\\$b&quot;]
+[TRACE] - (starship::utils): Creating Command for binary &quot;bash&quot;
+[TRACE] - (starship::utils): Using &quot;/nix/store/1cyiaq51190ixf0i9zs3rk4wqrfcxsvl-bash-5.3p20/bin/bash&quot; as &quot;bash&quot;
+[TRACE] - (starship::utils): stdout: &quot;\\[\u{1b}]8;;https://x\u{1b}\\\\]a\\b$c`d\\[\u{1b}]8;;\u{1b}\\\\] \\[\u{1b}[31m\u{1b}]8;;https://x\u{1b}\\\\]v\\1$x\\[\u{1b}]8;;\u{7}\u{1b}[1m\\]%\\[\u{1b}[0m\u{1b}[0m\u{1b}]8;;\u{7}\\]\\a$b&quot;, stderr: &quot;bash: cannot set terminal process group (1): Inappropriate ioctl for device\nbash: no job control in this shell\n&quot;, exit code: &quot;Some(0)&quot;, took 7.650087ms
+
+thread &#x27;utils::tests::bash_draws_a_prompt_as_the_terminal_is_given_it&#x27; (10282) panicked at src/utils/mod.rs:1161:9:
+assertion `left == right` failed
+  left: &quot;\u{1b}]8;;https://x\u{1b}\\a\\b$c`d\u{1b}]8;;\u{1b}\\ \u{1b}[31m\u{1b}]8;;https://x\u{1b}\\v\\1$x\u{1b}]8;;\u{7}\u{1b}[1m%\u{1b}[0m\u{1b}[0m\u{1b}]8;;\u{7}\\a$b&quot;
+ right: &quot;\\[\u{1b}]8;;https://x\u{1b}\\\\]a\\b$c`d\\[\u{1b}]8;;\u{1b}\\\\] \\[\u{1b}[31m\u{1b}]8;;https://x\u{1b}\\\\]v\\1$x\\[\u{1b}]8;;\u{7}\u{1b}[1m\\]%\\[\u{1b}[0m\u{1b}[0m\u{1b}]8;;\u{7}\\]\\a$b&quot;
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    utils::tests::bash_draws_a_prompt_as_the_terminal_is_given_it
+
+test result: FAILED. 1412 passed; 1 failed; 40 ignored; 0 measured; 0 filtered out; finished in 4.18s
+
+error: test failed, to rerun pass `--lib`</pre>
