@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vi-mongo: 0.3.2 -> 0.3.3
-Date: Mon, 07 Dec 2026 13:37:01 +0000
-Message-ID: <598768.patch.3c877d5d2ae4@nixpkgs.nixlore.dev>
-In-Reply-To: <598768@nixpkgs.nixlore.dev>
-References: <598768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 8.1.3 -> 8.1.4
+Date: Mon, 07 Dec 2026 13:38:33 +0000
+Message-ID: <598767.r6222247904@nixpkgs.nixlore.dev>
+In-Reply-To: <598767@nixpkgs.nixlore.dev>
+References: <598767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598768/commits/3c877d5d2ae42790432f23b16d6af1ed9604b16a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598767#pullrequestreview-6222247904
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vi-mongo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vi-mongo/package.nix b/pkgs/by-name/vi/vi-mongo/package.nix
-index c0160f68098d..0bdc443d8bc0 100644
---- a/pkgs/by-name/vi/vi-mongo/package.nix
-+++ b/pkgs/by-name/vi/vi-mongo/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vi-mongo";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "kopecmaciej";
-     repo = "vi-mongo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gz+SHBp1XPuR72lfIld0pGa6yTlN02MVSQZhXALnBmc=";
-+    hash = "sha256-PYNgT2Yh5132cHQKyaI3+3irEKfPI5jUNJSxxxLoPeo=";
-   };
- 
-   vendorHash = "sha256-CuFoH6crS6BOsSj2hNGw7loi4RixHbyJGySfxglUUmg=";
+The PR's base branch is set to `master`, and this PR causes 916 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
