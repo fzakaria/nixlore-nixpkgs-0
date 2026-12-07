@@ -1,43 +1,44 @@
-From: "Anund" <anundm@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/66] rocmPackages_10.rccl: add rdma-core reference
+Subject: [PATCH 11/11] docker-compose: 5.8.0 -> 5.8.1
 Date: Mon, 07 Dec 2026 13:05:51 +0000
-Message-ID: <598757.patch.e9d2c51f2bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Message-ID: <598759.patch.95182ebd448e@nixpkgs.nixlore.dev>
+In-Reply-To: <598759@nixpkgs.nixlore.dev>
+References: <598759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/e9d2c51f2bf9199092857082515118c0a1e041a9
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598759/commits/95182ebd448e94e25ec53776e2afd3caa5117f86
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported https://github.com/NixOS/nixpkgs/pull/597498 to rocmPackages_10
+(cherry picked from commit 045eb6ba28b04f26a8b08b91dbe63d96e6ecb190)
 ---
- pkgs/development/rocm-modules/10/rccl/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/do/docker-compose/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/10/rccl/default.nix b/pkgs/development/rocm-modules/10/rccl/default.nix
-index 46019b1f2b3d..9ac54dc953d3 100644
---- a/pkgs/development/rocm-modules/10/rccl/default.nix
-+++ b/pkgs/development/rocm-modules/10/rccl/default.nix
-@@ -19,6 +19,7 @@
-   rocprofiler,
-   rocprofiler-register,
-   autoPatchelfHook,
-+  rdma-core,
-   buildTests ? false,
-   gpuTargets ? (clr.localGpuTargets or [ ]),
-   # for passthru.tests
-@@ -78,6 +79,11 @@ stdenv.mkDerivation (finalAttrs: {
-     autoPatchelfHook # ASAN doesn't add rpath without this
-   ];
+diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
+index 4ca1ab94602a..5abcfe9bec3c 100644
+--- a/pkgs/by-name/do/docker-compose/package.nix
++++ b/pkgs/by-name/do/docker-compose/package.nix
+@@ -7,17 +7,17 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "docker-compose";
+-  version = "5.8.0";
++  version = "5.8.1";
+   __structuredAttrs = true;
  
-+  # libibverbs, libmlx5 and libionic are dlopen'd rather than DT_NEEDED, so they would not reach
-+  # the runpath. Losing them is quiet: RCCL logs at INFO and falls back to the socket transport.
-+  # (autoPatchelfHook only applies runtimeDependencies to executables)
-+  appendRunpaths = [ "${lib.getLib rdma-core}/lib" ];
-+
-   buildInputs = [
-     rocm-smi
-     fmt
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "compose";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6K4Bb1Qqah0O41eG0bFldBs6r7XNIBCV3x9JpZMnMs8=";
++    hash = "sha256-hleIeo97e1dQpiaJtuiZWt67kr8iK3QlosalOhT/mHk=";
+   };
+ 
+-  vendorHash = "sha256-D7DahSav5KW2gBIiKgnZD1rRXG39jlwVkA23TqVs5AI=";
++  vendorHash = "sha256-d4xqs/Yr+zX1seKrMcL7yRvpb98KeipCEctLhPteRkU=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
