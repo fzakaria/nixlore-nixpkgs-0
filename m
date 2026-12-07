@@ -1,38 +1,60 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] opensaml-cpp: 3.3.1 -> 3.3.2
-Date: Mon, 07 Dec 2026 21:04:47 +0000
-Message-ID: <598923.c7496081706@nixpkgs.nixlore.dev>
-In-Reply-To: <598923@nixpkgs.nixlore.dev>
-References: <598923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: rewrite every libomp reference on darwin
+Date: Mon, 07 Dec 2026 21:05:37 +0000
+Message-ID: <598913.c7496102591@nixpkgs.nixlore.dev>
+In-Reply-To: <598913@nixpkgs.nixlore.dev>
+References: <598913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598923#issuecomment-7496081706
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598913#issuecomment-7496102591
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 598923`
-Commit: [`34279d08c2a80aca3d9b75e524e0f69a737e8610`](https://github.com/NixOS/nixpkgs/commit/34279d08c2a80aca3d9b75e524e0f69a737e8610) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34279d08c2a80aca3d9b75e524e0f69a737e8610..pull/598923/head))
-Merge: [`029731c0815e7f54f0be9e8f27c25ae7ca17773a`](https://github.com/NixOS/nixpkgs/commit/029731c0815e7f54f0be9e8f27c25ae7ca17773a)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/47917575599/attempts/1
+Command: `nixpkgs-review pr 598913`
+Commit: `e4ddf1a524f6045e069d02e6004ba972928de907`
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+### `aarch64-darwin`
 
-- opensaml-cpp
-- shibboleth-sp
+  ❌ 4 packages failed to build:
+
+- haskellPackages.libtorch-ffi
+- haskellPackages.hasktorch
+- haskellPackages.dataframe-hasktorch
+- haskellPackages.ihaskell-dataframe
+
+  ✅ 1 package built:
+
+- libtorch-bin
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- shibboleth-sp
-- opensaml-cpp
+haskellPackages.libtorch-ffi
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
+setupCompileFlags: -package-db=/nix/var/nix/builds/nix-63555-2728395092/tmp.ctTKAui1Rr/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /nix/var/nix/builds/nix-63555-2728395092/tmp.ctTKAui1Rr/Main.o )
+Setup.hs:328:39: warning: [8;;https://errors.haskell.org/messages/GHC-63394GHC-633948;;] [-Wx-partial]
+    In the use of ‘tail’
+    (imported from Prelude, but defined in GHC.Internal.List):
+    &quot;This is a partial function, it throws an error on empty lists. Replace it with &#x27;drop&#x27; 1, or use pattern matching or &#x27;GHC.Internal.Data.List.uncons&#x27; instead. Consider refactoring to use &quot;Data.List.NonEmpty&quot;.&quot;
+    |
+328 |           | otherwise = go (idx + 1) (tail str)
+    |                                       ^^^^
+
+[2 of 2] Linking Setup
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+configureFlags: --verbose --prefix=/nix/store/0i61pgmk9gyqir1iqrddpix9x0z0cznj-libtorch-ffi-2.0.2.0 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/rfzsa3bylxwb11d5aabcakkda17byjyv-libtorch-ffi-2.0.2.0-doc/share/doc/libtorch-ffi-2.0.2.0 --with-gcc=clang --package-db=/nix/var/nix/builds/nix-63555-2728395092/tmp.ctTKAui1Rr/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --disable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-fobject-determinism --ghc-option=-haddock --extra-include-dirs=/nix/store/ac5qfrvlpgvj53l7jy9m0p030vh96nv5-libtorch-2.9.0-dev/include/torch/csrc/api/include --extra-lib-dirs=/nix/store/4s58f4jqkdf8c5s6vakk1lnxg1492i0b-ncurses-6.6/lib --extra-lib-dirs=/nix/store/iph502k79qc8hq899jvrh22wprkg0f5l-libffi-40/lib --extra-lib-dirs=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/j79ib8jw7p73431fxkx7n9590h4kb0gx-libiconv-115.100.1/lib --extra-include-dirs=/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include --extra-lib-dirs=/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/lib --extra-include-dirs=/nix/store/9qgm2xyfnnmkp1a67lm9dkzvsbwa7d6k-compiler-rt-libc-21.1.8-dev/include --extra-lib-dirs=/nix/store/v0jpq6l4fapiy0nf8lx4zhnn6lafkxfr-compiler-rt-libc-21.1.8/lib --extra-include-dirs=/nix/store/ac5qfrvlpgvj53l7jy9m0p030vh96nv5-libtorch-2.9.0-dev/include --extra-lib-dirs=/nix/store/qxa8wc76xrnk2350z3ypf8xhjhqcaxpr-libtorch-2.9.0/lib --extra-lib-dirs=/nix/store/62yk8wzdhfvb20z7sv0n84yr1hd9qsyf-ghc-9.12.4.20261102/lib --extra-include-dirs=/nix/store/z0rf8pclb4ia2rc1q85v04ibj65gd5mf-libiconv-115.100.1-dev/include --extra-lib-dirs=/nix/store/j79ib8jw7p73431fxkx7n9590h4kb0gx-libiconv-115.100.1/lib --extra-include-dirs=/nix/store/2niw8x9qx8nd5r38pf7v4hzwqhbdv3wp-libresolv-96-dev/include --extra-lib-dirs=/nix/store/lqnh1sfjyf73yqkvjyy9r2d90czh9lz0-libresolv-96/lib --extra-include-dirs=/nix/store/ak84vsy66ylzhsadakrl7vb8iabf811x-libsbuf-14.1.0-dev/include --extra-lib-dirs=/nix/store/qqpxfpxbv1z6jriv32n94ran53yna37m-libsbuf-14.1.0/lib --extra-lib-dirs=/nix/store/40sxri8zq0md9s6sgkjagfv0cb7zk901-libutil-73/lib
+Using Parsec parser
+libtorch not found in local cache, installing to /homeless-shelter/.cache/libtorch/2.9.1/macos-arm64/cpu
+/homeless-shelter: createDirectory: permission denied (Read-only file system)</pre>
+
+libtorch-ffi fails at configure, where its `Setup.hs` tries to download libtorch into the home directory; #598927 fixes that on haskell-updates. The other three depend on it.
