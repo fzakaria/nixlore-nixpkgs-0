@@ -1,79 +1,55 @@
-From: "spacedough" <89592395+spacedough@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geogebra6: 6-0-794-0 -> 6-0-804-0, darwin 6-0-938-0
-Date: Mon, 07 Dec 2026 23:47:35 +0000
-Message-ID: <599010.patch.43a4423ad610@nixpkgs.nixlore.dev>
-In-Reply-To: <599010@nixpkgs.nixlore.dev>
-References: <599010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cramjam: 2.14.0 -> 2.15.0
+Date: Mon, 07 Dec 2026 23:48:50 +0000
+Message-ID: <599011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599010/commits/43a4423ad6107053a8f2c8f5bfca9d82cd5faf06
-X-GitHub-Login: spacedough
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599011
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Linux and macOS builds of Classic 6 are no longer in sync: the Linux
-build stopped at 6-0-804-0 in October 2023, while the macOS build is still
-updated weekly. Give the darwin package its own version so both platforms
-can be current instead of pinning both to the same number.
 
-Refresh both archive.org fallbacks as well. download.geogebra.org keeps
-only the last four builds, so without a snapshot the darwin package would
-stop building within a month of each release.
+Diff: https://github.com/milesgranger/cramjam/compare/v2.14.0...v2.15.0
+Changelog: https://github.com/milesgranger/cramjam/releases/tag/v2.15.0
 
-Download directory: https://download.geogebra.org/installers/6.0/
+cc @veprbl
 
-Assisted-by: opencode (DeepSeek V4.1 Flash Free)
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ge/geogebra6/package.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ge/geogebra6/package.nix b/pkgs/by-name/ge/geogebra6/package.nix
-index be112c9dc76d..b48cae4e2a30 100644
---- a/pkgs/by-name/ge/geogebra6/package.nix
-+++ b/pkgs/by-name/ge/geogebra6/package.nix
-@@ -9,7 +9,11 @@
- }:
- let
-   pname = "geogebra";
--  version = "6-0-794-0";
-+  version = "6-0-804-0";
-+  # The Linux builds of Classic 6 stopped at 6-0-804-0 (October 2023), while the
-+  # macOS builds are still updated weekly, so the two platforms cannot share a
-+  # version any more.
-+  darwinVersion = "6-0-938-0";
- 
-   srcIcon = geogebra.srcIcon;
-   desktopItem = geogebra.desktopItem;
-@@ -41,9 +45,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
--        "https://web.archive.org/web/20230824011801/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-+        "https://web.archive.org/web/20250608095243/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-       ];
--      hash = "sha256-sNCq1Xcx/Y5r+SIRiqQYcG9dVsfIC2Ef5KJf+tgfxC8=";
-+      hash = "sha256-EU5Tf62TIuGujr34qnNORzs8Zqnx2YxaHsX6Vdbqm9c=";
-     };
- 
-     dontConfigure = true;
-@@ -73,14 +77,15 @@ let
-   };
- 
-   darwinPkg = stdenv.mkDerivation {
--    inherit pname version;
-+    inherit pname;
-+    version = darwinVersion;
- 
-     src = fetchurl {
-       urls = [
--        "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
--        "https://web.archive.org/web/20230824012900/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-+        "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${darwinVersion}.zip"
-+        "https://web.archive.org/web/20261207234414/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${darwinVersion}.zip"
-       ];
--      hash = "sha256-CrSoKAjXiejfJHyv8wIpcRr2d8u/50HnatiDm1CdnGQ=";
-+      hash = "sha256-zm1ycwP3XrU9iYvRTsO1W7QvAgooGMUdkxSLHdeD3hk=";
-     };
- 
-     dontUnpack = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/599011
+base-commit: d4811933749911b7bb2e806c4cba73a3f3ecee3b
