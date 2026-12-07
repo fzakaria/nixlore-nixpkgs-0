@@ -1,36 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paseo: 0.18.2 -> 0.20.0
-Date: Mon, 07 Dec 2026 14:51:07 +0000
-Message-ID: <598781.c7485818039@nixpkgs.nixlore.dev>
-In-Reply-To: <598781@nixpkgs.nixlore.dev>
-References: <598781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: 2026.11.27-8770.gea99cee -> 2026.12.7-8827.gfddcef3
+Date: Mon, 07 Dec 2026 14:51:15 +0000
+Message-ID: <598775.r6223448078@nixpkgs.nixlore.dev>
+In-Reply-To: <598775@nixpkgs.nixlore.dev>
+References: <598775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598781#issuecomment-7485818039
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598775#pullrequestreview-6223448078
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598781`
-Commit: `154a738b9aa722b7ed300db0f4deb77f3246edc5`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- paseo
-- paseo-desktop
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- paseo
-- paseo-desktop
+Reviewed-by: DaVinci42 <DaVinci42@users.noreply.github.com>
