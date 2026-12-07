@@ -1,13 +1,13 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.clashilator: unbreak with upstream Cabal 3.14 patches
-Date: Mon, 07 Dec 2026 00:33:42 +0000
-Message-ID: <598520.c7468050856@nixpkgs.nixlore.dev>
-In-Reply-To: <598520@nixpkgs.nixlore.dev>
-References: <598520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impacket-rs: 0.7.2 -> 0.10.0
+Date: Mon, 07 Dec 2026 00:35:17 +0000
+Message-ID: <598521.c7468075941@nixpkgs.nixlore.dev>
+In-Reply-To: <598521@nixpkgs.nixlore.dev>
+References: <598521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598520#issuecomment-7468050856
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598521#issuecomment-7468075941
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 598520`
-Commit: `f30a0a058424c497d98f53bc893bace0a2ec8a91`
+Command: `nixpkgs-review pr 598521`
+Commit: `b7a1c1c149275ef4860bf35d2893bbfeb1bcbaa0`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- haskell.package-list
-- haskellPackages.clashilator
+- impacket-rs
