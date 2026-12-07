@@ -1,27 +1,26 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bencher-cli: 0.6.17 -> 0.6.19
-Date: Mon, 07 Dec 2026 23:13:56 +0000
-Message-ID: <598506.c7499156126@nixpkgs.nixlore.dev>
-In-Reply-To: <598506@nixpkgs.nixlore.dev>
-References: <598506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman: enable polkit by default
+Date: Mon, 07 Dec 2026 23:17:20 +0000
+Message-ID: <598522.rc4833486248@nixpkgs.nixlore.dev>
+In-Reply-To: <598522.rc4832960918@nixpkgs.nixlore.dev>
+References: <598522@nixpkgs.nixlore.dev> <598522.rc4832960918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598506#issuecomment-7499156126
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598522#discussion_r4833486248
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bl/blueman/package.nix b/pkgs/by-name/bl/blueman/package.nix
+> @@ -17,7 +17,9 @@
+>    wrapGAppsHook3,
+>    gobject-introspection,
+>    networkmanager,
+> +  polkit,
+>    withPulseAudio ? stdenv.hostPlatform.isLinux,
+> +  withPolkit ? true,
+>    libpulseaudio,
+>    procps,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598506`
-Commit: `54f1f2f084230b0742df9224ba19e85211e6f57e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- bencher-cli
+Thank you for the review, addressed!
