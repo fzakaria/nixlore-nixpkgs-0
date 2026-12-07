@@ -1,12 +1,12 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aiomelcloudhome: 0.3.2 -> 0.3.3
-Date: Mon, 07 Dec 2026 22:10:03 +0000
-Message-ID: <598970.r6230504816@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 22:10:20 +0000
+Message-ID: <598970.r6230508552@nixpkgs.nixlore.dev>
 In-Reply-To: <598970@nixpkgs.nixlore.dev>
 References: <598970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598970#pullrequestreview-6230504816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598970#pullrequestreview-6230508552
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
