@@ -1,8 +1,8 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] universal-pokemon-randomizer-fvx: init at 1.6.3
-Date: Mon, 07 Dec 2026 03:25:20 +0000
-Message-ID: <598441.closed.1796613920@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 03:25:24 +0000
+Message-ID: <598441.reopened.1796613924@nixpkgs.nixlore.dev>
 In-Reply-To: <598441@nixpkgs.nixlore.dev>
 References: <598441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
