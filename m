@@ -1,17 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kgeotag: 1.8.0-unstable-2025-11-01 -> 2.0.0
-Date: Mon, 07 Dec 2026 13:34:18 +0000
-Message-ID: <597491.r6222185112@nixpkgs.nixlore.dev>
-In-Reply-To: <597491@nixpkgs.nixlore.dev>
-References: <597491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rccl: add rdma-core to runpath
+Date: Mon, 07 Dec 2026 14:14:17 +0000
+Message-ID: <597498.c7484750098@nixpkgs.nixlore.dev>
+In-Reply-To: <597498@nixpkgs.nixlore.dev>
+References: <597498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597491#pullrequestreview-6222185112
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597498#issuecomment-7484750098
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+Sorry for the extra work: You'll want this applied to `pkgs/development/rocm-modules/7/rccl/default.nix` to use the change on master. Doing both /7 /10 is fine, I can pick up the /10 change as part of https://github.com/NixOS/nixpkgs/pull/598757 if you prefer.
