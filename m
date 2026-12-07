@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] variety: 0.9.0-b1 -> 0.9.2
-Date: Mon, 07 Dec 2026 01:00:32 +0000
-Message-ID: <585616.merged.1796605232@nixpkgs.nixlore.dev>
-In-Reply-To: <585616@nixpkgs.nixlore.dev>
-References: <585616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 4.4.2 -> 4.4.3
+Date: Mon, 07 Dec 2026 02:13:30 +0000
+Message-ID: <585642.merged.1796609610@nixpkgs.nixlore.dev>
+In-Reply-To: <585642@nixpkgs.nixlore.dev>
+References: <585642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585642
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d19a549a4d96cf095f8d1f1fcecf2863710ad03.
+Merged into master as 09da5bc6c74c62ba3a1c3530312c3edfa2a6d6da.
