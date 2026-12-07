@@ -1,27 +1,24 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
-Date: Mon, 07 Dec 2026 11:40:08 +0000
-Message-ID: <580073.rc4824755695@nixpkgs.nixlore.dev>
-In-Reply-To: <580073.rc4824729902@nixpkgs.nixlore.dev>
-References: <580073@nixpkgs.nixlore.dev> <580073.rc4824729902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] perl5Packages.JSONXS: 4.04 -> 4.06 ()
+Date: Mon, 07 Dec 2026 17:45:22 +0000
+Message-ID: <598844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073#discussion_r4824755695
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598844
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/biliup/package.nix b/pkgs/by-name/bi/biliup/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    strictDeps = true;
-> +
-> +    nativeBuildInputs = [ makeWrapper ];
-> +
-> +    passthru.unwrapped = biliup-unwrapped;
-> +
-> +    meta = (biliup-unwrapped.meta or { }) // {
-> +      mainProgram = "biliup";
+Bot-based backport to `release-26.05`, triggered by a label in #598825.
 
-Also, I guess setting `mainProgram` here is redundant as it just inherits from `biliup-unwrapped.meta.mainProgram`, no?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598844
+base-commit: d78cabf6f4a1b294b9ca523073186513751835be
