@@ -1,16 +1,31 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "30350n" <30350n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogram: 1.9.9 -> 1.10.1
-Date: Sat, 05 Dec 2026 21:43:20 +0000
-Message-ID: <537374.c7445938679@nixpkgs.nixlore.dev>
-In-Reply-To: <537374@nixpkgs.nixlore.dev>
-References: <537374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jujutsu: init
+Date: Mon, 07 Dec 2026 13:38:49 +0000
+Message-ID: <537239.rc4826128545@nixpkgs.nixlore.dev>
+In-Reply-To: <537239.patch.1285f9d7a821@nixpkgs.nixlore.dev>
+References: <537239@nixpkgs.nixlore.dev> <537239.patch.1285f9d7a821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537374#issuecomment-7445938679
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537239#discussion_r4826128545
+X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hesiod PR updates to 1.10.1, upstream latest is v1.10.2
-can you update to 1.10.2?
+> diff --git a/nixos/modules/programs/jujutsu.nix b/nixos/modules/programs/jujutsu.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +    package = mkPackageOption pkgs "jujutsu" { };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = versionAtLeast "0.43.0" cfg.package.version;
+
+This is the wrong way around, I just tested this and got:
+> ```
+> Failed assertions:
+> - jujutsu is too old. The version supplied is 0.47.1, and support for system-wide configuration was added in 0.43.0
+> ```
