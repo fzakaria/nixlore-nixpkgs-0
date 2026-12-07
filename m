@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx-sh: platforms.all -> platforms.linux ++ platforms.darwin
-Date: Sun, 06 Dec 2026 23:23:03 +0000
-Message-ID: <598055.merged.1796599383@nixpkgs.nixlore.dev>
-In-Reply-To: <598055@nixpkgs.nixlore.dev>
-References: <598055@nixpkgs.nixlore.dev>
+Subject: Re: freecad: invisible tooltip text
+Date: Mon, 07 Dec 2026 01:11:26 +0000
+Message-ID: <597630.c7468635801@nixpkgs.nixlore.dev>
+In-Reply-To: <597630@nixpkgs.nixlore.dev>
+References: <597630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598055
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597630#issuecomment-7468635801
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 065da099a9bcc0e218b974414ab48e1ba3506755.
+Seems like a theming issue. Check with the appimage via `appimage-run` to see if it's really a nixpkgs issue?
