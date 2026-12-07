@@ -1,27 +1,17 @@
-From: "abc12345d" <abc12345d@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keifu: use system oniguruma and use vendored libgit2
-Date: Mon, 07 Dec 2026 21:17:36 +0000
-Message-ID: <589694.c7496413019@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 21:23:25 +0000
+Message-ID: <589694.r6229863296@nixpkgs.nixlore.dev>
 In-Reply-To: <589694@nixpkgs.nixlore.dev>
 References: <589694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589694#issuecomment-7496413019
-X-GitHub-Login: abc12345d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589694#pullrequestreview-6229863296
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589694`
-Commit: `d7a6a2f56e815eb9c2a6a7c50dd8baf61f8c13af`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- keifu
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
