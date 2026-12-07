@@ -1,86 +1,54 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nezha: 2.8.4 -> 2.11.2; nezha-theme-admin: 2.7.1 -> 2.9.1
-Date: Sun, 06 Dec 2026 17:32:35 +0000
-Message-ID: <598215.c7461692283@nixpkgs.nixlore.dev>
-In-Reply-To: <598215@nixpkgs.nixlore.dev>
-References: <598215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mypaint: 2.0.1 -> 2.0.1-unstable-2026-09-13
+Date: Mon, 07 Dec 2026 01:01:17 +0000
+Message-ID: <598533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215#issuecomment-7461692283
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598533
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206173235.uAnjE-nWp9UQDfbtMdTmlagde4JhN5IKivJiWUAVSGw@z>
+Message-ID: <20261207010117._Li59stMw-r8lGQmGH2pJgcPicQoa30oOiOp3HduXx8@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Close #573723 and close #600361 by superseding. Remove a bunch of patches to reduce maintenance burden.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+~~Fix [build error](https://hydra.nixos.org/build/354549347) due to #554403 (merged upstream mypaint/mypaint#1331).~~ Already fixed by #600361.
 
-Command: `nixpkgs-review pr 598215`
-Commit: [`bffcf28a17d41084455f8ec6d6503af2d8699ce9`](https://github.com/NixOS/nixpkgs/commit/bffcf28a17d41084455f8ec6d6503af2d8699ce9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bffcf28a17d41084455f8ec6d6503af2d8699ce9..pull/598215/head))
-Merge: [`9de89b158a901267cacbc7878099666dd28a542a`](https://github.com/NixOS/nixpkgs/commit/9de89b158a901267cacbc7878099666dd28a542a)
+## Things done
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/47678362935/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/fsp4nrfsg71jlwmgwdxckjvjawb7js5x-nezha-2.11.1 \
-  /nix/store/7995cli109gapd8qnys3w10vfd6d03ns-nezha-theme-admin-2.9.1 \
-  /nix/store/9z9fhgj2mkna0l07ip7akpiciyw2b8p8-nezha-agent-2.5.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/9can3wvq1blcqrw3dfx834gnn2l9f8dg-nezha-2.11.1 \
-  /nix/store/4zn63y38nr9ir3rqcp2nc19lqp55q5n7-nezha-theme-admin-2.9.1 \
-  /nix/store/s36f389anq8r780qbsxc6v4ydz83jz8j-nezha-agent-2.5.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/0c85k80x92np9bfinmxp4ji34llh5jnz-nezha-2.11.1 \
-  /nix/store/9rv0s231cby821yrd332kgv1mfbjgl8b-nezha-agent-2.5.1 \
-  /nix/store/4j92dpaahmlc54dmgkmi6ll5wjpbnxpy-nezha-theme-admin-2.9.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- nezha-agent
-- nezha-theme-admin
-- nezha
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- nezha-agent
-- nezha-theme-admin
-- nezha
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- nezha
-- nezha-agent
-- nezha-theme-admin
+GitHub: https://github.com/NixOS/nixpkgs/pull/598533
+base-commit: 855bbd88a87d64d6375ee1b95b37d913572ac35f
