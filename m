@@ -1,54 +1,40 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torchtitan: fix attn-gym 0.0.21 compatibility
-Date: Mon, 07 Dec 2026 04:08:38 +0000
-Message-ID: <598592.patch.5b6a9a92bcfc@nixpkgs.nixlore.dev>
-In-Reply-To: <598592@nixpkgs.nixlore.dev>
-References: <598592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-llvm: use dynamic linking
+Date: Mon, 07 Dec 2026 04:09:46 +0000
+Message-ID: <598590.c7471471224@nixpkgs.nixlore.dev>
+In-Reply-To: <598590@nixpkgs.nixlore.dev>
+References: <598590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598592/commits/5b6a9a92bcfc15a81d7cbde1aa6fcc4c2e45c92c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598590#issuecomment-7471471224
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/torchtitan/default.nix     | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/torchtitan/default.nix b/pkgs/development/python-modules/torchtitan/default.nix
-index 8f0226fb167b..e424c6b7f6dd 100644
---- a/pkgs/development/python-modules/torchtitan/default.nix
-+++ b/pkgs/development/python-modules/torchtitan/default.nix
-@@ -48,6 +48,31 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-I3zy0FpOV38S0ZdmIT2FKEMTkfzcAuVmzP7MZ5HILdE=";
-   };
- 
-+  # attn-gym 0.0.21 renamed its cudnn GDN/KDA backend to warpdrive
-+  # https://github.com/meta-pytorch/attention-gym/pull/871
-+  postPatch = ''
-+    substituteInPlace torchtitan/models/common/attn_gym.py \
-+      --replace-fail \
-+        "impl.cudnn" \
-+        "impl.warpdrive" \
-+      --replace-fail \
-+        "ChunkGdnCudnnPacked" \
-+        "ChunkGdnWarpdrivePacked" \
-+      --replace-fail \
-+        "ChunkKdaCudnn" \
-+        "ChunkKdaWarpdrive"
-+
-+    substituteInPlace torchtitan/models/common/attention/gdn.py \
-+      --replace-fail \
-+        "ChunkGdnCudnnPacked" \
-+        "ChunkGdnWarpdrivePacked"
-+
-+    substituteInPlace torchtitan/models/common/attention/kda.py \
-+      --replace-fail \
-+        "ChunkKdaCudnn" \
-+        "ChunkKdaWarpdrive"
-+  '';
-+
-   build-system = [
-     setuptools
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598590 --pkgs=pkgsRocm --tests --skip-package pkgsRocm.blender-oneapi`
+Commit: `f1b39a1a102958faacbd6fd7ca3ceffe37847549`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 tests built:
+
+- pkgsRocm.intel-llvm.tests.sycl-compile-spir64
+- pkgsRocm.intel-llvm.tests.sycl-compile-spir64-new-offload-driver
+- pkgsRocm.intelLlvmStdenv.tests.succeedOnFailure
+- pkgsRocm.intelLlvmStdenv.tests.inputDerivationRequiredSystemFeatures
+- pkgsRocm.intel-llvm.tests.sycl-compile-native_cpu
+- pkgsRocm.intel-llvm.tests.sycl-compile-amdgcn-amd-amdhsa
+
+  ✅ 5 packages built:
+
+- pkgsRocm.intel-llvm
+- pkgsRocm.intelLlvmStdenv
+- pkgsRocm.generic-sycl-components
+- pkgsRocm.onedpl (pkgsRocm.intel-llvm.tests.onedpl)
+- pkgsRocm.oneMath
