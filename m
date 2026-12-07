@@ -1,53 +1,47 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mockoon: 9.6.1 -> 9.11.0
-Date: Mon, 07 Dec 2026 18:38:13 +0000
-Message-ID: <598877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mockoon: 9.6.1 -> 9.11.0 (#540323)
+Date: Mon, 07 Dec 2026 18:38:14 +0000
+Message-ID: <598877.patch.89dbc4d578bf@nixpkgs.nixlore.dev>
+In-Reply-To: <598877@nixpkgs.nixlore.dev>
+References: <598877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598877/commits/89dbc4d578bf557ce7091193392aa4551944d25c
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a path traversal vulnerability reported in #540323.
-
-This package is without maintainer and has no in-tree dependents. So removing it is also valid in my opinion.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598877
-base-commit: 07553f318423806087205b22a0859bf835100cb6
+ pkgs/by-name/mo/mockoon/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mockoon/package.nix b/pkgs/by-name/mo/mockoon/package.nix
+index fa905d8762b9..652a6414b1d3 100644
+--- a/pkgs/by-name/mo/mockoon/package.nix
++++ b/pkgs/by-name/mo/mockoon/package.nix
+@@ -6,18 +6,18 @@
+ 
+ appimageTools.wrapType2 (finalAttrs: {
+   pname = "mockoon";
+-  version = "9.6.1";
++  version = "9.11.0";
+   src = fetchurl {
+     url = "https://github.com/mockoon/mockoon/releases/download/v${finalAttrs.version}/mockoon-${finalAttrs.version}.x86_64.AppImage";
+-    hash = "sha256-Y6DmoWGvNp0cvRYgDDMHul5K6CzhiWxMxVTR+W9PE5E=";
++    hash = "sha256-rKWJwWYdnnqu4KoWoqFYjsvhNaB92UGMsjNBGeaarls=";
+   };
+ 
+   extraInstallCommands = ''
+-    install -Dm 444 ${finalAttrs.contents}/${finalAttrs.pname}.desktop -t $out/share/applications
++    install -Dm 444 ${finalAttrs.contents}/com.mockoon.app.desktop -t $out/share/applications
+     cp -r ${finalAttrs.contents}/usr/share/icons $out/share
+ 
+-    substituteInPlace $out/share/applications/${finalAttrs.pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${finalAttrs.pname}'
++    substituteInPlace $out/share/applications/com.mockoon.app.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=${finalAttrs.pname}'
+   '';
+ 
+   meta = {
