@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hyperscan: 0.8.2 -> 0.9.1
-Date: Sat, 05 Dec 2026 11:44:49 +0000
-Message-ID: <573509.merged.1796471089@nixpkgs.nixlore.dev>
-In-Reply-To: <573509@nixpkgs.nixlore.dev>
-References: <573509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] python3.withPackages: splice environments for cross compilation
+Date: Mon, 07 Dec 2026 19:09:00 +0000
+Message-ID: <573073.c7493170926@nixpkgs.nixlore.dev>
+In-Reply-To: <573073@nixpkgs.nixlore.dev>
+References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573509
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073#issuecomment-7493170926
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac42207cd169d23da32893fa5ea8436c93e21121.
+This would solve a lot of issues in my code base.
