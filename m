@@ -1,33 +1,52 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.crypton: Adjust comment for dontCheckIf powerpc64-linux
-Date: Mon, 07 Dec 2026 00:48:27 +0000
-Message-ID: <598526.patch.f8459ab53856@nixpkgs.nixlore.dev>
-In-Reply-To: <598526@nixpkgs.nixlore.dev>
-References: <598526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archisteamfarm: 6.3.11.7 -> 7.0.0.11
+Date: Mon, 07 Dec 2026 00:49:08 +0000
+Message-ID: <598527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598526/commits/f8459ab538565b23d373b75ebaf5d33bdf3cb912
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598527
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most ChaCha* tests fail on 1.0.6. Needs testing on a more current version.
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Changleog: https://github.com/JustArchiNET/ArchiSteamFarm/releases/tag/7.0.0.11
+Diff: https://github.com/JustArchiNET/ArchiSteamFarm/compare/6.3.11.7...7.0.0.11
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1005c30f0884..c41de5ba8beb 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2321,8 +2321,7 @@ with haskellLib;
-     ))
-   ];
- 
--  # Test failures on various archs
--  # https://github.com/kazu-yamamoto/crypton/issues/49
-+  # stream-cipher -> ChaCha* tests fail on 1.0.6. Needs attempts on a more up-to-date release.
-   crypton = dontCheckIf (
-     pkgs.stdenv.hostPlatform.isPower64 && pkgs.stdenv.hostPlatform.isBigEndian
-   ) super.crypton;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598527
+base-commit: ee4c489149a0751d8c019590ac7642778f19eeb7
