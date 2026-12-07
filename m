@@ -1,65 +1,57 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jcal: 0.5.1 -> 0.6.0
-Date: Mon, 07 Dec 2026 21:50:38 +0000
-Message-ID: <598956.patch.96e0bf3ceb34@nixpkgs.nixlore.dev>
-In-Reply-To: <598956@nixpkgs.nixlore.dev>
-References: <598956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mbpoll: 1.5.2 -> 1.5.4
+Date: Mon, 07 Dec 2026 21:50:39 +0000
+Message-ID: <598957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598956/commits/96e0bf3ceb3446a04c9db981fff89149f14357d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598957
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
----
- pkgs/by-name/jc/jcal/package.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+Update mbpoll from 1.5.2 to 1.5.4, and add myself as maintainer.
 
-diff --git a/pkgs/by-name/jc/jcal/package.nix b/pkgs/by-name/jc/jcal/package.nix
-index c4ee36d6a4b9..d5753f2efe34 100644
---- a/pkgs/by-name/jc/jcal/package.nix
-+++ b/pkgs/by-name/jc/jcal/package.nix
-@@ -1,31 +1,31 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
--  autoreconfHook,
-+  fetchurl,
-   readline,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jcal";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
--  src = fetchFromGitHub {
--    owner = "persiancal";
--    repo = "jcal";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-vJc5uijZlvohEtiS03LYlqtswVE38S9/ejlHrmZ0wqA=";
-+  src = fetchurl {
-+    url = "https://download.savannah.nongnu.org/releases/jcal/jcal-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-H/MLVcKqqEg84TZ0we0IxKbMoxvKpZi9I4icF9uypBk=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ readline ];
- 
--  preAutoreconf = "cd sources/";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "-V";
- 
-   meta = {
-     description = "Jalali calendar is a small and portable free software library to manipulate date and time in Jalali calendar system";
-     homepage = "http://nongnu.org/jcal/";
-     license = lib.licenses.gpl3;
-+    mainProgram = "jcal";
-     maintainers = with lib.maintainers; [ kamadorueda ];
-     platforms = lib.platforms.all;
-   };
+- Drop the cmake4-fix patch (fetchpatch of an upstream commit, already in the new release) and add passthru.updateScript.
+
+`nixpkgs-review rev` on master eb3093525: 1 package built, 0 failed (x86_64-linux).
+
+This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598957
+base-commit: 21e94bac3553fe878ef2be173a45450112a82d84
