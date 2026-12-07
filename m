@@ -1,40 +1,49 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.kicad-netlist-reader: init at 7.0.1
-Date: Sun, 29 Nov 2026 18:47:59 +0000
-Message-ID: <497957.rc4732676233@nixpkgs.nixlore.dev>
-In-Reply-To: <497957.rc4718270635@nixpkgs.nixlore.dev>
-References: <497957@nixpkgs.nixlore.dev> <497957.rc4718270635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quaver: init at 1.7.2.0
+Date: Mon, 07 Dec 2026 11:53:37 +0000
+Message-ID: <497714.c7481179809@nixpkgs.nixlore.dev>
+In-Reply-To: <497714@nixpkgs.nixlore.dev>
+References: <497714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497957#discussion_r4732676233
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497714#issuecomment-7481179809
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kicad-netlist-reader/default.nix b/pkgs/development/python-modules/kicad-netlist-reader/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail "build-backed" "build-backend"
-> +  ''; # There is a typo error in the source code
+## :white_check_mark: `nixpkgs-review` result
 
-What I mean here is that `nixpkgs` **should not** be responsible for maintaining fixes that can reasonably **be addressed upstream**.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Our primary responsibility as package maintainers is to package and integrate software, **not to maintain downstream fixes indefinitely**.
+Command: `nixpkgs-review pr 497714`
+Commit: [`03a94c158b6f312bb33dd08df09ab959d368af04`](https://github.com/NixOS/nixpkgs/commit/03a94c158b6f312bb33dd08df09ab959d368af04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03a94c158b6f312bb33dd08df09ab959d368af04..pull/497714/head))
+Merge: [`c37ad606e0b9792bab036ce3deb643b9a576d824`](https://github.com/NixOS/nixpkgs/commit/c37ad606e0b9792bab036ce3deb643b9a576d824)
 
-By submitting the fix upstream and referencing it here using `fetchpatch`, we:
+Triggered by @UlyssesZh (26196187)
+Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/47811112284/attempts/2
 
-- Benefit the entire upstream ecosystem, not just Nixpkgs users.
-- Avoid introducing unnecessary downstream maintenance burden.
-- Provide a clear and traceable reference to the original fix.
-- Make it easier to identify when the patch is no longer needed following an upstream release.
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-In this particular case, we are dealing with a simple typo in the upstream source code, rather than a Nix-specific packaging issue.
+- cimgui
+- quaver
 
-Of course, maintaining downstream fixes is sometimes necessary, but whenever a fix is applicable upstream, contributing it back should be our preferred approach.
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- cimgui
+- quaver
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- cimgui
+- quaver
