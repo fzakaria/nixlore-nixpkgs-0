@@ -1,73 +1,59 @@
 From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linphonePackages.bctoolbox: build against `openssl`
-Date: Mon, 07 Dec 2026 09:20:34 +0000
-Message-ID: <598670.patch.9b9df82eb8a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] linphonePackages.belle-sip: use nixpkgs' `httplib` instead of the vendored one
+Date: Mon, 07 Dec 2026 09:20:35 +0000
+Message-ID: <598670.patch.2341bf241e50@nixpkgs.nixlore.dev>
 In-Reply-To: <598670@nixpkgs.nixlore.dev>
 References: <598670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598670/commits/9b9df82eb8a24f38ff72645aa9f875b160141b6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598670/commits/2341bf241e50be4fbfd5d56b3092176acd22cba5
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3772aa0a6271812b03b726d07ceeced27861f1f)
+(cherry picked from commit aace9e934f3000e459cbe76a366224cddba8047f)
 ---
- .../linphone/bctoolbox/default.nix            | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ .../linphone/belle-sip/default.nix            | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/linphone/bctoolbox/default.nix b/pkgs/applications/networking/instant-messengers/linphone/bctoolbox/default.nix
-index c9e47a388d10..a770b51269ae 100644
---- a/pkgs/applications/networking/instant-messengers/linphone/bctoolbox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/linphone/bctoolbox/default.nix
-@@ -2,7 +2,8 @@
-   bcunit,
-   bc-decaf,
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/belle-sip/default.nix b/pkgs/applications/networking/instant-messengers/linphone/belle-sip/default.nix
+index 41890249a381..a3d7ed4cf319 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/belle-sip/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/belle-sip/default.nix
+@@ -7,6 +7,7 @@
+   zlib,
+   python3,
    mkLinphoneDerivation,
--  bc-mbedtls,
-+  openssl,
-+  stdenv,
-   lib,
++  httplib,
+ }:
+ mkLinphoneDerivation {
+   pname = "belle-sip";
+@@ -28,6 +29,27 @@ mkLinphoneDerivation {
+     ]
+   );
  
-   # tests
-@@ -14,14 +15,14 @@ mkLinphoneDerivation (finalAttrs: {
-   propagatedBuildInputs = [
-     bcunit
-     bc-decaf
--    bc-mbedtls
-+    openssl
-   ];
- 
-   cmakeFlags = [
-     "-DENABLE_STRICT=NO"
- 
--    "-DENABLE_MBEDTLS=YES"
--    "-DENABLE_OPENSSL=NO"
-+    "-DENABLE_MBEDTLS=NO"
-+    "-DENABLE_OPENSSL=YES"
-   ];
- 
-   strictDeps = true;
-@@ -33,11 +34,20 @@ mkLinphoneDerivation (finalAttrs: {
-         "BCToolbox"
-       ];
-     };
++  # Upstream uses a vendored fork of `cpp-httplib`, which we don't,
++  # so to allow downstream dependencies to find ours, we need to ensure
++  # they actually look for it.
++  postPatch = ''
++    substituteInPlace cmake/BelleSIPConfig.cmake.in \
++      --replace-fail \
++        'include("''${CMAKE_CURRENT_LIST_DIR}/BelleSIPTargets.cmake")' \
++        'include(CMakeFindDependencyMacro)
++        if(@ENABLE_UNIT_TESTS@)
++        find_dependency(httplib)
++        endif()
++        include("''${CMAKE_CURRENT_LIST_DIR}/BelleSIPTargets.cmake")'
++  '';
 +
-+    crypto = testers.runCommand {
-+      name = "${finalAttrs.pname}-crypto-test";
-+      nativeBuildInputs = [ finalAttrs.finalPackage ];
-+      script = ''
-+        bctoolbox-tester --suite Crypto --suite 'Encrypted vfs'
-+        touch $out
-+      '';
-+    };
-   };
- 
-   meta = {
-     description = "Utilities library for Linphone";
--    mainProgram = "bctoolbox_tester";
-+    mainProgram = "bctoolbox-tester";
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
++  preConfigure = ''
++    rm -rf ./tester/cpp-httplib
++    ln -s ${httplib.src} ./tester/cpp-httplib
++  '';
++
++  buildInputs = [ httplib ];
++
+   propagatedBuildInputs = [
+     libantlr3c
+     bctoolbox
