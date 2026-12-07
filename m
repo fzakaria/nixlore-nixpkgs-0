@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jj-musubi: init at 0.47.1
-Date: Sat, 05 Dec 2026 20:04:30 +0000
-Message-ID: <591418.closed.1796501070@nixpkgs.nixlore.dev>
-In-Reply-To: <591418@nixpkgs.nixlore.dev>
-References: <591418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: fix loongarch64-linux build
+Date: Mon, 07 Dec 2026 01:00:31 +0000
+Message-ID: <591421.merged.1796605231@nixpkgs.nixlore.dev>
+In-Reply-To: <591421@nixpkgs.nixlore.dev>
+References: <591421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591418
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591421
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 19fc4518ddc5fee62ae10420a335b21c7dd8a082.
