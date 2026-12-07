@@ -1,75 +1,35 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nightness" <nightness@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove xnaveira
-Date: Mon, 07 Dec 2026 17:30:26 +0000
-Message-ID: <598839.patch.71d69af6b2d9@nixpkgs.nixlore.dev>
-In-Reply-To: <598839@nixpkgs.nixlore.dev>
-References: <598839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] denext: init at 4.25.3
+Date: Mon, 07 Dec 2026 17:32:20 +0000
+Message-ID: <598840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598839/commits/71d69af6b2d922a2a42e55b78193864287d18848
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598840
+X-GitHub-Login: nightness
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not an org member, and apparently inactive.
----
- maintainers/maintainer-list.nix                        | 6 ------
- pkgs/development/python-modules/junos-eznc/default.nix | 2 +-
- pkgs/development/python-modules/ncclient/default.nix   | 2 +-
- pkgs/development/python-modules/scp/default.nix        | 2 +-
- 4 files changed, 3 insertions(+), 9 deletions(-)
+[denext](https://denext.dev) is a write-once framework for Deno: one app ships to the web, iOS, Android and the desktop. Its API is surface-compatible with React and Next.js's App Router.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3db446864cc3..71517b38fae4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -32867,12 +32867,6 @@
-     githubId = 63904972;
-     email = "lemmeq9+nixos@gmail.com";
-   };
--  xnaveira = {
--    email = "xnaveira@gmail.com";
--    github = "xnaveira";
--    githubId = 2534411;
--    name = "Xavier Naveira";
--  };
-   xnwdd = {
-     email = "nwdd+nixos@no.team";
-     github = "xNWDD";
-diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
-index d440d15fd188..409a1565eb95 100644
---- a/pkgs/development/python-modules/junos-eznc/default.nix
-+++ b/pkgs/development/python-modules/junos-eznc/default.nix
-@@ -79,6 +79,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/Juniper/py-junos-eznc";
-     changelog = "https://github.com/Juniper/py-junos-eznc/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ xnaveira ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/ncclient/default.nix b/pkgs/development/python-modules/ncclient/default.nix
-index 1b947ee117cd..6537e3f3fdd8 100644
---- a/pkgs/development/python-modules/ncclient/default.nix
-+++ b/pkgs/development/python-modules/ncclient/default.nix
-@@ -48,6 +48,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ncclient/ncclient";
-     changelog = "https://github.com/ncclient/ncclient/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ xnaveira ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/scp/default.nix b/pkgs/development/python-modules/scp/default.nix
-index b3873b670685..513c9f0a0c83 100644
---- a/pkgs/development/python-modules/scp/default.nix
-+++ b/pkgs/development/python-modules/scp/default.nix
-@@ -31,6 +31,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/jbardin/scp.py";
-     description = "SCP module for paramiko";
-     license = lib.licenses.lgpl21Only;
--    maintainers = with lib.maintainers; [ xnaveira ];
-+    maintainers = [ ];
-   };
- }
+This packages the prebuilt `denext` CLI from each GitHub release (`x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`). It also packages denext's own Deno build (`denext-deno-toolchain`, MIT, from Brainwires/deno), which the CLI otherwise downloads on first use. The wrapper hands it over through `DENEXT_PACKAGED_TOOLCHAIN`, so the CLI downloads nothing. The CLI first checks that the toolchain's `deno --version` names the pinned build.
+
+- Binaries: `sourceProvenance = binaryNativeCode`. The CLI is a `deno compile` program, so it is not stripped. On Linux, `autoPatchelfHook` points it at Nix's glibc and libgcc.
+- `sources.json` holds every version, URL and SRI hash. `update.sh` copies the one denext's release publishes to https://github.com/Brainwires/nix-denext. That repository's CI checks the same derivation on each release: it runs `nix flake check` and `nix build`, and on Linux and macOS it builds a fresh app with the packaged toolchain.
+- Adds myself (nightness) to `maintainer-list.nix`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files (`versionCheckHook`; an app scaffolded and built)
+- [x] Fits CONTRIBUTING.md
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598840
+base-commit: 2c451a8bd2c1e85d58c2c56eb9defc7002d70e1e
