@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfswitch: 1.20.0 -> 1.21.0
-Date: Mon, 07 Dec 2026 11:40:04 +0000
-Message-ID: <598726.patch.5c6eec3fa9ae@nixpkgs.nixlore.dev>
-In-Reply-To: <598726@nixpkgs.nixlore.dev>
-References: <598726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tuned: restart services when their configuration changes
+Date: Mon, 07 Dec 2026 11:40:17 +0000
+Message-ID: <598727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598726/commits/5c6eec3fa9ae02a629d7f89152eabc9218373793
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598727
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tfswitch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`tuned` and `tuned-ppd` read their configuration only at start. Their unit
+files come from the package, so `switch-to-configuration` did not restart them
+when only the generated files in `/etc/tuned` changed. A new mapping was not
+used until reboot, and an invalid `ppdSettings` mapping failed only later.
 
-diff --git a/pkgs/by-name/tf/tfswitch/package.nix b/pkgs/by-name/tf/tfswitch/package.nix
-index 552287e18488..d38c46148450 100644
---- a/pkgs/by-name/tf/tfswitch/package.nix
-+++ b/pkgs/by-name/tf/tfswitch/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "tfswitch";
--  version = "1.20.0";
-+  version = "1.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "warrensbox";
-     repo = "terraform-switcher";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-L6k3Hf9A9hL6+rlAvqCEIypSNSkAFUcDUlzvUKsby84=";
-+    sha256 = "sha256-gMn2weXa0qZxqaEKOfSey9vNUifYyhFUvulegQT54lE=";
-   };
- 
--  vendorHash = "sha256-KEFg4sncUvNBhjEnuj/FG3jyGQvEZq4eucl5aGuwYOk=";
-+  vendorHash = "sha256-hzZub1Clo+VKLFktLce0shSmp6J9fBWP+DiyBjOTYps=";
- 
-   # Disable tests since it requires network access and relies on the
-   # presence of release.hashicorp.com
+This adds `restartTriggers`:
+
+- `tuned.service`: `tuned-main.conf`, `recommend.conf` (when generated), and
+  each profile from `services.tuned.profiles`.
+- `tuned-ppd.service`: `ppd.conf`.
+
+The VM test now switches to a specialisation that changes only
+`settings.dynamic_tuning` and `ppdSettings`, and checks that both services
+restart.
+
+Fixes #598725
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.tuned`
+    - Without the module change: fails, `tuned.service restarted: False`, `tuned-ppd.service restarted: False`
+    - With the module change: passes, both restart; existing subtests pass
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+Not tested: the `recommend.conf` trigger path (no test sets `recommend`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598727
+base-commit: 8a7adbe294f423e528d999d9e4136996fc735701
