@@ -1,22 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jags: 4.3.2 -> 5.0.2
-Date: Mon, 07 Dec 2026 20:13:12 +0000
-Message-ID: <598613.r6228827808@nixpkgs.nixlore.dev>
-In-Reply-To: <598613@nixpkgs.nixlore.dev>
-References: <598613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmp2-abrmd: Fix hash after upstream re-tagging
+Date: Mon, 07 Dec 2026 20:50:47 +0000
+Message-ID: <598609.c7495732712@nixpkgs.nixlore.dev>
+In-Reply-To: <598609@nixpkgs.nixlore.dev>
+References: <598609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598613#pullrequestreview-6228827808
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598609#issuecomment-7495732712
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `r-updates`, but 1306 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `r-updates` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/r-updates HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto df10f5e885fede7193b9fd3bd9bf562d8a82be6a 44bb1efe03719fcdfe6593ed372f47e749e112ea
-  git push --force-with-lease
-  ```
+> > Upstream retagged 3.1.0 from d2aa554c812341e76f396f591e020e62cd947f7f to 4e8ca0945d8674fbf306b53326010c0ef21b93da.
+> 
+> 😠
+
+All too common, I'm afraid. But I inspected the diff (link in OP) and there doesn't seem to be any major changes in behaviour. Also, because rebuild numbers were lower than expected I rebased it to merge against `master`.
