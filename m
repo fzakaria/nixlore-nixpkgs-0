@@ -1,16 +1,17 @@
-From: "huaxel" <huaxel@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trufflehog: wrapper rejects callers that pass --no-update
-Date: Mon, 07 Dec 2026 22:16:29 +0000
-Message-ID: <597907.c7497859699@nixpkgs.nixlore.dev>
-In-Reply-To: <597907@nixpkgs.nixlore.dev>
-References: <597907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] sqlpage: fix build with system libraries
+Date: Mon, 07 Dec 2026 22:58:22 +0000
+Message-ID: <597923.r6231105708@nixpkgs.nixlore.dev>
+In-Reply-To: <597923@nixpkgs.nixlore.dev>
+References: <597923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597907#issuecomment-7497859699
-X-GitHub-Login: huaxel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597923#pullrequestreview-6231105708
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would unblock the Funes issue, but it would leave the Nixpkgs bug in place wouldn't it?
-Any other caller that passes --no-update would still fail since the provided wrapper would add it a second time. See the issue’s reproducer, it shows the same failure with TruffleHog alone.
+Approved.
+
+Reviewed-by: 81reap <81reap@users.noreply.github.com>
