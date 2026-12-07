@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-11-26 -> 0-unstable-2026-12-03
-Date: Mon, 07 Dec 2026 21:48:51 +0000
-Message-ID: <598491.merged.1796680131@nixpkgs.nixlore.dev>
-In-Reply-To: <598491@nixpkgs.nixlore.dev>
-References: <598491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npm-groovy-lint: 19.0.1 -> 19.0.2
+Date: Mon, 07 Dec 2026 21:49:39 +0000
+Message-ID: <598492.merged.1796680179@nixpkgs.nixlore.dev>
+In-Reply-To: <598492@nixpkgs.nixlore.dev>
+References: <598492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598492
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1bbe16ffafe8c32fbcdc5df7e13c35d828f60a4.
+Merged into master as 21e94bac3553fe878ef2be173a45450112a82d84.
