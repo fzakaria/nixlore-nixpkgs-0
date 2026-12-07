@@ -1,27 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Mon, 07 Dec 2026 13:53:37 +0000
-Message-ID: <598757.rc4826308627@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.patch.4584a835137b@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.patch.4584a835137b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 1.28.0 -> 1.30.0
+Date: Mon, 07 Dec 2026 13:54:07 +0000
+Message-ID: <598766.r6222486410@nixpkgs.nixlore.dev>
+In-Reply-To: <598766@nixpkgs.nixlore.dev>
+References: <598766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4826308627
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598766#pullrequestreview-6222486410
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/rocm-tests/default.nix b/pkgs/development/rocm-modules/10/rocm-tests/default.nix
-> @@ -33,24 +71,25 @@ stdenv.mkDerivation {
-> [...]
-> -  passthru.tests = {
-> -    ollama = ollama.override {
-> -      inherit rocmPackages;
-> -      acceleration = "rocm";
-> -    };
-> +  passthru.availableRocmDrvs = availableRocmDrvs;
-> +  passthru.tests = packageTests // {
-> +    #ollama = ollama.override {
+Approved.
 
-Both fail without changes to the downstream package.
+Reviewed-by: taranarmo <taranarmo@users.noreply.github.com>
