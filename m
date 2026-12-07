@@ -1,53 +1,53 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: do not write .version-suffix anymore
-Date: Mon, 07 Dec 2026 21:24:15 +0000
-Message-ID: <598937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/version: derive the versionSuffix from revisionWithDefault
+Date: Mon, 07 Dec 2026 21:24:16 +0000
+Message-ID: <598937.patch.a2e17d7cb20c@nixpkgs.nixlore.dev>
+In-Reply-To: <598937@nixpkgs.nixlore.dev>
+References: <598937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598937/commits/a2e17d7cb20c63f3ab40fd126c7870ee850a45b4
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For classic-Nix, we used to compute the `system.nixos.versionSuffix` by running `git rev-parse` and writing `.version-suffix` file at the root of the `nixpkgs` checkout. This not only caused a undesirable write to a directory that the user may not have permissions (e.g., running eval steps as a normal user and using `--sudo` flag to escalate, for example), but also needed lots of logic inside `nixos-rebuild-ng`. It is also a constant source of issues and it doesn't even work correctly most of the time.
+For classic-Nix, we used to compute the `system.nixos.versionSuffix` by
+running `git rev-parse` and writing `.version-suffix` file at the root
+of the `nixpkgs` checkout. This not only caused a undesirable write to a
+directory that the user may not have permissions (e.g., running eval
+steps as a normal user and using `--sudo` flag to escalate, for
+example), but also needed lots of logic inside `nixos-rebuild-ng`. It is
+also a constant source of issues and it doesn't even work correctly most
+of the time.
 
-Instead, let's calculate this in pure-Nix using `lib.trivial.revisionWithDefault`, an idea from @r-vdp (https://github.com/NixOS/nixpkgs/pull/580966#issuecomment-7495634539).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Instead, let's calculate this in pure-Nix using
+`lib.trivial.revisionWithDefault`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598937
-base-commit: 1dcf99563382b6e5cbfc3d62e92f5f7d9e0291f9
+ nixos/modules/misc/version.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index 6270eb663db8..fe9a5a988500 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -100,7 +100,18 @@ in
+       versionSuffix = mkOption {
+         internal = true;
+         type = types.str;
+-        default = trivial.versionSuffix;
++        default =
++          let
++            suffix = trivial.versionSuffix;
++            rev = trivial.revisionWithDefault null;
++          in
++          if (suffix == "pre-git" || lib.hasPrefix ".git." suffix) && rev != null then
++            # 12 characters is sufficient for Linux kernel with 875k commits in
++            # 2019, it should be sufficient for us too.
++            # https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection#Short-SHA-1
++            ".git.${lib.substring 0 12 rev}"
++          else
++            suffix;
+         description = "The NixOS version suffix (e.g. `1160.f2d4ee1`).";
+       };
+ 
