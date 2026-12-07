@@ -1,17 +1,24 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] haskellPackages: bunch of Clash related fixes
-Date: Mon, 07 Dec 2026 15:58:57 +0000
-Message-ID: <598371.c7487844688@nixpkgs.nixlore.dev>
-In-Reply-To: <598371@nixpkgs.nixlore.dev>
-References: <598371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxwidgets_3_2, wxwidgets_3_3, fltk_1_3: enable strictDeps and structuredAttrs
+Date: Mon, 07 Dec 2026 16:00:14 +0000
+Message-ID: <598341.rc4828046979@nixpkgs.nixlore.dev>
+In-Reply-To: <598341.rc4827809167@nixpkgs.nixlore.dev>
+References: <598341@nixpkgs.nixlore.dev> <598341.rc4827809167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598371#issuecomment-7487844688
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598341#discussion_r4828046979
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would one big PR be easier for the Haskell team than the small ones? I split it up so each change can be reviewed and merged on its own, by whoever knows that package, without the reviews of unrelated packages getting mixed into one thread. A single PR would need all of those maintainers to review it together. This draft only collects the small PRs so they can be tested together.
+> diff --git a/pkgs/by-name/wx/wxwidgets_3_2/package.nix b/pkgs/by-name/wx/wxwidgets_3_2/package.nix
+> @@ -138,6 +141,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      inherit compat28 compat30 unicode;
+>    };
+>  
+> +  # wx-config runs on the build platform
+> +  postFixup = ''
+> +    patchShebangs --build $out/lib/wx/config
 
-I'd rather not get into a debate about AI-assisted contributions here. These PRs follow the [Nixpkgs AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy), and each one discloses it. I understand if you'd rather not review them, and I'll look for someone who is happy to.
+Ah I'm indeed wrong, please ignore my comment.
