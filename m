@@ -1,17 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lustrate: init module, for systemd initrd
-Date: Sun, 06 Dec 2026 23:27:26 +0000
-Message-ID: <509036.c7467023900@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 00:09:13 +0000
+Message-ID: <509036.c7467640169@nixpkgs.nixlore.dev>
 In-Reply-To: <509036@nixpkgs.nixlore.dev>
 References: <509036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509036#issuecomment-7467023900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509036#issuecomment-7467640169
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I'm sad this wasn't merged.. The fact that features like lustrate could be implemented with a handful of lines of code was yet another demonstration of NixOS's superpowers and I'm not sure why we gave that up as the code wasn't harming anyone who wasn't using it and required little to no maintenance.
-
-I would in fact have rather seen nixos-infect and/or nixos-bite moved into nixpkgs rather than see large amounts of code into these script's repo.
+Also to add that lustrate was not an install mechanism but rather a way to get rid of all the mutable state (by moving it to /old) on a NixOS box, a factory reset of sorts. I'm not sure if there's a way to do this now without reinstalling, and it's not clear why we should reinstall given that the /nix/store is immutable.
