@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "rcx2135" <rcx2135@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] panoply: 5.10.4 -> 5.10.5
-Date: Mon, 07 Dec 2026 19:47:03 +0000
-Message-ID: <598874.merged.1796672823@nixpkgs.nixlore.dev>
-In-Reply-To: <598874@nixpkgs.nixlore.dev>
-References: <598874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _9oclock: init at 0.1.2
+Date: Mon, 07 Dec 2026 19:48:29 +0000
+Message-ID: <598885.rc4831070526@nixpkgs.nixlore.dev>
+In-Reply-To: <598885.rc4830832437@nixpkgs.nixlore.dev>
+References: <598885@nixpkgs.nixlore.dev> <598885.rc4830832437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598874
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598885#discussion_r4831070526
+X-GitHub-Login: rcx2135
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as bd43cc0c8f8d2f081a7ef1ba3840b24ba5a648ad.
+> diff --git a/pkgs/by-name/_9/_9oclock/package.nix b/pkgs/by-name/_9/_9oclock/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 build/9oclock -t $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+
+program doesn't allow for it yet as there's no version flag, i'll add it in a later release.
