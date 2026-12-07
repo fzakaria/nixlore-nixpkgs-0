@@ -1,49 +1,69 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanopb: fix generator scripts failing to import the nanopb module
-Date: Mon, 07 Dec 2026 07:50:16 +0000
-Message-ID: <598646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanopb: fix generator scripts failing to import the nanopb module
+Date: Mon, 07 Dec 2026 07:50:17 +0000
+Message-ID: <598646.patch.b78e31ba9902@nixpkgs.nixlore.dev>
+In-Reply-To: <598646@nixpkgs.nixlore.dev>
+References: <598646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598646/commits/b78e31ba990244d90fda955bc5d16675630df056
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+wrapPythonPrograms reads `pythonPath`, not `propagatedBuildInputs`, so the
+wrapped scripts never had the nanopb python module on their path, and
+nanopb_generator.py was copied after wrapping so it was not wrapped at all.
+
+Wrap all three scripts with nanopb-proto in pythonPath and protoc on PATH,
+and make the shims import the installed module instead of the sibling
+nanopb_generator.py, which is now a bash wrapper.
+
 Fixes #511619
 
-`nanopb_generator.py`, `nanopb_generator` and `protoc-gen-nanopb` in `nanopb.generator` could not import the `nanopb` python module:
-
-- `wrapPythonPrograms` reads `pythonPath`, not `propagatedBuildInputs`, so the wrappers never added `nanopb-proto` to the path.
-- `nanopb_generator.py` was copied in *after* `wrapPythonPrograms`, so it wasn't wrapped at all, which is the failure reported in the issue.
-
-Changes:
-
-- Add `nanopb-proto` to `pythonPath` and wrap all three scripts.
-- Make `nanopb_generator` and `protoc-gen-nanopb` import `nanopb.generator.nanopb_generator` instead of the sibling `nanopb_generator.py`, which is now a bash wrapper.
-- Put `protoc` on the wrapper `PATH`. Without it, the standalone generator fails with `FileNotFoundError: 'protoc'`.
-
-Tested on aarch64-darwin with a clean environment (`env -i PATH=/usr/bin:/bin`): `nanopb_generator.py t.proto`, `nanopb_generator t.proto` and `protoc --plugin=protoc-gen-nanopb=... --nanopb_out=.` all generate `t.pb.{c,h}`. `nix-build -A nanopb.tests` passes.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598646
-base-commit: e497a77da5768c4597a382b54a12587900e96a82
+ pkgs/by-name/na/nanopb/generator.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/na/nanopb/generator.nix b/pkgs/by-name/na/nanopb/generator.nix
+index a79fd6fc2654..dfc8769e6b59 100644
+--- a/pkgs/by-name/na/nanopb/generator.nix
++++ b/pkgs/by-name/na/nanopb/generator.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   python3,
+   stdenvNoCC,
+   protobuf,
+@@ -18,11 +19,26 @@ stdenvNoCC.mkDerivation {
+     python3.pkgs.nanopb-proto
+   ];
+ 
++  pythonPath = [ python3.pkgs.nanopb-proto ];
++
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ protobuf ])
++  ];
++
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp ${generator-out}/bin/protoc-gen-nanopb $out/bin/
+-    cp ${generator-out}/bin/nanopb_generator $out/bin/
++    cp ${generator-out}/bin/{protoc-gen-nanopb,nanopb_generator,nanopb_generator.py} $out/bin/
++    chmod +w $out/bin/*
++
++    # These shims import the sibling nanopb_generator.py, which becomes a bash
++    # wrapper once wrapped; import the installed python module instead.
++    substituteInPlace $out/bin/protoc-gen-nanopb $out/bin/nanopb_generator \
++      --replace-fail "from nanopb_generator import *" \
++                     "from nanopb.generator.nanopb_generator import *"
++
+     wrapPythonPrograms
+-    cp ${generator-out}/bin/nanopb_generator.py $out/bin/
+   '';
+ }
