@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s3ql: 5.3.0 -> 6.3.0
-Date: Mon, 07 Dec 2026 01:12:04 +0000
-Message-ID: <548314.c7468646051@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 01:12:59 +0000
+Message-ID: <548314.closed.1796605979@nixpkgs.nixlore.dev>
 In-Reply-To: <548314@nixpkgs.nixlore.dev>
 References: <548314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548314#issuecomment-7468646051
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548314
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548314`
-Commit: `670d413e8e2c46e4c6116138a0de610ecfb736a2`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- s3ql
+Closed without merging.
