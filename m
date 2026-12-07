@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npm-groovy-lint: 19.0.1 -> 19.0.2
-Date: Mon, 07 Dec 2026 21:49:39 +0000
-Message-ID: <598492.merged.1796680179@nixpkgs.nixlore.dev>
-In-Reply-To: <598492@nixpkgs.nixlore.dev>
-References: <598492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman: enable polkit by default
+Date: Mon, 07 Dec 2026 22:02:25 +0000
+Message-ID: <598522.c7497520867@nixpkgs.nixlore.dev>
+In-Reply-To: <598522@nixpkgs.nixlore.dev>
+References: <598522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598492
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598522#issuecomment-7497520867
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21e94bac3553fe878ef2be173a45450112a82d84.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8142
