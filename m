@@ -1,37 +1,54 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 7.3.7 -> 7.3.8
-Date: Mon, 07 Dec 2026 06:30:57 +0000
-Message-ID: <598628.patch.1aa3e33a18f5@nixpkgs.nixlore.dev>
-In-Reply-To: <598628@nixpkgs.nixlore.dev>
-References: <598628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desync: 1.1.5 -> 1.2.1
+Date: Mon, 07 Dec 2026 06:31:03 +0000
+Message-ID: <598629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598628/commits/1aa3e33a18f560da1fc8cb840f67fbd2960b7180
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598629
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.8-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.7-xanmod1..7.3.8-xanmod1?from_project_id=51590166
+Changes:
+* https://github.com/folbricht/desync/releases/tag/v1.2.0
+* https://github.com/folbricht/desync/releases/tag/v1.2.1
+* Bypasses upstream bug (folbricht/desync#469) on btrfs/XFS by disabling the affected test.
 
-(cherry picked from commit 69ae0e3e4b778d9d070a782448d2c36e843ad711)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 9de7ef289e65..8fd8e6773d58 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -23,8 +23,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "7.3.7";
--      hash = "sha256-EXXbavJfQW2rw0axeteKiyvj9wWhSohd2REqrXoCAos=";
-+      version = "7.3.8";
-+      hash = "sha256-P9s2pL9sacjqmqm/tBePthjvDK6NWXWQH1yaVit5FrM=";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/598629
+base-commit: 1a52b1e3ff11d8d16ce4e5f580857eb2d59b1e58
