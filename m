@@ -1,28 +1,38 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "TheLimifiedLime" <TheLimifiedLime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
-Date: Mon, 07 Dec 2026 11:37:40 +0000
-Message-ID: <580073.rc4824729902@nixpkgs.nixlore.dev>
-In-Reply-To: <580073.patch.ac66900c57e7@nixpkgs.nixlore.dev>
-References: <580073@nixpkgs.nixlore.dev> <580073.patch.ac66900c57e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] betaflight-configurator: 10.10.0 -> 2026.6.2
+Date: Mon, 07 Dec 2026 18:58:47 +0000
+Message-ID: <587469.rc4830498351@nixpkgs.nixlore.dev>
+In-Reply-To: <587469.rc4817386515@nixpkgs.nixlore.dev>
+References: <587469@nixpkgs.nixlore.dev> <587469.rc4817386515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073#discussion_r4824729902
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587469#discussion_r4830498351
+X-GitHub-Login: TheLimifiedLime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207113740.3nsPN4x-ususp0DuVo1o-CZvemJ3gqdpc6idBtnuTyU@z>
 
-> diff --git a/pkgs/by-name/bi/biliup/package.nix b/pkgs/by-name/bi/biliup/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/be/betaflight-configurator/package.nix b/pkgs/by-name/be/betaflight-configurator/package.nix
+> @@ -1,75 +1,83 @@
 > [...]
-> +    strictDeps = true;
-> +
-> +    nativeBuildInputs = [ makeWrapper ];
-> +
-> +    passthru.unwrapped = biliup-unwrapped;
-> +
-> +    meta = (biliup-unwrapped.meta or { }) // {
-> +      mainProgram = "biliup";
+> -      comment = "Betaflight configuration tool";
+> -      desktopName = "Betaflight Configurator";
+> -      genericName = "Flight controller configuration tool";
+> -    })
+> +    webkitgtk_4_1
+> +    glib-networking
+> +    udev
+>    ];
 
-Add `description = biliup-unwrapped.meta.description;` to make `meta.position` point to this file.
+Yes, there is now a new [betaflight-app.desktop](https://github.com/betaflight/betaflight-app/blob/2026.6.2/assets/linux/betaflight-app.desktop) with the build:
+```
+[Desktop Entry]
+Categories=Utility;
+Comment=Configuration and management application for Betaflight flight controllers.
+Exec=betaflight-app
+StartupWMClass=betaflight-app
+Icon=betaflight-app
+Name=Betaflight
+Terminal=false
+Type=Application
+```
