@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygsl: 2.6.5 -> 2.6.7
-Date: Mon, 07 Dec 2026 13:17:05 +0000
-Message-ID: <598067.c7483233584@nixpkgs.nixlore.dev>
-In-Reply-To: <598067@nixpkgs.nixlore.dev>
-References: <598067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freehand: init at 0.1.2
+Date: Mon, 07 Dec 2026 14:24:08 +0000
+Message-ID: <598095.r6222973402@nixpkgs.nixlore.dev>
+In-Reply-To: <598095@nixpkgs.nixlore.dev>
+References: <598095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598067#issuecomment-7483233584
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095#pullrequestreview-6222973402
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #598763
+Approved.
+
+code looks good to me, tho it'd be nice if we didn't need to inline the SDK library down the road.
+i don't have an API key to properly try this, but its CLI otherwise seems to work.
+
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
