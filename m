@@ -1,55 +1,42 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isabelle.cvc5: fix build with cmake 4.5
-Date: Mon, 07 Dec 2026 01:42:30 +0000
-Message-ID: <598546.patch.2ebab8796b07@nixpkgs.nixlore.dev>
-In-Reply-To: <598546@nixpkgs.nixlore.dev>
-References: <598546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openloco: 26.11 -> 26.12
+Date: Mon, 07 Dec 2026 01:44:37 +0000
+Message-ID: <598543.c7469159076@nixpkgs.nixlore.dev>
+In-Reply-To: <598543@nixpkgs.nixlore.dev>
+References: <598543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598546/commits/2ebab8796b073900b7192b74e8835447cf956a24
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598543#issuecomment-7469159076
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Eamon Caton <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
----
- pkgs/by-name/is/isabelle/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index 364d1613c35a..277fa5e14b7d 100644
---- a/pkgs/by-name/is/isabelle/package.nix
-+++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   callPackage,
-   fetchurl,
-+  fetchpatch,
-   fetchFromGitHub,
-   gcc14Stdenv,
-   coreutils,
-@@ -126,7 +127,7 @@ let
-         __intentionallyOverridingVersion = true;
-       };
-     }).overrideAttrs
--      {
-+      (old: {
-         version = "1.2.0";
-         src = fetchFromGitHub {
-           owner = "cvc5";
-@@ -134,7 +135,13 @@ let
-           tag = "cvc5-1.2.0";
-           hash = "sha256-Um1x+XgQ5yWSoqtx1ZWbVAnNET2C4GVasIbn0eNfico=";
-         };
--      };
-+        patches = (old.patches or [ ]) ++ [
-+          (fetchpatch {
-+            url = "https://github.com/cvc5/cvc5/commit/afabed488b81710676fa81df408989d550779988.patch";
-+            hash = "sha256-uNq9sUD/46RtprCRby1UqRQwHXNJNR1wc0uTSiE5yDQ=";
-+          })
-+        ];
-+      });
- 
- in
- stdenv.mkDerivation (finalAttrs: {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 598543`
+Commit: [`bbf2a01c84e70efe8dd40ab12d16158b12bf4ed0`](https://github.com/NixOS/nixpkgs/commit/bbf2a01c84e70efe8dd40ab12d16158b12bf4ed0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbf2a01c84e70efe8dd40ab12d16158b12bf4ed0..pull/598543/head))
+Merge: [`5a368c3e8f25c1dda37b2ffc580c3da70f83b6df`](https://github.com/NixOS/nixpkgs/commit/5a368c3e8f25c1dda37b2ffc580c3da70f83b6df)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/47729730253/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- openloco
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- openloco
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- openloco
