@@ -1,38 +1,53 @@
-From: "Willy" <jemand771@gmx.net>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-df-pv: rename executable to fit kubectl plugin expectations
-Date: Mon, 07 Dec 2026 21:21:10 +0000
-Message-ID: <598936.patch.0f9df3e6a132@nixpkgs.nixlore.dev>
-In-Reply-To: <598936@nixpkgs.nixlore.dev>
-References: <598936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-rebuild-ng: do not write .version-suffix anymore
+Date: Mon, 07 Dec 2026 21:24:15 +0000
+Message-ID: <598937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598936/commits/0f9df3e6a132549cbf32efb713a6b243c28b7d7e
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598937
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-callable as `kubectl df-pv`
----
- pkgs/by-name/ku/kubectl-df-pv/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+For classic-Nix, we used to compute the `system.nixos.versionSuffix` by running `git rev-parse` and writing `.version-suffix` file at the root of the `nixpkgs` checkout. This not only caused a undesirable write to a directory that the user may not have permissions (e.g., running eval steps as a normal user and using `--sudo` flag to escalate, for example), but also needed lots of logic inside `nixos-rebuild-ng`. It is also a constant source of issues and it doesn't even work correctly most of the time.
 
-diff --git a/pkgs/by-name/ku/kubectl-df-pv/package.nix b/pkgs/by-name/ku/kubectl-df-pv/package.nix
-index 9fa5a3e3736b..156be6914fbb 100644
---- a/pkgs/by-name/ku/kubectl-df-pv/package.nix
-+++ b/pkgs/by-name/ku/kubectl-df-pv/package.nix
-@@ -17,9 +17,13 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-Xz8ePhvo0yikpIf9b/7DjZHYWynwNFoL0juohyflZEg=";
- 
-+  postInstall = ''
-+    mv $out/bin/df-pv $out/bin/kubectl-df_pv
-+  '';
-+
-   meta = {
-     description = "df-like utility for persistent volumes on Kubernetes";
--    mainProgram = "df-pv";
-+    mainProgram = "kubectl-df_pv";
-     homepage = "https://github.com/yashbhutwala/kubectl-df-pv";
-     changelog = "https://github.com/yashbhutwala/kubectl-df-pv/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
+Instead, let's calculate this in pure-Nix using `lib.trivial.revisionWithDefault`, an idea from @r-vdp (https://github.com/NixOS/nixpkgs/pull/580966#issuecomment-7495634539).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598937
+base-commit: 1dcf99563382b6e5cbfc3d62e92f5f7d9e0291f9
