@@ -1,51 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torchrl: skip failing tests on aarch64-linux
-Date: Mon, 07 Dec 2026 16:29:28 +0000
-Message-ID: <598815.patch.48e48c604ca9@nixpkgs.nixlore.dev>
-In-Reply-To: <598815@nixpkgs.nixlore.dev>
-References: <598815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriametrics: 1.157.0 -> 1.158.0
+Date: Mon, 07 Dec 2026 16:31:03 +0000
+Message-ID: <598816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598815/commits/48e48c604ca922f4bf2ceec194f166a0a44cb27f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598816
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/torchrl/default.nix        | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.158.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.157.0...v1.158.0
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index e8e0b1d594f8..aa4407442d3a 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -366,6 +366,28 @@ buildPythonPackage (finalAttrs: {
- 
-     # torch._dynamo.exc.FailOnRecompileLimitHit: Hard failure due to fullgraph=True
-     "test/transforms/test_observation_transforms.py::TestObservationNorm::test_compile_fullgraph[True]"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
-+    # RuntimeError: Failed to initialize cpuinfo!
-+    "test/modules/test_actor.py::TestDiffusionActor::test_reduced_precision_schedule"
-+    "test/modules/test_actor.py::TestDiffusionActor::test_timestep_dtype_resolution"
-+    "test/objectives/test_dreamer_v3.py::TestDreamerV3::test_dreamer_v3_two_hot_decode_half_precision_computes_in_float32"
-+    "test/objectives/test_loss_module.py::TestBuffer::test_module_cast"
-+    "test/objectives/test_loss_module.py::test_shared_params"
-+    "test/test_specs.py::TestComposite::"
-+    "test/test_specs.py::TestRanges::test_ndbounded"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_collector_compressed"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_compose_with_downstream_transform"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_env_rollout_hook_fires"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_env_rollout_nonstop_hook_fires"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_multi_in_keys_explicit"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_reset_between_steps"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_drop_delta_false_keeps_key"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_end_to_end_env_to_rb"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_no_boundary_nan"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_restore_dtype_explicit"
-+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_round_trip_basic"
-   ];
- 
-   meta = {
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598816
+base-commit: 1aff58581fc6389d4c370410a5507179b3380665
