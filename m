@@ -1,52 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vicinae: 0.30.1 -> 0.31.0
-Date: Mon, 07 Dec 2026 05:27:09 +0000
-Message-ID: <598612.patch.a352de4383ae@nixpkgs.nixlore.dev>
-In-Reply-To: <598612@nixpkgs.nixlore.dev>
-References: <598612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jags: 4.3.2 -> 5.0.2
+Date: Mon, 07 Dec 2026 05:28:42 +0000
+Message-ID: <598613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598612/commits/a352de4383aeeba244d5c660b22db3b28df50668
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598613
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vicinae/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Jags has a new release, though the homepage doesn't seem to be properly updated yet.
 
-diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
-index fc03a37a46a3..407286c7f709 100644
---- a/pkgs/by-name/vi/vicinae/package.nix
-+++ b/pkgs/by-name/vi/vicinae/package.nix
-@@ -29,7 +29,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vicinae";
--  version = "0.30.1";
-+  version = "0.31.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -38,17 +38,17 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "vicinaehq";
-     repo = "vicinae";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6dPa7KCpssLJIDUW1Q/92g8eIIKu/tdgzn7PXDrzCzc=";
-+    hash = "sha256-jHNaaLmInwosZzGK4J62c1xuKQOQX4VG7Qlz4iU7iX4=";
-   };
- 
-   apiDeps = fetchNpmDeps {
-     src = "${finalAttrs.src}/src/typescript/api";
--    hash = "sha256-4FEaBDJK9abcgz+vptuL4wQ8zhp+wpLbbR4Y79BVhEg=";
-+    hash = "sha256-G6r9YyAINw+KUSGa5IpWLr5MKGn7aeGjHmwt8aZtKUE=";
-   };
- 
-   extensionManagerDeps = fetchNpmDeps {
-     src = "${finalAttrs.src}/src/typescript/extension-manager";
--    hash = "sha256-pEgqFgvdz7Bcc+LznCI+KlD1XEfUuWFWjS24MJ7sx3k=";
-+    hash = "sha256-lQw8Cvlbm3lZjY/VGMGu/pZ9IVn4c+CJ+IPeXSAHMK8=";
-   };
- 
-   # Ported from upstream
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+@kosmikus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598613
+base-commit: f05bd02ec7d451397859763a68aae26dd846dd67
