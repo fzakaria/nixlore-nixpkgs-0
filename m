@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] perlPackages.CryptJWT: 0.035 -> 0.038
-Date: Mon, 07 Dec 2026 05:11:39 +0000
-Message-ID: <598606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.CryptJWT: 0.035 -> 0.038 (#594122)
+Date: Mon, 07 Dec 2026 05:11:40 +0000
+Message-ID: <598606.patch.09a264bd430c@nixpkgs.nixlore.dev>
+In-Reply-To: <598606@nixpkgs.nixlore.dev>
+References: <598606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598606/commits/09a264bd430c77678304cad952b515d044319876
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598388.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 4f83c02a4762d7140a0e571ebd9f79878df57093)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598606
-base-commit: 8c4b7d7e3758302637f8779c4042870f724287a1
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 09f263062f85..e94ade74b9da 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -7311,10 +7311,10 @@ with self;
+ 
+   CryptJWT = buildPerlPackage {
+     pname = "Crypt-JWT";
+-    version = "0.035";
++    version = "0.038";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/M/MI/MIK/Crypt-JWT-0.035.tar.gz";
+-      hash = "sha256-XPvVX63DrtNtZ0/AU6zoZ7XT4aTOiiDPu3wmef3wlkE=";
++      url = "mirror://cpan/authors/id/M/MI/MIK/Crypt-JWT-0.038.tar.gz";
++      hash = "sha256-Fg5k4mz86BVWufN22rRTX/Che4D0TR/+P0GXenhcUcM=";
+     };
+     propagatedBuildInputs = [
+       CryptX
