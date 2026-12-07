@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aliyun_alicloud: 2.3.0 -> 2.4.0
-Date: Mon, 07 Dec 2026 18:57:23 +0000
-Message-ID: <598886.patch.a1de47e55686@nixpkgs.nixlore.dev>
-In-Reply-To: <598886@nixpkgs.nixlore.dev>
-References: <598886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl5Packages.ConvertASN1: 0.34 -> 0.37
+Date: Mon, 07 Dec 2026 18:58:35 +0000
+Message-ID: <598887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598886/commits/a1de47e5568662e87c60e3c03fab5854ae53f1eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598887
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes a bunch of DoS vulnerabilities. #591305 lists 2, but there are 6 more: CVE-2026-126568, CVE-2026-126576, CVE-2026-126819, CVE-2026-126956, CVE-2026-131868 and CVE-2026-131877.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f9d5b232a35a..b31c55c324c7 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -45,13 +45,13 @@
-     "vendorHash": "sha256-iYrZ1u5na162vXZ+DbgmwoyC0/d73DznUcypORQp2Lk="
-   },
-   "aliyun_alicloud": {
--    "hash": "sha256-yhHXZf1K27riNa7Nf+gGzOhipyB2QEp+EcAD/7DEar0=",
-+    "hash": "sha256-vXam6s3jdKn/lcCq2oZYXJ23jT7ztu/gBGLE55YUz9c=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v2.3.0",
-+    "rev": "v2.4.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-Hv70edgKl/UcsHSNoxzoo2sN59lB6rWf4d765ZcjR60="
-+    "vendorHash": "sha256-lX5iU34qJXjZeG5byxLr6CLgqQBdFtIcrfSiuXthafk="
-   },
-   "aminueza_minio": {
-     "hash": "sha256-3DcJMDPQtLY8ha8wilDPz01YaqmOEeEnAzpie547uV0=",
+Assisted-by: Claude Code (Claude Opus 5.5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598887
+base-commit: 1de0ebde95fa3b81702eade5dd8c4cd50abf2e1a
