@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant-custom-components.auth_oidc: 1.2.1 -> 1.4.0
-Date: Mon, 07 Dec 2026 04:44:38 +0000
-Message-ID: <596588.c7472044080@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 04:44:42 +0000
+Message-ID: <596588.c7472044915@nixpkgs.nixlore.dev>
 In-Reply-To: <596588@nixpkgs.nixlore.dev>
 References: <596588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596588#issuecomment-7472044080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596588#issuecomment-7472044915
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
