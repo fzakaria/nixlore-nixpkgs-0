@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: add AF_NETLINK to RestrictAddressFamilies
-Date: Mon, 07 Dec 2026 09:42:47 +0000
-Message-ID: <598523.c7478007344@nixpkgs.nixlore.dev>
-In-Reply-To: <598523@nixpkgs.nixlore.dev>
-References: <598523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: type-check both platforms on every build
+Date: Mon, 07 Dec 2026 10:19:10 +0000
+Message-ID: <598518.r6219362930@nixpkgs.nixlore.dev>
+In-Reply-To: <598518@nixpkgs.nixlore.dev>
+References: <598518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598523#issuecomment-7478007344
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598518#pullrequestreview-6219362930
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #598684
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
