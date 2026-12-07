@@ -1,19 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyxel: 3.0.4 -> 3.0.6
-Date: Mon, 07 Dec 2026 12:22:11 +0000
-Message-ID: <598734.r6221121895@nixpkgs.nixlore.dev>
-In-Reply-To: <598734@nixpkgs.nixlore.dev>
-References: <598734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] arti: 2.8.0 -> 2.9.0
+Date: Mon, 07 Dec 2026 12:22:31 +0000
+Message-ID: <598738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598734#pullrequestreview-6221121895
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #596763.
 
-@NixOS/nixpkgs-merge-bot merge
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598738
+base-commit: cdcac067d24e1655eea680c01873e6760423e649
