@@ -1,12 +1,12 @@
 From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.certifi: use system certificate bundle
-Date: Mon, 07 Dec 2026 07:57:25 +0000
-Message-ID: <589174.rc4822389227@nixpkgs.nixlore.dev>
-In-Reply-To: <589174.rc4800814303@nixpkgs.nixlore.dev>
-References: <589174@nixpkgs.nixlore.dev> <589174.rc4800814303@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 07:58:41 +0000
+Message-ID: <589174.rc4822399293@nixpkgs.nixlore.dev>
+In-Reply-To: <589174.rc4800803472@nixpkgs.nixlore.dev>
+References: <589174@nixpkgs.nixlore.dev> <589174.rc4800803472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589174#discussion_r4822389227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589174#discussion_r4822399293
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/certifi/core.py b/pkgs/development/python-modules/certifi/core.py
 > @@ -0,0 +1,35 @@
 > [...]
-> +    "/etc/ssl/certs/ca-certificates.crt",
 > +    "/etc/ssl/ca-bundle.pem",
 > +    "/etc/ssl/certs/ca-bundle.crt",
 > +    "/etc/pki/tls/certs/ca-bundle.crt",
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +)
 > +
 > +@functools.cache
+> +def _system_ca_bundle() -> str:
 
-Oh, you're right. Carry on! 😁
+Sorry, misread the patch. You're right.
