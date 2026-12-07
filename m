@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 1.28.0 -> 1.30.0
-Date: Mon, 07 Dec 2026 14:07:45 +0000
-Message-ID: <598766.merged.1796652465@nixpkgs.nixlore.dev>
-In-Reply-To: <598766@nixpkgs.nixlore.dev>
-References: <598766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] panoply: 5.10.3 -> 5.10.4
+Date: Mon, 07 Dec 2026 14:09:13 +0000
+Message-ID: <598777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598777
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ceea7d5e55461cb9a07ea5177a42accdc23e030.
+Bot-based backport to `release-26.05`, triggered by a label in #594085.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598777
+base-commit: be25abf4d28651b245017b4e59a8bca33fdc851f
