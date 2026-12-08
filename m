@@ -1,17 +1,17 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
-Date: Tue, 08 Dec 2026 07:52:22 +0000
-Message-ID: <598884.c7510112482@nixpkgs.nixlore.dev>
-In-Reply-To: <598884@nixpkgs.nixlore.dev>
-References: <598884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resvg: 0.50.0 -> 0.51.0
+Date: Tue, 08 Dec 2026 08:21:12 +0000
+Message-ID: <598940.r6236651195@nixpkgs.nixlore.dev>
+In-Reply-To: <598940@nixpkgs.nixlore.dev>
+References: <598940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#issuecomment-7510112482
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598940#pullrequestreview-6236651195
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah it seems that you uncovered a flaky test! So lucky haha
+Approved.
 
-**Update:** I decided to add a `--skip` instead of a `fetchpatch`, this way we don't have to deal with upstream updates until necessary. nixpkgs-review-gha in progress: https://github.com/bryango/nixpkgs-review-gha/actions/runs/48016450670
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
