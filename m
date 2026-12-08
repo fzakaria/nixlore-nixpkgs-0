@@ -1,30 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtnbdbackup: 2.53 -> 2.55
-Date: Tue, 08 Dec 2026 00:40:57 +0000
-Message-ID: <598870.c7500965839@nixpkgs.nixlore.dev>
-In-Reply-To: <598870@nixpkgs.nixlore.dev>
-References: <598870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-df-pv: rename executable to fit kubectl plugin expectations
+Date: Tue, 08 Dec 2026 00:46:25 +0000
+Message-ID: <598936.c7501074804@nixpkgs.nixlore.dev>
+In-Reply-To: <598936@nixpkgs.nixlore.dev>
+References: <598936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598870#issuecomment-7500965839
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598936#issuecomment-7501074804
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 598870`
-Commit: [`e7111e47a5a62cbc4e6dbeb1d7212f53cedaf87c`](https://github.com/NixOS/nixpkgs/commit/e7111e47a5a62cbc4e6dbeb1d7212f53cedaf87c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7111e47a5a62cbc4e6dbeb1d7212f53cedaf87c..pull/598870/head))
-Merge: [`d6224cf1bef88a74452c16b488db9f13ead21635`](https://github.com/NixOS/nixpkgs/commit/d6224cf1bef88a74452c16b488db9f13ead21635)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47952157400/attempts/1
+Command: `nixpkgs-review pr 598936`
+Commit: `0f9df3e6a132549cbf32efb713a6b243c28b7d7e`
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  ✅ 1 package built:
 
-- virtnbdbackup
+- kubectl-df-pv
