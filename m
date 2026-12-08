@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openrct2: 0.5.7 -> 0.5.8
-Date: Tue, 08 Dec 2026 17:29:26 +0000
-Message-ID: <598545.r6245931429@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 17:39:27 +0000
+Message-ID: <598545.merged.1796751567@nixpkgs.nixlore.dev>
 In-Reply-To: <598545@nixpkgs.nixlore.dev>
 References: <598545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598545#pullrequestreview-6245931429
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598545
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM, builds correctly.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Merged into master as 6af79a965e8ac583e8007f14d90ee05b6236dfdf.
