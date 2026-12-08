@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-screenshooter: 1.11.3 -> 1.11.4
-Date: Tue, 08 Dec 2026 15:33:08 +0000
-Message-ID: <598350.merged.1796743988@nixpkgs.nixlore.dev>
-In-Reply-To: <598350@nixpkgs.nixlore.dev>
-References: <598350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] libftdi, ode, coin3d, iconConvTools, libossp_uuid, txt2man, freeipmi, libosmocore, libsixel, gccmakedep, freealut, uwimap, freetds, librdf_redland, librdf_rasqal, netsurf-buildsystem, mecab, iverilog: enable strictDeps and structuredAttrs
+Date: Tue, 08 Dec 2026 16:08:22 +0000
+Message-ID: <598343.merged.1796746102@nixpkgs.nixlore.dev>
+In-Reply-To: <598343@nixpkgs.nixlore.dev>
+References: <598343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598350
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598343
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c345eea55b0faff11c0faf1b3049d0cd219e5041.
+Merged into master as a29b894a8224a7880f5ada504fa353cbc0979929.
