@@ -1,53 +1,42 @@
-From: "karaolidis" <karaolidis@users.noreply.github.com>
+From: "Nikolaos Karaolidis" <nick@karaolidis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr: skip certificate tests blocked by the darwin sandbox
-Date: Tue, 08 Dec 2026 12:16:52 +0000
-Message-ID: <599217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr: skip certificate tests blocked by the darwin sandbox
+Date: Tue, 08 Dec 2026 12:16:53 +0000
+Message-ID: <599217.patch.b3632cf162f6@nixpkgs.nixlore.dev>
+In-Reply-To: <599217@nixpkgs.nixlore.dev>
+References: <599217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599217/commits/b3632cf162f6e6633f9ddfb60410c5dfc456b071
 X-GitHub-Login: karaolidis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skips the certificate tests that need trustd, which is blocked in the darwin sandbox (Hydra doesn't sandbox, so it doesn't hit this). Same set as whisparr_2.
-
 Fixes #599199
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Nikolaos Karaolidis <nick@karaolidis.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599217
-base-commit: bbb6dead2c1f29df812f2f53f59e2a60e2dd2392
+ pkgs/by-name/so/sonarr/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index 4b49584ac1fa..fa749b52c90b 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -190,6 +190,16 @@ buildDotnetModule {
+     # fails to start test dummy because it cannot locate .NET runtime for some reason
+     "NzbDrone.Common.Test.ProcessProviderFixture.Should_be_able_to_start_process"
+     "NzbDrone.Common.Test.ProcessProviderFixture.kill_all_should_kill_all_process_with_name"
++  ]
++  ++ lib.optionals stdenvNoCC.buildPlatform.isDarwin [
++    # checks certificates through trustd, which is blocked in the sandbox
++    "NzbDrone.Api.Test.Http.Validation.CertificateValidatorTests.validate_passes_for_valid_pem_certificate"
++    "NzbDrone.Api.Test.Http.Validation.CertificateValidatorTests.validate_passes_for_valid_pkcs12_certificate"
++    "NzbDrone.Common.Test.Http.SslCertificateLoaderFixture.loadCertificateContext_includes_intermediate_in_chain"
++    "NzbDrone.Common.Test.Http.SslCertificateLoaderFixture.loadCertificateContext_loads_pem_chain_with_intermediate"
++    "NzbDrone.Common.Test.Http.SslCertificateLoaderFixture.loadCertificateContext_loads_pem_with_separate_key"
++    "NzbDrone.Common.Test.Http.SslCertificateLoaderFixture.loadCertificateContext_loads_pkcs12"
++    "NzbDrone.Common.Test.Http.SslCertificateLoaderFixture.loadCertificateContext_removes_duplicate_leaf_from_chain"
+   ];
+ 
+   passthru = {
