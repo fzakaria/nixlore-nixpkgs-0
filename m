@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lib/make-options-doc: use structuredAttrs instead of passAsFile
-Date: Thu, 26 Nov 2026 23:23:40 +0000
-Message-ID: <498932.c7205503786@nixpkgs.nixlore.dev>
-In-Reply-To: <498932@nixpkgs.nixlore.dev>
-References: <498932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init autotitle
+Date: Tue, 08 Dec 2026 12:51:59 +0000
+Message-ID: <498585.c7517521629@nixpkgs.nixlore.dev>
+In-Reply-To: <498585@nixpkgs.nixlore.dev>
+References: <498585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498932#issuecomment-7205503786
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498585#issuecomment-7517521629
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest I have no idea what was going on here anymore, so I've rebased it but I need to look into it again. I do want to finally get this `passAsFile` eliminated though.
+This package doesn't meet our requirements (only 1 GitHub star + low maintenance). Feel free to submit it again if package gain more traction
