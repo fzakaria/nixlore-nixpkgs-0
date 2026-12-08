@@ -1,39 +1,51 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] internalallthethings: 0-unstable-2025-11-27 -> 0-unstable-2026-12-05
-Date: Tue, 08 Dec 2026 13:49:40 +0000
-Message-ID: <599252.patch.afcee0cd2f0f@nixpkgs.nixlore.dev>
-In-Reply-To: <599252@nixpkgs.nixlore.dev>
-References: <599252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] keeper-commander: init at 18.1.12
+Date: Tue, 08 Dec 2026 13:51:38 +0000
+Message-ID: <599253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599252/commits/afcee0cd2f0f9d8ccda690f951e567d21919425a
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/internalallthethings/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds the Keeper CLI as a package. It's dependencies from Keeper where added by Claude Opus 5.5.
 
-diff --git a/pkgs/by-name/in/internalallthethings/package.nix b/pkgs/by-name/in/internalallthethings/package.nix
-index 4b080b6d5fd6..e6a5e4f579e1 100644
---- a/pkgs/by-name/in/internalallthethings/package.nix
-+++ b/pkgs/by-name/in/internalallthethings/package.nix
-@@ -10,13 +10,13 @@ let
- in
- stdenvNoCC.mkDerivation {
-   pname = "internalallthethings";
--  version = "0-unstable-2025-11-27";
-+  version = "0-unstable-2026-12-05";
- 
-   src = fetchFromGitHub {
-     owner = "swisskyrepo";
-     repo = "InternalAllTheThings";
--    rev = "9a97b9d16e5f9834b4ef2276b6cd1b98a0748b6e";
--    hash = "sha256-NaQeRmO1JtKYZyTAhKXovDi7pZ9Zbu7Yi4iHORCU67A=";
-+    rev = "67e02bd4242cca5bcd6ec7cf182a5ddb2e152f39";
-+    hash = "sha256-q9Lylkki0kMBPN4zMhcrXOChArM682z11R0zRDRbfcY=";
-   };
- 
-   patches = [ ./mkdocs.patch ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599253
+base-commit: 0065b2d636400bab7f9c8c9cd30b8a94fa435fa5
