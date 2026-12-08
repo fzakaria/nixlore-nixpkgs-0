@@ -1,83 +1,24 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.unordered-containers: 0.2.21 -> 0.2.21.1
-Date: Tue, 08 Dec 2026 10:38:18 +0000
-Message-ID: <599166.patch.a17434fdb080@nixpkgs.nixlore.dev>
-In-Reply-To: <599166@nixpkgs.nixlore.dev>
-References: <599166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] kitsas: 5.11.1 -> 5.12
+Date: Tue, 08 Dec 2026 10:38:31 +0000
+Message-ID: <599167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599166/commits/a17434fdb08073eb7b734cf85c70584582a0d70b
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://haskell.github.io/security-advisories/advisory/HSEC-2026-0018.html
----
- .../unordered-containers.nix                  | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/replacements-by-name/unordered-containers.nix
+Bot-based backport to `release-26.11`, triggered by a label in #598477.
 
-diff --git a/pkgs/development/haskell-modules/replacements-by-name/unordered-containers.nix b/pkgs/development/haskell-modules/replacements-by-name/unordered-containers.nix
-new file mode 100644
-index 000000000000..8d710e99d0b3
---- /dev/null
-+++ b/pkgs/development/haskell-modules/replacements-by-name/unordered-containers.nix
-@@ -0,0 +1,57 @@
-+{
-+  mkDerivation,
-+  base,
-+  bytestring,
-+  ChasingBottoms,
-+  containers,
-+  deepseq,
-+  hashable,
-+  hashmap,
-+  HUnit,
-+  lib,
-+  nothunks,
-+  QuickCheck,
-+  random,
-+  tasty,
-+  tasty-bench,
-+  tasty-hunit,
-+  tasty-quickcheck,
-+  template-haskell,
-+}:
-+mkDerivation {
-+  pname = "unordered-containers";
-+  version = "0.2.21.1";
-+  sha256 = "e8ac23020ac14c7f87e8f6f104fe3969c22d4c18e41f5f6270c850b9c03a279a";
-+  libraryHaskellDepends = [
-+    base
-+    deepseq
-+    hashable
-+    template-haskell
-+  ];
-+  testHaskellDepends = [
-+    base
-+    ChasingBottoms
-+    containers
-+    hashable
-+    HUnit
-+    nothunks
-+    QuickCheck
-+    random
-+    tasty
-+    tasty-hunit
-+    tasty-quickcheck
-+  ];
-+  benchmarkHaskellDepends = [
-+    base
-+    bytestring
-+    containers
-+    deepseq
-+    hashable
-+    hashmap
-+    random
-+    tasty-bench
-+  ];
-+  homepage = "https://github.com/haskell-unordered-containers/unordered-containers";
-+  description = "Efficient hashing-based container types";
-+  license = lib.licenses.bsd3;
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599167
+base-commit: 1a6596af4f51ae584ab5575a343810914aaa1908
