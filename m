@@ -1,17 +1,19 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/xdg: remove trailing slash from basedir default values
-Date: Tue, 08 Dec 2026 20:38:18 +0000
-Message-ID: <599555.r6249110151@nixpkgs.nixlore.dev>
-In-Reply-To: <599555@nixpkgs.nixlore.dev>
-References: <599555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: use in-process zlib reader for faster decompression
+Date: Tue, 08 Dec 2026 20:51:15 +0000
+Message-ID: <599501.r6249315389@nixpkgs.nixlore.dev>
+In-Reply-To: <599501@nixpkgs.nixlore.dev>
+References: <599501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599555#pullrequestreview-6249110151
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599501#pullrequestreview-6249315389
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Diff looks good to me
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
