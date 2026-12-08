@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "fractuscontext" <fractuscontext@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fex-dlls: init at 2612
-Date: Tue, 08 Dec 2026 14:45:38 +0000
-Message-ID: <596488.rc4842519440@nixpkgs.nixlore.dev>
-In-Reply-To: <596488.patch.6ed31a3b6c8e@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev> <596488.patch.6ed31a3b6c8e@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 14:47:46 +0000
+Message-ID: <596488.rc4842549353@nixpkgs.nixlore.dev>
+In-Reply-To: <596488.rc4842519440@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev> <596488.rc4842519440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r4842519440
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r4842549353
+X-GitHub-Login: fractuscontext
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    meta = meta // {
 > +      platforms = [ "aarch64-darwin" ];
 
-```suggestion
-      platforms = [
-        "aarch64-darwin"
-        "aarch64-linux"
-      ];
-```
+Great. I was too tired to test this on Linux. If this runs, then there's nothing to worry about; ref to func `get_core_id_regs_arm64()` in ``dlls/ntdll/unix/system.c``
 
-I assume we also want to support aarch64-linux? Does it require any other patches, or is the same build effectively good for both? I confirmed it built, but my builder is a VM. I’m not able to test with games.
+I'll rebase this tomorrow.
