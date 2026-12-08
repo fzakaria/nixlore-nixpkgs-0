@@ -1,8 +1,8 @@
 From: "Leoguy77" <Leoguy77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teamspeak_server: 3.13.7 -> 3.13.9
-Date: Tue, 08 Dec 2026 21:40:06 +0000
-Message-ID: <599580.reopened.1796766006@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 21:45:58 +0000
+Message-ID: <599580.closed.1796766358@nixpkgs.nixlore.dev>
 In-Reply-To: <599580@nixpkgs.nixlore.dev>
 References: <599580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: Leoguy77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208214006.s5WoIEPsZAH3_S4fAs8ygwFM1z6mw6HBSzh5XCqg40Y@z>
+Message-ID: <20261208214558.bIfReSM9FwGddotI8KrqSL8kTDRx0bj02GpmmREzZe0@z>
 
-Reopened.
+Closed without merging.
