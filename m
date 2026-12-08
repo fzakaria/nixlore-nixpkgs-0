@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] hugs: fix the library build on FreeBSD
-Date: Tue, 08 Dec 2026 20:10:59 +0000
-Message-ID: <599558.patch.12752120d4e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] haskell.compiler.microhs: find the path of mhs on FreeBSD
+Date: Tue, 08 Dec 2026 20:11:00 +0000
+Message-ID: <599558.patch.645158b49de3@nixpkgs.nixlore.dev>
 In-Reply-To: <599558@nixpkgs.nixlore.dev>
 References: <599558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599558/commits/12752120d4e05331daebbcedd704cee9d048efec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599558/commits/645158b49de33e936fb7505ea6f1e57e21a67fff
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,85 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/hu/hugs/execvpe.patch | 58 ++++++++++++++++++++++++++++++
- pkgs/by-name/hu/hugs/package.nix   |  2 ++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/hu/hugs/execvpe.patch
+ pkgs/development/compilers/microhs/common.nix |  1 +
+ .../patches/freebsd-executable-path.patch     | 32 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/compilers/microhs/patches/freebsd-executable-path.patch
 
-diff --git a/pkgs/by-name/hu/hugs/execvpe.patch b/pkgs/by-name/hu/hugs/execvpe.patch
+diff --git a/pkgs/development/compilers/microhs/common.nix b/pkgs/development/compilers/microhs/common.nix
+index d8f6b9041df6..6218c0be3fe1 100644
+--- a/pkgs/development/compilers/microhs/common.nix
++++ b/pkgs/development/compilers/microhs/common.nix
+@@ -30,6 +30,7 @@ let
+     patches = [
+       ./patches/hugs.patch
+       ./patches/hugs-viewpatterns.patch
++      ./patches/freebsd-executable-path.patch
+     ];
+ 
+     # The source contains pre-compiled files
+diff --git a/pkgs/development/compilers/microhs/patches/freebsd-executable-path.patch b/pkgs/development/compilers/microhs/patches/freebsd-executable-path.patch
 new file mode 100644
-index 000000000000..d0b9eada996a
+index 000000000000..a40209e40216
 --- /dev/null
-+++ b/pkgs/by-name/hu/hugs/execvpe.patch
-@@ -0,0 +1,58 @@
-+Rename base's own execvpe, which clashes with the execvpe that FreeBSD's
-+unistd.h declares since 14.1 and glibc's declares with _GNU_SOURCE.  The
-+libraries keep using their own implementation on every platform, under the
-+__hscore_ prefix of HsBase.h's other helpers.
++++ b/pkgs/development/compilers/microhs/patches/freebsd-executable-path.patch
+@@ -0,0 +1,32 @@
++The path of the running executable on FreeBSD, where get_executable_path()
++returned NULL.  mhs then fell back to argv[0] and, started through the bin/mhs
++symlink of an installation, looked for its libraries next to the symlink
++instead of next to the program.
 +
-+--- a/packages/base/cbits/execvpe.c
-++++ b/packages/base/cbits/execvpe.c
-+@@ -54,7 +54,7 @@
-+  */
-+ 
-+ int
-+-execvpe(char *name, char *const argv[], char **envp)
-++__hscore_execvpe(char *name, char *const argv[], char **envp)
-+ {
-+     register int lp, ln;
-+     register char *p;
-+--- a/packages/base/cbits/runProcess.c
-++++ b/packages/base/cbits/runProcess.c
-+@@ -70,7 +70,7 @@
-+ 	dup2 (fdStdError,  STDERR_FILENO);
-+ 	
-+ 	if (environment) {
-+-	    execvpe(args[0], args, environment);
-++	    __hscore_execvpe(args[0], args, environment);
-+ 	} else {
-+ 	    execvp(args[0], args);
-+ 	}
-+@@ -135,7 +135,7 @@
-+ 	
-+ 	/* the child */
-+ 	if (environment) {
-+-	    execvpe(args[0], args, environment);
-++	    __hscore_execvpe(args[0], args, environment);
-+ 	} else {
-+ 	    execvp(args[0], args);
-+ 	}
-+--- a/packages/base/include/HsBase.h
-++++ b/packages/base/include/HsBase.h
-+@@ -151,7 +151,7 @@
-+ 
-+ #if !defined(_MSC_VER) && !defined(__MINGW32__) && !defined(_WIN32)
-+ /* in execvpe.c */
-+-extern int execvpe(char *name, char *const argv[], char **envp);
-++extern int __hscore_execvpe(char *name, char *const argv[], char **envp);
-+ extern void pPrPr_disableITimers (void);
++--- a/src/runtime/unix/extra.c
+++++ b/src/runtime/unix/extra.c
++@@ -279,6 +279,9 @@
++ #elif defined(__APPLE__) && defined(__MACH__)
++ #include <mach-o/dyld.h>
++ #include <limits.h>
+++#elif defined(__FreeBSD__)
+++#include <sys/auxv.h>
+++#include <limits.h>
 + #endif
 + 
-+--- a/packages/base/System/Process/Internals.hs
-++++ b/packages/base/System/Process/Internals.hs
-+@@ -154,7 +154,7 @@
-+ foreign import ccall unsafe "pPrPr_disableITimers"
-+   pPrPr_disableITimers :: IO ()
++ /* Return path to executable as a null-terminated UTF-8 string. */
++@@ -303,6 +306,14 @@
++     free(buf);
++     return NULL;
 + 
-+-foreign import ccall unsafe "execvpe"
-++foreign import ccall unsafe "__hscore_execvpe"
-+   c_execvpe :: CString -> Ptr CString -> Ptr CString -> IO CInt
-+ 
+++#elif defined(__FreeBSD__)
+++    /* The path the program was started by, which the kernel passes in the
+++       auxiliary vector, as it does for the run-time linker's $ORIGIN */
+++    char buf[PATH_MAX];
+++    if (elf_aux_info(AT_EXECPATH, buf, sizeof buf) != 0)
+++      return NULL;
+++    return realpath(buf, NULL);
+++
++ #else  /* Unsupported */
++     return NULL;
 + #endif
-diff --git a/pkgs/by-name/hu/hugs/package.nix b/pkgs/by-name/hu/hugs/package.nix
-index c214d2c3c9ca..3dc7a4d9c97d 100644
---- a/pkgs/by-name/hu/hugs/package.nix
-+++ b/pkgs/by-name/hu/hugs/package.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation {
-     hash = "sha256-g6/4kmdWKGDIu5PXVfP8O6Fl3v4bstXWAVkoxZiS6qo=";
-   };
- 
-+  patches = [ ./execvpe.patch ];
-+
-   nativeBuildInputs = [ bison ];
- 
-   env.NIX_CFLAGS_COMPILE = toString [
