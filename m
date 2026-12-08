@@ -1,19 +1,31 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvas-scanner: 23.52.13 -> 23.53.1
-Date: Tue, 08 Dec 2026 22:11:40 +0000
-Message-ID: <599509.r6250441942@nixpkgs.nixlore.dev>
-In-Reply-To: <599509@nixpkgs.nixlore.dev>
-References: <599509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bofhound: init at 0.5.1
+Date: Tue, 08 Dec 2026 22:14:56 +0000
+Message-ID: <599517.c7532960000@nixpkgs.nixlore.dev>
+In-Reply-To: <599517@nixpkgs.nixlore.dev>
+References: <599517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599509#pullrequestreview-6250441942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599517#issuecomment-7532960000
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 599517`
+Commit: `64e9a9ebec06cb8924e89cb87300b06d4b7515d9`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.adidnsdump
+- bofhound
+- python314Packages.mythic
+- python313Packages.adidnsdump
+- python313Packages.mythic
