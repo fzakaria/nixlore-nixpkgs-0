@@ -1,97 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanopb: keep nanopb_generator.py a Python script
-Date: Tue, 08 Dec 2026 23:17:14 +0000
-Message-ID: <599542.c7534389197@nixpkgs.nixlore.dev>
-In-Reply-To: <599542@nixpkgs.nixlore.dev>
-References: <599542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 7.0.3 -> 7.0.4
+Date: Tue, 08 Dec 2026 23:17:48 +0000
+Message-ID: <599470.r6251268240@nixpkgs.nixlore.dev>
+In-Reply-To: <599470@nixpkgs.nixlore.dev>
+References: <599470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599542#issuecomment-7534389197
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599470#pullrequestreview-6251268240
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff smells plausible, opened by one maintainer, approved by the other. Builds and tests are running. Seems good to me.
 
-Command: `nixpkgs-review pr 599542`
-Commit: `7afcabb84c2aa2b1ec4553d2e90e8ce60461703d`
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/599470
+--------- Report for 'aarch64-linux' ---------
+4 tests built:
+redmine.tests.redmine.sqlite3 redmine.tests.redmine.pgsql redmine.tests.redmine.restart redmine.tests.redmine.mysql
 
----
-### `x86_64-linux`
+1 package built:
+redmine
+``
 
-  ✅ 20 packages built:
-
-- nanopbMalloc
-- nanopb
-- scipopt-scip
-- criterion
-- scipopt-ug
-- ubridge
-- scipopt-gcg
-- neuropil
-- python314Packages.slothy
-- slothy
-- python314Packages.ortools
-- or-tools
-- openroad
-- python313Packages.ortools
-- python313Packages.slothy
-- chiaki
-- hyperhdr
-- siril
-- chiaki-ng
-- librelane
-
----
-### `aarch64-linux`
-
-  ✅ 20 packages built:
-
-- nanopbMalloc
-- criterion
-- nanopb
-- scipopt-gcg
-- scipopt-scip
-- ubridge
-- scipopt-ug
-- neuropil
-- slothy
-- python313Packages.slothy
-- or-tools
-- python313Packages.ortools
-- python314Packages.ortools
-- openroad
-- hyperhdr
-- python314Packages.slothy
-- chiaki
-- siril
-- chiaki-ng
-- librelane
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- neuropil
-
-  ✅ 15 packages built:
-
-- criterion
-- nanopb
-- nanopbMalloc
-- chiaki
-- or-tools
-- python313Packages.ortools
-- python313Packages.slothy
-- openroad
-- python314Packages.ortools
-- scipopt-gcg
-- scipopt-scip
-- scipopt-ug
-- python314Packages.slothy
-- slothy
-- librelane
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
