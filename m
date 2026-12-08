@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rosscarter154" <rosscarter154@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rimgo: 1.4.2 -> 2.1.0
-Date: Tue, 08 Dec 2026 14:49:35 +0000
-Message-ID: <599367.patch.a01ba05b16df@nixpkgs.nixlore.dev>
-In-Reply-To: <599367@nixpkgs.nixlore.dev>
-References: <599367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: Update to 2.54.1
+Date: Tue, 08 Dec 2026 14:50:25 +0000
+Message-ID: <599368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599367/commits/a01ba05b16dfc3ab0b9e92468889658e7767cbcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599368
+X-GitHub-Login: rosscarter154
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rimgo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update git to version 2.54.1 to fix seven active CVE's. Mainline has moved past this version and does not need the same remediation.
 
-diff --git a/pkgs/by-name/ri/rimgo/package.nix b/pkgs/by-name/ri/rimgo/package.nix
-index aac5222d7453..74065e87a108 100644
---- a/pkgs/by-name/ri/rimgo/package.nix
-+++ b/pkgs/by-name/ri/rimgo/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "rimgo";
--  version = "1.4.2";
-+  version = "2.1.0";
- 
-   src = fetchFromCodeberg {
-     owner = "rimgo";
-     repo = "rimgo";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZdGPZFhjn7jsqHcj8neOocpDweB5TeYXNPfrDw2m7uY=";
-+    hash = "sha256-0c8UpYQ4Of2OuWAJHcO3d5ve/h9gdFlM0H2JQ14GAOk=";
-   };
- 
--  vendorHash = "sha256-/aflGVI3M1dy6/5/CkQo1wPA59cb7m1XJcoF8nTm35Y=";
-+  vendorHash = "sha256-vxUImemG6rvcjoS/YResGhj45L3UoQ0b9+QBWQ2xc3k=";
- 
-   nativeBuildInputs = [ tailwindcss_4 ];
- 
+https://blog.github.com/open-source/git/git-security-vulnerabilities-announced-7/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599368
+base-commit: c4bb630aa2ea81f913585c5e16660973821f8c06
