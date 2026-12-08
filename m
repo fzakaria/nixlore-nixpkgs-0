@@ -1,93 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.adidnsdump: init at 1.6.0
-Date: Tue, 08 Dec 2026 18:12:55 +0000
-Message-ID: <599517.patch.6c9274d8a4b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.mythic: init at 0.2.11
+Date: Tue, 08 Dec 2026 18:12:56 +0000
+Message-ID: <599517.patch.9849513bc670@nixpkgs.nixlore.dev>
 In-Reply-To: <599517@nixpkgs.nixlore.dev>
 References: <599517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599517/commits/6c9274d8a4b5ada5f84b6feaa66dc0e56db571d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599517/commits/9849513bc67013af53e6a62d752c157c76dbb2fd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Active Directory Integrated DNS dumping by any authenticated user
+Interact with Mythic C2 Framework Instances
 
-https://github.com/dirkjanm/adidnsdump
+https://pypi.org/project/mythic
 ---
- .../python-modules/adidnsdump/default.nix     | 51 +++++++++++++++++++
+ .../python-modules/mythic/default.nix         | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/adidnsdump/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mythic/default.nix
 
-diff --git a/pkgs/development/python-modules/adidnsdump/default.nix b/pkgs/development/python-modules/adidnsdump/default.nix
+diff --git a/pkgs/development/python-modules/mythic/default.nix b/pkgs/development/python-modules/mythic/default.nix
 new file mode 100644
-index 000000000000..fb3651945dfc
+index 000000000000..d920cd7f7853
 --- /dev/null
-+++ b/pkgs/development/python-modules/adidnsdump/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/mythic/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
++  aiohttp,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  impacket,
-+  ldap3-ad-auth,
-+  ldap3,
++  fetchPypi,
++  gql,
 +  nix-update-script,
++  pycryptodome,
 +  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "adidnsdump";
-+  version = "1.6.0";
++  pname = "mythic";
++  version = "0.2.11";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "dirkjanm";
-+    repo = "adidnsdump";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9RUixcQ8l9EqHZQ3Hy+80AtLX+xZ7fdYcINMq7jCg70=";
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-Zd+h3R/udLRasktf4b9gSkzFV73dbCuygCTB7ruKP8I=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "1.5.0" "${finalAttrs.version}"
-+  '';
++  pythonRelaxDeps = [ "gql" ];
++
++  pythonRemoveDeps = [ "asyncio" ];
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    impacket
-+    ldap3
-+    ldap3-ad-auth
++    aiohttp
++    gql
++    pycryptodome
 +  ];
 +
-+  # Module has no test
++  # Module has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "adidnsdump" ];
++  pythonImportsCheck = [ "mythic" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Active Directory Integrated DNS dumping by any authenticated user";
-+    homepage = "https://github.com/dirkjanm/adidnsdump";
-+    changelog = "https://github.com/dirkjanm/adidnsdump/releases/tag/v${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Interact with Mythic C2 Framework Instances";
++    homepage = "https://pypi.org/project/mythic";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e7fd0811c60..cae058dcad4b 100644
+index cae058dcad4b..57f97a7a00d3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -105,6 +105,8 @@ self: super: with self; {
+@@ -12082,6 +12082,8 @@ self: super: with self; {
  
-   adguardhome = callPackage ../development/python-modules/adguardhome { };
+   myst-parser = callPackage ../development/python-modules/myst-parser { };
  
-+  adidnsdump = callPackage ../development/python-modules/adidnsdump { };
++  mythic = callPackage ../development/python-modules/mythic { };
 +
-   adios2 = toPythonModule (
-     pkgs.adios2.override {
-       python3Packages = self;
+   myuplink = callPackage ../development/python-modules/myuplink { };
+ 
+   nab = callPackage ../development/python-modules/nab { };
