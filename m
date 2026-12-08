@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] google-chrome: 158.0.8127.107 -> 159.0.8154.58
-Date: Tue, 08 Dec 2026 23:15:38 +0000
-Message-ID: <599618.merged.1796771738@nixpkgs.nixlore.dev>
-In-Reply-To: <599618@nixpkgs.nixlore.dev>
-References: <599618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-11-15 -> 0-unstable-2026-12-08
+Date: Tue, 08 Dec 2026 23:50:53 +0000
+Message-ID: <599624.merged.1796773853@nixpkgs.nixlore.dev>
+In-Reply-To: <599624@nixpkgs.nixlore.dev>
+References: <599624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599618
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599624
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as a40e590dfac85bf4abd76aa2ef7e20567b05fd35.
+Merged into master as 3308c15008424329a8ed8560ef20d5f231b6e228.
