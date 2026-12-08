@@ -1,78 +1,61 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "YousufSSyed" <YousufSSyed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jackett through 0.25.77 XSS via Release Description in Search Results Tooltip
-Date: Tue, 08 Dec 2026 14:10:52 +0000
-Message-ID: <599315@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_neovide_0.17.3_=E2=86=92_0.17.7?=
+Date: Tue, 08 Dec 2026 14:10:54 +0000
+Message-ID: <599316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599315
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599316
+X-GitHub-Login: YousufSSyed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3836)
+### Nixpkgs version
 
-## [CVE-2026-142293](https://tracker.security.nixos.org/suggestions/by-id/83762) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142293))
+- Unstable (27.05)
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+### Package name
 
-**Jackett through 0.25.77 XSS via Release Description in Search Results Tooltip**
-Jackett through 0.25.77 contains a cross-site scripting vulnerability that allows attackers controlling indexer data to inject script by supplying malicious release descriptions rendered in unsanitized Bootstrap tooltips. Attackers can embed HTML and script in a Torznab, Newznab, or Cardigann-scraped description that executes in the Jackett web UI origin when users hover over release titles.
+neovide
 
-### References
+### Upstream version
 
-- https://github.com/Jackett/Jackett/blob/v0.25.77/src/Jackett.Common/Content/index.html#L630 (`technical-description`)
-- https://github.com/Jackett/Jackett/blob/v0.25.77/src/Jackett.Common/Content/custom.js#L979-L996 (`technical-description`)
-- [VulnCheck Advisory: Jackett through 0.25.77 XSS via Release Description in Search Results Tooltip](https://www.vulncheck.com/advisories/jackett-through-0.25.77-xss-via-release-description-in-search-results-tooltip) (`third-party-advisory`)
+0.17.7
 
-## Affected packages
+### Nixpkgs version
 
-- `jackett` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jackett+in%3Atitle))
-  - 0.25.72@master
-  - 0.24.2586@release-26.05
-  - 0.25.72@release-26.11
+0.17.3
 
-## Affected package maintainers
+### Changelog
 
-@purcell, @nyanloutre
+_No response_
 
-# Next steps
+### Additional context
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+https://github.com/neovide/neovide/releases/tag/0.17.7
+
+### Notify maintainers
+
+@ck3d @caverav
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599315
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/599316
