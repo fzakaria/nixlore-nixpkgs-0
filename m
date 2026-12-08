@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dbalan" <dbalan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxcaml: init at 5.2.0+ox
-Date: Mon, 07 Dec 2026 05:49:21 +0000
-Message-ID: <560591.merged.1796622561@nixpkgs.nixlore.dev>
-In-Reply-To: <560591@nixpkgs.nixlore.dev>
-References: <560591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zitadel: 2.71.7 -> 4.20.3, zitadel-login: init at 4.20.3, protoc-gen-js: 3.21.4 -> 4.0.2
+Date: Tue, 08 Dec 2026 12:27:20 +0000
+Message-ID: <561044.c7516899957@nixpkgs.nixlore.dev>
+In-Reply-To: <561044@nixpkgs.nixlore.dev>
+References: <561044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560591
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561044#issuecomment-7516899957
+X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08f5c4f16de47c564094ead8acae63bc1ec9433e.
+@byteflavour Wondering why this PR got closed, is there a new one or have you stopped working on it?
