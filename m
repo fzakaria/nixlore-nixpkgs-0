@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-splunk: 3.0.1 -> 3.1.0
-Date: Tue, 08 Dec 2026 08:25:15 +0000
-Message-ID: <599112.c7510866160@nixpkgs.nixlore.dev>
-In-Reply-To: <599112@nixpkgs.nixlore.dev>
-References: <599112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] humanbound: 2.15.0 -> 2.16.0
+Date: Tue, 08 Dec 2026 08:25:18 +0000
+Message-ID: <599113.c7510867059@nixpkgs.nixlore.dev>
+In-Reply-To: <599113@nixpkgs.nixlore.dev>
+References: <599113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599112#issuecomment-7510866160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599113#issuecomment-7510867059
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 599112`
-Commit: `2b881ecf72fee3376d92cf0cb9206eaed0b04afb`
+Command: `nixpkgs-review pr 599113`
+Commit: `1a336a47cfac4854f39b47616658539e34ad25ba`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 1 package built:
 
-- python314Packages.pysigma-backend-splunk
-- python313Packages.pysigma-backend-splunk
-- sigma-cli
+- humanbound
