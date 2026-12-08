@@ -1,89 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.mythic: init at 0.2.11
-Date: Tue, 08 Dec 2026 18:12:56 +0000
-Message-ID: <599517.patch.9849513bc670@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bofhound: init at 0.5.1
+Date: Tue, 08 Dec 2026 18:12:57 +0000
+Message-ID: <599517.patch.64e9a9ebec06@nixpkgs.nixlore.dev>
 In-Reply-To: <599517@nixpkgs.nixlore.dev>
 References: <599517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599517/commits/9849513bc67013af53e6a62d752c157c76dbb2fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599517/commits/64e9a9ebec06cb8924e89cb87300b06d4b7515d9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interact with Mythic C2 Framework Instances
+Generate BloodHound compatible JSON from logs
 
-https://pypi.org/project/mythic
+https://github.com/coffeegist/bofhound
 ---
- .../python-modules/mythic/default.nix         | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/mythic/default.nix
+ pkgs/by-name/bo/bofhound/package.nix | 68 ++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/bo/bofhound/package.nix
 
-diff --git a/pkgs/development/python-modules/mythic/default.nix b/pkgs/development/python-modules/mythic/default.nix
+diff --git a/pkgs/by-name/bo/bofhound/package.nix b/pkgs/by-name/bo/bofhound/package.nix
 new file mode 100644
-index 000000000000..d920cd7f7853
+index 000000000000..7e5e30bad270
 --- /dev/null
-+++ b/pkgs/development/python-modules/mythic/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/bo/bofhound/package.nix
+@@ -0,0 +1,68 @@
 +{
 +  lib,
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchPypi,
-+  gql,
++  python3Packages,
++  fetchFromGitHub,
 +  nix-update-script,
-+  pycryptodome,
-+  setuptools,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "mythic";
-+  version = "0.2.11";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "bofhound";
++  version = "0.5.1";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-Zd+h3R/udLRasktf4b9gSkzFV73dbCuygCTB7ruKP8I=";
++  src = fetchFromGitHub {
++    owner = "coffeegist";
++    repo = "bofhound";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ry8L8g7b4OjIta8LKLgb68RYlL7uULauCQtO28Zb7bw=";
 +  };
 +
-+  pythonRelaxDeps = [ "gql" ];
++  pythonRelaxDeps = true;
 +
-+  pythonRemoveDeps = [ "asyncio" ];
++  pythonRemoveDeps = [ "future" ];
 +
-+  build-system = [ setuptools ];
++  build-system = with python3Packages; [ poetry-core ];
 +
-+  dependencies = [
-+    aiohttp
-+    gql
-+    pycryptodome
++  dependencies = with python3Packages; [
++    adidnsdump
++    asn1crypto
++    bloodhound
++    cffi
++    chardet
++    click
++    cryptography
++    dnspython
++    flask
++    impacket
++    itsdangerous
++    jinja2
++    ldap3
++    ldapdomaindump
++    markupsafe
++    mythic
++    pyasn1
++    pycparser
++    pycryptodomex
++    pyopenssl
++    requests
++    rich
++    typer
++    websockets
++    werkzeug
 +  ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "mythic" ];
++  pythonImportsCheck = [ "bofhound" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Interact with Mythic C2 Framework Instances";
-+    homepage = "https://pypi.org/project/mythic";
-+    license = lib.licenses.bsd3;
++    description = "Generate BloodHound compatible JSON from logs";
++    homepage = "https://github.com/coffeegist/bofhound";
++    changelog = "https://github.com/coffeegist/bofhound/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.bsdOriginal;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "bofhound";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cae058dcad4b..57f97a7a00d3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12082,6 +12082,8 @@ self: super: with self; {
- 
-   myst-parser = callPackage ../development/python-modules/myst-parser { };
- 
-+  mythic = callPackage ../development/python-modules/mythic { };
-+
-   myuplink = callPackage ../development/python-modules/myuplink { };
- 
-   nab = callPackage ../development/python-modules/nab { };
