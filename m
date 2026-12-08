@@ -1,47 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxelar: 0.8.0 -> 0.9.0
-Date: Tue, 08 Dec 2026 08:19:46 +0000
-Message-ID: <599115.patch.b1e88cc3b3a7@nixpkgs.nixlore.dev>
-In-Reply-To: <599115@nixpkgs.nixlore.dev>
-References: <599115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2026-12-04 -> 2026-12-06
+Date: Tue, 08 Dec 2026 08:23:14 +0000
+Message-ID: <599116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599115/commits/b1e88cc3b3a75a54e01bfa3b7d6b277992c8cf70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599116
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/emanuele-em/proxelar/compare/v0.8.0...v0.9.0
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-12-04...2026-12-06
 
-Changelog: https://github.com/emanuele-em/proxelar/blob/refs/tags/v0.9.0/CHANGELOG.md
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pr/proxelar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pr/proxelar/package.nix b/pkgs/by-name/pr/proxelar/package.nix
-index 01713be1f16c..d2fbb93cab04 100644
---- a/pkgs/by-name/pr/proxelar/package.nix
-+++ b/pkgs/by-name/pr/proxelar/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "proxelar";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   __structuredAttrs = true;
- 
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "emanuele-em";
-     repo = "proxelar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DDJKHYAUY1cpgPuHLbdrcR9iuln1Ph3a6jLuzXn0jSM=";
-+    hash = "sha256-3Ai+gZ74y+/8A9K5Tnl5clNUUPMRVQYCzsFweRhpfu4=";
-   };
- 
--  cargoHash = "sha256-FbUCJd1M4BhQszcjuQZK5Xew9R2q55jJXvFosTOMv9o=";
-+  cargoHash = "sha256-ccrQGv31gXyVQXZN4rjmYN7iriM84ZMeXmo8Tbr0EZU=";
- 
-   nativeBuildInputs = [
-     clang
+GitHub: https://github.com/NixOS/nixpkgs/pull/599116
+base-commit: 587b95738d4db061ac5ce232c75a6b0f2478ebcb
