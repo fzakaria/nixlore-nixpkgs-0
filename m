@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfmm: add pt-BR translation and backport fixes
-Date: Mon, 07 Dec 2026 22:29:37 +0000
-Message-ID: <595760.merged.1796682577@nixpkgs.nixlore.dev>
-In-Reply-To: <595760@nixpkgs.nixlore.dev>
-References: <595760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] linuxPackages.r8168: modernize, install modules through modules_install
+Date: Tue, 08 Dec 2026 00:08:50 +0000
+Message-ID: <599020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595760
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599020
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aea6f63b06f682e80941a92a8ed06ec34cdfcef.
+Bot-based backport to `release-26.11`, triggered by a label in #576650.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599020
+base-commit: 885fcb6659816132fb3fecff29f2f7e099b08015
