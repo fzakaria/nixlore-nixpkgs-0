@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/packages/opengl: document Vulkan on non-NixOS
-Date: Tue, 08 Dec 2026 09:11:00 +0000
-Message-ID: <599127.r6237318525@nixpkgs.nixlore.dev>
-In-Reply-To: <599127@nixpkgs.nixlore.dev>
-References: <599127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxelar: 0.8.0 -> 0.9.0
+Date: Tue, 08 Dec 2026 09:11:43 +0000
+Message-ID: <599115.merged.1796721103@nixpkgs.nixlore.dev>
+In-Reply-To: <599115@nixpkgs.nixlore.dev>
+References: <599115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599127#pullrequestreview-6237318525
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599115
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as fc90be595e5962fc36d1e5234dae3d05035cf20a.
