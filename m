@@ -1,53 +1,24 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-browser: 16.0.3 -> 16.0.4
-Date: Tue, 08 Dec 2026 15:07:18 +0000
-Message-ID: <599375.patch.6f5e81415963@nixpkgs.nixlore.dev>
-In-Reply-To: <599375@nixpkgs.nixlore.dev>
-References: <599375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] {tor,mullvad}-browser: 16.0.3 -> 16.0.4
+Date: Tue, 08 Dec 2026 15:07:28 +0000
+Message-ID: <599376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599375/commits/6f5e81415963a5e92e8f3ea6ecf6eaec07b69009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599376
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mb changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/mb-16.0.4-build1/projects/browser/Bundle-Data/Docs-MB/ChangeLog.txt
-firefox esr: https://www.firefox.com/en-US/firefox/153.9.0/releasenotes/
+Bot-based backport to `release-26.11`, triggered by a label in #599228.
 
-(cherry picked from commit 67ec143efc331f7aa835ab6bc285a45d978c1507)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/mu/mullvad-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index fa7d5c6ee10c..e816ec27b1bd 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_8 ]
-   );
- 
--  version = "16.0.3";
-+  version = "16.0.4";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-c96tuY7a48qI1mB2gb2QTpy6Ye/UKThpcOLuV0n4a+0=";
-+      hash = "sha256-2EwEOYcrLnvAIb6abo1eSGM364TErd28OTCTk2h3ZKw=";
-     };
- 
-     aarch64-linux = fetchurl {
-@@ -121,7 +121,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-aarch64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-aarch64-${version}.tar.xz"
-       ];
--      hash = "sha256-iKy/THMZMqLzgkbXtT0uvqguBoOoxNQ90zK9NAPsuGI=";
-+      hash = "sha256-HWze2n1yjcsXWqPwT8oL5RRmI+XtcC7RpHXAnocQcJo=";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/599376
+base-commit: bf98a541db1e51c271e2f86c85e81cdb7c0c0687
