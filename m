@@ -1,15 +1,22 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.nvm: 3.0.0 -> 3.1.0
-Date: Thu, 10 Dec 2026 19:17:43 +0000
-Message-ID: <600229.merged.1796930263@nixpkgs.nixlore.dev>
-In-Reply-To: <600229@nixpkgs.nixlore.dev>
-References: <600229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleach: mark insecure
+Date: Tue, 08 Dec 2026 19:54:18 +0000
+Message-ID: <599526.c7529316075@nixpkgs.nixlore.dev>
+In-Reply-To: <599526@nixpkgs.nixlore.dev>
+References: <599526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600229
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599526#issuecomment-7529316075
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208195418.cCnOpvlDmQ-WpyqUinglTR2k6eeN0Pwz5Fl3gtAFUuQ@z>
 
-Merged into master as 4ef27c154c4cc17724126a50dbab4a759f17c674.
+@RossSmyth Out of curiosity, which scripts did you use?
+
+Here are some upstream issues about replacing bleach:
+* [ ] matrix-synapse https://github.com/element-hq/synapse/issues/19894
+* [ ] python3Packages.fints https://github.com/raphaelm/python-fints/issues/235
+* [ ] python3Packages.flask-security https://github.com/pallets-eco/flask-security/pull/1252
+* [ ] python3Packages.nbconvert https://github.com/NixOS/nixpkgs/pull/600422
