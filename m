@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitsas: 5.11.1 -> 5.12
-Date: Tue, 08 Dec 2026 10:38:34 +0000
-Message-ID: <598477.c7514275916@nixpkgs.nixlore.dev>
-In-Reply-To: <598477@nixpkgs.nixlore.dev>
-References: <598477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.beets: 2.14.1 -> 2.15.0
+Date: Tue, 08 Dec 2026 11:30:06 +0000
+Message-ID: <598499.merged.1796729406@nixpkgs.nixlore.dev>
+In-Reply-To: <598499@nixpkgs.nixlore.dev>
+References: <598499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598477#issuecomment-7514275916
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598499
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599167
+Merged into master as b228385a8df0c15fd2ad56519c107ba1a0fcded7.
