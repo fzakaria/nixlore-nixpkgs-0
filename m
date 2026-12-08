@@ -1,91 +1,53 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Regclient through 0.11.7 SSRF via BlobHead Descriptor URLs
-Date: Tue, 08 Dec 2026 14:01:08 +0000
-Message-ID: <599275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotenberg: fix libnss3.so lookup in lok
+Date: Tue, 08 Dec 2026 14:01:20 +0000
+Message-ID: <599276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599275
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599276
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3800)
+`lok` dlopens `libnss3.so` with it's bare name, causing `lok` to fail (and consequently `gotenberg`) in environment that doesn't have `libnss3` (e.g. NixOS vm).
 
-## [CVE-2026-142208](https://tracker.security.nixos.org/suggestions/by-id/83223) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142208))
+This is causing failure in Hydra: https://hydra.nixos.org/build/356734346/
 
-**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+## Things done
 
-**Regclient through 0.11.7 SSRF via BlobHead Descriptor URLs**
-Regclient through 0.11.7 contains a server-side request forgery vulnerability in Reg.BlobHead that allows attackers to trigger HEAD requests to loopback or internal hosts via attacker-chosen blob descriptor URLs. Attackers can supply crafted OCI or Docker image tars processed by regctl image import to probe internal services by observing response status or errors.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### References
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- https://github.com/regclient/regclient/blob/v0.11.7/image.go#L1362-L1368 (`technical-description`)
-- https://github.com/regclient/regclient/blob/v0.11.7/scheme/reg/blob.go#L86-L90 (`technical-description`)
-- https://github.com/regclient/regclient/blob/v0.11.7/scheme/reg/blob.go#L122-L150 (`technical-description`)
-- [VulnCheck Advisory: Regclient through 0.11.7 SSRF via BlobHead Descriptor URLs](https://www.vulncheck.com/advisories/regclient-through-0.11.7-ssrf-via-blobhead-descriptor-urls) (`third-party-advisory`)
-
-## Affected packages
-
-- `regbot` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+regbot+in%3Atitle))
-  - 0.12.0@master
-  - 0.11.5@release-26.05
-  - 0.11.7@release-26.11
-- `regctl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+regctl+in%3Atitle))
-  - 0.12.0@master
-  - 0.11.5@release-26.05
-  - 0.11.7@release-26.11
-- `regsync` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+regsync+in%3Atitle))
-  - 0.12.0@master
-  - 0.11.5@release-26.05
-  - 0.11.7@release-26.11
-- `regclient` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+regclient+in%3Atitle))
-  - 0.12.0@master
-  - 0.11.5@release-26.05
-  - 0.11.7@release-26.11
-
-## Affected package maintainers
-
-@maxbrunet
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599275
+GitHub: https://github.com/NixOS/nixpkgs/pull/599276
+base-commit: 031337d1514e5643c136717bcaacfe08aaa52155
