@@ -1,28 +1,29 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
-Date: Tue, 08 Dec 2026 10:06:50 +0000
-Message-ID: <598551.rc4839064745@nixpkgs.nixlore.dev>
-In-Reply-To: <598551.rc4838147731@nixpkgs.nixlore.dev>
-References: <598551@nixpkgs.nixlore.dev> <598551.rc4838147731@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 10:09:04 +0000
+Message-ID: <598551.rc4839091921@nixpkgs.nixlore.dev>
+In-Reply-To: <598551.rc4838444115@nixpkgs.nixlore.dev>
+References: <598551@nixpkgs.nixlore.dev> <598551.rc4838444115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551#discussion_r4839064745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551#discussion_r4839091921
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208100650.x_PsGQKm88lCgFGhewtb5vt61rCumxdzq6Xe8EuhXbc@z>
+Message-ID: <20261208100904.x2hFY3p77kqADtVfWn7yM9a-OefCj7ZUC9xiwYnx2Qo@z>
 
-> diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
-> @@ -67,18 +67,16 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
+> @@ -17,14 +17,19 @@ stdenv.mkDerivation {
 > [...]
-> -      git reset --mixed HEAD
-> -      cmake -DGENERATE_OTTDREV=ON -P cmake/scripts/FindVersion.cmake
-> -      rm -rf .git
+>      rev = "1e64364d323acb8c71285a6fb85d384334e7007d";
+>      deepClone = true;
+> -    hash = "sha256-+MDhBuCPJ/dcKw4/z4PnXXGoNomIz/0QI32XfLR6fK0=";
+> +    leaveDotGit = false;
+> +    hash = "sha256-/FgXd6CxOa/YAvRmGq/hVrTwYl6CSUAUmS1olaFgYn0=";
 > +    postCheckout = ''
-> +      # Keep the CWD for subsequent nix-prefetch-git commands
-> +      (
-> +        cd "$out"
-> +        # When the `tag` argument is passed to to `fetchgit` and `leaveDotGit == false`
+> +      make -C"$out" version | grep "Version: " | sed 's/Version: //' > "$out"/VERSION
+> +      cat "$out"/VERSION
 
-It should read "The given `tag` is fetched when `leaveDotGit == false`."
+I forgot to clean up the `cat`line.
+It was for debugging.
