@@ -1,24 +1,17 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
-Date: Tue, 08 Dec 2026 18:39:22 +0000
-Message-ID: <599003.rc4845797386@nixpkgs.nixlore.dev>
-In-Reply-To: <599003.rc4845509440@nixpkgs.nixlore.dev>
-References: <599003@nixpkgs.nixlore.dev> <599003.rc4845509440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanodbc: 3.0.8 -> 3.0.9
+Date: Tue, 08 Dec 2026 20:48:01 +0000
+Message-ID: <599014.r6249269501@nixpkgs.nixlore.dev>
+In-Reply-To: <599014@nixpkgs.nixlore.dev>
+References: <599014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#discussion_r4845797386
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599014#pullrequestreview-6249269501
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
-> @@ -51,7 +50,6 @@ buildPythonPackage (finalAttrs: {
->      narwhals
->      nh3
->      packaging
-> -    pandas
+Approved.
 
-Oh, some tests use panda. I can add it in the check requirements.
-
-And add the `optional-dependencies` parameter to buildPythonPackage
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
