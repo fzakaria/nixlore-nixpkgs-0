@@ -1,15 +1,15 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 7.0.3 -> 7.0.4
-Date: Tue, 08 Dec 2026 17:11:51 +0000
-Message-ID: <599406.closed.1796749911@nixpkgs.nixlore.dev>
-In-Reply-To: <599406@nixpkgs.nixlore.dev>
-References: <599406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_azurerm: 5.15.0 -> 5.16.0
+Date: Tue, 08 Dec 2026 17:12:45 +0000
+Message-ID: <599487.c7524747401@nixpkgs.nixlore.dev>
+In-Reply-To: <599487@nixpkgs.nixlore.dev>
+References: <599487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599406
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599487#issuecomment-7524747401
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Relevant https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
