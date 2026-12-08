@@ -1,43 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 7.2.0 -> 7.3.1
-Date: Tue, 08 Dec 2026 16:42:10 +0000
-Message-ID: <599485.patch.648c2be9b2e5@nixpkgs.nixlore.dev>
-In-Reply-To: <599485@nixpkgs.nixlore.dev>
-References: <599485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] factorio-experimental: 2.1.26 -> 2.1.27
+Date: Tue, 08 Dec 2026 16:42:16 +0000
+Message-ID: <599386.c7523895621@nixpkgs.nixlore.dev>
+In-Reply-To: <599386@nixpkgs.nixlore.dev>
+References: <599386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599485/commits/648c2be9b2e574147e6073adde14d57006f27f03
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599386#issuecomment-7523895621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/7.2.0...7.3.1
+@Daholli wants to merge this PR.
 
-Changelog: https://github.com/py-pdf/pypdf/blob/7.3.1/CHANGELOG.md
----
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Daholli is a maintainer of all touched packages on the release-26.11 branch.
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index fa51b877f01a..b940bcca2cc1 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -26,7 +26,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "pypdf";
--  version = "7.2.0";
-+  version = "7.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-chgdoLSpE2m7HXaX9Z3wkvZd639vgK7QA4PEQBnkyhM=";
-+    hash = "sha256-vOxOAF+U5I0xUosaOom9nQxO4qqjVLy4uyzRH9trh08=";
-   };
- 
-   outputs = [
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
