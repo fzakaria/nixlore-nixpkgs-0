@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-toolbox: 3.9.2.89815 -> 3.10.0.90010
-Date: Tue, 08 Dec 2026 22:50:04 +0000
-Message-ID: <599616.patch.db9df7f5f81b@nixpkgs.nixlore.dev>
-In-Reply-To: <599616@nixpkgs.nixlore.dev>
-References: <599616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] google-chrome: 158.0.8127.107 -> 159.0.8154.58
+Date: Tue, 08 Dec 2026 22:50:26 +0000
+Message-ID: <599617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599616/commits/db9df7f5f81b7d05bb87bab09a5ec21a82997bb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jetbrains-toolbox/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #599561.
 
-diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-index b2c786e0b7dd..4773a48ce40a 100644
---- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
-+++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "jetbrains-toolbox";
--  version = "3.9.2.89815";
-+  version = "3.10.0.90010";
- 
-   updateScript = ./update.sh;
- 
-@@ -57,9 +57,9 @@ let
-         aarch64 = "-arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-ZQJoH5fxwBJ+S/Kvw2Oart3DgdInOgjnr3Ih82aV0po=";
--        aarch64-linux = "sha256-I7esskFilef31S5bRWkrsfiXu/xDqXI7HXU+k8Gl/ac=";
--        aarch64-darwin = "sha256-qtzKUZgx2aoYBgrZyJmE/H1pGWqfE/Hn3BfkPHCODsI=";
-+        x86_64-linux = "sha256-2mfNFX9vLZCLBmiSALcFgR3KfIkqzDIcBIL76XPeIYc=";
-+        aarch64-linux = "sha256-55wLOvr6byfh3wnZKdFjuo8R9tKLDPHPcX+Ozx+Ut8g=";
-+        aarch64-darwin = "sha256-A+xaDOEIBAx4au9E5exfUbeNrNG1FTp4Rq8pvHKlgqs=";
-       };
-     in
-     selectKernel {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599617
+base-commit: 00cc1c928d2d5110f600e890328b1801a017267b
