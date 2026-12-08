@@ -1,51 +1,35 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <euai@euoi.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update 1000101
-Date: Tue, 08 Dec 2026 16:38:45 +0000
-Message-ID: <599481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update 1000101
+Date: Tue, 08 Dec 2026 16:38:46 +0000
+Message-ID: <599481.patch.db3ca1ffc5cd@nixpkgs.nixlore.dev>
+In-Reply-To: <599481@nixpkgs.nixlore.dev>
+References: <599481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599481/commits/db3ca1ffc5cd3a8813fb5ac0d2602acf7e7524f0
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update mail.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599481
-base-commit: 4f94d7619fd4830b2a1eb9e1844dbfa850b9588f
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eac9d9e91172..a25c76d217fd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -191,10 +191,10 @@
+     email = "salehdiaaahmed@gmail.com";
+   };
+   _1000101 = {
+-    email = "b1000101@pm.me";
++    name = "1000101";
++    email = "euai@euoi.eu";
+     github = "1000101";
+     githubId = 791309;
+-    name = "Jan Hrnko";
+   };
+   _13621 = {
+     name = "13621";
