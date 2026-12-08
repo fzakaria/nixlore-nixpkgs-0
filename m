@@ -1,45 +1,51 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vfblib: 0.12.3 -> 0.12.4
-Date: Tue, 08 Dec 2026 17:52:35 +0000
-Message-ID: <599506.patch.e697fcf9152f@nixpkgs.nixlore.dev>
-In-Reply-To: <599506@nixpkgs.nixlore.dev>
-References: <599506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bottles-unwrapped: 67.7 -> 67.11
+Date: Tue, 08 Dec 2026 17:52:45 +0000
+Message-ID: <599507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599506/commits/e697fcf9152f9f12bc3395a0367cbcd231777486
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599507
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vfblib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/bottlesdevs/Bottles/compare/67.7...67.11
 
-diff --git a/pkgs/development/python-modules/vfblib/default.nix b/pkgs/development/python-modules/vfblib/default.nix
-index 4d45cbf82b63..22ba72d7abb8 100644
---- a/pkgs/development/python-modules/vfblib/default.nix
-+++ b/pkgs/development/python-modules/vfblib/default.nix
-@@ -15,19 +15,19 @@
- 
- buildPythonPackage rec {
-   pname = "vfblib";
--  version = "0.12.3";
-+  version = "0.12.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "LucasFonts";
-     repo = "vfbLib";
-     tag = "v${version}";
--    hash = "sha256-/jPck5hfEXOcYWsatmoQYHBKQLSH4Efw3NMOQuv9ppw=";
-+    hash = "sha256-NgOYdq2aSGNbH1Rm0cpUSuDW3eCMPlTCtR3UA1osAHo=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.13.7,<0.14" "uv_build"
-+      --replace-fail "uv_build>=0.13.12,<0.14" "uv_build"
-   '';
- 
-   build-system = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599507
+base-commit: b303a73d51acc5f7cddbda710b572f2a33efeeb2
