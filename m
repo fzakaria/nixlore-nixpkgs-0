@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-11-27 -> 0-unstable-2026-11-30
-Date: Tue, 08 Dec 2026 13:23:15 +0000
-Message-ID: <598981.merged.1796736195@nixpkgs.nixlore.dev>
-In-Reply-To: <598981@nixpkgs.nixlore.dev>
-References: <598981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hypriv: init at 0.1.0
+Date: Tue, 08 Dec 2026 13:23:23 +0000
+Message-ID: <599049.r6241428218@nixpkgs.nixlore.dev>
+In-Reply-To: <599049@nixpkgs.nixlore.dev>
+References: <599049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598981
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599049#pullrequestreview-6241428218
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0959f537c835aa9d46400559016c71f23c90032.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
