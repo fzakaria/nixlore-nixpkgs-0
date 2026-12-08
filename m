@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fazzi" <faaris.ansari@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] mpd-notification: 0.9.3 -> 0.9.4
-Date: Tue, 08 Dec 2026 06:48:06 +0000
-Message-ID: <599086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mpd-notification: add fazzi as maintainer
+Date: Tue, 08 Dec 2026 06:48:07 +0000
+Message-ID: <599086.patch.7f0114ea8877@nixpkgs.nixlore.dev>
+In-Reply-To: <599086@nixpkgs.nixlore.dev>
+References: <599086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599086/commits/7f0114ea88777689add65156777a67a97644af85
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598773.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d56906ca46c9781dfd76bac1c7aab3a3595b7977)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599086
-base-commit: 370f8a04e2df3a7aa07dc224c70a98a1a3a66695
+ pkgs/by-name/mp/mpd-notification/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/mp/mpd-notification/package.nix b/pkgs/by-name/mp/mpd-notification/package.nix
+index 8c7d75b14c08..91fe9d4304b9 100644
+--- a/pkgs/by-name/mp/mpd-notification/package.nix
++++ b/pkgs/by-name/mp/mpd-notification/package.nix
+@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       CaitlinDavitt
++      fazzi
+       matthiasbeyer
+     ];
+     platforms = lib.platforms.unix;
