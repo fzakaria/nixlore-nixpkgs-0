@@ -1,39 +1,56 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "BlackCorsair" <BlackCorsair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] firefox-esr-153-unwrapped: 153.8.0esr -> 153.9.0esr
-Date: Tue, 08 Dec 2026 23:26:17 +0000
-Message-ID: <599632.patch.57ef9335eb2c@nixpkgs.nixlore.dev>
-In-Reply-To: <599632@nixpkgs.nixlore.dev>
-References: <599632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] localsend: fix missing libz.so.1 at runtime
+Date: Tue, 08 Dec 2026 23:26:34 +0000
+Message-ID: <599633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599632/commits/57ef9335eb2c2b9847f70007ad229e9d56c82d07
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599633
+X-GitHub-Login: BlackCorsair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/153.9.0/releasenotes/
+`localsend_app` fails to launch on NixOS with:
 
-(cherry picked from commit 55402f7b13ec7d2fff8c4150aca0baf684ca3e54)
+```
+/run/current-system/sw/bin/localsend_app: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
+```
+
+`runtimeDependencies = [ zlib ];` in `pkgs/by-name/lo/localsend/linux.nix` has no effect because `buildFlutterApplication` wraps binaries via `makeWrapper` rather than running `autoPatchelfHook`. Adding `${lib.makeLibraryPath [ zlib ]}` to `LD_LIBRARY_PATH` in `extraWrapProgramArgs` makes `libz.so.1` available at runtime.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../networking/browsers/firefox/packages/firefox-esr-153.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-index 83eb2fda98f0..634eb674ce57 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-@@ -8,11 +8,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "153.8.0esr";
-+  version = "153.9.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "b6991b55e4a0bff7320ac5f3db1330ce63e274a9f77c6e7e623713ec05aca8d7433a9acdf3f6e12aa1b2878cd2d2b81e6fe78100a68a5384a2f327e8de5a02ce";
-+    sha512 = "fbb4216481440e9c3ba390c3ca1522d751dfafade5e7c3befcf61a569fe0c7b7563b65d7cb94d817f88b781bc08d7b891d1ffba6f562beee083897c9c5317a23";
-   };
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/599633
+base-commit: e4948e04f22f542b3f1a8c6f28089993a7738ab1
