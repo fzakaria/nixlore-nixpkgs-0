@@ -1,53 +1,56 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups: build with openssl
-Date: Tue, 08 Dec 2026 21:53:27 +0000
-Message-ID: <599589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: build with openssl
+Date: Tue, 08 Dec 2026 21:53:28 +0000
+Message-ID: <599589.patch.2a2e338fb402@nixpkgs.nixlore.dev>
+In-Reply-To: <599589@nixpkgs.nixlore.dev>
+References: <599589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599589/commits/2a2e338fb402254ef8fc63da0ee14d35e3d503e4
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenSSL is supported by cups upstream [1]. OpenSSL is better maintained than gnutls and already supports PQC.
+OpenSSL is supported by cups upstream [1]. OpenSSL is better maintained
+than gnutls and already supports PQC.
 
 [1] https://github.com/OpenPrinting/cups/blob/ef80eeaea51430a055948240eea3f28ef5354edf/config-scripts/cups-tls.m4#L12
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599589
-base-commit: 46e106d01bc019c07a9ec4641ac0f83f4467966f
+ pkgs/by-name/cu/cups/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index 2a39faf06a7e..39385402ce96 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -17,7 +17,7 @@
+   gmp,
+   darwin,
+   libusb1 ? null,
+-  gnutls ? null,
++  openssl ? null,
+   avahi ? null,
+   libpaper ? null,
+   coreutils,
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libpng
+     libtiff
+     libusb1
+-    gnutls
++    openssl
+     libpaper
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+@@ -100,7 +100,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-dbusdir=${placeholder "out"}/share/dbus-1"
+   ]
+   ++ lib.optional (libusb1 != null) "--enable-libusb"
+-  ++ lib.optional (gnutls != null) "--enable-ssl"
++  ++ lib.optionals (openssl != null) [
++    "--enable-ssl"
++    "--with-tls=openssl"
++  ]
+   ++ lib.optional (avahi != null) "--enable-avahi"
+   ++ lib.optional (libpaper != null) "--enable-libpaper";
+ 
