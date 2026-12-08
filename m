@@ -1,19 +1,28 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: 2608 -> 2612, fix updateScript
-Date: Tue, 08 Dec 2026 15:45:02 +0000
-Message-ID: <586798.r6244023789@nixpkgs.nixlore.dev>
-In-Reply-To: <586798@nixpkgs.nixlore.dev>
-References: <586798@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 18:56:48 +0000
+Message-ID: <586798.rc4846036942@nixpkgs.nixlore.dev>
+In-Reply-To: <586798.patch.7285a65f6649@nixpkgs.nixlore.dev>
+References: <586798@nixpkgs.nixlore.dev> <586798.patch.7285a65f6649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586798#pullrequestreview-6244023789
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586798#discussion_r4846036942
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -266,7 +257,12 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    passthru = {
+> -    updateScript = nix-update-script { };
+> +    updateScript = nix-update-script {
+> +      extraArgs = [
+> +        "--version-regex"
+> +        "^FEX-(\\d+)$"
 
-Tested, works well.
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+```suggestion
+        "^FEX-([0-9.]+)$"
+```
