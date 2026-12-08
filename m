@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gearcoleco: 1.8.1 -> 1.8.2
-Date: Tue, 08 Dec 2026 13:36:07 +0000
-Message-ID: <599054.merged.1796736967@nixpkgs.nixlore.dev>
-In-Reply-To: <599054@nixpkgs.nixlore.dev>
-References: <599054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update nitrokey app2
+Date: Tue, 08 Dec 2026 13:46:08 +0000
+Message-ID: <598998.c7518932984@nixpkgs.nixlore.dev>
+In-Reply-To: <598998@nixpkgs.nixlore.dev>
+References: <598998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598998#issuecomment-7518932984
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc0147ba7a954a36a0e5bc509ad17e3cd54258d1.
+I would not do this, since upstream [warned](https://github.com/NixOS/nixpkgs/pull/539029#issuecomment-5918451143) us against it. I would wait for a new release and we've pinged them multiple times, but so far to no avail (there seems to be [some movement](https://github.com/Nitrokey/nitrokey-app2/issues/504) since a few minutes ago).
+
+As you noticed, nitrokey-app2 is currently broken (#589850 which has still not been merged), until there is a new release by upstream.
