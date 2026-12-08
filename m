@@ -1,51 +1,49 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypi-eeprom: 2026.10.30-2712 -> 2026.12.02-2712
-Date: Tue, 08 Dec 2026 22:12:17 +0000
-Message-ID: <599592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raspberrypi-eeprom: 2026.10.30-2712 -> 2026.12.02-2712
+Date: Tue, 08 Dec 2026 22:12:18 +0000
+Message-ID: <599592.patch.8e82002c8ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <599592@nixpkgs.nixlore.dev>
+References: <599592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599592/commits/8e82002c8ecb21ab93b50bd8b44148a93cbede37
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/raspberrypi/rpi-eeprom/releases/tag/v2026.12.02-2712
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599592
-base-commit: a5ac5f7018de9ae14b27c0ce6bc8b05fc657dd16
+ pkgs/by-name/ra/raspberrypi-eeprom/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ra/raspberrypi-eeprom/package.nix b/pkgs/by-name/ra/raspberrypi-eeprom/package.nix
+index a170e9bbedbf..b8107c6f48d7 100644
+--- a/pkgs/by-name/ra/raspberrypi-eeprom/package.nix
++++ b/pkgs/by-name/ra/raspberrypi-eeprom/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raspberrypi-eeprom";
+-  version = "2026.10.30-2712";
++  version = "2026.12.02-2712";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "rpi-eeprom";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZxOZRNi9zYQA/zbM1i8qphl3PkucDvwoMwHfgsBEwTk=";
++    hash = "sha256-zHBoQLM4feRH3l3xwNqsBT0j19Bdi5tE2z4BCLqDZ3s=";
+   };
+ 
+   buildInputs = [ python3 ];
+@@ -30,8 +30,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     # Don't try to verify md5 signatures from /var/lib/dpkg and
+     # fix path to the configuration.
+     substituteInPlace rpi-eeprom-update \
+-      --replace 'IGNORE_DPKG_CHECKSUMS=''${LOCAL_MODE}' 'IGNORE_DPKG_CHECKSUMS=1' \
+-      --replace '/etc/default' '/etc'
++      --replace-fail 'IGNORE_DPKG_CHECKSUMS=''${IGNORE_DPKG_CHECKSUMS:-1}' 'IGNORE_DPKG_CHECKSUMS=1' \
++      --replace-fail '/etc/default' '/etc'
+   '';
+ 
+   installPhase = ''
