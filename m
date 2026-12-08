@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.cache-purge: 3.0.3 -> 4.0.2
-Date: Mon, 07 Dec 2026 12:23:26 +0000
-Message-ID: <577344.merged.1796646206@nixpkgs.nixlore.dev>
-In-Reply-To: <577344@nixpkgs.nixlore.dev>
-References: <577344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: 4.13.0 -> 4.14.0
+Date: Tue, 08 Dec 2026 06:29:58 +0000
+Message-ID: <577478.merged.1796711398@nixpkgs.nixlore.dev>
+In-Reply-To: <577478@nixpkgs.nixlore.dev>
+References: <577478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577344
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577478
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 643701fe0264b59fa3e9067f18768551697f0d9f.
+Merged into staging as 86b47760989b3d77f2990de2177fdd7782a9628e.
