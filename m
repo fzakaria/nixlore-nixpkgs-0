@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpaste: 45.5 -> 51.3
-Date: Thu, 03 Dec 2026 18:02:00 +0000
-Message-ID: <590232.merged.1796320920@nixpkgs.nixlore.dev>
-In-Reply-To: <590232@nixpkgs.nixlore.dev>
-References: <590232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hatoba: init at 0.8.6
+Date: Tue, 08 Dec 2026 10:11:46 +0000
+Message-ID: <590274.c7513602263@nixpkgs.nixlore.dev>
+In-Reply-To: <590274@nixpkgs.nixlore.dev>
+References: <590274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590274#issuecomment-7513602263
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a913b60f96882084234b0cd30659130671a37c0.
+Hello, thanks for your contribution to nixpkgs. This looks to be LLM generated or fully automated. Even with proper disclosure, this goes against our [community guidelines](https://github.com/NixOS/nixpkgs/blob/e0962eb971d9d404dcc76c9d7875b366df969113/CONTRIBUTING.md#transparency).
+
+Closing this now, feel free to ping me to reopen once this fits our contributing guidelines.
