@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Mon, 07 Dec 2026 23:11:08 +0000
-Message-ID: <598757.rc4833427140@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.patch.4b6c3e5ae49f@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.patch.4b6c3e5ae49f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpd-notification: 0.9.3 -> 0.9.4
+Date: Tue, 08 Dec 2026 00:25:28 +0000
+Message-ID: <598773.c7500657360@nixpkgs.nixlore.dev>
+In-Reply-To: <598773@nixpkgs.nixlore.dev>
+References: <598773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4833427140
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598773#issuecomment-7500657360
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/composable_kernel/base.nix b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
-> @@ -95,43 +98,56 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ]
-> +  ++ lib.optionals (gpuTargets != [ ] && !(buildTests || buildExamples)) [
->      # We intentionally set GPU_ARCHS and not AMD/GPU_TARGETS
->      # per readme this is required if archs are dissimilar
->      # In rocm-6.3.x not setting any arch flag worked
->      # but setting dissimilar arches always failed
-> -    "-DGPU_ARCHS=${lib.concatStringsSep ";" gpuTargets}"
-> +    (lib.cmakeFeature "GPU_ARCHS" "${lib.concatStringsSep ";" gpuTargets}")
+yeah, dropping custom installPhase was possible. had to manually set CC and DESTDIR. then mv'd build out of $out/usr into $out.
 
-```suggestion
-    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" gpuTargets))
-```
-No need for the extra string interpolation.
+also, made systemdLibs part optional, and moved discount to nativeBuildInputs
