@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghr-cli: 0.9.1 -> 0.9.2
-Date: Tue, 08 Dec 2026 17:24:10 +0000
-Message-ID: <599484.c7525100883@nixpkgs.nixlore.dev>
-In-Reply-To: <599484@nixpkgs.nixlore.dev>
-References: <599484@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_antigravity-ide_2.9.0_=E2=86=92_2.10.0?=
+Date: Tue, 08 Dec 2026 17:28:07 +0000
+Message-ID: <599497.c7525238101@nixpkgs.nixlore.dev>
+In-Reply-To: <599497@nixpkgs.nixlore.dev>
+References: <599497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599484#issuecomment-7525100883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599497#issuecomment-7525238101
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pborzenkov wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: pborzenkov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: pborzenkov is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I usually wait for the @r-ryantm update because I do not have privileges to merge the PRs, but I can merge the @r-ryantm one's through the nixpkgs-merge-bot. This allows me to merge them even when the other maintainers might be offline.
