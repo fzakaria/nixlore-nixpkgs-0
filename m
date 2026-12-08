@@ -1,80 +1,58 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPAC through 26.07.0 Type Confusion in ils2d_check_changes
-Date: Tue, 08 Dec 2026 14:19:51 +0000
-Message-ID: <599349@nixpkgs.nixlore.dev>
+Subject: Github.com/containers/crun: crun: malicious image can bind-mount an arbitrary host directory into a container across checkpoint/restore
+Date: Tue, 08 Dec 2026 14:19:59 +0000
+Message-ID: <599350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599350
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3862)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3863)
 
-## [CVE-2026-145483](https://tracker.security.nixos.org/suggestions/by-id/85332) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145483))
+## [CVE-2026-115521](https://tracker.security.nixos.org/suggestions/by-id/85335) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115521))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-**GPAC through 26.07.0 Type Confusion in ils2d_check_changes**
-GPAC through 26.07.0 contains a type confusion vulnerability in ils2d_check_changes() that allows attackers to trigger a heap out-of-bounds read by placing an incompatible node in the IndexedLineSet2D coord field. Attackers can craft an XMT/BIFS scene that crashes GPAC when processed, for example by MP4Box -add, causing denial of service.
+**Github.com/containers/crun: crun: malicious image can bind-mount an arbitrary host directory into a container across checkpoint/restore**
+A flaw was found in crun. When configuring container storage, crun's fallback remount mechanism can resolve paths inside the container's environment after changing the root directory. A malicious container image or volume configuration can redirect read-only remount operations away from the container's root filesystem. Consequently, the root filesystem remains writable instead of read-only, allowing container workloads to modify files intended to be protected.
 
 ### References
 
-- https://github.com/gpac/gpac (`product`)
-- https://github.com/gpac/gpac/issues/4075 (`issue-tracking`)
-- https://github.com/gpac/gpac/commit/141167d2d9f71b51e059014bdfc6b96416e1476f (`patch`)
-- https://github.com/gpac/gpac/blob/v26.07.0/src/compositor/mpeg4_geometry_ils2d.c#L48-L67 (`technical-description`)
-- [VulnCheck Advisory: GPAC through 26.07.0 Type Confusion in ils2d_check_changes](https://www.vulncheck.com/advisories/gpac-through-26.07.0-type-confusion-in-ils2d-check-changes) (`third-party-advisory`)
-- https://github.com/sigdevel/pocs/blob/main/res/gpac/MP4Box/228/228_ils2d_check_changes_compositor_mpeg4_geometry_ils2d_c_67.xmt (`exploit`)
+- [RHBZ#2559209](https://bugzilla.redhat.com/show_bug.cgi?id=2559209) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://github.com/containers/crun/releases/tag/1.31
+- https://access.redhat.com/security/cve/CVE-2026-115521 (`x_refsource_REDHAT`, `vdb-entry`)
+- https://github.com/containers/crun/security/advisories/GHSA-jj7h-4c3m-j6wf
 
 ## Affected packages
 
-- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle))
-  - 26.07.0@master
-  - 26.07.0@release-26.05
-  - 26.07.0@release-26.11
-- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle))
-  - 26.07.0-unstable-2026-11-18@master
-  - 26.07.0-unstable-2026-08-04@release-26.05
-  - 26.07.0-unstable-2026-11-18@release-26.11
+- `crun` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+crun+in%3Atitle))
+  - 1.31@master
+  - 1.27.1@release-26.05
+  - 1.31@release-26.11
 
 ## Affected package maintainers
 
-@mgdelacroix, @thesn10
+@saschagrunert, @vdemeester
 
 # Next steps
 
@@ -82,4 +60,4 @@ GPAC through 26.07.0 contains a type confusion vulnerability in ils2d_check_chan
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599349
+GitHub: https://github.com/NixOS/nixpkgs/issues/599350
