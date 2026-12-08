@@ -1,32 +1,24 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: 26.11.0 -> 26.11.1
-Date: Tue, 08 Dec 2026 01:11:45 +0000
-Message-ID: <599036.c7501568365@nixpkgs.nixlore.dev>
-In-Reply-To: <599036@nixpkgs.nixlore.dev>
-References: <599036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] strongswan: 6.1.0 -> 6.2.0
+Date: Tue, 08 Dec 2026 01:12:26 +0000
+Message-ID: <599040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599036#issuecomment-7501568365
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599040
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #598895.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 599036 --additional-package matrix-continuwuity.tests`
-Commit: `8b6106a69331a1e056c13b48e6fc399e572cb472`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- matrix-continuwuity.tests.version
-- matrix-continuwuity.tests.matrix-continuwuity
-
-  ✅ 1 package built:
-
-- matrix-continuwuity
+GitHub: https://github.com/NixOS/nixpkgs/pull/599040
+base-commit: 7fa4f31cdcd27db2c5096451e811bb353dd96fc2
