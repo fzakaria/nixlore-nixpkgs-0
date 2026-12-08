@@ -1,46 +1,55 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 158.0.8127.107 -> 159.0.8154.58
-Date: Tue, 08 Dec 2026 23:01:44 +0000
-Message-ID: <599617.c7534038452@nixpkgs.nixlore.dev>
-In-Reply-To: <599617@nixpkgs.nixlore.dev>
-References: <599617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtracer: 0.6.15 -> 1.0.0
+Date: Tue, 08 Dec 2026 23:04:07 +0000
+Message-ID: <599621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599617#issuecomment-7534038452
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599621
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 00cc1c928d2d5110f600e890328b1801a017267b → 5a86767a4f644b41c95a121b852c03b05f595319
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 00cc1c928d2d5110f600e890328b1801a017267b --head 00cc1c928d2d5110f600e890328b1801a017267b --patch 00cc1c928d2d5110f600e890328b1801a017267b...5a86767a4f644b41c95a121b852c03b05f595319
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Upstream now includes a Cargo.lock, so we can stop vendoring one.
 
-### `x86_64-linux`
+https://github.com/visioncortex/vtracer/blob/1.0.0/CHANGELOG.md
 
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+Part of #327064
 
-### `aarch64-linux`
+## Things done
 
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### `aarch64-darwin`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599621
+base-commit: e49d9cd0209fde9c304bd0a75368e97622219dfe
