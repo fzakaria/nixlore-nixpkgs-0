@@ -1,23 +1,17 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luciole: init at 1.1.0
-Date: Tue, 08 Dec 2026 20:08:22 +0000
-Message-ID: <589626.rc4846996631@nixpkgs.nixlore.dev>
-In-Reply-To: <589626.patch.466de99114a3@nixpkgs.nixlore.dev>
-References: <589626@nixpkgs.nixlore.dev> <589626.patch.466de99114a3@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 20:12:16 +0000
+Message-ID: <589626.r6248391244@nixpkgs.nixlore.dev>
+In-Reply-To: <589626@nixpkgs.nixlore.dev>
+References: <589626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589626#discussion_r4846996631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589626#pullrequestreview-6248391244
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luciole/package.nix b/pkgs/by-name/lu/luciole/package.nix
+Found a few more comments on the previous changes I suggested, attached a unified patch below if you want to `git apply` that instead of going through all these changes manually
 
-```suggestion
-  tomlplusplus,
-  gsettings-desktop-schemas,
-  shared-mime-info,
-```
-
-Goes along with below comments
+[luciole.patch](https://github.com/user-attachments/files/36061879/luciole.patch)
