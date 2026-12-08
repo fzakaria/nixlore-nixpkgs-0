@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trbn1" <trbn1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL_mixer: 1.2.12-unstable-2026-10-28 -> 1.2.12-unstable-2026-11-29
-Date: Tue, 08 Dec 2026 23:41:14 +0000
-Message-ID: <599638.patch.0551324e6ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <599638@nixpkgs.nixlore.dev>
-References: <599638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wallos: init at 5.13.1
+Date: Tue, 08 Dec 2026 23:43:11 +0000
+Message-ID: <599640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599638/commits/0551324e6ef54ebeec1fd24a223c68bdf969f5db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599640
+X-GitHub-Login: trbn1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/SDL_mixer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/ellite/Wallos
 
-diff --git a/pkgs/by-name/sd/SDL_mixer/package.nix b/pkgs/by-name/sd/SDL_mixer/package.nix
-index f4475960eea4..71c602e78702 100644
---- a/pkgs/by-name/sd/SDL_mixer/package.nix
-+++ b/pkgs/by-name/sd/SDL_mixer/package.nix
-@@ -22,7 +22,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL_mixer";
--  version = "1.2.12-unstable-2026-10-28";
-+  version = "1.2.12-unstable-2026-11-29";
- 
-   # word of caution: while there is a somewhat maintained SDL-1.2 branch on
-   # https://github.com/libsdl-org/SDL_mixer, it switches from smpeg to mpg123 which
-@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL_mixer";
--    rev = "16407659fd7a3af53171d6561fd7681593591509";
--    hash = "sha256-tCLnmUyn74wYcB2bRlz6Q3gXTG2uh3HIEgptJiU84BM=";
-+    rev = "f80faaf047ed51e61f9727b7dcc19048f94743d5";
-+    hash = "sha256-qauDHwbStaOoIa+2MP+qwmGtjIY7yef6YYOHxjR5kDQ=";
-   };
- 
-   # Upstream does an okay job bumping these vendor dependencies, and we don't use them in nix anyways.
+Adding package, module and tests for Wallos. Regarding timers, Wallos doesn't contain any cron dispatcher, so I had to mirror the cronjobs from upstream docker image with systemd timers for each job. There are no binary files to run (php service), but apart from the nix tests, I also tested the module/package fully end-to-end on my system and didn't notice any issues.
+
+This also closes the stale request #371200.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599640
+base-commit: 21f8d38110e0ee1b2da1d2c7a284984891e9e898
