@@ -1,20 +1,19 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitMinimal: build without gettext
-Date: Tue, 08 Dec 2026 11:23:33 +0000
-Message-ID: <598661.r6239440073@nixpkgs.nixlore.dev>
-In-Reply-To: <598661@nixpkgs.nixlore.dev>
-References: <598661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_7/10.aotriton: add filtered log build log output
+Date: Tue, 08 Dec 2026 12:26:23 +0000
+Message-ID: <598716.r6240430606@nixpkgs.nixlore.dev>
+In-Reply-To: <598716@nixpkgs.nixlore.dev>
+References: <598716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661#pullrequestreview-6239440073
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598716#pullrequestreview-6240430606
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good! Works fine on my side too (minus musl failing tests on some of its deps, as it often happens).
-One thing I actually realised just now; despite changes to`withGettext`, `gettext` itself should have also not been included in build-time deps unconditionally. Probably something for the next major git release? Not sure if we want to make another PR to target git right now, since it's a build-time only issue, with `gettext` not persisting beyond that.
+Looks reasonable, I see 131113 files compiled in one of the succeeding builds (https://hydra.nixos.org/build/355652520#tabs-summary).
 
-Reviewed-by: dmkhitaryan <dmkhitaryan@users.noreply.github.com>
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
