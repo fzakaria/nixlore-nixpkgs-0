@@ -1,12 +1,12 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python3Packages.vllm: ignore flash-attn Python version check
-Date: Tue, 08 Dec 2026 12:11:35 +0000
-Message-ID: <599214.patch.cb79bb528332@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python3Packages.vllm: add quack-kernels dependency with CUDA
+Date: Tue, 08 Dec 2026 12:11:36 +0000
+Message-ID: <599214.patch.0922ad2d32dd@nixpkgs.nixlore.dev>
 In-Reply-To: <599214@nixpkgs.nixlore.dev>
 References: <599214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599214/commits/cb79bb528332fd68931ed0c1b87e6a35332d45a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599214/commits/0922ad2d32dd5b551af7262614587a56654dccea
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/vllm/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/vllm/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index c119bb63e881..9b4cef70e0da 100644
+index 9b4cef70e0da..d868d6b2ad06 100644
 --- a/pkgs/development/python-modules/vllm/default.nix
 +++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -281,6 +281,15 @@ let
-       })
-     ];
+@@ -98,6 +98,7 @@
+   flashinfer-python,
+   nvidia-cudnn-frontend,
+   nvidia-ml-py,
++  quack-kernels,
+   tokenspeed-mla,
+   # cuda or rocm only
+   xformers,
+@@ -584,10 +585,9 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
+     "fastsafetensors"
+     "instanttensor"
  
-+    # Ignore the python version check because it hard-codes minor versions and
-+    # is often out-of-date
-+    postPatch = ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail \
-+          'set(PYTHON_SUPPORTED_VERSIONS' \
-+          'set(PYTHON_SUPPORTED_VERSIONS "${lib.versions.majorMinor python.version}"'
-+    '';
-+
-     dontConfigure = true;
+-    # QuACK and Cutlass DSL seem to be added only for FA4
++    # Cutlass DSL seems to be added only for FA4
+     # which in our case handles its own deps
+     "nvidia-cutlass-dsl"
+-    "quack-kernels"
  
-     # vllm-flash-attn normally relies on `git submodule update` to fetch cutlass and composable_kernel
+     # Optional Humming kernels for quantization
+     "humming-kernels"
+@@ -672,6 +672,8 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
+     flashinfer-python
+     nvidia-cudnn-frontend
+     nvidia-ml-py
++    # Imported unconditionally by the MiniMax-M3 kernel warmup on CUDA
++    quack-kernels
+     tokenspeed-mla
+   ]
+   ++ lib.optionals (cudaSupport || rocmSupport) [
