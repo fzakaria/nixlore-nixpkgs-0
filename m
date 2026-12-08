@@ -1,27 +1,24 @@
-From: "lair001" <lair001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-starport-9: init at 0.1.0
-Date: Tue, 08 Dec 2026 22:28:35 +0000
-Message-ID: <599602.c7533282862@nixpkgs.nixlore.dev>
-In-Reply-To: <599602@nixpkgs.nixlore.dev>
-References: <599602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] tutanota-desktop: 371.261123.0 -> 375.261202.1
+Date: Tue, 08 Dec 2026 23:08:12 +0000
+Message-ID: <599625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599602#issuecomment-7533282862
-X-GitHub-Login: lair001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599625
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #599595.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 599602`
-Commit: `30b4cc7ca8e477f4c5f34a77a2e1c3506bfbed77`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- release-starport-9
+GitHub: https://github.com/NixOS/nixpkgs/pull/599625
+base-commit: 7d2ef316a3f72a8e10edd1115e9341b35f8bc117
