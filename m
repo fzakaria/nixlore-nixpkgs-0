@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npb: 1.2.2 -> 1.3.0
-Date: Tue, 08 Dec 2026 13:15:45 +0000
-Message-ID: <599056.merged.1796735745@nixpkgs.nixlore.dev>
-In-Reply-To: <599056@nixpkgs.nixlore.dev>
-References: <599056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-vb: 0-unstable-2026-10-12 -> 0-unstable-2026-12-03
+Date: Tue, 08 Dec 2026 13:17:00 +0000
+Message-ID: <599077.r6241321170@nixpkgs.nixlore.dev>
+In-Reply-To: <599077@nixpkgs.nixlore.dev>
+References: <599077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599056
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599077#pullrequestreview-6241321170
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f008ac5b2bceefe8e75f2f337f1438c5bf7ad1aa.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
