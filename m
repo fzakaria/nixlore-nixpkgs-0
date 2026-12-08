@@ -1,85 +1,55 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: build from source instead of .jar files
-Date: Tue, 08 Dec 2026 06:42:53 +0000
-Message-ID: <596297.c7508565644@nixpkgs.nixlore.dev>
-In-Reply-To: <596297@nixpkgs.nixlore.dev>
-References: <596297@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] python3Packages.vllm: fix CUDA build
+Date: Tue, 08 Dec 2026 12:11:26 +0000
+Message-ID: <599214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596297#issuecomment-7508565644
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599214
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208121126.621P5TGUBljMnk9wsSav-23pa8YPuaCg8XeS2Cw6fRY@z>
 
-It builds with this change:
+Fix the CUDA build of `vllm`. Supersedes #572573.
+I opened this to iterate. I don't mind which PR gets merged in the end.
 
-```diff
-diff --git a/pkgs/by-name/jo/josm/package.nix b/pkgs/by-name/jo/josm/package.nix
-index 5acba321639b..85b8fb873be5 100644
---- a/pkgs/by-name/jo/josm/package.nix
-+++ b/pkgs/by-name/jo/josm/package.nix
-@@ -38,13 +38,13 @@ let
-     ];
+cc @amarshall @NixOS/cuda-maintainers
 
-     buildPhase = ''
--      ant bootstrap-workspace
--      ant resolve
-+      ant -Divy.default.ivy.user.dir="$NIX_BUILD_TOP/.ivy2" bootstrap-workspace
-+      ant -Divy.default.ivy.user.dir="$NIX_BUILD_TOP/.ivy2" resolve
-     '';
+## Things done
 
-     installPhase = ''
-       mkdir -p $out/lib
--      cp -r /build/.ivy2/* $out/lib
-+      cp -r $NIX_BUILD_TOP/.ivy2/* $out/lib
-       cp -r tools/ $out/lib
-       # Remove timestamps from various files
-       sed -r -i "/^#(Mon|Tue|Wed|Thu|Fri|Sat|Sun).*/d" $(find $out/lib -type f -name \*.properties)
-@@ -56,7 +56,7 @@ let
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-A0MVkTiilm44m2WgefpHOV5xbd0grtk+RnPP6p8y4Mw=";
-+    outputHash = if stdenv.hostPlatform.isLinux then "sha256-A0MVkTiilm44m2WgefpHOV5xbd0grtk+RnPP6p8y4Mw=" else "sha256-NYrTfx2Fd8q9upi9ksqX6SCqbCrWkUyGB+FoNhgUGO8=";
-     meta.sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-   };
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@@ -73,10 +73,10 @@ stdenv.mkDerivation {
-   ];
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-   postPatch = ''
--    mkdir -p /build/.ivy2/cache ./tools/
--    cp -r ${rdeps}/lib/cache/* /build/.ivy2/cache
-+    mkdir -p $NIX_BUILD_TOP/.ivy2/cache ./tools/
-+    cp -r ${rdeps}/lib/cache/* $NIX_BUILD_TOP/.ivy2/cache
-     cp -r ${rdeps}/lib/tools/* ./tools/
--    chmod -R 755 /build/.ivy2/cache/
-+    chmod -R 755 $NIX_BUILD_TOP/.ivy2/cache/
-   '';
-
-   nativeBuildInputs = [
-@@ -89,19 +89,18 @@ stdenv.mkDerivation {
-
-   buildPhase = ''
-     runHook preBuild
--    ant dist -Doffline=true
-+    ant dist -Doffline=true -Divy.default.ivy.user.dir="$NIX_BUILD_TOP/.ivy2"
-     runHook postBuild
-   '';
-
-   installPhase = ''
--    cp -r native/linux/tested/usr/share $out
-+    ${lib.optionalString stdenv.hostPlatform.isLinux "cp -r native/linux/tested/usr/share $out"}
-     install -Dm644 ./dist/josm-custom.jar $out/share/josm/josm.jar
-
-     # Add libXxf86vm to path because it is needed by at least Kendzi3D plugin
-     # The GTK file chooser needs the gtk3 gsettings schemas
--    makeWrapper ${jre}/bin/java $out/bin/josm \
-+    makeWrapper ${jre}/bin/java $out/bin/josm ${lib.optionalString stdenv.hostPlatform.isLinux ''--prefix LD_LIBRARY_PATH ":" "${libxxf86vm}/lib"''} \
-       --add-flags "${baseJavaOpts} ${extraJavaOpts} -jar $out/share/josm/josm.jar" \
--      --prefix LD_LIBRARY_PATH ":" '${libxxf86vm}/lib' \
-       --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
-       --prefix _JAVA_AWT_WM_NONREPARENTING : 1 \
-       --prefix _JAVA_OPTIONS " " "-Dawt.useSystemAAFontSettings=gasp"
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599214
+base-commit: e111ac1b79a946977ef64e16320fb1f46c31dae1
