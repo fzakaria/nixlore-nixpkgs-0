@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pixelfed through 0.15.2 Remote Profile Deletion via DeleteWorker Signature Check
-Date: Tue, 08 Dec 2026 14:20:09 +0000
-Message-ID: <599352@nixpkgs.nixlore.dev>
+Subject: Traccar 5.5 before 6.18.0 Login Denial of Service via LoginService.login
+Date: Tue, 08 Dec 2026 14:20:19 +0000
+Message-ID: <599353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599353
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3865)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3866)
 
-## [CVE-2026-144668](https://tracker.security.nixos.org/suggestions/by-id/85360) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144668))
+## [CVE-2026-144618](https://tracker.security.nixos.org/suggestions/by-id/85408) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144618))
 
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,26 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Pixelfed through 0.15.2 Remote Profile Deletion via DeleteWorker Signature Check**
-Pixelfed through 0.15.2 contains an improper authentication vulnerability in DeleteWorker::verifySignature that allows remote attackers to delete other same-host remote profiles by failing to bind the signer to the activity actor. Attackers with an account on a multi-user remote instance can sign a Delete activity naming another account on that instance, removing the victim's cached profile and locally stored federated data.
+**Traccar 5.5 before 6.18.0 Login Denial of Service via LoginService.login**
+Traccar 5.5 before 6.18.0 contains a login field collision vulnerability in LoginService.login that allows authenticated non-administrator users to lock other users out of password login by setting their login to a victim's email. Attackers can update their own login through PUT /api/users/{id} so the victim's password checks against the attacker's record via POST /api/session or HTTP Basic authentication.
 
 ### References
 
-- https://github.com/pixelfed/pixelfed/commit/a782bba6363838a04883de8685499576ad8ba3ce (`patch`)
-- https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Jobs/InboxPipeline/DeleteWorker.php#L85-L106 (`technical-description`)
-- https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Jobs/InboxPipeline/DeleteWorker.php#L175-L200 (`technical-description`)
-- [VulnCheck Advisory: Pixelfed through 0.15.2 Remote Profile Deletion via DeleteWorker Signature Check](https://www.vulncheck.com/advisories/pixelfed-through-0.15.2-remote-profile-deletion-via-deleteworker-signature-check) (`third-party-advisory`)
+- [Traccar v6.18.0 Release Notes](https://github.com/traccar/traccar/releases/tag/v6.18.0) (`release-notes`)
+- https://github.com/traccar/traccar/commit/b5214393c5a33f2f8e043a887721a29da154cbc1 (`patch`)
+- [VulnCheck Advisory: Traccar 5.5 before 6.18.0 Login Denial of Service via LoginService.login](https://www.vulncheck.com/advisories/traccar-5.5-before-6.18.0-login-denial-of-service-via-loginservice-login) (`third-party-advisory`)
+- https://github.com/traccar/traccar/blob/v6.17.0/src/main/java/org/traccar/api/security/LoginService.java#L123-L141 (`technical-description`)
+- https://github.com/traccar/traccar/blob/v6.17.0/src/main/java/org/traccar/api/security/PermissionsService.java#L180-L185 (`technical-description`)
 
 ## Affected packages
 
-- `pixelfed` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pixelfed+in%3Atitle))
-  - 0.15.2@master
-  - 0.15.2@release-26.05
-  - 0.15.2@release-26.11
+- `traccar` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+traccar+in%3Atitle))
+  - 6.18.0@master
+  - 6.17.0@release-26.05
+  - 6.18.0@release-26.11
 
 ## Affected package maintainers
 
-@phanirithvij, @eljamm, @Prince213, @ethancedwards8
+@ungeskriptet, @frederictobiasc
 
 # Next steps
 
@@ -76,4 +77,4 @@ Pixelfed through 0.15.2 contains an improper authentication vulnerability in Del
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599352
+GitHub: https://github.com/NixOS/nixpkgs/issues/599353
