@@ -1,37 +1,37 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DjVuLibre through 3.5.30.1 Infinite Loop via DjVuMessageLite::InsertArg
-Date: Tue, 08 Dec 2026 16:05:04 +0000
-Message-ID: <599452@nixpkgs.nixlore.dev>
+Subject: Dragonfly through 2.1.0 Pre-Authentication Memory Exhaustion via RESP Bulk Length Header
+Date: Tue, 08 Dec 2026 16:05:07 +0000
+Message-ID: <599453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599453
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3920)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3921)
 
-## [CVE-2026-145799](https://tracker.security.nixos.org/suggestions/by-id/86436) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145799))
+## [CVE-2026-145820](https://tracker.security.nixos.org/suggestions/by-id/86444) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145820))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
+- User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
+- Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
@@ -49,26 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**DjVuLibre through 3.5.30.1 Infinite Loop via DjVuMessageLite::InsertArg**
-DjVuLibre through 3.5.30.1 contains an infinite loop vulnerability in DjVuMessageLite::InsertArg() that allows attackers to cause denial of service via crafted DjVu files. Attackers can embed an INCL chunk naming a missing component containing "%0!", causing ddjvuapi-based viewers and thumbnailers to hang at 100% CPU.
+**Dragonfly through 2.1.0 Pre-Authentication Memory Exhaustion via RESP Bulk Length Header**
+Dragonfly through 2.1.0 contains a memory exhaustion vulnerability in RespSrvParser::ParseArg that allows remote unauthenticated attackers to force 1 MiB preallocation per connection via RESP bulk length headers. Attackers can open many connections sending small $1048576 headers before authentication, bypassing maxmemory accounting to exhaust host memory and crash the server.
 
 ### References
 
-- https://sourceforge.net/p/djvu/bugs/373/ (`issue-tracking`)
-- https://sourceforge.net/p/djvu/djvulibre-git/ci/5099075399386c6878e29cc925003ca9c963d4ad/ (`patch`)
-- https://sourceforge.net/p/djvu/djvulibre-git/ci/release.3.5.30.1/tree/libdjvu/DjVuMessageLite.cpp (`technical-description`)
-- [VulnCheck Advisory: DjVuLibre through 3.5.30.1 Infinite Loop via DjVuMessageLite::InsertArg](https://www.vulncheck.com/advisories/djvulibre-through-3.5.30.1-infinite-loop-via-djvumessagelite-insertarg) (`third-party-advisory`)
+- https://github.com/dragonflydb/dragonfly/pull/8882 (`patch`, `issue-tracking`)
+- https://github.com/dragonflydb/dragonfly/blob/v2.1/src/common/backed_args.h#L114-L118 (`technical-description`)
+- https://github.com/dragonflydb/dragonfly/commit/a7d94f878c8ec27c0f6ed0651c41f2b06b5fa59f (`patch`)
+- https://github.com/dragonflydb/dragonfly/blob/v2.1/src/facade/resp_srv_parser.cc#L253-L279 (`technical-description`)
+- [VulnCheck Advisory: Dragonfly through 2.1.0 Pre-Authentication Memory Exhaustion via RESP Bulk Length Header](https://www.vulncheck.com/advisories/dragonfly-through-2.1.0-pre-authentication-memory-exhaustion-via-resp-bulk-length-header) (`third-party-advisory`)
 
 ## Affected packages
 
-- `djvulibre` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+djvulibre+in%3Atitle))
-  - 3.5.30@master
-  - 3.5.29@release-26.05
-  - 3.5.30@release-26.11
+- `dragonflydb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dragonflydb+in%3Atitle))
+  - 1.39.0@master
+  - 1.39.0@release-26.05
+  - 1.39.0@release-26.11
 
 ## Affected package maintainers
 
-@Anton-Latukha
+@typedrat, @Yureien
 
 # Next steps
 
@@ -76,4 +77,4 @@ DjVuLibre through 3.5.30.1 contains an infinite loop vulnerability in DjVuMessag
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599452
+GitHub: https://github.com/NixOS/nixpkgs/issues/599453
