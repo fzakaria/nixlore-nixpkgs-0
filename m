@@ -1,30 +1,26 @@
-From: "valankar" <31250800+valankar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Correct statement on PostgresSQL version change
-Date: Tue, 08 Dec 2026 14:37:17 +0000
-Message-ID: <599360.patch.26663f208010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Correct statement on PostgresSQL version change
+Date: Tue, 08 Dec 2026 14:38:11 +0000
+Message-ID: <599360.r6242732325@nixpkgs.nixlore.dev>
 In-Reply-To: <599360@nixpkgs.nixlore.dev>
 References: <599360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599360/commits/26663f208010d143c3cdb54d277eba35350984c2
-X-GitHub-Login: valankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599360#pullrequestreview-6242732325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/config-file.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/configuration/config-file.section.md b/nixos/doc/manual/configuration/config-file.section.md
-index 15e263516995..772dcca09781 100644
---- a/nixos/doc/manual/configuration/config-file.section.md
-+++ b/nixos/doc/manual/configuration/config-file.section.md
-@@ -189,6 +189,6 @@ Packages
-     ```
- 
-     The latter option definition changes the default PostgreSQL package
--    used by NixOS's PostgreSQL service to 14.x. For more information on
-+    used by NixOS's PostgreSQL service to 18.x. For more information on
-     packages, including how to add new ones, see
-     [](#sec-custom-packages).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
