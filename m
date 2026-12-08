@@ -1,29 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gensio 2.1.2 through 2.8.15 and 3.0.0 before 3.0.5 Heap Memory Disclosure via mux
-Date: Tue, 08 Dec 2026 16:05:23 +0000
-Message-ID: <599456@nixpkgs.nixlore.dev>
+Subject: Jupyter nbconvert 7.17.1 through 7.17.2 Arbitrary File Read via embed_images Symlink Bypass
+Date: Tue, 08 Dec 2026 16:05:29 +0000
+Message-ID: <599457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599457
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3924)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3925)
 
-## [CVE-2026-145801](https://tracker.security.nixos.org/suggestions/by-id/86462) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145801))
+## [CVE-2026-145830](https://tracker.security.nixos.org/suggestions/by-id/86477) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145830))
 
-**8.8 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -31,10 +31,10 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,27 +49,29 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**gensio 2.1.2 through 2.8.15 and 3.0.0 before 3.0.5 Heap Memory Disclosure via mux**
-gensio 2.1.2 through 2.8.15 and 3.0.0 before 3.0.5 contains an integer underflow vulnerability in lib/gensio_mux.c that allows remote peers to read heap memory by closing a mux channel mid-write. Attackers can stall reading until a message is in flight then send MUX_CLOSE_CHANNEL, receiving up to 64 KB of heap memory before an assertion crash.
+**Jupyter nbconvert 7.17.1 through 7.17.2 Arbitrary File Read via embed_images Symlink Bypass**
+Jupyter nbconvert 7.17.1 through 7.17.2 contains a path traversal vulnerability that allows attackers to read files by bypassing the IPythonRenderer._src_to_base64 containment check with symbolic links. Attackers can supply a notebook directory containing a symlinked image so HTMLExporter with embed_images base64-embeds files readable by the converting user into generated HTML.
 
 ### References
 
-- [gensio v3.0.5 Release Notes](https://github.com/cminyard/gensio/releases/tag/v3.0.5) (`release-notes`)
-- [GitHub Security Advisory (GHSA-wj9x-vf3p-jwx4)](https://github.com/cminyard/gensio/security/advisories/GHSA-wj9x-vf3p-jwx4) (`vendor-advisory`)
-- https://github.com/cminyard/gensio/blob/v3.0.4/lib/gensio_mux.c#L2449-L2464 (`technical-description`)
-- https://github.com/cminyard/gensio/commit/fb51d16b01210f25e69324b58562deb0b306b2c4 (`patch`)
-- [VulnCheck Advisory: gensio 2.1.2 through 2.8.15 and 3.0.0 before 3.0.5 Heap Memory Disclosure via mux](https://www.vulncheck.com/advisories/gensio-2.1.2-through-2.8.15-and-3.0.0-before-3.0.5-heap-memory-disclosure-via-mux) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-7jqv-fw35-gmx9)](https://github.com/jupyter/nbconvert/security/advisories/GHSA-7jqv-fw35-gmx9) (`related`, `vendor-advisory`)
+- https://github.com/jupyter/nbconvert/blob/v7.17.2/nbconvert/filters/markdown_mistune.py#L433-L449 (`technical-description`)
+- [VulnCheck Advisory: Jupyter nbconvert 7.17.1 through 7.17.2 Arbitrary File Read via embed_images Symlink Bypass](https://www.vulncheck.com/advisories/jupyter-nbconvert-7.17.1-through-7.17.2-arbitrary-file-read-via-embed-images-symlink-bypass) (`third-party-advisory`)
 
 ## Affected packages
 
-- `gensio` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gensio+in%3Atitle))
-  - 3.0.2@master
-  - 3.0.2@release-26.05
-  - 3.0.2@release-26.11
+- `python313Packages.nbconvert` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.nbconvert+in%3Atitle))
+  - 7.17.1@master
+  - 7.17.1@release-26.05
+  - 7.17.1@release-26.11
+- `python314Packages.nbconvert` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.nbconvert+in%3Atitle))
+  - 7.17.1@master
+  - 7.17.1@release-26.05
+  - 7.17.1@release-26.11
 
 ## Affected package maintainers
 
-@Emantor, @sarcasticadmin
+@GaetanLepage, @natsukium, @haansn08, @thomasjm
 
 # Next steps
 
@@ -77,4 +79,4 @@ gensio 2.1.2 through 2.8.15 and 3.0.0 before 3.0.5 contains an integer underflow
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599456
+GitHub: https://github.com/NixOS/nixpkgs/issues/599457
