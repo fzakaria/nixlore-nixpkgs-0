@@ -1,91 +1,38 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "Acconut" <Acconut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nftables: run commands directly to avoid scripts
-Date: Tue, 08 Dec 2026 20:51:53 +0000
-Message-ID: <599566.patch.e603cf39def4@nixpkgs.nixlore.dev>
-In-Reply-To: <599566@nixpkgs.nixlore.dev>
-References: <599566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] tusd: 2.9.2 -> 2.10.4
+Date: Tue, 08 Dec 2026 20:55:14 +0000
+Message-ID: <599567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599566/commits/e603cf39def42431c8d4001f04a766046df512c5
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599567
+X-GitHub-Login: Acconut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/networking/nftables.nix  | 31 +++++++------------
- 1 file changed, 12 insertions(+), 19 deletions(-)
+Manual backport of #595816 to `release-26.05`.
 
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index 6f8cef316360..9c644f9a9864 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -298,7 +298,7 @@ in
-       serviceConfig =
-         let
-           enabledTables = lib.filterAttrs (_: table: table.enable) cfg.tables;
--          deletionsScript = pkgs.writeScript "nftables-deletions" ''
-+          deletionsScript = pkgs.writeText "nftables-deletions" ''
-             ${
-               if cfg.flushRuleset then
-                 "flush ruleset"
-@@ -313,21 +313,13 @@ in
-             ${cfg.extraDeletions}
-           '';
-           deletionsScriptVar = "/run/nftables/deletions.nft";
--          makeDeletions = "${pkgs.nftables}/bin/nft -f ${deletionsScriptVar}";
--          ensureDeletions = pkgs.writeShellScript "nftables-ensure-deletions" ''
--            touch ${deletionsScriptVar}
--          '';
--          saveDeletionsScript = pkgs.writeShellScript "nftables-save-deletions" ''
--            cp ${deletionsScript} ${deletionsScriptVar}
--          '';
--          cleanupDeletionsScript = pkgs.writeShellScript "nftables-cleanup-deletions" ''
--            rm ${deletionsScriptVar}
--          '';
-+          makeDeletions = "${lib.getExe pkgs.nftables} -f ${deletionsScriptVar}";
-+          ensureDeletions = "${lib.getExe' pkgs.coreutils "touch"} ${deletionsScriptVar}";
-+          saveDeletions = "${lib.getExe' pkgs.coreutils "cp"} ${deletionsScript} ${deletionsScriptVar}";
-+          cleanupDeletions = "${lib.getExe' pkgs.coreutils "rm"} ${deletionsScriptVar}";
-           rulesScript = pkgs.writeTextFile {
-             name = "nftables-rules";
--            executable = true;
-             text = ''
--              #! ${pkgs.nftables}/bin/nft -f
-               # previous deletions, if any
-               include "${deletionsScriptVar}"
-               # current deletions
-@@ -362,26 +354,27 @@ in
-                 )
-               }
-               LD_PRELOAD="${pkgs.buildPackages.libredirect}/lib/libredirect.so ${pkgs.buildPackages.lklWithFirewall.lib}/lib/liblkl-hijack.so" \
--                ${pkgs.buildPackages.nftables}/bin/nft --check --file ruleset.conf
-+                ${lib.getExe pkgs.buildPackages.nftables} --check --file ruleset.conf
-             '';
-           };
-+          loadRules = "${lib.getExe pkgs.nftables} -f ${rulesScript}";
-         in
-         {
-           Type = "oneshot";
-           RemainAfterExit = true;
-           ExecStart = [
-             ensureDeletions
--            rulesScript
-+            loadRules
-           ];
--          ExecStartPost = saveDeletionsScript;
-+          ExecStartPost = saveDeletions;
-           ExecReload = [
-             ensureDeletions
--            rulesScript
--            saveDeletionsScript
-+            loadRules
-+            saveDeletions
-           ];
-           ExecStop = [
-             makeDeletions
--            cleanupDeletionsScript
-+            cleanupDeletions
-           ];
-           RuntimeDirectory = "nftables";
-           RuntimeDirectoryPreserve = true;
+Auto-backport failed because this branch still had tusd 2.9.2 (cherry-pick expected 2.10.2). Same package update as on master / the successful [26.11 backport](https://github.com/NixOS/nixpkgs/pull/599564).
+
+Fixes https://github.com/NixOS/nixpkgs/issues/599408 (CVE-2026-144622 / [GHSA-xgf2-wxx4-3r42](https://github.com/tus/tusd/security/advisories/GHSA-xgf2-wxx4-3r42); also covers [GHSA-4jc4-7xx3-gfcv](https://github.com/tus/tusd/security/advisories/GHSA-4jc4-7xx3-gfcv)). Earliest fixed upstream release is 2.10.3.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) (draft; assisted by Cursor for the version/hash bump and PR text — please review before marking ready).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR once it is marked ready.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599567
+base-commit: 90a8885c6896a1503822d5fd7761fecf51438c48
