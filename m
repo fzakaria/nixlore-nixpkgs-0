@@ -1,52 +1,28 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-licenses: drop wrapper
-Date: Tue, 08 Dec 2026 13:12:57 +0000
-Message-ID: <599237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-licenses: drop wrapper
+Date: Tue, 08 Dec 2026 13:15:28 +0000
+Message-ID: <599237.rc4841302905@nixpkgs.nixlore.dev>
+In-Reply-To: <599237.patch.f1bc96682160@nixpkgs.nixlore.dev>
+References: <599237@nixpkgs.nixlore.dev> <599237.patch.f1bc96682160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237#discussion_r4841302905
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208131257.VuemJVFqQkmiqLxf1n7qhAI3KK2xa-FfJ0ERf6f7Rg4@z>
+Message-ID: <20261208131528.cUv5gk6aSB2VrtbaMdnHLAWFgyfPFH85N9G2LGtF6p8@z>
 
-The wrapper causes issues with programs who need to inspect the original binary. (like #585575)
+> diff --git a/pkgs/by-name/go/go-licenses/package.nix b/pkgs/by-name/go/go-licenses/package.nix
+> @@ -1,56 +1,33 @@
+> [...]
+> -
+> -    # workaround empty output when GOROOT differs from built environment
+> -    # see https://github.com/google/go-licenses/issues/149
+> +  postBuild = ''
+> +    rm $out/bin/go-licenses
+> +    cp ${lib.getExe go-licenses-unwrapped} $out/bin/go-licenses
+>      wrapProgram "$out/bin/go-licenses" \
+>        --set GOROOT '${go}/share/go'
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/599237
-base-commit: b7f100a4f70238f874a474b966cdf3377bed3f80
+This is only required if no go is available? Maybe we should just drop that entirely.
