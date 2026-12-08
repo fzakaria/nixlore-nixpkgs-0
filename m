@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Out-of-bounds write in Hyprland zwlr_virtual_pointer_v1 protocol implementation
-Date: Tue, 08 Dec 2026 14:15:50 +0000
-Message-ID: <599338@nixpkgs.nixlore.dev>
+Subject: PostGIS through 3.7.0 Out-of-Bounds Read via rtpg_chartrim in ST_Reclass
+Date: Tue, 08 Dec 2026 14:15:56 +0000
+Message-ID: <599339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599339
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3856)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3857)
 
-## [CVE-2026-129782](https://tracker.security.nixos.org/suggestions/by-id/85262) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-129782))
+## [CVE-2026-144605](https://tracker.security.nixos.org/suggestions/by-id/85264) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144605))
 
-**7.3 HIGH** | CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,24 +49,46 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Out-of-bounds write in Hyprland zwlr_virtual_pointer_v1 protocol implementation**
-Out-of-bounds write in the zwlr_virtual_pointer_v1 protocol implementation of Hyprland for Linux, versions 0.56.0 through 0.56.2. The axis request handlers validate the index from the previous request instead of the one received in the current request, and use the latter without validation to access fixed-size structures. A local process with access to the session's Wayland socket could cause the compositor to crash, terminating the graphical session. In certain builds and configurations, this could also lead to code execution within the compositor process. This issue has been fixed in version 0.57.0.
+**PostGIS through 3.7.0 Out-of-Bounds Read via rtpg_chartrim in ST_Reclass**
+PostGIS through 3.7.0 contains an out-of-bounds read vulnerability in rtpg_chartrim that allows low-privileged database roles to read past string bounds by supplying delimiter-only ST_Reclass range tokens. Attackers can pass a reclass expression containing a token such as '()' so the trim loops overrun the string, aborting queries or crashing the backend.
 
 ### References
 
-- https://github.com/hyprwm/Hyprland/pull/16438 (`patch`)
-- https://www.incibe.es/en/incibe-cert/notices/aviso/out-bounds-write-hyprland-hyprwm
+- https://github.com/postgis/postgis/commit/54ee375b4d06d713d9524e9493a30f36eeac091d (`patch`)
+- https://github.com/postgis/postgis/blob/3.7.0/raster/rt_pg/rtpg_internal.c#L109-L137 (`technical-description`)
+- [VulnCheck Advisory: PostGIS through 3.7.0 Out-of-Bounds Read via rtpg_chartrim in ST_Reclass](https://www.vulncheck.com/advisories/postgis-through-3.7.0-out-of-bounds-read-via-rtpg-chartrim-in-st-reclass) (`third-party-advisory`)
 
 ## Affected packages
 
-- `hyprland` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+hyprland+in%3Atitle))
-  - 0.57.2@master
-  - 0.55.4@release-26.05
-  - 0.57.2@release-26.11
+- `postgresqlPackages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresqlPackages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql14Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql14Packages.postgis+in%3Atitle))
+  - 3.6.4@release-26.05
+- `postgresql15Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql15Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql16Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql16Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql17Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql17Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql18Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql18Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql19Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql19Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.11
 
 ## Affected package maintainers
 
-@donovanglover, @fufexan, @khaneliman, @NotAShelf, @JohnRTitor
+@nh2, @willcohen, @imincik, @l0b0, @nialov, @sikmir, @autra
 
 # Next steps
 
@@ -74,4 +96,4 @@ Out-of-bounds write in the zwlr_virtual_pointer_v1 protocol implementation of Hy
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599338
+GitHub: https://github.com/NixOS/nixpkgs/issues/599339
