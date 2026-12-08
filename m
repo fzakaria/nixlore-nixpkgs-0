@@ -1,15 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: drop taglib_1
-Date: Tue, 08 Dec 2026 13:25:03 +0000
-Message-ID: <598705.c7518376081@nixpkgs.nixlore.dev>
-In-Reply-To: <598705@nixpkgs.nixlore.dev>
-References: <598705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: add clang for build machine to fix cross builds
+Date: Tue, 08 Dec 2026 14:02:17 +0000
+Message-ID: <598687.r6242081252@nixpkgs.nixlore.dev>
+In-Reply-To: <598687@nixpkgs.nixlore.dev>
+References: <598687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598705#issuecomment-7518376081
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598687#pullrequestreview-6242081252
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm quite sorry for these slight inaccuracies in time and position 🙈)
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
