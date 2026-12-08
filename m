@@ -1,24 +1,69 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] radicale: 3.9.2 -> 3.9.3
-Date: Tue, 08 Dec 2026 11:06:31 +0000
-Message-ID: <599191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicale: 3.9.2 -> 3.9.3
+Date: Tue, 08 Dec 2026 11:06:32 +0000
+Message-ID: <599191.patch.e7716f1efc20@nixpkgs.nixlore.dev>
+In-Reply-To: <599191@nixpkgs.nixlore.dev>
+References: <599191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599191/commits/e7716f1efc2002851965fa730af3d709dc07eb53
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599042.
+Diff: https://github.com/Kozea/Radicale/compare/v3.9.2...v3.9.3
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/Kozea/Radicale/releases/tag/v3.9.3
+(cherry picked from commit 2b1340b3b9926d2e1837e8e617acd7afcb5dd5dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599191
-base-commit: 1a6596af4f51ae584ab5575a343810914aaa1908
+ pkgs/by-name/ra/radicale/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
+index 977c43676aa5..c07e9890434a 100644
+--- a/pkgs/by-name/ra/radicale/package.nix
++++ b/pkgs/by-name/ra/radicale/package.nix
+@@ -8,33 +8,37 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "radicale";
+-  version = "3.9.2";
++  version = "3.9.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Kozea";
+     repo = "Radicale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fu9ITFgxEOc/P9PicK3OPV+UD/ZLNuv1RZbktAtggOg=";
++    hash = "sha256-wqnumb/i25CWFYi2LA7YE2phosOzESHzZge7+RAQk84=";
+   };
+ 
+   build-system = with python3.pkgs; [
+     setuptools
+   ];
+ 
++  pythonRelaxDeps = [
++    "passlib"
++  ];
++
+   dependencies =
+     with python3.pkgs;
+     [
+       defusedxml
+-      libpass
++      passlib
+       vobject
+       pika
+       requests
+       ldap3
+       python-pam
+     ]
+-    ++ libpass.optional-dependencies.argon2
+-    ++ libpass.optional-dependencies.bcrypt;
++    ++ passlib.optional-dependencies.argon2
++    ++ passlib.optional-dependencies.bcrypt;
+ 
+   optional-dependencies = {
+     h2 = [ python3.pkgs.hypercorn ];
