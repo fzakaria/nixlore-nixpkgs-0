@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] corepack: 0.36.0 -> 0.37.0
+Subject: Re: [PATCH 0/1] [Backport release-26.11] corepack: 0.36.0 -> 0.37.0
 Date: Tue, 08 Dec 2026 11:13:49 +0000
-Message-ID: <599183.c7515110440@nixpkgs.nixlore.dev>
-In-Reply-To: <599183@nixpkgs.nixlore.dev>
-References: <599183@nixpkgs.nixlore.dev>
+Message-ID: <599184.c7515110083@nixpkgs.nixlore.dev>
+In-Reply-To: <599184@nixpkgs.nixlore.dev>
+References: <599184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599183#issuecomment-7515110440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599184#issuecomment-7515110083
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: aduh95 is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: aduh95 is a maintainer of all touched packages on the release-26.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
