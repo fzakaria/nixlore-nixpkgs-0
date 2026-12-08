@@ -1,12 +1,12 @@
 From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.qc71_laptop: install module through modules_install
-Date: Tue, 08 Dec 2026 05:03:43 +0000
-Message-ID: <588440.c7506591489@nixpkgs.nixlore.dev>
-In-Reply-To: <588440@nixpkgs.nixlore.dev>
-References: <588440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.rtl8821cu: install module through modules_install
+Date: Tue, 08 Dec 2026 05:18:00 +0000
+Message-ID: <588465.c7506864835@nixpkgs.nixlore.dev>
+In-Reply-To: <588465@nixpkgs.nixlore.dev>
+References: <588465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440#issuecomment-7506591489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588465#issuecomment-7506864835
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 588440`
-Commit: `c462aaccb1e7d96ddfbb105c71c5f4a68883481a`
+Command: `nixpkgs-review pr 588465`
+Commit: `5101ab170c4510c542514e248fe0ec4b9962437b`
 
 ---
 ### `x86_64-linux`
 
-  ⏩ 1 package marked as broken and skipped:
+  ⏩ 10 packages marked as broken and skipped:
 
-- linuxKernel.packages.linux_6_1.qc71_laptop
+- linuxKernel.packages.linux_6_1.rtl8821cu
+- linuxKernel.packages.linux_6_6.rtl8821cu
+- linuxKernel.packages.linux_7_3.rtl8821cu
+- linuxKernel.packages.linux_xanmod_latest.rtl8821cu
+- linuxKernel.packages.linux_xanmod_stable.rtl8821cu
+- linuxKernel.packages.linux_zen.rtl8821cu
+- linuxPackages_latest.rtl8821cu
+- linuxPackages_xanmod_latest.rtl8821cu
+- linuxPackages_xanmod_stable.rtl8821cu
+- linuxPackages_zen.rtl8821cu
 
-  ✅ 7 packages built:
+  ✅ 3 packages built:
 
-- linuxKernel.packages.linux_6_12.qc71_laptop
-- linuxPackages.qc71_laptop (linuxKernel.packages.linux_6_18.qc71_laptop)
-- linuxKernel.packages.linux_6_6.qc71_laptop
-- linuxPackages_latest.qc71_laptop (linuxKernel.packages.linux_7_3.qc71_laptop)
-- linuxPackages_xanmod.qc71_laptop (linuxKernel.packages.linux_xanmod.qc71_laptop)
-- linuxPackages_xanmod_latest.qc71_laptop (linuxKernel.packages.linux_xanmod_latest.qc71_laptop, linuxPackages_xanmod_stable.qc71_laptop)
-- linuxPackages_zen.qc71_laptop (linuxKernel.packages.linux_zen.qc71_laptop)
+- linuxKernel.packages.linux_6_12.rtl8821cu
+- linuxPackages.rtl8821cu (linuxKernel.packages.linux_6_18.rtl8821cu)
+- linuxPackages_xanmod.rtl8821cu (linuxKernel.packages.linux_xanmod.rtl8821cu)
