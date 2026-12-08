@@ -1,74 +1,52 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bacnet-stack through 1.7.0 Broadcast Injection via BBMD Distribute-Broadcast-To-Network
-Date: Tue, 08 Dec 2026 14:15:04 +0000
-Message-ID: <599330@nixpkgs.nixlore.dev>
+Subject: Improper Limitation of a Pathname to a Restricted Directory in Jirafeau
+Date: Tue, 08 Dec 2026 14:15:06 +0000
+Message-ID: <599331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599331
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3848)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3849)
 
-## [CVE-2026-144204](https://tracker.security.nixos.org/suggestions/by-id/84528) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144204))
+## [CVE-2026-144503](https://tracker.security.nixos.org/suggestions/by-id/84628) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144503))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**6.1 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
 
-**bacnet-stack through 1.7.0 Broadcast Injection via BBMD Distribute-Broadcast-To-Network**
-bacnet-stack through 1.7.0 contains a missing authorization vulnerability in bvlc_bbmd_enabled_handler that allows unauthenticated attackers to inject broadcasts by sending Distribute-Broadcast-To-Network messages without Foreign Device Table registration. Attackers can send a single UDP datagram to port 47808 to amplify Forwarded-NPDUs to local subnets, BDT peers, and foreign devices, and trigger local execution of broadcast confirmed requests.
+**Improper Limitation of a Pathname to a Restricted Directory in Jirafeau**
+Jirafeau 4.7.1 allows an unauthenticated attacker to abuse the asynchronous upload workflow to write attacker-controlled data outside the intended VAR_ASYNC directory and finalize it as a real Jirafeau file/link object. The resulting public link is immediately considered expired because of degraded metadata. The administrative cleanup skips it because the link has an empty time value. To fix this, Jirafeau now validates upload references and the corresponding files before opening. Jirafeau now also an empty time value stored in a reference now invalidates this file and marks it for deletion.
 
 ### References
 
-- https://github.com/bacnet-stack/bacnet-stack/pull/1669 (`patch`, `issue-tracking`)
-- https://github.com/bacnet-stack/bacnet-stack/commit/871a10d7db2a500da8906fe31b13cdd277836ed3 (`patch`)
-- https://github.com/bacnet-stack/bacnet-stack/blob/bacnet-stack-1.7.0/src/bacnet/basic/bbmd/h_bbmd.c#L1070-L1094 (`technical-description`)
-- [VulnCheck Advisory: bacnet-stack through 1.7.0 Broadcast Injection via BBMD Distribute-Broadcast-To-Network](https://www.vulncheck.com/advisories/bacnet-stack-through-1.7.0-broadcast-injection-via-bbmd-distribute-broadcast-to-network) (`third-party-advisory`)
+- https://gitlab.com/jirafeau/Jirafeau/-/work_items/51
+- https://gitlab.com/jirafeau/Jirafeau/-/commit/b93cd7c8b3921d4d337d576de483c5f02d58c079
 
 ## Affected packages
 
-- `bacnet-stack` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bacnet-stack+in%3Atitle))
-  - 1.5.0@master
-  - 1.3.5@release-26.05
-  - 1.5.0@release-26.11
-
-## Affected package maintainers
-
-@WhittlesJr
+- `jirafeau` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jirafeau+in%3Atitle))
+  - 4.7.2@master
+  - 4.7.2@release-26.05
+  - 4.7.2@release-26.11
 
 # Next steps
 
@@ -76,4 +54,4 @@ bacnet-stack through 1.7.0 contains a missing authorization vulnerability in bvl
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599330
+GitHub: https://github.com/NixOS/nixpkgs/issues/599331
