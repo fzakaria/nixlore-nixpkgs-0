@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gavriel-N6" <Gavriel-N6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo: 0.20.0 -> 0.20.2
-Date: Tue, 08 Dec 2026 12:04:44 +0000
-Message-ID: <599212.patch.a1570e5f9ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <599212@nixpkgs.nixlore.dev>
-References: <599212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/auto-upgrade: reject reboot windows with equal bounds
+Date: Tue, 08 Dec 2026 12:11:26 +0000
+Message-ID: <599213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599212/commits/a1570e5f9ce3516f35eae53b5113db2a4e8b41a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599213
+X-GitHub-Login: Gavriel-N6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paseo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index cba2fb613b8f..c3ae368e33ff 100644
---- a/pkgs/by-name/pa/paseo/package.nix
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -14,7 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "paseo";
--  version = "0.20.0";
-+  version = "0.20.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
-     owner = "getpaseo";
-     repo = "paseo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RwDGdPoYWd21BT695tMetTdcFWNi1UURVsQzaNvMu2Q=";
-+    hash = "sha256-7p+rjdaYCbFaKX9zjX0v2bADI3A0bHiCFmqcgbcUuwo=";
-   };
- 
-   nodejs = nodejs_26;
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-hVNAZdg8CiACah7oMiP5OKad+7WF3jG5TWoy3gkmDSI=";
-+  npmDepsHash = "sha256-ZZEQ9x2dNnLB6rxI6Depx+kGYjVYNgzxnTUzb9R1Q7w=";
- 
-   npmRebuildFlags = [ "--ignore-scripts" ];
- 
+- `Assisted-by: OpenAI Codex 0.174.0-alpha.17 (gpt-6.2-sol)`
+- `Verification: Nix 2.36.0, x86_64-linux, QEMU, nix eval`
+- `NIXOS_REGRESSION_EXIT`: `1` → `0`
+- `NIXOS_FORMAT_EXIT=0`
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599213
+base-commit: 93ef4f583bcde39df85616f8b53f56f74f7e0437
