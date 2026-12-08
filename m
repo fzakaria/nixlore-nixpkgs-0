@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_azurerm: 5.15.0 -> 5.16.0
-Date: Tue, 08 Dec 2026 16:54:22 +0000
-Message-ID: <599487.patch.6268195fd795@nixpkgs.nixlore.dev>
-In-Reply-To: <599487@nixpkgs.nixlore.dev>
-References: <599487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 7.0.3 -> 7.0.4
+Date: Tue, 08 Dec 2026 16:55:38 +0000
+Message-ID: <599406.c7524268265@nixpkgs.nixlore.dev>
+In-Reply-To: <599406@nixpkgs.nixlore.dev>
+References: <599406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599487/commits/6268195fd7950f95b0a19a983150952521791041
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599406#issuecomment-7524268265
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4f2651c54aa8..1fe419daa9b8 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -525,11 +525,11 @@
-     "vendorHash": null
-   },
-   "hashicorp_azurerm": {
--    "hash": "sha256-ztOYnSkUQbp3oXGBY7OZv8MEwz/LGElJzpP1OsC0+yk=",
-+    "hash": "sha256-fOfFh0OqmN/h9gZJL1kWRbmupIoPXlVslMPAvfsGU9E=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-azurerm",
--    "rev": "v5.15.0",
-+    "rev": "v5.16.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599406 --package redmine.tests.redmine --package redmine`
+Commit: `f7de4174025b690bbea4d3bff02591761cf5c045`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 tests built:
+
+- redmine.tests.redmine.mysql
+- redmine.tests.redmine.restart
+- redmine.tests.redmine.pgsql
+- redmine.tests.redmine.sqlite3
+
+  ✅ 1 package built:
+
+- redmine
