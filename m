@@ -1,15 +1,19 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ddd: 3.4.0 -> 3.5.0
-Date: Mon, 02 Nov 2026 02:12:31 +0000
-Message-ID: <582049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unityhub: 3.22.6 -> 4.0.2
+Date: Tue, 08 Dec 2026 13:16:10 +0000
+Message-ID: <599240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582049
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599240
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261102021231._TsM1b6urOiaUL0Kl9de_5Jvcn8KRpc1L81XPZpv9mQ@z>
+Message-ID: <20261208131610.VebakJxsXptPGtnA4QkiGCQOHYjUEPABFGnioeryl5I@z>
+
+fixes the update to major version 4, its a new rust binary instead of electron
+
+https://nixpkgs-update-logs.nixos.org/unityhub/2026-12-01.log
 
 ## Things done
 
@@ -20,14 +24,14 @@ Message-ID: <20261102021231._TsM1b6urOiaUL0Kl9de_5Jvcn8KRpc1L81XPZpv9mQ@z>
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -42,7 +46,9 @@ Message-ID: <20261102021231._TsM1b6urOiaUL0Kl9de_5Jvcn8KRpc1L81XPZpv9mQ@z>
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582049
+GitHub: https://github.com/NixOS/nixpkgs/pull/599240
 base-commit: 405e6427e8e43d01ed07e6654b5886aa1e01cc29
