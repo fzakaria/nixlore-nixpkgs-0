@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gamescope: 3.17.0 -> 3.17.1
-Date: Tue, 08 Dec 2026 13:10:10 +0000
-Message-ID: <599236.patch.1006520ae0a9@nixpkgs.nixlore.dev>
-In-Reply-To: <599236@nixpkgs.nixlore.dev>
-References: <599236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] recyclarr: 8.8.1 -> 9.0.0
+Date: Tue, 08 Dec 2026 13:11:49 +0000
+Message-ID: <599235.rc4841256640@nixpkgs.nixlore.dev>
+In-Reply-To: <599235.patch.5947ee7d16e8@nixpkgs.nixlore.dev>
+References: <599235@nixpkgs.nixlore.dev> <599235.patch.5947ee7d16e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599236/commits/1006520ae0a9e4157963c0dce11b25745ddb8e1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599235#discussion_r4841256640
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gamescope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
+> @@ -36,15 +39,21 @@ buildDotnetModule (finalAttrs: {
+>    '';
+>  
+>    doCheck = false;
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
 
-diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
-index 215899e7c695..4dbc8dc923e4 100644
---- a/pkgs/by-name/ga/gamescope/package.nix
-+++ b/pkgs/by-name/ga/gamescope/package.nix
-@@ -64,14 +64,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gamescope";
--  version = "3.17.0";
-+  version = "3.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "gamescope";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-7+KC69Ps86IkICMJdtg2x9b0A6SwE7ITKP0yibZ2bx8=";
-+    hash = "sha256-+Yb96IjD21zitkviIWsoA6lycNfv9zkb2Q1Yk5xApQA=";
-   };
- 
-   patches = [
+This is unrelated to the update, but I thought I could add the change in the same PR. I think this module was added before `versionCheckHook` existed. I believe `versionCheckHook` is kind of "standard" now, altho I didn't find any notes about `testers.testVersion` being obsolete or anything. 
+I kept it as a separate commit, so we can easily drop it if reviewers think we shouldn't switch.
