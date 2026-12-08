@@ -1,67 +1,26 @@
-From: "tuxnode" <tuxnode@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/packages/opengl: document Vulkan on non-NixOS
-Date: Tue, 08 Dec 2026 09:10:22 +0000
-Message-ID: <599127.patch.25f531c34741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/packages/opengl: document Vulkan on non-NixOS
+Date: Tue, 08 Dec 2026 09:11:00 +0000
+Message-ID: <599127.r6237318525@nixpkgs.nixlore.dev>
 In-Reply-To: <599127@nixpkgs.nixlore.dev>
 References: <599127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599127/commits/25f531c34741989ac0c130dec50b39917de64f93
-X-GitHub-Login: tuxnode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599127#pullrequestreview-6237318525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
----
- doc/packages/opengl.section.md | 25 +++++++++++++++++++++++++
- doc/redirects.json             |  3 +++
- 2 files changed, 28 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/doc/packages/opengl.section.md b/doc/packages/opengl.section.md
-index 581e309909c9..d9dd47e3dee3 100644
---- a/doc/packages/opengl.section.md
-+++ b/doc/packages/opengl.section.md
-@@ -13,3 +13,28 @@ The NixOS desktop or other non-headless configurations are the primary target fo
- If you are using a non-NixOS GNU/Linux/X11 desktop with free software video drivers, consider launching OpenGL-dependent programs from Nixpkgs with Nixpkgs versions of `libglvnd` and `mesa` in `LD_LIBRARY_PATH`. For Mesa drivers, the Linux kernel version doesn't have to match nixpkgs.
- 
- For proprietary video drivers, you might have luck with also adding the corresponding video driver package.
-+
-+## Vulkan {#sec-vulkan}
-+
-+On a non-NixOS GNU/Linux system, Vulkan applications from Nixpkgs can fail to initialize even when the distribution's Vulkan drivers work for system applications. Nixpkgs applications look for GPU driver libraries in `/run/opengl-driver`, which NixOS provides but most other distributions do not. The Nix-provided Vulkan loader may find the ICD manifests in `/usr/share/vulkan/icd.d`, but it cannot load the driver libraries they reference, because the Nix dynamic linker does not search the distribution's library directories. Common errors include:
-+
-+```
-+Failed to create surface for any enabled backend: {}
-+vkCreateInstance: Found no drivers!
-+libvulkan_intel.so: cannot open shared object file: No such file or directory
-+```
-+
-+Do not work around this by adding the distribution's library directory, such as `/usr/lib/x86_64-linux-gnu`, to `LD_LIBRARY_PATH`. That can mix the distribution's C library with Nix-built applications and cause errors such as `GLIBC_2.44 not found`.
-+
-+There are two ways to make the drivers available:
-+
-+- If you have root access, populate `/run/opengl-driver` with Nixpkgs graphics drivers. For Home Manager users, the [`targets.genericLinux.gpu`](https://nix-community.github.io/home-manager/usage/gpu-non-nixos.html#sec-usage-gpu-non-nixos) option generates a setup script and a `tmpfiles.d` configuration that does this. Applications then find the drivers without being wrapped.
-+- Otherwise, launch the application with a Vulkan wrapper from [nixGL](https://github.com/nix-community/nixGL). Use `nixVulkanIntel` for Mesa drivers or `nixVulkanNvidia` for the proprietary NVIDIA driver:
-+
-+  ```ShellSession
-+  $ nix run --impure github:nix-community/nixGL#nixVulkanIntel -- <program>
-+  ```
-+
-+  When the application comes from a specific Nixpkgs revision, pass that revision with `--override-input nixpkgs` so that nixGL uses the same C library version.
-+
-+The wrapper provides Nix-built driver libraries and their dependencies, and points the Vulkan loader at the corresponding Nix ICD manifests.
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 84a24e4d9aae..18bfe9620b27 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -5022,6 +5022,9 @@
-   "nix-on-gnulinux": [
-     "index.html#nix-on-gnulinux"
-   ],
-+  "sec-vulkan": [
-+    "index.html#sec-vulkan"
-+  ],
-   "sec-shell-helpers": [
-     "index.html#sec-shell-helpers"
-   ],
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
