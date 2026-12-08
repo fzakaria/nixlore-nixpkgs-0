@@ -1,96 +1,24 @@
-From: "Ricardson" <ricardsonwilliams@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] hypriv: init at 0.1.0
-Date: Tue, 08 Dec 2026 02:08:54 +0000
-Message-ID: <599049.patch.e7bcb446a13b@nixpkgs.nixlore.dev>
-In-Reply-To: <599049@nixpkgs.nixlore.dev>
-References: <599049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nanopb: fix generator scripts failing to import the nanopb module
+Date: Tue, 08 Dec 2026 02:12:41 +0000
+Message-ID: <599050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599049/commits/e7bcb446a13ba37f599b088669d7e78824c01a3b
-X-GitHub-Login: r1w1s1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599050
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: ChatGPT (GPT-6.2)
----
- pkgs/by-name/hy/hypriv/package.nix | 70 ++++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/hy/hypriv/package.nix
+Bot-based backport to `release-26.11`, triggered by a label in #598646.
 
-diff --git a/pkgs/by-name/hy/hypriv/package.nix b/pkgs/by-name/hy/hypriv/package.nix
-new file mode 100644
-index 000000000000..a314cff0499b
---- /dev/null
-+++ b/pkgs/by-name/hy/hypriv/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  exiv2,
-+  hyprtoolkit,
-+  hyprutils,
-+  libdrm,
-+  pixman,
-+  libxkbcommon,
-+  gtest,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hypriv";
-+  version = "0.1.0";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "hyprwm";
-+    repo = "hypriv";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NDQ74egJeOFm6TRMbR7Ca5Pk1XLmxKB6hY/LgpzDuDA=";
-+  };
-+
-+  # Allow running tests in Release builds.
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "set(BUILD_TESTING OFF)" ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    exiv2
-+    hyprtoolkit
-+    hyprutils
-+    libdrm
-+    pixman
-+    libxkbcommon
-+  ];
-+
-+  checkInputs = [ gtest ];
-+
-+  doCheck = true;
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "An image viewer written in hyprtoolkit";
-+    homepage = "https://github.com/hyprwm/hypriv";
-+    changelog = "https://github.com/hyprwm/hypriv/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ r1w1s1 ];
-+    teams = [ lib.teams.hyprland ];
-+    mainProgram = "hypriv";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599050
+base-commit: ed3255c9d85a9924627a3b0a76bf24b34e592348
