@@ -1,28 +1,30 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Tue, 08 Dec 2026 10:02:47 +0000
-Message-ID: <598757.rc4839015604@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.rc4826095643@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.rc4826095643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm: fix build on aarch64-linux
+Date: Tue, 08 Dec 2026 10:31:52 +0000
+Message-ID: <598815.c7514110271@nixpkgs.nixlore.dev>
+In-Reply-To: <598815@nixpkgs.nixlore.dev>
+References: <598815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4839015604
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598815#issuecomment-7514110271
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
-> @@ -15,7 +16,19 @@ makeImpureTest {
->      "/dev/kfd"
->    ];
->  
-> -  nativeBuildInputs = [ opencl-cts ];
-> +  nativeBuildInputs = [
-> +    opencl-cts.overrideAttrs
-> +    (old: rec {
-> +      version = "2026-10-21-00";
+## `nixpkgs-review` result
 
-Rolling back: `opencl-cts` works across both with an update. Frugally-deep fails later (either 10.1/10.2). 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Adding and update to `opencl-cts` and dropping this override.
+Command: `nixpkgs-review pr 598815`
+Commit: `48e48c604ca922f4bf2ceec194f166a0a44cb27f`
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.kserve
+- python313Packages.torchrl
+- python313Packages.vllm
+- vllm
