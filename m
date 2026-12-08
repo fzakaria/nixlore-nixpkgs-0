@@ -1,39 +1,53 @@
-From: "Maharshi Basu" <basumaharshi10@gmail.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fontforge: patch CVE-2026-135295
-Date: Tue, 08 Dec 2026 21:22:59 +0000
-Message-ID: <599575.patch.9faa9bd00c63@nixpkgs.nixlore.dev>
-In-Reply-To: <599575@nixpkgs.nixlore.dev>
-References: <599575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse-unwrapped: 1.165.0 -> 1.167.0
+Date: Tue, 08 Dec 2026 21:23:07 +0000
+Message-ID: <599576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599575/commits/9faa9bd00c6314d7460467b67638496b82c5ddb4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599576
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport upstream fix for the heap out-of-bounds write in the PCF
-encodings table parser.
+Release notes: https://github.com/element-hq/synapse/blob/release-v1.167/CHANGES.md
+Full changelog: https://github.com/element-hq/synapse/compare/v1.165.0...v1.167.0
 
-PR: https://github.com/fontforge/fontforge/pull/5957
-(cherry picked from commit c7c79e687443563e311d3d6bc2f1bfed3f28ed4b)
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/fo/fontforge/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/fo/fontforge/package.nix b/pkgs/by-name/fo/fontforge/package.nix
-index 4cdcfacbb326..f4fae97cfb74 100644
---- a/pkgs/by-name/fo/fontforge/package.nix
-+++ b/pkgs/by-name/fo/fontforge/package.nix
-@@ -70,6 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/fontforge/fontforge/commit/6aea6db5da332d8ac94e3501bb83c1b21f52074d.patch";
-       hash = "sha256-3KsWSXVRpPJbytVmzjExCGw6IaCgcrKwqQGRKpQAOiY=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2026-135295.patch";
-+      url = "https://github.com/fontforge/fontforge/commit/65e80b5dfb6691a1c8a532cfbb8ec905949e0c9a.patch";
-+      hash = "sha256-1jR3pqUu0xMZyBfUdDZ6W/f2A82Eyn7ftHfKprhXPHY=";
-+    })
-   ];
- 
-   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
+GitHub: https://github.com/NixOS/nixpkgs/pull/599576
+base-commit: e68df999af01989f10ef5326cf4d8f26101733c4
