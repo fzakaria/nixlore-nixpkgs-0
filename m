@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.55 -> 0.3.56
-Date: Tue, 08 Dec 2026 08:24:44 +0000
-Message-ID: <599110.c7510854269@nixpkgs.nixlore.dev>
-In-Reply-To: <599110@nixpkgs.nixlore.dev>
-References: <599110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-splunk: 3.0.1 -> 3.1.0
+Date: Tue, 08 Dec 2026 08:25:15 +0000
+Message-ID: <599112.c7510866160@nixpkgs.nixlore.dev>
+In-Reply-To: <599112@nixpkgs.nixlore.dev>
+References: <599112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599110#issuecomment-7510854269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599112#issuecomment-7510866160
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 599110`
-Commit: `4ef5d129b428a34c554da2cd8916b4b542e4e0bb`
+Command: `nixpkgs-review pr 599112`
+Commit: `2b881ecf72fee3376d92cf0cb9206eaed0b04afb`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 3 packages built:
 
-- python314Packages.pyexploitdb
-- python313Packages.pyexploitdb
+- python314Packages.pysigma-backend-splunk
+- python313Packages.pysigma-backend-splunk
+- sigma-cli
