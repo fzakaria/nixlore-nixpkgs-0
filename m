@@ -1,76 +1,34 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqruff: 0.40.0 -> 0.44.0
-Date: Tue, 08 Dec 2026 23:41:45 +0000
-Message-ID: <599639.patch.e2346b53d2a9@nixpkgs.nixlore.dev>
-In-Reply-To: <599639@nixpkgs.nixlore.dev>
-References: <599639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odiff: 4.5.0 -> 4.5.1
+Date: Tue, 08 Dec 2026 23:50:02 +0000
+Message-ID: <599565.c7535069970@nixpkgs.nixlore.dev>
+In-Reply-To: <599565@nixpkgs.nixlore.dev>
+References: <599565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599639/commits/e2346b53d2a9742677227cd5ccff6627da5f75e6
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599565#issuecomment-7535069970
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqruff/package.nix | 30 +++++++-----------------------
- 1 file changed, 7 insertions(+), 23 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sqruff/package.nix b/pkgs/by-name/sq/sqruff/package.nix
-index db72bcf629d9..0a7a0fc90880 100644
---- a/pkgs/by-name/sq/sqruff/package.nix
-+++ b/pkgs/by-name/sq/sqruff/package.nix
-@@ -2,46 +2,30 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  stdenv,
-   nix-update-script,
-   versionCheckHook,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sqruff";
--  version = "0.40.0";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "quarylabs";
-     repo = "sqruff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8BMEqeh4wxRtZ1Pggd+kGWJyVT3oXCOcTGmhcxtBNRQ=";
-+    hash = "sha256-TVdhlgwtgcOeDMkOOrDBp462ytw1qsrcrrSSJMwz3Nw=";
-   };
- 
--  cargoHash = "sha256-BLNvVxSIfoEeaYa8FcQKd+dWd7Sed+aBOh3MW2xIOsM=";
-+  cargoHash = "sha256-LkTOl9Rmhm+oIiHoGBUYufou5csF83O81zJr8U8kPnI=";
-+
-+  env = {
-+
-+  };
- 
-   # Disable the `python` feature which doesn't work on Nix yet
-   buildNoDefaultFeatures = true;
-   buildAndTestSubdir = "crates/cli";
- 
--  # Patch the tests to find the sqruff binary
--  postPatch = ''
--    substituteInPlace \
--      crates/cli/tests/config_not_found.rs \
--      crates/cli/tests/configure_rule.rs \
--      crates/cli/tests/dialect_override.rs \
--      crates/cli/tests/fix_parse_errors.rs \
--      crates/cli/tests/fix_return_code.rs \
--      crates/cli/tests/ignore_data_directory.rs \
--      crates/cli/tests/none_format.rs \
--      crates/cli/tests/verbose_logging_ignore.rs \
--      crates/cli/tests/ui_github.rs \
--      crates/cli/tests/ui_json.rs \
--      crates/cli/tests/ui.rs \
--      --replace-fail \
--      '"../../target/{}/sqruff"' \
--      '"../../target/${stdenv.hostPlatform.rust.cargoShortTarget}/{}/sqruff"'
--  '';
--
-   nativeCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599565 --tests`
+Commit: `69427c777cd75732935b6b615ba756d05184e576`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- odiff
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- odiff
