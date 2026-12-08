@@ -1,78 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Redmine 4.2.0 before 6.0.13, 6.1.7, and 7.0.4 Missing Authorization via CSV Import
-Date: Tue, 08 Dec 2026 14:14:57 +0000
-Message-ID: <599328@nixpkgs.nixlore.dev>
+Subject: Corosync-qdevice: pre-authentication memory leaks, double free and heap over-read in message parsing
+Date: Tue, 08 Dec 2026 14:15:00 +0000
+Message-ID: <599329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599329
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3846)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3847)
 
-## [CVE-2026-143972](https://tracker.security.nixos.org/suggestions/by-id/84347) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-143972))
+## [CVE-2026-137818](https://tracker.security.nixos.org/suggestions/by-id/84435) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137818))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): Low (L)
 
-**Redmine 4.2.0 before 6.0.13, 6.1.7, and 7.0.4 Missing Authorization via CSV Import**
-Redmine 4.2.0 before 6.0.13, 6.1.0 before 6.1.7, and 7.0.0 before 7.0.4 contains a missing authorization vulnerability that allows project members to relate imported issues to issues they cannot view. Attackers with import_issues and add_issues permissions can supply relation_<type> columns referencing guessable issue ids in IssueImport#build_relations to silently reschedule or close victim issues.
+**Corosync-qdevice: pre-authentication memory leaks, double free and heap over-read in message parsing**
+A flaw was found in corosync-qdevice. An unauthenticated remote attacker can cause a Denial of Service (DoS) by sending malformed or repeated network messages to the corosync-qnetd daemon before a TLS (Transport Layer Security) connection is established. Flaws in message decoding and memory management lead to memory leaks and memory corruption, causing excessive resource exhaustion or service crashes.
 
 ### References
 
-- https://github.com/redmine/redmine/commit/495cb36fcb3c (`patch`)
-- https://github.com/redmine/redmine/commit/87b19ee06446 (`patch`)
-- https://github.com/redmine/redmine/commit/e3f1160e51a5 (`patch`)
-- https://www.redmine.org/projects/redmine/wiki/Changelog_7_0 (`release-notes`)
-- https://www.redmine.org/projects/redmine/wiki/Security_Advisories (`vendor-advisory`)
-- https://github.com/redmine/redmine/blob/7.0.3/app/models/issue_import.rb#L247-L269 (`technical-description`)
-- https://github.com/redmine/redmine/commit/43b231a2cceebd36a24ce3ba2c3436483b2f8a8b (`patch`)
-- [VulnCheck Advisory: Redmine 4.2.0 before 6.0.13, 6.1.7, and 7.0.4 Missing Authorization via CSV Import](https://www.vulncheck.com/advisories/redmine-4.2.0-before-6.0.13-6.1.7-and-7.0.4-missing-authorization-via-csv-import) (`third-party-advisory`)
+- [RHBZ#2585385](https://bugzilla.redhat.com/show_bug.cgi?id=2585385) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://access.redhat.com/security/cve/CVE-2026-137818 (`x_refsource_REDHAT`, `vdb-entry`)
 
 ## Affected packages
 
-- `redmine` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+redmine+in%3Atitle))
-  - 7.0.3@master
-  - 6.1.6@release-26.05
-  - 7.0.3@release-26.11
+- `corosync-qdevice` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+corosync-qdevice+in%3Atitle))
+  - 3.0.4@master
+  - 3.0.4@release-26.05
+  - 3.0.4@release-26.11
 
 ## Affected package maintainers
 
-@felixsinger, @megheaiulian
+@x123
 
 # Next steps
 
@@ -80,4 +58,4 @@ Redmine 4.2.0 before 6.0.13, 6.1.0 before 6.1.7, and 7.0.0 before 7.0.4 contains
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599328
+GitHub: https://github.com/NixOS/nixpkgs/issues/599329
