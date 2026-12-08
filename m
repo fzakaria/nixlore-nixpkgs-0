@@ -1,28 +1,28 @@
 From: "Aryan" <aryan.chaudhary.akb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] galleria-bin: init at 0.27.9
-Date: Tue, 08 Dec 2026 18:09:21 +0000
-Message-ID: <599515.patch.8ec4a8600ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] music0-bin: init at 1.0.3
+Date: Tue, 08 Dec 2026 18:09:22 +0000
+Message-ID: <599515.patch.04c8c81e592b@nixpkgs.nixlore.dev>
 In-Reply-To: <599515@nixpkgs.nixlore.dev>
 References: <599515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599515/commits/8ec4a8600dddc33464f1039842aba4ab22b6df68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599515/commits/04c8c81e592bece783067b7397e1de9966046afa
 X-GitHub-Login: ARYAN007H
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/galleria-bin/package.nix | 57 ++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ga/galleria-bin/package.nix
+ pkgs/by-name/mu/music0-bin/package.nix | 55 ++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/mu/music0-bin/package.nix
 
-diff --git a/pkgs/by-name/ga/galleria-bin/package.nix b/pkgs/by-name/ga/galleria-bin/package.nix
+diff --git a/pkgs/by-name/mu/music0-bin/package.nix b/pkgs/by-name/mu/music0-bin/package.nix
 new file mode 100644
-index 000000000000..35c87cd2c869
+index 000000000000..dd009c290cb6
 --- /dev/null
-+++ b/pkgs/by-name/ga/galleria-bin/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/mu/music0-bin/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  appimageTools,
 +  fetchurl,
@@ -30,12 +30,12 @@ index 000000000000..35c87cd2c869
 +}:
 +
 +let
-+  pname = "galleria-bin";
-+  version = "0.27.9";
++  pname = "music0-bin";
++  version = "1.0.3";
 +
 +  src = fetchurl {
-+    url = "https://github.com/ARYAN007H/galleria/releases/download/v${version}/Galleria.Expressive_${version}_amd64.AppImage";
-+    hash = "sha256-LiIYCuiJNYU9ZVTZ5I1bTzCLKTFp541EyMk3RZkxyQM=";
++    url = "https://github.com/ARYAN007H/music0/releases/download/v${version}/music0-linux-x86_64.AppImage";
++    hash = "sha256-Iz8JijFxf/A05djMJt03szd+xidXduxWQkkSjyM9pP4=";
 +  };
 +
 +  appimageContents = appimageTools.extract {
@@ -50,31 +50,29 @@ index 000000000000..35c87cd2c869
 +      alsa-lib
 +      libGL
 +      libxkbcommon
-+      webkitgtk_4_1
 +    ];
 +
 +  extraInstallCommands = ''
 +    # Older nixpkgs names the launcher after pname-version; current ones use
 +    # pname. Normalise to the plain command name in both cases.
-+    if [ -e $out/bin/galleria-bin-${version} ]; then
-+      mv $out/bin/galleria-bin-${version} $out/bin/galleria-bin
++    if [ -e $out/bin/music0-bin-${version} ]; then
++      mv $out/bin/music0-bin-${version} $out/bin/music0-bin
 +    fi
 +
-+    install -m 444 -D ${appimageContents}/usr/share/applications/"Galleria Expressive.desktop" \
-+      $out/share/applications/galleria.desktop
-+    substituteInPlace $out/share/applications/galleria.desktop \
-+      --replace-fail "Exec=galleria_expressive" "Exec=galleria-bin"
++    install -m 444 -D ${appimageContents}/io.github.aryan007h.Music0.desktop \
++      $out/share/applications/io.github.aryan007h.Music0.desktop
++    substituteInPlace $out/share/applications/io.github.aryan007h.Music0.desktop \
++      --replace-fail "Exec=music0" "Exec=music0-bin"
 +
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+    install -m 444 -D ${appimageContents}/"Galleria Expressive.png" \
-+      $out/share/pixmaps/galleria_expressive.png
++    install -m 444 -D ${appimageContents}/io.github.aryan007h.Music0.png \
++      $out/share/icons/hicolor/512x512/apps/io.github.aryan007h.Music0.png
 +  '';
 +
 +  meta = {
-+    description = "Offline-first photo library and RAW developer with a Material 3 Liquid Glass interface";
-+    homepage = "https://github.com/ARYAN007H/galleria";
-+    license = lib.licenses.asl20;
-+    mainProgram = "galleria-bin";
++    description = "Material 3 music player for a local library and online streaming";
++    homepage = "https://github.com/ARYAN007H/music0";
++    license = lib.licenses.mit;
++    mainProgram = "music0-bin";
 +    platforms = [ "x86_64-linux" ];
 +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
 +    maintainers = [ lib.maintainers.aryan007h ];
