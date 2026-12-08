@@ -1,25 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python3Packages.pdm-backend: move hg tests to mercurial.passthru.tests
-Date: Tue, 08 Dec 2026 18:33:34 +0000
-Message-ID: <598106.rc4845721741@nixpkgs.nixlore.dev>
-In-Reply-To: <598106.patch.450a921c5109@nixpkgs.nixlore.dev>
-References: <598106@nixpkgs.nixlore.dev> <598106.patch.450a921c5109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.35.0
+Date: Tue, 08 Dec 2026 18:49:39 +0000
+Message-ID: <598869.c7527480138@nixpkgs.nixlore.dev>
+In-Reply-To: <598869@nixpkgs.nixlore.dev>
+References: <598869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598106#discussion_r4845721741
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#issuecomment-7527480138
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-> @@ -30,7 +29,7 @@ buildPythonPackage rec {
->    nativeCheckInputs = [
->      editables
->      gitMinimal
-> -    mercurial
-> +    #mercurial  # tested through mercurial.passthru.tests.pdm-backend instead
+> Thanks for this PR!
+> 
+> I tested this on x86, ARM and Mac M5, and it's all good!
+> 
+> I don't really understand the Mac, but maybe the file system "remembers" the case sensitivity, and so the comment should say "case-insensitive", rather than "case-sensitive"?
 
-Do we need this line?
-```suggestion
-```
+UPDATE: You're right.
+
+Apple's file systems are case-~sensitive~insensitive by default ~("Filename" and "filename" can co-exist as different files)~ while the common Linux filesystems ~ignore~ use case ~("Filesystem" and "filesystem" refer to the same file.)~
+
+This can cause trouble when we download a repo with mixed-case filenames (`Installation Guide.pdf`) and get different hashes on Darwin vs. Linux. If you ever see this, a `postFetch` hook gives you a chance to rename or remove those files before Nix computes the hash.
