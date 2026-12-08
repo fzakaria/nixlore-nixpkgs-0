@@ -1,59 +1,66 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] splice: init `callScopeWithSplicing`
-Date: Tue, 08 Dec 2026 19:50:56 +0000
-Message-ID: <599551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv/booter: add stageId
+Date: Tue, 08 Dec 2026 19:50:57 +0000
+Message-ID: <599551.patch.a06c37ac618f@nixpkgs.nixlore.dev>
+In-Reply-To: <599551@nixpkgs.nixlore.dev>
+References: <599551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599551/commits/a06c37ac618f873599ca4147dec4dbef10b06868
 X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `callScopeWithSplicing`. This function provides a standard way for packages under `pkgs/by-name/` and out-of-tree packages to create spliced scopes (and therefore have proper cross-compilation support).
+Introduces `stageId` as a way to uniquely identify a stage. No guarantees are
+made regarding its value, and it should only be used as a key.
 
-Currently, the only way to achieve a similar result for out-of-tree packages is to create an overlay that adds your scope under `pkgs` and use `generateSplicesForMkScope`. This approach skips that entirely. Packages under `pkgs/by-name/` don't have, to my knowledge, a good way of achieving a similar result.
-
-The function is optimized so that only one instance of each scope exists per package set, but to achieve this, a `stageId` is introduced in each stage. Like the comments in the code say, the only purpose of this is to serve as a key that uniquely identifies a stage, and shouldn't be used for anything else. The alternative would be to use `{ buildPlatform, hostPlatform, targetPlatform }` as a key, which I found was not a good solution, but let me know what you think!
-
-### AI policy
-
-An LLM was used to generate an initial draft implementation of this change, as well as benchmark and test this change.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599551
-base-commit: a931943baab8366862695467e6bfd6a91333ac9c
+ pkgs/stdenv/booter.nix   | 9 ++++++++-
+ pkgs/top-level/stage.nix | 5 ++++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/booter.nix b/pkgs/stdenv/booter.nix
+index 052e01834986..41291cf75cec 100644
+--- a/pkgs/stdenv/booter.nix
++++ b/pkgs/stdenv/booter.nix
+@@ -87,7 +87,14 @@ let
+     # So true by default for only the first element because one
+     # 1-indexing. Since we reverse the list, this means this is true
+     # for the final stage.
+-    { allowCustomOverrides = index == 1; } // (stageFun prevStage)
++    {
++      allowCustomOverrides = index == 1;
++      # Identifies the stage within this boot chain. No guarantees are made
++      # regarding its value, and it should only be used as a unique key to
++      # reliably tell stages apart.
++      stageId = index;
++    }
++    // (stageFun prevStage)
+   ) (lib.lists.reverseList stageFuns);
+ 
+   # Adds the stdenv to the arguments, and sticks in it the previous stage for
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index e42a77c8a111..baa16306e365 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -78,6 +78,9 @@ in
+   # The configuration attribute set
+   config,
+ 
++  # A key to uniquely identify this stage.
++  stageId,
++
+   # A list of overlays (Additional `self: super: { .. }` customization
+   # functions) to be fixed together in the produced package set
+   overlays,
+@@ -138,7 +141,7 @@ let
+       pkgs = self.pkgsHostTarget;
+       targetPackages = self.pkgsTargetTarget;
+ 
+-      inherit stdenv stdenvNoCC;
++      inherit stdenv stdenvNoCC stageId;
+     };
+ 
+   splice = self: super: import ./splice.nix lib self (adjacentPackages != null);
