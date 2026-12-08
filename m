@@ -1,27 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pirate-radio-launcher: init at 0.14.0
-Date: Tue, 08 Dec 2026 16:32:46 +0000
-Message-ID: <598414.rc4844085704@nixpkgs.nixlore.dev>
-In-Reply-To: <598414.rc4844045263@nixpkgs.nixlore.dev>
-References: <598414@nixpkgs.nixlore.dev> <598414.rc4844045263@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 16:34:38 +0000
+Message-ID: <598414.r6244906323@nixpkgs.nixlore.dev>
+In-Reply-To: <598414@nixpkgs.nixlore.dev>
+References: <598414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598414#discussion_r4844085704
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598414#pullrequestreview-6244906323
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pirate-radio-launcher/package.nix b/pkgs/by-name/pi/pirate-radio-launcher/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    openssl
-> +    glib
-> +    gtk3
-> +    gdk-pixbuf
-> +    cairo
-> +    webkitgtk_4_1
-> +    libsoup_3
-> +    stdenv
+Approved.
 
-You can remove `stdenv` from `buildInputs`. It is not needed because `autoPatchelfHook` already finds `libstdc++` and `libgcc_s`.
+I get connection error messages but I don't think that's a nix package issue. Otherwise, the only feedback would be maybe patching out the 'Check for updates' button.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
