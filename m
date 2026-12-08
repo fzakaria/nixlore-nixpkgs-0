@@ -1,49 +1,76 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqruff: 0.40.0 -> 0.44.0
-Date: Tue, 08 Dec 2026 23:41:44 +0000
-Message-ID: <599639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqruff: 0.40.0 -> 0.44.0
+Date: Tue, 08 Dec 2026 23:41:45 +0000
+Message-ID: <599639.patch.e2346b53d2a9@nixpkgs.nixlore.dev>
+In-Reply-To: <599639@nixpkgs.nixlore.dev>
+References: <599639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599639/commits/e2346b53d2a9742677227cd5ccff6627da5f75e6
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599639
-base-commit: 2e36026ef8dd3e2fbd13c83b7296be3aa864e136
+ pkgs/by-name/sq/sqruff/package.nix | 30 +++++++-----------------------
+ 1 file changed, 7 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/by-name/sq/sqruff/package.nix b/pkgs/by-name/sq/sqruff/package.nix
+index db72bcf629d9..0a7a0fc90880 100644
+--- a/pkgs/by-name/sq/sqruff/package.nix
++++ b/pkgs/by-name/sq/sqruff/package.nix
+@@ -2,46 +2,30 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  stdenv,
+   nix-update-script,
+   versionCheckHook,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sqruff";
+-  version = "0.40.0";
++  version = "0.44.0";
+ 
+   src = fetchFromGitHub {
+     owner = "quarylabs";
+     repo = "sqruff";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8BMEqeh4wxRtZ1Pggd+kGWJyVT3oXCOcTGmhcxtBNRQ=";
++    hash = "sha256-TVdhlgwtgcOeDMkOOrDBp462ytw1qsrcrrSSJMwz3Nw=";
+   };
+ 
+-  cargoHash = "sha256-BLNvVxSIfoEeaYa8FcQKd+dWd7Sed+aBOh3MW2xIOsM=";
++  cargoHash = "sha256-LkTOl9Rmhm+oIiHoGBUYufou5csF83O81zJr8U8kPnI=";
++
++  env = {
++
++  };
+ 
+   # Disable the `python` feature which doesn't work on Nix yet
+   buildNoDefaultFeatures = true;
+   buildAndTestSubdir = "crates/cli";
+ 
+-  # Patch the tests to find the sqruff binary
+-  postPatch = ''
+-    substituteInPlace \
+-      crates/cli/tests/config_not_found.rs \
+-      crates/cli/tests/configure_rule.rs \
+-      crates/cli/tests/dialect_override.rs \
+-      crates/cli/tests/fix_parse_errors.rs \
+-      crates/cli/tests/fix_return_code.rs \
+-      crates/cli/tests/ignore_data_directory.rs \
+-      crates/cli/tests/none_format.rs \
+-      crates/cli/tests/verbose_logging_ignore.rs \
+-      crates/cli/tests/ui_github.rs \
+-      crates/cli/tests/ui_json.rs \
+-      crates/cli/tests/ui.rs \
+-      --replace-fail \
+-      '"../../target/{}/sqruff"' \
+-      '"../../target/${stdenv.hostPlatform.rust.cargoShortTarget}/{}/sqruff"'
+-  '';
+-
+   nativeCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
