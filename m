@@ -1,41 +1,25 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odiff: 4.5.0 -> 4.5.1
-Date: Tue, 08 Dec 2026 20:49:06 +0000
-Message-ID: <599565.patch.69427c777cd7@nixpkgs.nixlore.dev>
-In-Reply-To: <599565@nixpkgs.nixlore.dev>
-References: <599565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 2.1.0 -> 2.1.1
+Date: Tue, 08 Dec 2026 20:56:10 +0000
+Message-ID: <599538.r6249386210@nixpkgs.nixlore.dev>
+In-Reply-To: <599538@nixpkgs.nixlore.dev>
+References: <599538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599565/commits/69427c777cd75732935b6b615ba756d05184e576
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599538#pullrequestreview-6249386210
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dmtrKovalenko/odiff/compare/v4.5.0...v4.5.1
----
- pkgs/by-name/od/odiff/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/od/odiff/package.nix b/pkgs/by-name/od/odiff/package.nix
-index 96e67b409da8..886790314af8 100644
---- a/pkgs/by-name/od/odiff/package.nix
-+++ b/pkgs/by-name/od/odiff/package.nix
-@@ -14,7 +14,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odiff";
--  version = "4.5.0";
-+  version = "4.5.1";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "dmtrKovalenko";
-     repo = "odiff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kUkt1N21ZuaXBuMFSrQbHgX2ItvSt8CIM3sT4d4bv5c=";
-+    hash = "sha256-mULV0wcGhNhZCfg+wdQR5zjEMJrdB2DF4+9fbJ259T0=";
-   };
- 
-   zigDeps = zig.fetchDeps {
+I am temporarily blocking this update due to the Hashicorp security incident
+
+* https://github.com/NixOS/nixpkgs/issues/599511
+
+that [says](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844)
+
+> We are continuing to investigate the scope of unauthorized activity
+> ..
+> Our investigation and validation activities remain ongoing, and we will update this assessment as additional information becomes available.
