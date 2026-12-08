@@ -1,17 +1,17 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
-Date: Fri, 04 Dec 2026 18:37:47 +0000
-Message-ID: <589765.r6194656891@nixpkgs.nixlore.dev>
-In-Reply-To: <589765@nixpkgs.nixlore.dev>
-References: <589765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: wait for control server before autoconnect exits
+Date: Tue, 08 Dec 2026 08:34:48 +0000
+Message-ID: <589795.c7511083882@nixpkgs.nixlore.dev>
+In-Reply-To: <589795@nixpkgs.nixlore.dev>
+References: <589795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#pullrequestreview-6194656891
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589795#issuecomment-7511083882
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8144
