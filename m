@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/plymouth: don't create empty emergency.service unit
-Date: Tue, 08 Dec 2026 12:43:39 +0000
-Message-ID: <599225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plymouth: don't create empty emergency.service unit
+Date: Tue, 08 Dec 2026 12:43:40 +0000
+Message-ID: <599225.patch.e133ef9dd6e1@nixpkgs.nixlore.dev>
+In-Reply-To: <599225@nixpkgs.nixlore.dev>
+References: <599225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599225/commits/e133ef9dd6e12b828c3b2632118616cf6738f87d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #583386.
+emergency.service: Service has no ExecStart=, ExecStop=, or SuccessAction=. Refusing.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Failed to verify systemd configuration.
+You can disable this check using `systemd.verifyDefaultTarget`.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f1289778297ce2b2333e05857f3fe130c79792ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599225
-base-commit: 26bb50ef2db6d51b0f9014fce6213b4126ddd3f6
+ nixos/modules/system/boot/plymouth.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 6a7772b64404..79ae53c49c9a 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -81,7 +81,7 @@ let
+     fi
+   '';
+ 
+-  # 'emergency.serivce' and 'rescue.service' have
++  # 'emergency.service' and 'rescue.service' have
+   # 'ExecStartPre=-plymouth quit --wait', but 'plymouth' is not on
+   # their 'ExecSearchPath'. We could set 'ExecSearchPath', but it
+   # overrides 'DefaultEnvironment=PATH=...', which is trouble for the
+@@ -224,7 +224,7 @@ in
+     systemd.services.plymouth-start.restartIfChanged = false;
+ 
+     systemd.services.rescue = preStartQuitFixup;
+-    systemd.services.emergency = preStartQuitFixup;
++    systemd.services.emergency = lib.mkIf config.systemd.enableEmergencyMode preStartQuitFixup;
+ 
+     boot.initrd.systemd = {
+       extraBin.plymouth = getExe' cfg.package "plymouth"; # for the recovery shell
