@@ -1,42 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pbs-installer: 2026.01.27 -> 2026.12.01
-Date: Tue, 08 Dec 2026 18:30:55 +0000
-Message-ID: <599524.patch.aa6c83c8617f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.unearth: 0.18.3 -> 0.19.0
+Date: Tue, 08 Dec 2026 18:30:56 +0000
+Message-ID: <599524.patch.0154014a9fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <599524@nixpkgs.nixlore.dev>
 References: <599524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599524/commits/aa6c83c8617fdd3a6d4224bcdd19c5a684106135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599524/commits/0154014a9fa5de83819bd0b41d5248a1ff3b22f7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frostming/pbs-installer/compare/2026.01.27...2026.12.01
+Diff: https://github.com/frostming/unearth/compare/0.18.3...0.19.0
 
-Changelog: https://github.com/frostming/pbs-installer/releases/tag/2026.12.01
+Changelog: https://github.com/frostming/unearth/releases/tag/0.19.0
 ---
- pkgs/development/python-modules/pbs-installer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/unearth/default.nix           | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pbs-installer/default.nix b/pkgs/development/python-modules/pbs-installer/default.nix
-index 11a67b9c9734..983c7fdac6eb 100644
---- a/pkgs/development/python-modules/pbs-installer/default.nix
-+++ b/pkgs/development/python-modules/pbs-installer/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
+index 4236e7359b9a..0123d95e7381 100644
+--- a/pkgs/development/python-modules/unearth/default.nix
++++ b/pkgs/development/python-modules/unearth/default.nix
+@@ -1,10 +1,10 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   packaging,
+   pdm-backend,
+-  httpx,
++  httpx2,
+   flask,
+   pytest-httpserver,
+   pytest-mock,
+@@ -15,19 +15,21 @@
  
  buildPythonPackage rec {
-   pname = "pbs-installer";
--  version = "2026.01.27";
-+  version = "2026.12.01";
+   pname = "unearth";
+-  version = "0.18.3";
++  version = "0.19.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "frostming";
-     repo = "pbs-installer";
-     tag = version;
--    hash = "sha256-aQ/GuskXKBpc1H6vtaBA3hZiPKip/2Kev/hbMcB9Y1E=";
-+    hash = "sha256-gixZC5Cleb78jMmXXJ7sRkfRqgwghYdJ1gHUXfKt6EE=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-FAZ88RQckG94fW2dBwy8/dRD/RBYrsqmUM6VGaoQ29w=";
++  src = fetchFromGitHub {
++    owner = "frostming";
++    repo = "unearth";
++    tag = version;
++    hash = "sha256-tbHtYM67LcDkk693e14ylPU2Zj+BR8bYtmKDCGHpkCE=";
    };
  
    build-system = [ pdm-backend ];
+ 
+   dependencies = [
+     packaging
+-    httpx
++    httpx2
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
