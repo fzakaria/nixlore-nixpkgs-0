@@ -1,47 +1,38 @@
 From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] z3: add hello.smt2 installCheck
-Date: Tue, 08 Dec 2026 11:38:20 +0000
-Message-ID: <599203.patch.8142abac50ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] z3: 5.4.1 -> 5.5.0
+Date: Tue, 08 Dec 2026 11:38:21 +0000
+Message-ID: <599203.patch.c6bec822f05b@nixpkgs.nixlore.dev>
 In-Reply-To: <599203@nixpkgs.nixlore.dev>
 References: <599203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599203/commits/8142abac50adcca1eb7fbd8b5591a3f993914c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599203/commits/c6bec822f05bb48c928e7bfba0e3bff50b7f102a
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/z3/z3/package.nix      | 2 ++
- pkgs/by-name/z3/z3/tests/hello.smt2 | 8 ++++++++
- 2 files changed, 10 insertions(+)
- create mode 100644 pkgs/by-name/z3/z3/tests/hello.smt2
+ pkgs/by-name/z3/z3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/z3/z3/package.nix b/pkgs/by-name/z3/z3/package.nix
-index 0ac84f36d3ae..94edfc11fa66 100644
+index 94edfc11fa66..d3f49a13b012 100644
 --- a/pkgs/by-name/z3/z3/package.nix
 +++ b/pkgs/by-name/z3/z3/package.nix
-@@ -150,6 +150,8 @@ stdenv.mkDerivation (finalAttrs: {
-   installCheckPhase = ''
-     runHook preInstallCheck
+@@ -28,13 +28,13 @@ assert
  
-+    [[ "$("$out/bin/z3" ${./tests/hello.smt2})" == $'sat\n1' ]]
-+
-     ${lib.optionalString pythonBindings ''
-       PYTHONPATH="$python/${python3Packages.python.sitePackages}:$PYTHONPATH" \
-         ${python3Packages.python.pythonOnBuildForHost.interpreter} - <<'PY'
-diff --git a/pkgs/by-name/z3/z3/tests/hello.smt2 b/pkgs/by-name/z3/z3/tests/hello.smt2
-new file mode 100644
-index 000000000000..4f860aaf3140
---- /dev/null
-+++ b/pkgs/by-name/z3/z3/tests/hello.smt2
-@@ -0,0 +1,8 @@
-+(declare-const x Int)
-+
-+(assert (> x 0))
-+(assert (< x 2))
-+
-+(check-sat)
-+
-+(eval x)
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "z3";
+-  version = "5.4.1";
++  version = "5.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Z3Prover";
+     repo = "z3";
+     rev = "z3-${finalAttrs.version}";
+-    hash = "sha256-wac7ZB8HOFxcw5fdOfWu8wiMHFQ/z+dLMJE4Q32xbsI=";
++    hash = "sha256-lsnYwFLk2yDBCRCSi2YcfSO9STM3FKK8QYBbZdHi/sE=";
+   };
+ 
+   strictDeps = true;
