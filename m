@@ -1,26 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5.out: remove reference to gcc wrapper
-Date: Tue, 08 Dec 2026 04:59:13 +0000
-Message-ID: <598639.rc4836160861@nixpkgs.nixlore.dev>
-In-Reply-To: <598639.rc4822813482@nixpkgs.nixlore.dev>
-References: <598639@nixpkgs.nixlore.dev> <598639.rc4822813482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmp2-abrmd: Fix hash after upstream re-tagging
+Date: Tue, 08 Dec 2026 06:26:56 +0000
+Message-ID: <598609.c7508221797@nixpkgs.nixlore.dev>
+In-Reply-To: <598609@nixpkgs.nixlore.dev>
+References: <598609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598639#discussion_r4836160861
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598609#issuecomment-7508221797
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
-> @@ -194,12 +196,23 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.cmakeBool "HDF5_ENABLE_NONSTANDARD_FEATURE_FLOAT16" (
->        with stdenv.hostPlatform; !(isDarwin && isx86_64)
->      ))
-> +
-> +    (lib.cmakeFeature "HDF5_H5CC_CXX_COMPILER" "c++")
-> +    (lib.cmakeFeature "HDF5_H5CC_C_COMPILER" "cc")
-
-> Edit: is it the absolute path to the compiler that breaks the openvino build? If so, wouldn't be setting`HDF_CC=cc` and `HDF_CXX=c++` in the openvino build less invasive?
-
-No, the package may not depend on it. Right now hdf5 depends on gcc-wrapper directly.
+@NixOS/nixpkgs-merge-bot merge
