@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] python3Packages.mypy-boto3-iam: 1.44.17 -> 1.44.20
-Date: Tue, 08 Dec 2026 07:50:32 +0000
-Message-ID: <599102.patch.be911506be5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] python3Packages.mypy-boto3-organizations: 1.44.3 -> 1.44.20
+Date: Tue, 08 Dec 2026 07:50:33 +0000
+Message-ID: <599102.patch.ae4fa9df647c@nixpkgs.nixlore.dev>
 In-Reply-To: <599102@nixpkgs.nixlore.dev>
 References: <599102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599102/commits/be911506be5bd8f05a54c310c547462739d52769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599102/commits/ae4fa9df647c21170143a5ba0a785d03642df0eb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index ea43058fc55d..955018ba82da 100644
+index 955018ba82da..b0ce2cbf868b 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -602,8 +602,8 @@ in
-       "sha256-3ebU3awqDP7MC30zPAQrzf1nR6IK80K+b1kUum6HcG0=";
+@@ -982,8 +982,8 @@ in
+       "sha256-JEuEjo0htTuDCZx2nNJK2Zq59oSUqkMf4BrNamerfVk=";
  
-   mypy-boto3-iam =
--    buildMypyBoto3Package "iam" "1.44.17"
--      "sha256-lHQtqiRtDsPVIgBIv3qWRo3fRFEF50FQIgG+ySMoSuw=";
-+    buildMypyBoto3Package "iam" "1.44.20"
-+      "sha256-keqGCkc6a/f/ZnLdGwkp/qairPn42zMbp0Tvi6VvEw8=";
+   mypy-boto3-organizations =
+-    buildMypyBoto3Package "organizations" "1.44.3"
+-      "sha256-uhLN9Qf9tFcsxNtVkBVlmN1rRwKxYNO7vWmL4WXF1Hk=";
++    buildMypyBoto3Package "organizations" "1.44.20"
++      "sha256-lanJDQwCenJ9hguiqxDrrkbYfH8vhutwwCfCQ3WeZT0=";
  
-   mypy-boto3-identitystore =
-     buildMypyBoto3Package "identitystore" "1.44.1"
+   mypy-boto3-osis =
+     buildMypyBoto3Package "osis" "1.44.0"
