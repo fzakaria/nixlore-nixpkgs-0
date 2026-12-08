@@ -1,15 +1,68 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "rezadoz" <rezadoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] tusd: 2.9.2 -> 2.10.4
-Date: Tue, 08 Dec 2026 21:15:20 +0000
-Message-ID: <599567.c7531484131@nixpkgs.nixlore.dev>
-In-Reply-To: <599567@nixpkgs.nixlore.dev>
-References: <599567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tagstudio: init at 9.6.4
+Date: Tue, 08 Dec 2026 21:17:10 +0000
+Message-ID: <599571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599567#issuecomment-7531484131
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599571
+X-GitHub-Login: rezadoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Merging for the security updates, and upstream changelog has no breaking changes.
+- **maintainers: add rezadoz**
+- **tagstudio: init at 9.6.4**
+
+"TagStudio is a photo & file organization application with an underlying tag-based system that focuses on giving freedom and flexibility to the user"
+
+Homepage: https://docs.tagstud.io/ · Source: https://github.com/TagStudioDev/TagStudio
+
+I'm packaging this because there was a request on GH #336390
+
+### Packaging notes
+- Based on upstream's own `nix/package/default.nix` (maintained by xarvex) 
+- Tests: enabled vs upstream's doCheck = false; 233 pass; `test_generate_preview_data` is skipped because its stored snapshot was written in syrupy 5's format and nixpkgs has syrupy 6
+- Runtime tools: ffmpeg + ripgrep on PATH via the wrapper
+- Relaxed deps: Pillow / pillow-heif — upstream bumped the pins in 873de7e with no code changes
+
+### AI disclosure
+Used Claude (Claude Opus 5.5) to help write the package expression and a template for this PR. I built and tested it myself
+
+cc @xarvex, the package is based on their recipe, and any feedback is welcome
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+  
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599571
+base-commit: a1027335ef0c7225668e39eb18a877b18f0c0719
