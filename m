@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] mpd-notification: 0.9.3 -> 0.9.4
-Date: Tue, 08 Dec 2026 07:48:05 +0000
-Message-ID: <599086.merged.1796716085@nixpkgs.nixlore.dev>
-In-Reply-To: <599086@nixpkgs.nixlore.dev>
-References: <599086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-elasticsearch: 2.1.1 -> 2.2.0
+Date: Tue, 08 Dec 2026 07:52:19 +0000
+Message-ID: <599100.r6236307589@nixpkgs.nixlore.dev>
+In-Reply-To: <599100@nixpkgs.nixlore.dev>
+References: <599100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599086
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599100#pullrequestreview-6236307589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ab9aa4da6f03b532c54af43112f846f360a4564e.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
