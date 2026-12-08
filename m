@@ -1,15 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] libftdi, ode, coin3d, iconConvTools, libossp_uuid, txt2man, freeipmi, libosmocore, libsixel, gccmakedep, freealut, uwimap, freetds, librdf_redland, librdf_rasqal, netsurf-buildsystem, mecab, iverilog: enable strictDeps and structuredAttrs
-Date: Tue, 08 Dec 2026 16:08:22 +0000
-Message-ID: <598343.merged.1796746102@nixpkgs.nixlore.dev>
-In-Reply-To: <598343@nixpkgs.nixlore.dev>
-References: <598343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pirate-radio-launcher: init at 0.14.0
+Date: Tue, 08 Dec 2026 16:24:47 +0000
+Message-ID: <598414.c7523398838@nixpkgs.nixlore.dev>
+In-Reply-To: <598414@nixpkgs.nixlore.dev>
+References: <598414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598343
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598414#issuecomment-7523398838
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a29b894a8224a7880f5ada504fa353cbc0979929.
+Hi @keenanweaver,
+I've dropped the commit for `knockoutcitylauncher`. I may open a new PR for this and directly drop this package after some time.
+
+Please review again. ^^
