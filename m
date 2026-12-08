@@ -1,42 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] python3Packages.reolink-aio: 0.23.2 -> 0.23.3
-Date: Tue, 08 Dec 2026 00:27:06 +0000
-Message-ID: <599026.patch.32df287875ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] python3Packages.solarlog-cli: 0.7.3 -> 0.7.4
+Date: Tue, 08 Dec 2026 00:27:07 +0000
+Message-ID: <599026.patch.89c20d997588@nixpkgs.nixlore.dev>
 In-Reply-To: <599026@nixpkgs.nixlore.dev>
 References: <599026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599026/commits/32df287875ff82a196e88fe28a08a3773a7e8276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599026/commits/89c20d997588c3c9fa857a214fefa890f0357d3f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/0.23.2...0.23.3
+Diff: https://github.com/dontinelli/solarlog_cli/compare/v0.7.3...v0.7.4
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.23.3
+Changelog: https://github.com/dontinelli/solarlog_cli/releases/tag/v0.7.4
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
+ pkgs/development/python-modules/solarlog-cli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 62bbc4eb3712..0f06246ae317 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/solarlog-cli/default.nix b/pkgs/development/python-modules/solarlog-cli/default.nix
+index 15fe75508d20..d43f9681d6f6 100644
+--- a/pkgs/development/python-modules/solarlog-cli/default.nix
++++ b/pkgs/development/python-modules/solarlog-cli/default.nix
+@@ -15,7 +15,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "reolink-aio";
--  version = "0.23.2";
-+  version = "0.23.3";
+ buildPythonPackage rec {
+   pname = "solarlog-cli";
+-  version = "0.7.3";
++  version = "0.7.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = finalAttrs.version;
--    hash = "sha256-ScOrlAkTa2yib4NDZd0vhnXdnBIZbvXKv3KY7T6WdOU=";
-+    hash = "sha256-tZcGDApk4nHQZtJA0B+LcU4de9RW5+J9/mhbxYYawp8=";
+   disabled = pythonOlder "3.12";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "dontinelli";
+     repo = "solarlog_cli";
+     tag = "v${version}";
+-    hash = "sha256-8dL1+Rxh1H5qhgveQqXDO4WErBfsqM9Ho2lvUyk/1ec=";
++    hash = "sha256-VOniS/1bWqhyzSZA2sE/UTFlnKpMzhHgf69dTwofy9g=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ hatchling ];
