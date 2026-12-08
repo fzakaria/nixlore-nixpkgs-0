@@ -1,38 +1,18 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] gpclient: remove explicit nettle dependency
-Date: Tue, 08 Dec 2026 13:13:56 +0000
-Message-ID: <599239.patch.be1584384cab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: remove unused/explicit nettle dependency
+Date: Tue, 08 Dec 2026 13:24:39 +0000
+Message-ID: <599239.r6241449244@nixpkgs.nixlore.dev>
 In-Reply-To: <599239@nixpkgs.nixlore.dev>
 References: <599239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599239/commits/be1584384cabef23737aa1dac49cc63e594abb14
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599239#pullrequestreview-6241449244
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpclient/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
-index 3fce0b521533..27ecda0585b1 100644
---- a/pkgs/by-name/gp/gpclient/package.nix
-+++ b/pkgs/by-name/gp/gpclient/package.nix
-@@ -24,7 +24,6 @@
-   lz4,
-   makeBinaryWrapper,
-   net-tools,
--  nettle,
-   nix-update-script,
-   openresolv,
-   openssl,
-@@ -109,7 +108,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # used for vendored openconnect
-     libxml2
-     lz4
--    nettle
-     openssl
-     p11-kit
-     zlib
+The PR's base branch is set to `master`, and this PR causes 591 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
