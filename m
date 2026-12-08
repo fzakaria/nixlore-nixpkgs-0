@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizign: 0.1.14 -> 0.2.1
-Date: Tue, 08 Dec 2026 00:23:07 +0000
-Message-ID: <598958.merged.1796689387@nixpkgs.nixlore.dev>
-In-Reply-To: <598958@nixpkgs.nixlore.dev>
-References: <598958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keras: fix on aarch64-linux
+Date: Tue, 08 Dec 2026 00:33:17 +0000
+Message-ID: <598861.r6232112871@nixpkgs.nixlore.dev>
+In-Reply-To: <598861@nixpkgs.nixlore.dev>
+References: <598861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598958
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598861#pullrequestreview-6232112871
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b053b575e7689dac9b776438c9804dc5d916194a.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
