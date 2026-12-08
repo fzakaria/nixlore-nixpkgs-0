@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ARYAN007H" <ARYAN007H@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jactionlint: 2.7.0 -> 2.7.1
-Date: Tue, 08 Dec 2026 18:08:45 +0000
-Message-ID: <599514.patch.e18b9d41576c@nixpkgs.nixlore.dev>
-In-Reply-To: <599514@nixpkgs.nixlore.dev>
-References: <599514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] galleria-bin, music0-bin: init at 0.27.9 / 1.0.3
+Date: Tue, 08 Dec 2026 18:09:19 +0000
+Message-ID: <599515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599514/commits/e18b9d41576c23812299d75fc2fed8aa366f271d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599515
+X-GitHub-Login: ARYAN007H
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jactionlint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ja/jactionlint/package.nix b/pkgs/by-name/ja/jactionlint/package.nix
-index 9da4829d00fa..740254c8a6ac 100644
---- a/pkgs/by-name/ja/jactionlint/package.nix
-+++ b/pkgs/by-name/ja/jactionlint/package.nix
-@@ -11,14 +11,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "jactionlint";
--  version = "2.7.0";
-+  version = "2.7.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "jactionlint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ku42Rxirskrh/LYlBa8IubmfXwt/zuRqQJjtyfJ4v1c=";
-+    hash = "sha256-8WiRyVDq8LoYrEos6hpOpL+8ym3QMnIYzW5BnwaNveg=";
-   };
- 
-   vendorHash = "sha256-jf7hKPnaSl4iTYT0mtRRAEmgLKAA/lj0vSVoO9+iOvw=";
+Adds two packages from the same project family (both by the same upstream author):
+
+- `galleria-bin` — offline-first photo library / RAW developer (Tauri + WebKitGTK).
+- `music0-bin` — Material 3 music player for a local library and online streaming (Kotlin Compose desktop, self-contained jpackage AppImage).
+
+Both upstreams publish `x86_64-linux` AppImages only, so these are prebuilt-binary repackages using `appimageTools.wrapType2` (hence the `-bin` suffix):
+
+- Galleria consumes its develop engine (`LightCraft`) as a sibling path dependency (`../../lightcraft/crates/*`), so the released tarball cannot be built from source on its own; the AppImage is the only complete Linux artifact.
+- Music0's AppImage bundles its own JRE (jpackage).
+
+Each derivation installs the upstream desktop entry and hicolor icons, and normalises the launcher name to the package name (`galleria-bin`, `music0-bin`) across old and new `wrapType2` naming behaviour.
+
+A `maintainers: add aryan007h` commit adds the upstream author to the maintainer list.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested via one or more NixOS test(s)
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+## Verification
+
+Built both derivations locally with `nix-build` (nix-portable, x86_64-linux): `galleria-bin-0.27.9` and `music0-bin-1.0.3` produce a working `bin/` launcher, `share/applications/*.desktop` with `Exec=galleria-bin` / `Exec=music0-bin %U`, and the hicolor icons. Both files pass `nixfmt-rfc-style`; the maintainer list is unchanged in formatting.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599515
+base-commit: 76e5f03029dfcfad3daca73b0818d87b838c54f1
