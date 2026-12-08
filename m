@@ -1,17 +1,28 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpd-notification: 0.9.3 -> 0.9.4
-Date: Tue, 08 Dec 2026 00:25:28 +0000
-Message-ID: <598773.c7500657360@nixpkgs.nixlore.dev>
-In-Reply-To: <598773@nixpkgs.nixlore.dev>
-References: <598773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
+Date: Tue, 08 Dec 2026 00:55:41 +0000
+Message-ID: <598757.rc4834349270@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.rc4826095643@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.rc4826095643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598773#issuecomment-7500657360
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4834349270
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, dropping custom installPhase was possible. had to manually set CC and DESTDIR. then mv'd build out of $out/usr into $out.
+> diff --git a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
+> @@ -15,7 +16,19 @@ makeImpureTest {
+>      "/dev/kfd"
+>    ];
+>  
+> -  nativeBuildInputs = [ opencl-cts ];
+> +  nativeBuildInputs = [
+> +    opencl-cts.overrideAttrs
+> +    (old: rec {
+> +      version = "2026-10-21-00";
 
-also, made systemdLibs part optional, and moved discount to nativeBuildInputs
+This dependency and the `frugally-deep` dependency are only referenced by these tests inside `rocmPackages`. 
+
+While there's a /7 and a /10 two different versions are needed as they aren't compatible. (the tests only work with their referenced version).
