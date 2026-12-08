@@ -1,19 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontforge: patch CVE-2026-135295
-Date: Tue, 08 Dec 2026 20:36:43 +0000
-Message-ID: <593461.r6249081778@nixpkgs.nixlore.dev>
-In-Reply-To: <593461@nixpkgs.nixlore.dev>
-References: <593461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurelia: init at 0.5.7
+Date: Tue, 08 Dec 2026 21:19:21 +0000
+Message-ID: <593374.c7531586504@nixpkgs.nixlore.dev>
+In-Reply-To: <593374@nixpkgs.nixlore.dev>
+References: <593374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593461#pullrequestreview-6249081778
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593374#issuecomment-7531586504
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For darwin I had to do those changes:
 
-Approved automatically following the successful run of `nixpkgs-review`.
+```diff
+--- a/pkgs/by-name/au/aurelia/package.nix
++++ b/pkgs/by-name/au/aurelia/package.nix
+@@ -7,6 +7,7 @@
+   dbus,
+   nix-update-script,
+   pkg-config,
++  stdenv,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+   xz,
+@@ -40,6 +41,14 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
++  # Tests start HTTP servers on localhost
++  __darwinAllowLocalNetworking = true;
++
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Calls /usr/bin/plutil, which isn't available in the sandbox
++    "--skip=launch::stages::resolve_components::tests::app_bundle::native_runner_reads_binary_info_plists"
++  ];
++
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+```
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+aarch64-linux seems to have a few flaky racy tests, if they fail on hydra we probably should skip those, but it should be fine for now.
