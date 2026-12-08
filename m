@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nh3: 0.3.7 -> 0.3.8
-Date: Tue, 08 Dec 2026 19:19:35 +0000
-Message-ID: <599531.c7528350832@nixpkgs.nixlore.dev>
-In-Reply-To: <599531@nixpkgs.nixlore.dev>
-References: <599531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] python3Packages.nh3: 0.3.7 -> 0.3.8
+Date: Tue, 08 Dec 2026 19:19:46 +0000
+Message-ID: <599543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599531#issuecomment-7528350832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599543
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `staging-26.11`, triggered by a label in #599531.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-599531-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-599531-to-staging-26.05
-git switch --create backport-599531-to-staging-26.05
-git cherry-pick -x 9fb8b05b2ce5ecb08f98d8507bd243cc3c7bc07d
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599543
+base-commit: 127df7a5baac5321ac07db9949e7f5e0f98a9913
