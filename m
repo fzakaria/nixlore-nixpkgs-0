@@ -1,51 +1,155 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-licenses: provide unwrapped package
-Date: Tue, 08 Dec 2026 13:12:57 +0000
-Message-ID: <599237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-licenses: provide unwrapped package
+Date: Tue, 08 Dec 2026 13:12:58 +0000
+Message-ID: <599237.patch.f1bc96682160@nixpkgs.nixlore.dev>
+In-Reply-To: <599237@nixpkgs.nixlore.dev>
+References: <599237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237/commits/f1bc966821601c3e476239956202ef1c992b1eef
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper causes issues with programs who need to inspect the original binary. (like #585575)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599237
-base-commit: b7f100a4f70238f874a474b966cdf3377bed3f80
+ .../go/go-licenses-unwrapped/package.nix      | 52 ++++++++++++++++++
+ pkgs/by-name/go/go-licenses/package.nix       | 53 ++++++-------------
+ 2 files changed, 67 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/go/go-licenses-unwrapped/package.nix
+
+diff --git a/pkgs/by-name/go/go-licenses-unwrapped/package.nix b/pkgs/by-name/go/go-licenses-unwrapped/package.nix
+new file mode 100644
+index 000000000000..b62cd7fc33d0
+--- /dev/null
++++ b/pkgs/by-name/go/go-licenses-unwrapped/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "go-licenses-unwrapped";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "go-licenses";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-byKuUf8XMyXjAHZUANaBVAc6c2Jz9mEEdRxAy69P2QM=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  vendorHash = "sha256-AYbx/DmYnbjJ2iqx34t/dUsthTjJ+YDvfxxCl/cJenI=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  subPackages = [ "." ];
++
++  allowGoReference = true;
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd go-licenses \
++      --bash <("$out/bin/go-licenses" completion bash) \
++      --fish <("$out/bin/go-licenses" completion fish) \
++      --zsh  <("$out/bin/go-licenses" completion zsh)
++  '';
++
++  # Tests require internet connection
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/google/go-licenses/releases/tag/v${finalAttrs.version}";
++    description = "Reports on the licenses used by a Go package and its dependencies";
++    longDescription = "This package is unwrapped and should not be used if the `$GOROOT` environment variable is not set. See `pkgs.go-licenses` instead.";
++    mainProgram = "go-licenses";
++    homepage = "https://github.com/google/go-licenses";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ Luflosi ];
++  };
++})
+diff --git a/pkgs/by-name/go/go-licenses/package.nix b/pkgs/by-name/go/go-licenses/package.nix
+index ff47e3c966a8..ce457c597bd8 100644
+--- a/pkgs/by-name/go/go-licenses/package.nix
++++ b/pkgs/by-name/go/go-licenses/package.nix
+@@ -1,56 +1,33 @@
+ {
+   lib,
+-  stdenv,
+-  buildGoModule,
+-  fetchFromGitHub,
++  go-licenses-unwrapped,
+   go,
+-  installShellFiles,
+   makeWrapper,
++  symlinkJoin,
+ }:
+-
+-buildGoModule (finalAttrs: {
++symlinkJoin {
+   pname = "go-licenses";
+-  version = "2.0.1";
++  inherit (go-licenses-unwrapped) version;
+ 
+-  src = fetchFromGitHub {
+-    owner = "google";
+-    repo = "go-licenses";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-byKuUf8XMyXjAHZUANaBVAc6c2Jz9mEEdRxAy69P2QM=";
+-  };
++  paths = [
++    go-licenses-unwrapped
++  ];
+ 
+-  vendorHash = "sha256-AYbx/DmYnbjJ2iqx34t/dUsthTjJ+YDvfxxCl/cJenI=";
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   nativeBuildInputs = [
+-    installShellFiles
+     makeWrapper
+   ];
+ 
+-  subPackages = [ "." ];
+-
+-  allowGoReference = true;
+-
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd go-licenses \
+-      --bash <("$out/bin/go-licenses" completion bash) \
+-      --fish <("$out/bin/go-licenses" completion fish) \
+-      --zsh  <("$out/bin/go-licenses" completion zsh)
+-
+-    # workaround empty output when GOROOT differs from built environment
+-    # see https://github.com/google/go-licenses/issues/149
++  postBuild = ''
++    rm $out/bin/go-licenses
++    cp ${lib.getExe go-licenses-unwrapped} $out/bin/go-licenses
+     wrapProgram "$out/bin/go-licenses" \
+       --set GOROOT '${go}/share/go'
+   '';
+ 
+-  # Tests require internet connection
+-  doCheck = false;
+-
+-  meta = {
+-    changelog = "https://github.com/google/go-licenses/releases/tag/v${finalAttrs.version}";
+-    description = "Reports on the licenses used by a Go package and its dependencies";
+-    mainProgram = "go-licenses";
+-    homepage = "https://github.com/google/go-licenses";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ Luflosi ];
++  meta = go-licenses-unwrapped.meta // {
++    longDescription = "This package is wrapped so it will always find a valid `$GOROOT`. See [upstream issue #149](https://github.com/google/go-licenses/issues/149) for more information.";
+   };
+-})
++}
