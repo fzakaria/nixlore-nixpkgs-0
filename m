@@ -1,17 +1,35 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
-Date: Tue, 08 Dec 2026 20:39:41 +0000
-Message-ID: <564975.r6249135039@nixpkgs.nixlore.dev>
-In-Reply-To: <564975@nixpkgs.nixlore.dev>
-References: <564975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.7.0
+Date: Tue, 08 Dec 2026 21:04:54 +0000
+Message-ID: <595970.c7531218670@nixpkgs.nixlore.dev>
+In-Reply-To: <595970@nixpkgs.nixlore.dev>
+References: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#pullrequestreview-6249135039
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7531218670
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595970`
+Commit: `4defa7adc69ae99b8f60286512f6d0bcd7fb383a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- anomaly-hex
+
+Smoke test on `x86_64-linux`:
+```
+$ hex --version
+hex 3.6.0
+$ hex annotate --help
+# exits 0, lists annotate subcommands (start/stop/cancel/…)
+```
