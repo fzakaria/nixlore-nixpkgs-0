@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zita-lv2: init at 0-unstable-2026-11-27
-Date: Tue, 08 Dec 2026 18:11:58 +0000
-Message-ID: <595769.rc4845444426@nixpkgs.nixlore.dev>
-In-Reply-To: <595769.patch.b30534fc6e85@nixpkgs.nixlore.dev>
-References: <595769@nixpkgs.nixlore.dev> <595769.patch.b30534fc6e85@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 19:30:11 +0000
+Message-ID: <595769.rc4846487837@nixpkgs.nixlore.dev>
+In-Reply-To: <595769.rc4845444426@nixpkgs.nixlore.dev>
+References: <595769@nixpkgs.nixlore.dev> <595769.rc4845444426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595769#discussion_r4845444426
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595769#discussion_r4846487837
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchzip {
 > +    url = "https://kokkinizita.linuxaudio.org/linuxaudio/downloads/zita-lv2-source.tar.xz";
 
-needs to be an archived URL
+What do you mean?
