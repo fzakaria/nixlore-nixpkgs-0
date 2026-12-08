@@ -1,29 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.homewhiz: 0.5.27 -> 0.5.30
-Date: Mon, 07 Dec 2026 23:50:55 +0000
-Message-ID: <597030.rc4833793463@nixpkgs.nixlore.dev>
-In-Reply-To: <597030.patch.833803018d0d@nixpkgs.nixlore.dev>
-References: <597030@nixpkgs.nixlore.dev> <597030.patch.833803018d0d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrc: init at 0.64.0; nixos/modular-services: make backend switchable; nixos/modular-services: add OpenRC consumer; nixos/tests: added openrc
+Date: Tue, 08 Dec 2026 14:59:57 +0000
+Message-ID: <597017.c7520979678@nixpkgs.nixlore.dev>
+In-Reply-To: <597017@nixpkgs.nixlore.dev>
+References: <597017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597030#discussion_r4833793463
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597017#issuecomment-7520979678
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/homewhiz/package.nix b/pkgs/servers/home-assistant/custom-components/homewhiz/package.nix
-> @@ -2,25 +2,29 @@
-> [...]
-> +  version = "0.5.30";
->  
->    src = fetchFromGitHub {
->      owner = "home-assistant-HomeWhiz";
->      repo = "home-assistant-HomeWhiz";
-> -    tag = "v${finalAttrs.version}";
-> -    hash = "sha256-r8+1y6QruTdRr0XLy2jqD46VomvnkLwFoXp69d+lyzk=";
-> +    tag = "${finalAttrs.version}";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    tag = finalAttrs.version;
-```
+https://discourse.nixos.org/t/modular-services-backend-switch/81738/1
