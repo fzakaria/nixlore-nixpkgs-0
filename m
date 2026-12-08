@@ -1,30 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nelind3" <nelind3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rolldown: 1.3.4 -> 1.4.0
-Date: Tue, 08 Dec 2026 22:03:38 +0000
-Message-ID: <599552.c7532680279@nixpkgs.nixlore.dev>
-In-Reply-To: <599552@nixpkgs.nixlore.dev>
-References: <599552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tranquil-pds{,-frontend}: 0.9.1 -> 0.10.0
+Date: Tue, 08 Dec 2026 22:07:24 +0000
+Message-ID: <599471.c7532775069@nixpkgs.nixlore.dev>
+In-Reply-To: <599471@nixpkgs.nixlore.dev>
+References: <599471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599552#issuecomment-7532680279
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599471#issuecomment-7532775069
+X-GitHub-Login: nelind3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chrisportela wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: chrisportela is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: chrisportela is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 599471`
+Commit: `de06e30a56d6b123515391999a1ae58369d73773`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- tranquil-pds
+- tranquil-pds-frontend
