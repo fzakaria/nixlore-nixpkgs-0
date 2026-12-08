@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.mypy-boto3-groundstation: 1.44.19 -> 1.44.20
-Date: Tue, 08 Dec 2026 07:50:31 +0000
-Message-ID: <599102.patch.535576d1e8f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.mypy-boto3-iam: 1.44.17 -> 1.44.20
+Date: Tue, 08 Dec 2026 07:50:32 +0000
+Message-ID: <599102.patch.be911506be5b@nixpkgs.nixlore.dev>
 In-Reply-To: <599102@nixpkgs.nixlore.dev>
 References: <599102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599102/commits/535576d1e8f093db3cd98d5304195f2addde3713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599102/commits/be911506be5bd8f05a54c310c547462739d52769
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index d1fb67326628..ea43058fc55d 100644
+index ea43058fc55d..955018ba82da 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -586,8 +586,8 @@ in
-       "sha256-l0ldyKL0+O+TJt+Zy6ya+YWkvqrEknp7+tXgCP8nqt8=";
+@@ -602,8 +602,8 @@ in
+       "sha256-3ebU3awqDP7MC30zPAQrzf1nR6IK80K+b1kUum6HcG0=";
  
-   mypy-boto3-groundstation =
--    buildMypyBoto3Package "groundstation" "1.44.19"
--      "sha256-eGqa9L/+Y6/UapDwRsktFTzvtZftyF5FKODViewcHYs=";
-+    buildMypyBoto3Package "groundstation" "1.44.20"
-+      "sha256-LDDeNLyITl/vrPEQcecZJl84VY2P0Frddn1Txd8DTFs=";
+   mypy-boto3-iam =
+-    buildMypyBoto3Package "iam" "1.44.17"
+-      "sha256-lHQtqiRtDsPVIgBIv3qWRo3fRFEF50FQIgG+ySMoSuw=";
++    buildMypyBoto3Package "iam" "1.44.20"
++      "sha256-keqGCkc6a/f/ZnLdGwkp/qairPn42zMbp0Tvi6VvEw8=";
  
-   mypy-boto3-guardduty =
-     buildMypyBoto3Package "guardduty" "1.44.2"
+   mypy-boto3-identitystore =
+     buildMypyBoto3Package "identitystore" "1.44.1"
