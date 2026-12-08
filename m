@@ -1,31 +1,33 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/fail2ban: Add `actions` and `filters` options
-Date: Tue, 08 Dec 2026 19:19:31 +0000
-Message-ID: <565770.c7528348621@nixpkgs.nixlore.dev>
-In-Reply-To: <565770@nixpkgs.nixlore.dev>
-References: <565770@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 19:42:08 +0000
+Message-ID: <565770.rc4846646105@nixpkgs.nixlore.dev>
+In-Reply-To: <565770.patch.9322bfabbc36@nixpkgs.nixlore.dev>
+References: <565770@nixpkgs.nixlore.dev> <565770.patch.9322bfabbc36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770#issuecomment-7528348621
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770#discussion_r4846646105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -320,18 +331,81 @@ in
+> [...]
+> +          `"VERBOSE"` or higher so that Fail2ban
+>            can observe failed login attempts.
+>            This module sets it to `"VERBOSE"` if
+> -          not set otherwise, so enabling fail2ban can make SSH logs
+> +          not set otherwise, so enabling Fail2ban can make SSH logs
+>            more verbose.
+> +
+> +          IMPORTANT: When specifying multiline values make sure all lines
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565770 --tests --package fail2ban`
-Commit: `25b0096faf916159bf8bdd980d40f8528f2a29f5`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- fail2ban.tests.fail2ban
-
-  ✅ 1 package built:
-
-- fail2ban
+```suggestion
+          ::: {.important}
+          When specifying multi-line values make sure all lines,
+          except the first one, are indented to prevent them from being
+          parsed as separate key-value pairs by Fail2ban.
+          :::
+```
