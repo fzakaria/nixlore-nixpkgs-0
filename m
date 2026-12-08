@@ -1,53 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] home-assistant: 2026.12.0 -> 2026.12.1
-Date: Tue, 08 Dec 2026 00:26:56 +0000
-Message-ID: <599026@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] python3Packages.aioimmich: 0.18.0 -> 0.19.0
+Date: Tue, 08 Dec 2026 00:26:57 +0000
+Message-ID: <599026.patch.351706ffc04e@nixpkgs.nixlore.dev>
+In-Reply-To: <599026@nixpkgs.nixlore.dev>
+References: <599026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599026/commits/351706ffc04e378362aae0edf6e9869ccbcc674f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2026.12.0...2026.12.1
+Diff: https://github.com/mib1185/aioimmich/compare/v0.18.0...v0.19.0
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/mib1185/aioimmich/releases/tag/v0.19.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599026
-base-commit: 4f94d7619fd4830b2a1eb9e1844dbfa850b9588f
+ pkgs/development/python-modules/aioimmich/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioimmich/default.nix b/pkgs/development/python-modules/aioimmich/default.nix
+index f6044f18c154..574de57eb2b3 100644
+--- a/pkgs/development/python-modules/aioimmich/default.nix
++++ b/pkgs/development/python-modules/aioimmich/default.nix
+@@ -14,19 +14,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioimmich";
+-  version = "0.18.0";
++  version = "0.19.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mib1185";
+     repo = "aioimmich";
+     tag = "v${version}";
+-    hash = "sha256-8xqx5iC3IMW90bucKf2M1mEu3mephX0RjVujjvXBa2g=";
++    hash = "sha256-hmW2pUEbfvK7E6Ce/+MrgkVcpuQ7OwK4Hse65I4d9TA=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail setuptools==84.0.0 setuptools
++      --replace-fail setuptools==84.2.1 setuptools
+   '';
+ 
+   build-system = [ setuptools ];
