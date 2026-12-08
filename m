@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: 2608 -> 2612, fix updateScript
-Date: Tue, 08 Dec 2026 18:56:48 +0000
-Message-ID: <586798.rc4846036942@nixpkgs.nixlore.dev>
-In-Reply-To: <586798.patch.7285a65f6649@nixpkgs.nixlore.dev>
-References: <586798@nixpkgs.nixlore.dev> <586798.patch.7285a65f6649@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 18:57:43 +0000
+Message-ID: <586798.rc4846049145@nixpkgs.nixlore.dev>
+In-Reply-To: <586798.rc4846036942@nixpkgs.nixlore.dev>
+References: <586798@nixpkgs.nixlore.dev> <586798.rc4846036942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586798#discussion_r4846036942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586798#discussion_r4846049145
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        "--version-regex"
 > +        "^FEX-(\\d+)$"
 
-```suggestion
-        "^FEX-([0-9.]+)$"
-```
+The regex `"^FEX-(\\d+)$"` would skip point releases, like `FEX-2611.1`
