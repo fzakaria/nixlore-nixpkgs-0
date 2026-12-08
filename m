@@ -1,42 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.86.0 -> 0.87.1
-Date: Tue, 08 Dec 2026 02:17:04 +0000
-Message-ID: <599053.patch.03bac6aea9a1@nixpkgs.nixlore.dev>
-In-Reply-To: <599053@nixpkgs.nixlore.dev>
-References: <599053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] strongswan: 6.1.0 -> 6.2.0
+Date: Tue, 08 Dec 2026 02:18:19 +0000
+Message-ID: <599040.c7503182240@nixpkgs.nixlore.dev>
+In-Reply-To: <599040@nixpkgs.nixlore.dev>
+References: <599040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599053/commits/03bac6aea9a1ac5c9e8810d980d54d8a105e961d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599040#issuecomment-7503182240
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnsproxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dn/dnsproxy/package.nix b/pkgs/by-name/dn/dnsproxy/package.nix
-index 7bff7b2612f7..5ad353578560 100644
---- a/pkgs/by-name/dn/dnsproxy/package.nix
-+++ b/pkgs/by-name/dn/dnsproxy/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnsproxy";
--  version = "0.86.0";
-+  version = "0.87.1";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "dnsproxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c3sc1x/uagGkky9PSCx2jZJoJFJu5cCYgQsUi9Xi5Jc=";
-+    hash = "sha256-8kOdAMdR4vdxc/AL35E99vFZg9kNLGctLnh60Ixe7iM=";
-   };
- 
--  vendorHash = "sha256-ARWclLxJPv48IjKpwG0g0i4cRQJYWomlI6nwDziVwi0=";
-+  vendorHash = "sha256-RJTP+c90w/ZzoB9tJAdbNQ3C95jDqMw201KRAG31VL0=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599040`
+Commit: [`b1583740b8bb9e76cdeb79af2db7675d82a095e0`](https://github.com/NixOS/nixpkgs/commit/b1583740b8bb9e76cdeb79af2db7675d82a095e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1583740b8bb9e76cdeb79af2db7675d82a095e0..pull/599040/head))
+Merge: [`75eec7cac4e027ff747443c14049ec228843162e`](https://github.com/NixOS/nixpkgs/commit/75eec7cac4e027ff747443c14049ec228843162e)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/47965043502/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:x: 1 package failed to build:
+
+- kdePackages.plasma-mobile
+:white_check_mark: 8 packages built:
+
+- kdePackages.plasma-nm
+- networkmanager-l2tp
+- networkmanager-strongswan
+- strongswan
+- strongswanNM
+- strongswanTNC
+- strongswanTPM
+- kdePackages.plasma-setup
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:x: 1 package failed to build:
+
+- kdePackages.plasma-mobile
+:white_check_mark: 8 packages built:
+
+- kdePackages.plasma-nm
+- networkmanager-l2tp
+- networkmanager-strongswan
+- strongswan
+- strongswanNM
+- strongswanTNC
+- strongswanTPM
+- kdePackages.plasma-setup
