@@ -1,44 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima-full: 2.3.0 -> 2.3.1
-Date: Tue, 08 Dec 2026 00:07:59 +0000
-Message-ID: <599019.patch.d943f4188cf5@nixpkgs.nixlore.dev>
-In-Reply-To: <599019@nixpkgs.nixlore.dev>
-References: <599019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyg-lib: 0.9.0 -> 0.10.0
+Date: Tue, 08 Dec 2026 00:08:09 +0000
+Message-ID: <599006.c7500296762@nixpkgs.nixlore.dev>
+In-Reply-To: <599006@nixpkgs.nixlore.dev>
+References: <599006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599019/commits/d943f4188cf54dcabe7ac5dfa94f3577c46e8787
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599006#issuecomment-7500296762
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lima/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/lima/source.nix b/pkgs/by-name/li/lima/source.nix
-index 3b96b7152a2e..54ba29bb9192 100644
---- a/pkgs/by-name/li/lima/source.nix
-+++ b/pkgs/by-name/li/lima/source.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "2.3.0";
-+  version = "2.3.1";
- in
- {
-   inherit version;
-@@ -13,10 +13,10 @@ in
-     owner = "lima-vm";
-     repo = "lima";
-     tag = "v${version}";
--    hash = "sha256-SZweWHyzBL1A0ouvNzGFyYYp465f1/4GT6lBNmIH9MM=";
-+    hash = "sha256-dJkC78hI5yEP2iFmgymINIW/H8desKLSVAo0D3Iy8Bc=";
-   };
- 
--  vendorHash = "sha256-eDw0ouubM0EqKXq6977fx61kTT9P4zSmRBnmkpMQAXI=";
-+  vendorHash = "sha256-+GxnEeXxPessXyYPTgDdR1rTM85opfPFuEH2BHD9dmI=";
- 
-   meta = {
-     homepage = "https://github.com/lima-vm/lima";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599006`
+Commit: `88ca4b66b3242b11a3b72dbb91ae06f4bd4d093f`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.pyg-lib
+- python314Packages.pyg-lib
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.pyg-lib
+- python314Packages.pyg-lib
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python313Packages.pyg-lib
+- python314Packages.pyg-lib
