@@ -1,28 +1,27 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtk: 1.2.1 -> 1.3.0
-Date: Tue, 08 Dec 2026 02:39:56 +0000
-Message-ID: <597967.rc4835199773@nixpkgs.nixlore.dev>
-In-Reply-To: <597967.rc4830823977@nixpkgs.nixlore.dev>
-References: <597967@nixpkgs.nixlore.dev> <597967.rc4830823977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biblatex-check: 1.0.2 -> 1.1.0
+Date: Tue, 08 Dec 2026 04:08:21 +0000
+Message-ID: <597972.c7505546243@nixpkgs.nixlore.dev>
+In-Reply-To: <597972@nixpkgs.nixlore.dev>
+References: <597972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597967#discussion_r4835199773
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597972#issuecomment-7505546243
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
-> @@ -16,19 +17,21 @@
-> [...]
->    };
->  
-> -  cargoHash = "sha256-X1TkZyG/aYEhUeQmpxEG/rXi1iUCFkxSNc7iD1ZGCy8=";
-> +  cargoHash = "sha256-rom7Axo1S0J8mqddO3K5qZdzlyBFKTVmkzXeZzLA1qU=";
->  
->    postPatch = ''
-> +    substituteInPlace tests/exec_equivalence_test.rs \
-> +      --replace-fail '#!/usr/bin/env bash' '#!${stdenv.shell}'
+## `nixpkgs-review` result
 
-- For NixOS at runtime, `/usr/bin/env` works
-- This is for a test in the Nix build sandbox, where `/usr/bin/env` doesn't exist. Same as patching `/usr/bin/printf`, `/bin/echo`, in `tests/run_shell_test.rs` right below.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597972`
+Commit: `98f97f2b89970ad5ac7ca350f4c43c4c4a6f6639`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- biblatex-check
