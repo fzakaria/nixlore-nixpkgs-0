@@ -1,15 +1,26 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alistral: 0.6.10 -> 0.7.0
-Date: Tue, 08 Dec 2026 09:05:18 +0000
-Message-ID: <598596.merged.1796720718@nixpkgs.nixlore.dev>
-In-Reply-To: <598596@nixpkgs.nixlore.dev>
-References: <598596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resvg: split output
+Date: Tue, 08 Dec 2026 09:26:00 +0000
+Message-ID: <598660.rc4838558548@nixpkgs.nixlore.dev>
+In-Reply-To: <598660@nixpkgs.nixlore.dev>
+References: <598660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598660#discussion_r4838558548
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27b80efb4a422920aa4c77d2f887f9bad679f7e2.
+> diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
+> @@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optional enableCairo cairo
+>    ++ lib.optional pngSupport libpng
+>    ++ lib.optional (svgSupport && svgBackend == "librsvg") librsvg
+> -  ++ lib.optional (svgSupport && svgBackend == "resvg") resvg;
+> +  ++ lib.optional (svgSupport && svgBackend == "resvg") resvg.dev;
+
+This should work without needing to specify the output.
+```suggestion
+  ++ lib.optional (svgSupport && svgBackend == "resvg") resvg;
+```
