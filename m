@@ -1,214 +1,36 @@
-From: "jinhuax" <1374556810@qq.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kimi-code-desktop: init at 1.6.1
-Date: Tue, 08 Dec 2026 00:39:34 +0000
-Message-ID: <599032.patch.4d4006b54b85@nixpkgs.nixlore.dev>
-In-Reply-To: <599032@nixpkgs.nixlore.dev>
-References: <599032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] speedify: 16.7.0-12928 -> 17.3.0-12956, add updateScript
+Date: Tue, 08 Dec 2026 00:40:36 +0000
+Message-ID: <599033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599032/commits/4d4006b54b85024d2700a8f0d6c3d5bcf99a7628
-X-GitHub-Login: Xu-jinhua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599033
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package the official x86_64 Linux DEB release with desktop integration and an FHS runtime.
+16.7.0-12928 has been removed from the apt pool, so it fails to download on fresh machines.
 
-Assisted-by: Kimi Code (Kimi K3.1 Pro)
+This commit adds an updateScript to find new pkg versions and bump them, which will also be used automatically by the r-ryantm bot in the future, hopefully making it easier to keep on top of versions.
+
+Since I use this daily, add myself as a maintainer. Thanks @GraysonTinker for saving this from oblivion in #520986
+
+AI disclosure: update script was written by Claude, and then tested on my machine by myself.
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
 ---
- pkgs/by-name/ki/kimi-code-desktop/package.nix | 186 ++++++++++++++++++
- 1 file changed, 186 insertions(+)
- create mode 100644 pkgs/by-name/ki/kimi-code-desktop/package.nix
-
-diff --git a/pkgs/by-name/ki/kimi-code-desktop/package.nix b/pkgs/by-name/ki/kimi-code-desktop/package.nix
-new file mode 100644
-index 000000000000..a3097891544d
---- /dev/null
-+++ b/pkgs/by-name/ki/kimi-code-desktop/package.nix
-@@ -0,0 +1,186 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  buildFHSEnv,
-+  makeWrapper,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  autoPatchelfHook,
-+  bintools,
-+  xdg-utils,
-+  alsa-lib,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  atk,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-+  gcc-unwrapped,
-+  glib,
-+  gtk3,
-+  libdrm,
-+  libgbm,
-+  libx11,
-+  libxcb,
-+  libxcomposite,
-+  libxdamage,
-+  libxext,
-+  libxfixes,
-+  libxrandr,
-+  libxkbcommon,
-+  libxscrnsaver,
-+  libxtst,
-+  nspr,
-+  nss,
-+  pango,
-+  systemdLibs,
-+  libayatana-appindicator,
-+  libglvnd,
-+  libnotify,
-+  libpulseaudio,
-+  libsecret,
-+  pipewire,
-+  wayland,
-+  mesa,
-+  vulkan-loader,
-+  systemdMinimal,
-+}:
-+
-+let
-+  pname = "kimi-code-desktop";
-+  version = "1.6.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/MoonshotAI/kimi-code/releases/download/kimi-code-desktop%40${version}/KimiCode-${version}-linux-amd64.deb";
-+    hash = "sha256-ypbGwrG+JrF9KPESgQ51iwXUo9K/jg0pfx0UXaWPKuI=";
-+  };
-+
-+  # Keep the upstream desktop ID because the OAuth callback uses
-+  # the x-scheme-handler/kimi-code MIME type.
-+  desktopItem = makeDesktopItem {
-+    name = "kimi-code";
-+    desktopName = "Kimi Code";
-+    comment = "Kimi Code Desktop - Everything you love about Kimi Code, now on desktop";
-+    exec = "kimi-code-desktop %U";
-+    icon = "kimi-code";
-+    startupWMClass = "kimi-code";
-+    categories = [ "Development" ];
-+    mimeTypes = [ "x-scheme-handler/kimi-code" ];
-+    startupNotify = true;
-+    singleMainWindow = true;
-+  };
-+
-+  unwrapped = stdenvNoCC.mkDerivation {
-+    inherit pname version src;
-+
-+    nativeBuildInputs = [
-+      autoPatchelfHook
-+      copyDesktopItems
-+      makeWrapper
-+    ];
-+
-+    buildInputs = [
-+      alsa-lib
-+      at-spi2-atk
-+      at-spi2-core
-+      atk
-+      cairo
-+      cups
-+      dbus
-+      expat
-+      gcc-unwrapped.lib
-+      glib
-+      gtk3
-+      libdrm
-+      libgbm
-+      libx11
-+      libxcb
-+      libxcomposite
-+      libxdamage
-+      libxext
-+      libxfixes
-+      libxrandr
-+      libxkbcommon
-+      libxscrnsaver
-+      libxtst
-+      nspr
-+      nss
-+      pango
-+      systemdLibs
-+    ];
-+
-+    # These libraries are loaded with dlopen() and therefore are not
-+    # discovered through DT_NEEDED by autoPatchelfHook.
-+    runtimeDependencies = [
-+      libayatana-appindicator
-+      libglvnd
-+      libnotify
-+      libpulseaudio
-+      libsecret
-+      pipewire
-+      wayland
-+    ];
-+
-+    desktopItems = [ desktopItem ];
-+
-+    unpackPhase = ''
-+      runHook preUnpack
-+      ${lib.getExe' bintools "ar"} x $src
-+      tar xf data.tar.xz
-+      runHook postUnpack
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      # Keep bundled libraries next to the executable so that resources
-+      # such as libffmpeg.so continue to resolve as upstream expects.
-+      mkdir -p $out/lib $out/bin $out/share
-+      cp -a "opt/Kimi Code" $out/lib/kimi-code-desktop
-+      cp -a usr/share/icons $out/share/icons
-+
-+      makeWrapper "$out/lib/kimi-code-desktop/kimi-code" "$out/bin/kimi-code-desktop" \
-+        --prefix LD_LIBRARY_PATH : "$out/lib/kimi-code-desktop" \
-+        --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
-+        --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-+
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      description = "Desktop client for Kimi Code";
-+      homepage = "https://www.kimi.com/code";
-+      changelog = "https://www.kimi.com/code/docs/en/kimi-code-desktop/changelog.html";
-+      downloadPage = "https://github.com/MoonshotAI/kimi-code/releases";
-+      license = lib.licenses.mit;
-+      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+      platforms = [ "x86_64-linux" ];
-+      maintainers = with lib.maintainers; [ xujinhua ];
-+      mainProgram = "kimi-code-desktop";
-+    };
-+  };
-+in
-+buildFHSEnv {
-+  inherit pname version;
-+  inherit (unwrapped) meta;
-+
-+  # The FHS environment exposes the GPU stack through /usr/lib and
-+  # provides busctl for desktop portal detection.
-+  targetPkgs = _: [
-+    unwrapped
-+    gcc-unwrapped.lib
-+    libglvnd
-+    mesa
-+    libgbm
-+    vulkan-loader
-+    systemdMinimal
-+  ];
-+
-+  runScript = "kimi-code-desktop";
-+
-+  extraInstallCommands = ''
-+    ln -s ${unwrapped}/share $out/share
-+  '';
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/599033
+base-commit: 3bd4cc47fa8dd204636e4e420faa18a670757c5e
