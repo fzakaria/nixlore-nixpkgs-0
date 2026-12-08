@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lanner: init at 0.2.0
-Date: Tue, 08 Dec 2026 19:19:03 +0000
-Message-ID: <593856.c7528334987@nixpkgs.nixlore.dev>
-In-Reply-To: <593856@nixpkgs.nixlore.dev>
-References: <593856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrb-338: init at 2026.1204.1105
+Date: Tue, 08 Dec 2026 20:13:10 +0000
+Message-ID: <593842.rc4847053962@nixpkgs.nixlore.dev>
+In-Reply-To: <593842.rc4832936387@nixpkgs.nixlore.dev>
+References: <593842@nixpkgs.nixlore.dev> <593842.rc4832936387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593856#issuecomment-7528334987
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593842#discussion_r4847053962
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/op/openrb-338/package.nix b/pkgs/by-name/op/openrb-338/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +        libxkbcommon
+> +        libGL
+> +        wayland
+> +        vulkan-loader
+> +        dbus
+> +      ]
+> +    }" $out/bin/OpenRB-338
+> +  '';
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8148
+yes, without it I get at runtime:
+
+```
+OpenRB-338 could not open its window: winit EventLoopError: os error at /build/openrb-338-2026.1204.1105-vendor/source-registry-0/winit-0.30.13/src/platform_impl/linux/wayland/event_loop/mod.rs:89: The wayland library could not be loaded
+```
+
+I've cleaned it up a bit and used --add-rpath instead of --set-rpath.
