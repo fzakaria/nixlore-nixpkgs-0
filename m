@@ -1,41 +1,30 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] whichllm: add version test
-Date: Tue, 08 Dec 2026 17:23:52 +0000
-Message-ID: <599498.patch.81aef552fc4e@nixpkgs.nixlore.dev>
-In-Reply-To: <599498@nixpkgs.nixlore.dev>
-References: <599498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghr-cli: 0.9.1 -> 0.9.2
+Date: Tue, 08 Dec 2026 17:24:10 +0000
+Message-ID: <599484.c7525100883@nixpkgs.nixlore.dev>
+In-Reply-To: <599484@nixpkgs.nixlore.dev>
+References: <599484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599498/commits/81aef552fc4ea9a45796aba487164230575a1c97
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599484#issuecomment-7525100883
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whichllm/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@pborzenkov wants to merge this PR.
 
-diff --git a/pkgs/by-name/wh/whichllm/package.nix b/pkgs/by-name/wh/whichllm/package.nix
-index 266db22f7a4a..51c77cd6dc4f 100644
---- a/pkgs/by-name/wh/whichllm/package.nix
-+++ b/pkgs/by-name/wh/whichllm/package.nix
-@@ -3,6 +3,7 @@
-   python3Packages,
-   fetchFromGitHub,
-   versionCheckHook,
-+  testers,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -45,6 +46,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonImportsCheck = [ "whichllm" ];
- 
-+  passthru = {
-+    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
-+  };
-+
-   meta = {
-     description = "Find the local LLM that actually runs and performs best on your hardware";
-     homepage = "https://github.com/Andyyyy64/whichllm";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pborzenkov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: pborzenkov is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
