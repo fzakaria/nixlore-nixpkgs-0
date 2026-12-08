@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: http-server through 14.1.1 Open Redirect via Directory Trailing-Slash Redirect
-Date: Tue, 08 Dec 2026 14:03:54 +0000
-Message-ID: <599283@nixpkgs.nixlore.dev>
+Subject: PocketSphinx through 5.1.1 Heap Buffer Overflow via Model File Parsers
+Date: Tue, 08 Dec 2026 14:03:58 +0000
+Message-ID: <599284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599284
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3807)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3808)
 
-## [CVE-2026-142189](https://tracker.security.nixos.org/suggestions/by-id/83326) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142189))
+## [CVE-2026-142205](https://tracker.security.nixos.org/suggestions/by-id/83329) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142205))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
+**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,26 +49,34 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**http-server through 14.1.1 Open Redirect via Directory Trailing-Slash Redirect**
-http-server through 14.1.1 contains an open redirect vulnerability in lib/core/index.js that builds the 302 Location header from the raw request pathname plus a slash. Unauthenticated attackers can craft protocol-relative paths with encoded traversal sequences resolving to an existing subdirectory, redirecting victims to attacker-controlled sites.
+**PocketSphinx through 5.1.1 Heap Buffer Overflow via Model File Parsers**
+PocketSphinx through 5.1.1 contains heap buffer overflow vulnerabilities in its acoustic model, language model and feature transform loaders because file-supplied counts and indices go unvalidated. Attackers can supply crafted model files that trigger out-of-bounds reads and writes in bin_mdef_read, read_mixw, gauden_param_read, feat_read_lda and ngrams_raw_read_dmp, causing crashes or code execution.
 
 ### References
 
-- https://github.com/http-party/http-server/issues/982 (`issue-tracking`)
-- https://github.com/http-party/http-server/blob/v14.1.1/lib/core/index.js#L20-L35 (`technical-description`)
-- https://github.com/http-party/http-server/blob/v14.1.1/lib/core/index.js#L381-L390 (`technical-description`)
-- [VulnCheck Advisory: http-server through 14.1.1 Open Redirect via Directory Trailing-Slash Redirect](https://www.vulncheck.com/advisories/http-server-through-14.1.1-open-redirect-via-directory-trailing-slash-redirect) (`third-party-advisory`)
+- https://github.com/cmusphinx/pocketsphinx/blob/v5.1.1/src/bin_mdef.c#L486-L505 (`technical-description`)
+- https://github.com/cmusphinx/pocketsphinx/blob/v5.1.1/src/lm/ngrams_raw.c#L330-L351 (`technical-description`)
+- https://github.com/cmusphinx/pocketsphinx/blob/v5.1.1/src/s2_semi_mgau.c#L1140-L1185 (`technical-description`)
+- [VulnCheck Advisory: PocketSphinx through 5.1.1 Heap Buffer Overflow via Model File Parsers](https://www.vulncheck.com/advisories/pocketsphinx-through-5.1.1-heap-buffer-overflow-via-model-file-parsers) (`third-party-advisory`)
 
 ## Affected packages
 
-- `http-server` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+http-server+in%3Atitle))
-  - 14.1.1@master
-  - 14.1.1@release-26.05
-  - 14.1.1@release-26.11
+- `pocketsphinx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pocketsphinx+in%3Atitle))
+  - 5.1.1@master
+  - 5.0.4@release-26.05
+  - 5.1.1@release-26.11
+- `python313Packages.pocketsphinx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pocketsphinx+in%3Atitle))
+  - 5.1.1@master
+  - 5.0.4@release-26.05
+  - 5.1.1@release-26.11
+- `python314Packages.pocketsphinx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pocketsphinx+in%3Atitle))
+  - 5.1.1@master
+  - 5.0.4@release-26.05
+  - 5.1.1@release-26.11
 
 ## Affected package maintainers
 
-@MiniHarinn
+@jopejoe1
 
 # Next steps
 
@@ -76,4 +84,4 @@ http-server through 14.1.1 contains an open redirect vulnerability in lib/core/i
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599283
+GitHub: https://github.com/NixOS/nixpkgs/issues/599284
