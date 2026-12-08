@@ -1,96 +1,110 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.pyobjc-framework-LocalAuthentication: init at 13.1
-Date: Tue, 08 Dec 2026 13:51:42 +0000
-Message-ID: <599253.patch.fd2049b79008@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] keeper-commander: init at 18.1.12
+Date: Tue, 08 Dec 2026 13:51:43 +0000
+Message-ID: <599253.patch.c69593776b34@nixpkgs.nixlore.dev>
 In-Reply-To: <599253@nixpkgs.nixlore.dev>
 References: <599253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253/commits/fd2049b79008915f1b11130ee96237bc2206bdd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253/commits/c69593776b34e4448c233e0eedc28aa1f1cc948a
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-LocalAuthentication
+https://github.com/Keeper-Security/Commander
 ---
- .../default.nix                               | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix
+ pkgs/by-name/ke/keeper-commander/package.nix | 84 ++++++++++++++++++++
+ 1 file changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/ke/keeper-commander/package.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix b/pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix
+diff --git a/pkgs/by-name/ke/keeper-commander/package.nix b/pkgs/by-name/ke/keeper-commander/package.nix
 new file mode 100644
-index 000000000000..1a4b08693b10
+index 000000000000..bf2340800eb6
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/ke/keeper-commander/package.nix
+@@ -0,0 +1,84 @@
 +{
-+  buildPythonPackage,
-+  darwin,
 +  lib,
-+  pyobjc-core,
-+  pyobjc-framework-Security,
-+  setuptools,
-+  unittestCheckHook,
++  python3Packages,
++  fetchFromGitHub,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "pyobjc-framework-localauthentication";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "keeper-commander";
++  version = "18.1.12";
 +  pyproject = true;
 +
-+  inherit (pyobjc-core) version src;
++  src = fetchFromGitHub {
++    owner = "Keeper-Security";
++    repo = "Commander";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-fZhPQirk8OvbIoeg9GNGs4dzm0esNEVkL8G/Q2bpFQY=";
++  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/pyobjc-framework-LocalAuthentication";
-+
-+  build-system = [
++  build-system = with python3Packages; [
 +    setuptools
-+    darwin.DarwinTools # sw_vers
++    setuptools-scm
 +  ];
 +
-+  buildInputs = [ darwin.libffi ];
++  pythonRelaxDeps = [ "protobuf" ];
++
++  dependencies =
++    with python3Packages;
++    [
++      asciitree
++      bcrypt
++      zxcvbn
++      colorama
++      cryptography
++      fido2
++      flask
++      flask-limiter
++      keeper-secrets-manager-core
++      prompt-toolkit
++      protobuf
++      googleapis-common-protos
++      psutil
++      pycryptodomex
++      pyngrok
++      pyperclip
++      python-dotenv
++      keyring
++      platformdirs
++      requests
++      tabulate
++      websockets
++      keeper-pam-webrtc-rs
++      pydantic
++      fpdf2
++      tzlocal
++      keeper-mlkem
++      textual
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      cbor2
++      pyobjc-framework-LocalAuthentication
++    ];
 +
 +  nativeCheckInputs = [
-+    unittestCheckHook
++    python3Packages.pytestCheckHook
++    versionCheckHook
++    writableTmpDirAsHomeHook
 +  ];
-+
-+  patches = [ ../pyobjc-core/use-PATH-for-macOS-tools.patch ];
-+
-+  dependencies = [
-+    pyobjc-core
-+    pyobjc-framework-Security
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-I${darwin.libffi.dev}/include"
-+    "-Wno-error=unused-command-line-argument"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "LocalAuthentication"
-+  ];
++  # tests/ holds integration tests that need a live Keeper account
++  enabledTestPaths = [ "unit-tests" ];
++  versionCheckKeepEnvironment = [ "HOME" ];
 +
 +  meta = {
-+    description = "PyObjC wrappers for the LocalAuthentication framework on macOS";
-+    homepage = "https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-LocalAuthentication";
-+    changelog = "https://github.com/ronaldoussoren/pyobjc/releases/tag/${pyobjc-core.src.tag}";
++    description = "Python-based CLI and SDK interface to the Keeper Security platform";
++    homepage = "https://www.keepersecurity.com/features/cli-vault-access/";
++    changelog = "https://github.com/Keeper-Security/Commander/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ delafthi ];
++    maintainers = with lib.maintainers; [
++      delafthi
++    ];
++    mainProgram = "keeper";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9393acbc106f..d90628a37054 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16072,6 +16072,10 @@ self: super: with self; {
- 
-   pyobjc-framework-CoreText = callPackage ../development/python-modules/pyobjc-framework-CoreText { };
- 
-+  pyobjc-framework-LocalAuthentication =
-+    callPackage ../development/python-modules/pyobjc-framework-LocalAuthentication
-+      { };
-+
-   pyobjc-framework-MediaPlayer =
-     callPackage ../development/python-modules/pyobjc-framework-MediaPlayer
-       { };
