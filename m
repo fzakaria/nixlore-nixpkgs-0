@@ -1,37 +1,39 @@
-From: "Adam Beer" <awebeer256@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xdg: remove trailing slash from basedir default values
-Date: Tue, 08 Dec 2026 20:00:57 +0000
-Message-ID: <599555.patch.08ffde94b033@nixpkgs.nixlore.dev>
-In-Reply-To: <599555@nixpkgs.nixlore.dev>
-References: <599555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleach: mark insecure
+Date: Tue, 08 Dec 2026 20:02:33 +0000
+Message-ID: <599526.c7529539477@nixpkgs.nixlore.dev>
+In-Reply-To: <599526@nixpkgs.nixlore.dev>
+References: <599526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599555/commits/08ffde94b0333f7a80fee809254767e989593331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599526#issuecomment-7529539477
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The specification at https://specifications.freedesktop.org/basedir/latest/
-does not directly discuss the question of trailing slashes, but all of the
-default values specified there, except the one for XDG_DATA_DIRS, are presented
-without trailing slashes.
+So something like:
 
-(cherry picked from commit fed390b8ca9b4f7281d99ddab525915703cbd31a)
----
- nixos/modules/config/xdg/directories.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+copy this patch
+```patch
+diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
+index 24afb3317f..fd9ab9f7ff 100644
+--- a/pkgs/development/python-modules/bleach/default.nix
++++ b/pkgs/development/python-modules/bleach/default.nix
+@@ -25,6 +25,8 @@ buildPythonPackage (finalAttrs: {
+     "tinycss2"
+   ];
+ 
++  preBuild = " ";
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+```
 
-diff --git a/nixos/modules/config/xdg/directories.nix b/nixos/modules/config/xdg/directories.nix
-index d264d6843778..838d9b8a3d40 100644
---- a/nixos/modules/config/xdg/directories.nix
-+++ b/nixos/modules/config/xdg/directories.nix
-@@ -11,7 +11,7 @@
-           name: default:
-           lib.mkOption {
-             type = lib.types.str;
--            default = "$HOME/${default}/";
-+            default = "$HOME/${default}";
-             description = "Value of `$XDG_${name}_HOME` environment variable";
-           };
-       in
+```
+> nom build -f ci eval.baseline --arg evalSystems '[ "x86_64-linux" ]' --out-link result-baseline
+> fish_clipboard_paste | git apply -
+> nom build -f ci eval.full --arg evalSystems '[ "x86_64-linux" ]' --arg baseline ./result-baseline
+> cat result/changed-paths.json | jq -r '.attrdiff.changed.[]'
+```
