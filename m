@@ -1,29 +1,28 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arma3-unix-launcher: 420 -> 461, modernize
-Date: Tue, 08 Dec 2026 13:48:07 +0000
-Message-ID: <599093.rc4841720584@nixpkgs.nixlore.dev>
-In-Reply-To: <599093.patch.27134f7aa753@nixpkgs.nixlore.dev>
-References: <599093@nixpkgs.nixlore.dev> <599093.patch.27134f7aa753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokapi: backport CVE-2026-138383
+Date: Tue, 08 Dec 2026 14:13:03 +0000
+Message-ID: <599078.c7519665087@nixpkgs.nixlore.dev>
+In-Reply-To: <599078@nixpkgs.nixlore.dev>
+References: <599078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599093#discussion_r4841720584
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599078#issuecomment-7519665087
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arma3-unix-launcher/package.nix b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-> @@ -1,86 +1,122 @@
-> [...]
-> +    file(WRITE "''${CMAKE_CURRENT_BINARY_DIR}/empty.cpp" "")
-> +    add_library(curlpp_static OBJECT "''${CMAKE_CURRENT_BINARY_DIR}/empty.cpp")
-> +    target_link_libraries(curlpp_static INTERFACE curlpp CURL::libcurl)
-> +  '';
-> +
-> +  # The zip uses backslash path separators, which makes `unzip` (and therefore
-> +  # fetchzip) bail out. CMake's extractor handles it fine.
-> +  steamworksSdk =
+Hey!
 
-Could we use https://search.nixos.org/packages?channel=unstable&query=steam_api#show=libsteam_api instead? 
+Firstly, thanks for the pr.
 
-cc @UlyssesZh
+I am not sure of the protocol on this sort of things, that being trying to cherry pick upstream commits to fix CVE's. Prior CVE's I/we have just waited for a new release to be cut and bumped to that ASAP. 
+
+I am not sure I love the idea of trying to pull specific commits to fix CVE's in, as much has changed in the general codebase between the last release and the addition of the code we are backporting here, see the commit log for an idea of just how many https://github.com/Forceu/Gokapi/commits/master/.  To me this means there is non trivial hazard of us introducing bugs with this backport.
+
+And the CVE is also very mild. The most it seems to allow for is an attacker who is authorised to upload files already filling the disk. Which seems to me a pretty minor hazard easily managed by both the fact that malicious users can be removed and the gokapi storage can be pointer at a partition/dataset/subvolume with a limited fixed size. 
+
+So, with the the me major risk of this backport and the small scale of the issue it solves, I think we should not bother with this. 
+
+
+EDIT: sidenote, this pr does not seem to have filled in/used the pull request template properly. Would be good to use that, makes it much easier to follow.
