@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiscsi: modernize and fix license
-Date: Tue, 08 Dec 2026 18:18:54 +0000
-Message-ID: <599476.c7526609830@nixpkgs.nixlore.dev>
-In-Reply-To: <599476@nixpkgs.nixlore.dev>
-References: <599476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: use in-process zlib reader for faster decompression
+Date: Tue, 08 Dec 2026 18:20:54 +0000
+Message-ID: <599501.rc4845559315@nixpkgs.nixlore.dev>
+In-Reply-To: <599501.rc4845522954@nixpkgs.nixlore.dev>
+References: <599501@nixpkgs.nixlore.dev> <599501.rc4845522954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599476#issuecomment-7526609830
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599501#discussion_r4845559315
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599522
+> diff --git a/pkgs/by-name/ma/man-db/package.nix b/pkgs/by-name/ma/man-db/package.nix
+> @@ -63,11 +68,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ]
+> +  ++ lib.optionals withZlib [ zlib ]
+>    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libseccomp) [ libseccomp ];
+>    nativeCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
+>  
+>    patches = [
+>      ./systemwide-man-db-conf.patch
+> +    # Preserve unterminated final lines in the zlib reader (man-db!25).
+
+Thanks for pointing that out. I didn’t know about that. I’ll vendor the patch.
