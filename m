@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: documentation: General advice on handling package name conflicts
-Date: Sun, 22 Nov 2026 02:31:45 +0000
-Message-ID: <443984.c7072962158@nixpkgs.nixlore.dev>
-In-Reply-To: <443984@nixpkgs.nixlore.dev>
-References: <443984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycurl-requests: init at 0.5.0
+Date: Tue, 08 Dec 2026 18:46:23 +0000
+Message-ID: <443760.c7527385046@nixpkgs.nixlore.dev>
+In-Reply-To: <443760@nixpkgs.nixlore.dev>
+References: <443760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443984#issuecomment-7072962158
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443760#issuecomment-7527385046
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nexus (matrix client) and nexus (from sonatype, currently in nixpkgs) similarly suffers from this. For now it seems the PR author has just prefixed matrix to the name. #589765
+I forgot what I needed this for
