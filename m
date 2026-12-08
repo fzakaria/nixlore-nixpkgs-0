@@ -1,40 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Molunerfinn PicGo Remote Notice index.ts RemoteNoticeHandler.doActions redirect
-Date: Tue, 08 Dec 2026 13:56:02 +0000
-Message-ID: <599262@nixpkgs.nixlore.dev>
+Subject: Adminer before 6.3.1 RCE via SQLite file: URI in check_sqlite_name()
+Date: Tue, 08 Dec 2026 13:56:05 +0000
+Message-ID: <599263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599263
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3788)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3789)
 
-## [CVE-2026-145888](https://tracker.security.nixos.org/suggestions/by-id/86735) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145888))
+## [CVE-2026-145605](https://tracker.security.nixos.org/suggestions/by-id/86742) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145605))
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:P
+**7.6 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -48,32 +47,26 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Molunerfinn PicGo Remote Notice index.ts RemoteNoticeHandler.doActions redirect**
-A vulnerability was determined in Molunerfinn PicGo up to 3.0.3. This impacts the function RemoteNoticeHandler.doActions of the file src/main/apis/app/remoteNotice/index.ts of the component Remote Notice Handler. Executing a manipulation can lead to open redirect. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 3.0.4 will fix this issue. This patch is called 01f86c175969f7a0a2cfbdcf3ad0634c47d009f0. Upgrading the affected component is recommended.
+**Adminer before 6.3.1 RCE via SQLite file: URI in check_sqlite_name()**
+Adminer before 6.3.1 contains a remote code execution vulnerability that allows authenticated users to create arbitrary files by passing a file: URI database name that satisfies the check_sqlite_name() suffix check. Attackers can force the PDO_SQLite backend, create a .php file in the web root, and write PHP code via CREATE TABLE to execute commands as the web server user.
 
 ### References
 
-- [VDB-450911 | Molunerfinn PicGo Remote Notice index.ts RemoteNoticeHandler.doActions redirect](https://vuldb.com/vuln/450911) (`vdb-entry`, `technical-description`)
-- [Submit #1095349 | https://github.com/Molunerfinn/ PicGo commit 78283f490874eed70f99f0639104a68416bbc175 Improper Authorization in Handler for Custom URL Scheme](https://vuldb.com/submit/1095349) (`third-party-advisory`)
-- [VDB-450911 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/450911/cti) (`permissions-required`, `signature`)
-- https://github.com/Molunerfinn/PicGo/ (`product`)
-- [CVE-2026-145888 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-145888) (`third-party-advisory`)
-- https://github.com/Molunerfinn/PicGo/pull/1459 (`patch`, `issue-tracking`)
-- https://github.com/Molunerfinn/PicGo/issues/1458 (`exploit`, `issue-tracking`)
-- https://github.com/Molunerfinn/PicGo/releases/tag/v3.0.4 (`patch`)
-- https://github.com/Molunerfinn/PicGo/commit/01f86c175969f7a0a2cfbdcf3ad0634c47d009f0 (`patch`)
+- [GitHub Security Advisory (GHSA-5xfm-7vgj-3f39)](https://github.com/vrana/adminer/security/advisories/GHSA-5xfm-7vgj-3f39) (`exploit`, `vendor-advisory`)
+- [VulnCheck Advisory: Adminer before 6.3.1 RCE via SQLite file: URI in check_sqlite_name()](https://www.vulncheck.com/advisories/adminer-before-6.3.1-rce-via-sqlite-file-uri-in-check-sqlite-name) (`third-party-advisory`)
 
 ## Affected packages
 
-- `picgo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+picgo+in%3Atitle))
-  - 3.0.3@master
-  - 3.0.2@release-26.05
-  - 3.0.3@release-26.11
+- `adminer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+adminer+in%3Atitle))
+  - 6.3.1@master
+  - 5.4.2@release-26.05
+  - 6.3.0@release-26.11
 
 ## Affected package maintainers
 
-@qrzbing
+@haskelious, @jtojnar
 
 # Next steps
 
@@ -81,4 +74,4 @@ A vulnerability was determined in Molunerfinn PicGo up to 3.0.3. This impacts th
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599262
+GitHub: https://github.com/NixOS/nixpkgs/issues/599263
