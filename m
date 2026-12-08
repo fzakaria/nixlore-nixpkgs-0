@@ -1,15 +1,17 @@
-From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pirate-radio-launcher: init at 0.14.0
-Date: Tue, 08 Dec 2026 18:40:12 +0000
-Message-ID: <598414.c7527204128@nixpkgs.nixlore.dev>
-In-Reply-To: <598414@nixpkgs.nixlore.dev>
-References: <598414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxwidgets_3_2, wxwidgets_3_3, fltk_1_3: enable strictDeps and structuredAttrs
+Date: Tue, 08 Dec 2026 19:09:40 +0000
+Message-ID: <598341.r6247588746@nixpkgs.nixlore.dev>
+In-Reply-To: <598341@nixpkgs.nixlore.dev>
+References: <598341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598414#issuecomment-7527204128
-X-GitHub-Login: liamthexpl0rer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598341#pullrequestreview-6247588746
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keenanweaver Can you merge this please?
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
