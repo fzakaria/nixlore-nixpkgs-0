@@ -1,43 +1,15 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-continuwuity: 26.11.0 -> 26.11.1
-Date: Tue, 08 Dec 2026 00:46:10 +0000
-Message-ID: <599036.patch.8b6106a69331@nixpkgs.nixlore.dev>
-In-Reply-To: <599036@nixpkgs.nixlore.dev>
-References: <599036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 5.39.0 -> 6.0.0
+Date: Tue, 08 Dec 2026 00:50:17 +0000
+Message-ID: <599031.merged.1796691017@nixpkgs.nixlore.dev>
+In-Reply-To: <599031@nixpkgs.nixlore.dev>
+References: <599031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599036/commits/8b6106a69331a1e056c13b48e6fc399e572cb472
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599031
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index b878fb3f29fa..49fa27b880f2 100644
---- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
-+++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -17,17 +17,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-continuwuity";
--  version = "26.11.0";
-+  version = "26.11.1";
- 
-   src = fetchFromGitea {
-     domain = "forgejo.ellis.link";
-     owner = "continuwuation";
-     repo = "continuwuity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MAPbQ+SKOIgDT7RQAVlhXSxX8/RhoZVs/CIpB9JdbKU=";
-+    hash = "sha256-PLWzKJOYW1p9UcGWM8sxf2F7H7TIsIbz8ZKmB2f7yV8=";
-   };
- 
--  cargoHash = "sha256-PBgDIyDM4kYk/Ni0yoXfN6rxHCBWbRYU+7VyXnmFKhE=";
-+  cargoHash = "sha256-QWzK8vHioKoDGaaKpbiyzZHAp30aXZXIRYJw/or72+U=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into master as 04dc7169ec283cb3dab3176facbee65328e40391.
