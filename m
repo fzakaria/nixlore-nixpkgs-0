@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0-rolling-2026-11-14_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-12-02?=
-Date: Tue, 08 Dec 2026 11:31:50 +0000
-Message-ID: <596475.c7515548293@nixpkgs.nixlore.dev>
-In-Reply-To: <596475@nixpkgs.nixlore.dev>
-References: <596475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: add gettext to build inputs on Darwin
+Date: Tue, 08 Dec 2026 15:36:25 +0000
+Message-ID: <596410.c7522027756@nixpkgs.nixlore.dev>
+In-Reply-To: <596410@nixpkgs.nixlore.dev>
+References: <596410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596475#issuecomment-7515548293
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596410#issuecomment-7522027756
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599200
+@whispersofthedawn I dug into this a bit more. https://github.com/nixos/nixpkgs/tree/wip-llvm-23 still has fontconfig 2.18.3. `staging` has 2.18.4. So, what is the issue?
+
+It turns out fontconfig needs gettext on Darwin (or at least it does when using GNU libiconv instead of Apple’s, which I’m also testing locally). I’ve updated the PR to add `gettext` instead of defining `HAVE_XLOCALE_H`.
