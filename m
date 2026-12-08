@@ -1,33 +1,53 @@
-From: "yihanwu1024" <48046869+yihanwu1024@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird-153-unwrapped: 153.7.0esr -> 153.9.0esr
-Date: Tue, 08 Dec 2026 20:12:39 +0000
-Message-ID: <599559.patch.034440f2b3c0@nixpkgs.nixlore.dev>
-In-Reply-To: <599559@nixpkgs.nixlore.dev>
-References: <599559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/auto-upgrade: add live-switch automatic rollback
+Date: Tue, 08 Dec 2026 20:18:53 +0000
+Message-ID: <599560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599559/commits/034440f2b3c0e43657c46f10904fb34c1dba05e1
-X-GitHub-Login: yihanwu1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599560
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Summary
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 57f536a25694..b89b6d75a599 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -100,8 +100,8 @@ rec {
-   thunderbird-153 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "153.7.0esr";
--    sha512 = "fb963b005cfb255c607acab81762d385a0768dff2c09ce3f373f6d7f6fd04c3448bfe526aef1f772775f2a779e5d85457ec9989316fd6d82e7a620621429bef3";
-+    version = "153.9.0esr";
-+    sha512 = "906f3718a42eadfc6df609064bef6df3e5cde730295ef97594d83951d6579a5698e5e86b4fc09584b827a5d214ef6055bc505dd59be47999801f24becaa14568";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-153";
+Add live-switch automatic rollback to `system.autoUpgrade` via a new `system.autoUpgrade.rollback` submodule:
+
+- `rollback.enable`: `lib.mkEnableOption "automatic rollback of failed live upgrades"` (default `false`)
+- `rollback.timeout`: systemd time span string (default `"60s"`) within which activation and the health check must succeed
+- `rollback.healthCheck`: `nullOr lines` shell script run after activating the new generation; must exit 0 before `timeout` to commit
+
+An assertion requires `system.autoUpgrade.operation == "switch"` when rollback is enabled. `allowReboot` remains compatible: kernel/initrd/kernel-modules changes still take the existing `boot` + `rebootWindow` + `shutdown -r +1` path, and only non-reboot live switches use the rollback guard.
+
+## Flow
+
+When `rollback.enable` is set, `nixos-upgrade.service`:
+
+1. Builds the target toplevel without mutating `/nix/var/nix/profiles/system` or the bootloader; exits 0 as a no-op if the built path equals the current system.
+2. With `allowReboot`, if kernel/initrd/kernel-modules differ from `/run/booted-system`, follows the existing `boot` + reboot-window + reboot path.
+3. Otherwise arms an independent transient `systemd-run` guard timer (`--on-active=<timeout>`, transient units so `switch-to-configuration`'s `daemon-reload` never cancels it) that reverts via the previous generation's `switch-to-configuration test`.
+4. Activates with the new generation's `switch-to-configuration test` and runs `healthCheck` if configured.
+5. On activation or health-check failure, reverts immediately to the previous generation, disarms the guard, and exits non-zero.
+6. On success, disarms the guard, updates `/nix/var/nix/profiles/system`, and runs `switch-to-configuration boot` to update the bootloader without re-restarting units.
+
+## Design notes
+
+The option surface is deliberately implementation-agnostic (enable/timeout/healthCheck describe *what* happens, not *how*): the service script can later delegate to `nixos-rebuild-ng` if it gains native rollback flags, without changing user configuration. Leaving the options under `rollback.*` also keeps room for a future `rollback.boot.*` extension for boot-time rollback.
+
+## Testing
+
+New VM test `nixosTests.auto-upgrade-rollback` (registered in `nixos/tests/all-tests.nix`), verified locally:
+```
+nix-build -A nixosTests.auto-upgrade-rollback --no-out-link
+```
+Passing scenarios:
+
+- **Failing healthCheck**: v2 activates and runs the health check, then live system and system profile both return to v1; `nixos-upgrade.service` fails.
+- **Hung healthCheck**: exceeds the short test timeout, the transient guard timer fires and reverts live system and profile to v1.
+- **Passing healthCheck**: v2 stays active and becomes the system profile/default generation.
+- **No-op**: already running the target generation exits 0 without changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599560
+base-commit: 4b283cdb0e0703e507f72845f18588e7e92da2a4
