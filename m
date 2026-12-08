@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3ql: 6.3.0 -> 6.4.0
-Date: Tue, 08 Dec 2026 21:39:53 +0000
-Message-ID: <599582.patch.905e3af1c078@nixpkgs.nixlore.dev>
-In-Reply-To: <599582@nixpkgs.nixlore.dev>
-References: <599582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpiboot: relax platforms
+Date: Tue, 08 Dec 2026 21:59:08 +0000
+Message-ID: <599226.rc4848353223@nixpkgs.nixlore.dev>
+In-Reply-To: <599226.rc4847981442@nixpkgs.nixlore.dev>
+References: <599226@nixpkgs.nixlore.dev> <599226.rc4847981442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599582/commits/905e3af1c078261cf86029ced73e3864686f8b28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599226#discussion_r4848353223
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s3/s3ql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/rp/rpiboot/package.nix b/pkgs/by-name/rp/rpiboot/package.nix
 
-diff --git a/pkgs/by-name/s3/s3ql/package.nix b/pkgs/by-name/s3/s3ql/package.nix
-index 2a267ff1429e..adb2c57dc9d2 100644
---- a/pkgs/by-name/s3/s3ql/package.nix
-+++ b/pkgs/by-name/s3/s3ql/package.nix
-@@ -34,14 +34,14 @@ in
- 
- buildPythonApplication (finalAttrs: {
-   pname = "s3ql";
--  version = "6.3.0";
-+  version = "6.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "s3ql";
-     repo = "s3ql";
-     tag = "s3ql-${finalAttrs.version}";
--    hash = "sha256-YPp/QN5oYyTzYLfb7KJGsvEF7wTt94XwuYCjCOF3cos=";
-+    hash = "sha256-EMeXoEu9dmL3Fb9r/Lj5Lg2/DWZJLQDfO98WMK/DLR4=";
-   };
- 
-   build-system = [
+Hi,
+
+I hesitated, but this seems simpler to me.
+
+Best Regards
