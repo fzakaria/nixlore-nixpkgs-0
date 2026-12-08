@@ -1,23 +1,19 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 7.0.3 -> 7.0.4
-Date: Tue, 08 Dec 2026 17:18:24 +0000
-Message-ID: <599470.r6245729059@nixpkgs.nixlore.dev>
-In-Reply-To: <599470@nixpkgs.nixlore.dev>
-References: <599470@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvmPackages_23.compiler-rt
+Date: Tue, 08 Dec 2026 17:18:55 +0000
+Message-ID: <599492.c7524927784@nixpkgs.nixlore.dev>
+In-Reply-To: <599492@nixpkgs.nixlore.dev>
+References: <599492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599470#pullrequestreview-6245729059
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599492#issuecomment-7524927784
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks, clanker suggested
+* `-DCOMPILER_RT_ARM_OPTIMIZED_FP=OFF`
+* Proper fix: avoid the ldr = symbol difference GAS accepts the same expression in a .word, so the PIC block can use an explicit literal
 
-nixpkgs-review on x86_64-linux: 1 package built (redmine), no failures.
-
-I verified the diff regenerates identically from upstream 7.0.4 (Gemfile/gemset.nix match my locally generated ones byte-for-byte — my closed duplicate #599406), and the four nixosTests.redmine variants (restart, sqlite3, pgsql, mysql) pass on the equivalent tree.
-
-Made with the help of an LLM.
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+Workaround for me is setting `broken = stdenv.hostPlatform.isAarch32;` for `bcachefs-tools` which gets handled gracefully by `nixos-generate-config`
