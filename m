@@ -1,39 +1,51 @@
-From: "kafu-densha" <git@kafu.observer>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cups: 2.4.20 -> 2.4.21
-Date: Tue, 08 Dec 2026 22:21:28 +0000
-Message-ID: <599600.patch.a7e8b8436d93@nixpkgs.nixlore.dev>
-In-Reply-To: <599600@nixpkgs.nixlore.dev>
-References: <599600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer-unwrapped: 2026-11-30 -> 2026-12-07
+Date: Tue, 08 Dec 2026 22:40:03 +0000
+Message-ID: <599609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599600/commits/a7e8b8436d939f458c5995a24cfce35d1275b178
-X-GitHub-Login: kafu-densha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599609
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OpenPrinting/cups/compare/v2.4.20...v2.4.21
+Changes: https://github.com/rust-lang/rust-analyzer/releases/2026-12-07
 
-Changelog: https://github.com/OpenPrinting/cups/blob/v2.4.21/CHANGES.md
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/cu/cups/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index e14a82b24109..eab3805595ce 100644
---- a/pkgs/by-name/cu/cups/package.nix
-+++ b/pkgs/by-name/cu/cups/package.nix
-@@ -27,11 +27,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cups";
--  version = "2.4.20";
-+  version = "2.4.21";
- 
-   src = fetchurl {
-     url = "https://github.com/OpenPrinting/cups/releases/download/v${finalAttrs.version}/cups-${finalAttrs.version}-source.tar.gz";
--    hash = "sha256-q02c1/PlgGAJHSsklyIj1kAWdfEcSbZav09u8x3qIv8=";
-+    hash = "sha256-fsSM8qgYJmox+MOMtMmGxon3d2YF3oOzUqVecoG+pw8=";
-   };
- 
-   __structuredAttrs = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/599609
+base-commit: 9bfc05c48f836474cc11b585972a9ebd340a24d7
