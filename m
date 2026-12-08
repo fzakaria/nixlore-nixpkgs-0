@@ -1,73 +1,230 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] policyserv: init at 1.8.1
-Date: Tue, 08 Dec 2026 02:03:18 +0000
-Message-ID: <599048.patch.e8eb435a570e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/policyserv: init
+Date: Tue, 08 Dec 2026 02:03:19 +0000
+Message-ID: <599048.patch.2d81252ce990@nixpkgs.nixlore.dev>
 In-Reply-To: <599048@nixpkgs.nixlore.dev>
 References: <599048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599048/commits/e8eb435a570eebfffb42d1d8c98db8603303679e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599048/commits/2d81252ce990818b68f4bb3aff1c8a49d1449f0d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MSC4284 policy server implementation for Matrix.
 ---
- pkgs/by-name/po/policyserv/package.nix | 47 ++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/po/policyserv/package.nix
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/services/matrix/policyserv.nix | 192 +++++++++++++++++++
+ 2 files changed, 193 insertions(+)
+ create mode 100644 nixos/modules/services/matrix/policyserv.nix
 
-diff --git a/pkgs/by-name/po/policyserv/package.nix b/pkgs/by-name/po/policyserv/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f94da27e010a..145dc96fe373 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -864,6 +864,7 @@
+   ./services/matrix/mautrix-whatsapp.nix
+   ./services/matrix/mjolnir.nix
+   ./services/matrix/pantalaimon.nix
++  ./services/matrix/policyserv.nix
+   ./services/matrix/rust-federation-tester.nix
+   ./services/matrix/synapse-auto-compressor.nix
+   ./services/matrix/synapse.nix
+diff --git a/nixos/modules/services/matrix/policyserv.nix b/nixos/modules/services/matrix/policyserv.nix
 new file mode 100644
-index 000000000000..97dc122b3644
+index 000000000000..084eead53610
 --- /dev/null
-+++ b/pkgs/by-name/po/policyserv/package.nix
-@@ -0,0 +1,47 @@
++++ b/nixos/modules/services/matrix/policyserv.nix
+@@ -0,0 +1,192 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "policyserv";
-+  version = "1.8.1";
++let
++  inherit (lib)
++    literalExpression
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    types
++    ;
 +
-+  src = fetchFromGitHub {
-+    owner = "matrix-org";
-+    repo = "policyserv";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eQ+L6g4uWJa8RSETtfjq8UCGbLWCYZg4cxjKx9qO7Vo=";
++  cfg = config.services.policyserv;
++in
++{
++  options.services.policyserv = {
++    enable = mkEnableOption "an MSC4294 Policy Server";
++
++    package = mkPackageOption pkgs "policyserv" { };
++
++    settings = mkOption {
++      type = types.submodule {
++        freeformType = with types; attrsOf str;
++        options = {
++          PS_DATABASE = mkOption {
++            type = types.str;
++            default = "postgresql://policyserv@/policyserv?host=/var/run/postgresql";
++            description = ''
++              URI for the PostgreSQL database.
++            '';
++          };
++
++          PS_DATABASE_MIGRATIONS_DIR = mkOption {
++            type = types.path;
++            default = "${cfg.package}/share/policyserv/migrations";
++            defaultText = literalExpression "\${config.services.policyserv.package}/share/policyserv/migrations";
++            description = ''
++              Path to the database migration files.
++            '';
++          };
++
++          PS_HOMESERVER_NAME = mkOption {
++            type = types.str;
++            example = "policyserv.example.org";
++            description = ''
++              Hostname of the policy server.
++            '';
++          };
++
++          PS_HTTP_BIND = mkOption {
++            type = types.str;
++            default = "localhost:8080";
++            description = ''
++              Host and port to bind the HTTP service to.
++            '';
++          };
++
++          PS_HOMESERVER_SIGNING_KEY_PATH = mkOption {
++            type = types.str;
++            default = "/var/lib/policyserv/homeserver.key";
++            description = ''
++              Path to the homeserver signing key.
++
++              Will be generated, if the path does not exist.
++            '';
++          };
++
++          PS_HOMESERVER_EVENT_SIGNING_KEY_PATH = mkOption {
++            type = types.str;
++            default = "/var/lib/policyserv/event.key";
++            description = ''
++              Path to the signing key to sign events.
++
++              Will be generated, if the path does not exist.
++            '';
++          };
++        };
++      };
++      description = ''
++        Environment variables that configure policyserv.
++
++        Check the [documentation](https://github.com/matrix-org/policyserv/blob/main/README.md#deploying)
++        for all possible variables.
++
++        Use the {option}`environmentFiles` option to pass secrets.
++      '';
++    };
++
++    environmentFiles = mkOption {
++      type =
++        with types;
++        listOf (pathWith {
++          inStore = false;
++        });
++      default = [ ];
++      example = [ "/run/keys/policyserv.env" ];
++      description = ''
++        Environment files that can be used to pass secrets.
++      '';
++    };
++
++    postgres.createLocally = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to enable and set up PostgreSQL locally.
++
++        This will automatically created a `policyserv` database and a local
++        user, that can authenticate over UNIX domain sockets with `SO_PEERCRED`.
++      '';
++    };
 +  };
 +
-+  vendorHash = "sha256-5mkqNUkAgBvikqCwodr8b91IPZmTg4jcgfCBToJ4i8A=";
++  config = mkIf cfg.enable {
++    services.postgresql = mkIf cfg.postgres.createLocally {
++      enable = true;
++      ensureDatabases = [ "policyserv" ];
++      ensureUsers = [
++        {
++          name = "policyserv";
++          ensureDBOwnership = true;
++        }
++      ];
++    };
 +
-+  subPackages = [ "cmd/..." ];
++    systemd.services.policyserv = {
++      wantedBy = [ "multi-user.target" ];
++      wants = [
++        "postgresql.service"
++        "postgresql-setup.service"
++      ];
++      after = [
++        "postgresql.service"
++        "postgresql-setup.service"
++      ];
++      environment = cfg.settings;
++      serviceConfig = {
++        DynamicUser = true;
++        ExecStartPre = lib.getExe' cfg.package "gen_signing_keys";
++        ExecStart = lib.getExe cfg.package;
++        EnvironmentFile = cfg.environmentFiles;
++        Restart = "on-failure";
++        StateDirectory = "policyserv";
++        WorkingDirectory = "%S/policyserv";
++        UMask = "0077";
 +
-+  ldflags = [ "-s" ];
++        CapabilityBoundingSet = [ "" ];
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged @resources"
++        ];
++      };
++    };
 +
-+  postInstall = ''
-+    install -d $out/share/policyserv
-+    cp -a migrations $out/share/policyserv/
-+  '';
-+
-+  postFixup = ''
-+    # give the "app" a readable name, e.g. for ps, top
-+    mv $out/bin/{app,policyserv}
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "MSC4284 Policy Server implementation";
-+    homepage = "https://github.com/matrix-org/policyserv";
-+    changelog = "https://github.com/matrix-org/policyserv/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ hexa ];
-+    mainProgram = "policyserv";
++    services.nginx = {
++      upstreams.policyserv.servers.${cfg.settings.PS_HTTP_BIND} = { };
++      virtualHosts.${cfg.settings.PS_HOMESERVER_NAME} = {
++        forceSSL = true;
++        locations."/".proxyPass = "http://policyserv";
++      };
++    };
 +  };
-+})
++}
