@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] python3Packages.nh3: 0.3.7 -> 0.3.8
-Date: Tue, 08 Dec 2026 19:19:46 +0000
-Message-ID: <599543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nh3: 0.3.7 -> 0.3.8
+Date: Tue, 08 Dec 2026 19:19:47 +0000
+Message-ID: <599543.patch.05534d8f0d3f@nixpkgs.nixlore.dev>
+In-Reply-To: <599543@nixpkgs.nixlore.dev>
+References: <599543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599543/commits/05534d8f0d3f6a9b067f8ff4fffac0d493a83416
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #599531.
+Diff: https://github.com/messense/nh3/compare/v0.3.7...v0.3.8
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/messense/nh3/releases/tag/v0.3.8
+(cherry picked from commit 9fb8b05b2ce5ecb08f98d8507bd243cc3c7bc07d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599543
-base-commit: 127df7a5baac5321ac07db9949e7f5e0f98a9913
+ pkgs/development/python-modules/nh3/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nh3/default.nix b/pkgs/development/python-modules/nh3/default.nix
+index e165e1c45198..f70402be9bd9 100644
+--- a/pkgs/development/python-modules/nh3/default.nix
++++ b/pkgs/development/python-modules/nh3/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "nh3";
+-  version = "0.3.7";
++  version = "0.3.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "messense";
+     repo = "nh3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ta3si1wiRmKQbpbDiu7+WM2pa1AfK3pYSd+Hf8xL5ss=";
++    hash = "sha256-FXtVtnugEG3NIx2ljOENLSX6gR42XDvPs/PX/GfK6zo=";
+   };
+ 
+   build-system = with rustPlatform; [
+@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-Fp8DaZp5LdaqPH9HUExxdjSJlM0IkkkZn0Owc4k4G0c=";
++    hash = "sha256-g1q3o7sjzgiUy/ayuHvIR+rJ5bCeArbYhg1bBaQe+3c=";
+   };
+ 
+   nativeCheckInputs = [
