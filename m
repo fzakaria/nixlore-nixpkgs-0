@@ -1,46 +1,80 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seriesoftubes: 5.12.0 -> 5.13.1
-Date: Tue, 08 Dec 2026 15:07:50 +0000
-Message-ID: <599377.patch.01189a2c4597@nixpkgs.nixlore.dev>
-In-Reply-To: <599377@nixpkgs.nixlore.dev>
-References: <599377@nixpkgs.nixlore.dev>
+Subject: CommaFeed before 7.5.0 HTML Injection via Username in Password Recovery Email
+Date: Tue, 08 Dec 2026 15:50:12 +0000
+Message-ID: <599393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599377/commits/01189a2c4597d60a88bc19b23d9a381862dcdd8a
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599393
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fjaeckel/seriesoftubes/compare/v5.12.0...v5.13.1
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3875)
 
-Changelog: https://github.com/fjaeckel/seriesoftubes/releases/tag/v5.13.1
+## [CVE-2026-144954](https://tracker.security.nixos.org/suggestions/by-id/85433) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144954))
+
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**CommaFeed before 7.5.0 HTML Injection via Username in Password Recovery Email**
+CommaFeed before 7.5.0 contains an HTML injection vulnerability in UserREST.buildEmailContent that allows unauthenticated attackers to inject markup by registering usernames containing HTML. Attackers can register using a victim's unverified email, then call POST /rest/user/passwordReset to send genuine recovery emails containing spoofed phishing content.
+
+### References
+
+- [CommaFeed 7.5.0 Release Notes](https://github.com/Athou/commafeed/releases/tag/7.5.0) (`release-notes`)
+- [GitHub Security Advisory (GHSA-h9hh-6jmc-mvr9)](https://github.com/Athou/commafeed/security/advisories/GHSA-h9hh-6jmc-mvr9) (`vendor-advisory`)
+- https://github.com/Athou/commafeed/commit/ddff408afe45cf0eccc01d098f80aa56e20ad939 (`patch`)
+- [VulnCheck Advisory: CommaFeed before 7.5.0 HTML Injection via Username in Password Recovery Email](https://www.vulncheck.com/advisories/commafeed-before-7.5.0-html-injection-via-username-in-password-recovery-email) (`third-party-advisory`)
+- https://github.com/Athou/commafeed/blob/7.4.1/commafeed-server/src/main/java/com/commafeed/frontend/resource/UserREST.java#L415-L419 (`technical-description`)
+
+## Affected packages
+
+- `commafeed` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+commafeed+in%3Atitle))
+  - 7.4.1@master
+  - 7.1.0@release-26.05
+  - 7.4.1@release-26.11
+
+## Affected package maintainers
+
+@svrana
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
 ---
- pkgs/by-name/se/seriesoftubes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/se/seriesoftubes/package.nix b/pkgs/by-name/se/seriesoftubes/package.nix
-index 671ebb34893a..032ebdc0d8ed 100644
---- a/pkgs/by-name/se/seriesoftubes/package.nix
-+++ b/pkgs/by-name/se/seriesoftubes/package.nix
-@@ -7,17 +7,17 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "seriesoftubes";
--  version = "5.12.0";
-+  version = "5.13.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "fjaeckel";
-     repo = "seriesoftubes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ctML5DaNRxJVlw5I1ZsVxb2f7OWmast0rCUZgLZEZIo=";
-+    hash = "sha256-Cj8LbST00q7nNE5mv7nU8TaiaiRFYc28lZkQIWMXHUA=";
-   };
- 
--  npmDepsHash = "sha256-z5xUa5gNUNxxonw70eaCcvV+Qaqg6YroR8gCGwpEe70=";
-+  npmDepsHash = "sha256-zQWwnfDi8J/7jnlQBi0Nli8V3sGAYu8XlAwP7eX0SU8=";
- 
-   installPhase = ''
-     runHook preInstall
+GitHub: https://github.com/NixOS/nixpkgs/issues/599393
