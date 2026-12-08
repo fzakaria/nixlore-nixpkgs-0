@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PostGIS before 3.7.0 Integer Overflow via rt_raster_generate_new_band
-Date: Tue, 08 Dec 2026 14:20:05 +0000
-Message-ID: <599351@nixpkgs.nixlore.dev>
+Subject: Pixelfed through 0.15.2 Remote Profile Deletion via DeleteWorker Signature Check
+Date: Tue, 08 Dec 2026 14:20:09 +0000
+Message-ID: <599352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599352
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3864)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3865)
 
-## [CVE-2026-144603](https://tracker.security.nixos.org/suggestions/by-id/85353) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144603))
+## [CVE-2026-144668](https://tracker.security.nixos.org/suggestions/by-id/85360) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144668))
 
-**7.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,48 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**PostGIS before 3.7.0 Integer Overflow via rt_raster_generate_new_band**
-PostGIS before 3.7.0 contains an integer overflow vulnerability in rt_raster_generate_new_band that allows authenticated database roles to access out-of-bounds memory by creating oversized raster bands. Attackers can call ST_MakeEmptyRaster and ST_AddBand with large dimensions, then ST_Value or ST_SetValue to read or write backend heap memory, crashing the cluster.
+**Pixelfed through 0.15.2 Remote Profile Deletion via DeleteWorker Signature Check**
+Pixelfed through 0.15.2 contains an improper authentication vulnerability in DeleteWorker::verifySignature that allows remote attackers to delete other same-host remote profiles by failing to bind the signer to the activity actor. Attackers with an account on a multi-user remote instance can sign a Delete activity naming another account on that instance, removing the victim's cached profile and locally stored federated data.
 
 ### References
 
-- [PostGIS 3.7.0 Release Notes](https://github.com/postgis/postgis/releases/tag/3.7.0) (`release-notes`)
-- https://github.com/postgis/postgis/blob/3.6.4/raster/rt_core/rt_raster.c#L489-L524 (`technical-description`)
-- https://github.com/postgis/postgis/commit/0fabe1e64e060a59f0bd4ddecf90775b8b3f2515 (`patch`)
-- https://github.com/postgis/postgis/commit/b76210d7907abc3a7a4bf38b0dbf93194dde36a2 (`patch`)
-- [VulnCheck Advisory: PostGIS before 3.7.0 Integer Overflow via rt_raster_generate_new_band](https://www.vulncheck.com/advisories/postgis-before-3.7.0-integer-overflow-via-rt-raster-generate-new-band) (`third-party-advisory`)
+- https://github.com/pixelfed/pixelfed/commit/a782bba6363838a04883de8685499576ad8ba3ce (`patch`)
+- https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Jobs/InboxPipeline/DeleteWorker.php#L85-L106 (`technical-description`)
+- https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Jobs/InboxPipeline/DeleteWorker.php#L175-L200 (`technical-description`)
+- [VulnCheck Advisory: Pixelfed through 0.15.2 Remote Profile Deletion via DeleteWorker Signature Check](https://www.vulncheck.com/advisories/pixelfed-through-0.15.2-remote-profile-deletion-via-deleteworker-signature-check) (`third-party-advisory`)
 
 ## Affected packages
 
-- `postgresqlPackages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresqlPackages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql14Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql14Packages.postgis+in%3Atitle))
-  - 3.6.4@release-26.05
-- `postgresql15Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql15Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql16Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql16Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql17Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql17Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql18Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql18Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql19Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql19Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.11
+- `pixelfed` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pixelfed+in%3Atitle))
+  - 0.15.2@master
+  - 0.15.2@release-26.05
+  - 0.15.2@release-26.11
 
 ## Affected package maintainers
 
-@nh2, @willcohen, @imincik, @l0b0, @nialov, @sikmir, @autra
+@phanirithvij, @eljamm, @Prince213, @ethancedwards8
 
 # Next steps
 
@@ -98,4 +76,4 @@ PostGIS before 3.7.0 contains an integer overflow vulnerability in rt_raster_gen
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599351
+GitHub: https://github.com/NixOS/nixpkgs/issues/599352
