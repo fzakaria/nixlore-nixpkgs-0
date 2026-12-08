@@ -1,59 +1,72 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Runc: github.com/opencontainers/runc: runc: criu external mount key delimiter injection via symlink allows host path bind-mount on restore
-Date: Tue, 08 Dec 2026 15:57:40 +0000
-Message-ID: <599418@nixpkgs.nixlore.dev>
+Subject: SurrealDB before 4.0.0 Authorization Bypass via DDL Namespace Recreation
+Date: Tue, 08 Dec 2026 15:57:48 +0000
+Message-ID: <599419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599419
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3895)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3896)
 
-## [CVE-2026-119101](https://tracker.security.nixos.org/suggestions/by-id/85698) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119101))
+## [CVE-2026-145070](https://tracker.security.nixos.org/suggestions/by-id/85720) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145070))
 
-**7.9 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
+**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): Low (L)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Runc: github.com/opencontainers/runc: runc: criu external mount key delimiter injection via symlink allows host path bind-mount on restore**
-A flaw was found in runc. This vulnerability allows an attacker to break container isolation by supplying a malicious container image. During container checkpoint and restore operations, runc fails to properly sanitize mount destination paths when registering them with CRIU (Checkpoint/Restore In Userspace). By placing specific delimiter characters within a symbolic link inside the container filesystem, an attacker can manipulate mount definitions and force runc to mount arbitrary host directories into the restored container with read-write access.
+**SurrealDB before 4.0.0 Authorization Bypass via DDL Namespace Recreation**
+SurrealDB before 4.0.0 lacks namespace-creation authorization checks in DDL statements such as DEFINE FUNCTION, DEFINE PARAM, and DEFINE USER ON NS. Database- or namespace-level Editors holding a WebSocket or embedded SDK session authenticated before a root administrator dropped their namespace can execute DDL to silently recreate that namespace, empty, without root privileges.
 
 ### References
 
-- https://redhat.atlassian.net/browse/PSIRTSUPT-29472
-- https://access.redhat.com/security/cve/CVE-2026-115520
-- https://access.redhat.com/security/cve/CVE-2026-119101 (`vdb-entry`, `x_refsource_REDHAT`)
-- https://github.com/opencontainers/runc/security/advisories
-- https://github.com/opencontainers/runc/security/advisories/GHSA-g2c3-j8g3-7gpw
+- [GitHub Security Advisory (GHSA-3287-hpm5-3f8r)](https://github.com/surrealdb/surrealdb/security/advisories/GHSA-3287-hpm5-3f8r) (`vendor-advisory`)
+- [VulnCheck Advisory: SurrealDB before 4.0.0 Authorization Bypass via DDL Namespace Recreation](https://www.vulncheck.com/advisories/surrealdb-before-4.0.0-authorization-bypass-via-ddl-namespace-recreation) (`third-party-advisory`)
 
 ## Affected packages
 
-- `runc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+runc+in%3Atitle))
-  - 1.6.0@master
-  - 1.4.3@release-26.05
-  - 1.5.3@release-26.11
+- `surrealdb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+surrealdb+in%3Atitle))
+  - 3.0.0@master
+  - 2.6.1@release-26.05
+  - 3.0.0@release-26.11
 
 ## Affected package maintainers
 
-@saschagrunert, @vdemeester
+@sikmir, @happysalada, @siriobalmelli, @aln730
 
 # Next steps
 
@@ -61,4 +74,4 @@ A flaw was found in runc. This vulnerability allows an attacker to break contain
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599418
+GitHub: https://github.com/NixOS/nixpkgs/issues/599419
