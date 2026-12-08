@@ -1,27 +1,19 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] policyserv: init at 1.8.1; policyserv-setup-bot: init at 0.0.8
-Date: Tue, 08 Dec 2026 04:56:54 +0000
-Message-ID: <599048.c7506462720@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 04:57:13 +0000
+Message-ID: <599048.r6234555810@nixpkgs.nixlore.dev>
 In-Reply-To: <599048@nixpkgs.nixlore.dev>
 References: <599048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599048#issuecomment-7506462720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599048#pullrequestreview-6234555810
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+is this intended to be backported to staging-26.11? besides that, this will be great to have
 
-Command: `nixpkgs-review pr 599048`
-Commit: `f01396a20d6a6d1fffef4ce8e5139792661ba291`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- policyserv
+Reviewed-by: thetayloredman <thetayloredman@users.noreply.github.com>
