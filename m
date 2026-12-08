@@ -1,39 +1,34 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bleach: mark insecure
-Date: Tue, 08 Dec 2026 20:02:33 +0000
-Message-ID: <599526.c7529539477@nixpkgs.nixlore.dev>
-In-Reply-To: <599526@nixpkgs.nixlore.dev>
-References: <599526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.4.8 -> 19.4.9
+Date: Tue, 08 Dec 2026 20:11:47 +0000
+Message-ID: <599550.c7529790761@nixpkgs.nixlore.dev>
+In-Reply-To: <599550@nixpkgs.nixlore.dev>
+References: <599550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599526#issuecomment-7529539477
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599550#issuecomment-7529790761
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So something like:
+## `nixpkgs-review` result
 
-copy this patch
-```patch
-diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
-index 24afb3317f..fd9ab9f7ff 100644
---- a/pkgs/development/python-modules/bleach/default.nix
-+++ b/pkgs/development/python-modules/bleach/default.nix
-@@ -25,6 +25,8 @@ buildPythonPackage (finalAttrs: {
-     "tinycss2"
-   ];
- 
-+  preBuild = " ";
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-> nom build -f ci eval.baseline --arg evalSystems '[ "x86_64-linux" ]' --out-link result-baseline
-> fish_clipboard_paste | git apply -
-> nom build -f ci eval.full --arg evalSystems '[ "x86_64-linux" ]' --arg baseline ./result-baseline
-> cat result/changed-paths.json | jq -r '.attrdiff.changed.[]'
-```
+Command: `nixpkgs-review pr 599550`
+Commit: `7948d4b2f1d79fdfc9ef0c79d0dd28180c3a53b7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- omp
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- omp
