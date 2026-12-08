@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PAPPL 1.2.0 through 1.4.13 Integer Overflow via papplJobFilterImage
-Date: Tue, 08 Dec 2026 14:14:52 +0000
-Message-ID: <599327@nixpkgs.nixlore.dev>
+Subject: Redmine 4.2.0 before 6.0.13, 6.1.7, and 7.0.4 Missing Authorization via CSV Import
+Date: Tue, 08 Dec 2026 14:14:57 +0000
+Message-ID: <599328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599328
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3845)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3846)
 
-## [CVE-2026-144438](https://tracker.security.nixos.org/suggestions/by-id/84302) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144438))
+## [CVE-2026-143972](https://tracker.security.nixos.org/suggestions/by-id/84347) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-143972))
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,27 +49,30 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**PAPPL 1.2.0 through 1.4.13 Integer Overflow via papplJobFilterImage**
-PAPPL 1.2.0 through 1.4.13 contains an integer overflow vulnerability in papplJobFilterImage() in pappl/job-filter.c when computing source rows for fill-scaled images. Unauthenticated remote attackers can submit an IPP Print-Job with a crafted tall, narrow PNG or JPEG and print-scaling=fill to trigger an out-of-bounds heap read that crashes the printer application.
+**Redmine 4.2.0 before 6.0.13, 6.1.7, and 7.0.4 Missing Authorization via CSV Import**
+Redmine 4.2.0 before 6.0.13, 6.1.0 before 6.1.7, and 7.0.0 before 7.0.4 contains a missing authorization vulnerability that allows project members to relate imported issues to issues they cannot view. Attackers with import_issues and add_issues permissions can supply relation_<type> columns referencing guessable issue ids in IssueImport#build_relations to silently reschedule or close victim issues.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-hhfj-7q47-59jw)](https://github.com/michaelrsweet/pappl/security/advisories/GHSA-hhfj-7q47-59jw) (`vendor-advisory`)
-- https://github.com/michaelrsweet/pappl/commit/3f647f7cadb59083d714d122182ca52da4165d18 (`patch`)
-- https://github.com/michaelrsweet/pappl/commit/5363b6bb5c55d705d2e37188edd04cbce9dada5d (`patch`)
-- [VulnCheck Advisory: PAPPL 1.2.0 through 1.4.13 Integer Overflow via papplJobFilterImage](https://www.vulncheck.com/advisories/pappl-1.2.0-through-1.4.13-integer-overflow-via-pappljobfilterimage) (`third-party-advisory`)
-- https://github.com/michaelrsweet/pappl/blob/33e5c2fd340d4b65631e60df235ae744551df8d5/pappl/job-filter.c#L381 (`technical-description`)
+- https://github.com/redmine/redmine/commit/495cb36fcb3c (`patch`)
+- https://github.com/redmine/redmine/commit/87b19ee06446 (`patch`)
+- https://github.com/redmine/redmine/commit/e3f1160e51a5 (`patch`)
+- https://www.redmine.org/projects/redmine/wiki/Changelog_7_0 (`release-notes`)
+- https://www.redmine.org/projects/redmine/wiki/Security_Advisories (`vendor-advisory`)
+- https://github.com/redmine/redmine/blob/7.0.3/app/models/issue_import.rb#L247-L269 (`technical-description`)
+- https://github.com/redmine/redmine/commit/43b231a2cceebd36a24ce3ba2c3436483b2f8a8b (`patch`)
+- [VulnCheck Advisory: Redmine 4.2.0 before 6.0.13, 6.1.7, and 7.0.4 Missing Authorization via CSV Import](https://www.vulncheck.com/advisories/redmine-4.2.0-before-6.0.13-6.1.7-and-7.0.4-missing-authorization-via-csv-import) (`third-party-advisory`)
 
 ## Affected packages
 
-- `pappl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pappl+in%3Atitle))
-  - 1.4.12@master
-  - 1.4.10@release-26.05
-  - 1.4.12@release-26.11
+- `redmine` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+redmine+in%3Atitle))
+  - 7.0.3@master
+  - 6.1.6@release-26.05
+  - 7.0.3@release-26.11
 
 ## Affected package maintainers
 
-@NotAShelf
+@felixsinger, @megheaiulian
 
 # Next steps
 
@@ -77,4 +80,4 @@ PAPPL 1.2.0 through 1.4.13 contains an integer overflow vulnerability in papplJo
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599327
+GitHub: https://github.com/NixOS/nixpkgs/issues/599328
