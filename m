@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.189.2 -> 1.189.4
-Date: Tue, 08 Dec 2026 08:01:56 +0000
-Message-ID: <599104.c7510321476@nixpkgs.nixlore.dev>
-In-Reply-To: <599104@nixpkgs.nixlore.dev>
-References: <599104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.1.2.20261206 -> 1.1.2.20261207
+Date: Tue, 08 Dec 2026 08:03:02 +0000
+Message-ID: <599105.c7510346385@nixpkgs.nixlore.dev>
+In-Reply-To: <599105@nixpkgs.nixlore.dev>
+References: <599105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599104#issuecomment-7510321476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599105#issuecomment-7510346385
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 599104`
-Commit: `03bc6bef248193aaa308993067c2aa004095fa6c`
+Command: `nixpkgs-review pr 599105`
+Commit: `07569447939660c2b67ef21040279a5247bb6028`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 10 packages built:
 
-- qovery-cli
+- python314Packages.publicsuffixlist
+- python313Packages.publicsuffixlist
+- trustymail
+- python314Packages.checkdmarc
+- python313Packages.checkdmarc
+- shelfmark
+- python313Packages.parsedmarc
+- python314Packages.parsedmarc
+- parsedmarc
+- pretalx
