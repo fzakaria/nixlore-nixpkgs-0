@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] magic-vlsi: 8.3.709 -> 8.3.711
-Date: Tue, 08 Dec 2026 09:54:19 +0000
-Message-ID: <599151.patch.d2e590339480@nixpkgs.nixlore.dev>
-In-Reply-To: <599151@nixpkgs.nixlore.dev>
-References: <599151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] beamPackages.rebar3: 3.28.0 -> 3.28.1
+Date: Tue, 08 Dec 2026 09:56:14 +0000
+Message-ID: <599152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599151/commits/d2e5903394806c51ce7092667823c24f2e65cd3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/magic-vlsi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598938.
 
-diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
-index 5aa42fad6b55..dd33f83adf83 100644
---- a/pkgs/by-name/ma/magic-vlsi/package.nix
-+++ b/pkgs/by-name/ma/magic-vlsi/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "magic-vlsi";
--  version = "8.3.709";
-+  version = "8.3.711";
- 
-   src = fetchFromGitHub {
-     owner = "RTimothyEdwards";
-     repo = "magic";
-     tag = finalAttrs.version;
--    hash = "sha256-ABCuH6ijZYOaa8VE+2sNSJ7hW/mzB5HoMifg2Zt9P/Q=";
-+    hash = "sha256-h/esrGOdDu+7U+/QU0AM3GrBXr7rSVCu2W8a1zr5RkA=";
-   };
- 
-   hardeningDisable = [ "fortify" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599152
+base-commit: 07817fc12647f377a2ad347369afc0647551cc32
