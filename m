@@ -1,27 +1,34 @@
-From: "TheLimifiedLime" <TheLimifiedLime@users.noreply.github.com>
+From: "maxim-palshin" <maxim-palshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] filen-desktop: 3.0.53 -> 3.0.55, fix runtime issues
-Date: Tue, 08 Dec 2026 03:51:16 +0000
-Message-ID: <599058.c7505212291@nixpkgs.nixlore.dev>
-In-Reply-To: <599058@nixpkgs.nixlore.dev>
-References: <599058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nyaterm: init at 2.1.0
+Date: Tue, 08 Dec 2026 03:55:04 +0000
+Message-ID: <599059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599058#issuecomment-7505212291
-X-GitHub-Login: TheLimifiedLime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599059
+X-GitHub-Login: maxim-palshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR adds NyaTerm 2.1.0. NyaTerm is a desktop client for SSH, SFTP, RDP, VNC, and more.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+*Machine-translated from Russian.*
 
-Command: `nixpkgs-review`
-Commit: `b5f07139603d0582dde5fa62c02e315ae89e3f56`
+[Upstream release](https://github.com/nyakang/nyaterm/releases/tag/v2.1.0)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), and [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md).
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested:
+  - [x] `nix-build lib/tests/maintainers.nix`
+  - [x] NyaTerm window on Xvfb
+  - [x] `nyaterm-mcp --help`
+  - [x] `desktop-file-validate` and installed icons
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- filen-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/599059
+base-commit: d16bac8cb52058cd5a263695977399a1f0554488
