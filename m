@@ -1,17 +1,26 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.12.6 -> 0.12.7
-Date: Tue, 08 Dec 2026 18:16:12 +0000
-Message-ID: <599474.r6246651512@nixpkgs.nixlore.dev>
-In-Reply-To: <599474@nixpkgs.nixlore.dev>
-References: <599474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: use in-process zlib reader for faster decompression
+Date: Tue, 08 Dec 2026 18:16:47 +0000
+Message-ID: <599501.rc4845507282@nixpkgs.nixlore.dev>
+In-Reply-To: <599501.rc4845257269@nixpkgs.nixlore.dev>
+References: <599501@nixpkgs.nixlore.dev> <599501.rc4845257269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599474#pullrequestreview-6246651512
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599501#discussion_r4845507282
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ma/man-db/package.nix b/pkgs/by-name/ma/man-db/package.nix
+> @@ -21,7 +22,11 @@
+>    pkg-config,
+>    stdenv,
+>    util-linuxMinimal,
+> +  zlib,
+>    zstd,
+> +
+> +  # Decompress gzipped man pages in-process instead of spawning gzip.
+> +  withZlib ? true,
 
-The rest of the diff LGTM
+I added the option to preserve the old behavior just in case, but I don’t see a use case for disabling zlib either. I’ll drop withZlib and add zlib directly to buildInputs.
