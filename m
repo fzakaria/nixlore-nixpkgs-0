@@ -1,58 +1,52 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Grub2: heap out-of-bounds write in grub2 dns response parsing due to reparse accumulation in recv_hook
-Date: Tue, 08 Dec 2026 15:53:42 +0000
-Message-ID: <599405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redmine: 7.0.3 -> 7.0.4
+Date: Tue, 08 Dec 2026 15:53:48 +0000
+Message-ID: <599406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599405
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599406
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3885)
+https://www.redmine.org/projects/redmine/wiki/Changelog_7_0#704-2026-12-02
 
-## [CVE-2026-92728](https://tracker.security.nixos.org/suggestions/by-id/85558) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-92728))
+Security update: 7.0.4 fixes CVE-2026-143972 ("CSV issue import creates relations to issues the user cannot see") together with the rest of the 7.0.4 security fixes listed in the changelog's Security section, including an arbitrary file read in the preview of Microsoft Office and LibreOffice documents, and picks up Nokogiri 1.19.7 and Rails 8.1.4.1.
 
-**8.1 HIGH** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Adjacent (A)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Adjacent (A)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+Made with the help of an LLM.
 
-**Grub2: heap out-of-bounds write in grub2 dns response parsing due to reparse accumulation in recv_hook**
-A heap out-of-bounds write flaw was found in GRUB2's DNS response parser. In recv_hook() (grub-core/net/dns.c), the address array is allocated from the DNS answer count (ancount), but A/AAAA appends across CNAME-triggered reparses do not check that capacity. The power-of-two CNAME cycle detector can lag for non-power-of-two cycle periods, allowing naddresses to exceed ancount and write past the allocated heap buffer when GRUB performs DNS resolution during boot.
+## Things done
 
-### References
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- https://github.com/aniziki/grub2boot
-- [RHBZ#2465375](https://bugzilla.redhat.com/show_bug.cgi?id=2465375) (`exploit`, `issue-tracking`, `x_refsource_REDHAT`)
-- https://access.redhat.com/security/cve/CVE-2026-92728 (`x_refsource_REDHAT`, `vdb-entry`)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-## Affected packages
-
-- `grub2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+grub2+in%3Atitle))
-  - 2.14@master
-  - 2.12@release-26.05
-  - 2.14@release-26.11
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599405
+GitHub: https://github.com/NixOS/nixpkgs/pull/599406
+base-commit: bf34e03e2146352e5ed1dcc76602e43db284ffe8
