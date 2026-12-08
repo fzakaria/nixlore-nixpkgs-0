@@ -1,15 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0-rolling-2026-11-14_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-12-02?=
-Date: Tue, 08 Dec 2026 11:07:27 +0000
-Message-ID: <596475.c7514959559@nixpkgs.nixlore.dev>
-In-Reply-To: <596475@nixpkgs.nixlore.dev>
-References: <596475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23: 23.1.6 -> 23.1.7
+Date: Tue, 08 Dec 2026 11:15:58 +0000
+Message-ID: <596400.r6239319285@nixpkgs.nixlore.dev>
+In-Reply-To: <596400@nixpkgs.nixlore.dev>
+References: <596400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596475#issuecomment-7514959559
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596400#pullrequestreview-6239319285
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very much tangential: #598618
+Approved.
+
+upstream commit logs look safe. after rebasing onto staging-next/staging merge-base, built `llvmPackages_23` on x86_64-linux. also built `rustc` and used some rust programs just fine.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
