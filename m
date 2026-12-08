@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPAC through 26.07.0 Heap Buffer Overflow via stbl_AddCTS
-Date: Tue, 08 Dec 2026 15:57:34 +0000
-Message-ID: <599416@nixpkgs.nixlore.dev>
+Subject: GPAC through 26.07.0 Use After Free in xmt_find_node
+Date: Tue, 08 Dec 2026 15:57:37 +0000
+Message-ID: <599417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599417
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3893)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3894)
 
-## [CVE-2026-145484](https://tracker.security.nixos.org/suggestions/by-id/85683) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145484))
+## [CVE-2026-145487](https://tracker.security.nixos.org/suggestions/by-id/85696) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145487))
 
 **6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,17 +49,17 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**GPAC through 26.07.0 Heap Buffer Overflow via stbl_AddCTS**
-GPAC through 26.07.0 contains a heap buffer overflow vulnerability in stbl_AddCTS() that allows attackers to corrupt heap memory by supplying a crafted MP4 file whose ctts box covers fewer samples than stsz. Attackers can convince a user to import the file with MP4Box -add, causing an out-of-bounds GF_DttsEntry write that crashes the process for denial of service.
+**GPAC through 26.07.0 Use After Free in xmt_find_node**
+GPAC through 26.07.0 contains a heap use-after-free vulnerability in xmt_find_node() in loader_xmt.c that allows attackers to crash the application through freed forward-referenced nodes left in parser->peeked_nodes. Attackers can craft an XMT-A scene where a discarded USE-referenced node is later looked up by ROUTE or USE, causing denial of service when processed by MP4Box.
 
 ### References
 
 - https://github.com/gpac/gpac (`product`)
-- https://github.com/gpac/gpac/issues/4077 (`issue-tracking`)
-- https://github.com/gpac/gpac/commit/28439dbfe389daac9be2d4280fc06d1a76667136 (`patch`)
-- https://github.com/gpac/gpac/blob/v26.07.0/src/isomedia/stbl_write.c#L325-L345 (`technical-description`)
-- [VulnCheck Advisory: GPAC through 26.07.0 Heap Buffer Overflow via stbl_AddCTS](https://www.vulncheck.com/advisories/gpac-through-26.07.0-heap-buffer-overflow-via-stbl-addcts) (`third-party-advisory`)
-- https://github.com/sigdevel/pocs/blob/main/res/gpac/MP4Box/230/230_stbl_AddCTS_isomedia_stbl_write_c_343.mp4 (`exploit`)
+- https://github.com/gpac/gpac/issues/4078 (`issue-tracking`)
+- https://github.com/gpac/gpac/commit/fb67716eaf9e013e5180acbaa1c9801893cbe13b (`patch`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/scene_manager/loader_xmt.c#L720-L734 (`technical-description`)
+- [VulnCheck Advisory: GPAC through 26.07.0 Use After Free in xmt_find_node](https://www.vulncheck.com/advisories/gpac-through-26.07.0-use-after-free-in-xmt-find-node) (`third-party-advisory`)
+- https://github.com/sigdevel/pocs/blob/main/res/gpac/MP4Box/231/231_xmt_find_node_scene_manager_loader_xmt_c_750.xmt (`exploit`)
 
 ## Affected packages
 
@@ -82,4 +82,4 @@ GPAC through 26.07.0 contains a heap buffer overflow vulnerability in stbl_AddCT
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599416
+GitHub: https://github.com/NixOS/nixpkgs/issues/599417
