@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-licenses: provide unwrapped package
-Date: Tue, 08 Dec 2026 15:01:51 +0000
-Message-ID: <599237.rc4842763221@nixpkgs.nixlore.dev>
-In-Reply-To: <599237.rc4841302905@nixpkgs.nixlore.dev>
-References: <599237@nixpkgs.nixlore.dev> <599237.rc4841302905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] kitsas: 5.11.1 -> 5.12
+Date: Tue, 08 Dec 2026 15:06:49 +0000
+Message-ID: <599167.merged.1796742409@nixpkgs.nixlore.dev>
+In-Reply-To: <599167@nixpkgs.nixlore.dev>
+References: <599167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237#discussion_r4842763221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-licenses/package.nix b/pkgs/by-name/go/go-licenses/package.nix
-> @@ -1,56 +1,33 @@
-> [...]
-> -
-> -    # workaround empty output when GOROOT differs from built environment
-> -    # see https://github.com/google/go-licenses/issues/149
-> +  postBuild = ''
-> +    rm $out/bin/go-licenses
-> +    cp ${lib.getExe go-licenses-unwrapped} $out/bin/go-licenses
->      wrapProgram "$out/bin/go-licenses" \
->        --set GOROOT '${go}/share/go'
-
-Then we add go to aaaaxy instead if necessary. 😅
+Merged into release-26.11 as bf98a541db1e51c271e2f86c85e81cdb7c0c0687.
