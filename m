@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "p0lyw0lf" <p0lyw0lf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha: 2.6.1 -> 2.7.0
-Date: Tue, 08 Dec 2026 14:31:22 +0000
-Message-ID: <599346.merged.1796740282@nixpkgs.nixlore.dev>
-In-Reply-To: <599346@nixpkgs.nixlore.dev>
-References: <599346@nixpkgs.nixlore.dev>
+Subject: Re: Sanic through 25.12.1 HTTP Request Smuggling via Whitespace in Header Names
+Date: Tue, 08 Dec 2026 14:31:53 +0000
+Message-ID: <599303.c7520193114@nixpkgs.nixlore.dev>
+In-Reply-To: <599303@nixpkgs.nixlore.dev>
+References: <599303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599346
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599303#issuecomment-7520193114
+X-GitHub-Login: p0lyw0lf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e783cfb57da506eb0859769e8c456a7e39a77756.
+afaict this affects all released issues of sanic. will wait on a fixed release before attempting a backport.
