@@ -1,25 +1,15 @@
-From: "pisemsky" <pisemsky@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2raya: 2.2.7.5 -> 2.5.16
-Date: Mon, 07 Dec 2026 18:09:52 +0000
-Message-ID: <593383.c7491515041@nixpkgs.nixlore.dev>
-In-Reply-To: <593383@nixpkgs.nixlore.dev>
-References: <593383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swift: add a toolchain package for end-users
+Date: Tue, 08 Dec 2026 15:48:08 +0000
+Message-ID: <593408.merged.1796744888@nixpkgs.nixlore.dev>
+In-Reply-To: <593408@nixpkgs.nixlore.dev>
+References: <593408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593383#issuecomment-7491515041
-X-GitHub-Login: pisemsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593408
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The package also provides the GeoIP and GeoSite data files through the v2ray-geoip and v2ray-domain-list-community dependencies.
-
-Hi, @pouya-abbassi!
-
-I noticed that you also packaged iran-v2ray-rules, and nixpkgs already has chinese v2ray-rules-dat, and for my location I defined a similar package from https://github.com/runetfreedom/russia-v2ray-rules-dat and used it like this:
-
-```
-  systemd.services.v2raya.environment.V2RAYA_V2RAY_ASSETSDIR = "${pkgs.callPackage ./russia-v2ray-rules-dat.nix { }}/share/v2ray";
-```
-
-So maybe instead of hardcoding two dependencies, it would be better to make an option like `rulesPackage`, which accepts such packages, defaulting to v2ray-rules-dat?
+Merged into master as bf34e03e2146352e5ed1dcc76602e43db284ffe8.
