@@ -1,17 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
-Date: Tue, 08 Dec 2026 09:05:33 +0000
-Message-ID: <598884.c7511806514@nixpkgs.nixlore.dev>
-In-Reply-To: <598884@nixpkgs.nixlore.dev>
-References: <598884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/slskd: escape spaces in shares.directories
+Date: Tue, 08 Dec 2026 09:52:05 +0000
+Message-ID: <598935.r6237985869@nixpkgs.nixlore.dev>
+In-Reply-To: <598935@nixpkgs.nixlore.dev>
+References: <598935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#issuecomment-7511806514
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598935#pullrequestreview-6237985869
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I decided to add a `--skip` instead of a `fetchpatch`, this way we don't have to deal with upstream updates until necessary.
+Approved.
 
-Please use fetchpatch instead.  That way, when the upstream merges the PR, the build would fail.  `--skip` would only saliently skip even when the upstream has fixed the issue.
+Thanks :)
+
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
