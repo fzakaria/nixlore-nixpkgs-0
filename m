@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.valetudo-map-parser: 0.3.6 -> 0.3.7
-Date: Tue, 08 Dec 2026 21:52:59 +0000
-Message-ID: <599588.patch.6907400f206a@nixpkgs.nixlore.dev>
-In-Reply-To: <599588@nixpkgs.nixlore.dev>
-References: <599588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibus: 1.5.34 -> 1.5.35
+Date: Tue, 08 Dec 2026 21:53:27 +0000
+Message-ID: <589998.rc4848281774@nixpkgs.nixlore.dev>
+In-Reply-To: <589998.patch.b2b145c482a9@nixpkgs.nixlore.dev>
+References: <589998@nixpkgs.nixlore.dev> <589998.patch.b2b145c482a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599588/commits/6907400f206a2d9c5ee156eca92598572b1d5659
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589998#discussion_r4848281774
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/valetudo-map-parser/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ib/ibus/package.nix b/pkgs/by-name/ib/ibus/package.nix
+> @@ -46,59 +44,38 @@
+> [...]
+> -    # Upstream PR: https://github.com/ibus/ibus/pull/2929
+> +    # Fix configuration summaries when optional bindings are unavailable.
+> +    # https://github.com/ibus/ibus/pull/2989
+>      (fetchpatch {
+> -      name = "fix-gtk-crashes.patch";
+> -      url = "https://github.com/ibus/ibus/commit/c534999a9dbea2666864250d74e058ecfb46e76f.patch";
+> -      hash = "sha256-1h48hvdrDh2Qh4+SufL147CxlfiwvP/Jv509X0WnbrA=";
+> +      name = "ibus-initialize-optional-dependency-variables.patch";
 
-diff --git a/pkgs/development/python-modules/valetudo-map-parser/default.nix b/pkgs/development/python-modules/valetudo-map-parser/default.nix
-index d76ac96f74c7..cfcc4964f81a 100644
---- a/pkgs/development/python-modules/valetudo-map-parser/default.nix
-+++ b/pkgs/development/python-modules/valetudo-map-parser/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "valetudo-map-parser";
--  version = "0.3.6";
-+  version = "0.3.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sca075";
-     repo = "Python-package-valetudo-map-parser";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NZlWON+1H+sgYXQmzwj6q8P7O+04+GBah3BiNQk+ZD0=";
-+    hash = "sha256-Y7d2wHdvysoVzGjdnF05dlhU936qC33XVSbQBJdWcRI=";
-   };
- 
-   build-system = [ poetry-core ];
+should this patched be vendored as well?
+
+https://github.com/ibus/ibus/pull/2989
