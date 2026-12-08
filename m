@@ -1,30 +1,30 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tor-browser: 16.0.3 -> 16.0.4
-Date: Tue, 08 Dec 2026 15:07:17 +0000
-Message-ID: <599375.patch.86cd4b341b53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad-browser: 16.0.3 -> 16.0.4
+Date: Tue, 08 Dec 2026 15:07:18 +0000
+Message-ID: <599375.patch.6f5e81415963@nixpkgs.nixlore.dev>
 In-Reply-To: <599375@nixpkgs.nixlore.dev>
 References: <599375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599375/commits/86cd4b341b53b981862d44696447294986cf5bb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599375/commits/6f5e81415963a5e92e8f3ea6ecf6eaec07b69009
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tb changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/tbb-16.0.4-build2/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt
+mb changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/mb-16.0.4-build1/projects/browser/Bundle-Data/Docs-MB/ChangeLog.txt
 firefox esr: https://www.firefox.com/en-US/firefox/153.9.0/releasenotes/
 
-(cherry picked from commit d87604e45c6df9de5fcff38369439c81723bcac1)
+(cherry picked from commit 67ec143efc331f7aa835ab6bc285a45d978c1507)
 ---
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ pkgs/by-name/mu/mullvad-browser/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 441ed3a63258..df730c23f7b5 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -102,7 +102,7 @@ let
+diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
+index fa7d5c6ee10c..e816ec27b1bd 100644
+--- a/pkgs/by-name/mu/mullvad-browser/package.nix
++++ b/pkgs/by-name/mu/mullvad-browser/package.nix
+@@ -97,7 +97,7 @@ let
      ++ lib.optionals mediaSupport [ ffmpeg_8 ]
    );
  
@@ -33,21 +33,21 @@ index 441ed3a63258..df730c23f7b5 100644
  
    sources = {
      x86_64-linux = fetchurl {
-@@ -115,7 +115,7 @@ let
-         "mirror://sourceforge/project/tor-browser.mirror/16.0/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://cdimage.debian.org/mirror/torproject.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+@@ -109,7 +109,7 @@ let
+         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
        ];
--      hash = "sha256-sDnWmVTJQcPjb7gTlBisrZvBnBEBip62z8q7WmL92r4=";
-+      hash = "sha256-jCoqIbaXJk5eb92dBkZCnbFGctLA0LTa47XJPcoSGFU=";
+-      hash = "sha256-c96tuY7a48qI1mB2gb2QTpy6Ye/UKThpcOLuV0n4a+0=";
++      hash = "sha256-2EwEOYcrLnvAIb6abo1eSGM364TErd28OTCTk2h3ZKw=";
      };
  
      aarch64-linux = fetchurl {
-@@ -128,7 +128,7 @@ let
-         "mirror://sourceforge/project/tor-browser.mirror/16.0/tor-browser-linux-aarch64-${version}.tar.xz"
-         "https://cdimage.debian.org/mirror/torproject.org/dist/torbrowser/${version}/tor-browser-linux-aarch64-${version}.tar.xz"
+@@ -121,7 +121,7 @@ let
+         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-aarch64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-aarch64-${version}.tar.xz"
        ];
--      hash = "sha256-yycnMDqUzvuDHYv0RS7vmltx4+wOTUnYskPICfspsHA=";
-+      hash = "sha256-q2gu2lvmK8A0HgWXPDGl9LBPttdBS1xnSC0FiVO2HEU=";
+-      hash = "sha256-iKy/THMZMqLzgkbXtT0uvqguBoOoxNQ90zK9NAPsuGI=";
++      hash = "sha256-HWze2n1yjcsXWqPwT8oL5RRmI+XtcC7RpHXAnocQcJo=";
      };
    };
  
