@@ -1,41 +1,70 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerva: 1.92.6 -> 1.93.0
-Date: Tue, 08 Dec 2026 16:21:42 +0000
-Message-ID: <599475.patch.58a91b0d43cf@nixpkgs.nixlore.dev>
-In-Reply-To: <599475@nixpkgs.nixlore.dev>
-References: <599475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libiscsi: modernize and fix license
+Date: Tue, 08 Dec 2026 16:23:42 +0000
+Message-ID: <599476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599475/commits/58a91b0d43cfe6889e2e1d71f49d9029754271d3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599476
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/nerva/compare/v1.92.6...v1.93.0
+The library is LGPL-2.1-or-later but the installed utilities are GPL-2.0-or-later
 
-Changelog: https://github.com/praetorian-inc/nerva/blob/v1.93.0/CHANGELOG.md
+The COPYING file also mentions that `md5.c` is under public domain but I don't think its worth mentioning that.
+
+> The lib and include directories
+===============================
+The iscsi client library itself, i.e. the lib and include directories,
+is licenced under GNU Lesser General Public License as published by
+the Free Software Foundation; either version 2.1 of the License, or
+(at your option) any later version.
+
+> The src, examples and test-tool directories
+===========================================
+The utility and example applications using this library, i.e. the src and the
+examples directories, are licenced under the GNU General Public License
+as published by the Free Software Foundation; either version 2 of the
+License, or (at your option) any later version.
+
+https://github.com/sahlberg/libiscsi/blob/1.20.3/COPYING
+https://github.com/sahlberg/libiscsi/blob/1.20.3/utils/iscsi-ls.c
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index e3c60c1d57f1..ce164d68c7a0 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "nerva";
--  version = "1.92.6";
-+  version = "1.93.0";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0g/hEDgOiN8B4RbT47M0MA3OyNWvDoiF6Bb4yS7TOg0=";
-+    hash = "sha256-Crn6eQ27EgjtTh8bzPXK0+J6vqn/PsAQ8wSX0N9w7Po=";
-   };
- 
-   vendorHash = "sha256-WZ3WVvxO0FJ3/VfH5jibgQZX1ktTs6K8O49A9WkjQ28=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/599476
+base-commit: 7ac38fb0648c4ef8fb0021cbf02747117adbe2f9
