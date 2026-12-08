@@ -1,49 +1,44 @@
-From: "karlbeecken" <karlbeecken@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-server: 0.13.1 -> 0.13.2
-Date: Tue, 08 Dec 2026 09:33:08 +0000
-Message-ID: <598999.c7512591650@nixpkgs.nixlore.dev>
-In-Reply-To: <598999@nixpkgs.nixlore.dev>
-References: <598999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: 0.24.0 -> 0.25.1
+Date: Tue, 08 Dec 2026 09:50:20 +0000
+Message-ID: <599029.c7513081772@nixpkgs.nixlore.dev>
+In-Reply-To: <599029@nixpkgs.nixlore.dev>
+References: <599029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598999#issuecomment-7512591650
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599029#issuecomment-7513081772
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 598999`
-Commit: [`b5303c9740a0d9d04fe0a33dedcfdf99b9191a8b`](https://github.com/NixOS/nixpkgs/commit/b5303c9740a0d9d04fe0a33dedcfdf99b9191a8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5303c9740a0d9d04fe0a33dedcfdf99b9191a8b..pull/598999/head))
-Merge: [`70a2ba9a1dc936dd11517c1af7f065a9c79a369e`](https://github.com/NixOS/nixpkgs/commit/70a2ba9a1dc936dd11517c1af7f065a9c79a369e)
+Command: `nixpkgs-review pr 599029`
+Commit: [`9971c98d3bd1233e54f7abe64533907ee2d3832c`](https://github.com/NixOS/nixpkgs/commit/9971c98d3bd1233e54f7abe64533907ee2d3832c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9971c98d3bd1233e54f7abe64533907ee2d3832c..pull/599029/head))
+Merge: [`c117891106846e46576336a54ec905c6d582599f`](https://github.com/NixOS/nixpkgs/commit/c117891106846e46576336a54ec905c6d582599f)
 
-Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/48027758612/attempts/1
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/48032740756/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 3 packages built:
-
-- prime-server
-- valhalla
-- osmscout-server
+- bolt-launcher
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 3 packages built:
-
-- prime-server
-- valhalla
-- osmscout-server
+- bolt-launcher
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 2 packages built:
-
-- prime-server
-- valhalla
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
