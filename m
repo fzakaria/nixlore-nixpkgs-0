@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pocketsphinx: 5.0.4 -> 5.1.1
-Date: Tue, 08 Dec 2026 21:40:51 +0000
-Message-ID: <599568.merged.1796766051@nixpkgs.nixlore.dev>
-In-Reply-To: <599568@nixpkgs.nixlore.dev>
-References: <599568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] fontforge: patch CVE-2026-135295
+Date: Tue, 08 Dec 2026 21:41:49 +0000
+Message-ID: <599575.merged.1796766109@nixpkgs.nixlore.dev>
+In-Reply-To: <599575@nixpkgs.nixlore.dev>
+References: <599575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599568
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599575
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 00cc1c928d2d5110f600e890328b1801a017267b.
+Merged into staging-26.05 as 6c6f2c7e4fc44088a2cd3c797c648499ae25b4c3.
