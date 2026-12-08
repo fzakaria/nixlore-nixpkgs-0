@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] factorio-experimental: 2.1.26 -> 2.1.27
-Date: Tue, 08 Dec 2026 16:42:16 +0000
-Message-ID: <599386.c7523895621@nixpkgs.nixlore.dev>
-In-Reply-To: <599386@nixpkgs.nixlore.dev>
-References: <599386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gotenberg: fix libnss3.so lookup in lok
+Date: Tue, 08 Dec 2026 16:42:20 +0000
+Message-ID: <599420.c7523897657@nixpkgs.nixlore.dev>
+In-Reply-To: <599420@nixpkgs.nixlore.dev>
+References: <599420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599386#issuecomment-7523895621
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599420#issuecomment-7523897657
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Daholli wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Daholli is a maintainer of all touched packages on the release-26.11 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Command: `nixpkgs-review pr 599420`
+Commit: [`c393a98010c38a514cfb8144db676723a5a3452a`](https://github.com/NixOS/nixpkgs/commit/c393a98010c38a514cfb8144db676723a5a3452a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c393a98010c38a514cfb8144db676723a5a3452a..pull/599420/head))
+Merge: [`558fd3f3a715d388170f3f72a87c7c0453e5f927`](https://github.com/NixOS/nixpkgs/commit/558fd3f3a715d388170f3f72a87c7c0453e5f927)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/48108200925/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gotenberg
