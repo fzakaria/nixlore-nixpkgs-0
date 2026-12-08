@@ -1,15 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak6-client: 6.0.0-beta5.1 -> 6.0.0-beta5.2
-Date: Tue, 08 Dec 2026 15:48:59 +0000
-Message-ID: <597631.c7522390593@nixpkgs.nixlore.dev>
-In-Reply-To: <597631@nixpkgs.nixlore.dev>
-References: <597631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] libretro.snes9x, snes9x: patch CVE-2026-134856
+Date: Tue, 08 Dec 2026 20:01:13 +0000
+Message-ID: <597747.r6248483238@nixpkgs.nixlore.dev>
+In-Reply-To: <597747@nixpkgs.nixlore.dev>
+References: <597747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597631#issuecomment-7522390593
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597747#pullrequestreview-6248483238
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport for 26.05 https://github.com/NixOS/nixpkgs/pull/599389.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
