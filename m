@@ -1,59 +1,36 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taglib: enable structuredAttrs, modernize
-Date: Tue, 08 Dec 2026 11:40:43 +0000
-Message-ID: <599204.patch.a4dc4637edc9@nixpkgs.nixlore.dev>
-In-Reply-To: <599204@nixpkgs.nixlore.dev>
-References: <599204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_12: 1.12.2 -> 1.12.3
+Date: Tue, 08 Dec 2026 11:41:52 +0000
+Message-ID: <599180.r6239708583@nixpkgs.nixlore.dev>
+In-Reply-To: <599180@nixpkgs.nixlore.dev>
+References: <599180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599204/commits/a4dc4637edc9457467850346d31599f4925442f6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599180#pullrequestreview-6239708583
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taglib/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ta/taglib/package.nix b/pkgs/by-name/ta/taglib/package.nix
-index 5ffaa2c167b8..16906b19e996 100644
---- a/pkgs/by-name/ta/taglib/package.nix
-+++ b/pkgs/by-name/ta/taglib/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "taglib";
-     repo = "taglib";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-8q7goHzzAfiqjy+l1gtSVhiLIuwzbcKa3qywtnj1f9s=";
-   };
- 
-@@ -32,7 +32,16 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-   ];
- 
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
-+
-+  __structuredAttrs = true;
- 
-   meta = {
-     homepage = "https://taglib.org/";
-@@ -53,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "taglib"
-       "taglib_c"
-     ];
-+    cmakeConfigModules = [
-+      "taglib"
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/599180
+
+--------- Report for 'x86_64-linux' ---------
+3 tests built:
+kanidmWithSecretProvisioning_1_12.tests.kanidm kanidm_1_12.tests.kanidm kanidm_1_12.tests.kanidm-provisioning
+
+2 packages built:
+kanidm_1_12 kanidmWithSecretProvisioning_1_12
+
+--------- Report for 'aarch64-linux' ---------
+3 tests built:
+kanidmWithSecretProvisioning_1_12.tests.kanidm kanidm_1_12.tests.kanidm kanidm_1_12.tests.kanidm-provisioning
+
+2 packages built:
+kanidmWithSecretProvisioning_1_12 kanidm_1_12
+```
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
