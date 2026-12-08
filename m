@@ -1,41 +1,24 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcpdump: 2.01 -> 2.02
-Date: Tue, 08 Dec 2026 15:54:25 +0000
-Message-ID: <599411.patch.39189f5066dd@nixpkgs.nixlore.dev>
-In-Reply-To: <599411@nixpkgs.nixlore.dev>
-References: <599411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] flex: fix license
+Date: Tue, 08 Dec 2026 16:05:40 +0000
+Message-ID: <599460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599411/commits/39189f5066dddf04f02c84e9dbdeb02e63cd4318
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dhcpdump-org/dhcpdump/compare/v2.01...v2.02
+Bot-based backport to `release-26.05`, triggered by a label in #599380.
 
-Changelog: https://github.com/dhcpdump-org/dhcpdump/releases/tag/v2.02
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/dh/dhcpdump/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/dh/dhcpdump/package.nix b/pkgs/by-name/dh/dhcpdump/package.nix
-index 89040a9dfe1e..bb05cd1c1a08 100644
---- a/pkgs/by-name/dh/dhcpdump/package.nix
-+++ b/pkgs/by-name/dh/dhcpdump/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dhcpdump";
--  version = "2.01";
-+  version = "2.02";
- 
-   src = fetchFromGitHub {
-     owner = "dhcpdump-org";
-     repo = "dhcpdump";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M65Ho/WgWJI6LQOvCM5lfTFcBqSh22oNiK3mWoQLKEM=";
-+    hash = "sha256-3kss5cS/XA8/h6cej8XzNQErVoFzq1XQvSPFNKP84AM=";
-   };
- 
-   strictDeps = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/599460
+base-commit: d61a98b17c970e8ae1a536a96e0f5b6e540a6d4c
