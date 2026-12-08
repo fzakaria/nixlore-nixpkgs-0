@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] ocamlPackages.caqti: modernize and fix license
-Date: Tue, 08 Dec 2026 16:13:52 +0000
-Message-ID: <599468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.licenses: add lgpl3LinkingException
+Date: Tue, 08 Dec 2026 16:13:53 +0000
+Message-ID: <599468.patch.d3ef96b43b82@nixpkgs.nixlore.dev>
+In-Reply-To: <599468@nixpkgs.nixlore.dev>
+References: <599468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599468/commits/d3ef96b43b827f030ec98c5c05905dad9778bfdc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599383.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fdaded95f4f114d76ddd0eaff4317d6b45dd0fc9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599468
-base-commit: 657963d7b2bab55f11def78b01f28db96b3e84fe
+ lib/licenses/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index 9e72f8e290ef..49cc421985d9 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -985,6 +985,11 @@ lib.mapAttrs mkLicense (
+       fullName = "GNU Lesser General Public License v2.1 or later";
+     };
+ 
++    lgpl3LinkingException = {
++      spdxId = "LGPL-3.0-linking-exception";
++      fullName = "LGPL-3.0 Linking Exception";
++    };
++
+     lgpl3Only = {
+       spdxId = "LGPL-3.0-only";
+       fullName = "GNU Lesser General Public License v3.0 only";
