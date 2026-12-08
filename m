@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.outlines: fix tests on Python 3.14
-Date: Tue, 08 Dec 2026 15:39:47 +0000
-Message-ID: <599233.merged.1796744387@nixpkgs.nixlore.dev>
-In-Reply-To: <599233@nixpkgs.nixlore.dev>
-References: <599233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-experimental: 2.1.26 -> 2.1.27
+Date: Tue, 08 Dec 2026 15:42:09 +0000
+Message-ID: <599218.merged.1796744529@nixpkgs.nixlore.dev>
+In-Reply-To: <599218@nixpkgs.nixlore.dev>
+References: <599218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599233
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599218
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce34b5653b65370e6a598f25856dd2fb1442f92a.
+Merged into master as 1c0e01d1f8d207d4fca2d8dcb9b298d51e59f668.
