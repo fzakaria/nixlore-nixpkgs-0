@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PostGIS through 3.7.0 Out-of-Bounds Read via rtpg_chartrim in ST_Reclass
-Date: Tue, 08 Dec 2026 14:15:56 +0000
-Message-ID: <599339@nixpkgs.nixlore.dev>
+Subject: libid3tag through 0.16.4 Integer Overflow via id3_parse_latin1
+Date: Tue, 08 Dec 2026 14:15:58 +0000
+Message-ID: <599340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599340
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3857)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3858)
 
-## [CVE-2026-144605](https://tracker.security.nixos.org/suggestions/by-id/85264) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144605))
+## [CVE-2026-145361](https://tracker.security.nixos.org/suggestions/by-id/85267) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145361))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
+**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,46 +49,24 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**PostGIS through 3.7.0 Out-of-Bounds Read via rtpg_chartrim in ST_Reclass**
-PostGIS through 3.7.0 contains an out-of-bounds read vulnerability in rtpg_chartrim that allows low-privileged database roles to read past string bounds by supplying delimiter-only ST_Reclass range tokens. Attackers can pass a reclass expression containing a token such as '()' so the trim loops overrun the string, aborting queries or crashing the backend.
+**libid3tag through 0.16.4 Integer Overflow via id3_parse_latin1**
+libid3tag through 0.16.4 contains an integer overflow vulnerability in id3_parse_latin1() in src/parse.c that lets attackers trigger a heap buffer overflow when malloc(length + 1) wraps to zero. Attackers can supply a crafted MP3, WAV, or AIFF file with about 4 MB of compressed ID3v2.3 URL, UFID, PRIV, or POPM frame data to crash applications on 64-bit Windows builds.
 
 ### References
 
-- https://github.com/postgis/postgis/commit/54ee375b4d06d713d9524e9493a30f36eeac091d (`patch`)
-- https://github.com/postgis/postgis/blob/3.7.0/raster/rt_pg/rtpg_internal.c#L109-L137 (`technical-description`)
-- [VulnCheck Advisory: PostGIS through 3.7.0 Out-of-Bounds Read via rtpg_chartrim in ST_Reclass](https://www.vulncheck.com/advisories/postgis-through-3.7.0-out-of-bounds-read-via-rtpg-chartrim-in-st-reclass) (`third-party-advisory`)
+- https://codeberg.org/tenacityteam/libid3tag (`product`)
+- https://codeberg.org/tenacityteam/libid3tag/pulls/67 (`patch`)
+- https://codeberg.org/tenacityteam/libid3tag/src/tag/0.16.4/src/parse.c#L117-L119 (`technical-description`)
+- https://codeberg.org/tenacityteam/libid3tag/commit/7aa0aba7dc70c8f00bc1a921a3b485ca481d96bf (`patch`)
+- [VulnCheck Advisory: libid3tag through 0.16.4 Integer Overflow via id3_parse_latin1](https://www.vulncheck.com/advisories/libid3tag-through-0.16.4-integer-overflow-via-id3-parse-latin1) (`third-party-advisory`)
+- https://github.com/ojaneri/security-advisories/blob/main/advisories/libid3tag-integer-overflow-string-alloc.md (`technical-description`)
 
 ## Affected packages
 
-- `postgresqlPackages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresqlPackages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql14Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql14Packages.postgis+in%3Atitle))
-  - 3.6.4@release-26.05
-- `postgresql15Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql15Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql16Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql16Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql17Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql17Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql18Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql18Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.05
-  - 3.6.4@release-26.11
-- `postgresql19Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql19Packages.postgis+in%3Atitle))
-  - 3.6.4@master
-  - 3.6.4@release-26.11
-
-## Affected package maintainers
-
-@nh2, @willcohen, @imincik, @l0b0, @nialov, @sikmir, @autra
+- `libid3tag` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libid3tag+in%3Atitle))
+  - 0.16.4@master
+  - 0.16.4@release-26.05
+  - 0.16.4@release-26.11
 
 # Next steps
 
@@ -96,4 +74,4 @@ PostGIS through 3.7.0 contains an out-of-bounds read vulnerability in rtpg_chart
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599339
+GitHub: https://github.com/NixOS/nixpkgs/issues/599340
