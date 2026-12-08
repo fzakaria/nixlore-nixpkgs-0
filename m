@@ -1,15 +1,15 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "JakeStanger" <JakeStanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dragonfly through 2.1.0 Pre-Authentication Memory Exhaustion via RESP Bulk Length Header
-Date: Tue, 08 Dec 2026 16:06:19 +0000
-Message-ID: <599453.c7522878339@nixpkgs.nixlore.dev>
-In-Reply-To: <599453@nixpkgs.nixlore.dev>
-References: <599453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpd-discord-rpc: 1.11.0 -> 1.12.0
+Date: Tue, 08 Dec 2026 16:06:32 +0000
+Message-ID: <599421.c7522884389@nixpkgs.nixlore.dev>
+In-Reply-To: <599421@nixpkgs.nixlore.dev>
+References: <599421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599453#issuecomment-7522878339
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599421#issuecomment-7522884389
+X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tbh with the vulnerabilities and the license chicanery, is it worth considering just dropping the package as insecure?
+Happy to be a maintainer to review updates sure. I'm already in the maintainers list.
