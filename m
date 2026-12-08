@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dragonfly through 2.1.0 Pre-Authentication Memory Exhaustion via RESP Bulk Length Header
-Date: Tue, 08 Dec 2026 16:05:07 +0000
-Message-ID: <599453@nixpkgs.nixlore.dev>
+Subject: Synapse through 1.166.0 Open Redirect via Registration requestToken next_link
+Date: Tue, 08 Dec 2026 16:05:15 +0000
+Message-ID: <599454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599454
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3921)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3922)
 
-## [CVE-2026-145820](https://tracker.security.nixos.org/suggestions/by-id/86444) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145820))
+## [CVE-2026-145806](https://tracker.security.nixos.org/suggestions/by-id/86456) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145806))
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:L/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,27 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Dragonfly through 2.1.0 Pre-Authentication Memory Exhaustion via RESP Bulk Length Header**
-Dragonfly through 2.1.0 contains a memory exhaustion vulnerability in RespSrvParser::ParseArg that allows remote unauthenticated attackers to force 1 MiB preallocation per connection via RESP bulk length headers. Attackers can open many connections sending small $1048576 headers before authentication, bypassing maxmemory accounting to exhaust host memory and crash the server.
+**Synapse through 1.166.0 Open Redirect via Registration requestToken next_link**
+Synapse through 1.166.0 contains an open redirect vulnerability that allows unauthenticated attackers to bypass next_link_domain_whitelist by supplying unvalidated next_link values to registration requestToken endpoints. Attackers can request a registration token for a victim's email, causing a genuine verification email whose link redirects the victim to an attacker-controlled site.
 
 ### References
 
-- https://github.com/dragonflydb/dragonfly/pull/8882 (`patch`, `issue-tracking`)
-- https://github.com/dragonflydb/dragonfly/blob/v2.1/src/common/backed_args.h#L114-L118 (`technical-description`)
-- https://github.com/dragonflydb/dragonfly/commit/a7d94f878c8ec27c0f6ed0651c41f2b06b5fa59f (`patch`)
-- https://github.com/dragonflydb/dragonfly/blob/v2.1/src/facade/resp_srv_parser.cc#L253-L279 (`technical-description`)
-- [VulnCheck Advisory: Dragonfly through 2.1.0 Pre-Authentication Memory Exhaustion via RESP Bulk Length Header](https://www.vulncheck.com/advisories/dragonfly-through-2.1.0-pre-authentication-memory-exhaustion-via-resp-bulk-length-header) (`third-party-advisory`)
+- https://github.com/element-hq/synapse/blob/v1.166.0/synapse/rest/client/account.py#L821-L857 (`technical-description`)
+- https://github.com/element-hq/synapse/blob/v1.166.0/synapse/rest/client/register.py#L107-L180 (`technical-description`)
+- https://github.com/element-hq/synapse/blob/v1.166.0/synapse/rest/client/register.py#L310-L328 (`technical-description`)
+- [VulnCheck Advisory: Synapse through 1.166.0 Open Redirect via Registration requestToken next_link](https://www.vulncheck.com/advisories/synapse-through-1.166.0-open-redirect-via-registration-requesttoken-next-link) (`third-party-advisory`)
 
 ## Affected packages
 
-- `dragonflydb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dragonflydb+in%3Atitle))
-  - 1.39.0@master
-  - 1.39.0@release-26.05
-  - 1.39.0@release-26.11
+- `matrix-synapse` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+matrix-synapse+in%3Atitle))
+  - 1.165.0@master
+  - 1.165.0@release-26.05
+  - 1.165.0@release-26.11
 
 ## Affected package maintainers
 
-@typedrat, @Yureien
+@Ma27, @transcaffeine, @skowalak, @NickCao, @teutat3s, @sumnerevans
 
 # Next steps
 
@@ -77,4 +76,4 @@ Dragonfly through 2.1.0 contains a memory exhaustion vulnerability in RespSrvPar
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599453
+GitHub: https://github.com/NixOS/nixpkgs/issues/599454
