@@ -1,39 +1,42 @@
 From: "fazzi" <faaris.ansari@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mpd-discord-rpc: add nix-update-script
-Date: Tue, 08 Dec 2026 15:58:37 +0000
-Message-ID: <599421.patch.0a0512d1675f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mpd-discord-rpc: 1.11.0 -> 1.12.0
+Date: Tue, 08 Dec 2026 15:58:38 +0000
+Message-ID: <599421.patch.f98cee30eabe@nixpkgs.nixlore.dev>
 In-Reply-To: <599421@nixpkgs.nixlore.dev>
 References: <599421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599421/commits/0a0512d1675f3d95d350f35d77e9c21406bfb7ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599421/commits/f98cee30eabebf9614aa0ca2a9dd28b1245c2a43
 X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mpd-discord-rpc/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/mp/mpd-discord-rpc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/mp/mpd-discord-rpc/package.nix b/pkgs/by-name/mp/mpd-discord-rpc/package.nix
-index 2093fd415f23..2e58bcec3f2c 100644
+index 2e58bcec3f2c..7336f941d7da 100644
 --- a/pkgs/by-name/mp/mpd-discord-rpc/package.nix
 +++ b/pkgs/by-name/mp/mpd-discord-rpc/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
-+  nix-update-script,
- }:
+@@ -9,16 +9,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -27,6 +28,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     openssl
-   ];
+   pname = "mpd-discord-rpc";
+-  version = "1.11.0";
++  version = "1.12.0";
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Rust application which displays your currently playing song / album / artist from MPD in Discord using Rich Presence";
-     homepage = "https://github.com/JakeStanger/mpd-discord-rpc/";
+   src = fetchFromGitHub {
+     owner = "JakeStanger";
+     repo = "mpd-discord-rpc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-vP6d5HxlfLSIobWm7h34ttHjzpx+UZKE6Iyj9QfTRl0=";
++    hash = "sha256-/F5r+v7t2eKjWjjLjywJjD9ZquQgmtpRjBJ8EhHpg0s=";
+   };
+ 
+-  cargoHash = "sha256-Pw/Y3STSzOtgWYu1OnmdV2Ybxl1WuIwqfGKbmRruR7w=";
++  cargoHash = "sha256-Qq0G8EXwplimv7ofO62/Yu62JoV6NAqCXR7YQIS3Xw8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
