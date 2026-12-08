@@ -1,55 +1,49 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omniroute: 3.8.54-hotfix.1 -> 3.8.55
-Date: Tue, 08 Dec 2026 10:14:21 +0000
-Message-ID: <599155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omniroute: 3.8.54-hotfix.1 -> 3.8.55
+Date: Tue, 08 Dec 2026 10:14:22 +0000
+Message-ID: <599155.patch.5e84d1158185@nixpkgs.nixlore.dev>
+In-Reply-To: <599155@nixpkgs.nixlore.dev>
+References: <599155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599155/commits/5e84d1158185076c077f92ac786e6f78b479d000
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.55
-
-Runs smoothly in my setup.
-
-As omniroute has to adapt to changing online services, I will also backport this PR to 26.11.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599155
-base-commit: 9aa2ed1cc2cd64eb23d046ac943f5fa9c95ac1ea
+ pkgs/by-name/om/omniroute/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/om/omniroute/package.nix b/pkgs/by-name/om/omniroute/package.nix
+index f0e44e5f9fdb..0db62cb6bcde 100644
+--- a/pkgs/by-name/om/omniroute/package.nix
++++ b/pkgs/by-name/om/omniroute/package.nix
+@@ -20,7 +20,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "omniroute";
+-  version = "3.8.54-hotfix.1";
++  version = "3.8.55";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
+     owner = "cheaper-inference";
+     repo = "OmniRoute";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HQ3T9D36Ln7uhqI+3Ne7ltUzA7SIRAowVg1Nk71Touc=";
++    hash = "sha256-ULyE2q7+6APWARF1CQC5l96l+NwVx0P7mAKI69cR4j0=";
+   };
+ 
+   patches = [
+@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
+   ];
+ 
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-d2vCtoU8RF3ctDsE6i3WgJSSVVfkAKNT8xRsrQOQ8A8=";
++  npmDepsHash = "sha256-uJKnbCggiV2EJHNdFLZfVTtlglfmThgSAD/JrmZghBU=";
+ 
+   env = {
+     # Prevent onnxruntime-node to download GPU support files
