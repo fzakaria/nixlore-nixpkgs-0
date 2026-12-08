@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raindrop: 5.7.9 -> 5.8.7
-Date: Tue, 08 Dec 2026 20:42:12 +0000
-Message-ID: <599563.patch.3ab9c3cf7cef@nixpkgs.nixlore.dev>
-In-Reply-To: <599563@nixpkgs.nixlore.dev>
-References: <599563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] tusd: 2.10.2 -> 2.10.4
+Date: Tue, 08 Dec 2026 20:47:27 +0000
+Message-ID: <599564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599563/commits/3ab9c3cf7cef35015c5f398e76c4cf91a3ae2c3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raindrop/sources.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #595816.
 
-diff --git a/pkgs/by-name/ra/raindrop/sources.json b/pkgs/by-name/ra/raindrop/sources.json
-index 3cabe6ca1149..c2afd7d1f390 100644
---- a/pkgs/by-name/ra/raindrop/sources.json
-+++ b/pkgs/by-name/ra/raindrop/sources.json
-@@ -1,9 +1,9 @@
- {
--  "version": "5.7.9",
--  "desktopRev": "v5.7.9",
--  "desktopHash": "sha256-l80wujoB+tTDg6sE13ilnu/RQxHqqwPDukO+nIfznec=",
-+  "version": "5.8.7",
-+  "desktopRev": "v5.8.7",
-+  "desktopHash": "sha256-wUhHFA5dY3YyDxRW9+eqv3G3+8s5bCqtw4JzOIgGXeY=",
-   "desktopNpmHash": "sha256-+m9Fvt3NCvf0DBe/79sPWOgiewfZC4XOV4O7p76uSy8=",
--  "webappRev": "c062e549efc885beaf630e433102f6a2cbbee6b0",
--  "webappHash": "sha256-PrxE2RL+1nEcLPxe5uRHpibokFxzRH+gZqpkw9imeaY=",
--  "webappNpmHash": "sha256-UP3E6ZXRSGJlP+j7qidf2jRSQ3v07ymMhJHm+FvGjQA="
-+  "webappRev": "54c7ea43f21c27ac80bbcabbdfee6b2549c4fe24",
-+  "webappHash": "sha256-YsjmyVPnnBlp3px2bztZAtjW3YHoa0ZMXowNmdfZ/Cc=",
-+  "webappNpmHash": "sha256-NVyrCX3F2t4IWru3QHEiGGqW5isHSK6h6tEdY7+qnw8="
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599564
+base-commit: 4d32be5ef474bfdd57d7074c70e61e1f029b62af
