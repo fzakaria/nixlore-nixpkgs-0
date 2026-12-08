@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pgRouting through 4.0.3 Denial of Service via pgr_turnRestrictedPath NULL Restriction Path
-Date: Tue, 08 Dec 2026 16:00:44 +0000
-Message-ID: <599433@nixpkgs.nixlore.dev>
+Subject: PostGIS through 3.7.0 Out-of-Bounds Read via ST_Reclass Range Parsing
+Date: Tue, 08 Dec 2026 16:00:50 +0000
+Message-ID: <599434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599434
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3904)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3905)
 
-## [CVE-2026-144602](https://tracker.security.nixos.org/suggestions/by-id/85745) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144602))
+## [CVE-2026-144604](https://tracker.security.nixos.org/suggestions/by-id/85755) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144604))
 
 **7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,47 +49,46 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**pgRouting through 4.0.3 Denial of Service via pgr_turnRestrictedPath NULL Restriction Path**
-pgRouting through 4.0.3 contains a NULL pointer dereference vulnerability in pgr_turnRestrictedPath that allows database users to crash the PostgreSQL backend by supplying restriction rows with NULL or empty path arrays. Attackers can influence the restrictions query so the Rule constructor calls back() and pop_back() on an empty vector, triggering a segmentation fault that terminates all sessions and forces crash recovery.
+**PostGIS through 3.7.0 Out-of-Bounds Read via ST_Reclass Range Parsing**
+PostGIS through 3.7.0 contains an out-of-bounds read vulnerability in RASTER_reclass that allows low-privileged database roles to crash the server by supplying a range consisting only of a bracket. Attackers can call ST_Reclass with a crafted reclass expression like '(:1' to read past the token array, triggering SIGSEGV and a cluster restart that drops all sessions.
 
 ### References
 
-- https://github.com/pgRouting/pgrouting/blob/v4.0.3/src/cpp_common/rule.cpp#L36-L43 (`technical-description`)
-- https://github.com/pgRouting/pgrouting/blob/v4.0.3/src/cpp_common/get_check_data.cpp#L533-L545 (`technical-description`)
-- https://github.com/pgRouting/pgrouting/blob/v4.0.3/src/ksp/turnRestrictedPath_driver.cpp#L142-L150 (`technical-description`)
-- [VulnCheck Advisory: pgRouting through 4.0.3 Denial of Service via pgr_turnRestrictedPath NULL Restriction Path](https://www.vulncheck.com/advisories/pgrouting-through-4.0.3-denial-of-service-via-pgr-turnrestrictedpath-null-restriction-path) (`third-party-advisory`)
+- https://github.com/postgis/postgis/commit/ab5b0255a487b5859db3ce94636f46446158b379 (`patch`)
+- https://github.com/postgis/postgis/blob/3.7.0/raster/rt_pg/rtpg_mapalgebra.c#L3829-L3870 (`technical-description`)
+- [VulnCheck Advisory: PostGIS through 3.7.0 Out-of-Bounds Read via ST_Reclass Range Parsing](https://www.vulncheck.com/advisories/postgis-through-3.7.0-out-of-bounds-read-via-st-reclass-range-parsing) (`third-party-advisory`)
 
 ## Affected packages
 
-- `postgresqlPackages.pgrouting` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresqlPackages.pgrouting+in%3Atitle))
-  - 4.0.3@master
-  - 4.0.1@release-26.05
-  - 4.0.2@release-26.11
-- `postgresql14Packages.pgrouting` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql14Packages.pgrouting+in%3Atitle))
-  - 4.0.1@release-26.05
-- `postgresql15Packages.pgrouting` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql15Packages.pgrouting+in%3Atitle))
-  - 4.0.3@master
-  - 4.0.1@release-26.05
-  - 4.0.2@release-26.11
-- `postgresql16Packages.pgrouting` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql16Packages.pgrouting+in%3Atitle))
-  - 4.0.3@master
-  - 4.0.1@release-26.05
-  - 4.0.2@release-26.11
-- `postgresql17Packages.pgrouting` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql17Packages.pgrouting+in%3Atitle))
-  - 4.0.3@master
-  - 4.0.1@release-26.05
-  - 4.0.2@release-26.11
-- `postgresql18Packages.pgrouting` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql18Packages.pgrouting+in%3Atitle))
-  - 4.0.3@master
-  - 4.0.1@release-26.05
-  - 4.0.2@release-26.11
-- `postgresql19Packages.pgrouting` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql19Packages.pgrouting+in%3Atitle))
-  - 4.0.3@master
-  - 4.0.2@release-26.11
+- `postgresqlPackages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresqlPackages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql14Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql14Packages.postgis+in%3Atitle))
+  - 3.6.4@release-26.05
+- `postgresql15Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql15Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql16Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql16Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql17Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql17Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql18Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql18Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql19Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql19Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.11
 
 ## Affected package maintainers
 
-@nh2, @willcohen, @imincik, @l0b0, @nialov, @sikmir, @autra, @steve-chavez
+@nh2, @willcohen, @imincik, @l0b0, @nialov, @sikmir, @autra
 
 # Next steps
 
@@ -97,4 +96,4 @@ pgRouting through 4.0.3 contains a NULL pointer dereference vulnerability in pgr
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599433
+GitHub: https://github.com/NixOS/nixpkgs/issues/599434
