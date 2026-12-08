@@ -1,37 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] firefox-esr-153-unwrapped: 153.8.0esr -> 153.9.0esr
-Date: Tue, 08 Dec 2026 15:41:14 +0000
-Message-ID: <599384.patch.55402f7b13ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/firefox: fix sleep func deprecation
+Date: Tue, 08 Dec 2026 15:41:15 +0000
+Message-ID: <599384.patch.c6461980dcd3@nixpkgs.nixlore.dev>
 In-Reply-To: <599384@nixpkgs.nixlore.dev>
 References: <599384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599384/commits/55402f7b13ec7d2fff8c4150aca0baf684ca3e54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599384/commits/c6461980dcd31100ae45ea627cb81843c7a6170b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/153.9.0/releasenotes/
 ---
- .../networking/browsers/firefox/packages/firefox-esr-153.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/firefox.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-index 83eb2fda98f0..634eb674ce57 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-@@ -8,11 +8,11 @@
+diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
+index 63e0ddd68339..9ae1e02475e6 100644
+--- a/nixos/tests/firefox.nix
++++ b/nixos/tests/firefox.nix
+@@ -92,7 +92,7 @@
+               )
+               if status == 1:
+                   break
+-              machine.sleep(2)
++              machine.sleep(duration=timedelta(seconds=2))
  
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "153.8.0esr";
-+  version = "153.9.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "b6991b55e4a0bff7320ac5f3db1330ce63e274a9f77c6e7e623713ec05aca8d7433a9acdf3f6e12aa1b2878cd2d2b81e6fe78100a68a5384a2f327e8de5a02ce";
-+    sha512 = "fbb4216481440e9c3ba390c3ca1522d751dfafade5e7c3befcf61a569fe0c7b7563b65d7cb94d817f88b781bc08d7b891d1ffba6f562beee083897c9c5317a23";
-   };
  
-   meta = {
+       machine.wait_for_x()
+@@ -102,7 +102,7 @@
+               "xterm -e '${exe} file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html' >&2 &"
+           )
+           machine.wait_for_window("Valgrind")
+-          machine.sleep(40)
++          machine.sleep(duration=timedelta(seconds=40))
+ 
+       with subtest("Check whether Firefox can play sound"):
+           with record_audio(machine):
+@@ -119,7 +119,7 @@
+           machine.send_key("spc")
+ 
+       with subtest("Wait until Firefox draws the developer tool panel"):
+-          machine.sleep(10)
++          machine.sleep(duration=timedelta(seconds=10))
+           machine.succeed("xwininfo -root -tree | grep Valgrind")
+           machine.screenshot("screen")
+     '';
