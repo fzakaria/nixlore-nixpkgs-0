@@ -1,49 +1,49 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkhash: build with only openssl
-Date: Tue, 08 Dec 2026 13:26:32 +0000
-Message-ID: <599246.patch.a2a8c201bba9@nixpkgs.nixlore.dev>
-In-Reply-To: <599246@nixpkgs.nixlore.dev>
-References: <599246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] recyclarr: 8.8.1 -> 9.0.0
+Date: Tue, 08 Dec 2026 13:26:50 +0000
+Message-ID: <599235.c7518424208@nixpkgs.nixlore.dev>
+In-Reply-To: <599235@nixpkgs.nixlore.dev>
+References: <599235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599246/commits/a2a8c201bba9980db9dbc484978a79de90ffa774
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599235#issuecomment-7518424208
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes little sense to me to link multiple crypto libraries if openssl
-covers all useful algorithms by itself already.
----
- pkgs/by-name/gt/gtkhash/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gt/gtkhash/package.nix b/pkgs/by-name/gt/gtkhash/package.nix
-index 7fe44f708c6e..3f5e49876cff 100644
---- a/pkgs/by-name/gt/gtkhash/package.nix
-+++ b/pkgs/by-name/gt/gtkhash/package.nix
-@@ -10,9 +10,7 @@
-   gtk3,
-   glib,
-   openssl,
--  nettle,
-   libb2,
--  libgcrypt,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -38,9 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
-     gtk3
-     glib
-     openssl
--    nettle
-     libb2
--    libgcrypt
-+  ];
-+
-+  mesonFlags = [
-+    (lib.mesonBool "libcrypto" true)
-+    (lib.mesonBool "gcrypt" false)
-   ];
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 599235`
+Commit: [`9dbdbca60ea265900ac1614b96939e245de9401c`](https://github.com/NixOS/nixpkgs/commit/9dbdbca60ea265900ac1614b96939e245de9401c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9dbdbca60ea265900ac1614b96939e245de9401c..pull/599235/head))
+Merge: [`69264309e14a5ee5cb4f0f56e3d3566b8db703a5`](https://github.com/NixOS/nixpkgs/commit/69264309e14a5ee5cb4f0f56e3d3566b8db703a5)
+
+Logs: https://github.com/pedorich-n/nixpkgs-review-gha/actions/runs/48069638775/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- recyclarr
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- recyclarr
+- nixpkgs-manual
