@@ -1,56 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotify-server: 3.1.1 -> 3.2.0
-Date: Tue, 08 Dec 2026 07:18:04 +0000
-Message-ID: <599097.patch.e987767033e9@nixpkgs.nixlore.dev>
-In-Reply-To: <599097@nixpkgs.nixlore.dev>
-References: <599097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] millennium: 3.6.3 -> 3.7.0
+Date: Tue, 08 Dec 2026 07:25:34 +0000
+Message-ID: <599098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599097/commits/e987767033e9077a32bcae05a527d79e6a775492
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599098
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotify-server/package.nix | 6 +++---
- pkgs/by-name/go/gotify-server/ui.nix      | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/SteamClientHomebrew/Millennium/compare/v3.6.3...v3.7.0
 
-diff --git a/pkgs/by-name/go/gotify-server/package.nix b/pkgs/by-name/go/gotify-server/package.nix
-index 9e5eab0cebbf..156a6a51e8db 100644
---- a/pkgs/by-name/go/gotify-server/package.nix
-+++ b/pkgs/by-name/go/gotify-server/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gotify-server";
--  version = "3.1.1";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "gotify";
-     repo = "server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-x3LbIrw+co2sY+VQAT/0Q6oQd1i17d3z2bGdH8wVg70=";
-+    hash = "sha256-UZwqlELXqjt4q/q5IoHJ/UxQSY2Vz4gdTaGTbc5yqS0=";
-   };
- 
--  vendorHash = "sha256-ERRPIRZFhJN+QKEwBbZVUKTaTOLrlC+cb8yQNGHgMxg=";
-+  vendorHash = "sha256-C4bTE/Y588PbVnSdG48PBqOxAFC2R45TMLs5MvGPono=";
- 
-   # No test
-   doCheck = false;
-diff --git a/pkgs/by-name/go/gotify-server/ui.nix b/pkgs/by-name/go/gotify-server/ui.nix
-index 7e59806a5192..1863e98645a8 100644
---- a/pkgs/by-name/go/gotify-server/ui.nix
-+++ b/pkgs/by-name/go/gotify-server/ui.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-zyPNIrTw5YUOZnuYuD1UTw7Pjy8nDWQwbH5IZXICF0I=";
-+    hash = "sha256-dkhaXsXWzBCwKY6H788duU65+R7i7LLIpTWkv1uW7oQ=";
-   };
- 
-   nativeBuildInputs = [
+new upstream version released - https://github.com/SteamClientHomebrew/Millennium/releases/tag/v3.7.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599098
+base-commit: 7f798216776e14802e8a52c2926c09ed13592d46
