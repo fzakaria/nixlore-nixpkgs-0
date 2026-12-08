@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] flex: fix license
-Date: Tue, 08 Dec 2026 16:05:52 +0000
-Message-ID: <599461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] licenses: add bsd3Flex
+Date: Tue, 08 Dec 2026 16:05:53 +0000
+Message-ID: <599461.patch.4b6dc2e83922@nixpkgs.nixlore.dev>
+In-Reply-To: <599461@nixpkgs.nixlore.dev>
+References: <599461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599461/commits/4b6dc2e83922e772d126c0c6d0ff43740677f239
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599380.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f8c6ac7426fe23d0de4c9f6d3ac324026879640b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599461
-base-commit: 657963d7b2bab55f11def78b01f28db96b3e84fe
+ lib/licenses/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index 9e72f8e290ef..c8d3e2f46da5 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -235,6 +235,11 @@ lib.mapAttrs mkLicense (
+       fullName = "BSD 3-Clause Clear License";
+     };
+ 
++    bsd3Flex = {
++      spdxId = "BSD-3-Clause-flex";
++      fullName = "BSD 3-Clause Flex variant";
++    };
++
+     bsd3Lbnl = {
+       spdxId = "BSD-3-Clause-LBNL";
+       fullName = "Lawrence Berkeley National Labs BSD variant license";
