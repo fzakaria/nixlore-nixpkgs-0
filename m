@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cramjam: 2.14.0 -> 2.15.0
-Date: Mon, 07 Dec 2026 23:48:51 +0000
-Message-ID: <599011.patch.0354c4e7df75@nixpkgs.nixlore.dev>
-In-Reply-To: <599011@nixpkgs.nixlore.dev>
-References: <599011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodplug: enable strictDeps, __structuredAttrs, modernize
+Date: Tue, 08 Dec 2026 08:09:02 +0000
+Message-ID: <595655.merged.1796717342@nixpkgs.nixlore.dev>
+In-Reply-To: <595655@nixpkgs.nixlore.dev>
+References: <595655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599011/commits/0354c4e7df753908642e7985aaf00803db713986
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595655
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0354c4e7df753908642e7985aaf00803db713986 is not available, so this message has no patch.]
+Merged into staging as 8391961c4115316fc05a2453ffa92b5ea1e76847.
