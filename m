@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paseo: 0.20.0 -> 0.20.2
-Date: Tue, 08 Dec 2026 12:36:45 +0000
-Message-ID: <599212.merged.1796733405@nixpkgs.nixlore.dev>
-In-Reply-To: <599212@nixpkgs.nixlore.dev>
-References: <599212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] tomlplusplus: 3.4.0 -> 3.5.1
+Date: Tue, 08 Dec 2026 12:39:22 +0000
+Message-ID: <599222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599212
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599222
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 629a3c74af82c18de1e3f12137497587609a469f.
+Bot-based backport to `release-26.11`, triggered by a label in #591380.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599222
+base-commit: 26bb50ef2db6d51b0f9014fce6213b4126ddd3f6
