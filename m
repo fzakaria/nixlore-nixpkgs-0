@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "rodrada" <rodrada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.vector: 1.9.0 -> 1.9.1
-Date: Tue, 08 Dec 2026 09:07:47 +0000
-Message-ID: <599007.merged.1796720867@nixpkgs.nixlore.dev>
-In-Reply-To: <599007@nixpkgs.nixlore.dev>
-References: <599007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.48 -> 1.58.0
+Date: Tue, 08 Dec 2026 09:08:15 +0000
+Message-ID: <598993.rc4838337412@nixpkgs.nixlore.dev>
+In-Reply-To: <598993.patch.f70e66e8b1b7@nixpkgs.nixlore.dev>
+References: <598993@nixpkgs.nixlore.dev> <598993.patch.f70e66e8b1b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599007
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598993#discussion_r4838337412
+X-GitHub-Login: rodrada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf457f9904c689a466326ffd54fecd094caa0a7f.
+> diff --git a/pkgs/by-name/nu/nuclear/package.nix b/pkgs/by-name/nu/nuclear/package.nix
+
+This should no longer be necessary after https://github.com/NixOS/nixpkgs/pull/583037. Please remove it.
