@@ -1,15 +1,15 @@
-From: "tylerjl" <tylerjl@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GoatCounter through 2.7.0 CSV Formula Injection via Pageview Export
-Date: Tue, 08 Dec 2026 18:35:16 +0000
-Message-ID: <599308.c7527057243@nixpkgs.nixlore.dev>
-In-Reply-To: <599308@nixpkgs.nixlore.dev>
-References: <599308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.38.11 -> 2.39.5
+Date: Tue, 08 Dec 2026 18:36:29 +0000
+Message-ID: <599505.c7527093227@nixpkgs.nixlore.dev>
+In-Reply-To: <599505@nixpkgs.nixlore.dev>
+References: <599505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599308#issuecomment-7527057243
-X-GitHub-Login: tylerjl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599505#issuecomment-7527093227
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream lacks a fix so waiting on either a release or commit I can backport before taking any action on this.
+@NixOS/nixpkgs-merge-bot merge
