@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] re2: 2025-11-05 -> 2026-12-08
-Date: Tue, 08 Dec 2026 11:23:07 +0000
-Message-ID: <599070.closed.1796728987@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 11:23:10 +0000
+Message-ID: <599070.reopened.1796728990@nixpkgs.nixlore.dev>
 In-Reply-To: <599070@nixpkgs.nixlore.dev>
 References: <599070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
