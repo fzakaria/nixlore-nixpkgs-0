@@ -1,42 +1,51 @@
-From: "fazzi" <faaris.ansari@proton.me>
+From: "dav354" <dav354@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mpd-discord-rpc: 1.11.0 -> 1.12.0
-Date: Tue, 08 Dec 2026 15:58:38 +0000
-Message-ID: <599421.patch.f98cee30eabe@nixpkgs.nixlore.dev>
-In-Reply-To: <599421@nixpkgs.nixlore.dev>
-References: <599421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kavita: fix ShellCheck warning in preStart
+Date: Tue, 08 Dec 2026 15:58:49 +0000
+Message-ID: <599422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599421/commits/f98cee30eabebf9614aa0ca2a9dd28b1245c2a43
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599422
+X-GitHub-Login: dav354
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpd-discord-rpc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR quotes the credential and `appsettings.json` paths in Kavita’s `preStart` hook to fix the ShellCheck warning reported when `systemd.enableStrictShellChecks` is enabled.
 
-diff --git a/pkgs/by-name/mp/mpd-discord-rpc/package.nix b/pkgs/by-name/mp/mpd-discord-rpc/package.nix
-index 2e58bcec3f2c..7336f941d7da 100644
---- a/pkgs/by-name/mp/mpd-discord-rpc/package.nix
-+++ b/pkgs/by-name/mp/mpd-discord-rpc/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mpd-discord-rpc";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "JakeStanger";
-     repo = "mpd-discord-rpc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vP6d5HxlfLSIobWm7h34ttHjzpx+UZKE6Iyj9QfTRl0=";
-+    hash = "sha256-/F5r+v7t2eKjWjjLjywJjD9ZquQgmtpRjBJ8EhHpg0s=";
-   };
- 
--  cargoHash = "sha256-Pw/Y3STSzOtgWYu1OnmdV2Ybxl1WuIwqfGKbmRruR7w=";
-+  cargoHash = "sha256-Qq0G8EXwplimv7ofO62/Yu62JoV6NAqCXR7YQIS3Xw8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599422
+base-commit: 3363a591ca45f812d702199921ccd10d4ec42402
