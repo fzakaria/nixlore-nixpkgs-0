@@ -1,78 +1,59 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plv8 through 3.2.5 Denial of Service via GetJsonbValue Stack Allocation
-Date: Tue, 08 Dec 2026 15:54:05 +0000
-Message-ID: <599409@nixpkgs.nixlore.dev>
+Subject: Criu: criu: external mount key delimiter injection allows host path bind-mount on restore
+Date: Tue, 08 Dec 2026 15:54:11 +0000
+Message-ID: <599410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599410
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3888)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3889)
 
-## [CVE-2026-144683](https://tracker.security.nixos.org/suggestions/by-id/85600) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144683))
+## [CVE-2026-119614](https://tracker.security.nixos.org/suggestions/by-id/85603) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119614))
 
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**7.9 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-**plv8 through 3.2.5 Denial of Service via GetJsonbValue Stack Allocation**
-plv8 through 3.2.5 contains an unbounded stack allocation vulnerability in GetJsonbValue that allows low-privileged database roles to crash backends by passing large jsonb strings. Attackers can call any plv8 function with a jsonb string of tens of megabytes to overflow the stack and repeatedly restart the entire PostgreSQL cluster.
+**Criu: criu: external mount key delimiter injection allows host path bind-mount on restore**
+A flaw was found in CRIU. This vulnerability allows an attacker to break container isolation by supplying a malicious container image. During checkpoint and restore, CRIU stores external mount mappings as a single unescaped mnt[KEY]:VAL string and matches by prefix. By placing delimiter characters in a mount key derived from container-controlled paths, an attacker can shift the key/value boundary and force CRIU to bind-mount an arbitrary host directory into the restored container with read-write access.
 
 ### References
 
-- https://github.com/plv8/plv8/blob/v3.2.5/Makefile#L64-L65 (`technical-description`)
-- https://github.com/plv8/plv8/blob/v3.2.5/plv8_type.cc#L158-L171 (`technical-description`)
-- https://github.com/plv8/plv8/commit/6748c9cb1e2676d97a77f16a39f1fc91f5435d6d (`patch`)
-- [VulnCheck Advisory: plv8 through 3.2.5 Denial of Service via GetJsonbValue Stack Allocation](https://www.vulncheck.com/advisories/plv8-through-3.2.5-denial-of-service-via-getjsonbvalue-stack-allocation) (`third-party-advisory`)
+- [RHBZ#2563961](https://bugzilla.redhat.com/show_bug.cgi?id=2563961) (`x_refsource_REDHAT`, `issue-tracking`)
+- https://access.redhat.com/security/cve/CVE-2026-115520
+- https://access.redhat.com/security/cve/CVE-2026-119101
+- https://access.redhat.com/security/cve/CVE-2026-119614 (`vdb-entry`, `x_refsource_REDHAT`)
+- https://github.com/checkpoint-restore/criu/security/advisories/GHSA-7ww7-53q2-wrwx
 
 ## Affected packages
 
-- `postgresqlPackages.plv8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresqlPackages.plv8+in%3Atitle))
-  - 3.2.4@release-26.05
-- `postgresql14Packages.plv8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql14Packages.plv8+in%3Atitle))
-  - 3.2.4@release-26.05
-- `postgresql15Packages.plv8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql15Packages.plv8+in%3Atitle))
-  - 3.2.4@release-26.05
-- `postgresql16Packages.plv8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql16Packages.plv8+in%3Atitle))
-  - 3.2.4@release-26.05
-- `postgresql17Packages.plv8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql17Packages.plv8+in%3Atitle))
-  - 3.2.4@release-26.05
-- `postgresql18Packages.plv8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql18Packages.plv8+in%3Atitle))
-  - 3.2.4@release-26.05
+- `criu` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+criu+in%3Atitle))
+  - 4.3.1@master
+  - 4.1.1@release-26.05
+  - 4.3.1@release-26.11
+
+## Affected package maintainers
+
+@thoughtpolice
 
 # Next steps
 
@@ -80,4 +61,4 @@ plv8 through 3.2.5 contains an unbounded stack allocation vulnerability in GetJs
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599409
+GitHub: https://github.com/NixOS/nixpkgs/issues/599410
