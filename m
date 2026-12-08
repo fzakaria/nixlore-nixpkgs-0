@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
-Date: Tue, 08 Dec 2026 14:19:45 +0000
-Message-ID: <598551.rc4842148567@nixpkgs.nixlore.dev>
-In-Reply-To: <598551.rc4838444115@nixpkgs.nixlore.dev>
-References: <598551@nixpkgs.nixlore.dev> <598551.rc4838444115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mint-y-icons: 1.9.8 -> 1.9.9
+Date: Tue, 08 Dec 2026 15:32:33 +0000
+Message-ID: <598549.merged.1796743953@nixpkgs.nixlore.dev>
+In-Reply-To: <598549@nixpkgs.nixlore.dev>
+References: <598549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551#discussion_r4842148567
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598549
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
-> @@ -17,14 +17,19 @@ stdenv.mkDerivation {
-> [...]
->      rev = "1e64364d323acb8c71285a6fb85d384334e7007d";
->      deepClone = true;
-> -    hash = "sha256-+MDhBuCPJ/dcKw4/z4PnXXGoNomIz/0QI32XfLR6fK0=";
-> +    leaveDotGit = false;
-> +    hash = "sha256-/FgXd6CxOa/YAvRmGq/hVrTwYl6CSUAUmS1olaFgYn0=";
-> +    postCheckout = ''
-> +      make -C"$out" version | grep "Version: " | sed 's/Version: //' > "$out"/VERSION
-> +      cat "$out"/VERSION
-
-I'll either adopt your suggestion or drop it in favour of your PR #596033. Thank you for teaching me the `/p` trick!
+Merged into master as 542b868681de9a5b27d8a74546ab3a9490db53af.
