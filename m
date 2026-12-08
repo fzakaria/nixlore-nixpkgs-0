@@ -1,59 +1,59 @@
-From: "jbiel" <jbiel@users.noreply.github.com>
+From: "Jared Biel" <jbiel@bushelpowered.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] handy: 0.10.2 -> 0.10.3
-Date: Tue, 08 Dec 2026 00:43:04 +0000
-Message-ID: <599035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] handy: 0.10.2 -> 0.10.3
+Date: Tue, 08 Dec 2026 00:43:05 +0000
+Message-ID: <599035.patch.0eadf7d35509@nixpkgs.nixlore.dev>
+In-Reply-To: <599035@nixpkgs.nixlore.dev>
+References: <599035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599035/commits/0eadf7d355098ccd99598e41bbcd14995d46540a
 X-GitHub-Login: jbiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cjpais/Handy/releases/tag/v0.10.3
-
 Assisted-by: OpenAI Codex (GPT-6)
-
-- `nix-build -A handy --no-out-link` (x86_64-linux) — 357 passed, 20 ignored
-- `handy --list-models --json` — 83 model records
-- `handy --list-devices` — CPU and Vulkan
-- [Linux review](https://github.com/jbiel/nixpkgs-review-gha/actions/runs/47956261878)
-- [Apple Silicon review](https://github.com/jbiel/nixpkgs-review-gha/actions/runs/47959492547)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599035
-base-commit: 3bd4cc47fa8dd204636e4e420faa18a670757c5e
+ pkgs/by-name/ha/handy/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ha/handy/package.nix b/pkgs/by-name/ha/handy/package.nix
+index 499b284e8def..f9bc596727bd 100644
+--- a/pkgs/by-name/ha/handy/package.nix
++++ b/pkgs/by-name/ha/handy/package.nix
+@@ -62,7 +62,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "handy";
+-  version = "0.10.2";
++  version = "0.10.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -70,11 +70,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "cjpais";
+     repo = "Handy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yvbCDA6pjN8y+Ft8HpZxR180aigTHVuZfUbIEWGMsLo=";
++    hash = "sha256-Hlnymm5vCDyPA4yjsqugKKiAr6SD4Gb1gOR2eSL/EqE=";
+   };
+ 
+   cargoRoot = "src-tauri";
+-  cargoHash = "sha256-5m9KEYBRbZlpt/d+/WXHSnygnnEtpiymEjdLAjc33RQ=";
++  cargoHash = "sha256-pSE/ztZHmLCgALseRv4VKwX4x4tnudqjsRRKp1kZ7Cs=";
+ 
+   nativeInstallInputs = [ jq ];
+ 
+@@ -275,9 +275,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+       outputHash =
+         {
+-          "x86_64-linux" = "sha256-2RCuoJpQeg3JN4JqlKvzO4KMz6n7rNXnsb9IyWt9law=";
+-          "aarch64-linux" = "sha256-HY3VLb3jt6OwPe8Cai7udn9qb1U6XoSxM/cenALEykk=";
+-          "aarch64-darwin" = "sha256-p1a02DsBfFzmwjq8GYaU4Z2IpbzLtkDOzLnrUk++KSw=";
++          "x86_64-linux" = "sha256-pjN/OYAM+k7DwsjD1j9hmoYjOetEcIrWv5VO+vmM0kE=";
++          "aarch64-linux" = "sha256-VpxUbORUuqKCUGM1sg3Qb3sNo7GZEcRX93W1Vl23sK0=";
++          "aarch64-darwin" = "sha256-i6d2ta8ybXXgdbQc8WPihrnjguJ7CdAuICJlHNQIiMA=";
+         }
+         .${stdenv.hostPlatform.system};
+ 
