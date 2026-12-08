@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint-x-icons: 1.8.1 -> 1.8.2
-Date: Tue, 08 Dec 2026 15:32:50 +0000
-Message-ID: <598555.merged.1796743970@nixpkgs.nixlore.dev>
-In-Reply-To: <598555@nixpkgs.nixlore.dev>
-References: <598555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-cli: 1.0.0 -> 1.0.1
+Date: Tue, 08 Dec 2026 16:40:00 +0000
+Message-ID: <598517.rc4844191443@nixpkgs.nixlore.dev>
+In-Reply-To: <598517.patch.457037ea7d66@nixpkgs.nixlore.dev>
+References: <598517@nixpkgs.nixlore.dev> <598517.patch.457037ea7d66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598555
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598517#discussion_r4844191443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98e9c341601fb6ef4e36c3babb402f352be0d9c8.
+> diff --git a/pkgs/by-name/ho/home-assistant-cli/package.nix b/pkgs/by-name/ho/home-assistant-cli/package.nix
+> @@ -30,10 +30,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+>      jinja2
+>      jsonpath-ng
+>      netdisco
+> +    packaging
+>      regex
+
+```suggestion
+```
