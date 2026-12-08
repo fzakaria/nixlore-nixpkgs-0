@@ -1,50 +1,206 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "Anas Elgarhy" <anas.elgarhy.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hylo: init at 0.0.10
-Date: Tue, 08 Dec 2026 09:28:04 +0000
-Message-ID: <599132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hylo: init at 0.0.10
+Date: Tue, 08 Dec 2026 09:28:05 +0000
+Message-ID: <599132.patch.fbb80b1e5cd1@nixpkgs.nixlore.dev>
+In-Reply-To: <599132@nixpkgs.nixlore.dev>
+References: <599132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599132/commits/fbb80b1e5cd1a5ac29dcb327d7b6a26329eaaa08
 X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Created a package for the Hylo language compiler version 0.0.10
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599132
-base-commit: 5ac748acfcb7e05081c004b9ad17ab7dd8295187
+ pkgs/by-name/hy/hylo/package.nix              | 149 ++++++++++++++++++
+ .../sw/swift-foundation-icu/package.nix       |   3 +
+ pkgs/top-level/all-packages.nix               |   3 +
+ 3 files changed, 155 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hylo/package.nix
+
+diff --git a/pkgs/by-name/hy/hylo/package.nix b/pkgs/by-name/hy/hylo/package.nix
+new file mode 100644
+index 000000000000..68167fd1e3c7
+--- /dev/null
++++ b/pkgs/by-name/hy/hylo/package.nix
+@@ -0,0 +1,149 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchSwiftPMDeps,
++  swift,
++  swiftpm,
++  makeWrapper,
++  pkg-config,
++  writeTextDir,
++  clang,
++  llvmPackages_23,
++  swift-corelibs-foundation,
++  swift-corelibs-libdispatch,
++  swift-foundation,
++  swift-foundation-icu,
++  nix-update-script,
++}:
++
++let
++  llvm = llvmPackages_23.llvm;
++
++  # The non-Swift-overlay part of libdispatch (libdispatch and libBlocksRuntime).
++  libdispatch = swift-corelibs-libdispatch.override { useSwift = false; };
++
++  # Nixpkgs' LLVM does not ship a `llvm.pc`, but Swifty-LLVM's `llvmc`
++  # system library asks SwiftPM for it via pkg-config.
++  llvmPc = writeTextDir "lib/pkgconfig/llvm.pc" ''
++    prefix=${llvm}
++    libdir=${llvm.lib}/lib
++    includedir=${llvm.dev}/include
++
++    Name: llvm
++    Description: LLVM
++    Version: ${llvm.version}
++    Libs: -L''${libdir} -lLLVM
++    Cflags: -I''${includedir}
++  '';
++
++  # The Swift runtime libraries used by `hc` are not on the rpath that SwiftPM
++  # emits, and the Swift setup hook only rewrites the toolchain rpath.
++  swiftRuntime = lib.makeLibraryPath [
++    swift-corelibs-foundation
++    swift-corelibs-libdispatch
++    libdispatch
++    swift-foundation
++    swift-foundation-icu
++  ];
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hylo";
++  version = "0.0.10";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "hylo-lang";
++    repo = "hylo-new";
++    rev = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-zmqclUsAwsVLMsrsHE1FOSLDfUKf3XGctQSry2dEK+E=";
++  };
++
++  # Upstream hardcodes the version to "development" in tagged sources.
++  postPatch = ''
++    substituteInPlace Sources/hc/Version.swift \
++      --replace-fail '"development"' '"${finalAttrs.version}"'
++  '';
++
++  nativeBuildInputs = [
++    swift
++    swiftpm
++    pkg-config
++    makeWrapper
++  ];
++
++  buildInputs = [
++    llvm
++    clang
++    swift-corelibs-foundation
++    swift-corelibs-libdispatch
++    libdispatch
++    swift-foundation
++    swift-foundation-icu
++  ];
++
++  swiftpmDeps = fetchSwiftPMDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-W8+9eXaT55hoG9fzrMhusJS6OAll9Z6t5mWMGWmThhY=";
++  };
++
++  # Distributable builds must read the standard library from the resource
++  # bundle shipped next to the executable, not from the build directory.
++  swiftpmFlags = [
++    "-Xswiftc"
++    "-DUSE_BUNDLED_STANDARD_LIBRARY"
++  ];
++
++  # The SwiftPM setup hook puts the toolchain's own SwiftSyntax modules on the
++  # compiler's search path. Archivist pins an older swift-syntax, and the host
++  # modules shadow it, so build without the hook's flags.
++  dontUseSwiftpmBuild = true;
++
++  buildPhase = ''
++    runHook preBuild
++    swift build \
++      -j "$NIX_BUILD_CORES" \
++      -c release \
++      --disable-sandbox \
++      -Xswiftc -DUSE_BUNDLED_STANDARD_LIBRARY
++    runHook postBuild
++  '';
++
++  preConfigure = ''
++    export PKG_CONFIG_PATH=${llvmPc}/lib/pkgconfig''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
++  '';
++
++  postInstall = ''
++    # `hc` locates the standard library beside itself at runtime.
++    binPath="$(swiftpmBinPath)"
++    for bundle in "$binPath"/Hylo_StandardLibrary.*; do
++      if [ -e "$bundle" ]; then
++        cp -r "$bundle" "$out/bin/"
++      fi
++    done
++
++    wrapProgram $out/bin/hc \
++      --prefix PATH : ${lib.makeBinPath [ clang ]}
++  '';
++
++  postFixup = ''
++    for f in $out/bin/.hc-wrapped $out/bin/hylo-demangle; do
++      patchelf --add-rpath ${lib.escapeShellArg swiftRuntime} "$f"
++    done
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "The Hylo programming language compiler";
++    homepage = "https://hylo-lang.org/";
++    changelog = "https://github.com/hylo-lang/hylo-new/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    mainProgram = "hc";
++    maintainers = with lib.maintainers; [ anas ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation-icu/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-foundation-icu/package.nix
+index 0133468b7bf7..98fca82796fa 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-foundation-icu/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-foundation-icu/package.nix
+@@ -11,6 +11,9 @@ stdenvNoCC.mkDerivation {
+   pname = "swift-foundation-icu";
+   version = lib.getVersion darwin.ICU;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "swiftlang";
+     repo = "swift-foundation-icu";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86bcc4114921..ae9aa34ae15b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3761,8 +3761,11 @@ with pkgs;
+     prefetch-swiftpm-deps
+     sourcekit-lsp
+     swift
++    swift-corelibs-foundation
+     swift-corelibs-libdispatch
+     swift-format
++    swift-foundation
++    swift-foundation-icu
+     swiftpm
+     swiftpm2nix
+     swiftpmDepsUpdater
