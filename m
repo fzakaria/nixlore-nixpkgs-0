@@ -1,16 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: 2025-11-05 -> 2026-12-08
-Date: Tue, 08 Dec 2026 22:40:51 +0000
-Message-ID: <599070.c7533566310@nixpkgs.nixlore.dev>
-In-Reply-To: <599070@nixpkgs.nixlore.dev>
-References: <599070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arma3-unix-launcher: 420 -> 461, modernize
+Date: Tue, 08 Dec 2026 22:44:10 +0000
+Message-ID: <599093.rc4848853192@nixpkgs.nixlore.dev>
+In-Reply-To: <599093.rc4841720584@nixpkgs.nixlore.dev>
+References: <599093@nixpkgs.nixlore.dev> <599093.rc4841720584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599070#issuecomment-7533566310
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599093#discussion_r4848853192
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/google/re2/compare/2025-11-05...2026-12-08
-Pretty much nothing has changed
+> diff --git a/pkgs/by-name/ar/arma3-unix-launcher/package.nix b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
+> @@ -1,86 +1,122 @@
+> [...]
+> +    file(WRITE "''${CMAKE_CURRENT_BINARY_DIR}/empty.cpp" "")
+> +    add_library(curlpp_static OBJECT "''${CMAKE_CURRENT_BINARY_DIR}/empty.cpp")
+> +    target_link_libraries(curlpp_static INTERFACE curlpp CURL::libcurl)
+> +  '';
+> +
+> +  # The zip uses backslash path separators, which makes `unzip` (and therefore
+> +  # fetchzip) bail out. CMake's extractor handles it fine.
+> +  steamworksSdk =
+
+I think keeping it as is and using the source upstream uses might be best for now, pending any changes to `libsteam_api`? Happy to revisit in the future though.
