@@ -1,43 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: 21.2 -> 21.2.1
-Date: Tue, 08 Dec 2026 14:09:36 +0000
-Message-ID: <599304.patch.5e3b9d4938e0@nixpkgs.nixlore.dev>
-In-Reply-To: <599304@nixpkgs.nixlore.dev>
-References: <599304@nixpkgs.nixlore.dev>
+Subject: Dgraph 25.4.0 through 25.5.1 Zero Admin Token Disclosure via Debug Endpoints
+Date: Tue, 08 Dec 2026 14:10:42 +0000
+Message-ID: <599312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599304/commits/5e3b9d4938e04ec37200889af00009c14e11ab3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599312
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/davinci-resolve/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3833)
 
-diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-index 3084dd8dfa9b..dc1d48debd2e 100644
---- a/pkgs/by-name/da/davinci-resolve/package.nix
-+++ b/pkgs/by-name/da/davinci-resolve/package.nix
-@@ -56,7 +56,7 @@ let
-   davinci = (
-     stdenv.mkDerivation rec {
-       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
--      version = "21.2";
-+      version = "21.2.1";
- 
-       nativeBuildInputs = [
-         appimageTools.appimage-exec
-@@ -78,9 +78,9 @@ let
-             outputHashAlgo = "sha256";
-             outputHash =
-               if studioVariant then
--                "sha256-t4vrDa2LmDoBd0NVV+jQkg68X9KmQbuUXquRgjVLYGM="
-+                "sha256-/6CFl4cybpEnJ6sCkXOZsmEXn3ccJRQZDD7O6iBo44I="
-               else
--                "sha256-H4LJV9J0tI1XE3yTd2n2r6eIM2VWQGQrPerEkKlHMtU=";
-+                "sha256-sIL8Mb2Yemggn48zX92YbUsm1McwVWfdXK9tSgoJ5Ec=";
- 
-             impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
+## [CVE-2026-142181](https://tracker.security.nixos.org/suggestions/by-id/83835) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142181))
+
+**8.8 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Dgraph 25.4.0 through 25.5.1 Zero Admin Token Disclosure via Debug Endpoints**
+Dgraph 25.4.0 through 25.5.1 contains an information disclosure vulnerability that allows unauthenticated remote attackers to read the Zero admin token by querying unsanitized /debug/pprof/cmdline and /debug/vars handlers. Attackers can extract the --security token from the exposed command line and call protected endpoints such as /removeNode, /moveTablet, /assign, and /state to disrupt or reconfigure the cluster.
+
+### References
+
+- https://github.com/dgraph-io/dgraph/blob/v25.5.1/x/server.go#L98-L140 (`technical-description`)
+- https://github.com/dgraph-io/dgraph/blob/v25.5.1/dgraph/cmd/zero/run.go#L320-L330 (`technical-description`)
+- https://github.com/dgraph-io/dgraph/blob/v25.5.1/dgraph/cmd/alpha/run.go#L609-L611 (`technical-description`)
+- [VulnCheck Advisory: Dgraph 25.4.0 through 25.5.1 Zero Admin Token Disclosure via Debug Endpoints](https://www.vulncheck.com/advisories/dgraph-25.4.0-through-25.5.1-zero-admin-token-disclosure-via-debug-endpoints) (`third-party-advisory`)
+
+## Affected packages
+
+- `dgraph` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dgraph+in%3Atitle))
+  - 25.5.1@master
+  - 25.3.8@release-26.05
+  - 25.5.1@release-26.11
+
+## Affected package maintainers
+
+@sigma, @sarahec
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/599312
