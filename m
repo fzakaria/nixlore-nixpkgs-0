@@ -1,15 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leocad: 25.09 -> 26.09
-Date: Sat, 05 Dec 2026 15:47:32 +0000
-Message-ID: <565623.merged.1796485652@nixpkgs.nixlore.dev>
-In-Reply-To: <565623@nixpkgs.nixlore.dev>
-References: <565623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/fail2ban: Add `actions` and `filters` options
+Date: Tue, 08 Dec 2026 19:19:31 +0000
+Message-ID: <565770.c7528348621@nixpkgs.nixlore.dev>
+In-Reply-To: <565770@nixpkgs.nixlore.dev>
+References: <565770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565623
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770#issuecomment-7528348621
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 778e61d46da4368d2d824077a9f1198a1a6802ae.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565770 --tests --package fail2ban`
+Commit: `25b0096faf916159bf8bdd980d40f8528f2a29f5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- fail2ban.tests.fail2ban
+
+  ✅ 1 package built:
+
+- fail2ban
