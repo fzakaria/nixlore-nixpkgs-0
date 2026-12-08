@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frigate: 0.18.3 -> 0.18.4
-Date: Tue, 08 Dec 2026 13:41:24 +0000
-Message-ID: <599251.patch.ca8e0aafb366@nixpkgs.nixlore.dev>
-In-Reply-To: <599251@nixpkgs.nixlore.dev>
-References: <599251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfilezilla: 0.59.0 -> 0.60.0
+Date: Tue, 08 Dec 2026 13:46:40 +0000
+Message-ID: <599108.merged.1796737600@nixpkgs.nixlore.dev>
+In-Reply-To: <599108@nixpkgs.nixlore.dev>
+References: <599108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599251/commits/ca8e0aafb36690c58f2a91327c334330f826feb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frigate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
-index 72b2c778776d..764d07d7a985 100644
---- a/pkgs/by-name/fr/frigate/package.nix
-+++ b/pkgs/by-name/fr/frigate/package.nix
-@@ -73,7 +73,7 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "frigate";
--  version = "0.18.3";
-+  version = "0.18.4";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-@@ -81,7 +81,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "blakeblackshear";
-     repo = "frigate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HhxfY3tg15lK2AEisqLJzJtENa2ijKMBuqgArRzZ7f8=";
-+    hash = "sha256-SqYkDfjFG3YwQHDnh1Xyg5EwP7Nbg1x0IqPYxtZRvuw=";
-   };
- 
-   patches = [
+Merged into master as 70f799df22013d6f90dda312ef17a66586c9b04e.
