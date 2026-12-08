@@ -1,52 +1,62 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-licenses: drop wrapper
-Date: Tue, 08 Dec 2026 13:12:57 +0000
-Message-ID: <599237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-licenses: drop wrapper
+Date: Tue, 08 Dec 2026 13:12:58 +0000
+Message-ID: <599237.patch.dadf45d4ede0@nixpkgs.nixlore.dev>
+In-Reply-To: <599237@nixpkgs.nixlore.dev>
+References: <599237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237/commits/dadf45d4ede0a19468bd33f4fcecbd90b8eda91b
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208131257.zAGYhQXyFjHIbgBGq-ahg6x4BOYwND_p1KoyX1oD5eI@z>
 
-The wrapper causes issues with programs who need to inspect the original binary. (like #585575)
+The workaround of setting GOPATH is no longer necessary, it seems.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599237
-base-commit: 78f7b0ce7615202564daf1f6c6944393f34fbda0
+ pkgs/by-name/go/go-licenses/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-licenses/package.nix b/pkgs/by-name/go/go-licenses/package.nix
+index ff47e3c966a8..f918d8031207 100644
+--- a/pkgs/by-name/go/go-licenses/package.nix
++++ b/pkgs/by-name/go/go-licenses/package.nix
+@@ -3,9 +3,7 @@
+   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+-  go,
+   installShellFiles,
+-  makeWrapper,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -19,11 +17,13 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-byKuUf8XMyXjAHZUANaBVAc6c2Jz9mEEdRxAy69P2QM=";
+   };
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   vendorHash = "sha256-AYbx/DmYnbjJ2iqx34t/dUsthTjJ+YDvfxxCl/cJenI=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+-    makeWrapper
+   ];
+ 
+   subPackages = [ "." ];
+@@ -35,11 +35,6 @@ buildGoModule (finalAttrs: {
+       --bash <("$out/bin/go-licenses" completion bash) \
+       --fish <("$out/bin/go-licenses" completion fish) \
+       --zsh  <("$out/bin/go-licenses" completion zsh)
+-
+-    # workaround empty output when GOROOT differs from built environment
+-    # see https://github.com/google/go-licenses/issues/149
+-    wrapProgram "$out/bin/go-licenses" \
+-      --set GOROOT '${go}/share/go'
+   '';
+ 
+   # Tests require internet connection
