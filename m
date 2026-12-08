@@ -1,27 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: do not write .version-suffix anymore
-Date: Tue, 08 Dec 2026 06:36:20 +0000
-Message-ID: <598937.rc4836880185@nixpkgs.nixlore.dev>
-In-Reply-To: <598937.patch.a2e17d7cb20c@nixpkgs.nixlore.dev>
-References: <598937@nixpkgs.nixlore.dev> <598937.patch.a2e17d7cb20c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
+Date: Tue, 08 Dec 2026 06:40:58 +0000
+Message-ID: <598884.c7508519943@nixpkgs.nixlore.dev>
+In-Reply-To: <598884@nixpkgs.nixlore.dev>
+References: <598884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598937#discussion_r4836880185
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#issuecomment-7508519943
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-> @@ -100,7 +100,28 @@ in
-> [...]
-> +          if (suffix == "pre-git" || lib.hasPrefix ".git." suffix) && rev != null then
-> +            # 12 characters is sufficient for Linux kernel with 875k commits in
-> +            # 2019, it should be sufficient for us too.
-> +            # https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection#Short-SHA-1
-> +            ".git.${lib.substring 0 12 rev}"
-> +          else
-> +            suffix;
-> +        defaultText = literalExpression ''
+If you fetch this PR as a patch, it builds.
 
-I think we can drop this since the option is marked internal.
+<https://github.com/SaladDay/cc-switch-cli/pull/611>
