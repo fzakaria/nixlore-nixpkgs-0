@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comrak: 1.2.0 -> 1.3.0
+Subject: [PATCH 1/1] go_1_27: 1.27.4 -> 1.27.5
 Date: Tue, 08 Dec 2026 16:56:00 +0000
-Message-ID: <599488.patch.cc7fd4f04718@nixpkgs.nixlore.dev>
-In-Reply-To: <599488@nixpkgs.nixlore.dev>
-References: <599488@nixpkgs.nixlore.dev>
+Message-ID: <599489.patch.766577bb85de@nixpkgs.nixlore.dev>
+In-Reply-To: <599489@nixpkgs.nixlore.dev>
+References: <599489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599488/commits/cc7fd4f04718ce5146e57d1c7e780cf2808c9a7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599489/commits/766577bb85de60464be05b253181cc3758933ab2
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/comrak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://go.dev/doc/devel/release#go1.27.minor
+diff: https://github.com/golang/go/compare/go1.27.4...go1.27.5
 
-diff --git a/pkgs/by-name/co/comrak/package.nix b/pkgs/by-name/co/comrak/package.nix
-index d10dd303cef1..c4e391f80c28 100644
---- a/pkgs/by-name/co/comrak/package.nix
-+++ b/pkgs/by-name/co/comrak/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "comrak";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "kivikakk";
-     repo = "comrak";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-xDzQu1sTJeYrqtXGf8MPi5Nz8AlYfGAsaXRVVaN76xU=";
-+    sha256 = "sha256-3jlHYjyAUNoUDBwL6x+AB8fD4HtfwPSt5DEU3mfcRnY=";
+Fixes: CVE-2026-97048, CVE-2026-97050, CVE-2026-97049, CVE-2026-97044,
+CVE-2026-97047, CVE-2026-97053
+---
+ pkgs/development/compilers/go/1.27.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
+index 3e398bef7a3e..bc7321a20d67 100644
+--- a/pkgs/development/compilers/go/1.27.nix
++++ b/pkgs/development/compilers/go/1.27.nix
+@@ -8,10 +8,10 @@ let
+   mkGoDerivation = callPackage ./generic.nix { };
+ in
+ mkGoDerivation (finalAttrs: {
+-  version = "1.27.4";
++  version = "1.27.5";
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-c8+4VxrsDAEXdofbhxY9Rqog6XeWcncokaoXZU2aYJk=";
++    hash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
    };
- 
--  cargoHash = "sha256-PvmYCT+o7839XkRazrFsdmFUe4HDhsPPPafTIu/wiEM=";
-+  cargoHash = "sha256-rK8VP2yZPcQ9eMXUBXtgxQ4e8N+yKebiXZctfosyvII=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   patches = [
+     # This patch is never used in tree, and very rarely out-of-tree. The one exception is in
