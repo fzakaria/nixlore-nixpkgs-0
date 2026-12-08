@@ -1,34 +1,55 @@
-From: "Skye Soss" <skye@soss.website>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flex: fix license
-Date: Tue, 08 Dec 2026 16:05:42 +0000
-Message-ID: <599460.patch.bbb6363f6501@nixpkgs.nixlore.dev>
-In-Reply-To: <599460@nixpkgs.nixlore.dev>
-References: <599460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torch: remove obsolete USE_FBGEMM_GENAI
+Date: Tue, 08 Dec 2026 16:07:28 +0000
+Message-ID: <599462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599460/commits/bbb6363f6501b200cc6500d7893c22762dba60a4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599462
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flex is licensed under the BSD-3-Clause-flex license.
+## Things done
 
-(cherry picked from commit f0b1bec59564cbb08be08732e9f2fcff54df0c72)
+This option was renamed to USE_MSLK in torch 2.11 (pytorch/pytorch#172224), so it has no effect.
+MSLK is already enabled by default for gfx942/gfx950. It builds fine for both targets.
+
+
+cc @NixOS/rocm 
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/tools/parsing/flex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
-index fb1b9a601ac3..9e980e894538 100644
---- a/pkgs/development/tools/parsing/flex/default.nix
-+++ b/pkgs/development/tools/parsing/flex/default.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://github.com/westes/flex";
-     description = "Fast lexical analyser generator";
--    license = lib.licenses.bsd2;
-+    license = lib.licenses.bsd3Flex;
-     platforms = lib.platforms.unix;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/599462
+base-commit: 2ae454b6101177488af025d630c89573053833bd
