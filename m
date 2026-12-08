@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] katawa-shoujo-re-engineered: 2.0.5 -> 2.0.5-unstable-2026-11-28
-Date: Tue, 08 Dec 2026 10:01:03 +0000
-Message-ID: <598516.c7513340312@nixpkgs.nixlore.dev>
-In-Reply-To: <598516@nixpkgs.nixlore.dev>
-References: <598516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
+Date: Tue, 08 Dec 2026 10:06:50 +0000
+Message-ID: <598551.rc4839064745@nixpkgs.nixlore.dev>
+In-Reply-To: <598551.rc4838147731@nixpkgs.nixlore.dev>
+References: <598551@nixpkgs.nixlore.dev> <598551.rc4838147731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598516#issuecomment-7513340312
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551#discussion_r4839064745
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+> diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
+> @@ -67,18 +67,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      git reset --mixed HEAD
+> -      cmake -DGENERATE_OTTDREV=ON -P cmake/scripts/FindVersion.cmake
+> -      rm -rf .git
+> +    postCheckout = ''
+> +      # Keep the CWD for subsequent nix-prefetch-git commands
+> +      (
+> +        cd "$out"
+> +        # When the `tag` argument is passed to to `fetchgit` and `leaveDotGit == false`
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the release-26.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+It should read "The given `tag` is fetched when `leaveDotGit == false`."
