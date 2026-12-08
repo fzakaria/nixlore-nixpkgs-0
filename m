@@ -1,52 +1,87 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] keeper-commander: init at 18.1.12
-Date: Tue, 08 Dec 2026 13:51:38 +0000
-Message-ID: <599253@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.keeper-pam-webrtc-rs: init at 2.2.14
+Date: Tue, 08 Dec 2026 13:51:40 +0000
+Message-ID: <599253.patch.c1944ab6c6dc@nixpkgs.nixlore.dev>
+In-Reply-To: <599253@nixpkgs.nixlore.dev>
+References: <599253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253/commits/c1944ab6c6dc00fe70dbf1ccae9963b2a0f8b031
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208135138.XTTT02D6c79ZSSajH2hRTR98LwM47N_W_CbnjtVY8E0@z>
 
-Adds the Keeper CLI as a package. It's dependencies from Keeper where added by Claude Opus 5.5.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599253
-base-commit: 696cd32ccac649d67917cd8922f65ea52caf20f7
+ .../keeper-pam-webrtc-rs/default.nix          | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix
+
+diff --git a/pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix b/pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix
+new file mode 100644
+index 000000000000..c2bff758c51e
+--- /dev/null
++++ b/pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pkg-config,
++  rustPlatform,
++  zstd,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "keeper-pam-webrtc-rs";
++  version = "2.2.14";
++  pyproject = true;
++
++  # no public source repository
++  src = fetchPypi {
++    pname = "keeper_pam_webrtc_rs";
++    inherit (finalAttrs) version;
++    hash = "sha256-DRNlEPNFKnsuNwW/sG/rxbdMRGIQJB3JEQsmm146k+g=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-Yzi/M5QzXaAMh/WXr9SRNJHnjBxVu/Ygir/x3IHH5mk=";
++  };
++
++  buildInputs = [ zstd ];
++
++  env.ZSTD_SYS_USE_PKG_CONFIG = true;
++
++  build-system = [
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  pythonImportsCheck = [ "keeper_pam_webrtc_rs" ];
++
++  meta = {
++    description = "WebRTC-based secure tunneling for Keeper PAM";
++    homepage = "https://pypi.org/project/keeper-pam-webrtc-rs/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ delafthi ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f5d81c256f20..29afeac639a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9348,6 +9348,10 @@ self: super: with self; {
+ 
+   keeper-mlkem = callPackage ../development/python-modules/keeper-mlkem { };
+ 
++  keeper-pam-webrtc-rs = callPackage ../development/python-modules/keeper-pam-webrtc-rs {
++    inherit (pkgs) zstd;
++  };
++
+   keepkey = callPackage ../development/python-modules/keepkey { };
+ 
+   kegtron-ble = callPackage ../development/python-modules/kegtron-ble { };
