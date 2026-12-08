@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-experimental: 2.1.26 -> 2.1.27
-Date: Tue, 08 Dec 2026 15:42:46 +0000
-Message-ID: <599218.c7522214927@nixpkgs.nixlore.dev>
-In-Reply-To: <599218@nixpkgs.nixlore.dev>
-References: <599218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.585 -> 1.4.595
+Date: Tue, 08 Dec 2026 15:49:22 +0000
+Message-ID: <599157.c7522401422@nixpkgs.nixlore.dev>
+In-Reply-To: <599157@nixpkgs.nixlore.dev>
+References: <599157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599218#issuecomment-7522214927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599157#issuecomment-7522401422
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599386
+@NixOS/nixpkgs-merge-bot merge
