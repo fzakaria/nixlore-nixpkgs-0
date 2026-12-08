@@ -1,59 +1,118 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: imgproxy source-address guard permits CGNAT addresses
-Date: Tue, 08 Dec 2026 14:00:16 +0000
-Message-ID: <599273@nixpkgs.nixlore.dev>
+Subject: nextflow: security issues =<26.10.7
+Date: Tue, 08 Dec 2026 14:00:57 +0000
+Message-ID: <599274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599274
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3798)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3799)
 
-## [CVE-2026-115582](https://tracker.security.nixos.org/suggestions/by-id/87387) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115582))
+## [CVE-2026-142236](https://tracker.security.nixos.org/suggestions/by-id/83839) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142236))
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**imgproxy source-address guard permits CGNAT addresses**
-imgproxy is a server for resizing, processing, and converting images. From 3.15.0 to 3.31.4 and prior to 4.0.12 on the 4.x release line, when IMGPROXY_ALLOW_PRIVATE_SOURCE_ADDRESSES is false, an attacker who can select an HTTP or HTTPS source-image URL can cause requests to reachable addresses in 100.64.0.0/10. VerifySourceNetwork relies on net.IP.IsPrivate(), which does not classify the CGNAT shared address range as private, allowing the connection attempt despite the private-source policy. The established impact is a server-side request forgery boundary bypass; access to a particular metadata service, disclosure of non-image responses, host compromise, and cross-tenant impact are not established. The issue is fixed in the 4.x release line starting with version 4.0.12.
+**Nextflow 25.10.6 through 25.10.9 and 26.04.3 through 26.10.7 Auth Login Token Race**
+Nextflow 25.10.6 through 25.10.9 and 26.04.3 through 26.10.7 contains a race condition in AuthCommandImpl.saveAuthToConfig that allows local users to read the Seqera Platform access token. Attackers can open seqera-auth.config between its world-readable creation and chmod to 0600, then read the token to act as the victim.
 
 ### References
 
-- [https://github.com/imgproxy/imgproxy/pull/1703](https://github.com/imgproxy/imgproxy/pull/1703) (`x_refsource_MISC`)
-- [https://github.com/imgproxy/imgproxy/releases/tag/v4.0.12](https://github.com/imgproxy/imgproxy/releases/tag/v4.0.12) (`x_refsource_MISC`)
-- [https://github.com/imgproxy/imgproxy/security/advisories/GHSA-8w7m-q6hg-mfqm](https://github.com/imgproxy/imgproxy/security/advisories/GHSA-8w7m-q6hg-mfqm) (`x_refsource_CONFIRM`)
-- [https://github.com/imgproxy/imgproxy/commit/0a5218f5f370093d0d841b45cd23622667153b38](https://github.com/imgproxy/imgproxy/commit/0a5218f5f370093d0d841b45cd23622667153b38) (`x_refsource_MISC`)
-- [https://github.com/imgproxy/imgproxy/commit/1a9768a2c682e88820064aa3d9a05ea234ff3cc4](https://github.com/imgproxy/imgproxy/commit/1a9768a2c682e88820064aa3d9a05ea234ff3cc4) (`x_refsource_MISC`)
+- [VulnCheck Advisory: Nextflow 25.10.6 through 25.10.9 and 26.04.3 through 26.10.7 Auth Login Token Race](https://www.vulncheck.com/advisories/nextflow-25.10.6-through-25.10.9-and-26.04.3-through-26.10.7-auth-login-token-race) (`third-party-advisory`)
+- https://github.com/nextflow-io/nextflow/blob/v26.10.7/plugins/nf-tower/src/main/io/seqera/tower/plugin/auth/AuthCommandImpl.groovy#L1089-L1092 (`technical-description`)
+
+## [CVE-2026-142237](https://tracker.security.nixos.org/suggestions/by-id/83199) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142237))
+
+**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Nextflow through 26.10.7 Race Condition Exposes Secrets via Temporary Secrets File**
+Nextflow through 26.10.7 contains a race condition in LocalSecretsProvider.makeTempSecretsFile that allows local users to read pipeline secrets by opening the temporary .nf-<hash>.secrets file before permissions are restricted. Attackers who can traverse the secrets directory can open the file between creation with the process umask and the chmod to 0600, then read plaintext secret exports once written.
+
+### References
+
+- [GitHub Security Advisory (GHSA-4cmm-q94h-8g5j)](https://github.com/nextflow-io/nextflow/security/advisories/GHSA-4cmm-q94h-8g5j) (`related`, `vendor-advisory`)
+- [VulnCheck Advisory: Nextflow through 26.10.7 Race Condition Exposes Secrets via Temporary Secrets File](https://www.vulncheck.com/advisories/nextflow-through-26.10.7-race-condition-exposes-secrets-via-temporary-secrets-file) (`third-party-advisory`)
+- https://github.com/nextflow-io/nextflow/blob/v26.10.7/modules/nextflow/src/main/groovy/nextflow/secret/LocalSecretsProvider.groovy#L228-L249 (`technical-description`)
 
 ## Affected packages
 
-- `imgproxy` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+imgproxy+in%3Atitle))
-  - 3.31.3@master
-  - 3.31.3@release-26.05
-  - 3.31.3@release-26.11
+- `nextflow` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nextflow+in%3Atitle))
+  - 26.10.5@master
+  - 25.10.2@release-26.05
+  - 26.10.5@release-26.11
 
 ## Affected package maintainers
 
-@paluh
+@pjones, @David-Moody, @Etjean, @mulatta
 
 # Next steps
 
@@ -61,4 +120,4 @@ imgproxy is a server for resizing, processing, and converting images. From 3.15.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599273
+GitHub: https://github.com/NixOS/nixpkgs/issues/599274
