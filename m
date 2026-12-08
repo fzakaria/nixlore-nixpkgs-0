@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-licenses: drop wrapper
-Date: Tue, 08 Dec 2026 13:15:28 +0000
-Message-ID: <599237.rc4841302905@nixpkgs.nixlore.dev>
-In-Reply-To: <599237.patch.f1bc96682160@nixpkgs.nixlore.dev>
-References: <599237@nixpkgs.nixlore.dev> <599237.patch.f1bc96682160@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 13:17:26 +0000
+Message-ID: <599237.rc4841328175@nixpkgs.nixlore.dev>
+In-Reply-To: <599237.rc4841302905@nixpkgs.nixlore.dev>
+References: <599237@nixpkgs.nixlore.dev> <599237.rc4841302905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237#discussion_r4841302905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237#discussion_r4841328175
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208131528.cUv5gk6aSB2VrtbaMdnHLAWFgyfPFH85N9G2LGtF6p8@z>
+Message-ID: <20261208131726.t_bxK8Fggz6wGWQz74gbQOSzuGwCF9ifbj-4vuwBPLI@z>
 
 > diff --git a/pkgs/by-name/go/go-licenses/package.nix b/pkgs/by-name/go/go-licenses/package.nix
 > @@ -1,56 +1,33 @@
@@ -25,4 +25,4 @@ Message-ID: <20261208131528.cUv5gk6aSB2VrtbaMdnHLAWFgyfPFH85N9G2LGtF6p8@z>
 >      wrapProgram "$out/bin/go-licenses" \
 >        --set GOROOT '${go}/share/go'
 
-This is only required if no go is available? Maybe we should just drop that entirely.
+Yeah this seems to be a workaround to make sure `go-licenses` *always* finds a Go when the user is holding it wrong. I can't think of a situation where you're running this but you haven't set up your environment for Go yet.
