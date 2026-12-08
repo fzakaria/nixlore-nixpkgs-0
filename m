@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Noi0103" <Noi0103@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.33.1 -> 3.34.0
-Date: Tue, 08 Dec 2026 13:00:06 +0000
-Message-ID: <599232.patch.e3a1000454c5@nixpkgs.nixlore.dev>
-In-Reply-To: <599232@nixpkgs.nixlore.dev>
-References: <599232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] freerdp: 3.33.1 -> 3.34.0
+Date: Tue, 08 Dec 2026 13:21:59 +0000
+Message-ID: <599231.c7518293404@nixpkgs.nixlore.dev>
+In-Reply-To: <599231@nixpkgs.nixlore.dev>
+References: <599231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599232/commits/e3a1000454c5b0faf6692303161305d9d1015b42
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599231#issuecomment-7518293404
+X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 58a991d4354f722a9ef42a530e246f6ef2987492)
----
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index 63e4ca8c8775..aecd3c844770 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -72,13 +72,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.33.1";
-+  version = "3.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     tag = finalAttrs.version;
--    hash = "sha256-MjfkJKZhVq2Kp4JvUy04CtwXZFslO6RMmOgBTIf4duk=";
-+    hash = "sha256-uTni9ds9Uom0mA8/uyTHMOtjxTtc8AH24fxQPrKCj6Y=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599231`
+Commit: `b8b7979f3dded8435dc8b1ae3c4a1ad79b4cc437`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- winboat
+
+  ✅ 17 packages built:
+
+- brutespray
+- gnome-remote-desktop
+- gtk-frdp
+- guacamole-server
+- kdePackages.krdc
+- kdePackages.krdp
+- medusa
+- freerdp
+- gnome-connections
+- remmina
+- crowbar
+- weston
+- xwayland-run
+- gnome-control-center
+- phosh
+- x11docker
+- phosh-mobile-settings
