@@ -1,208 +1,156 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.nexus-rpc: rename from nexusrpc
-Date: Tue, 08 Dec 2026 01:31:47 +0000
-Message-ID: <599045.patch.5848d86f2f45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/temporal: tests: Add Nexus test
+Date: Tue, 08 Dec 2026 01:31:48 +0000
+Message-ID: <599045.patch.0a52be891b68@nixpkgs.nixlore.dev>
 In-Reply-To: <599045@nixpkgs.nixlore.dev>
 References: <599045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599045/commits/5848d86f2f452ceb7b75da776253d9fe2e518b65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599045/commits/0a52be891b684f112063b7b4239ce6f175a5eac1
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nexus-rpc/default.nix      | 61 +++++++++++++++++++
- .../python-modules/nexusrpc/default.nix       | 61 -------------------
- .../python-modules/temporalio/default.nix     |  4 +-
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  4 +-
- 5 files changed, 66 insertions(+), 65 deletions(-)
- create mode 100644 pkgs/development/python-modules/nexus-rpc/default.nix
- delete mode 100644 pkgs/development/python-modules/nexusrpc/default.nix
+ nixos/tests/temporal.nix                      | 95 +++++++++++++++++++
+ .../python-modules/nexus-rpc/default.nix      |  6 +-
+ 2 files changed, 100 insertions(+), 1 deletion(-)
 
+diff --git a/nixos/tests/temporal.nix b/nixos/tests/temporal.nix
+index 9373e5ad3e7e..d6e66b2f840e 100644
+--- a/nixos/tests/temporal.nix
++++ b/nixos/tests/temporal.nix
+@@ -92,6 +92,94 @@
+                         print(f"Result: {result}")
+ 
+ 
++                if __name__ == "__main__":
++                    asyncio.run(main())
++              ''
++            )
++            (pkgs.writers.writePython3Bin "temporal-hello-nexus-workflow.py"
++              {
++                libraries = [ pkgs.python3Packages.temporalio ];
++              }
++              # Graciously taken from https://github.com/temporalio/samples-python/blob/main/hello_nexus
++              ''
++                import asyncio
++                from dataclasses import dataclass
++
++                from temporalio import workflow
++                from temporalio.client import Client
++                from temporalio.worker import Worker
++
++                with workflow.unsafe.imports_passed_through():
++                    import nexusrpc
++
++                NEXUS_ENDPOINT = "hello-nexus-endpoint"
++                HANDLER_TASK_QUEUE = "hello-nexus-handler-task-queue"
++                CALLER_TASK_QUEUE = "hello-nexus-caller-task-queue"
++
++
++                @dataclass
++                class MyInput:
++                    name: str
++
++
++                @dataclass
++                class MyOutput:
++                    message: str
++
++
++                @nexusrpc.service
++                class MyNexusService:
++                    my_sync_operation: nexusrpc.Operation[MyInput, MyOutput]
++
++
++                @nexusrpc.handler.service_handler(service=MyNexusService)
++                class MyNexusServiceHandler:
++                    @nexusrpc.handler.sync_operation
++                    async def my_sync_operation(
++                        self, ctx: nexusrpc.handler.StartOperationContext, input: MyInput
++                    ) -> MyOutput:
++                        return MyOutput(message=f"Hello, {input.name} from Nexus!")
++
++
++                @workflow.defn
++                class NexusCallerWorkflow:
++                    @workflow.run
++                    async def run(self, name: str) -> str:
++                        client = workflow.create_nexus_client(
++                            service=MyNexusService,
++                            endpoint=NEXUS_ENDPOINT,
++                        )
++                        result = await client.execute_operation(
++                            MyNexusService.my_sync_operation,
++                            MyInput(name),
++                        )
++                        return result.message
++
++
++                async def main():
++                    client = await Client.connect("localhost:7233")
++
++                    async with (
++                        Worker(
++                            client,
++                            task_queue=HANDLER_TASK_QUEUE,
++                            nexus_service_handlers=[MyNexusServiceHandler()],
++                        ),
++                        Worker(
++                            client,
++                            task_queue=CALLER_TASK_QUEUE,
++                            workflows=[NexusCallerWorkflow],
++                        ),
++                    ):
++                        result = await client.execute_workflow(
++                            NexusCallerWorkflow.run,
++                            "World",
++                            id="hello-nexus-workflow-id",
++                            task_queue=CALLER_TASK_QUEUE,
++                        )
++                        print(f"Result: {result}")
++
++
+                 if __name__ == "__main__":
+                     asyncio.run(main())
+               ''
+@@ -319,6 +407,13 @@
+       assert workflow_json[0]['execution']['workflowId'] == "hello-activity-workflow-id"
+       assert workflow_json[0]['status'] == "WORKFLOW_EXECUTION_STATUS_COMPLETED"
+ 
++      temporal.log(temporal.wait_until_succeeds(
++        "temporal operator nexus endpoint create --name hello-nexus-endpoint --target-namespace default --target-task-queue hello-nexus-handler-task-queue", timeout=60
++      ))
++
++      out = temporal.wait_until_succeeds("temporal-hello-nexus-workflow.py", timeout=60)
++      assert "Result: Hello, World from Nexus!" in out
++
+       temporal.log(temporal.succeed(
+         "systemd-analyze security temporal.service | grep -v '✓'"
+       ))
 diff --git a/pkgs/development/python-modules/nexus-rpc/default.nix b/pkgs/development/python-modules/nexus-rpc/default.nix
-new file mode 100644
-index 000000000000..b1b083b68382
---- /dev/null
+index b1b083b68382..470284398833 100644
+--- a/pkgs/development/python-modules/nexus-rpc/default.nix
 +++ b/pkgs/development/python-modules/nexus-rpc/default.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  nix-update-script,
-+  typing-extensions,
-+  pyright,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nexus-rpc";
-+  version = "1.5.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "nexus-rpc";
-+    repo = "sdk-python";
-+    tag = version;
-+    hash = "sha256-m/aHhXqKuc7Iuhn0KPXiydnNP1fRpk9/lLBrKGIFZXE=";
-+    fetchSubmodules = true;
-+  };
-+
-+  postPatch = ''
-+    # Patch out uv and run tests directly
-+    substituteInPlace tests/test_type_errors.py \
-+      --replace-fail '["uv", "run", "pyright",' '["pyright",'
-+  '';
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    pyright
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "nexusrpc"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Nexus Python SDK";
-+    homepage = "https://temporal.io/";
-+    changelog = "https://github.com/nexus-rpc/sdk-python/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      jpds
-+    ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/nexusrpc/default.nix b/pkgs/development/python-modules/nexusrpc/default.nix
-deleted file mode 100644
-index b1b083b68382..000000000000
---- a/pkgs/development/python-modules/nexusrpc/default.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  hatchling,
--  nix-update-script,
--  typing-extensions,
--  pyright,
--  pytest-asyncio,
--  pytestCheckHook,
--}:
--
--buildPythonPackage rec {
--  pname = "nexus-rpc";
--  version = "1.5.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "nexus-rpc";
--    repo = "sdk-python";
--    tag = version;
--    hash = "sha256-m/aHhXqKuc7Iuhn0KPXiydnNP1fRpk9/lLBrKGIFZXE=";
--    fetchSubmodules = true;
--  };
--
--  postPatch = ''
--    # Patch out uv and run tests directly
--    substituteInPlace tests/test_type_errors.py \
--      --replace-fail '["uv", "run", "pyright",' '["pyright",'
--  '';
--
--  build-system = [
--    hatchling
--  ];
--
--  dependencies = [
--    typing-extensions
--  ];
--
--  nativeCheckInputs = [
--    pyright
--    pytest-asyncio
--    pytestCheckHook
--  ];
--
--  pythonImportsCheck = [
--    "nexusrpc"
--  ];
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "Nexus Python SDK";
--    homepage = "https://temporal.io/";
--    changelog = "https://github.com/nexus-rpc/sdk-python/releases/tag/${version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      jpds
--    ];
--  };
--}
-diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
-index 79d9c894a179..0b26432035f6 100644
---- a/pkgs/development/python-modules/temporalio/default.nix
-+++ b/pkgs/development/python-modules/temporalio/default.nix
-@@ -11,7 +11,7 @@
-   maturin,
- 
-   # dependencies
--  nexusrpc,
-+  nexus-rpc,
-   protobuf,
-   types-protobuf,
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   hatchling,
+   nix-update-script,
++  nixosTests,
    typing-extensions,
-@@ -57,7 +57,7 @@ buildPythonPackage rec {
-   env.PROTOC = "${lib.getExe buildPackages.protobuf}";
+   pyright,
+   pytest-asyncio,
+@@ -47,7 +48,10 @@ buildPythonPackage rec {
+     "nexusrpc"
+   ];
  
-   dependencies = [
--    nexusrpc
-+    nexus-rpc
-     protobuf
-     types-protobuf
-     typing-extensions
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index f10eb18fcfba..e8cc94f3b120 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -495,6 +495,7 @@ mapAliases {
-   netbox-reorder-rack = throw "'netbox-reorder-rack' has been moved to the 'netboxPlugins' package set"; # Added 2026-06-13
-   netbox-routing = throw "'netbox-routing' has been moved to the 'netboxPlugins' package set"; # Added 2026-06-13
-   netbox-topology-views = throw "'netbox-topology-views' has been moved to the 'netboxPlugins' package set"; # Added 2026-06-13
-+  nexusrpc = warnAlias "'nexusrpc' has been renamed to 'nexus-rpc'" nexus-rpc; # Added 2026-12-08
-   ninja-python = throw "'ninja-python' has been renamed to/replaced by 'ninja'"; # Converted to throw 2025-10-29
-   nitpick = throw "'nitpick' has been removed because it was unmaintained upstream since 2017 and using python2"; # added 2025-08-25
-   nixpkgs = throw "nixpkgs has been removed as its dependency pythonix was removed"; # added 2025-07-24
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e7fd0811c60..362ba584b40f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12328,9 +12328,9 @@ self: super: with self; {
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    tests = { inherit (nixosTests) temporal; };
++    updateScript = nix-update-script { };
++  };
  
-   nextdns = callPackage ../development/python-modules/nextdns { };
- 
--  nexusformat = callPackage ../development/python-modules/nexusformat { };
-+  nexus-rpc = callPackage ../development/python-modules/nexus-rpc { };
- 
--  nexusrpc = callPackage ../development/python-modules/nexusrpc { };
-+  nexusformat = callPackage ../development/python-modules/nexusformat { };
- 
-   nfcpy = callPackage ../development/python-modules/nfcpy { };
- 
+   meta = {
+     description = "Nexus Python SDK";
