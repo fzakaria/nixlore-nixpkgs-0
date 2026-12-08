@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshstack-cli: 0.10.0 -> 0.12.0
-Date: Tue, 08 Dec 2026 08:26:48 +0000
-Message-ID: <597608.merged.1796718408@nixpkgs.nixlore.dev>
-In-Reply-To: <597608@nixpkgs.nixlore.dev>
-References: <597608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjfx*: do not force strictDeps/structuredAttrs to be false
+Date: Tue, 08 Dec 2026 09:02:05 +0000
+Message-ID: <597569.c7511719160@nixpkgs.nixlore.dev>
+In-Reply-To: <597569@nixpkgs.nixlore.dev>
+References: <597569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597608
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597569#issuecomment-7511719160
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d08af4d376f56f3a06c36c2cc61da1857ff0c718.
+In the previous jDK 27 PR we decided to make both these options always true in a later PR, target staging-next if there are too many rebuilds.
+IMO we should simply remove previous workarounds, otherwise we will need another PR, and wait for another several weeks...
