@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpclient: 3.2.0 -> 3.7.1
-Date: Tue, 08 Dec 2026 00:02:07 +0000
-Message-ID: <596866.c7500170755@nixpkgs.nixlore.dev>
-In-Reply-To: <596866@nixpkgs.nixlore.dev>
-References: <596866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gftools: 0.10.8 -> 0.10.9
+Date: Tue, 08 Dec 2026 09:36:52 +0000
+Message-ID: <596896.r6237743758@nixpkgs.nixlore.dev>
+In-Reply-To: <596896@nixpkgs.nixlore.dev>
+References: <596896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596866#issuecomment-7500170755
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596896#pullrequestreview-6237743758
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599018
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
