@@ -1,55 +1,28 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] vkd3d-proton: src: run git describe cleanly inside postCheckout
-Date: Mon, 07 Dec 2026 02:00:17 +0000
-Message-ID: <598551.patch.3d55951e61e1@nixpkgs.nixlore.dev>
-In-Reply-To: <598551@nixpkgs.nixlore.dev>
-References: <598551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
+Date: Tue, 08 Dec 2026 09:15:42 +0000
+Message-ID: <598551.rc4838425158@nixpkgs.nixlore.dev>
+In-Reply-To: <598551.patch.16376bbb2128@nixpkgs.nixlore.dev>
+References: <598551@nixpkgs.nixlore.dev> <598551.patch.16376bbb2128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551/commits/3d55951e61e1d7a3eea0598afbe3f923ef6e7c9f
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551#discussion_r4838425158
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208091542.MW1OPrLPmXtq6SnGpficNPlrAvUpASFwzAO1SHPndIc@z>
 
-git describe in postFetch with implicit leaveDotGit == false saw a dirty repo.
-It now sees a clean one in postCheckout, hence the output hash change.
----
- pkgs/by-name/vk/vkd3d-proton/sources.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
+> @@ -17,14 +17,19 @@ stdenv.mkDerivation {
+> [...]
+>    strictDeps = true;
+>  
+> -  nativeBuildInputs = [
+> -    gitMinimal
+> -  ];
+> +  preConfigure = ''
+> +    appendToVar makeFlags "VERSION=$(cat VERSION)"
+> +  '';
 
-diff --git a/pkgs/by-name/vk/vkd3d-proton/sources.nix b/pkgs/by-name/vk/vkd3d-proton/sources.nix
-index 3fe7a7ca8b35..0efa64527f0a 100644
---- a/pkgs/by-name/vk/vkd3d-proton/sources.nix
-+++ b/pkgs/by-name/vk/vkd3d-proton/sources.nix
-@@ -17,21 +17,18 @@
-           # More info at `checkout_ref` function in nix-prefetch-git.
-           # However, `.git` is a bit nondeterministic (and Git itself makes no
-           # guarantees whatsoever).
--          # Then, in order to enhance reproducibility, what we will do here is:
--          #
--          # - Execute the desired Git commands;
--          # - Save the obtained info into files;
--          # - Remove `.git` afterwards.
--          #
-+          # Place these Git commands inside postCheckout and don't leave `.git`.
-           deepClone = true;
--          postFetch = ''
--            cd $out
-+          fetchTags = true;
-+          leaveDotGit = false;
-+          postCheckout = ''
-+            pushd $out
-             mkdir -p .nixpkgs-auxfiles/
--            git describe --always --exclude='*' --abbrev=15 --dirty=0 > .nixpkgs-auxfiles/vkd3d_build
--            git describe --always --tags --dirty=+ > .nixpkgs-auxfiles/vkd3d_version
--            find $out -name .git -print0 | xargs -0 rm -fr
-+            git describe --always --exclude='*' --abbrev=15 > .nixpkgs-auxfiles/vkd3d_build
-+            git describe --always --tags > .nixpkgs-auxfiles/vkd3d_version
-+            popd
-           '';
--          hash = "sha256-4hhNPs5ZPSPO/Ctinunzz4SsNMVTEFW8jPLWrnHHMxA=";
-+          hash = "sha256-BxuvMuV2ol92Z2QxYVLYUDfZtndjshIlZrMKgvK8flw=";
-         };
-       };
-     in
+Not blocking: `VERSION="$(<VERSION)"` avoids an unnecessary `cat` invocation.
