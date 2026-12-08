@@ -1,82 +1,66 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] umbriel: 0-unstable-2026-12-07 -> 1.0.0
-Date: Tue, 08 Dec 2026 15:51:23 +0000
-Message-ID: <599397.patch.850ed5c86ca0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xdg-desktop-portal-umbriel: 0-unstable-2026-12-06 -> 1.0.0
+Date: Tue, 08 Dec 2026 15:51:24 +0000
+Message-ID: <599397.patch.79125298e69c@nixpkgs.nixlore.dev>
 In-Reply-To: <599397@nixpkgs.nixlore.dev>
 References: <599397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599397/commits/850ed5c86ca044ba10e7591ddad8b917b79366b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599397/commits/79125298e69cbbc099f612efee1d3b564979c44b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First release for umbriel, no breaking changes
-https://noctalia.dev/changelogs/umbriel/v1.0.0
+First release alongside umbriel itself, no major changelog
 ---
- pkgs/by-name/um/umbriel/package.nix | 27 ++++++++++-----------------
- 1 file changed, 10 insertions(+), 17 deletions(-)
+ .../xd/xdg-desktop-portal-umbriel/package.nix    | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/um/umbriel/package.nix b/pkgs/by-name/um/umbriel/package.nix
-index 095fbf0ed8ad..c61319f982d0 100644
---- a/pkgs/by-name/um/umbriel/package.nix
-+++ b/pkgs/by-name/um/umbriel/package.nix
-@@ -30,11 +30,11 @@
-   xwayland,
-   makeBinaryWrapper,
-   versionCheckHook,
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
+index eaee11579cdf..5c42bb401a0e 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
+@@ -27,11 +27,11 @@
+   libei,
+   dbus,
+   autoAddDriverRunpath,
 -  unstableGitUpdater,
 +  nix-update-script,
  }:
 -stdenv.mkDerivation {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "umbriel";
--  version = "0-unstable-2026-12-07";
+   pname = "xdg-desktop-portal-umbriel";
+-  version = "0-unstable-2026-12-06";
 +  version = "1.0.0";
  
    strictDeps = true;
    __structuredAttrs = true;
-@@ -42,9 +42,8 @@ stdenv.mkDerivation {
+@@ -39,9 +39,8 @@ stdenv.mkDerivation {
    src = fetchFromGitHub {
      owner = "noctalia-dev";
-     repo = "umbriel";
+     repo = "xdg-desktop-portal-umbriel";
 -    # No tagged releases yet
--    rev = "dc7e8a940a900eded161b1f20c35d73c7061d8ac";
--    hash = "sha256-ELYxvN4fSz8FS2aNHf/v6bRTSYHvo7wt8qAZ8wQal5U=";
+-    rev = "62bb04560bd8a073049259c130533ac8d3126607";
+-    hash = "sha256-sQZr6xZa+NdxJfNYOTesTMFHvRc9jOhpgCb3Ks0GfpE=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0/aLp/l3SK/QhtxaOtSSCa1pwCbmDiZQZPasCSR9QsI=";
++    hash = "sha256-j74BuybejIxsnURWtjN0Ja6hZTaa3dRNfVlPfgvVl0g=";
    };
  
    nativeBuildInputs = [
-@@ -91,22 +90,16 @@ stdenv.mkDerivation {
-   '';
+@@ -79,9 +78,10 @@ stdenv.mkDerivation {
+   checkInputs = [ libei ];
+   nativeCheckInputs = [ dbus ];
  
-   doCheck = true;
--
--  # Set up to version check below, but currently it's untagged so the version doesn't match.
--  # On first release, set this to true make the version check run.
--  doInstallCheck = false;
--
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
--  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   passthru = {
-     providedSessions = [ "umbriel" ];
--    updateScript = unstableGitUpdater { };
-+    updateScript = nix-update-script { };
-   };
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = nix-update-script { };
  
    meta = {
-+    changelog = "https://noctalia.dev/changelogs/umbriel/v${finalAttrs.version}";
-     description = "Wayland compositor built on wlroots and SceneFX";
-     homepage = "https://docs.noctalia.dev/umbriel/";
++    changelog = "https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/releases/tag/v${finalAttrs.version}";
+     homepage = "https://github.com/noctalia-dev/xdg-desktop-portal-umbriel";
+     description = "xdg-desktop-portal backend for the Umbriel compositor";
      license = lib.licenses.mit;
-@@ -117,4 +110,4 @@ stdenv.mkDerivation {
+@@ -91,4 +91,4 @@ stdenv.mkDerivation {
        samiser
      ];
    };
