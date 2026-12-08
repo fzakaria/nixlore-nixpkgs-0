@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maharshi Basu" <basumaharshi10@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] fontforge: patch CVE-2026-135295
-Date: Tue, 08 Dec 2026 21:23:12 +0000
-Message-ID: <599577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontforge: patch CVE-2026-135295
+Date: Tue, 08 Dec 2026 21:23:13 +0000
+Message-ID: <599577.patch.bd298cbae0c3@nixpkgs.nixlore.dev>
+In-Reply-To: <599577@nixpkgs.nixlore.dev>
+References: <599577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599577/commits/bd298cbae0c3c053ca9430e57ff57b64b4542423
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #593461.
+Backport upstream fix for the heap out-of-bounds write in the PCF
+encodings table parser.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+PR: https://github.com/fontforge/fontforge/pull/5957
+(cherry picked from commit c7c79e687443563e311d3d6bc2f1bfed3f28ed4b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599577
-base-commit: 127df7a5baac5321ac07db9949e7f5e0f98a9913
+ pkgs/by-name/fo/fontforge/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/fo/fontforge/package.nix b/pkgs/by-name/fo/fontforge/package.nix
+index 8197a82a0c25..c201b434ef57 100644
+--- a/pkgs/by-name/fo/fontforge/package.nix
++++ b/pkgs/by-name/fo/fontforge/package.nix
+@@ -70,6 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/fontforge/fontforge/commit/6aea6db5da332d8ac94e3501bb83c1b21f52074d.patch";
+       hash = "sha256-3KsWSXVRpPJbytVmzjExCGw6IaCgcrKwqQGRKpQAOiY=";
+     })
++    (fetchpatch {
++      name = "CVE-2026-135295.patch";
++      url = "https://github.com/fontforge/fontforge/commit/65e80b5dfb6691a1c8a532cfbb8ec905949e0c9a.patch";
++      hash = "sha256-1jR3pqUu0xMZyBfUdDZ6W/f2A82Eyn7ftHfKprhXPHY=";
++    })
+   ];
+ 
+   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
