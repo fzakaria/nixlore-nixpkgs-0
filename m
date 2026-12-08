@@ -1,58 +1,96 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Github.com/containers/crun: crun: malicious image can bind-mount an arbitrary host directory into a container across checkpoint/restore
-Date: Tue, 08 Dec 2026 14:19:59 +0000
-Message-ID: <599350@nixpkgs.nixlore.dev>
+Subject: PostGIS before 3.7.0 Integer Overflow via rt_raster_generate_new_band
+Date: Tue, 08 Dec 2026 14:20:05 +0000
+Message-ID: <599351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599351
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3863)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3864)
 
-## [CVE-2026-115521](https://tracker.security.nixos.org/suggestions/by-id/85335) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115521))
+## [CVE-2026-144603](https://tracker.security.nixos.org/suggestions/by-id/85353) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144603))
 
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+**7.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Github.com/containers/crun: crun: malicious image can bind-mount an arbitrary host directory into a container across checkpoint/restore**
-A flaw was found in crun. When configuring container storage, crun's fallback remount mechanism can resolve paths inside the container's environment after changing the root directory. A malicious container image or volume configuration can redirect read-only remount operations away from the container's root filesystem. Consequently, the root filesystem remains writable instead of read-only, allowing container workloads to modify files intended to be protected.
+**PostGIS before 3.7.0 Integer Overflow via rt_raster_generate_new_band**
+PostGIS before 3.7.0 contains an integer overflow vulnerability in rt_raster_generate_new_band that allows authenticated database roles to access out-of-bounds memory by creating oversized raster bands. Attackers can call ST_MakeEmptyRaster and ST_AddBand with large dimensions, then ST_Value or ST_SetValue to read or write backend heap memory, crashing the cluster.
 
 ### References
 
-- [RHBZ#2559209](https://bugzilla.redhat.com/show_bug.cgi?id=2559209) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://github.com/containers/crun/releases/tag/1.31
-- https://access.redhat.com/security/cve/CVE-2026-115521 (`x_refsource_REDHAT`, `vdb-entry`)
-- https://github.com/containers/crun/security/advisories/GHSA-jj7h-4c3m-j6wf
+- [PostGIS 3.7.0 Release Notes](https://github.com/postgis/postgis/releases/tag/3.7.0) (`release-notes`)
+- https://github.com/postgis/postgis/blob/3.6.4/raster/rt_core/rt_raster.c#L489-L524 (`technical-description`)
+- https://github.com/postgis/postgis/commit/0fabe1e64e060a59f0bd4ddecf90775b8b3f2515 (`patch`)
+- https://github.com/postgis/postgis/commit/b76210d7907abc3a7a4bf38b0dbf93194dde36a2 (`patch`)
+- [VulnCheck Advisory: PostGIS before 3.7.0 Integer Overflow via rt_raster_generate_new_band](https://www.vulncheck.com/advisories/postgis-before-3.7.0-integer-overflow-via-rt-raster-generate-new-band) (`third-party-advisory`)
 
 ## Affected packages
 
-- `crun` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+crun+in%3Atitle))
-  - 1.31@master
-  - 1.27.1@release-26.05
-  - 1.31@release-26.11
+- `postgresqlPackages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresqlPackages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql14Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql14Packages.postgis+in%3Atitle))
+  - 3.6.4@release-26.05
+- `postgresql15Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql15Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql16Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql16Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql17Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql17Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql18Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql18Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.05
+  - 3.6.4@release-26.11
+- `postgresql19Packages.postgis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postgresql19Packages.postgis+in%3Atitle))
+  - 3.6.4@master
+  - 3.6.4@release-26.11
 
 ## Affected package maintainers
 
-@saschagrunert, @vdemeester
+@nh2, @willcohen, @imincik, @l0b0, @nialov, @sikmir, @autra
 
 # Next steps
 
@@ -60,4 +98,4 @@ A flaw was found in crun. When configuring container storage, crun's fallback re
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599350
+GitHub: https://github.com/NixOS/nixpkgs/issues/599351
