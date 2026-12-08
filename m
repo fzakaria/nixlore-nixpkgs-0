@@ -1,78 +1,90 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetchgit: move leaveDotGit's rootDir assertion to meta.problems and extend to finalAttrs
-Date: Tue, 08 Dec 2026 18:44:37 +0000
-Message-ID: <599529.patch.d5e2e2a8a4b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fetchgit: move sparseCheckout assertions to meta.problems
+Date: Tue, 08 Dec 2026 18:44:38 +0000
+Message-ID: <599529.patch.c777cb942924@nixpkgs.nixlore.dev>
 In-Reply-To: <599529@nixpkgs.nixlore.dev>
 References: <599529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599529/commits/d5e2e2a8a4b2233329b79e92fdfc733342d309f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599529/commits/c777cb942924e65f65357238e5374218fd955e15
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move the assertion to meta.problems for evaluation performance
-and the broader coverage.
-
-For coverage,
-such assertion only covers the explicitly-specified
-`leaveDotGit` argument before this change.
-Extend such assertion to cover the implicit default.
-Reference from the `finalAttrs` instead of the argument.
+Reference finalAttrs in assertions without the sparseCheckoutText hack.
 ---
- pkgs/build-support/fetchgit/default.nix | 27 ++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ pkgs/build-support/fetchgit/builder.sh  |  7 ++++-
+ pkgs/build-support/fetchgit/default.nix | 34 +++++++++++++++++--------
+ 2 files changed, 29 insertions(+), 12 deletions(-)
 
+diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
+index b4c2f67830b1..ed85c5fd4d5d 100644
+--- a/pkgs/build-support/fetchgit/builder.sh
++++ b/pkgs/build-support/fetchgit/builder.sh
+@@ -21,7 +21,12 @@ $SHELL $fetcher --builder --url "$url" --out "$out" --rev "$rev" --name "$name"
+   ${deepClone:+--deepClone} \
+   ${fetchSubmodules:+--fetch-submodules} \
+   ${fetchTags:+--fetch-tags} \
+-  ${sparseCheckoutText:+--sparse-checkout "$sparseCheckoutText"} \
++  ${sparseCheckout[*]:+--sparse-checkout "$(
++    # git-sparse-checkout(1) says:
++    # > When the --stdin option is provided, the directories or patterns are read
++    # > from standard in as a newline-delimited list instead of from the arguments.
++    concatStringsSep $'\n' sparseCheckout
++  )"} \
+   ${nonConeMode:+--non-cone-mode} \
+   ${branchName:+--branch-name "$branchName"} \
+   ${rootDir:+--root-dir "$rootDir"}
 diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index d3cfa441c50c..16e22b3e9e67 100644
+index 16e22b3e9e67..52caa8e651d9 100644
 --- a/pkgs/build-support/fetchgit/default.nix
 +++ b/pkgs/build-support/fetchgit/default.nix
-@@ -109,7 +109,7 @@ lib.makeOverridable (
-           # It is typically for derived fetchers to pass down additional arguments,
-           # and the specified arguments have lower precedence than other mkDerivation arguments.
-           derivationArgs ? { },
--        }:
-+        }@args:
+@@ -178,17 +178,6 @@ lib.makeOverridable (
+               default = lib.optional (finalAttrs.rootDir != "") finalAttrs.rootDir;
+             in
+             lib.defaultTo default sparseCheckout;
+-          sparseCheckoutText =
+-            # Changed to throw on 2023-06-04
+-            assert (
+-              lib.isList finalAttrs.sparseCheckout
+-              || throw "Please provide directories/patterns for sparse checkout as a list of strings. Passing a (multi-line) string is not supported any more."
+-            );
+-            assert finalAttrs.nonConeMode -> (finalAttrs.sparseCheckout != [ ]);
+-            # git-sparse-checkout(1) says:
+-            # > When the --stdin option is provided, the directories or patterns are read
+-            # > from standard in as a newline-delimited list instead of from the arguments.
+-            builtins.concatStringsSep "\n" finalAttrs.sparseCheckout;
  
-         /*
-           NOTE:
-@@ -203,12 +203,7 @@ lib.makeOverridable (
-             rootDir
-             gitConfigFile
-             ;
--          leaveDotGit =
--            if leaveDotGit != null then
--              assert rootDir != "" -> !leaveDotGit;
--              leaveDotGit
--            else
--              deepClone || fetchTags;
-+          leaveDotGit = if leaveDotGit != null then leaveDotGit else deepClone || fetchTags;
-           nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
-           inherit tag;
-           revCustom = rev;
-@@ -266,6 +261,24 @@ lib.makeOverridable (
-               };
-             }
-             // meta.identifiers or { };
-+            problems = meta.problems or { } // {
+           inherit
+             url
+@@ -278,6 +267,29 @@ lib.makeOverridable (
+                     "fetchgit's `leaveDotGit` argument must be `false` when `rootDir` is not empty."
+                     + lib.optionalString (pos != null) " At ${pos.file}:${toString pos.line}";
+                 };
 +              ${
-+                if finalAttrs.leaveDotGit && finalAttrs.rootDir != "" then
-+                  "fetchgit-internal-leaveDotGit-rootDir"
++                if finalAttrs.nonConeMode && finalAttrs.sparseCheckout == [ ] then
++                  "fetchgit-internal-nonConeMode-sparseCheckout"
 +                else
 +                  null
 +              } =
 +                {
 +                  kind = "broken";
++                  message = "When opting in fetchgit's `nonConeMode`, the `sparseCheckout` list must not be empty.";
++                };
++              ${
++                if !lib.isList finalAttrs.sparseCheckout then "fetchgit-internal-sparseCheckout-isList" else null
++              } =
++                {
++                  kind = "broken";
 +                  message =
 +                    let
-+                      happenToArgs = leaveDotGit && rootDir != "";
-+                      pos = if happenToArgs then lib.unsafeGetAttrPos "leaveDotGit" args else null;
++                      happenToArgs = sparseCheckout != null && !lib.isList sparseCheckout;
++                      pos = if happenToArgs then lib.unsafeGetAttrPos "sparseCheckout" args else null;
 +                    in
-+                    "fetchgit's `leaveDotGit` argument must be `false` when `rootDir` is not empty."
++                    "fetchgit's `sparseCheckout` argument must be null or a list of string. Passing a (multi-line) string is no longer supported."
 +                    + lib.optionalString (pos != null) " At ${pos.file}:${toString pos.line}";
 +                };
-+            };
+             };
            };
  
-           env = derivationArgs.env or { } // {
