@@ -1,111 +1,82 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: consul: security issues < 2.1.1
-Date: Tue, 08 Dec 2026 14:05:20 +0000
-Message-ID: <599288@nixpkgs.nixlore.dev>
+Subject: FCEUX through 2.8.0 Heap Buffer Overflow via IPS RLE Record in ApplyIPS()
+Date: Tue, 08 Dec 2026 14:05:29 +0000
+Message-ID: <599289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599289
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3812)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3813)
 
-## [CVE-2026-135251](https://tracker.security.nixos.org/suggestions/by-id/83434) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135251))
+## [CVE-2026-142492](https://tracker.security.nixos.org/suggestions/by-id/83428) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142492))
 
-**5.4 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): Low (L)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): Low (L)
-
-**Consul vulnerable to unauthorized modification of peer-imported catalog data**
-HashiCorp Consul Community Edition and Consul Enterprise are vulnerable to an authorization bypass in the transaction API that may allow a local ACL token to modify or delete catalog objects imported from a peered cluster. This may disrupt service discovery and routing for imported services in the affected cluster. This vulnerability (CVE-2026-135251) is fixed in Consul Community Edition 2.1.1 and Consul Enterprise 2.1.1 and 1.21.20.
-
-### References
-
-- https://discuss.hashicorp.com/t/hcsec-2026-63-consul-vulnerable-to-unauthorized-modification-of-peer-imported-catalog-data/78818
-
-## [CVE-2026-135265](https://tracker.security.nixos.org/suggestions/by-id/83389) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135265))
-
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Consul vulnerable to denial of service in server RPC transaction endpoint**
-HashiCorp Consul Community Edition and Consul Enterprise up to 2.1.0 are vulnerable to a denial of service in the server RPC transaction endpoint that may allow a malformed transaction request to crash Consul servers. The endpoint also did not consistently enforce ACL authorization for every operation type it accepts. This vulnerability (CVE-2026-135265) is fixed in Consul Community Edition 2.1.1 and Consul Enterprise 2.1.1 and 1.21.20.
+**FCEUX through 2.8.0 Heap Buffer Overflow via IPS RLE Record in ApplyIPS()**
+FCEUX through 2.8.0 contains a heap buffer overflow vulnerability in ApplyIPS() in src/file.cpp that allows attackers to write out of bounds by supplying a crafted IPS patch file with a zero-length RLE record. Attackers can distribute a ROM with a malicious sidecar .ips file that is auto-applied on open, writing 65536 chosen bytes at a chosen offset to corrupt heap memory and potentially execute code.
 
 ### References
 
-- https://discuss.hashicorp.com/t/hcsec-2026-61-consul-vulnerable-to-denial-of-service-in-server-rpc-transaction-endpoint/78816
-
-## [CVE-2026-135255](https://tracker.security.nixos.org/suggestions/by-id/83763) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135255))
-
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
-
-**Consul vulnerable to authorization bypass in HTTP resource API**
-HashiCorp Consul Community Edition and Consul Enterprise 1.17.0 up to 2.1.0 are vulnerable to an authorization bypass in the HTTP resource API. The {{block_endpoints}} and {{allow_write_http_from}} agent settings were not applied to this API, which may allow a client to write or delete resources from network locations that the operator intended to restrict. This vulnerability (CVE-2026-135255) is fixed in Consul Community Edition 2.1.1 and Consul Enterprise 2.1.1 and 1.21.20.
-
-### References
-
-- https://discuss.hashicorp.com/t/hcsec-2026-61-consul-vulnerable-to-authorization-bypass-in-http-resource-api/78817
+- https://github.com/TASEmulators/fceux/pull/863 (`issue-tracking`, `patch`)
+- https://github.com/TASEmulators/fceux/blob/v2.8.0/src/file.cpp#L99-L124 (`technical-description`)
+- https://github.com/TASEmulators/fceux/commit/245b4190453a47e76814227facba320531cf0c51 (`patch`)
+- [VulnCheck Advisory: FCEUX through 2.8.0 Heap Buffer Overflow via IPS RLE Record in ApplyIPS()](https://www.vulncheck.com/advisories/fceux-through-2.8.0-heap-buffer-overflow-via-ips-rle-record-in-applyips) (`third-party-advisory`)
 
 ## Affected packages
 
-- `consul` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+consul+in%3Atitle))
-  - 2.1.0@master
-  - 2.1.0@release-26.05
-  - 2.1.0@release-26.11
+- `fceux` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fceux+in%3Atitle))
+  - 2.8.0@master
+  - 2.6.6-unstable-2026-04-13@release-26.05
+  - 2.8.0@release-26.11
+- `fceux-qt5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fceux-qt5+in%3Atitle))
+  - 2.8.0@master
+  - 2.6.6-unstable-2026-04-13@release-26.05
+  - 2.8.0@release-26.11
+- `fceux-qt6` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fceux-qt6+in%3Atitle))
+  - 2.8.0@master
+  - 2.6.6-unstable-2026-04-13@release-26.05
+  - 2.8.0@release-26.11
 
 ## Affected package maintainers
 
-@nh2, @techknowlogick, @vdemeester
+@kuflierl
 
 # Next steps
 
@@ -113,4 +84,4 @@ HashiCorp Consul Community Edition and Consul Enterprise 1.17.0 up to 2.1.0 are 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599288
+GitHub: https://github.com/NixOS/nixpkgs/issues/599289
