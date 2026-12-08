@@ -1,108 +1,44 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] keeper-commander: init at 18.1.12
-Date: Tue, 08 Dec 2026 13:51:43 +0000
-Message-ID: <599253.patch.8ed6466d87ef@nixpkgs.nixlore.dev>
-In-Reply-To: <599253@nixpkgs.nixlore.dev>
-References: <599253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.9-a.4
+Date: Tue, 08 Dec 2026 13:51:49 +0000
+Message-ID: <599227.c7519084757@nixpkgs.nixlore.dev>
+In-Reply-To: <599227@nixpkgs.nixlore.dev>
+References: <599227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253/commits/8ed6466d87ef88d4bd0e5ab46fbc23e35cdf588b
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#issuecomment-7519084757
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Keeper-Security/Commander
----
- pkgs/by-name/ke/keeper-commander/package.nix | 82 ++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/ke/keeper-commander/package.nix
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/keeper-commander/package.nix b/pkgs/by-name/ke/keeper-commander/package.nix
-new file mode 100644
-index 000000000000..adb54862b50d
---- /dev/null
-+++ b/pkgs/by-name/ke/keeper-commander/package.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "keeper-commander";
-+  version = "18.1.12";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Keeper-Security";
-+    repo = "Commander";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-fZhPQirk8OvbIoeg9GNGs4dzm0esNEVkL8G/Q2bpFQY=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  pythonRelaxDeps = [ "protobuf" ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      asciitree
-+      bcrypt
-+      zxcvbn
-+      colorama
-+      cryptography
-+      fido2
-+      flask
-+      flask-limiter
-+      keeper-secrets-manager-core
-+      prompt-toolkit
-+      protobuf
-+      googleapis-common-protos
-+      psutil
-+      pycryptodomex
-+      pyngrok
-+      pyperclip
-+      python-dotenv
-+      keyring
-+      platformdirs
-+      requests
-+      tabulate
-+      websockets
-+      keeper-pam-webrtc-rs
-+      pydantic
-+      fpdf2
-+      tzlocal
-+      keeper-mlkem
-+      textual
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      cbor2
-+      pyobjc-framework-LocalAuthentication
-+    ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+
-+  meta = {
-+    description = "Python-based CLI and SDK interface to the Keeper Security platform";
-+    homepage = "https://www.keepersecurity.com/features/cli-vault-access/";
-+    changelog = "https://github.com/Keeper-Security/Commander/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      delafthi
-+    ];
-+    mainProgram = "keeper";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599227`
+Commit: [`4329ca9ca7937904dfbad6bc68e7de3913d569e1`](https://github.com/NixOS/nixpkgs/commit/4329ca9ca7937904dfbad6bc68e7de3913d569e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4329ca9ca7937904dfbad6bc68e7de3913d569e1..pull/599227/head))
+Merge: [`fc5305367b85a44f953c9599515ee2f9854c0673`](https://github.com/NixOS/nixpkgs/commit/fc5305367b85a44f953c9599515ee2f9854c0673)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/48071399497/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iw4x-launcher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iw4x-launcher
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- iw4x-launcher
