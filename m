@@ -1,53 +1,51 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {tor,mullvad}-browser: 16.0.3 -> 16.0.4
-Date: Tue, 08 Dec 2026 12:49:52 +0000
-Message-ID: <599228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tor-browser: 16.0.3 -> 16.0.4
+Date: Tue, 08 Dec 2026 12:49:53 +0000
+Message-ID: <599228.patch.d87604e45c6d@nixpkgs.nixlore.dev>
+In-Reply-To: <599228@nixpkgs.nixlore.dev>
+References: <599228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599228/commits/d87604e45c6df9de5fcff38369439c81723bcac1
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 tb changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/tbb-16.0.4-build2/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt
-mb changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/mb-16.0.4-build1/projects/browser/Bundle-Data/Docs-MB/ChangeLog.txt
 firefox esr: https://www.firefox.com/en-US/firefox/153.9.0/releasenotes/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599228
-base-commit: 3f51f30dcaeca3066421959bbede0bee9cba9c9d
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index f8695b08c71e..84bdc2c060b6 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -102,7 +102,7 @@ let
+     ++ lib.optionals mediaSupport [ ffmpeg_8 ]
+   );
+ 
+-  version = "16.0.3";
++  version = "16.0.4";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -115,7 +115,7 @@ let
+         "mirror://sourceforge/project/tor-browser.mirror/16.0/tor-browser-linux-x86_64-${version}.tar.xz"
+         "https://cdimage.debian.org/mirror/torproject.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-sDnWmVTJQcPjb7gTlBisrZvBnBEBip62z8q7WmL92r4=";
++      hash = "sha256-jCoqIbaXJk5eb92dBkZCnbFGctLA0LTa47XJPcoSGFU=";
+     };
+ 
+     aarch64-linux = fetchurl {
+@@ -128,7 +128,7 @@ let
+         "mirror://sourceforge/project/tor-browser.mirror/16.0/tor-browser-linux-aarch64-${version}.tar.xz"
+         "https://cdimage.debian.org/mirror/torproject.org/dist/torbrowser/${version}/tor-browser-linux-aarch64-${version}.tar.xz"
+       ];
+-      hash = "sha256-yycnMDqUzvuDHYv0RS7vmltx4+wOTUnYskPICfspsHA=";
++      hash = "sha256-q2gu2lvmK8A0HgWXPDGl9LBPttdBS1xnSC0FiVO2HEU=";
+     };
+   };
+ 
