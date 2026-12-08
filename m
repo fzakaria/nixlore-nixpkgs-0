@@ -1,52 +1,53 @@
-From: "locnide" <locnide@alpaga.dev>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hvplot: remove test deactivation
-Date: Tue, 08 Dec 2026 14:43:07 +0000
-Message-ID: <599363.patch.356c0714de7b@nixpkgs.nixlore.dev>
-In-Reply-To: <599363@nixpkgs.nixlore.dev>
-References: <599363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.agent-push-kit: skip the round-trip tests that never terminate
+Date: Tue, 08 Dec 2026 14:44:50 +0000
+Message-ID: <599364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599363/commits/356c0714de7b00dcdd272c63ad9586770f43ac31
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599364
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hvplot tests have been reworked and now all tests pass
----
- .../python-modules/hvplot/default.nix         | 22 -------------------
- 1 file changed, 22 deletions(-)
+agent-push-kit's test suite never finishes: four of its JSON round-trip properties spin forever generating input. In the package's OpenAPI spec `EventFilter` is a `oneOf`, which openapi-generator turned into one record that requires every variant's field, including a strict `EventFilter` child, so no finite value exists; `FilterGroup`, `FilterNot` and `SearchEventsInput` contain it. This skips exactly those four properties; the other 49 still run and pass. Upstream: JustinBStrong/agent-push-kit-haskell#1.
 
-diff --git a/pkgs/development/python-modules/hvplot/default.nix b/pkgs/development/python-modules/hvplot/default.nix
-index a22d335f405b..e30e0978e98b 100644
---- a/pkgs/development/python-modules/hvplot/default.nix
-+++ b/pkgs/development/python-modules/hvplot/default.nix
-@@ -77,28 +77,6 @@ buildPythonPackage (finalAttrs: {
-     xarray
-   ];
- 
--  disabledTests = [
--    # Legacy dask-expr implementation is deprecated
--    # NotImplementedError: The legacy implementation is no longer supported
--    "test_dask_dataframe_patched"
--    "test_dask_series_patched"
--  ];
--
--  disabledTestPaths = [
--    # Legacy dask-expr implementation is deprecated
--    # NotImplementedError: The legacy implementation is no longer supported
--    "hvplot/tests/plotting/testcore.py"
--    "hvplot/tests/testcharts.py"
--    "hvplot/tests/testgeowithoutgv.py"
--
--    # All of the following below require xarray.tutorial files that require
--    # downloading files from the internet (not possible in the sandbox).
--    "hvplot/tests/testgeo.py"
--    "hvplot/tests/testinteractive.py"
--    "hvplot/tests/testui.py"
--    "hvplot/tests/testutil.py"
--  ];
--
-   # need to set MPLBACKEND=agg for headless matplotlib for darwin
-   # https://github.com/matplotlib/matplotlib/issues/26292
-   preCheck = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599364
+base-commit: 531f3f8db12110f0f86e9bf6ea59d03b31022a3e
