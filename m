@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprutils: 0.14.4 -> 0.14.5
-Date: Tue, 08 Dec 2026 02:28:15 +0000
-Message-ID: <599043.c7503443738@nixpkgs.nixlore.dev>
-In-Reply-To: <599043@nixpkgs.nixlore.dev>
-References: <599043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprscreenshot: init at 0.1.0
+Date: Tue, 08 Dec 2026 02:28:18 +0000
+Message-ID: <599005.c7503445267@nixpkgs.nixlore.dev>
+In-Reply-To: <599005@nixpkgs.nixlore.dev>
+References: <599005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599043#issuecomment-7503443738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005#issuecomment-7503445267
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
