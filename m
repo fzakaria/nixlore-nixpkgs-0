@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 8.1.3 -> 8.1.4
-Date: Tue, 08 Dec 2026 09:11:15 +0000
-Message-ID: <598767.c7511945764@nixpkgs.nixlore.dev>
-In-Reply-To: <598767@nixpkgs.nixlore.dev>
-References: <598767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
+Date: Tue, 08 Dec 2026 10:02:47 +0000
+Message-ID: <598757.rc4839015604@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.rc4826095643@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.rc4826095643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598767#issuecomment-7511945764
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4839015604
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
+> @@ -15,7 +16,19 @@ makeImpureTest {
+>      "/dev/kfd"
+>    ];
+>  
+> -  nativeBuildInputs = [ opencl-cts ];
+> +  nativeBuildInputs = [
+> +    opencl-cts.overrideAttrs
+> +    (old: rec {
+> +      version = "2026-10-21-00";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.11
-git worktree add -d .worktree/backport-598767-to-staging-26.11 origin/staging-26.11
-cd .worktree/backport-598767-to-staging-26.11
-git switch --create backport-598767-to-staging-26.11
-git cherry-pick -x 781d5a4ef980a6f0b51fab2bd8c6af6940e499a6
-```
+Rolling back: `opencl-cts` works across both with an update. Frugally-deep fails later (either 10.1/10.2). 
+
+Adding and update to `opencl-cts` and dropping this override.
