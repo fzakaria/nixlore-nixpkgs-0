@@ -1,16 +1,29 @@
-From: "definfo" <definfo@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx*: do not force strictDeps/structuredAttrs to be false
-Date: Tue, 08 Dec 2026 09:02:05 +0000
-Message-ID: <597569.c7511719160@nixpkgs.nixlore.dev>
-In-Reply-To: <597569@nixpkgs.nixlore.dev>
-References: <597569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.exllamav3: 1.6.6 -> 1.7.1; tabbyapi: 0-unstable-2026-11-01 -> 0-unstable-2026-12-04
+Date: Tue, 08 Dec 2026 09:35:37 +0000
+Message-ID: <597598.c7512666292@nixpkgs.nixlore.dev>
+In-Reply-To: <597598@nixpkgs.nixlore.dev>
+References: <597598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597569#issuecomment-7511719160
-X-GitHub-Login: definfo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597598#issuecomment-7512666292
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the previous jDK 27 PR we decided to make both these options always true in a later PR, target staging-next if there are too many rebuilds.
-IMO we should simply remove previous workarounds, otherwise we will need another PR, and wait for another several weeks...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597598 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `0ab06c6bf8912d0bb537750c3979adedec0c0b2b`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- tabbyapi
+- python313Packages.exllamav3
+- python314Packages.exllamav3
