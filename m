@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.production: 620.73.04 -> 620.85.02, install nvngx_update.exe for proton
-Date: Mon, 07 Dec 2026 18:02:24 +0000
-Message-ID: <596390.merged.1796666544@nixpkgs.nixlore.dev>
-In-Reply-To: <596390@nixpkgs.nixlore.dev>
-References: <596390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sockseek: use nix-update-script for auto-updates
+Date: Tue, 08 Dec 2026 00:59:56 +0000
+Message-ID: <596459.merged.1796691596@nixpkgs.nixlore.dev>
+In-Reply-To: <596459@nixpkgs.nixlore.dev>
+References: <596459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596390
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596459
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bc5d29cfd3be87c54795c5ebf7174e56c9531ec.
+Merged into master as db48ff030d2e7019039bb4709313b5d33769c8b6.
