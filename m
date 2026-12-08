@@ -1,64 +1,24 @@
-From: "81reap" <prayag.bhakar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensplat: drop dependencies vendored upstream since 1.2.0
-Date: Mon, 07 Dec 2026 23:55:27 +0000
-Message-ID: <599017.patch.f5d1dbde80c4@nixpkgs.nixlore.dev>
-In-Reply-To: <599017@nixpkgs.nixlore.dev>
-References: <599017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] gpclient: 3.2.0 -> 3.7.1
+Date: Tue, 08 Dec 2026 00:02:05 +0000
+Message-ID: <599018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599017/commits/f5d1dbde80c468e9aa6e032efba959419aa90f4c
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenSplat 1.2.0 copies nlohmann_json, nanoflann, cxxopts, glm, zlib and zstd into its vendor directory. Remove these unused inputs and the FETCHCONTENT flag that CMake now reports as unused.
+Bot-based backport to `release-26.11`, triggered by a label in #596866.
 
-See https://github.com/WebODM/OpenSplat/pull/244
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Assisted-By: Claude Code Opus 5.5
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/op/opensplat/package.nix | 13 -------------
- 1 file changed, 13 deletions(-)
-
-diff --git a/pkgs/by-name/op/opensplat/package.nix b/pkgs/by-name/op/opensplat/package.nix
-index 3fd1d49bf361..c5d30c904cf7 100644
---- a/pkgs/by-name/op/opensplat/package.nix
-+++ b/pkgs/by-name/op/opensplat/package.nix
-@@ -6,12 +6,6 @@
-   fetchFromGitHub,
-   python3,
-   opencv,
--  nlohmann_json,
--  nanoflann,
--  glm,
--  cxxopts,
--  zlib,
--  zstd,
-   nix-update-script,
-   config,
-   cudaSupport ? config.cudaSupport,
-@@ -82,15 +76,9 @@ stdenv'.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    nlohmann_json
--    nanoflann
--    glm
--    cxxopts
-     torch.cxxdev
-     torch
-     opencv
--    zlib
--    zstd
-   ]
-   ++ lib.optionals rocmSupport [
-     rocmPackages.clr
-@@ -124,7 +112,6 @@ stdenv'.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "CMAKE_SKIP_RPATH" true)
--    (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
-   ]
-   ++ lib.optionals rocmSupport [
-     (lib.cmakeFeature "GPU_RUNTIME" "HIP")
+GitHub: https://github.com/NixOS/nixpkgs/pull/599018
+base-commit: 71b3531e02a4af51e1eb23441a9b2a9d57bc29a8
