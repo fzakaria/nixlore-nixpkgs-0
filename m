@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam Beer" <awebeer256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/xdg: remove trailing slash from basedir default values
-Date: Tue, 08 Dec 2026 20:00:56 +0000
-Message-ID: <599555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xdg: remove trailing slash from basedir default values
+Date: Tue, 08 Dec 2026 20:00:57 +0000
+Message-ID: <599555.patch.08ffde94b033@nixpkgs.nixlore.dev>
+In-Reply-To: <599555@nixpkgs.nixlore.dev>
+References: <599555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599555/commits/08ffde94b0333f7a80fee809254767e989593331
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598909.
+The specification at https://specifications.freedesktop.org/basedir/latest/
+does not directly discuss the question of trailing slashes, but all of the
+default values specified there, except the one for XDG_DATA_DIRS, are presented
+without trailing slashes.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fed390b8ca9b4f7281d99ddab525915703cbd31a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599555
-base-commit: fcf2f6b4273f7dd8f380861660e9f7514ff6d076
+ nixos/modules/config/xdg/directories.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/xdg/directories.nix b/nixos/modules/config/xdg/directories.nix
+index d264d6843778..838d9b8a3d40 100644
+--- a/nixos/modules/config/xdg/directories.nix
++++ b/nixos/modules/config/xdg/directories.nix
+@@ -11,7 +11,7 @@
+           name: default:
+           lib.mkOption {
+             type = lib.types.str;
+-            default = "$HOME/${default}/";
++            default = "$HOME/${default}";
+             description = "Value of `$XDG_${name}_HOME` environment variable";
+           };
+       in
