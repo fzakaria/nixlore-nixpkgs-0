@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xxxxdc" <xxxxdc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rope: 1.15.2 -> 1.16.0
-Date: Tue, 08 Dec 2026 05:49:34 +0000
-Message-ID: <599074.patch.1d99032b41c3@nixpkgs.nixlore.dev>
-In-Reply-To: <599074@nixpkgs.nixlore.dev>
-References: <599074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] fceux: backport CVE-2026-136918
+Date: Tue, 08 Dec 2026 05:51:58 +0000
+Message-ID: <599075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599074/commits/1d99032b41c3528e36fd7b9f82191aef22f4302f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599075
+X-GitHub-Login: xxxxdc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Motivation for this change
 
-diff --git a/pkgs/development/python-modules/rope/default.nix b/pkgs/development/python-modules/rope/default.nix
-index f07308b04ded..ef97d0edaf27 100644
---- a/pkgs/development/python-modules/rope/default.nix
-+++ b/pkgs/development/python-modules/rope/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "rope";
--  version = "1.15.2";
-+  version = "1.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-rope";
-     repo = "rope";
-     tag = version;
--    hash = "sha256-v6RnuzyQMlSeeLjnrV5aGX05Mg/Grhu0l7GzmLSwFhM=";
-+    hash = "sha256-jM1RA/Te5Wd1eYcZE/nVV7ze1c2IeadjCpcqFDM5Q6w=";
-   };
- 
-   build-system = [ setuptools ];
+https://github.com/NixOS/nixpkgs/issues/594139
+
+https://github.com/TASEmulators/fceux/commit/d9132c2a37bf05e31b8a09f9ad938d46ff193bf1
+
+## Things done
+
+```json
+{
+  "CVE": "CVE-2026-136918",
+  "Upstream": "https://github.com/TASEmulators/fceux/commit/d9132c2a37bf05e31b8a09f9ad938d46ff193bf1",
+  "Tracking": "https://github.com/NixOS/nixpkgs/issues/594139",
+  "Validation target": "release-26.05 / 2.6.6-unstable-2026-04-13",
+  "Validation": {
+    "applies_to_pinned_source": true,
+    "reference_patch_byte_identical": true,
+    "build": "pass",
+    "startup": "pass",
+    "ordinary_rom_run": "environment_blocked"
+  },
+  "Requested release branches": [
+    "release-26.05"
+  ],
+  "Automation": [
+    "ExPRESS",
+    "OpenAI Codex (GPT-6)"
+  ]
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599075
+base-commit: d52d453cdc3018a71514dcd07dc4b0ca804d33e7
