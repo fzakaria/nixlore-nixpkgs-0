@@ -1,17 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-licenses: drop wrapper
-Date: Tue, 08 Dec 2026 14:20:10 +0000
-Message-ID: <599237.rc4842154068@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 15:01:51 +0000
+Message-ID: <599237.rc4842763221@nixpkgs.nixlore.dev>
 In-Reply-To: <599237.rc4841302905@nixpkgs.nixlore.dev>
 References: <599237@nixpkgs.nixlore.dev> <599237.rc4841302905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237#discussion_r4842154068
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237#discussion_r4842763221
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208142010.M1u-6zvpXBd7rsPks9elBz9DVDZQaSvftVu_UWes03A@z>
+Message-ID: <20261208150151.p808EMV1MLIiowLwvSVFF6S6u2QsYAtofBr3bzTi7dE@z>
 
 > diff --git a/pkgs/by-name/go/go-licenses/package.nix b/pkgs/by-name/go/go-licenses/package.nix
 > @@ -1,56 +1,33 @@
@@ -25,4 +25,4 @@ Message-ID: <20261208142010.M1u-6zvpXBd7rsPks9elBz9DVDZQaSvftVu_UWes03A@z>
 >      wrapProgram "$out/bin/go-licenses" \
 >        --set GOROOT '${go}/share/go'
 
-It's been a long time but if I remember correctly, the wrapper was required to make it work in aaaaxy. aaaaxy is a game which lists the licenses of different pieces of software in its credits. You can try to remove the wrapper and see if the credits still list the licenses as before.
+Then we add go to aaaaxy instead if necessary. 😅
