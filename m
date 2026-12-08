@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanopb: fix generator scripts failing to import the nanopb module
-Date: Tue, 08 Dec 2026 02:12:44 +0000
-Message-ID: <598646.c7503035618@nixpkgs.nixlore.dev>
-In-Reply-To: <598646@nixpkgs.nixlore.dev>
-References: <598646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_7/10.aotriton: add filtered log build log output
+Date: Tue, 08 Dec 2026 02:49:07 +0000
+Message-ID: <598716.rc4835264541@nixpkgs.nixlore.dev>
+In-Reply-To: <598716.rc4827815458@nixpkgs.nixlore.dev>
+References: <598716@nixpkgs.nixlore.dev> <598716.rc4827815458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598646#issuecomment-7503035618
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598716#discussion_r4835264541
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599050
+> diff --git a/pkgs/development/rocm-modules/10/aotriton/default.nix b/pkgs/development/rocm-modules/10/aotriton/default.nix
+> @@ -139,7 +139,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    # This builds+installs
+>    installPhase = ''
+>      runHook preInstall
+> -    ninja install -j$NIX_BUILD_CORES
+> +    # hydra's 64 MiB log limit workaround
+> +    ninja -j$NIX_BUILD_CORES install
+> +      | awk '/^\[[0-9]+\/[0-9]+\] / && ++n % 1000 { next } { print; fflush() }'
+
+Fixed, thank you for your patience.
