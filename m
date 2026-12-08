@@ -1,59 +1,57 @@
-From: "Jared Biel" <jbiel@bushelpowered.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] handy: 0.10.2 -> 0.10.3
-Date: Tue, 08 Dec 2026 00:43:05 +0000
-Message-ID: <599035.patch.0eadf7d35509@nixpkgs.nixlore.dev>
-In-Reply-To: <599035@nixpkgs.nixlore.dev>
-References: <599035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-continuwuity: 26.11.0 -> 26.11.1
+Date: Tue, 08 Dec 2026 00:46:09 +0000
+Message-ID: <599036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599035/commits/0eadf7d355098ccd99598e41bbcd14995d46540a
-X-GitHub-Login: jbiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599036
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/ha/handy/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+[Release notes](https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v26.11.1)
+[Changelog](https://forgejo.ellis.link/continuwuation/continuwuity/src/commit/689e7a80f8507657bd482e3b3fd4ece96907fe21/CHANGELOG.md)
+[Diff `v26.11.0..v26.11.1`](https://forgejo.ellis.link/continuwuation/continuwuity/compare/v26.11.0...v26.11.1)
 
-diff --git a/pkgs/by-name/ha/handy/package.nix b/pkgs/by-name/ha/handy/package.nix
-index 499b284e8def..f9bc596727bd 100644
---- a/pkgs/by-name/ha/handy/package.nix
-+++ b/pkgs/by-name/ha/handy/package.nix
-@@ -62,7 +62,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "handy";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   __structuredAttrs = true;
- 
-@@ -70,11 +70,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "cjpais";
-     repo = "Handy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yvbCDA6pjN8y+Ft8HpZxR180aigTHVuZfUbIEWGMsLo=";
-+    hash = "sha256-Hlnymm5vCDyPA4yjsqugKKiAr6SD4Gb1gOR2eSL/EqE=";
-   };
- 
-   cargoRoot = "src-tauri";
--  cargoHash = "sha256-5m9KEYBRbZlpt/d+/WXHSnygnnEtpiymEjdLAjc33RQ=";
-+  cargoHash = "sha256-pSE/ztZHmLCgALseRv4VKwX4x4tnudqjsRRKp1kZ7Cs=";
- 
-   nativeInstallInputs = [ jq ];
- 
-@@ -275,9 +275,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-       outputHash =
-         {
--          "x86_64-linux" = "sha256-2RCuoJpQeg3JN4JqlKvzO4KMz6n7rNXnsb9IyWt9law=";
--          "aarch64-linux" = "sha256-HY3VLb3jt6OwPe8Cai7udn9qb1U6XoSxM/cenALEykk=";
--          "aarch64-darwin" = "sha256-p1a02DsBfFzmwjq8GYaU4Z2IpbzLtkDOzLnrUk++KSw=";
-+          "x86_64-linux" = "sha256-pjN/OYAM+k7DwsjD1j9hmoYjOetEcIrWv5VO+vmM0kE=";
-+          "aarch64-linux" = "sha256-VpxUbORUuqKCUGM1sg3Qb3sNo7GZEcRX93W1Vl23sK0=";
-+          "aarch64-darwin" = "sha256-i6d2ta8ybXXgdbQc8WPihrnjguJ7CdAuICJlHNQIiMA=";
-         }
-         .${stdenv.hostPlatform.system};
- 
+> Today's Continuwuity release is a small one that updates some of our dependencies to address security vulnerabilities.
+
+Backport 26.05: #599038
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599036
+base-commit: 91c290a871f04cffbef3225481c5c717a4eb6b40
