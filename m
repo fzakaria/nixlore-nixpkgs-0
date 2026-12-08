@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] freerdp: 3.33.1 -> 3.34.0
-Date: Tue, 08 Dec 2026 12:59:55 +0000
-Message-ID: <599231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freerdp: 3.33.1 -> 3.34.0
+Date: Tue, 08 Dec 2026 12:59:56 +0000
+Message-ID: <599231.patch.b8b7979f3dde@nixpkgs.nixlore.dev>
+In-Reply-To: <599231@nixpkgs.nixlore.dev>
+References: <599231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599231/commits/b8b7979f3dded8435dc8b1ae3c4a1ad79b4cc437
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #596015.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 58a991d4354f722a9ef42a530e246f6ef2987492)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599231
-base-commit: f0ffddafcf77e6643ba3be2aed16971973757cf6
+ pkgs/by-name/fr/freerdp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
+index c07acbc94a20..67810b2dd03c 100644
+--- a/pkgs/by-name/fr/freerdp/package.nix
++++ b/pkgs/by-name/fr/freerdp/package.nix
+@@ -70,13 +70,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freerdp";
+-  version = "3.33.1";
++  version = "3.34.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeRDP";
+     repo = "FreeRDP";
+     tag = finalAttrs.version;
+-    hash = "sha256-MjfkJKZhVq2Kp4JvUy04CtwXZFslO6RMmOgBTIf4duk=";
++    hash = "sha256-uTni9ds9Uom0mA8/uyTHMOtjxTtc8AH24fxQPrKCj6Y=";
+   };
+ 
+   postPatch = ''
