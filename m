@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-elasticsearch: 2.1.1 -> 2.2.0
-Date: Tue, 08 Dec 2026 07:59:43 +0000
-Message-ID: <599100.merged.1796716783@nixpkgs.nixlore.dev>
-In-Reply-To: <599100@nixpkgs.nixlore.dev>
-References: <599100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.nexusrpc: 1.5.0 -> 1.6.0"
+Date: Tue, 08 Dec 2026 09:41:03 +0000
+Message-ID: <599061.r6237811487@nixpkgs.nixlore.dev>
+In-Reply-To: <599061@nixpkgs.nixlore.dev>
+References: <599061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599100
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599061#pullrequestreview-6237811487
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eae6378e2422e761517cb2abaea685162cc20a60.
+Approved.
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
