@@ -1,72 +1,27 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unityhub: 3.22.6 -> 4.0.2
-Date: Tue, 08 Dec 2026 13:16:11 +0000
-Message-ID: <599240.patch.a49a1b558dda@nixpkgs.nixlore.dev>
-In-Reply-To: <599240@nixpkgs.nixlore.dev>
-References: <599240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-licenses: provide unwrapped package
+Date: Tue, 08 Dec 2026 13:17:26 +0000
+Message-ID: <599237.rc4841328175@nixpkgs.nixlore.dev>
+In-Reply-To: <599237.rc4841302905@nixpkgs.nixlore.dev>
+References: <599237@nixpkgs.nixlore.dev> <599237.rc4841302905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599240/commits/a49a1b558ddaf3699faa11f1f325ca4d13a5ebb2
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237#discussion_r4841328175
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unityhub/package.nix | 31 +++++++++++++---------------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/by-name/go/go-licenses/package.nix b/pkgs/by-name/go/go-licenses/package.nix
+> @@ -1,56 +1,33 @@
+> [...]
+> -
+> -    # workaround empty output when GOROOT differs from built environment
+> -    # see https://github.com/google/go-licenses/issues/149
+> +  postBuild = ''
+> +    rm $out/bin/go-licenses
+> +    cp ${lib.getExe go-licenses-unwrapped} $out/bin/go-licenses
+>      wrapProgram "$out/bin/go-licenses" \
+>        --set GOROOT '${go}/share/go'
 
-diff --git a/pkgs/by-name/un/unityhub/package.nix b/pkgs/by-name/un/unityhub/package.nix
-index 68cd59bfd646..5efefad58c37 100644
---- a/pkgs/by-name/un/unityhub/package.nix
-+++ b/pkgs/by-name/un/unityhub/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unityhub";
--  version = "3.22.6";
-+  version = "4.0.2";
- 
-   src = fetchurl {
-     url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/UnityHubSetup-${finalAttrs.version}-amd64.deb";
--    hash = "sha256-8Ws0QcalBiJF7vSQQVECtl0gNMSRZY8LVLlsu6CB92g=";
-+    hash = "sha256-znhNgMzlEXs4fJYxDTMiMnpU1eb8TbocGHTxedNBCCw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -125,23 +125,20 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out
--    mv usr/lib/ $out/opt/
-+    mkdir -p $out/opt $out/bin
-+    mv usr/lib/unityhub $out/opt/
-     mv usr/share/ $out
- 
--    # `/opt/unityhub/unityhub` is a shell wrapper that runs `/opt/unityhub/unityhub-bin`
--    # which we don't need and overwrite with our own wrapper that uses the fhs env.
--    makeWrapper ${finalAttrs.fhsEnv}/bin/unityhub-fhs-env $out/opt/unityhub/unityhub \
--      --add-flags $out/opt/unityhub/unityhub-bin \
--      --argv0 unityhub
--
--    mkdir -p $out/bin
--    ln -s $out/opt/unityhub/unityhub $out/bin/unityhub
--
--    # This file is used by auto updater to determine whether this install is
--    # a .deb, .rpm, etc. Remove this to disable the auto updater, which auto
--    # downloads the update, in addition to being useless.
--    rm $out/opt/unityhub/resources/package-type
-+    # Unity Hub 4 is a native (GPUI) binary rather than an Electron app.
-+    # Move the real binaries aside and replace them with wrappers that run
-+    # them inside the FHS env (the editors it launches need it too).
-+    for bin in unityhub unity; do
-+      mv $out/opt/unityhub/$bin $out/opt/unityhub/.$bin-unwrapped
-+      makeWrapper ${finalAttrs.fhsEnv}/bin/unityhub-fhs-env $out/opt/unityhub/$bin \
-+        --add-flags $out/opt/unityhub/.$bin-unwrapped \
-+        --argv0 $bin
-+      ln -s $out/opt/unityhub/$bin $out/bin/$bin
-+    done
- 
-     runHook postInstall
-   '';
+Yeah this seems to be a workaround to make sure `go-licenses` *always* finds a Go when the user is holding it wrong. I can't think of a situation where you're running this but you haven't set up your environment for Go yet.
