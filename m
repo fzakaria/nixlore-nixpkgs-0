@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _3proxy: 1.0.4 -> 1.0.5
-Date: Mon, 07 Dec 2026 23:49:35 +0000
-Message-ID: <597925.c7499910199@nixpkgs.nixlore.dev>
-In-Reply-To: <597925@nixpkgs.nixlore.dev>
-References: <597925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 8.10.3 -> 8.12.1
+Date: Tue, 08 Dec 2026 00:00:09 +0000
+Message-ID: <597924.merged.1796688009@nixpkgs.nixlore.dev>
+In-Reply-To: <597924@nixpkgs.nixlore.dev>
+References: <597924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597925#issuecomment-7499910199
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597924
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599013
+Merged into master as b9b60354010081ca588be7494792f3c598c266f4.
