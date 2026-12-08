@@ -1,19 +1,15 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.nbxmpp:_7.5.0_=E2=86=92_7.6.0?=
-Date: Tue, 08 Dec 2026 07:54:24 +0000
-Message-ID: <599068.r6236330343@nixpkgs.nixlore.dev>
-In-Reply-To: <599068@nixpkgs.nixlore.dev>
-References: <599068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireplumber: 0.5.19 -> 0.5.20
+Date: Tue, 08 Dec 2026 07:56:15 +0000
+Message-ID: <599099.merged.1796716575@nixpkgs.nixlore.dev>
+In-Reply-To: <599099@nixpkgs.nixlore.dev>
+References: <599099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599068#pullrequestreview-6236330343
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599099
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I tested that gajim still builds and works with this update.
-
-Reviewed-by: haansn08 <haansn08@users.noreply.github.com>
+Merged into master as e61116f8fda8dc9e65a19b31b8ce8d5340de1bd8.
