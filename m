@@ -1,43 +1,51 @@
-From: "b-rodrigues" <brodriguesco@protonmail.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.FeNEU: fix build
-Date: Tue, 08 Dec 2026 10:36:13 +0000
-Message-ID: <599160.patch.f5d41cc93e25@nixpkgs.nixlore.dev>
-In-Reply-To: <599160@nixpkgs.nixlore.dev>
-References: <599160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.blisa: fix build
+Date: Tue, 08 Dec 2026 10:36:36 +0000
+Message-ID: <599161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599160/commits/f5d41cc93e253a8ec9ced47f37c55f010cf1bb56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599161
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+see https://github.com/NixOS/nixpkgs/pull/598093
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 3c1163538ad5..07af81cc866e 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -486,6 +486,7 @@ let
-     ChemmineOB = [ pkgs.pkg-config ];
-     CytoML = [ pkgs.libxml2 ]; # for xml2-config
-     DirichletMultinomial = [ pkgs.gsl ]; # for gsl-config
-+    FeNEU = [ pkgs.glibcLocales ];
-     GLAD = [ pkgs.gsl ]; # for gsl-config
-     GPBayes = [ pkgs.gsl ]; # for gsl-config
-     ICESat2VegR = with pkgs; [
-@@ -2291,6 +2292,12 @@ let
-       };
-     });
- 
-+    FeNEU = old.FeNEU.overrideAttrs (attrs: {
-+      env = (attrs.env or { }) // {
-+        LC_ALL = "en_US.UTF-8";
-+      };
-+    });
-+
-     FlexReg = old.FlexReg.overrideAttrs (attrs: {
-       env = (attrs.env or { }) // {
-         # needed to avoid "log limit exceeded" on Hydra
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599161
+base-commit: aacfaf30a07e458e769040f25e62594c19cad9e2
