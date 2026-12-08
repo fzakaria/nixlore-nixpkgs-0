@@ -1,31 +1,21 @@
-From: "Daste745" <Daste745@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pappl: fix CVE-2026-144438; 1.4.12 -> 1.4.13 & enable Darwin
-Date: Tue, 08 Dec 2026 19:51:12 +0000
-Message-ID: <599528.r6248309569@nixpkgs.nixlore.dev>
-In-Reply-To: <599528@nixpkgs.nixlore.dev>
-References: <599528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleach: mark insecure
+Date: Tue, 08 Dec 2026 19:54:18 +0000
+Message-ID: <599526.c7529316075@nixpkgs.nixlore.dev>
+In-Reply-To: <599526@nixpkgs.nixlore.dev>
+References: <599526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599528#pullrequestreview-6248309569
-X-GitHub-Login: Daste745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599526#issuecomment-7529316075
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@RossSmyth Out of curiosity, which scripts did you use?
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 599528`
-Commit: `27e3d0a56119a7462f4098fa4be144e94ca4bc31`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- pappl
-
-Reviewed-by: Daste745 <Daste745@users.noreply.github.com>
+Here are some upstream issues about replacing bleach:
+* [ ] matrix-synapse https://github.com/element-hq/synapse/issues/19894
+* [ ] python3Packages.fints https://github.com/raphaelm/python-fints/issues/235
+* [ ] python3Packages.flask-security https://github.com/pallets-eco/flask-security/pull/1252
+* [ ] python3Packages.nbconvert https://github.com/jupyter/nbconvert/pull/2320
