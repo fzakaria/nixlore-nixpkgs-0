@@ -1,39 +1,78 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_python3Packages.nbxmpp:_7.5.0_=E2=86=92_7.6.0?=
-Date: Tue, 08 Dec 2026 08:32:29 +0000
-Message-ID: <599120.patch.ff8db3a4e0dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gajim: 2.7.0 -> 2.8.0
+Date: Tue, 08 Dec 2026 08:32:30 +0000
+Message-ID: <599120.patch.ae8a56509081@nixpkgs.nixlore.dev>
 In-Reply-To: <599120@nixpkgs.nixlore.dev>
 References: <599120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599120/commits/ff8db3a4e0ddce4581ef045f54204d06bef6e4bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599120/commits/ae8a5650908185ed636422bb37c8bf77eba94d7f
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbxmpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://gitlab.com/gajim/gajim/-/blob/2.8.0/ChangeLog
 
-diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
-index 53385ed0fc0f..946019c3972a 100644
---- a/pkgs/development/python-modules/nbxmpp/default.nix
-+++ b/pkgs/development/python-modules/nbxmpp/default.nix
-@@ -16,14 +16,14 @@
+Assisted-by: Claude Code:claude-opus-5-5
+---
+ pkgs/by-name/ga/gajim/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ga/gajim/package.nix b/pkgs/by-name/ga/gajim/package.nix
+index 29ba04d1806a..d4105c63bb2e 100644
+--- a/pkgs/by-name/ga/gajim/package.nix
++++ b/pkgs/by-name/ga/gajim/package.nix
+@@ -12,6 +12,8 @@
+   gtksourceview5,
+   glib-networking,
+   libadwaita,
++  libglycin-gtk4,
++  glycin-loaders,
  
- buildPythonPackage (finalAttrs: {
-   pname = "nbxmpp";
--  version = "7.5.0";
-+  version = "7.6.0";
-   pyproject = true;
+   # Optional dependencies
+   enableJingle ? true,
+@@ -42,13 +44,13 @@ let
+ in
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "gajim";
+-  version = "2.7.0";
++  version = "2.8.0";
  
    src = fetchFromGitLab {
      owner = "gajim";
-     repo = "python-nbxmpp";
+     repo = "gajim";
      tag = finalAttrs.version;
--    hash = "sha256-54zGqqY8LE39V0nuKqam6131SL+hOLKpeDlhzG2Vr9I=";
-+    hash = "sha256-sFVXwSi/BSMdvkqdF4PRQ9R2xictd/cxFza1CYd8VIQ=";
+-    hash = "sha256-85ilpq/PMdrXjNdWUTxrdrfcRPdsh8ir5iNbRVgE0xM=";
++    hash = "sha256-ktH7poY89vpXaZiKPqzcSwWweu/YHroc51ZvaB1CBOI=";
    };
  
-   nativeBuildInputs = [
+   pyproject = true;
+@@ -58,6 +60,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     adwaita-icon-theme
+     gtksourceview5
+     glib-networking
++    libglycin-gtk4
++    glycin-loaders # includes HEIF support
+     gstreamer
+     gst-plugins-base
+   ]
+@@ -98,7 +102,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     with python3.pkgs;
+     [
+       css-parser
+-      emoji
+       httpx2
+       keyring
+       nbxmpp
+@@ -120,6 +123,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     python3.pkgs.pytestCheckHook
+   ];
+ 
++  preCheck = ''
++    export XDG_DATA_DIRS=${glycin-loaders}/share:$XDG_DATA_DIRS
++  '';
++
+   # necessary for wrapGAppsHook3
+   strictDeps = false;
+ 
