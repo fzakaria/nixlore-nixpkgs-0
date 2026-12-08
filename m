@@ -1,51 +1,38 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bottles-unwrapped: 67.7 -> 67.11
-Date: Tue, 08 Dec 2026 17:52:45 +0000
-Message-ID: <599507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bottles-unwrapped: 67.7 -> 67.11
+Date: Tue, 08 Dec 2026 17:52:46 +0000
+Message-ID: <599507.patch.5fb0eb749244@nixpkgs.nixlore.dev>
+In-Reply-To: <599507@nixpkgs.nixlore.dev>
+References: <599507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599507/commits/5fb0eb749244e0559a045ade972c6bf063cd631e
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bottlesdevs/Bottles/compare/67.7...67.11
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599507
-base-commit: b303a73d51acc5f7cddbda710b572f2a33efeeb2
+ pkgs/by-name/bo/bottles-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bo/bottles-unwrapped/package.nix b/pkgs/by-name/bo/bottles-unwrapped/package.nix
+index 622277f8e900..c8a200909a1d 100644
+--- a/pkgs/by-name/bo/bottles-unwrapped/package.nix
++++ b/pkgs/by-name/bo/bottles-unwrapped/package.nix
+@@ -39,13 +39,13 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "bottles-unwrapped";
+-  version = "67.7";
++  version = "67.11";
+ 
+   src = fetchFromGitHub {
+     owner = "bottlesdevs";
+     repo = "bottles";
+     tag = finalAttrs.version;
+-    hash = "sha256-jSN+Nr22hykkOi1jXJjwQ5oNO9xHWUkc4RWB5rlsNmw=";
++    hash = "sha256-OQNOKrBl1oWiHJ0ZX9cMrRLCQpW6Qju3JMMTisvM5kc=";
+   };
+ 
+   patches = [
