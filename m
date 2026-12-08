@@ -1,19 +1,19 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Mon, 07 Dec 2026 22:59:03 +0000
-Message-ID: <597441.r6231113016@nixpkgs.nixlore.dev>
-In-Reply-To: <597441@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 4.5.0 -> 4.6.0
+Date: Tue, 08 Dec 2026 07:55:56 +0000
+Message-ID: <597430.r6236347856@nixpkgs.nixlore.dev>
+In-Reply-To: <597430@nixpkgs.nixlore.dev>
+References: <597430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#pullrequestreview-6231113016
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597430#pullrequestreview-6236347856
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I'm happy but if you want to remove that account hash change test go for it.
+Change looks good to me.
 
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
