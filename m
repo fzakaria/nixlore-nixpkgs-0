@@ -1,17 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyg-lib: 0.9.0 -> 0.10.0
-Date: Tue, 08 Dec 2026 00:08:23 +0000
-Message-ID: <599006.r6231858873@nixpkgs.nixlore.dev>
-In-Reply-To: <599006@nixpkgs.nixlore.dev>
-References: <599006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] lucida-downloader: 0.9.0 -> 0.10.0
+Date: Tue, 08 Dec 2026 00:10:02 +0000
+Message-ID: <599021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599006#pullrequestreview-6231858873
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #593348.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599021
+base-commit: 885fcb6659816132fb3fecff29f2f7e099b08015
