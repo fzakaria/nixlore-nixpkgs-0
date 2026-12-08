@@ -1,25 +1,53 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.35.0
-Date: Tue, 08 Dec 2026 18:49:39 +0000
-Message-ID: <598869.c7527480138@nixpkgs.nixlore.dev>
-In-Reply-To: <598869@nixpkgs.nixlore.dev>
-References: <598869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.githubkit: 0.17.0 -> 0.17.1
+Date: Tue, 08 Dec 2026 18:57:38 +0000
+Message-ID: <599535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#issuecomment-7527480138
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599535
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for this PR!
-> 
-> I tested this on x86, ARM and Mac M5, and it's all good!
-> 
-> I don't really understand the Mac, but maybe the file system "remembers" the case sensitivity, and so the comment should say "case-insensitive", rather than "case-sensitive"?
+Diff: https://github.com/yanyongyu/githubkit/compare/v0.17.0...v0.17.1
 
-UPDATE: You're right.
+Changelog: https://github.com/yanyongyu/githubkit/releases/tag/v0.17.1
 
-Apple's file systems are case-~sensitive~insensitive by default ~("Filename" and "filename" can co-exist as different files)~ while the common Linux filesystems ~ignore~ use case ~("Filesystem" and "filesystem" refer to the same file.)~
+## Things done
 
-This can cause trouble when we download a repo with mixed-case filenames (`Installation Guide.pdf`) and get different hashes on Darwin vs. Linux. If you ever see this, a `postFetch` hook gives you a chance to rename or remove those files before Nix computes the hash.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599535
+base-commit: 072bcd4e3ef9a0d36d3ea229e95362e559eafb04
