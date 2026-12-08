@@ -1,152 +1,53 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] home-assistant-custom-components.philips-sonicare-ble: 0.37.0 -> 0.38.0, fix tests under HASS 2026.12
-Date: Tue, 08 Dec 2026 00:27:12 +0000
-Message-ID: <599026.patch.dab4dcd00716@nixpkgs.nixlore.dev>
-In-Reply-To: <599026@nixpkgs.nixlore.dev>
-References: <599026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sqlalchemy: 2.1.8 -> 2.1.10
+Date: Tue, 08 Dec 2026 00:28:03 +0000
+Message-ID: <599027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599026/commits/dab4dcd007169cd7e935ddbe925ed2fd814023c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599027
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ha-2026.12-tests.patch                    | 98 +++++++++++++++++++
- .../philips-sonicare-ble/package.nix          | 10 +-
- 2 files changed, 106 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/ha-2026.12-tests.patch
+Diff: https://github.com/sqlalchemy/sqlalchemy/compare/rel_2_1_8...rel_2_1_10
 
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/ha-2026.12-tests.patch b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/ha-2026.12-tests.patch
-new file mode 100644
-index 000000000000..7e11d158f511
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/ha-2026.12-tests.patch
-@@ -0,0 +1,98 @@
-+From 95e13e91f35a9f1ef12311f67dc8b77b37bb62a4 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Sandro=20J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
-+Date: Tue, 8 Dec 2026 14:50:30 +0100
-+Subject: [PATCH] Fix device registry tests on Home Assistant 2026.12
-+
-+---
-+ tests/test_condor_port_gating.py   | 11 +++--------
-+ tests/test_device_registry_info.py | 15 ++++++++++-----
-+ tests/test_sub_device_link.py      |  8 ++++++--
-+ 3 files changed, 19 insertions(+), 15 deletions(-)
-+
-+diff --git a/tests/test_condor_port_gating.py b/tests/test_condor_port_gating.py
-+index 44b98bb..15c1b81 100644
-+--- a/tests/test_condor_port_gating.py
-++++ b/tests/test_condor_port_gating.py
-+@@ -688,9 +688,7 @@ async def test_the_empty_brushhead_subdevice_goes_too(hass) -> None:
-+ 
-+     _async_drop_unserved_condor_entities(hass, entry)
-+ 
-+-    assert (
-+-        dev_reg.async_get_device(identifiers={(DOMAIN, f"{ADDRESS}_brushhead")}) is None
-+-    )
-++    assert dev_reg.async_get(sub.id) is None
-+ 
-+ 
-+ async def test_the_brushhead_subdevice_survives_a_served_port(hass) -> None:
-+@@ -702,17 +700,14 @@ async def test_the_brushhead_subdevice_survives_a_served_port(hass) -> None:
-+ 
-+     entry = make_entry(hass, HX742X_PORTS)
-+     dev_reg = dr.async_get(hass)
-+-    dev_reg.async_get_or_create(
-++    sub = dev_reg.async_get_or_create(
-+         config_entry_id=entry.entry_id,
-+         identifiers={(DOMAIN, f"{ADDRESS}_brushhead")},
-+     )
-+ 
-+     _async_drop_unserved_condor_entities(hass, entry)
-+ 
-+-    assert (
-+-        dev_reg.async_get_device(identifiers={(DOMAIN, f"{ADDRESS}_brushhead")})
-+-        is not None
-+-    )
-++    assert dev_reg.async_get(sub.id) is not None
-+ 
-+ 
-+ async def test_dropping_session_storage_removes_both_sensors(hass) -> None:
-+diff --git a/tests/test_device_registry_info.py b/tests/test_device_registry_info.py
-+index 47c3715..aa5b335 100644
-+--- a/tests/test_device_registry_info.py
-++++ b/tests/test_device_registry_info.py
-+@@ -210,10 +210,15 @@ def test_sub_device_names_are_translatable(hass) -> None:
-+         (PhilipsConnectionEntity, "connection"),
-+     ):
-+         info = _sub_device_info(hass, cls)
-+-        assert info["translation_key"] == key
-+-        assert info["translation_placeholders"] == {"device_name": "Bathroom Sonicare"}
-+-        # A leftover "name" would win over the key and silently undo this.
-+-        assert "name" not in info
-++        if isinstance(info, dict):  # DeviceInfo before HA 2026.12
-++            assert info["translation_key"] == key
-++            assert info["translation_placeholders"] == {"device_name": "Bathroom Sonicare"}
-++            # A leftover "name" would win over the key and silently undo this.
-++            assert "name" not in info
-++        else:
-++            assert info.translation_key == key
-++            assert info.translation_placeholders == {"device_name": "Bathroom Sonicare"}
-++            assert info.name is dr.Undefined
-+ 
-+ 
-+ def test_sub_device_keys_resolve_to_the_localized_names(hass) -> None:
-+@@ -221,7 +226,7 @@ def test_sub_device_keys_resolve_to_the_localized_names(hass) -> None:
-+ 
-+     A wrong key path or a renamed placeholder makes async_get_or_create fall
-+     back to the bare key — "brush_head", parent name lost — which the
-+-    dict-level test above cannot see. Templates come from the real
-++    DeviceInfo-level test above cannot see. Templates come from the real
-+     strings.json, so a renamed key or a missing device section fails here.
-+     """
-+     strings = json.loads(
-+diff --git a/tests/test_sub_device_link.py b/tests/test_sub_device_link.py
-+index 6585e84..fd432d5 100644
-+--- a/tests/test_sub_device_link.py
-++++ b/tests/test_sub_device_link.py
-+@@ -104,8 +104,12 @@ def test_sub_device_info_names_no_parent(hass) -> None:
-+     coordinator = PhilipsSonicareCoordinator(hass, entry, StubTransport())
-+     for cls in (PhilipsBrushHeadEntity, PhilipsConnectionEntity):
-+         info = cls(coordinator, entry)._attr_device_info
-+-        assert "via_device" not in info
-+-        assert "via_device_id" not in info
-++        if isinstance(info, dict):  # DeviceInfo before HA 2026.12
-++            assert "via_device" not in info
-++            assert "via_device_id" not in info
-++        else:
-++            assert info.via_device is dr.Undefined
-++            assert info.via_device_id is dr.Undefined
-+ 
-+ 
-+ def test_link_hangs_both_sub_devices_under_the_brush(hass) -> None:
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-index 9423168e85d1..9500f30edea0 100644
---- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-@@ -10,15 +10,21 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "mtheli";
-   domain = "philips_sonicare_ble";
--  version = "0.37.0";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "philips_sonicare_ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WhIcIMvjNgKh4Fiawi00I503QYRHZgyoWVfh6XUXhbg=";
-+    hash = "sha256-cRH8l7DXed8quxbT/71IgJPuTVdl6pjKw2SlwEVzkyE=";
-   };
- 
-+  patches = [
-+    # Fix device registry tests on Home Assistant 2026.12
-+    # https://github.com/mtheli/philips_sonicare_ble/pull/59
-+    ./ha-2026.12-tests.patch
-+  ];
-+
-   nativeCheckInputs = [
-     pytest-homeassistant-custom-component
-     pytestCheckHook
+Changelog: https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_1_10
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599027
+base-commit: 3774cd191db811e1f6e1eeea9870d4ca8436c16e
