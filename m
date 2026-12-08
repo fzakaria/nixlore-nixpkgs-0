@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octoprint: 2.0.1 -> 2.0.3
-Date: Tue, 08 Dec 2026 12:27:45 +0000
-Message-ID: <599220.patch.c2c8e75eb1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <599220@nixpkgs.nixlore.dev>
-References: <599220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cinny{,-desktop}: 4.12.8 -> 5.0.1
+Date: Tue, 08 Dec 2026 12:28:47 +0000
+Message-ID: <599221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599220/commits/c2c8e75eb1dd62c8706b0c217fd563c0355a38b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/octoprint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598868.
 
-diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
-index c29e9562a99b..8ec1fa127ef8 100644
---- a/pkgs/by-name/oc/octoprint/package.nix
-+++ b/pkgs/by-name/oc/octoprint/package.nix
-@@ -75,14 +75,14 @@ let
-       (self: super: {
-         octoprint = self.buildPythonPackage rec {
-           pname = "OctoPrint";
--          version = "2.0.1";
-+          version = "2.0.3";
-           format = "setuptools";
- 
-           src = fetchFromGitHub {
-             owner = "OctoPrint";
-             repo = "OctoPrint";
-             rev = version;
--            hash = "sha256-VNKc+bsWd5Pjt7s6k1kiWuYPnoxRxKeFIH74mztF+n8=";
-+            hash = "sha256-XXOANb6xB9dvVlRe0emrvg/siGsakPjGeWxjqVvuQqw=";
-           };
- 
-           propagatedBuildInputs =
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599221
+base-commit: 26bb50ef2db6d51b0f9014fce6213b4126ddd3f6
