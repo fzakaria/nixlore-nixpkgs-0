@@ -1,19 +1,17 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "stianlagstad" <stianlagstad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] policyserv: init at 1.8.1; policyserv-setup-bot: init at 0.0.8
-Date: Tue, 08 Dec 2026 04:57:13 +0000
-Message-ID: <599048.r6234555810@nixpkgs.nixlore.dev>
-In-Reply-To: <599048@nixpkgs.nixlore.dev>
-References: <599048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dstask: 1.0.1 -> 1.1.0
+Date: Tue, 08 Dec 2026 05:08:22 +0000
+Message-ID: <599052.r6234648243@nixpkgs.nixlore.dev>
+In-Reply-To: <599052@nixpkgs.nixlore.dev>
+References: <599052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599048#pullrequestreview-6234555810
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599052#pullrequestreview-6234648243
+X-GitHub-Login: stianlagstad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-is this intended to be backported to staging-26.11? besides that, this will be great to have
-
-Reviewed-by: thetayloredman <thetayloredman@users.noreply.github.com>
+Reviewed-by: stianlagstad <stianlagstad@users.noreply.github.com>
