@@ -1,19 +1,15 @@
-From: "agustinmista" <agustinmista@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtp-mount: 0.5.0 -> 0.6.0
-Date: Mon, 07 Dec 2026 11:37:21 +0000
-Message-ID: <590848.r6220498657@nixpkgs.nixlore.dev>
-In-Reply-To: <590848@nixpkgs.nixlore.dev>
-References: <590848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntracks-frontend: add updateScript
+Date: Tue, 08 Dec 2026 00:58:59 +0000
+Message-ID: <590809.merged.1796691539@nixpkgs.nixlore.dev>
+In-Reply-To: <590809@nixpkgs.nixlore.dev>
+References: <590809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590848#pullrequestreview-6220498657
-X-GitHub-Login: agustinmista
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590809
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: agustinmista <agustinmista@users.noreply.github.com>
+Merged into master as b2d455945976cc0f75eee8ac81a5159b065723c5.
