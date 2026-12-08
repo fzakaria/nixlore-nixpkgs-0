@@ -1,17 +1,34 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] wootility: add darwin support; wootility: 5.4.2 -> 5.4.3; wootility: add debtquity as maintainer
-Date: Tue, 08 Dec 2026 00:17:23 +0000
-Message-ID: <593907.rc4834023837@nixpkgs.nixlore.dev>
-In-Reply-To: <593907.rc4805932302@nixpkgs.nixlore.dev>
-References: <593907@nixpkgs.nixlore.dev> <593907.rc4805932302@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 00:24:06 +0000
+Message-ID: <593907.c7500629316@nixpkgs.nixlore.dev>
+In-Reply-To: <593907@nixpkgs.nixlore.dev>
+References: <593907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593907#discussion_r4834023837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593907#issuecomment-7500629316
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/wootility/update.sh b/pkgs/by-name/wo/wootility/update.sh
+## `nixpkgs-review` result
 
-@returntoreality should be good now, runs slightly faster too
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593907`
+Commit: `74d62c11ad261bd8f1c2f95b7944e9fb24e566c1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- wootility
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- wootility
