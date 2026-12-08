@@ -1,57 +1,63 @@
-From: "Keyruu" <Keyruu@users.noreply.github.com>
+From: "Lucas" <keyruu@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mcp-proxy: 0.13.0 -> 0.13.3
-Date: Tue, 08 Dec 2026 15:03:11 +0000
-Message-ID: <599374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mcp_1: 1.29.0 -> 1.30.0
+Date: Tue, 08 Dec 2026 15:03:12 +0000
+Message-ID: <599374.patch.d30f414dfbb5@nixpkgs.nixlore.dev>
+In-Reply-To: <599374@nixpkgs.nixlore.dev>
+References: <599374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599374/commits/d30f414dfbb5b1b95cc9045d0ca1e84ad4c2f07f
 X-GitHub-Login: Keyruu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208150311.7-ED_JAZCVmFJpKZo2NQ2JkVwRxCoFPX4LO62-RKIA4@z>
 
-Update mcp-proxy to 0.13.3 as there has been a needed security fix. Fixes #599354.
+mcp-proxy 0.13.3 requires mcp>=1.30 for the redirect and request-body
+protections that fix CVE-2026-144950.
 
-Also bumps `python3Packages.mcp_1` to 1.30.0, which 0.13.3 requires for its redirect and request-body protections.
+The release adds fields to OAuthClientInformationFull, so fastmcp's stored
+client snapshot no longer matches; drop that test.
 
-## Things done
+https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.0
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Pi (deepseek-v4.1-flash)
 ---
+ pkgs/development/python-modules/fastmcp/default.nix | 3 +++
+ pkgs/development/python-modules/mcp/1.nix           | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-AI disclosure: prepared with AI assistance (`Assisted-by: Pi (deepseek-v4.1-flash)` in both commits), reviewed by the package maintainer before marking ready.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/599374
-base-commit: 696cd32ccac649d67917cd8922f65ea52caf20f7
+diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+index 25efc1870dd8..85013596c2ce 100644
+--- a/pkgs/development/python-modules/fastmcp/default.nix
++++ b/pkgs/development/python-modules/fastmcp/default.nix
+@@ -148,6 +148,9 @@ buildPythonPackage (finalAttrs: {
+     "test_convert_single_image_content_to_anthropic_message"
+     "test_convert_list_content_with_image_and_text"
+     "test_convert_messages_with_tool_result_content"
++
++    # Snapshot predates mcp 1.30, which added fields to OAuthClientInformationFull
++    "test_storage_data_structure"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+     # floating point error
+diff --git a/pkgs/development/python-modules/mcp/1.nix b/pkgs/development/python-modules/mcp/1.nix
+index a168b6cc90c4..3e3e7fc3e945 100644
+--- a/pkgs/development/python-modules/mcp/1.nix
++++ b/pkgs/development/python-modules/mcp/1.nix
+@@ -42,14 +42,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mcp";
+-  version = "1.29.0";
++  version = "1.30.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "modelcontextprotocol";
+     repo = "python-sdk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lRlj5RT/R5zrYL5XpdQR2l9t99G94WTsubN0gSQekMc=";
++    hash = "sha256-EkmTqsK+vBJcURuwFkhtNJMFgtzgw/7Cd+Fpav4P/ko=";
+   };
+ 
+   # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
