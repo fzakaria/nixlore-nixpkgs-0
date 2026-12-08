@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Setuptools through 84.2.1 Exclude Pattern Bypass via Unicode Normalization Mismatch
-Date: Tue, 08 Dec 2026 16:04:54 +0000
-Message-ID: <599451@nixpkgs.nixlore.dev>
+Subject: DjVuLibre through 3.5.30.1 Infinite Loop via DjVuMessageLite::InsertArg
+Date: Tue, 08 Dec 2026 16:05:04 +0000
+Message-ID: <599452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599452
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3919)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3920)
 
-## [CVE-2026-145817](https://tracker.security.nixos.org/suggestions/by-id/86433) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145817))
+## [CVE-2026-145799](https://tracker.security.nixos.org/suggestions/by-id/86436) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145799))
 
-**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,30 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Setuptools through 84.2.1 Exclude Pattern Bypass via Unicode Normalization Mismatch**
-Setuptools through 84.2.1 contains an exclusion bypass vulnerability in build_py.exclude_data_files and discovery._Filter because exclude_package_data and find_packages patterns use byte-exact fnmatch without Unicode normalization. NFD file or package names on disk fail to match NFC patterns, so author-excluded data files or packages are silently included in published wheels or source distributions.
+**DjVuLibre through 3.5.30.1 Infinite Loop via DjVuMessageLite::InsertArg**
+DjVuLibre through 3.5.30.1 contains an infinite loop vulnerability in DjVuMessageLite::InsertArg() that allows attackers to cause denial of service via crafted DjVu files. Attackers can embed an INCL chunk naming a missing component containing "%0!", causing ddjvuapi-based viewers and thumbnailers to hang at 100% CPU.
 
 ### References
 
-- https://github.com/pypa/setuptools/pull/5375 (`issue-tracking`, `patch`)
-- https://github.com/pypa/setuptools/pull/5398 (`issue-tracking`, `patch`)
-- https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/discovery.py#L68-L78 (`technical-description`)
-- https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/build_py.py#L284-L298 (`technical-description`)
-- [VulnCheck Advisory: Setuptools through 84.2.1 Exclude Pattern Bypass via Unicode Normalization Mismatch](https://www.vulncheck.com/advisories/setuptools-through-84.2.1-exclude-pattern-bypass-via-unicode-normalization-mismatch) (`third-party-advisory`)
+- https://sourceforge.net/p/djvu/bugs/373/ (`issue-tracking`)
+- https://sourceforge.net/p/djvu/djvulibre-git/ci/5099075399386c6878e29cc925003ca9c963d4ad/ (`patch`)
+- https://sourceforge.net/p/djvu/djvulibre-git/ci/release.3.5.30.1/tree/libdjvu/DjVuMessageLite.cpp (`technical-description`)
+- [VulnCheck Advisory: DjVuLibre through 3.5.30.1 Infinite Loop via DjVuMessageLite::InsertArg](https://www.vulncheck.com/advisories/djvulibre-through-3.5.30.1-infinite-loop-via-djvumessagelite-insertarg) (`third-party-advisory`)
 
 ## Affected packages
 
-- `python313Packages.setuptools` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.setuptools+in%3Atitle))
-  - 83.0.0@master
-  - 80.10.1@release-26.05
-  - 83.0.0@release-26.11
-- `python313Packages.setuptools_80` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.setuptools_80+in%3Atitle))
-  - 80.10.2@master
-  - 80.10.2@release-26.11
+- `djvulibre` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+djvulibre+in%3Atitle))
+  - 3.5.30@master
+  - 3.5.29@release-26.05
+  - 3.5.30@release-26.11
 
 ## Affected package maintainers
 
-@mweinelt
+@Anton-Latukha
 
 # Next steps
 
@@ -80,4 +76,4 @@ Setuptools through 84.2.1 contains an exclusion bypass vulnerability in build_py
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599451
+GitHub: https://github.com/NixOS/nixpkgs/issues/599452
