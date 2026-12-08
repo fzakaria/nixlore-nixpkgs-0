@@ -1,15 +1,32 @@
-From: "lajp" <lajp@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] kitsas: 5.11.1 -> 5.12
-Date: Tue, 08 Dec 2026 14:49:44 +0000
-Message-ID: <599167.c7520691749@nixpkgs.nixlore.dev>
-In-Reply-To: <599167@nixpkgs.nixlore.dev>
-References: <599167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {tor,mullvad}-browser: 16.0.3 -> 16.0.4
+Date: Tue, 08 Dec 2026 14:50:43 +0000
+Message-ID: <599228.r6242991374@nixpkgs.nixlore.dev>
+In-Reply-To: <599228@nixpkgs.nixlore.dev>
+References: <599228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599167#issuecomment-7520691749
-X-GitHub-Login: lajp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599228#pullrequestreview-6242991374
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599228`
+Commit: `67ec143efc331f7aa835ab6bc285a45d978c1507`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mullvad-browser
+- tor-browser
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
