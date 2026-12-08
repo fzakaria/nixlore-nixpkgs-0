@@ -1,15 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tuxnode" <tuxnode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-12-04 -> 2026-12-06
-Date: Tue, 08 Dec 2026 09:09:33 +0000
-Message-ID: <599116.merged.1796720973@nixpkgs.nixlore.dev>
-In-Reply-To: <599116@nixpkgs.nixlore.dev>
-References: <599116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/packages/opengl: document Vulkan on non-NixOS
+Date: Tue, 08 Dec 2026 09:10:21 +0000
+Message-ID: <599127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599127
+X-GitHub-Login: tuxnode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5367f237601ee4711cea8de1cd8a75d9b935694c.
+Add document for vulkan on Non-NixOS
+
+Related: #337761
+Background: #9415 
+
+
+## Things done
+
+- Add a Vulkan section to the OpenGL package documentation.
+- Explain that on non-NixOS systems the Nix-provided Vulkan loader may find
+  the distribution's ICD manifests but cannot load the referenced driver
+  libraries.
+- List the typical errors users see.
+- Recommend nixGL's `nixVulkanIntel` / `nixVulkanNvidia` wrappers.
+- Warn against adding distribution library directories such as
+  `/usr/lib/x86_64-linux-gnu` to `LD_LIBRARY_PATH`, because that can mix
+  the distribution's glibc with Nix-built applications.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- [ ] Built on platform: not applicable, documentation-only change.
+- [ ] Tested, as applicable: not applicable, documentation-only change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599127
+base-commit: 9948e8648cb86e8e865546ea6205325726feb5b3
