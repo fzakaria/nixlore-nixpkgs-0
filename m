@@ -1,17 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
-Date: Tue, 08 Dec 2026 10:11:53 +0000
-Message-ID: <598551.rc4839126213@nixpkgs.nixlore.dev>
-In-Reply-To: <598551.rc4838589756@nixpkgs.nixlore.dev>
-References: <598551@nixpkgs.nixlore.dev> <598551.rc4838589756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitsas: 5.11.1 -> 5.12
+Date: Tue, 08 Dec 2026 10:38:34 +0000
+Message-ID: <598477.c7514275916@nixpkgs.nixlore.dev>
+In-Reply-To: <598477@nixpkgs.nixlore.dev>
+References: <598477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551#discussion_r4839126213
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598477#issuecomment-7514275916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
-
-Since I feel like backporting this PR, would removing the `gitMinimal` here constitute a breaking change of the `<pkg>.override` interface?
+Successfully created backport PR for `release-26.11`:
+- #599167
