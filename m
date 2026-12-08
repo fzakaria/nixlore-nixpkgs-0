@@ -1,12 +1,12 @@
 From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hypriv: init at 0.1.0
-Date: Tue, 08 Dec 2026 13:23:23 +0000
-Message-ID: <599049.r6241428218@nixpkgs.nixlore.dev>
-In-Reply-To: <599049@nixpkgs.nixlore.dev>
-References: <599049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprscreenshot: init at 0.1.0
+Date: Tue, 08 Dec 2026 13:24:54 +0000
+Message-ID: <599005.r6241453767@nixpkgs.nixlore.dev>
+In-Reply-To: <599005@nixpkgs.nixlore.dev>
+References: <599005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599049#pullrequestreview-6241428218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005#pullrequestreview-6241453767
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
