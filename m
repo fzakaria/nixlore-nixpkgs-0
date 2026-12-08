@@ -1,77 +1,54 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libid3tag through 0.16.4 Integer Overflow via id3_parse_latin1
-Date: Tue, 08 Dec 2026 14:15:58 +0000
-Message-ID: <599340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] foxotron: Mark borked and known-vulnerable
+Date: Tue, 08 Dec 2026 14:16:01 +0000
+Message-ID: <599341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599340
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599341
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3858)
+Being dropped on unstable: #598917
 
-## [CVE-2026-145361](https://tracker.security.nixos.org/suggestions/by-id/85267) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145361))
+https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+state%3Aopen+label%3A"1.severity%3A+security"+assimp
 
-**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+## Things done
 
-**libid3tag through 0.16.4 Integer Overflow via id3_parse_latin1**
-libid3tag through 0.16.4 contains an integer overflow vulnerability in id3_parse_latin1() in src/parse.c that lets attackers trigger a heap buffer overflow when malloc(length + 1) wraps to zero. Attackers can supply a crafted MP3, WAV, or AIFF file with about 4 MB of compressed ID3v2.3 URL, UFID, PRIV, or POPM frame data to crash applications on 64-bit Windows builds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human :green_heart:, `#NoAI`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### References
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- https://codeberg.org/tenacityteam/libid3tag (`product`)
-- https://codeberg.org/tenacityteam/libid3tag/pulls/67 (`patch`)
-- https://codeberg.org/tenacityteam/libid3tag/src/tag/0.16.4/src/parse.c#L117-L119 (`technical-description`)
-- https://codeberg.org/tenacityteam/libid3tag/commit/7aa0aba7dc70c8f00bc1a921a3b485ca481d96bf (`patch`)
-- [VulnCheck Advisory: libid3tag through 0.16.4 Integer Overflow via id3_parse_latin1](https://www.vulncheck.com/advisories/libid3tag-through-0.16.4-integer-overflow-via-id3-parse-latin1) (`third-party-advisory`)
-- https://github.com/ojaneri/security-advisories/blob/main/advisories/libid3tag-integer-overflow-string-alloc.md (`technical-description`)
-
-## Affected packages
-
-- `libid3tag` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libid3tag+in%3Atitle))
-  - 0.16.4@master
-  - 0.16.4@release-26.05
-  - 0.16.4@release-26.11
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599340
+GitHub: https://github.com/NixOS/nixpkgs/pull/599341
+base-commit: a27eab8ee1dcc5416c5f615f2d15b9b7aaace770
