@@ -1,33 +1,15 @@
-From: "b-rodrigues" <brodriguesco@protonmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.connectivity: fix build
-Date: Tue, 08 Dec 2026 09:43:55 +0000
-Message-ID: <599148.patch.f53483eda71e@nixpkgs.nixlore.dev>
-In-Reply-To: <599148@nixpkgs.nixlore.dev>
-References: <599148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tether: 0.3.7 -> 0.3.9
+Date: Tue, 08 Dec 2026 09:50:36 +0000
+Message-ID: <599130.merged.1796723436@nixpkgs.nixlore.dev>
+In-Reply-To: <599130@nixpkgs.nixlore.dev>
+References: <599130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599148/commits/f53483eda71e475ebcbcb27abea5e09292f1f5e5
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599130
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 3c1163538ad5..c9d2af498618 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -681,6 +681,10 @@ let
-     clustermq = [ pkgs.pkg-config ];
-     coga = [ pkgs.gsl ]; # for gsl-config
-     coinclp = [ pkgs.pkg-config ];
-+    connectivity = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     cpp11bigwig = [ pkgs.curl ]; # for curl-config
-     crc32c = [
-       pkgs.which
+Merged into master as 5ac748acfcb7e05081c004b9ad17ab7dd8295187.
