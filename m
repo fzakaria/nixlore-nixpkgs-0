@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.httpx2: 2.16.2 -> 2.18.1
-Date: Tue, 08 Dec 2026 19:18:41 +0000
-Message-ID: <599541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.httpcore2: 2.16.2 -> 2.18.1
+Date: Tue, 08 Dec 2026 19:18:42 +0000
+Message-ID: <599541.patch.203a23ce6a70@nixpkgs.nixlore.dev>
+In-Reply-To: <599541@nixpkgs.nixlore.dev>
+References: <599541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599541/commits/203a23ce6a70d79e3c94f0eaaca189397bd1afc3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/pydantic/httpx2/compare/v2.16.2...v2.18.1
 
-Changelog: https://github.com/pydantic/httpx2/blob/v2.18.1/src/httpx2/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/pydantic/httpx2/blob/v2.18.1/src/httpcore2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599541
-base-commit: 83fd7164026a53fc0023260fc6ad662510f6fd95
+ pkgs/development/python-modules/httpcore2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httpcore2/default.nix b/pkgs/development/python-modules/httpcore2/default.nix
+index b85187205c16..a332e2e53d3f 100644
+--- a/pkgs/development/python-modules/httpcore2/default.nix
++++ b/pkgs/development/python-modules/httpcore2/default.nix
+@@ -30,14 +30,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "httpcore2";
+-  version = "2.16.2";
++  version = "2.18.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "httpx2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2wvTzI8E+/QLzlwPKWLqI6uxgGTP6/9Sb2/q4u872tw=";
++    hash = "sha256-ydotOA0Sh+Me/9RHhA3xgFWVvwG1+P+h7T8lLf2ggYs=";
+   };
+ 
+   postPatch = ''
