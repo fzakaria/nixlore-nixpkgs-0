@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: monica: security issues =<5.0.0-beta.5
-Date: Tue, 08 Dec 2026 14:06:47 +0000
-Message-ID: <599295@nixpkgs.nixlore.dev>
+Subject: writefreely: security issues =< 0.17.3
+Date: Tue, 08 Dec 2026 14:07:17 +0000
+Message-ID: <599296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599296
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3819)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3820)
 
-## [CVE-2026-142257](https://tracker.security.nixos.org/suggestions/by-id/83260) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142257))
+## [CVE-2026-142285](https://tracker.security.nixos.org/suggestions/by-id/83484) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142285))
 
 **5.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,39 +49,39 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Monica 5.0.0-beta.1 through 5.0.0-beta.5 Stored XSS via Document cdn_url**
-Monica 5.0.0-beta.1 through 5.0.0-beta.5 contains a stored cross-site scripting vulnerability that allows authenticated vault editors to inject scripts by storing javascript: URLs as a contact document's cdn_url when Uploadcare storage is configured. When another vault member, including view-only members, clicks the Download link rendered by Documents.vue, the script runs in the Monica origin with that member's session.
+**WriteFreely through 0.17.3 Stored XSS via XML Post Raw View**
+WriteFreely through 0.17.3 contains a stored cross-site scripting vulnerability that allows authenticated authors to execute scripts by publishing XHTML-namespaced post bodies served unescaped as application/xml. Attackers can send the .xml post link handled by handleViewPost or viewCollectionPost to administrators, running script in their session to read or change posts and settings.
 
 ### References
 
-- https://github.com/monicahq/monica/blob/v5.0.0-beta.5/resources/js/Shared/Modules/Documents.vue#L55 (`technical-description`)
-- [VulnCheck Advisory: Monica 5.0.0-beta.1 through 5.0.0-beta.5 Stored XSS via Document cdn_url](https://www.vulncheck.com/advisories/monica-5.0.0-beta.1-through-5.0.0-beta.5-stored-xss-via-document-cdn-url) (`third-party-advisory`)
-- https://github.com/monicahq/monica/blob/v5.0.0-beta.5/app/Domains/Contact/ManageDocuments/Services/UploadFile.php#L18-L32 (`technical-description`)
-- https://github.com/monicahq/monica/blob/v5.0.0-beta.5/app/Domains/Contact/ManageDocuments/Web/ViewHelpers/ModuleDocumentsViewHelper.php#L40-L45 (`technical-description`)
+- https://github.com/writefreely/writefreely/blob/v0.17.3/posts.go#L326-L336 (`technical-description`)
+- https://github.com/writefreely/writefreely/blob/v0.17.3/posts.go#L481-L501 (`technical-description`)
+- https://github.com/writefreely/writefreely/blob/v0.17.3/posts.go#L1626-L1643 (`technical-description`)
+- [VulnCheck Advisory: WriteFreely through 0.17.3 Stored XSS via XML Post Raw View](https://www.vulncheck.com/advisories/writefreely-through-0.17.3-stored-xss-via-xml-post-raw-view) (`third-party-advisory`)
 
-## [CVE-2026-142258](https://tracker.security.nixos.org/suggestions/by-id/83495) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142258))
+## [CVE-2026-142284](https://tracker.security.nixos.org/suggestions/by-id/83709) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142284))
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -96,21 +96,26 @@ Monica 5.0.0-beta.1 through 5.0.0-beta.5 contains a stored cross-site scripting 
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Monica 5.0.0-beta.1 through 5.0.0-beta.5 IDOR Uploadcare File Deletion via UploadFile**
-Monica 5.0.0-beta.1 through 5.0.0-beta.5 contains an insecure direct object reference vulnerability that allows vault editors to delete other users' Uploadcare files by supplying their uuid. Attackers can register another account's file uuid in their own vault via UploadFile.php, then delete it so DeleteFileInStorage permanently removes it.
+**WriteFreely through 0.17.3 Cross-Site Request Forgery via Post API**
+WriteFreely through 0.17.3 contains a cross-site request forgery vulnerability in the newPost and existingPost handlers that allows attackers to publish or edit posts as a logged-in user. Attackers can lure users to a malicious page submitting form-encoded requests to /api/posts, where the SameSite=None session cookie authenticates them, to publish or overwrite blog posts.
 
 ### References
 
-- https://github.com/monicahq/monica/blob/v5.0.0-beta.5/app/Domains/Contact/ManageDocuments/Services/UploadFile.php#L18-L88 (`technical-description`)
-- [VulnCheck Advisory: Monica 5.0.0-beta.1 through 5.0.0-beta.5 IDOR Uploadcare File Deletion via UploadFile](https://www.vulncheck.com/advisories/monica-5.0.0-beta.1-through-5.0.0-beta.5-idor-uploadcare-file-deletion-via-uploadfile) (`third-party-advisory`)
-- https://github.com/monicahq/monica/blob/v5.0.0-beta.5/app/Domains/Contact/ManageDocuments/Listeners/DeleteFileInStorage.php#L58-L73 (`technical-description`)
+- https://github.com/writefreely/writefreely/blob/v0.17.3/posts.go#L565-L590 (`technical-description`)
+- https://github.com/writefreely/writefreely/blob/v0.17.3/session.go#L42-L51 (`technical-description`)
+- https://github.com/writefreely/writefreely/blob/v0.17.3/routes.go#L159-L164 (`technical-description`)
+- [VulnCheck Advisory: WriteFreely through 0.17.3 Cross-Site Request Forgery via Post API](https://www.vulncheck.com/advisories/writefreely-through-0.17.3-cross-site-request-forgery-via-post-api) (`third-party-advisory`)
 
 ## Affected packages
 
-- `monica` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+monica+in%3Atitle))
-  - 4.1.2@master
-  - 4.1.2@release-26.05
-  - 4.1.2@release-26.11
+- `writefreely` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+writefreely+in%3Atitle))
+  - 0.17.3@master
+  - 0.17.3@release-26.05
+  - 0.17.3@release-26.11
+
+## Affected package maintainers
+
+@soopyc
 
 # Next steps
 
@@ -118,4 +123,4 @@ Monica 5.0.0-beta.1 through 5.0.0-beta.5 contains an insecure direct object refe
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599295
+GitHub: https://github.com/NixOS/nixpkgs/issues/599296
