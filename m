@@ -1,46 +1,45 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "xxxxdc" <xxxxdc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_libglycin:_2.2.3_=E2=86=92_2.2.6?=
-Date: Tue, 08 Dec 2026 06:11:03 +0000
-Message-ID: <599079.patch.2a7dc969faf3@nixpkgs.nixlore.dev>
-In-Reply-To: <599079@nixpkgs.nixlore.dev>
-References: <599079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fontforge: backport CVE-2026-139880
+Date: Tue, 08 Dec 2026 06:12:47 +0000
+Message-ID: <599080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599079/commits/2a7dc969faf32a7efb40d955223652ac497bb20b
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599080
+X-GitHub-Login: xxxxdc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libglycin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Motivation for this change
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index e9e6554fd0f9..069c2e589f55 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -31,7 +31,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libglycin";
--  version = "2.2.3";
-+  version = "2.2.6";
- 
-   outputs = [
-     "out"
-@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-p2d3ZEL84f6nvaAXi0xEPSQcM6xy4O+DxuBsrqqn2fo=";
-+    hash = "sha256-ahFKoRF+wte9V4yM79I12ZMwTe39GmJXXcMb6aFGt5E=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-S0jj5wtrtwmlZcGXQd6FZMBOTb1Lto5Tj4+lsavZUTg=";
-+    hash = "sha256-wp/KZSiTdw3vJDZwh8UpvuJRXu/9vpCC/J3q0HhIa6c=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/issues/596256
+
+https://github.com/fontforge/fontforge/commit/fc1f2ba2f7a997b2d1e62beb77c849210a2af506
+
+## Things done
+
+```json
+{
+  "CVE": "CVE-2026-139880",
+  "Upstream": "https://github.com/fontforge/fontforge/commit/fc1f2ba2f7a997b2d1e62beb77c849210a2af506",
+  "Tracking": "https://github.com/NixOS/nixpkgs/issues/596256",
+  "Validation target": "release-26.11 / 20251009",
+  "Validation": {
+    "build": "pass",
+    "ordinary_local_check": "Ordinary PCF glyph import",
+    "ordinary_local_check_outcome": "pass"
+  },
+  "Requested release branches": [
+    "release-26.05",
+    "release-26.11"
+  ],
+  "Automation": [
+    "ExPRESS",
+    "OpenAI Codex (GPT-6)"
+  ]
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599080
+base-commit: d3f0b1b920550bfdd2cb17d56acdf28304a6e2d4
