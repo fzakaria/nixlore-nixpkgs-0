@@ -1,54 +1,58 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.11] foxotron: Mark borked and known-vulnerable
-Date: Tue, 08 Dec 2026 14:16:01 +0000
-Message-ID: <599341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foxotron: Mark borked and known-vulnerable
+Date: Tue, 08 Dec 2026 14:16:02 +0000
+Message-ID: <599341.patch.3ccbb86f0125@nixpkgs.nixlore.dev>
+In-Reply-To: <599341@nixpkgs.nixlore.dev>
+References: <599341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599341/commits/3ccbb86f0125c18385511b7b3d7cf6924822f16a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being dropped on unstable: #598917
-
-https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+state%3Aopen+label%3A"1.severity%3A+security"+assimp
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599341
-base-commit: a27eab8ee1dcc5416c5f615f2d15b9b7aaace770
+ pkgs/by-name/fo/foxotron/package.nix | 29 ++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/pkgs/by-name/fo/foxotron/package.nix b/pkgs/by-name/fo/foxotron/package.nix
+index 249ebbc03893..5bbfc5760794 100644
+--- a/pkgs/by-name/fo/foxotron/package.nix
++++ b/pkgs/by-name/fo/foxotron/package.nix
+@@ -109,6 +109,35 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.unlicense;
+     maintainers = with lib.maintainers; [ OPNA2608 ];
+     platforms = lib.platforms.all;
++    broken = stdenv.hostPlatform.isLinux; # GCC bump borked smth in vendored assimp
++    knownVulnerabilities = [
++      # vendored assimp 6.0.4
++      "CVE-2026-10197"
++      "CVE-2026-10198"
++      "CVE-2026-10199"
++      "CVE-2026-10200"
++      "CVE-2026-10201"
++      "CVE-2026-10229"
++      "CVE-2026-10230"
++      "CVE-2026-10231"
++      "CVE-2026-10232"
++      "CVE-2026-10233"
++      "CVE-2026-108573"
++      "CVE-2026-111128"
++      "CVE-2026-129477"
++      "CVE-2026-129478"
++      "CVE-2026-129479"
++      "CVE-2026-129480"
++      "CVE-2026-134779"
++      "CVE-2026-134781"
++      "CVE-2026-134782"
++      "CVE-2026-136172"
++      "CVE-2026-136197"
++      "CVE-2026-136198"
++      "CVE-2026-136909"
++      "CVE-2026-137092"
++      "CVE-2026-138382"
++    ];
+     mainProgram = "Foxotron";
+   };
+ })
