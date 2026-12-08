@@ -1,47 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hvt: 0.4.0 -> 0.4.1
-Date: Tue, 08 Dec 2026 16:12:58 +0000
-Message-ID: <599466.patch.88421c95faad@nixpkgs.nixlore.dev>
-In-Reply-To: <599466@nixpkgs.nixlore.dev>
-References: <599466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ocamlPackages.caqti: modernize and fix license
+Date: Tue, 08 Dec 2026 16:13:42 +0000
+Message-ID: <599467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599466/commits/88421c95faad14f774f09346acbc910d9c7667d5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599467
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/affolter-engineering/hvt/compare/0.4.0...0.4.1
+Bot-based backport to `release-26.05`, triggered by a label in #599383.
 
-Changelog: https://github.com/affolter-engineering/hvt/releases/tag/0.4.1
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/hv/hvt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/hv/hvt/package.nix b/pkgs/by-name/hv/hvt/package.nix
-index 8ee7ddc55326..95bb4eccea38 100644
---- a/pkgs/by-name/hv/hvt/package.nix
-+++ b/pkgs/by-name/hv/hvt/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hvt";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "affolter-engineering";
-     repo = "hvt";
-     tag = finalAttrs.version;
--    hash = "sha256-1WV/ioc6ZpatKFH16BA2uBCo1S8UhLC0l8I/d3EutB4=";
-+    hash = "sha256-MMy7EGjMz8m4/fRyS3IU/FQX6QaBR7XA1k8bl9okYoM=";
-   };
- 
--  cargoHash = "sha256-7omC/Z17n5v/Bt4LTj3RfjZAptRS6majaoRGyJ4Fw08=";
-+  cargoHash = "sha256-Dvsv8cCvtX8wLATIOZZCkEQ/imHPxyS8PVz52mn62/8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/599467
+base-commit: d61a98b17c970e8ae1a536a96e0f5b6e540a6d4c
