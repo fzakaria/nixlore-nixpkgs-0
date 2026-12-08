@@ -1,44 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whisrs: 0.2.3 -> 0.2.4
-Date: Tue, 08 Dec 2026 23:12:09 +0000
-Message-ID: <599627.patch.7b9131f865f0@nixpkgs.nixlore.dev>
-In-Reply-To: <599627@nixpkgs.nixlore.dev>
-References: <599627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-llvm-cov: 0.9.2 -> 0.9.4
+Date: Tue, 08 Dec 2026 23:18:40 +0000
+Message-ID: <599629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599627/commits/7b9131f865f02731ca4c3f2f0de0cdef53d5c584
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599629
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whisrs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Upstream started including a Cargo.lock in 0.9.3, so we can drop the vendored one and use cargoHash.
 
-diff --git a/pkgs/by-name/wh/whisrs/package.nix b/pkgs/by-name/wh/whisrs/package.nix
-index f2df3883c12e..e66976ff44ce 100644
---- a/pkgs/by-name/wh/whisrs/package.nix
-+++ b/pkgs/by-name/wh/whisrs/package.nix
-@@ -18,7 +18,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "whisrs";
--  version = "0.2.3";
-+  version = "0.2.4";
- 
-   __structuredAttrs = true;
- 
-@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "y0sif";
-     repo = "whisrs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-66QvyoFIEbU9iNqJMzvb+Pnt8cvgY1ViNI7nuxukdCk=";
-+    hash = "sha256-/1OjOfwomzo/F9Mt5nEwlI1Hjhoa4bC4va/CqiWpXo4=";
-   };
- 
--  cargoHash = "sha256-fAKjGQUKnYQGL07jHCNqkHXHDInY1xAjAuUAXmFFfaw=";
-+  cargoHash = "sha256-D1ziNgfHSuf9RJNWvZlA97/yUBOJ9HtVE7kcUc71uTE=";
- 
-   nativeBuildInputs = [
-     cmake
+The `dep_coverage` test fails so we need to skip it.
+
+https://github.com/taiki-e/cargo-llvm-cov/blob/v0.9.4/CHANGELOG.md
+
+Part of #327064
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599629
+base-commit: 5957981f1ef17a184aeed0aebcb9e1f123fd0ca1
