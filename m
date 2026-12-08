@@ -1,52 +1,36 @@
-From: "fclairamb" <fclairamb@users.noreply.github.com>
+From: "Florent Clairambault" <florent.clairambault@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] solidping: init at 0.65.0
-Date: Tue, 08 Dec 2026 09:00:47 +0000
-Message-ID: <599126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add fclairamb
+Date: Tue, 08 Dec 2026 09:00:48 +0000
+Message-ID: <599126.patch.a355a16812e3@nixpkgs.nixlore.dev>
+In-Reply-To: <599126@nixpkgs.nixlore.dev>
+References: <599126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599126/commits/a355a16812e3f5e81b9bcf09a4426fd5833349aa
 X-GitHub-Login: fclairamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.solidping.io
-https://github.com/fclairamb/solidping
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599126
-base-commit: 306957ccc52a3f3da2fef37a8e0e56890045b64e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ea8e57cfe09c..ba5dde52b31c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9503,6 +9503,12 @@
+     githubId = 62179193;
+     name = "Francesco Carmelo Capria";
+   };
++  fclairamb = {
++    email = "florent@solidping.io";
++    github = "fclairamb";
++    githubId = 1743394;
++    name = "Florent Clairambault";
++  };
+   fd = {
+     email = "simon.menke@gmail.com";
+     github = "fd";
