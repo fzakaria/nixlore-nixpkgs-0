@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pirate-radio-launcher: init at 0.14.0
-Date: Tue, 08 Dec 2026 16:48:24 +0000
-Message-ID: <598414.rc4844310343@nixpkgs.nixlore.dev>
-In-Reply-To: <598414.rc4844184626@nixpkgs.nixlore.dev>
-References: <598414@nixpkgs.nixlore.dev> <598414.rc4844184626@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 16:58:33 +0000
+Message-ID: <598414.rc4844449954@nixpkgs.nixlore.dev>
+In-Reply-To: <598414.patch.4d53bc0a2fe5@nixpkgs.nixlore.dev>
+References: <598414@nixpkgs.nixlore.dev> <598414.patch.4d53bc0a2fe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598414#discussion_r4844310343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598414#discussion_r4844449954
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,45 +15,40 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/pi/pirate-radio-launcher/package.nix b/pkgs/by-name/pi/pirate-radio-launcher/package.nix
 > @@ -0,0 +1,62 @@
 > [...]
+> +    runHook preInstall
 > +
-> +  meta = {
-> +    description = "Unofficial launcher for the game Knockout City";
-> +    homepage = "https://kocity.cc/launcher";
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    license = lib.licenses.unfree;
-> +    maintainers = [ lib.maintainers.liamthexpl0rer ];
-> +    mainProgram = "launcher";
+> +    mkdir $out
+> +    mv usr/* $out
+> +
+> +    runHook postInstall
+> +  '';
+> +
 
-A quick diff suggestion, if you decide to rename it: 
+We need an `updateScript` regex here, or else the update bot will look for a new version and find upstream tags that do not match and it will fail with a 404. 
 
 ```diff
 --- a/pkgs/by-name/pi/pirate-radio-launcher/package.nix
 +++ b/pkgs/by-name/pi/pirate-radio-launcher/package.nix
-@@ -47,6 +47,17 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir $out
-     mv usr/* $out
+@@ -11,6 +11,7 @@
+   cairo,
+   webkitgtk_4_1,
+   libsoup_3,
++  nix-update-script,
+ }:
  
-+    mv $out/bin/launcher $out/bin/pirate-radio-launcher
-+    for icon in $out/share/icons/hicolor/*/apps/launcher.png; do
-+      mv "$icon" "$(dirname "$icon")/pirate-radio-launcher.png"
-+    done
-+    mv "$out/share/applications/Pirate Radio Launcher.desktop" \
-+      $out/share/applications/pirate-radio-launcher.desktop
-+    substituteInPlace $out/share/applications/pirate-radio-launcher.desktop \
-+      --replace-fail "Exec=launcher" "Exec=pirate-radio-launcher" \
-+      --replace-fail "StartupWMClass=launcher" "StartupWMClass=pirate-radio-launcher" \
-+      --replace-fail "Icon=launcher" "Icon=pirate-radio-launcher"
-+
+ stdenv.mkDerivation (finalAttrs: {
+@@ -50,6 +51,13 @@ stdenv.mkDerivation (finalAttrs: {
      runHook postInstall
    '';
  
-@@ -56,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
-     maintainers = [ lib.maintainers.liamthexpl0rer ];
--    mainProgram = "launcher";
-+    mainProgram = "pirate-radio-launcher";
-     platforms = [ "x86_64-linux" ];
-   };
- })
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^launcher-v([0-9.]+)$"
++    ];
++  };
++
+   meta = {
+     description = "Unofficial launcher for the game Knockout City";
+     homepage = "https://kocity.cc/launcher";
 ```
