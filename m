@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-olm: 1.10.2 -> 1.11.0
-Date: Tue, 08 Dec 2026 09:27:11 +0000
-Message-ID: <599030.c7512411111@nixpkgs.nixlore.dev>
-In-Reply-To: <599030@nixpkgs.nixlore.dev>
-References: <599030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-server: 0.13.1 -> 0.13.2
+Date: Tue, 08 Dec 2026 09:33:08 +0000
+Message-ID: <598999.c7512591650@nixpkgs.nixlore.dev>
+In-Reply-To: <598999@nixpkgs.nixlore.dev>
+References: <598999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599030#issuecomment-7512411111
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598999#issuecomment-7512591650
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 599030`
-Commit: [`555f8d560bc44b1cd12b2fb1c7236fa803bb2ac1`](https://github.com/NixOS/nixpkgs/commit/555f8d560bc44b1cd12b2fb1c7236fa803bb2ac1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/555f8d560bc44b1cd12b2fb1c7236fa803bb2ac1..pull/599030/head))
-Merge: [`86924932fccda34a26a1e8ba61fa130f56cb545b`](https://github.com/NixOS/nixpkgs/commit/86924932fccda34a26a1e8ba61fa130f56cb545b)
+Command: `nixpkgs-review pr 598999`
+Commit: [`b5303c9740a0d9d04fe0a33dedcfdf99b9191a8b`](https://github.com/NixOS/nixpkgs/commit/b5303c9740a0d9d04fe0a33dedcfdf99b9191a8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5303c9740a0d9d04fe0a33dedcfdf99b9191a8b..pull/598999/head))
+Merge: [`70a2ba9a1dc936dd11517c1af7f065a9c79a369e`](https://github.com/NixOS/nixpkgs/commit/70a2ba9a1dc936dd11517c1af7f065a9c79a369e)
 
-Triggered by @jackrosenberg (56937175)
-Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/48028394759/attempts/1
+Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/48027758612/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- fosrl-olm
+  :white_check_mark: 3 packages built:
+
+- prime-server
+- valhalla
+- osmscout-server
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- fosrl-olm
+  :white_check_mark: 3 packages built:
+
+- prime-server
+- valhalla
+- osmscout-server
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
 
-- fosrl-olm
+  :white_check_mark: 2 packages built:
+
+- prime-server
+- valhalla
