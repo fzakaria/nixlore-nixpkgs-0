@@ -1,27 +1,15 @@
-From: "r1w1s1" <r1w1s1@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprscreenshot: init at 0.1.0
-Date: Tue, 08 Dec 2026 11:47:16 +0000
-Message-ID: <599005.rc4840243277@nixpkgs.nixlore.dev>
-In-Reply-To: <599005.rc4839187454@nixpkgs.nixlore.dev>
-References: <599005@nixpkgs.nixlore.dev> <599005.rc4839187454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: fix the passthru test with cudaSupport
+Date: Tue, 08 Dec 2026 12:05:06 +0000
+Message-ID: <598986.c7516332597@nixpkgs.nixlore.dev>
+In-Reply-To: <598986@nixpkgs.nixlore.dev>
+References: <598986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005#discussion_r4840243277
-X-GitHub-Login: r1w1s1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598986#issuecomment-7516332597
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprscreenshot/package.nix b/pkgs/by-name/hy/hyprscreenshot/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    patchelf --add-rpath ${lib.makeLibraryPath [ tesseract ]} $out/bin/.hyprscreenshot-wrapped
-> +  '';
-> +
-> +  meta = {
-> +    description = "Screenshot utility for Wayland";
-> +    homepage = "https://github.com/hyprwm/hyprscreenshot";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ r1w1s1 ];
-
-Added, thanks!
+Thanks for testing! The libomp crash on darwin is fixed separately in #598913.
