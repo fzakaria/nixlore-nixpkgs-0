@@ -1,53 +1,114 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphify: 0.9.91 -> 0.9.128
-Date: Tue, 08 Dec 2026 22:21:25 +0000
-Message-ID: <599601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphify: 0.9.91 -> 0.9.128
+Date: Tue, 08 Dec 2026 22:21:26 +0000
+Message-ID: <599601.patch.b6be40b95248@nixpkgs.nixlore.dev>
+In-Reply-To: <599601@nixpkgs.nixlore.dev>
+References: <599601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599601/commits/b6be40b95248268c347ae15db2cbdd4cf741ca3e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.128
-
-fixes: #599429 and relates to https://nvd.nist.gov/vuln/detail/cve-2026-144587
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599601
-base-commit: 4af105f56014f23671523bad6683a056433716c5
+ pkgs/by-name/gr/graphify/package.nix | 39 +++++++++++++++++++++++++---
+ 1 file changed, 36 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/graphify/package.nix b/pkgs/by-name/gr/graphify/package.nix
+index b8332a95533b..3e8b8a57fcd0 100644
+--- a/pkgs/by-name/gr/graphify/package.nix
++++ b/pkgs/by-name/gr/graphify/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "graphify";
+-  version = "0.9.91";
++  version = "0.9.128";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Graphify-Labs";
+     repo = "graphify";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rVR7VNV95vrftrym4gBG6Tib4Dae4fIYnTO0X0dkZIk=";
++    hash = "sha256-dAywUilkOUHC37PUsevDgoD9ooNuE4v6AlnS09B+LEk=";
+   };
+ 
+   build-system = [
+@@ -35,6 +35,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     [
+       networkx
+       numpy
++      pyyaml
+       rapidfuzz
+       tree-sitter
+     ]
+@@ -79,33 +80,65 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     commonlisp = [
+       tree-sitter-grammars.tree-sitter-commonlisp
+     ];
++    gemini = [
++      openai
++      tiktoken
++    ];
++    google = [
++      openpyxl
++    ];
++    kimi = [
++      openai
++      tiktoken
++    ];
+     leiden = [
+-      graspologic
++      graspologic-native
+     ];
+     mcp = [
++      anyio
+       mcp
+       starlette
+     ];
+     neo4j = [
+       neo4j
+     ];
++    ocaml = [
++      tree-sitter-grammars.tree-sitter-ocaml
++    ];
+     office = [
+       openpyxl
+       python-docx
+     ];
++    ollama = [
++      openai
++    ];
+     openai = [
+       openai
+       tiktoken
+     ];
++    pascal = [
++      tree-sitter-grammars.tree-sitter-pascal
++    ];
+     pdf = [
+       markdownify
+       pypdf
+     ];
+     postgres = [
+       psycopg
++      tree-sitter-sql
++    ];
++    robot = [
++      robotframework
++    ];
++    sql = [
++      tree-sitter-sql
+     ];
+     svg = [
+       matplotlib
++      pillow
++    ];
++    terraform = [
++      tree-sitter-grammars.tree-sitter-hcl
+     ];
+     video = [
+       faster-whisper
