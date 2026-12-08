@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/darwin: allow broader libLLVM names in bootstrap tools
-Date: Tue, 08 Dec 2026 15:23:28 +0000
-Message-ID: <597670.merged.1796743408@nixpkgs.nixlore.dev>
-In-Reply-To: <597670@nixpkgs.nixlore.dev>
-References: <597670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak6-client: 6.0.0-beta5.1 -> 6.0.0-beta5.2
+Date: Tue, 08 Dec 2026 15:48:59 +0000
+Message-ID: <597631.c7522390593@nixpkgs.nixlore.dev>
+In-Reply-To: <597631@nixpkgs.nixlore.dev>
+References: <597631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597670
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597631#issuecomment-7522390593
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d8bf418ce4537e4f6d09ecf1d82c80800c4aa48.
+Manual backport for 26.05 https://github.com/NixOS/nixpkgs/pull/599389.
