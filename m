@@ -1,12 +1,12 @@
 From: "yihanwu1024" <48046869+yihanwu1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] thunderbird-latest-unwrapped: 161.0 -> 162.0
-Date: Tue, 08 Dec 2026 20:12:38 +0000
-Message-ID: <599559.patch.93d0c710dd4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] thunderbird-153-unwrapped: 153.7.0esr -> 153.9.0esr
+Date: Tue, 08 Dec 2026 20:12:39 +0000
+Message-ID: <599559.patch.034440f2b3c0@nixpkgs.nixlore.dev>
 In-Reply-To: <599559@nixpkgs.nixlore.dev>
 References: <599559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599559/commits/93d0c710dd4f0ae12ccf6d6ad8779575f0d07dea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599559/commits/034440f2b3c0e43657c46f10904fb34c1dba05e1
 X-GitHub-Login: yihanwu1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 751ab55b5baf..57f536a25694 100644
+index 57f536a25694..b89b6d75a599 100644
 --- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
 +++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -86,8 +86,8 @@ rec {
-   thunderbird = thunderbird-latest;
+@@ -100,8 +100,8 @@ rec {
+   thunderbird-153 = common {
+     applicationName = "Thunderbird ESR";
  
-   thunderbird-latest = common {
--    version = "161.0";
--    sha512 = "8570e4a92c79a7f9fe4d90cba9d8eb6be50c6089520330ed56686f0b31de2067361e2f834960ce222ee96076c7a897323d18235029003bdf27d7c5b3b4543a43";
-+    version = "162.0";
-+    sha512 = "f67bf77d376073a8026a5af581d2bc4cba077c5bab2b560d2c02b2cc7709ec550ad5ef5f3f8efd08ff22094a69b2c1cb79437d442ff71aaea654b2f098021205";
+-    version = "153.7.0esr";
+-    sha512 = "fb963b005cfb255c607acab81762d385a0768dff2c09ce3f373f6d7f6fd04c3448bfe526aef1f772775f2a779e5d85457ec9989316fd6d82e7a620621429bef3";
++    version = "153.9.0esr";
++    sha512 = "906f3718a42eadfc6df609064bef6df3e5cde730295ef97594d83951d6579a5698e5e86b4fc09584b827a5d214ef6055bc505dd59be47999801f24becaa14568";
  
      updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-latest";
+       attrPath = "thunderbirdPackages.thunderbird-153";
