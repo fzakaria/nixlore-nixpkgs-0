@@ -1,15 +1,27 @@
-From: "nicegamer7" <nicegamer7@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] museum: 1.3.70 -> 1.3.71
-Date: Tue, 08 Dec 2026 14:24:04 +0000
-Message-ID: <598737.c7519968401@nixpkgs.nixlore.dev>
-In-Reply-To: <598737@nixpkgs.nixlore.dev>
-References: <598737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mendeley: 2.150.0 -> 2.153.0
+Date: Tue, 08 Dec 2026 14:30:33 +0000
+Message-ID: <598743.c7520155246@nixpkgs.nixlore.dev>
+In-Reply-To: <598743@nixpkgs.nixlore.dev>
+References: <598743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598737#issuecomment-7519968401
-X-GitHub-Login: nicegamer7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598743#issuecomment-7520155246
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598743`
+Commit: `63856413018dbbe4c1b0cbadd2634b742dbdb450`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mendeley
