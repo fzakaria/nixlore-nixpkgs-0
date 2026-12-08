@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trillian: 1.8.0 -> 1.8.1
-Date: Tue, 08 Dec 2026 15:51:24 +0000
-Message-ID: <599398.patch.72abb744a9a8@nixpkgs.nixlore.dev>
-In-Reply-To: <599398@nixpkgs.nixlore.dev>
-References: <599398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dhcpdump: 2.01 -> 2.02
+Date: Tue, 08 Dec 2026 15:54:24 +0000
+Message-ID: <599411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599398/commits/72abb744a9a8d5f315e1aff50b47346bd2e5cdd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599411
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trillian/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/dhcpdump-org/dhcpdump/compare/v2.01...v2.02
 
-diff --git a/pkgs/by-name/tr/trillian/package.nix b/pkgs/by-name/tr/trillian/package.nix
-index dbe68e0e70a2..f472ae9a07ae 100644
---- a/pkgs/by-name/tr/trillian/package.nix
-+++ b/pkgs/by-name/tr/trillian/package.nix
-@@ -6,14 +6,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "trillian";
--  version = "1.8.0";
--  vendorHash = "sha256-Xr6qRnJmsDvWD3F6quECu+icYsSUM+I87OO099xfflM=";
-+  version = "1.8.1";
-+  vendorHash = "sha256-l9C+Lfjet3+KtAqWMk0Phzmxme0Au0fXnWYifKy1cdQ=";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "trillian";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-5pq2bvTujaxl7W+JswFYP1fbcV5Yd2uOqFRctiIpMv8=";
-+    sha256 = "sha256-7Ix6vJmz7oKO25flL5BR/KiyuAwY3mOLEvwoIuNVH/0=";
-   };
- 
-   subPackages = [
+Changelog: https://github.com/dhcpdump-org/dhcpdump/releases/tag/v2.02
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599411
+base-commit: bf34e03e2146352e5ed1dcc76602e43db284ffe8
