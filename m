@@ -1,15 +1,17 @@
-From: "plarpoon" <plarpoon@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] tutanota-desktop: 371.261123.0 -> 375.261202.1
-Date: Tue, 08 Dec 2026 23:21:55 +0000
-Message-ID: <599625.c7534491203@nixpkgs.nixlore.dev>
-In-Reply-To: <599625@nixpkgs.nixlore.dev>
-References: <599625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisrs: 0.2.3 -> 0.2.4
+Date: Tue, 08 Dec 2026 23:22:39 +0000
+Message-ID: <599627.r6251320736@nixpkgs.nixlore.dev>
+In-Reply-To: <599627@nixpkgs.nixlore.dev>
+References: <599627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599625#issuecomment-7534491203
-X-GitHub-Login: plarpoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599627#pullrequestreview-6251320736
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
