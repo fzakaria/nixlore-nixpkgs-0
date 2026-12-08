@@ -1,41 +1,17 @@
-From: "Nyan" <graphical.target@gmail.com>
+From: "b1tflyyyy" <b1tflyyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] numworks-udev-rules: unstable-2020-08-31 -> 0-unstable-2026-12-06
-Date: Tue, 08 Dec 2026 17:41:17 +0000
-Message-ID: <599502.patch.352b1f4737b7@nixpkgs.nixlore.dev>
-In-Reply-To: <599502@nixpkgs.nixlore.dev>
-References: <599502@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_antigravity-ide_2.9.0_=E2=86=92_2.10.0?=
+Date: Tue, 08 Dec 2026 17:46:14 +0000
+Message-ID: <599497.c7525742074@nixpkgs.nixlore.dev>
+In-Reply-To: <599497@nixpkgs.nixlore.dev>
+References: <599497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599502/commits/352b1f4737b7c760c868e0b464dbf1638cbc9f3a
-X-GitHub-Login: NyanCatForEver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599497#issuecomment-7525742074
+X-GitHub-Login: b1tflyyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds udev rule for the NumWorks scientific calculator (N0200)
----
- .../by-name/nu/numworks-udev-rules/50-numworks-calculator.rules | 1 +
- pkgs/by-name/nu/numworks-udev-rules/package.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+> I usually wait for the [@r-ryantm](https://github.com/r-ryantm) update because I do not have privileges to merge the PRs, but I can merge the [@r-ryantm](https://github.com/r-ryantm) one's through the nixpkgs-merge-bot. This allows me to merge them even when the other maintainers might be offline.
 
-diff --git a/pkgs/by-name/nu/numworks-udev-rules/50-numworks-calculator.rules b/pkgs/by-name/nu/numworks-udev-rules/50-numworks-calculator.rules
-index ab07de99718b..4261345ac06c 100644
---- a/pkgs/by-name/nu/numworks-udev-rules/50-numworks-calculator.rules
-+++ b/pkgs/by-name/nu/numworks-udev-rules/50-numworks-calculator.rules
-@@ -1,2 +1,3 @@
- SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="a291", TAG+="uaccess"
- SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="df11", TAG+="uaccess"
-+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="a51a", TAG+="uaccess"
-diff --git a/pkgs/by-name/nu/numworks-udev-rules/package.nix b/pkgs/by-name/nu/numworks-udev-rules/package.nix
-index 1903883ca604..fe9932743750 100644
---- a/pkgs/by-name/nu/numworks-udev-rules/package.nix
-+++ b/pkgs/by-name/nu/numworks-udev-rules/package.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "numworks-udev-rules";
--  version = "unstable-2020-08-31";
-+  version = "0-unstable-2026-12-06";
- 
-   udevRules = ./50-numworks-calculator.rules;
-   dontUnpack = true;
+Thx for the answer, but is there any sense to make an issue "request update" for antigravity? (since you usually wait for the @r-ryantm)
