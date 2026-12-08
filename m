@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] archisteamfarm: 6.3.11.7 -> 7.0.0.11
-Date: Tue, 08 Dec 2026 15:28:43 +0000
-Message-ID: <598982.merged.1796743723@nixpkgs.nixlore.dev>
-In-Reply-To: <598982@nixpkgs.nixlore.dev>
-References: <598982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
+Date: Tue, 08 Dec 2026 16:26:42 +0000
+Message-ID: <599003.c7523453460@nixpkgs.nixlore.dev>
+In-Reply-To: <599003@nixpkgs.nixlore.dev>
+References: <599003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598982
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#issuecomment-7523453460
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as e7437b30b72fc7c4eb612c9ee5b8770d491d660f.
+> I don’t really understand why a test fails for `python314Packages.imageio` on aarch64-darwin :
+> 
+> Failure log for imageio
+> ```
+> python3.14-imageio> =================================== FAILURES ===================================
+> python3.14-imageio> ___________________________ test_process_termination ___________________________
+> python3.14-imageio> 
+> python3.14-imageio> test_images = PosixPath('/nix/build/nix-3239-3731769007/source/.test_images')
+> python3.14-imageio> 
+>  python3.14-imageio>     @pytest.mark.skipif(IS_PYPY, reason="This test is flakey on Pypy.")
+> python3.14-imageio>     def test_process_termination(test_images):
+> ```
+> 
+> `imageio` does not have build failures [on hydra](https://hydra.nixos.org/job/nixpkgs/staging-next/python314Packages.imageio.aarch64-darwin)
+
+Just add `test_process_termination` to `disabledTests`. If it's flaky on PyPi, it'll be flaky for us.
+
+It's incredibly common to have tests that work when run by themselves on a development machine but fail on a busy server.
