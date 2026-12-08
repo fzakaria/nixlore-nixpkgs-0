@@ -1,27 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Tue, 08 Dec 2026 17:25:12 +0000
-Message-ID: <598757.rc4844820478@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.rc4826048998@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.rc4826048998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbake: 1.4.6 -> 1.5.0
+Date: Tue, 08 Dec 2026 20:08:32 +0000
+Message-ID: <598772.r6248614804@nixpkgs.nixlore.dev>
+In-Reply-To: <598772@nixpkgs.nixlore.dev>
+References: <598772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4844820478
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598772#pullrequestreview-6248614804
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
-> @@ -212,6 +212,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # Upstream installs opencl in /etc to support their CI, remove it from $out
-> +    # https://github.com/ROCm/rocm-systems/blob/therock-10.1/projects/clr/opencl/CMakeLists.txt#L124-L143
-> +    rm -r $out/etc/OpenCL  $out/etc/ld.so.conf.d
-> +    rmdir $out/etc
-> +
->      # Replace rocm-opencl-icd functionality
->      mkdir -p $icd/etc/OpenCL/vendors
->      echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
+Approved.
 
-I believe the upstream output exists for CI purposes not packaging purposes.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
