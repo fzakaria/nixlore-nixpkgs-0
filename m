@@ -1,51 +1,64 @@
-From: "krishnans2006" <krishnans2006@users.noreply.github.com>
+From: "Krishnan Shankar" <krishnans2006@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.chipwhisperer: restrict updates to release versions
-Date: Tue, 08 Dec 2026 22:34:03 +0000
-Message-ID: <599605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.chipwhisperer: restrict updates to release versions
+Date: Tue, 08 Dec 2026 22:34:04 +0000
+Message-ID: <599605.patch.4fe21ef1e9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <599605@nixpkgs.nixlore.dev>
+References: <599605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599605/commits/4fe21ef1e9cddc925c2fc916c9d81c4b5d202dbf
 X-GitHub-Login: krishnans2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In theory, this fixes the nixpkgs-update 404s (see [here](https://nixpkgs-update-logs.nixos.org/python3Packages.chipwhisperer/2026-11-29.log)) caused by releases like [this](https://github.com/newaetech/chipwhisperer/releases/tag/sca101_release).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599605
-base-commit: c96df65c7733d1de9850f2782b4912086cee1c53
+ .../python-modules/chipwhisperer/default.nix       | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/chipwhisperer/default.nix b/pkgs/development/python-modules/chipwhisperer/default.nix
+index 8f467b1d0336..37d130308895 100644
+--- a/pkgs/development/python-modules/chipwhisperer/default.nix
++++ b/pkgs/development/python-modules/chipwhisperer/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  nix-update-script,
+ 
+   # build
+   setuptools,
+@@ -52,9 +53,7 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
+-  nativeBuildInputs = [
+-    cython
+-  ];
++  nativeBuildInputs = [ cython ];
+ 
+   dependencies = [
+     colorama
+@@ -70,9 +69,7 @@ buildPythonPackage rec {
+     pycryptodome
+   ];
+ 
+-  nativeInstallCheckInputs = [
+-    udevCheckHook
+-  ];
++  nativeInstallCheckInputs = [ udevCheckHook ];
+   postPatch = ''
+     substituteInPlace software/chipwhisperer/__init__.py \
+       --replace-fail "__version__ = '6.0.0'" "__version__ = '6.1.0'"
+@@ -108,6 +105,11 @@ buildPythonPackage rec {
+ 
+   disabledTests = [ "TestCPA" ]; # Tries to open a tutorial project
+ 
++  # The GitHub release feed also includes non-release tags
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$" ];
++  };
++
+   meta = {
+     description = "Toolchain for side-channel power analysis and glitching attacks";
+     homepage = "https://github.com/newaetech/chipwhisperer";
