@@ -1,12 +1,12 @@
 From: "nixpkgs-commit-check" <nixpkgs-commit-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-26.11] ffmpeg: 8.1.3 -> 8.1.4
-Date: Tue, 08 Dec 2026 13:24:59 +0000
-Message-ID: <599243.r6241455482@nixpkgs.nixlore.dev>
-In-Reply-To: <599243@nixpkgs.nixlore.dev>
-References: <599243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-26.05] ffmpeg: 8.1.3 -> 8.1.4
+Date: Tue, 08 Dec 2026 13:25:48 +0000
+Message-ID: <599245.r6241469850@nixpkgs.nixlore.dev>
+In-Reply-To: <599245@nixpkgs.nixlore.dev>
+References: <599245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599243#pullrequestreview-6241455482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599245#pullrequestreview-6241469850
 X-GitHub-Login: nixpkgs-commit-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,7 +26,7 @@ If you need to merge this PR despite the warnings, please [dismiss](https://docs
 <blockquote>
 
 [!WARNING]
-Difference between b5937ea0e5b96e52ff2487da1a2b2a6b1eb55c05 and original 781d5a4ef980a6f0b51fab2bd8c6af6940e499a6 may warrant inspection.
+Difference between c93eb5af8e83971bb279dda59d9cf05e57dcda73 and original 781d5a4ef980a6f0b51fab2bd8c6af6940e499a6 may warrant inspection.
 Show diff
 ``````````diff
 @@ Metadata
@@ -37,22 +37,45 @@ Show diff
 +
   ## pkgs/development/libraries/ffmpeg/default.nix ##
  @@ pkgs/development/libraries/ffmpeg/default.nix: let
++     hash = "sha256-DjmW5LeI9OJmPeIh61znAns4+kolxwKguEvKawgxy8I=";
     };
-@@ pkgs/development/libraries/ffmpeg/default.nix: let
+- 
+    v8 = {
+ -    version = "8.1.3";
+ -    hash = "sha256-i2R/HKonZwmkqWWy2U5eY5zSMx1rPkXNHPljN3qUiKQ=";
+ +    version = "8.1.4";
+ +    hash = "sha256-CtgbGurGLqgWtihDY+uH4o1kRoPqTx8LDgGu1SSYzXE=";
+    };
++ in
+  
+-   v9 = {
  
   ## pkgs/development/libraries/ffmpeg/generic.nix ##
  @@ pkgs/development/libraries/ffmpeg/generic.nix: stdenv.mkDerivation (
 -           hash = "sha256-TxBJ8tZUILIbfcpt8PnRYj5uVFO3ZYafOx7PiV3fiuU=";
-+           hash = "sha256-peIXXU5+5DRQc3Xdpz5V+xIN7Vohs0Dlal6mHiMryXc=";
++           url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/d1ed5c06e3edc5f2b5f3664c80121fa55b0baa95";
++           hash = "sha256-2NVkIhQVS1UQJVYuDdeH+ZvWYKVbtwW9Myu5gx7JnbA=";
           })
-        ]
+-       ]
 --      ++ optionals (lib.versionAtLeast version "8" && lib.versionOlder version "9.1") [
-+-      ++ optionals (lib.versionAtLeast version "8") [
- -        # compatibility with openapv 1.1. remove when >8.1.3 and >9.0.2
+--        # compatibility with openapv 1.1. remove when >8.1.3 and >9.0.2
+++      ]
  +      ++ optionals (lib.versionAtLeast version "8" && lib.versionOlder version "8.1.4") [
  +        # compatibility with openapv 1.1. Fixed in 8.1.4 and 9.1
+-         # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24663
+-         (fetchpatch2 {
+-           name = "openapv-1.1-compat.patch";
+++        # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24663
+++        (fetchpatch2 {
+++          name = "openapv-1.1-compat.patch";
+++          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/c54710db21c1827dbc3e47658a562525af0fe528";
+++          hash = "sha256-ENpPDEHtl3kj/UF52hfV+LwvO7CUaK8UvTy+OAYlWFw=";
+++        })
++       ];
++ 
++     configurePlatforms = [ ];
 
 ``````````
 </blockquote>
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/48069716079/job/147489295388?pr=599243) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/48069860454/job/147489830472?pr=599245) with slightly better highlighting._
