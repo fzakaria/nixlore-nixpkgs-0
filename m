@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/sd-card: expand-root-partition - rely directly upon the kernel
-Date: Thu, 10 Dec 2026 10:33:05 +0000
-Message-ID: <600271.merged.1796898785@nixpkgs.nixlore.dev>
-In-Reply-To: <600271@nixpkgs.nixlore.dev>
-References: <600271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: add support for Elbrus 2000 (e2k) architecture
+Date: Tue, 08 Dec 2026 13:17:28 +0000
+Message-ID: <597868.c7518174263@nixpkgs.nixlore.dev>
+In-Reply-To: <597868@nixpkgs.nixlore.dev>
+References: <597868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600271
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597868#issuecomment-7518174263
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208131728.XjKc2zis40DCOxSCBVAtD5IvLW1LdTdfU-1XScEHOwY@z>
 
-Merged into release-26.11 as 50e9dc1fd48a6ffd141e33a1401cbfdabd9adf7c.
+I've tried to remove as much jank as I can, but it's still janky (though from what I've seen while working on this, so is nixpkgs in general). I think this is in the jurisdiction of @NixOS/stdenv
