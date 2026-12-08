@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.11.0 -> 26.12.0
-Date: Tue, 08 Dec 2026 02:53:36 +0000
-Message-ID: <597259.c7504070358@nixpkgs.nixlore.dev>
-In-Reply-To: <597259@nixpkgs.nixlore.dev>
-References: <597259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memento: replace dependency on mpv by mpv-unwrapped
+Date: Tue, 08 Dec 2026 05:55:07 +0000
+Message-ID: <597292.merged.1796709307@nixpkgs.nixlore.dev>
+In-Reply-To: <597292@nixpkgs.nixlore.dev>
+References: <597292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597259#issuecomment-7504070358
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597292
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops. Sorry, but this one is already merged.
+Merged into master as 61dc7cdb98d644b35375102d60dae53c541bbb2a.
