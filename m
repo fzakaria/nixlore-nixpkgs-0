@@ -1,23 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resvg: split output
-Date: Tue, 08 Dec 2026 11:01:46 +0000
-Message-ID: <598660.rc4839741605@nixpkgs.nixlore.dev>
-In-Reply-To: <598660.rc4838558548@nixpkgs.nixlore.dev>
-References: <598660@nixpkgs.nixlore.dev> <598660.rc4838558548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitMinimal: build without gettext
+Date: Tue, 08 Dec 2026 11:23:33 +0000
+Message-ID: <598661.r6239440073@nixpkgs.nixlore.dev>
+In-Reply-To: <598661@nixpkgs.nixlore.dev>
+References: <598661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598660#discussion_r4839741605
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661#pullrequestreview-6239440073
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
-> @@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional enableCairo cairo
->    ++ lib.optional pngSupport libpng
->    ++ lib.optional (svgSupport && svgBackend == "librsvg") librsvg
-> -  ++ lib.optional (svgSupport && svgBackend == "resvg") resvg;
-> +  ++ lib.optional (svgSupport && svgBackend == "resvg") resvg.dev;
+Approved.
 
-`dev` has a dependency on `out`, so this would not change that.
+Looks good! Works fine on my side too (minus musl failing tests on some of its deps, as it often happens).
+One thing I actually realised just now; despite changes to`withGettext`, `gettext` itself should have also not been included in build-time deps unconditionally. Probably something for the next major git release? Not sure if we want to make another PR to target git right now, since it's a build-time only issue, with `gettext` not persisting beyond that.
+
+Reviewed-by: dmkhitaryan <dmkhitaryan@users.noreply.github.com>
