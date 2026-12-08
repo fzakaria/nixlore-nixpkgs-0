@@ -1,16 +1,20 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.walkability: fix build
+Subject: [PATCH 0/1] cudaPackages.libnvshmem: 3.8.0-0 -> 3.9.1-0
 Date: Tue, 08 Dec 2026 10:40:05 +0000
-Message-ID: <599173@nixpkgs.nixlore.dev>
+Message-ID: <599174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599173
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599174
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/598093
+
+Diff: https://github.com/NVIDIA/nvshmem/compare/v3.8.0-0...v3.9.1-0
+Changelog: https://github.com/NVIDIA/nvshmem/releases/tag/v3.9.1-0
+
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
 
 ## Things done
 
@@ -47,5 +51,5 @@ see https://github.com/NixOS/nixpkgs/pull/598093
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599173
-base-commit: aacfaf30a07e458e769040f25e62594c19cad9e2
+GitHub: https://github.com/NixOS/nixpkgs/pull/599174
+base-commit: e9dab90bec04e123adeb2f96ab75193e9778f72b
