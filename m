@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proftpd: security issues =< 1.3.9f
-Date: Tue, 08 Dec 2026 15:52:08 +0000
-Message-ID: <599399@nixpkgs.nixlore.dev>
+Subject: docutils: security issues < 0.23.1
+Date: Tue, 08 Dec 2026 15:52:40 +0000
+Message-ID: <599400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599400
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3879)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3880)
 
-## [CVE-2026-145552](https://tracker.security.nixos.org/suggestions/by-id/86049) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145552))
+## [CVE-2026-144966](https://tracker.security.nixos.org/suggestions/by-id/85502) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144966))
 
-**7.6 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,29 +49,29 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**ProFTPD through 1.3.9f and 1.3.10rc6 DefaultRoot and Limit Bypass via mod_auth.c**
-ProFTPD through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains an access control bypass vulnerability in setup_env() of modules/mod_auth.c. It allows authenticated users to escape DefaultRoot confinement because stale session.chroot_path state persists after a refused anonymous login. Attackers with valid ordinary account credentials can trigger a refused anonymous login, then retry USER/PASS on the same control connection. This lets them read or write files in directories denied by <Limit ALL> DenyAll policies, subject to the account's operating system permissions.
+**Docutils before 0.23.1 XSS via Unescaped Image Alt Text in HTML Writers**
+Docutils before 0.23.1 contains a cross-site scripting vulnerability that allows attackers supplying reStructuredText to inject HTML through the image directive's :alt: option. The html4css1 and html5 writers copy unescaped alt text into object or video fallback content, so script elements execute in viewers' browsers even with raw_enabled disabled.
 
 ### References
 
-- https://github.com/proftpd/proftpd/pull/2535 (`patch`, `issue-tracking`)
-- https://github.com/proftpd/proftpd/commit/695a8cd7fd68746ecc4bc4aa38ea92c2f3312217 (`patch`)
-- https://github.com/proftpd/proftpd/commit/f39d3d711edc135843692f0634645eafe747900b (`patch`)
-- https://github.com/proftpd/proftpd/blob/d06d978448e2f58007873f30ac14ce74873b00ae/modules/mod_auth.c#L2033-L2042 (`technical-description`)
-- [VulnCheck Advisory: ProFTPD through 1.3.9f and 1.3.10rc6 DefaultRoot and Limit Bypass via mod_auth.c](https://www.vulncheck.com/advisories/proftpd-through-1.3-9f-and-1.3-10rc6-defaultroot-and-limit-bypass-via-mod-auth-c) (`third-party-advisory`)
+- https://pypi.org/project/docutils/0.23.1/ (`release-notes`)
+- https://github.com/docutils/docutils/commit/cf44fc7bda43e6dc362d13edc373070a7d82afd5 (`patch`)
+- [VulnCheck Advisory: Docutils before 0.23.1 XSS via Unescaped Image Alt Text in HTML Writers](https://www.vulncheck.com/advisories/docutils-before-0.23.1-xss-via-unescaped-image-alt-text-in-html-writers) (`third-party-advisory`)
+- https://github.com/docutils/docutils/blob/7736f5a7cdf287b85204d5ffe50b141e97bf7448/docutils/docutils/writers/_html_base.py#L1200-L1211 (`technical-description`)
+- https://github.com/docutils/docutils/blob/7736f5a7cdf287b85204d5ffe50b141e97bf7448/docutils/docutils/writers/html4css1/__init__.py#L617-L620 (`technical-description`)
 
-## [CVE-2026-145555](https://tracker.security.nixos.org/suggestions/by-id/86255) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145555))
+## [CVE-2026-144965](https://tracker.security.nixos.org/suggestions/by-id/85560) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144965))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -80,9 +80,9 @@ ProFTPD through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains an access contro
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -97,28 +97,28 @@ ProFTPD through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains an access contro
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**ProFTPD 1.3.6rc1 through 1.3.9f and 1.3.10rc6 TimeoutLogin Bypass via HOST**
-ProFTPD 1.3.6rc1 through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains a login timeout bypass vulnerability in modules/mod_auth.c that allows unauthenticated attackers to evade TimeoutLogin by sending repeated HOST commands. Attackers can periodically switch between name-based virtual hosts to reset the login timer, holding server processes open indefinitely and preventing mod_ban login-timeout events.
+**Docutils before 0.23.1 Local File Disclosure via Image Directives**
+Docutils before 0.23.1 contains a local file disclosure vulnerability in the HTML and ODT writers that embed image directive files despite file_insertion_enabled being disabled. Attackers supplying reStructuredText can reference arbitrary local paths in image directives to have readable files embedded into generated HTML or ODT documents.
 
 ### References
 
-- https://github.com/proftpd/proftpd/pull/2532 (`issue-tracking`, `patch`)
-- https://github.com/proftpd/proftpd/commit/2fb9acc6c32a1dac6fa787e9d9f7cef60db71cf3 (`patch`)
-- https://github.com/proftpd/proftpd/commit/69dda27195e61d39183ba5669abd0a19d2960d2b (`patch`)
-- https://github.com/proftpd/proftpd/blob/d06d978448e2f58007873f30ac14ce74873b00ae/modules/mod_auth.c#L237-L242 (`technical-description`)
-- [VulnCheck Advisory: ProFTPD 1.3.6rc1 through 1.3.9f and 1.3.10rc6 TimeoutLogin Bypass via HOST](https://www.vulncheck.com/advisories/proftpd-1.3-6rc1-through-1.3-9f-and-1.3-10rc6-timeoutlogin-bypass-via-host) (`third-party-advisory`)
+- https://pypi.org/project/docutils/0.23.1/ (`release-notes`)
+- https://github.com/docutils/docutils/commit/a761540f7f6479be42948991a662f7b54e1f118e (`patch`)
+- [VulnCheck Advisory: Docutils before 0.23.1 Local File Disclosure via Image Directives](https://www.vulncheck.com/advisories/docutils-before-0.23.1-local-file-disclosure-via-image-directives) (`third-party-advisory`)
+- https://github.com/docutils/docutils/blob/7736f5a7cdf287b85204d5ffe50b141e97bf7448/docutils/docutils/writers/_html_base.py#L1166-L1186 (`technical-description`)
+- https://github.com/docutils/docutils/blob/7736f5a7cdf287b85204d5ffe50b141e97bf7448/docutils/docutils/writers/odf_odt/__init__.py#L2124-L2166 (`technical-description`)
 
-## [CVE-2026-145553](https://tracker.security.nixos.org/suggestions/by-id/85958) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145553))
+## [CVE-2026-144963](https://tracker.security.nixos.org/suggestions/by-id/85704) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144963))
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+**8.2 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
 - Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -126,57 +126,9 @@ ProFTPD 1.3.6rc1 through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains a login
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): High (H)
 - Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**ProFTPD through 1.3.9f and 1.3.10rc6 mod_auth_pam Authentication Bypass via Overlong Username**
-ProFTPD through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains an authentication bypass in mod_auth_pam that ignores authoritative AuthOrder settings for overlong usernames on BSD platforms. Remote users with names exceeding MAXLOGNAME and valid fallback credentials, such as AuthUserFile, can skip mandatory PAM controls and obtain FTP sessions.
-
-### References
-
-- https://github.com/proftpd/proftpd/pull/2531 (`patch`, `issue-tracking`)
-- https://github.com/proftpd/proftpd/commit/745015eb683e11a955bb7049294b3ab03c40dca0 (`patch`)
-- https://github.com/proftpd/proftpd/commit/a216cc465c55ceef7b7d7e70e26d2659adba0c73 (`patch`)
-- https://github.com/proftpd/proftpd/blob/d06d978448e2f58007873f30ac14ce74873b00ae/modules/mod_auth_pam.c#L280-L293 (`technical-description`)
-- [VulnCheck Advisory: ProFTPD through 1.3.9f and 1.3.10rc6 mod_auth_pam Authentication Bypass via Overlong Username](https://www.vulncheck.com/advisories/proftpd-through-1.3-9f-and-1.3-10rc6-mod-auth-pam-authentication-bypass-via-overlong-username) (`third-party-advisory`)
-
-## [CVE-2026-145554](https://tracker.security.nixos.org/suggestions/by-id/86243) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145554))
-
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
@@ -193,28 +145,31 @@ ProFTPD through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains an authenticatio
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**ProFTPD through 1.3.9f and 1.3.10rc6 Limit Bypass via OPTS_MLST Command**
-ProFTPD through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains an authorization bypass vulnerability that allows remote clients to evade <Limit OPTS_MLST> restrictions by directly issuing the internal OPTS_MLST command. Because cmd_loop() dispatches underscore-bearing internal commands and skips the dir_check() in core_opts(), authenticated users can change MLST facts to obtain withheld file owner, group, and permission data.
+**Docutils before 0.23.1 TeX Injection via LaTeX Writer Image URIs**
+Docutils before 0.23.1 contains a TeX injection vulnerability in the LaTeX writer that allows attackers supplying reStructuredText to inject TeX macros via percent-encoded image URIs. Attackers can close the includegraphics argument and inject an input macro, embedding local files into compiled output even with raw_enabled and file_insertion_enabled disabled.
 
 ### References
 
-- https://github.com/proftpd/proftpd/pull/2530 (`patch`, `issue-tracking`)
-- https://github.com/proftpd/proftpd/commit/2ca5bc173b78598eb656e32cf608c14d3b9cc5d0 (`patch`)
-- https://github.com/proftpd/proftpd/commit/ddade2261de9bb06d4613b704b54f20a69fb25ca (`patch`)
-- https://github.com/proftpd/proftpd/blob/d06d978448e2f58007873f30ac14ce74873b00ae/modules/mod_facts.c#L2318 (`technical-description`)
-- [VulnCheck Advisory: ProFTPD through 1.3.9f and 1.3.10rc6 Limit Bypass via OPTS_MLST Command](https://www.vulncheck.com/advisories/proftpd-through-1.3-9f-and-1.3-10rc6-limit-bypass-via-opts-mlst-command) (`third-party-advisory`)
-- https://github.com/proftpd/proftpd/blob/d06d978448e2f58007873f30ac14ce74873b00ae/modules/mod_core.c#L6559-L6572 (`technical-description`)
+- https://pypi.org/project/docutils/0.23.1/ (`release-notes`)
+- https://github.com/docutils/docutils/commit/d5a9b02bc34e5137fcb333dc1e26835f14c02587 (`patch`)
+- [VulnCheck Advisory: Docutils before 0.23.1 TeX Injection via LaTeX Writer Image URIs](https://www.vulncheck.com/advisories/docutils-before-0.23.1-tex-injection-via-latex-writer-image-uris) (`third-party-advisory`)
+- https://github.com/docutils/docutils/blob/7736f5a7cdf287b85204d5ffe50b141e97bf7448/docutils/docutils/writers/__init__.py#L185-L191 (`technical-description`)
+- https://github.com/docutils/docutils/blob/7736f5a7cdf287b85204d5ffe50b141e97bf7448/docutils/docutils/writers/latex2e/__init__.py#L2471-L2535 (`technical-description`)
 
 ## Affected packages
 
-- `proftpd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+proftpd+in%3Atitle))
-  - 1.3.9e@master
-  - 1.3.9e@release-26.05
-  - 1.3.9e@release-26.11
+- `docutils` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+docutils+in%3Atitle))
+  - 0.23@master
+  - 0.22.4@release-26.05
+  - 0.23@release-26.11
+- `python313Packages.docutils` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.docutils+in%3Atitle))
+  - 0.23@master
+  - 0.22.4@release-26.05
+  - 0.23@release-26.11
 
 ## Affected package maintainers
 
-@leona-ya, @osnyx
+@jherland
 
 # Next steps
 
@@ -222,4 +177,4 @@ ProFTPD through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains an authorization
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599399
+GitHub: https://github.com/NixOS/nixpkgs/issues/599400
