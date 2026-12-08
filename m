@@ -1,13 +1,13 @@
-From: "lair001" <lair001@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apgr: init at 0.13.1
-Date: Tue, 08 Dec 2026 22:47:09 +0000
-Message-ID: <599612.c7533708442@nixpkgs.nixlore.dev>
-In-Reply-To: <599612@nixpkgs.nixlore.dev>
-References: <599612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-11-30 -> 2026-12-07
+Date: Tue, 08 Dec 2026 22:48:52 +0000
+Message-ID: <599609.c7533748841@nixpkgs.nixlore.dev>
+In-Reply-To: <599609@nixpkgs.nixlore.dev>
+References: <599609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599612#issuecomment-7533708442
-X-GitHub-Login: lair001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599609#issuecomment-7533748841
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 599612`
-Commit: `a55f2d3de255439fc23e7ce8c529962a639bf83e`
+Command: `nixpkgs-review pr 599609`
+Commit: `25d0b8a54007412c97c707c8428653d684b4f9df`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 8 packages built:
 
-- apgr
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer
+- lua51Packages.rustaceanvim
+- ycmd
+- luajitPackages.rustaceanvim
+- vimPlugins.rustaceanvim
+- vimPlugins.YouCompleteMe
