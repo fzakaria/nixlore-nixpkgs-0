@@ -1,95 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/tests/policyserv: init
-Date: Tue, 08 Dec 2026 02:03:20 +0000
-Message-ID: <599048.patch.d4957a58984f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] policyserv-setup-bot: init at 0.0.8
+Date: Tue, 08 Dec 2026 02:03:21 +0000
+Message-ID: <599048.patch.16b4a6b65ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <599048@nixpkgs.nixlore.dev>
 References: <599048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599048/commits/d4957a58984fedc803ad96771280315740daa413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599048/commits/16b4a6b65ac24f3616ccfab9fb89cc2ee3a34db9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix              |  1 +
- nixos/tests/matrix/policyserv.nix      | 32 ++++++++++++++++++++++++++
- pkgs/by-name/po/policyserv/package.nix |  6 ++++-
- 3 files changed, 38 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/matrix/policyserv.nix
+ .../po/policyserv-setup-bot/package.nix       | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/po/policyserv-setup-bot/package.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index af6ef0de25b8..e4a285debfab 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1527,6 +1527,7 @@ in
-     "x86_64-linux"
-   ] ./podman/tls-ghostunnel.nix { };
-   polaris = runTest ./polaris.nix;
-+  policyserv = runTest ./matrix/policyserv.nix;
-   pomerium = handleTestOn [ "x86_64-linux" ] ./pomerium.nix { };
-   portmaster = runTest ./portmaster.nix;
-   portunus = runTest ./portunus.nix;
-diff --git a/nixos/tests/matrix/policyserv.nix b/nixos/tests/matrix/policyserv.nix
+diff --git a/pkgs/by-name/po/policyserv-setup-bot/package.nix b/pkgs/by-name/po/policyserv-setup-bot/package.nix
 new file mode 100644
-index 000000000000..2c4f2ef3ef93
+index 000000000000..99c9c1f9475f
 --- /dev/null
-+++ b/nixos/tests/matrix/policyserv.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/po/policyserv-setup-bot/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  ...
++  buildNpmPackage,
++  fetchFromGitHub,
++  matrix-sdk-crypto-nodejs,
++  nodejs,
++  tsx,
++  nix-update-script,
 +}:
-+{
-+  name = "policyserv";
 +
-+  meta.maintainers = with lib.maintainers; [ hexa ];
++buildNpmPackage (finalAttrs: {
++  pname = "policyserv-setup-bot";
++  version = "0.0.8";
 +
-+  containers.machine = {
-+    services.policyserv = {
-+      enable = true;
-+      settings = {
-+        PS_HOMESERVER_NAME = "policyserv.local";
-+      };
-+    };
++  src = fetchFromGitHub {
++    owner = "matrix-org";
++    repo = "policyserv-setup-bot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-OmQGFRdek+BahfFf9kM5GAIju+dlJOAF0L/oxeZb3Z4=";
 +  };
 +
-+  testScript =
-+    { containers, ... }:
-+    # python
-+    ''
-+      machine.wait_for_unit("policyserv.service")
-+      machine.wait_for_open_port(8080)
++  npmDepsHash = "sha256-CbcIALIGrDb50Onw7y7+6ne87KzKsvdY0ECEp9ZPDH8=";
 +
-+      machine.succeed("curl --fail http://${containers.machine.services.policyserv.settings.PS_HTTP_BIND}/.well-known/matrix/policy_server")
++  dontNpmBuild = true;
 +
-+      with subtest("Hardening"):
-+        machine.log(machine.execute("systemd-analyze security policyserv.service | grep -v ✓")[1])
-+    '';
++  postInstall = ''
++    cryptoPath="$out/lib/node_modules/policyserv-setup-bot/node_modules/@matrix-org/matrix-sdk-crypto-nodejs"
++    rm -rf "$cryptoPath"
++    ln -s ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs \
++      "$cryptoPath"
 +
-+}
-diff --git a/pkgs/by-name/po/policyserv/package.nix b/pkgs/by-name/po/policyserv/package.nix
-index 97dc122b3644..3da7cd660421 100644
---- a/pkgs/by-name/po/policyserv/package.nix
-+++ b/pkgs/by-name/po/policyserv/package.nix
-@@ -3,6 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nix-update-script,
-+  nixosTests,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -32,7 +33,10 @@ buildGoModule (finalAttrs: {
-     mv $out/bin/{app,policyserv}
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = { inherit (nixosTests) policyserv; };
++    makeWrapper ${lib.getExe nodejs} $out/bin/policyserv-setup-bot \
++      --add-flags "${lib.getExe tsx}" \
++      --add-flags "$out/lib/node_modules/policyserv-setup-bot/src/index.ts"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Matrix bot to set up communities with policyserv";
++    homepage = "https://github.com/matrix-org/policyserv-setup-bot";
++    changelog = "https://github.com/matrix-org/policyserv-setup-bot/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ hexa ];
++    mainProgram = "policyserv-setup-bot";
 +  };
- 
-   __structuredAttrs = true;
- 
++})
