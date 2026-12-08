@@ -1,38 +1,17 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] figsoda removed as maintainer -- adopt their packages!
-Date: Sat, 05 Dec 2026 21:05:35 +0000
-Message-ID: <458096.c7445355437@nixpkgs.nixlore.dev>
-In-Reply-To: <458096@nixpkgs.nixlore.dev>
-References: <458096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: mitigate the change of pname/version special value
+Date: Tue, 08 Dec 2026 15:21:23 +0000
+Message-ID: <458150.c7521595621@nixpkgs.nixlore.dev>
+In-Reply-To: <458150@nixpkgs.nixlore.dev>
+References: <458150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458096#issuecomment-7445355437
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458150#issuecomment-7521595621
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 can you update the list as the following packages have been adopted successfully.
+I think everyone downstream must (a) still be using a Nixpkgs release that predates #455994 and therefore is unsupported, (b) have applied a workaround at the point they upgraded to a release that included #455994, or (c) be entirely unaffected by this problem.
 
-* anewer : [`tomasriveral`](https://github.com/tomasriveral)
-* artem : [`tomasriveral`](https://github.com/tomasriveral)
-* askalono : [`novalkun`](https://github.com/novalkun)
-* dufs : [`font44`](https://github.com/font44), [`holymonson`](https://github.com/holymonson)
-* genact : [`novalkun`](https://github.com/novalkun)
-* jotdown : [`novalkun`](https://github.com/novalkun)
-* kool : [`kamadorueda`](https://github.com/kamadorueda)
-* lazycli : [`tomasriveral`](https://github.com/tomasriveral)
-* minizign : [`kamadorueda`](https://github.com/kamadorueda)
-* nerdfix : [`novalkun`](https://github.com/novalkun)
-* piknik : [`sheeeng`](https://github.com/sheeeng)
-* pkgtop : [`ravi-arnan`](https://github.com/ravi-arnan)
-* popsicle : [`13r0ck`](https://github.com/13r0ck)
-* psitop : [`ravi-arnan`](https://github.com/ravi-arnan)
-* python-launcher : [`novalkun`](https://github.com/novalkun)
-* python3Packages.xdg-base-dirs : [`SandaruKasa`](https://github.com/SandaruKasa)
-* rnr : [`avlnoir`](https://github.com/avlnoir)
-* samply : [`novalkun`](https://github.com/novalkun)
-* skate : [`novalkun`](https://github.com/novalkun)
-* static-server : [`novalkun`](https://github.com/novalkun)
-* tela-icon-theme : [`novalkun`](https://github.com/novalkun)
-* typical : [`novalkun`](https://github.com/novalkun)
+On that basis, I propose closing this PR without merging it, since the problem no longer impacts any supported Nixpkgs release.  It might have been beneficial to merge earlier to avoid back-compatibility issues, but anyone affected will already have been forced to work around them to stay on a supported release.
