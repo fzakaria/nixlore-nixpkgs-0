@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mercadopago: 2.4.0 -> 3.7.0
-Date: Sun, 29 Nov 2026 01:15:29 +0000
-Message-ID: <523539.c7248664548@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 19:36:31 +0000
+Message-ID: <523539.c7528843717@nixpkgs.nixlore.dev>
 In-Reply-To: <523539@nixpkgs.nixlore.dev>
 References: <523539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523539#issuecomment-7248664548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523539#issuecomment-7528843717
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.mercadopago is: This library provides devel
 
 meta.homepage for python3Packages.mercadopago is: https://www.mercadopago.com
 
-meta.changelog for python3Packages.mercadopago is: https://github.com/mercadopago/sdk-python/releases/tag/3.6.1
+meta.changelog for python3Packages.mercadopago is: https://github.com/mercadopago/sdk-python/releases/tag/3.7.0
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,14 +33,14 @@ meta.changelog for python3Packages.mercadopago is: https://github.com/mercadopag
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.6.1 with grep in /nix/store/3cvaxzla6bfhszbgzqldjd6hrypaxly4-python3.14-mercadopago-3.6.1
-- found 3.6.1 in filename of file in /nix/store/3cvaxzla6bfhszbgzqldjd6hrypaxly4-python3.14-mercadopago-3.6.1
+- found 3.7.0 with grep in /nix/store/krq9ld8kgjk7z1gjbqc0r1pcr57klcvh-python3.14-mercadopago-3.7.0
+- found 3.7.0 in filename of file in /nix/store/krq9ld8kgjk7z1gjbqc0r1pcr57klcvh-python3.14-mercadopago-3.7.0
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-19 total rebuild path(s)
+21 total rebuild path(s)
 
 3 package rebuild(s)
 
@@ -54,7 +54,7 @@ python314Packages.mercadopago
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/3cvaxzla6bfhszbgzqldjd6hrypaxly4-python3.14-mercadopago-3.6.1 \
+nix-store -r /nix/store/krq9ld8kgjk7z1gjbqc0r1pcr57klcvh-python3.14-mercadopago-3.7.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nixos.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nixos.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.mercadopago https://github.com/r-ryantm/nixpkgs/archive/895f903b367c4f0ce20c94c4f74878b4492aabe7.tar.gz
+nix-build -A python3Packages.mercadopago https://github.com/r-ryantm/nixpkgs/archive/73f8263fb42df3d61b6892183fed20f9c7ffe246.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/895f903b367c4f0ce20c94c4f74878b4492aabe7#python3Packages.mercadopago
+nix build github:r-ryantm/nixpkgs/73f8263fb42df3d61b6892183fed20f9c7ffe246#python3Packages.mercadopago
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/3cvaxzla6bfhszbgzqldjd6hrypaxly4-python3.14-mercadopago-3.6.1
-ls -la /nix/store/3cvaxzla6bfhszbgzqldjd6hrypaxly4-python3.14-mercadopago-3.6.1/bin
+ls -la /nix/store/krq9ld8kgjk7z1gjbqc0r1pcr57klcvh-python3.14-mercadopago-3.7.0
+ls -la /nix/store/krq9ld8kgjk7z1gjbqc0r1pcr57klcvh-python3.14-mercadopago-3.7.0/bin
 ```
 ---
 
@@ -93,15 +93,15 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `895f903b367c4f0ce20c94c4f74878b4492aabe7`
+Commit: `73f8263fb42df3d61b6892183fed20f9c7ffe246`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.mercadopago
 - python314Packages.mercadopago
+- python313Packages.mercadopago
 
 ---
 
