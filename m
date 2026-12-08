@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] home-assistant: 2026.12.0 -> 2026.12.1
-Date: Tue, 08 Dec 2026 18:07:06 +0000
-Message-ID: <599026.merged.1796753226@nixpkgs.nixlore.dev>
-In-Reply-To: <599026@nixpkgs.nixlore.dev>
-References: <599026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
+Date: Tue, 08 Dec 2026 18:12:41 +0000
+Message-ID: <599003.rc4845454787@nixpkgs.nixlore.dev>
+In-Reply-To: <599003.patch.278a0f849ba5@nixpkgs.nixlore.dev>
+References: <599003@nixpkgs.nixlore.dev> <599003.patch.278a0f849ba5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599026
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#discussion_r4845454787
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99cc500879c97c6de0ee3cf5d658556c6ca05c60.
+> diff --git a/pkgs/development/python-modules/panel-material-ui/default.nix b/pkgs/development/python-modules/panel-material-ui/default.nix
+> @@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
+>    postPatch = ''
+>      # panel is only needed at build time to compile the JS bundle
+>      substituteInPlace pyproject.toml \
+> -      --replace-fail '"panel >=1.9.0", ' ""
+> +      --replace-fail "'panel >=1.10.0', " ""
+
+This is fine for now. I suspect we'll want to use `sed` to replace any constraint on `panel` in the future.
