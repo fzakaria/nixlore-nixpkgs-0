@@ -1,15 +1,28 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-logging: 3.16.0 -> 3.17.0
-Date: Fri, 06 Nov 2026 00:43:35 +0000
-Message-ID: <473408.closed.1793925815@nixpkgs.nixlore.dev>
-In-Reply-To: <473408@nixpkgs.nixlore.dev>
-References: <473408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Tue, 08 Dec 2026 20:48:28 +0000
+Message-ID: <473267.c7530804538@nixpkgs.nixlore.dev>
+In-Reply-To: <473267@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473408
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#issuecomment-7530804538
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473267`
+Commit: `69deb5f7c13198cade4214353175503326b4744a`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- monadoLibs
+- monado
