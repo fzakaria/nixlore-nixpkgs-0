@@ -1,73 +1,53 @@
-From: "bvcxza" <175357591+bvcxza@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monero-cli & monero-gui: 0.18.5.4 -> 0.18.5.5
-Date: Tue, 08 Dec 2026 17:36:15 +0000
-Message-ID: <599500.patch.665d8872378e@nixpkgs.nixlore.dev>
-In-Reply-To: <599500@nixpkgs.nixlore.dev>
-References: <599500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] man-db: use in-process zlib reader for faster decompression
+Date: Tue, 08 Dec 2026 17:41:09 +0000
+Message-ID: <599501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599500/commits/665d8872378ea267c121ce9798296a7a9d930662
-X-GitHub-Login: bvcxza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599501
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/monero-project/monero/releases/tag/v0.18.5.5
-https://github.com/monero-project/monero-gui/releases/tag/v0.18.5.5
-https://github.com/monero-project/monero/compare/v0.18.5.4...v0.18.5.5
----
- pkgs/by-name/mo/monero-cli/package.nix | 8 ++++----
- pkgs/by-name/mo/monero-gui/package.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Without in-process zlib decompression, man-db spawns as many gzip instances as needed which takes a significan amount of time especially when there are a lot of pages. (e.g. the linux manual) This PR enables the in-process reader which shortened the time to process from around a 1000s down to around 30s on my setup.
 
-diff --git a/pkgs/by-name/mo/monero-cli/package.nix b/pkgs/by-name/mo/monero-cli/package.nix
-index e83582c769d9..af062f85208f 100644
---- a/pkgs/by-name/mo/monero-cli/package.nix
-+++ b/pkgs/by-name/mo/monero-cli/package.nix
-@@ -26,8 +26,8 @@ let
-   supercop = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "supercop";
--    rev = "633500ad8c8759995049ccd022107d1fa8a1bbc9";
--    hash = "sha256-26UmESotSWnQ21VbAYEappLpkEMyl0jiuCaezRYd/sE=";
-+    rev = "7934c2ee48ec167e2bd8b2b049f8e1c99d757b7e";
-+    hash = "sha256-+zpze6CwTTVZ2TfTsnrnzU9P+PJ4xPbKB17/oeXaRwU=";
-   };
-   trezor-common = fetchFromGitHub {
-     owner = "trezor";
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "monero-cli";
--  version = "0.18.5.4"; # update monero-gui as well
-+  version = "0.18.5.5"; # update monero-gui as well
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero";
-     rev = "v${version}";
--    hash = "sha256-tJs55DvYwrp0e4T84eilBccntRPcns1aLYK3wLIrX7A=";
-+    hash = "sha256-PI8uDXA7qELZJSfF/AyPlPBwkcuJa/f6kXLquk5Inho=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/mo/monero-gui/package.nix b/pkgs/by-name/mo/monero-gui/package.nix
-index 50aaab9c5430..a0da569c426a 100644
---- a/pkgs/by-name/mo/monero-gui/package.nix
-+++ b/pkgs/by-name/mo/monero-gui/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monero-gui";
--  version = "0.18.5.4"; # update monero-cli as well
-+  version = "0.18.5.5"; # update monero-cli as well
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero-gui";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-z/R7zUVxXr9VXRtRKPh0DX40NbSDcYP1B7yasFGFKvM=";
-+    hash = "sha256-/ZfmfolAcwSijsFDXFXKyfZwlm94mLOWN5cRvQ9qWzw=";
-   };
- 
-   nativeBuildInputs = [
+There was also a small bug related to newlines in upstream. The patch includes the fix I have posted as a MR in upstream. See [GitLab MR](https://gitlab.com/man-db/man-db/-/merge_requests/25)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599501
+base-commit: 6c6e31090aa774e9b217ff206fa983f76fc2c47d
