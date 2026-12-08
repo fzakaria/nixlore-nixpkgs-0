@@ -1,45 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.evtx: 0.15.0 -> 0.17.0
-Date: Tue, 08 Dec 2026 10:15:09 +0000
-Message-ID: <599156.patch.bd2923e54308@nixpkgs.nixlore.dev>
-In-Reply-To: <599156@nixpkgs.nixlore.dev>
-References: <599156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.709 -> 8.3.711
+Date: Tue, 08 Dec 2026 10:15:11 +0000
+Message-ID: <599151.c7513685421@nixpkgs.nixlore.dev>
+In-Reply-To: <599151@nixpkgs.nixlore.dev>
+References: <599151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599156/commits/bd2923e54308ca5db14d41cada1cce6e962ede1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599151#issuecomment-7513685421
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/evtx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@MrAbhi19 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/evtx/default.nix b/pkgs/development/python-modules/evtx/default.nix
-index 3babab56968b..79b23233f8d1 100644
---- a/pkgs/development/python-modules/evtx/default.nix
-+++ b/pkgs/development/python-modules/evtx/default.nix
-@@ -10,19 +10,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "evtx";
--  version = "0.15.0";
-+  version = "0.17.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "omerbenamram";
-     repo = "pyevtx-rs";
-     tag = finalAttrs.version;
--    hash = "sha256-ZxKTUUOH9mu6Tji168SJgBPCI+9StW2Pn9NiB1379g0=";
-+    hash = "sha256-I6lPD6D7bPLaqAf85ZFQM709r7Fp3ZZW1yJb5XSk7vY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-hCoaG8A385PHBoJtQfJOsnBX3B/FG+uAVwV88bKzeug=";
-+    hash = "sha256-k74shHBR+hO05lguxpwS8p+20+x41yxrCjRL815Erwc=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MrAbhi19 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MrAbhi19 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
