@@ -1,33 +1,41 @@
-From: "b-rodrigues" <brodriguesco@protonmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.walkability: fix build
+Subject: [PATCH 1/1] cudaPackages.libnvshmem: 3.8.0-0 -> 3.9.1-0
 Date: Tue, 08 Dec 2026 10:40:06 +0000
-Message-ID: <599173.patch.866c41776b3e@nixpkgs.nixlore.dev>
-In-Reply-To: <599173@nixpkgs.nixlore.dev>
-References: <599173@nixpkgs.nixlore.dev>
+Message-ID: <599174.patch.301957c5313f@nixpkgs.nixlore.dev>
+In-Reply-To: <599174@nixpkgs.nixlore.dev>
+References: <599174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599173/commits/866c41776b3ead6b15ef0d92a1d1edc798f14c2f
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599174/commits/301957c5313f8c77375d8b91ce771282136de2da
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Diff: https://github.com/NVIDIA/nvshmem/compare/v3.8.0-0...v3.9.1-0
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 3c1163538ad5..5b873f4c971e 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1119,6 +1119,10 @@ let
-       pkg-config
-       gdal # for gdal-config
-     ];
-+    walkability = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     watcher = with pkgs; [
-       cmake
-       which
+Changelog: https://github.com/NVIDIA/nvshmem/releases/tag/v3.9.1-0
+---
+ pkgs/development/cuda-modules/packages/libnvshmem.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/cuda-modules/packages/libnvshmem.nix b/pkgs/development/cuda-modules/packages/libnvshmem.nix
+index 0673666fbe1e..26438751d353 100644
+--- a/pkgs/development/cuda-modules/packages/libnvshmem.nix
++++ b/pkgs/development/cuda-modules/packages/libnvshmem.nix
+@@ -64,13 +64,13 @@ backendStdenv.mkDerivation (finalAttrs: {
+   # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
+   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
+   pname = "libnvshmem";
+-  version = "3.8.0-0";
++  version = "3.9.1-0";
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "nvshmem";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Md2MGj0MB8O3o5KjDhYQzeeu6XH6R7JowaCQA6gF3rk=";
++    hash = "sha256-zrfqQW+3hVvFcZHO+/ubheObachz5HtkfDc2gABUEAk=";
+   };
+ 
+   # The examples and perftest binaries are most of the install, so they get outputs of their own.
