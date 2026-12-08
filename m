@@ -1,34 +1,15 @@
-From: "mkdir700" <mkdir700@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uniclipboard: init at 2.3.0
-Date: Tue, 08 Dec 2026 05:12:44 +0000
-Message-ID: <595529.c7506763397@nixpkgs.nixlore.dev>
-In-Reply-To: <595529@nixpkgs.nixlore.dev>
-References: <595529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages: set runpath on nvidia_drv.so
+Date: Tue, 08 Dec 2026 07:16:22 +0000
+Message-ID: <595555.c7509308418@nixpkgs.nixlore.dev>
+In-Reply-To: <595555@nixpkgs.nixlore.dev>
+References: <595555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595529#issuecomment-7506763397
-X-GitHub-Login: mkdir700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595555#issuecomment-7509308418
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595529`
-Commit: `1d166995c239b2b6389dc50249aabed6bba33875`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- uniclipboard
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- uniclipboard
+@NickCao yeah, this one should be safe to backport
