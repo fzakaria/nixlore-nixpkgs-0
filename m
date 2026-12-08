@@ -1,17 +1,15 @@
-From: "rodrada" <rodrada@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: 0.6.48 -> 1.58.0
-Date: Tue, 08 Dec 2026 09:08:15 +0000
-Message-ID: <598993.rc4838337412@nixpkgs.nixlore.dev>
-In-Reply-To: <598993.patch.f70e66e8b1b7@nixpkgs.nixlore.dev>
-References: <598993@nixpkgs.nixlore.dev> <598993.patch.f70e66e8b1b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-olm: 1.10.2 -> 1.11.0
+Date: Tue, 08 Dec 2026 09:19:40 +0000
+Message-ID: <599030.c7512181963@nixpkgs.nixlore.dev>
+In-Reply-To: <599030@nixpkgs.nixlore.dev>
+References: <599030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598993#discussion_r4838337412
-X-GitHub-Login: rodrada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599030#issuecomment-7512181963
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nuclear/package.nix b/pkgs/by-name/nu/nuclear/package.nix
-
-This should no longer be necessary after https://github.com/NixOS/nixpkgs/pull/583037. Please remove it.
+Looks like upstream is doing weird thingsin the tests. Does this fail only on darwin?
