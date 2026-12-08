@@ -1,30 +1,116 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ReStranger" <restranger@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] matrix-continuwuity: 26.11.0 -> 26.11.1
+Subject: [PATCH 1/1] qt6.qtdeclarative: collect QML import paths from split prefixes
 Date: Tue, 08 Dec 2026 01:51:35 +0000
-Message-ID: <599044.c7502486943@nixpkgs.nixlore.dev>
-In-Reply-To: <599044@nixpkgs.nixlore.dev>
-References: <599044@nixpkgs.nixlore.dev>
+Message-ID: <599047.patch.835c2f594134@nixpkgs.nixlore.dev>
+In-Reply-To: <599047@nixpkgs.nixlore.dev>
+References: <599047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599044#issuecomment-7502486943
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599047/commits/835c2f594134f8782d13d6a987bc667248a184e1
+X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thetayloredman wants to merge this PR.
+Assisted-by: pi-coding-agent (gemini-4-hydrogen)
+---
+ ...qml-imports-from-additional-prefixes.patch | 75 +++++++++++++++++++
+ .../qt-6/modules/qtdeclarative/default.nix    |  3 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtdeclarative/collect-qml-imports-from-additional-prefixes.patch
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: thetayloredman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: thetayloredman is a maintainer of all touched packages on the release-26.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/collect-qml-imports-from-additional-prefixes.patch b/pkgs/development/libraries/qt-6/modules/qtdeclarative/collect-qml-imports-from-additional-prefixes.patch
+new file mode 100644
+index 000000000000..48b726c8788d
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/collect-qml-imports-from-additional-prefixes.patch
+@@ -0,0 +1,75 @@
++diff --git a/src/qml/Qt6QmlMacros.cmake b/src/qml/Qt6QmlMacros.cmake
++index 3dafee0..09015dc 100644
++--- a/src/qml/Qt6QmlMacros.cmake
+++++ b/src/qml/Qt6QmlMacros.cmake
++@@ -1621,6 +1621,11 @@ function(_qt_internal_extend_qml_import_paths import_paths_var)
++     set(local_var ${${import_paths_var}})
++ 
++     _qt_internal_get_main_qt_qml_import_paths(qt_import_paths)
+++    _qt_internal_get_additional_qml_import_paths(additional_import_paths)
+++    list(APPEND qt_import_paths ${additional_import_paths})
+++    if(qt_import_paths)
+++        list(REMOVE_DUPLICATES qt_import_paths)
+++    endif()
++ 
++     # Append the paths instead of prepending them, to ensure Qt import paths are searched after
++     # any target or build dir specific import paths.
++@@ -4600,6 +4605,45 @@ function(_qt_internal_get_main_qt_qml_import_paths out_var)
++     set(${out_var} "${qml_import_paths}" PARENT_SCOPE)
++ endfunction()
++ 
+++# Collect QML import paths from QT_ADDITIONAL_PACKAGES_PREFIX_PATH (both CMake
+++# variable and environment variable), including split-output prefixes that
+++# contain QML modules without a lib/cmake directory.
+++function(_qt_internal_get_additional_qml_import_paths out_var)
+++    set(qml_import_paths "")
+++    if("${QT6_INSTALL_QML}" STREQUAL "")
+++        set(${out_var} "" PARENT_SCOPE)
+++        return()
+++    endif()
+++
+++    set(additional_prefixes "")
+++    if(NOT "${QT_ADDITIONAL_PACKAGES_PREFIX_PATH}" STREQUAL "")
+++        list(APPEND additional_prefixes ${QT_ADDITIONAL_PACKAGES_PREFIX_PATH})
+++    endif()
+++    if(DEFINED ENV{QT_ADDITIONAL_PACKAGES_PREFIX_PATH}
+++       AND NOT "$ENV{QT_ADDITIONAL_PACKAGES_PREFIX_PATH}" STREQUAL "")
+++        set(prefixes_from_env "$ENV{QT_ADDITIONAL_PACKAGES_PREFIX_PATH}")
+++        if(NOT CMAKE_HOST_WIN32)
+++            string(REPLACE ":" ";" prefixes_from_env "${prefixes_from_env}")
+++        endif()
+++        list(APPEND additional_prefixes ${prefixes_from_env})
+++    endif()
+++
+++    foreach(prefix IN LISTS additional_prefixes)
+++        file(TO_CMAKE_PATH "${prefix}" prefix)
+++        set(root "${prefix}")
+++        __qt_internal_reverse_prefix_path_from_cmake_dir(root "${prefix}")
+++        set(candidate "${root}/${QT6_INSTALL_QML}")
+++        if(IS_DIRECTORY "${candidate}")
+++            list(APPEND qml_import_paths "${candidate}")
+++        endif()
+++    endforeach()
+++
+++    if(qml_import_paths)
+++        list(REMOVE_DUPLICATES qml_import_paths)
+++    endif()
+++    set(${out_var} "${qml_import_paths}" PARENT_SCOPE)
+++endfunction()
+++
++ function(_qt_internal_collect_target_qml_import_paths out_var target)
++     set(qml_import_paths "")
++     # Get custom import paths provided during qt_add_qml_module call.
++@@ -4672,7 +4716,11 @@ function(_qt_internal_collect_qml_import_paths out_var target)
++ 
++     # Add the Qt import paths last.
++     _qt_internal_get_main_qt_qml_import_paths(qt_main_import_paths)
++-    list(APPEND qml_import_paths ${qt_main_import_paths})
+++    _qt_internal_get_additional_qml_import_paths(additional_import_paths)
+++    list(APPEND qml_import_paths ${qt_main_import_paths} ${additional_import_paths})
+++    if(qml_import_paths)
+++        list(REMOVE_DUPLICATES qml_import_paths)
+++    endif()
++ 
++     set(${out_var} "${qml_import_paths}" PARENT_SCOPE)
++ endfunction()
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+index bad86544fe92..09397d875adf 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+@@ -36,6 +36,9 @@ qtModule {
+     # add version specific QML import path
+     ./use-versioned-import-path.patch
+ 
++    # collect QML import paths from split-output prefixes without lib/cmake
++    ./collect-qml-imports-from-additional-prefixes.patch
++
+     # revert codesigning change on Darwin that doesn't work with our signing tools
+     (fetchpatch {
+       url = "https://github.com/qt/qtdeclarative/commit/a7084abd9778b955d80e7419e82f6f7b92f7978d.diff";
