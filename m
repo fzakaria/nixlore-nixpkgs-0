@@ -1,25 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_7/10.aotriton: add filtered log build log output
-Date: Tue, 08 Dec 2026 02:49:07 +0000
-Message-ID: <598716.rc4835264541@nixpkgs.nixlore.dev>
-In-Reply-To: <598716.rc4827815458@nixpkgs.nixlore.dev>
-References: <598716@nixpkgs.nixlore.dev> <598716.rc4827815458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yo: 7.0.1 -> 8.1.0
+Date: Tue, 08 Dec 2026 03:39:52 +0000
+Message-ID: <598575.r6233933065@nixpkgs.nixlore.dev>
+In-Reply-To: <598575@nixpkgs.nixlore.dev>
+References: <598575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598716#discussion_r4835264541
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598575#pullrequestreview-6233933065
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/aotriton/default.nix b/pkgs/development/rocm-modules/10/aotriton/default.nix
-> @@ -139,7 +139,9 @@ stdenv.mkDerivation (finalAttrs: {
->    # This builds+installs
->    installPhase = ''
->      runHook preInstall
-> -    ninja install -j$NIX_BUILD_CORES
-> +    # hydra's 64 MiB log limit workaround
-> +    ninja -j$NIX_BUILD_CORES install
-> +      | awk '/^\[[0-9]+\/[0-9]+\] / && ++n % 1000 { next } { print; fflush() }'
+Approved.
 
-Fixed, thank you for your patience.
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
