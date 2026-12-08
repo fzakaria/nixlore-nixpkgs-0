@@ -1,36 +1,20 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpiboot: add riscv64-linux support
-Date: Tue, 08 Dec 2026 12:44:03 +0000
-Message-ID: <599226.patch.3649952363b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpiboot: relax platforms
+Date: Tue, 08 Dec 2026 12:46:04 +0000
+Message-ID: <599226.c7517373256@nixpkgs.nixlore.dev>
 In-Reply-To: <599226@nixpkgs.nixlore.dev>
 References: <599226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599226/commits/3649952363b0b83f6e85f2e45ffb0fbfe8138aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599226#issuecomment-7517373256
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpiboot/package.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+Version : 
 
-diff --git a/pkgs/by-name/rp/rpiboot/package.nix b/pkgs/by-name/rp/rpiboot/package.nix
-index 6d8a7e5055a8..1dc1c03b2c0b 100644
---- a/pkgs/by-name/rp/rpiboot/package.nix
-+++ b/pkgs/by-name/rp/rpiboot/package.nix
-@@ -40,12 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
-       flokli
-       stv0g
-     ];
--    platforms = [
--      "aarch64-linux"
--      "aarch64-darwin"
--      "armv7l-linux"
--      "armv6l-linux"
--      "x86_64-linux"
--    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
+```
+rpiboot --version
+RPIBOOT: build-date 2026/12/08 pkg-version 20261103~150646
+```
