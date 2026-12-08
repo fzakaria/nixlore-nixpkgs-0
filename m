@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MLflow through 3.18.0 SSRF via AI Gateway LiteLLM aws_bedrock_runtime_endpoint
-Date: Tue, 08 Dec 2026 14:08:11 +0000
-Message-ID: <599299@nixpkgs.nixlore.dev>
+Subject: Stirling-PDF 3.0.0 through 3.5.0 SSRF Bypass via ApiIntegrationValidator IPv6 Metadata Check
+Date: Tue, 08 Dec 2026 14:08:19 +0000
+Message-ID: <599300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599300
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3823)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3824)
 
-## [CVE-2026-142248](https://tracker.security.nixos.org/suggestions/by-id/83643) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142248))
+## [CVE-2026-142292](https://tracker.security.nixos.org/suggestions/by-id/83653) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142292))
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
 - Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Confidentiality (SC): High (H)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): High (H)
 - Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): High (H)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
@@ -49,38 +49,32 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**MLflow through 3.18.0 SSRF via AI Gateway LiteLLM aws_bedrock_runtime_endpoint**
-MLflow through 3.18.0 contains a server-side request forgery vulnerability in the AI Gateway LiteLLM provider that allows gateway users to redirect upstream requests by supplying unchecked host parameters. Attackers can set aws_bedrock_runtime_endpoint in request payloads to loopback or private network addresses, making the MLflow server send provider requests to internal hosts.
+**Stirling-PDF 3.0.0 through 3.5.0 SSRF Bypass via ApiIntegrationValidator IPv6 Metadata Check**
+Stirling-PDF 3.0.0 through 3.5.0 contains a server-side request forgery protection bypass in ApiIntegrationValidator.requirePublicHost because the compressed fd00:ec2::254 deny entry never matches uncompressed resolved addresses. Authenticated administrators can point custom API integrations at the AWS IPv6 instance metadata endpoint to expose instance metadata and role credentials.
 
 ### References
 
-- https://github.com/mlflow/mlflow/commit/21a531c5328605ffc4446b32eae18a71331916a0 (`patch`)
-- https://github.com/mlflow/mlflow/blob/v3.18.0/mlflow/utils/validation.py#L1187-L1193 (`technical-description`)
-- https://github.com/mlflow/mlflow/blob/v3.18.0/mlflow/gateway/providers/litellm.py#L114-L167 (`technical-description`)
-- [VulnCheck Advisory: MLflow through 3.18.0 SSRF via AI Gateway LiteLLM aws_bedrock_runtime_endpoint](https://www.vulncheck.com/advisories/mlflow-through-3.18.0-ssrf-via-ai-gateway-litellm-aws-bedrock-runtime-endpoint) (`third-party-advisory`)
+- [VulnCheck Advisory: Stirling-PDF 3.0.0 through 3.5.0 SSRF Bypass via ApiIntegrationValidator IPv6 Metadata Check](https://www.vulncheck.com/advisories/stirling-pdf-3.0.0-through-3.5.0-ssrf-bypass-via-apiintegrationvalidator-ipv6-metadata-check) (`third-party-advisory`)
+- https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/app/proprietary/src/main/java/stirling/software/proprietary/cluster/s3/S3Clients.java#L179-L185 (`technical-description`)
+- https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/app/proprietary/src/main/java/stirling/software/proprietary/integration/api/ApiIntegrationValidator.java#L68-L108 (`technical-description`)
 
 ## Affected packages
 
-- `mlflow-server` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mlflow-server+in%3Atitle))
-  - 3.18.0@master
-  - 3.12.0@release-26.05
-  - 3.18.0@release-26.11
-- `pkgsRocm.mlflow-server` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.mlflow-server+in%3Atitle))
-  - 3.12.0@release-26.05
-- `python313Packages.mlflow` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.mlflow+in%3Atitle))
-  - 3.18.0@master
-  - 3.12.0@release-26.05
-  - 3.18.0@release-26.11
-- `python314Packages.mlflow` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.mlflow+in%3Atitle))
-  - 3.18.0@master
-  - 3.12.0@release-26.05
-  - 3.18.0@release-26.11
-- `pkgsRocm.python3Packages.mlflow` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.mlflow+in%3Atitle))
-  - 3.12.0@release-26.05
+- `stirling-pdf` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+stirling-pdf+in%3Atitle))
+  - 3.2.2@master
+  - 2.14.3@release-26.05
+  - 3.2.2@release-26.11
+- `stirling-pdf-free` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+stirling-pdf-free+in%3Atitle))
+  - 3.2.2@master
+  - 3.2.2@release-26.11
+- `stirling-pdf-desktop` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+stirling-pdf-desktop+in%3Atitle))
+  - 3.2.2@master
+  - 2.14.3@release-26.05
+  - 3.2.2@release-26.11
 
 ## Affected package maintainers
 
-@gquetel, @GaetanLepage
+@staticdev, @TomaSajt
 
 # Next steps
 
@@ -88,4 +82,4 @@ MLflow through 3.18.0 contains a server-side request forgery vulnerability in th
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599299
+GitHub: https://github.com/NixOS/nixpkgs/issues/599300
