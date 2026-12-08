@@ -1,15 +1,26 @@
-From: "coillteoir" <coillteoir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chore(cloudsmith-cli): update cloudsmith-cli to 1.32.2
-Date: Tue, 08 Dec 2026 12:11:31 +0000
-Message-ID: <599202.closed.1796731891@nixpkgs.nixlore.dev>
-In-Reply-To: <599202@nixpkgs.nixlore.dev>
-References: <599202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: reject reboot windows with equal bounds
+Date: Tue, 08 Dec 2026 12:12:06 +0000
+Message-ID: <599213.r6240193618@nixpkgs.nixlore.dev>
+In-Reply-To: <599213@nixpkgs.nixlore.dev>
+References: <599213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599202
-X-GitHub-Login: coillteoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599213#pullrequestreview-6240193618
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
