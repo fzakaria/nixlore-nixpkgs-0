@@ -1,17 +1,34 @@
-From: "lair001" <lair001@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
-Date: Tue, 08 Dec 2026 21:48:15 +0000
-Message-ID: <564975.c7532304818@nixpkgs.nixlore.dev>
-In-Reply-To: <564975@nixpkgs.nixlore.dev>
-References: <564975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibus: 1.5.34 -> 1.5.35
+Date: Tue, 08 Dec 2026 21:50:45 +0000
+Message-ID: <589998.rc4848250612@nixpkgs.nixlore.dev>
+In-Reply-To: <589998.patch.b2b145c482a9@nixpkgs.nixlore.dev>
+References: <589998@nixpkgs.nixlore.dev> <589998.patch.b2b145c482a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#issuecomment-7532304818
-X-GitHub-Login: lair001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589998#discussion_r4848250612
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context: the desktop app I split out of this PR is now up as a draft, built from source: #599573 (`theme-forge-nebular-fusion: init at 0.8.0`).
+> diff --git a/pkgs/by-name/ib/ibus/package.nix b/pkgs/by-name/ib/ibus/package.nix
+> @@ -111,71 +88,71 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    (lib.enableFeature (!libOnly) "gtk4")
+> -    (lib.enableFeature (!libOnly) "xim")
+> -    (lib.enableFeature (!libOnly) "appindicator")
+> -    (lib.enableFeature (!libOnly) "tests")
+> -    (lib.enableFeature (!libOnly) "install-tests")
+> -    (lib.enableFeature (!libOnly) "emoji-dict")
+> -    (lib.enableFeature (!libOnly) "unicode-dict")
+> +  mesonFlags = [
 
-It depends on this PR. Its sidecar and payloads come from the three packages added here, so until this one merges, #599573 also shows these four commits. Only its last commit belongs to it. No action needed here; I'll rebase it onto `master` once this PR lands.
+```suggestion
+  mesonFlags = [
+    (lib.mesonOption "localstatedir" "/var")
+```
+
+https://github.com/search?q=lang%3Anix+repo%3Anixos%2Fnixpkgs+%28lib.mesonOption+%22localstatedir%22+%22%2Fvar%22%29&type=code
+
+or else it will end up in a nix store path
