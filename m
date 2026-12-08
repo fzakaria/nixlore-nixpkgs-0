@@ -1,72 +1,38 @@
-From: "Nikita Pedorich" <pedorich.n@gmail.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/recyclarr: support Recyclarr 9
-Date: Tue, 08 Dec 2026 13:04:50 +0000
-Message-ID: <599235.patch.9dbdbca60ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <599235@nixpkgs.nixlore.dev>
-References: <599235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-experimental: 2.1.26 -> 2.1.27
+Date: Tue, 08 Dec 2026 13:05:10 +0000
+Message-ID: <599218.c7517852245@nixpkgs.nixlore.dev>
+In-Reply-To: <599218@nixpkgs.nixlore.dev>
+References: <599218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599235/commits/9dbdbca60ea265900ac1614b96939e245de9401c
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599218#issuecomment-7517852245
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/recyclarr.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/recyclarr.nix b/nixos/modules/services/misc/recyclarr.nix
-index 8ee6f3d53546..b068cad76d00 100644
---- a/nixos/modules/services/misc/recyclarr.nix
-+++ b/nixos/modules/services/misc/recyclarr.nix
-@@ -10,7 +10,8 @@ let
-   cfg = config.services.recyclarr;
-   format = pkgs.formats.yaml { };
-   stateDir = "/var/lib/recyclarr";
--  configPath = "${stateDir}/config.yml";
-+  configsDir = "${stateDir}/configs";
-+  configPath = "${configsDir}/recyclarr.yml";
-   secretsReplacement = utils.genJqSecretsReplacement {
-     loadCredential = true;
-   } cfg.configuration configPath;
-@@ -82,6 +83,17 @@ in
- 
-   config = lib.mkIf cfg.enable {
- 
-+    assertions = [
-+      {
-+        assertion = lib.versionAtLeast (lib.getVersion cfg.package) "9";
-+        message = ''
-+          services.recyclarr supports Recyclarr 9 and later: version 9 removed the
-+          `--config` option and moved configuration files into a `configs` directory.
-+          Remove or update the `services.recyclarr.package` override.
-+        '';
-+      }
-+    ];
-+
-     users.users = lib.mkIf (cfg.user == "recyclarr") {
-       recyclarr = {
-         isSystemUser = true;
-@@ -98,7 +110,11 @@ in
-     systemd.services.recyclarr = {
-       description = "Recyclarr Service";
- 
--      preStart = secretsReplacement.script;
-+      preStart = ''
-+        mkdir -p ${configsDir}
-+
-+        ${secretsReplacement.script}
-+      '';
- 
-       serviceConfig = {
-         Type = "oneshot";
-@@ -109,7 +125,7 @@ in
-           "RECYCLARR_CONFIG_DIR=${stateDir}"
-           "RECYCLARR_DATA_DIR=${stateDir}"
-         ];
--        ExecStart = "${lib.getExe cfg.package} ${cfg.command} --config ${configPath}";
-+        ExecStart = "${lib.getExe cfg.package} ${cfg.command}";
-         LoadCredential = secretsReplacement.credentials;
- 
-         ProtectSystem = "strict";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599218`
+Commit: `9e8522a8b8c466989acf52ed00df450a082a76e2`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- factorio-headless-experimental
+- factorio-experimental
+- factorio-space-age-experimental
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- factorio-headless-experimental
+- factorio-experimental
+- factorio-space-age-experimental
