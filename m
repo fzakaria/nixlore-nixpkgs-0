@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Serendipia2" <Serendipia2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 51.5.0 -> 51.6.0
-Date: Tue, 08 Dec 2026 07:04:23 +0000
-Message-ID: <598372.c7509050742@nixpkgs.nixlore.dev>
-In-Reply-To: <598372@nixpkgs.nixlore.dev>
-References: <598372@nixpkgs.nixlore.dev>
+Subject: Re: orca-slicer: gpu artifacts when opening interface (nvidia nouveau)
+Date: Tue, 08 Dec 2026 09:54:40 +0000
+Message-ID: <598347.c7513186510@nixpkgs.nixlore.dev>
+In-Reply-To: <598347@nixpkgs.nixlore.dev>
+References: <598347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598372#issuecomment-7509050742
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598347#issuecomment-7513186510
+X-GitHub-Login: Serendipia2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599092
+I am afraid I don't have enough knowledge to answer if it was the driver version or configuration issues. I just updated to 26.11 from 26.05 stable, Orca-slicer got updated as well, broke, take video, and rolled back. I could roll forward to the version with issues to test anything if you let me know. 
+However, freecad did not have any issue as per seen in the video. Not sure if it uses gpu, or renders via CPU though.
