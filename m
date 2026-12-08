@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] libretro.snes9x, snes9x: patch CVE-2026-134856
-Date: Tue, 08 Dec 2026 20:18:42 +0000
-Message-ID: <597747.merged.1796761122@nixpkgs.nixlore.dev>
-In-Reply-To: <597747@nixpkgs.nixlore.dev>
-References: <597747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarfdump: 2.3.3 -> 2.3.4
+Date: Tue, 08 Dec 2026 22:39:40 +0000
+Message-ID: <597753.r6250819914@nixpkgs.nixlore.dev>
+In-Reply-To: <597753@nixpkgs.nixlore.dev>
+References: <597753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597747
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597753#pullrequestreview-6250819914
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 90a8885c6896a1503822d5fd7761fecf51438c48.
+Approved.
+
+Reviewed-by: Atry <Atry@users.noreply.github.com>
