@@ -1,44 +1,24 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus: 1.16.4 -> 1.16.6
-Date: Tue, 08 Dec 2026 20:00:30 +0000
-Message-ID: <599554.patch.5d7958becbe4@nixpkgs.nixlore.dev>
-In-Reply-To: <599554@nixpkgs.nixlore.dev>
-References: <599554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/xdg: remove trailing slash from basedir default values
+Date: Tue, 08 Dec 2026 20:00:56 +0000
+Message-ID: <599555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599554/commits/5d7958becbe4a76b442709146576f8284fee72bb
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.16.6/NEWS
-diff: https://gitlab.freedesktop.org/dbus/dbus/-/compare/dbus-1.16.4...dbus-1.16.6
+Bot-based backport to `release-26.11`, triggered by a label in #598909.
 
-Fixes: CVE-2026-143951, CVE-2026-143952
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/db/dbus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
-index 3365f016ed9e..e9dc8a852b2a 100644
---- a/pkgs/by-name/db/dbus/package.nix
-+++ b/pkgs/by-name/db/dbus/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dbus";
--  version = "1.16.4";
-+  version = "1.16.6";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-0IsFUmwst5ZqX7eSENYRKxrKPRNfMVwbMC4UtLApfaw=";
-+    sha256 = "sha256-siiGVI7CGiqDR7R/MvC5fskRxMrIbEIdwemsUu1NNUo=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/599555
+base-commit: fcf2f6b4273f7dd8f380861660e9f7514ff6d076
