@@ -1,37 +1,28 @@
-From: "lair001" <lair001@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
-Date: Tue, 08 Dec 2026 20:29:11 +0000
-Message-ID: <564975.c7530262839@nixpkgs.nixlore.dev>
-In-Reply-To: <564975@nixpkgs.nixlore.dev>
-References: <564975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.filelock: 4.2.6 -> 4.3.3
+Date: Tue, 08 Dec 2026 20:30:04 +0000
+Message-ID: <599549.c7530288129@nixpkgs.nixlore.dev>
+In-Reply-To: <599549@nixpkgs.nixlore.dev>
+References: <599549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#issuecomment-7530262839
-X-GitHub-Login: lair001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599549#issuecomment-7530288129
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, @Guelakais. You're right, the release-tarball repackaging wasn't the proper approach. I've reworked the PR:
+## `nixpkgs-review` result
 
-- **Source builds.** All packages now use `fetchFromGitHub` with `buildNpmPackage` (Node 22) and a pinned `npmDepsHash`. They compile the TypeScript from the tagged sources and use the standard npm install hook; nothing is installed from release tarballs anymore. Stellar Burst's native directory-snapshot addon is now compiled from its C source during the build, and the prebuilt `.node` files in the repository are deleted first.
-- **Versions.** Updated to the current releases: Stellar Burst 0.7.0, Stellar Loom 0.5.0 and Solar Sail 0.3.0.
-- **Platforms.** Built and tested on `aarch64-darwin`, `aarch64-linux` and `x86_64-linux` (details below).
-- **`sourceRoot`** is removed everywhere.
-- **`__structuredAttrs` / `strictDeps`** are removed from the `passthru.tests` `runCommand`s. I kept `__structuredAttrs = true;` on the packages themselves, because the stdenv manual says "All new top level packages must enable `__structuredAttrs`". Happy to drop it if that's out of date.
-- **Smoke tests** now run through `${lib.getExe python3}` as you suggested. I also added `versionCheckHook` and `nix-update-script`.
-- **Nebular Fusion** is removed from this PR. It's a Tauri desktop app, not a Python package: `python3` was only the smoke-test runner, which I should have made clearer. A proper Rust/Tauri source build is a much larger job, so I'll send it as a separate PR rather than keep a binary repackage here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Verification at 8c003b4e39ded040c51d958efc4f38f7acf263eb
+Command: `nixpkgs-review pr 599549 --package python315Packages.filelock --package python314Packages.filelock`
+Commit: `29b9e06315723d5c025119c46fcfb59e12a4197f`
 
-`nix-build -A <pkg> -A <pkg>.tests.smoke` for all three packages:
+---
+### `x86_64-linux`
 
-| system | stellar-burst (+ smoke) | stellar-loom (+ smoke) | solar-sail (+ smoke) |
-| --- | --- | --- | --- |
-| aarch64-darwin | ✅ | ✅ | ✅ |
-| aarch64-linux | ✅ | ✅ | ✅ |
-| x86_64-linux | <native CI> | <native CI> | <native CI> |
+  :white_check_mark: 2 packages built:
 
-- aarch64-linux ran in a sandboxed `nixos/nix` container on an Apple Silicon host. x86_64-linux ran natively on GitHub Actions: <run link>.
-- On the darwin host the daemon ignores client sandbox settings for my user, so I'm not claiming a sandboxed darwin build.
-- The nixpkgs CI formatter (`ci -A fmt`) reports no changes, and `lib/tests/maintainers.nix` passes.
+- python314Packages.filelock
+- python315Packages.filelock
