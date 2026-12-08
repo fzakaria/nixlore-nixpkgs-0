@@ -1,55 +1,90 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-redmine: init at 2.5.0
-Date: Tue, 08 Dec 2026 14:14:36 +0000
-Message-ID: <599324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-redmine: init at 2.5.0
+Date: Tue, 08 Dec 2026 14:14:37 +0000
+Message-ID: <599324.patch.2170e7070dde@nixpkgs.nixlore.dev>
+In-Reply-To: <599324@nixpkgs.nixlore.dev>
+References: <599324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599324/commits/2170e7070dde9ac592eb9cba2befe5c4516bf86f
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the project's README:
-> Python-Redmine is a library for communicating with a [Redmine](http://www.redmine.org/) project management application. Redmine exposes some of its data via [REST API](http://www.redmine.org/projects/redmine/wiki/Rest_api) for which Python-Redmine provides a simple but powerful Pythonic API inspired by a well-known [Django ORM](https://docs.djangoproject.com/en/dev/topics/db/queries/)
-
 Assisted-By: nix-init
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599324
-base-commit: e052e9b34e86714bb9913a243ef48911ba2ea9ef
+ .../python-modules/python-redmine/default.nix | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-redmine/default.nix
+
+diff --git a/pkgs/development/python-modules/python-redmine/default.nix b/pkgs/development/python-modules/python-redmine/default.nix
+new file mode 100644
+index 000000000000..3d19a6e3af83
+--- /dev/null
++++ b/pkgs/development/python-modules/python-redmine/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  requests,
++  pytest-cov-stub,
++  pytestCheckHook,
++  nix-update-script,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "python-redmine";
++  version = "2.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "maxtepkeev";
++    repo = "python-redmine";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-VgTiD4iC5FfrTlLaOz6IvQDs4NQM7HDVP5CNBnBP0vk=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    requests
++  ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "redminelib" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Library for communicating with a Redmine project management application";
++    homepage = "https://github.com/maxtepkeev/python-redmine";
++    changelog = "https://github.com/maxtepkeev/python-redmine/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      Luflosi
++    ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e7fd0811c60..e7def2ffd88d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17573,6 +17573,8 @@ self: super: with self; {
+ 
+   python-redis-lock = callPackage ../development/python-modules/python-redis-lock { };
+ 
++  python-redmine = callPackage ../development/python-modules/python-redmine { };
++
+   python-registry = callPackage ../development/python-modules/python-registry { };
+ 
+   python-resize-image = callPackage ../development/python-modules/python-resize-image { };
