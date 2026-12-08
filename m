@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.6.9 -> 2.6.11
-Date: Tue, 08 Dec 2026 08:05:04 +0000
-Message-ID: <597534.c7510392329@nixpkgs.nixlore.dev>
-In-Reply-To: <597534@nixpkgs.nixlore.dev>
-References: <597534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rccl: add rdma-core to runpath
+Date: Tue, 08 Dec 2026 12:05:36 +0000
+Message-ID: <597498.r6240090112@nixpkgs.nixlore.dev>
+In-Reply-To: <597498@nixpkgs.nixlore.dev>
+References: <597498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597534#issuecomment-7510392329
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597498#pullrequestreview-6240090112
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sbcl.tests
+Approved.
+
+Thanks, looks good to me.
+(I searched the code of rccl and verified that it dlopens these libs)
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
