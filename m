@@ -1,56 +1,49 @@
 From: "BlackCorsair" <BlackCorsair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] localsend: fix missing libz.so.1 at runtime
-Date: Tue, 08 Dec 2026 23:26:34 +0000
-Message-ID: <599633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] localsend: fix missing libz.so.1 at runtime
+Date: Tue, 08 Dec 2026 23:26:35 +0000
+Message-ID: <599633.patch.a26cc3415431@nixpkgs.nixlore.dev>
+In-Reply-To: <599633@nixpkgs.nixlore.dev>
+References: <599633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599633/commits/a26cc341543136b57f1e4b38fe9f12e7d9c98305
 X-GitHub-Login: BlackCorsair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`localsend_app` fails to launch on NixOS with:
-
-```
-/run/current-system/sw/bin/localsend_app: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
-```
-
-`runtimeDependencies = [ zlib ];` in `pkgs/by-name/lo/localsend/linux.nix` has no effect because `buildFlutterApplication` wraps binaries via `makeWrapper` rather than running `autoPatchelfHook`. Adding `${lib.makeLibraryPath [ zlib ]}` to `LD_LIBRARY_PATH` in `extraWrapProgramArgs` makes `libz.so.1` available at runtime.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599633
-base-commit: e4948e04f22f542b3f1a8c6f28089993a7738ab1
+ pkgs/by-name/lo/localsend/linux.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/lo/localsend/linux.nix b/pkgs/by-name/lo/localsend/linux.nix
+index 3a7eeac1d519..053b78708b19 100644
+--- a/pkgs/by-name/lo/localsend/linux.nix
++++ b/pkgs/by-name/lo/localsend/linux.nix
+@@ -17,7 +17,7 @@
+   # buildInputs
+   libayatana-appindicator,
+ 
+-  # runtimeDependencies
++  # extraWrapProgramArgs
+   zlib,
+ 
+   # passthru
+@@ -52,8 +52,6 @@ flutter341.buildFlutterApplication (finalAttrs: {
+ 
+   buildInputs = [ libayatana-appindicator ];
+ 
+-  runtimeDependencies = [ zlib ];
+-
+   customSourceBuilders.rust_lib_localsend_app =
+     { version, src, ... }:
+     stdenvNoCC.mkDerivation (finalAttrs': {
+@@ -90,7 +88,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
+     "--prefix"
+     "LD_LIBRARY_PATH"
+     ":"
+-    "${placeholder "out"}/app/localsend/lib"
++    "${placeholder "out"}/app/localsend/lib:${lib.makeLibraryPath [ zlib ]}"
+   ];
+ 
+   desktopItems = [
