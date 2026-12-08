@@ -1,74 +1,111 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kin-openapi through 0.153.0 Security Requirement Bypass via Encoded Request Paths
-Date: Tue, 08 Dec 2026 14:04:48 +0000
-Message-ID: <599287@nixpkgs.nixlore.dev>
+Subject: consul: security issues < 2.1.1
+Date: Tue, 08 Dec 2026 14:05:20 +0000
+Message-ID: <599288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599288
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3811)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3812)
 
-## [CVE-2026-142245](https://tracker.security.nixos.org/suggestions/by-id/83483) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142245))
+## [CVE-2026-135251](https://tracker.security.nixos.org/suggestions/by-id/83434) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135251))
 
-**9.1 CRITICAL** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.4 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): Low (L)
 
-**kin-openapi through 0.153.0 Security Requirement Bypass via Encoded Request Paths**
-kin-openapi through 0.153.0 contains an authentication bypass vulnerability that allows unauthenticated attackers to skip security requirements by sending percent-encoded request paths, due to an incomplete fix for CVE-2026-100351. Attackers can use encoded separators via Servers.MatchURL, requests through Validator.Middleware, or other encoded characters so validation matches a public operation while the router serves a protected handler without calling AuthenticationFunc.
+**Consul vulnerable to unauthorized modification of peer-imported catalog data**
+HashiCorp Consul Community Edition and Consul Enterprise are vulnerable to an authorization bypass in the transaction API that may allow a local ACL token to modify or delete catalog objects imported from a peered cluster. This may disrupt service discovery and routing for imported services in the affected cluster. This vulnerability (CVE-2026-135251) is fixed in Consul Community Edition 2.1.1 and Consul Enterprise 2.1.1 and 1.21.20.
 
 ### References
 
-- https://github.com/getkin/kin-openapi/blob/v0.153.0/routers/legacy/router.go#L110-L123 (`technical-description`)
-- https://github.com/getkin/kin-openapi/blob/v0.153.0/openapi3filter/middleware.go#L119-L138 (`technical-description`)
-- https://github.com/getkin/kin-openapi/blob/v0.153.0/openapi3filter/validation_handler.go#L118-L143 (`technical-description`)
-- [VulnCheck Advisory: kin-openapi through 0.153.0 Security Requirement Bypass via Encoded Request Paths](https://www.vulncheck.com/advisories/kin-openapi-through-0.153.0-security-requirement-bypass-via-encoded-request-paths) (`third-party-advisory`)
+- https://discuss.hashicorp.com/t/hcsec-2026-63-consul-vulnerable-to-unauthorized-modification-of-peer-imported-catalog-data/78818
+
+## [CVE-2026-135265](https://tracker.security.nixos.org/suggestions/by-id/83389) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135265))
+
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
+
+**Consul vulnerable to denial of service in server RPC transaction endpoint**
+HashiCorp Consul Community Edition and Consul Enterprise up to 2.1.0 are vulnerable to a denial of service in the server RPC transaction endpoint that may allow a malformed transaction request to crash Consul servers. The endpoint also did not consistently enforce ACL authorization for every operation type it accepts. This vulnerability (CVE-2026-135265) is fixed in Consul Community Edition 2.1.1 and Consul Enterprise 2.1.1 and 1.21.20.
+
+### References
+
+- https://discuss.hashicorp.com/t/hcsec-2026-61-consul-vulnerable-to-denial-of-service-in-server-rpc-transaction-endpoint/78816
+
+## [CVE-2026-135255](https://tracker.security.nixos.org/suggestions/by-id/83763) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135255))
+
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
+
+**Consul vulnerable to authorization bypass in HTTP resource API**
+HashiCorp Consul Community Edition and Consul Enterprise 1.17.0 up to 2.1.0 are vulnerable to an authorization bypass in the HTTP resource API. The {{block_endpoints}} and {{allow_write_http_from}} agent settings were not applied to this API, which may allow a client to write or delete resources from network locations that the operator intended to restrict. This vulnerability (CVE-2026-135255) is fixed in Consul Community Edition 2.1.1 and Consul Enterprise 2.1.1 and 1.21.20.
+
+### References
+
+- https://discuss.hashicorp.com/t/hcsec-2026-61-consul-vulnerable-to-authorization-bypass-in-http-resource-api/78817
 
 ## Affected packages
 
-- `kin-openapi` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kin-openapi+in%3Atitle))
-  - 0.153.0@master
-  - 0.151.0@release-26.05
-  - 0.153.0@release-26.11
+- `consul` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+consul+in%3Atitle))
+  - 2.1.0@master
+  - 2.1.0@release-26.05
+  - 2.1.0@release-26.11
 
 ## Affected package maintainers
 
-@6543
+@nh2, @techknowlogick, @vdemeester
 
 # Next steps
 
@@ -76,4 +113,4 @@ kin-openapi through 0.153.0 contains an authentication bypass vulnerability that
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599287
+GitHub: https://github.com/NixOS/nixpkgs/issues/599288
