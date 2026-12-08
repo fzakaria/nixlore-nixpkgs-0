@@ -1,15 +1,15 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/llama-cpp: add multi-instance support
-Date: Mon, 07 Dec 2026 06:18:31 +0000
-Message-ID: <488117.closed.1796624311@nixpkgs.nixlore.dev>
-In-Reply-To: <488117@nixpkgs.nixlore.dev>
-References: <488117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: enable more systemd sandboxing features for the services
+Date: Tue, 08 Dec 2026 20:47:22 +0000
+Message-ID: <488057.c7530775772@nixpkgs.nixlore.dev>
+In-Reply-To: <488057@nixpkgs.nixlore.dev>
+References: <488057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488117
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488057#issuecomment-7530775772
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have implemented the changes I proposed above. I'd like to hear your thoughts
