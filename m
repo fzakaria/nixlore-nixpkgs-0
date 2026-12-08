@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memento: replace dependency on mpv by mpv-unwrapped
-Date: Tue, 08 Dec 2026 05:55:07 +0000
-Message-ID: <597292.merged.1796709307@nixpkgs.nixlore.dev>
-In-Reply-To: <597292@nixpkgs.nixlore.dev>
-References: <597292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plymouth: don't create emergency.service when emergency mode is disabled
+Date: Tue, 08 Dec 2026 11:40:32 +0000
+Message-ID: <597250.r6239687927@nixpkgs.nixlore.dev>
+In-Reply-To: <597250@nixpkgs.nixlore.dev>
+References: <597250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597292
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597250#pullrequestreview-6239687927
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61dc7cdb98d644b35375102d60dae53c541bbb2a.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
