@@ -1,51 +1,45 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stratisd: 3.9.4 -> 3.9.5
-Date: Wed, 09 Dec 2026 02:03:26 +0000
-Message-ID: <599669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stratisd: 3.9.4 -> 3.9.5
+Date: Wed, 09 Dec 2026 02:03:27 +0000
+Message-ID: <599669.patch.5352030020aa@nixpkgs.nixlore.dev>
+In-Reply-To: <599669@nixpkgs.nixlore.dev>
+References: <599669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599669/commits/5352030020aa4066156abeaa4564756fc88373de
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/stratis-storage/stratisd/compare/stratisd-v3.9.4...stratisd-v3.9.5
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599669
-base-commit: 770c6bfbf02325a49cef56a74c1cb4b21ccb9c7c
+ pkgs/by-name/st/stratisd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stratisd/package.nix b/pkgs/by-name/st/stratisd/package.nix
+index c1aa50721292..c36e8c0aebf5 100644
+--- a/pkgs/by-name/st/stratisd/package.nix
++++ b/pkgs/by-name/st/stratisd/package.nix
+@@ -30,18 +30,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stratisd";
+-  version = "3.9.4";
++  version = "3.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "stratis-storage";
+     repo = "stratisd";
+     tag = "stratisd-v${finalAttrs.version}";
+-    hash = "sha256-SMYYAyPElgRh2cCwLzviv0ydn1aUq70/9cNqx+fOGUA=";
++    hash = "sha256-wbbGsv++FRqRoBamIMWAKrCzPrmsL6S/Kvh9XSNyEPg=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-cFsX5iUv3RfxwWuBeiM/nVZKwUeP3zlWV+BlxuUfG0Q=";
++    hash = "sha256-oIxRS7YsopqgZKXDfgHtwllbyY9ZMYjHokIZkgPXTHc=";
+   };
+ 
+   postPatch = ''
