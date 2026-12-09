@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] tcptrack: fix license
-Date: Wed, 09 Dec 2026 18:48:58 +0000
-Message-ID: <599973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcptrack: fix license
+Date: Wed, 09 Dec 2026 18:48:59 +0000
+Message-ID: <599973.patch.c5d3872ebd91@nixpkgs.nixlore.dev>
+In-Reply-To: <599973@nixpkgs.nixlore.dev>
+References: <599973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599973/commits/c5d3872ebd91cc404c4940b09fc6d851201039d5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599804.
+Each file's comment header says GPL-2.0-or-later; the COPYING file
+just incorrectly includes the Lesser GPL.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 85a120cfe9ae9f535b22b3123cf66fa61cd26a29)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599973
-base-commit: 98a97f825cf3639aad45e3fba1827e231ff1d01e
+ pkgs/by-name/tc/tcptrack/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tc/tcptrack/package.nix b/pkgs/by-name/tc/tcptrack/package.nix
+index 55b1b2201fa3..e47c70e69c58 100644
+--- a/pkgs/by-name/tc/tcptrack/package.nix
++++ b/pkgs/by-name/tc/tcptrack/package.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs.src.meta) homepage;
+     description = "libpcap based program for live TCP connection monitoring";
+     mainProgram = "tcptrack";
+-    license = lib.licenses.lgpl21;
++    license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.bjornfor ];
+   };
