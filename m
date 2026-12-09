@@ -1,38 +1,19 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] doc: Add 26.11 release notes entry for changed channel name
-Date: Wed, 09 Dec 2026 16:42:22 +0000
-Message-ID: <599916.patch.9d3430676c77@nixpkgs.nixlore.dev>
-In-Reply-To: <599916@nixpkgs.nixlore.dev>
-References: <599916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.27.1 -> 1.28.2
+Date: Wed, 09 Dec 2026 16:42:23 +0000
+Message-ID: <599906.c7558621874@nixpkgs.nixlore.dev>
+In-Reply-To: <599906@nixpkgs.nixlore.dev>
+References: <599906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/9d3430676c77181a2adf3a87218509af8a36f5af
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599906#issuecomment-7558621874
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-26.11 is the first stable version to replace `nixpkgs-<version>-darwin`
-channels with `nixpkgs-<version>`.
+> 1.28.3 released a couple of minutes ago: https://github.com/fosrl/pangolin/releases/tag/1.28.3
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- doc/release-notes/rl-2611.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
+Yeah, I just saw :sob:. They're conspiring against me to release a new version everytime I publish the previous one. 
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index f81ecf4713d0..6e96ac1d0c23 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -19,6 +19,11 @@
-   (Note: It is recommended to use these channel tarballs instead of `github:NixOS/nixpkgs` inputs in cases where
-   specific revisions do not need to be pinned. Benefits include smaller download sizes and IPv6 support.)
- 
-+- The `nixpkgs-<version>-darwin` channels have been removed in favor of
-+  `nixpkgs-<version>`. If you were using `nixpkgs-26.05-darwin` (or older),
-+  switch to `nixpkgs-26.11` to upgrade. You can see all supported channels at
-+  <https://status.nixos.org/>.
-+
- - GCC has been updated from GCC 15 to GCC 16. This introduces some backwards-incompatible changes. Refer to the [upstream porting guide](https://gcc.gnu.org/gcc-16/porting_to.html) for details.
- 
- - Emacs has been updated to 31.
+I'll give it a few days and then update to that one :)
