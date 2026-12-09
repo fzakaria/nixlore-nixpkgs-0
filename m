@@ -1,17 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-studio: NVENC encoders missing in the default (cached) package
-Date: Wed, 09 Dec 2026 12:31:14 +0000
-Message-ID: <593181.c7551061047@nixpkgs.nixlore.dev>
-In-Reply-To: <593181@nixpkgs.nixlore.dev>
-References: <593181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] vscode: 1.149.0 -> 1.150.0
+Date: Wed, 09 Dec 2026 23:47:13 +0000
+Message-ID: <599821.merged.1796860033@nixpkgs.nixlore.dev>
+In-Reply-To: <599821@nixpkgs.nixlore.dev>
+References: <599821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593181#issuecomment-7551061047
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599821
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use the cudaSupport override, and add the cuda cache to your system.
-
-https://cache.nixos-cuda.org/
+Merged into release-26.11 as 9993c90bd3c74288ff1634f68ad8209f13286001.
