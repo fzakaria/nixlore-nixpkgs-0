@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.githubkit: 0.17.0 -> 0.17.1
-Date: Wed, 09 Dec 2026 16:44:56 +0000
-Message-ID: <599535.merged.1796834696@nixpkgs.nixlore.dev>
-In-Reply-To: <599535@nixpkgs.nixlore.dev>
-References: <599535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karakeep: 0.35.0 -> 0.36.0
+Date: Wed, 09 Dec 2026 16:45:18 +0000
+Message-ID: <599055.c7558711668@nixpkgs.nixlore.dev>
+In-Reply-To: <599055@nixpkgs.nixlore.dev>
+References: <599055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599535
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599055#issuecomment-7558711668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9848f9f058d9f324a153f856df151792be3615a.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-599055-to-release-26.05 origin/release-26.05
+cd .worktree/backport-599055-to-release-26.05
+git switch --create backport-599055-to-release-26.05
+git cherry-pick -x b27268cdc14933fbc4ec7196165cdc88bef6b1ce bc5abb68cb445c3d321f9171491924d9174752f9
+```
