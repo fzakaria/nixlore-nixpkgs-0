@@ -1,17 +1,27 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cadical: 3.0.1 -> 3.1.0 and fix darwin build
-Date: Sat, 05 Dec 2026 07:23:28 +0000
-Message-ID: <590499.r6201340304@nixpkgs.nixlore.dev>
-In-Reply-To: <590499@nixpkgs.nixlore.dev>
-References: <590499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cloudpickle: 3.1.2 -> 3.1.3
+Date: Wed, 09 Dec 2026 15:14:10 +0000
+Message-ID: <590487.rc4858748313@nixpkgs.nixlore.dev>
+In-Reply-To: <590487.rc4642838624@nixpkgs.nixlore.dev>
+References: <590487@nixpkgs.nixlore.dev> <590487.rc4642838624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590499#pullrequestreview-6201340304
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590487#discussion_r4858748313
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
+> @@ -7,40 +7,45 @@
+> [...]
+>  
+>    build-system = [ flit-core ];
+>  
+> +  # Needed to avoid "ModuleNotFoundError: No module named 'psutil'" in tests
+> +  # not using only pythonpath but appending it env["PYTHONPATH"]
+> +  postPatch = ''
+> +    substituteInPlace tests/testutils.py \
+> +      --replace-fail 'env["PYTHONPATH"] = pythonpath' 'env["PYTHONPATH"] = ":".join(filter(None, [pythonpath, env.get("PYTHONPATH")]))'
 
-Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
+Yes
