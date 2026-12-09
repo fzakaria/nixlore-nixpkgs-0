@@ -1,16 +1,24 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.wtforms: 3.2.1 -> 3.3.2
-Date: Wed, 09 Dec 2026 14:21:32 +0000
-Message-ID: <578423.c7554072809@nixpkgs.nixlore.dev>
-In-Reply-To: <578423@nixpkgs.nixlore.dev>
-References: <578423@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 15:27:54 +0000
+Message-ID: <578423.rc4858956206@nixpkgs.nixlore.dev>
+In-Reply-To: <578423.patch.116dabbda839@nixpkgs.nixlore.dev>
+References: <578423@nixpkgs.nixlore.dev> <578423.patch.116dabbda839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423#issuecomment-7554072809
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423#discussion_r4858956206
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209142132.yjqXRu8xfR-sxGb_qtpPZlAXccp_eJ0Df7oFKMUpgC0@z>
+Message-ID: <20261209152754.JTTyJSjIgHcGdLk8uxxLudNSxOIoLH2tlfUr35BL-oA@z>
 
-I removed the `3_2` version, since it is only used by one derivation.  `beanhub-cli` and `irrd` fail on hydra since 2026-06-26 (https://hydra.nixos.org/build/332926281 and https://hydra.nixos.org/build/332991305). The rest should be fixed
+> diff --git a/pkgs/by-name/me/mediagoblin/package.nix b/pkgs/by-name/me/mediagoblin/package.nix
+> @@ -13,6 +13,14 @@ let
+>    pythonPackages = python3Packages.overrideScope (
+>      final: prev: {
+>        paste = prev.paste.override { setuptools = prev.setuptools_80; };
+> +      wtforms = prev.wtforms.overridePythonAttrs (oldAttrs: {
+> +        version = "3.2.1";
+
+I don't think people will appreciate this. Can we just copy it next to a 3_2? You can set me as a maintainer.
