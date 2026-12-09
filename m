@@ -1,34 +1,57 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
+From: "Anthony Wang" <a@unnamed.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vscode-extensions.rocq-prover.vsrocq: disable auto updates
-Date: Wed, 09 Dec 2026 13:11:34 +0000
-Message-ID: <599824.patch.6a442162dc17@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ocamlPackages.memprof-limits: 0.2.1 -> 0.3.0
+Date: Wed, 09 Dec 2026 13:11:35 +0000
+Message-ID: <599824.patch.5ff10c6f29ec@nixpkgs.nixlore.dev>
 In-Reply-To: <599824@nixpkgs.nixlore.dev>
 References: <599824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599824/commits/6a442162dc17a2394c9dda92b6b052f44dde5173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599824/commits/5ff10c6f29ecda314747f5f6c8781a35c32fd5e4
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it did not respect the joint update requirement.
-
-Assisted-by: Copilot with Claude Sonnet 5
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../ocaml-modules/memprof-limits/default.nix           | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 75f7a8d276e5..fff8aeafd776 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4092,7 +4092,7 @@ let
-           publisher = "rocq-prover";
-           name = "vsrocq";
-           # When updating the version here, also update the language server vsrocq-language-server
--          version = "2.5.0";
-+          version = "2.5.0"; # nixpkgs-update: no auto update
-           hash = "sha256-05YrIKtZRmEjs+QSzsCyIxajRmSLgoCkNUDti+w97Fw=";
-         };
-         meta = {
+diff --git a/pkgs/development/ocaml-modules/memprof-limits/default.nix b/pkgs/development/ocaml-modules/memprof-limits/default.nix
+index 7f1d9694ffe2..b763e66e09de 100644
+--- a/pkgs/development/ocaml-modules/memprof-limits/default.nix
++++ b/pkgs/development/ocaml-modules/memprof-limits/default.nix
+@@ -3,27 +3,31 @@
+   buildDunePackage,
+   fetchFromGitLab,
+   ocaml,
++  cppo,
+ }:
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "memprof-limits";
+-  version = "0.2.1";
++  version = "0.3.0";
+ 
+   src = fetchFromGitLab {
+     owner = "gadmm";
+     repo = "memprof-limits";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Pmuln5TihPoPZuehZlqPfERif6lf7O+0454kW9y3aKc=";
++    hash = "sha256-k/uB1jDQtE/PkVPU8zg8cpOmlPttTWVpKerQ0HuWfuI=";
+   };
+   nativeBuildInputs = [ cppo ];
+ 
+   minimalOCamlVersion = "4.12";
+ 
++  nativeBuildInputs = [
++    cppo
++  ];
++
+   meta = {
+     homepage = "https://ocaml.org/p/memprof-limits/latest";
+     description = "Memory limits, allocation limits, and thread cancellation for OCaml";
+     license = lib.licenses.lgpl3;
+     maintainers = with lib.maintainers; [ alizter ];
+-    broken = !(lib.versionOlder ocaml.version "5.0.0");
+   };
+ })
