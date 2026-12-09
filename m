@@ -1,35 +1,24 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.flask-security: fix build with
-Date: Sat, 24 Oct 2026 18:33:56 +0000
-Message-ID: <578423.patch.fa50b86a721d@nixpkgs.nixlore.dev>
-In-Reply-To: <578423@nixpkgs.nixlore.dev>
-References: <578423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.wtforms: 3.2.1 -> 3.3.2
+Date: Wed, 09 Dec 2026 15:27:54 +0000
+Message-ID: <578423.rc4858956206@nixpkgs.nixlore.dev>
+In-Reply-To: <578423.patch.307223af8181@nixpkgs.nixlore.dev>
+References: <578423@nixpkgs.nixlore.dev> <578423.patch.307223af8181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423/commits/fa50b86a721d1533f9c30de67fdd48905607e78a
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423#discussion_r4858956206
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209152754.wkeRkuvkb78mUCgAVKqEDNKApWYneANybIAxWvQ5J3U@z>
 
-newer wtforms
+> diff --git a/pkgs/by-name/me/mediagoblin/package.nix b/pkgs/by-name/me/mediagoblin/package.nix
+> @@ -13,6 +13,14 @@ let
+>    pythonPackages = python3Packages.overrideScope (
+>      final: prev: {
+>        paste = prev.paste.override { setuptools = prev.setuptools_80; };
+> +      wtforms = prev.wtforms.overridePythonAttrs (oldAttrs: {
+> +        version = "3.2.1";
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/development/python-modules/flask-security/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/flask-security/default.nix b/pkgs/development/python-modules/flask-security/default.nix
-index 70f7f543996c..cebef2c3aafd 100644
---- a/pkgs/development/python-modules/flask-security/default.nix
-+++ b/pkgs/development/python-modules/flask-security/default.nix
-@@ -117,6 +117,9 @@ buildPythonPackage rec {
-     pybabel compile --domain flask_security -d flask_security/translations
-   '';
- 
-+  pytestFlags = [
-+    "-Wignore::DeprecationWarning"
-+  ];
-   disabledTests = [
-     # needs /etc/resolv.conf
-     "test_login_email_whatever"
+I don't think people will appreciate this. Can we just copy it next to a 3_2? You can set me as a maintainer.
