@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcddb: suppress incompatible pointer type error with Clang 23
-Date: Wed, 09 Dec 2026 19:42:33 +0000
-Message-ID: <599989.c7563548964@nixpkgs.nixlore.dev>
-In-Reply-To: <599989@nixpkgs.nixlore.dev>
-References: <599989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sofka: init at 0.41.0
+Date: Wed, 09 Dec 2026 19:43:21 +0000
+Message-ID: <561890.c7563569855@nixpkgs.nixlore.dev>
+In-Reply-To: <561890@nixpkgs.nixlore.dev>
+References: <561890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599989#issuecomment-7563548964
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561890#issuecomment-7563569855
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i previously made https://github.com/NixOS/nixpkgs/pull/596791, but no strong preference on which
+Of course the other one got merged first, a bit of a shame since this one was already reviewed. Glad it's available in nixpkgs now anyway
