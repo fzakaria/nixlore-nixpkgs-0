@@ -1,15 +1,19 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/geoclue: GeoIP lookup fails due to missing ip lookup method
-Date: Wed, 09 Dec 2026 11:11:11 +0000
-Message-ID: <598099.c7549085463@nixpkgs.nixlore.dev>
-In-Reply-To: <598099@nixpkgs.nixlore.dev>
-References: <598099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxStable: 1.30.8 -> 1.30.9, nginxMainline: 1.31.10 -> 1.31.11
+Date: Wed, 09 Dec 2026 22:38:08 +0000
+Message-ID: <599910.r6270535555@nixpkgs.nixlore.dev>
+In-Reply-To: <599910@nixpkgs.nixlore.dev>
+References: <599910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598099#issuecomment-7549085463
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599910#pullrequestreview-6270535555
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this a dupe of #68489? Specifically, does [this workaround](https://github.com/NixOS/nixpkgs/issues/68489#issuecomment-3200047267) work for you? If so, it might be time to remove `services.geoclue2.enableDemoAgent = false;` from `nixos/modules/services/desktop-managers/gnome.nix`.
+Approved.
+
+The change looks okay, this builds for me and the tests are also running and it is authored by one of our nginx maintainers. Seems all quite well. Thanks :)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
