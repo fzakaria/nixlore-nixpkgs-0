@@ -1,32 +1,23 @@
-From: "Marc Bornand" <dev.mbornand@systemb.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: fetch source from git
-Date: Wed, 09 Dec 2026 17:46:04 +0000
-Message-ID: <599947.patch.7d2561a41309@nixpkgs.nixlore.dev>
-In-Reply-To: <599947@nixpkgs.nixlore.dev>
-References: <599947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.wtforms: 3.2.1 -> 3.3.2
+Date: Wed, 09 Dec 2026 17:46:25 +0000
+Message-ID: <578423.rc4861023280@nixpkgs.nixlore.dev>
+In-Reply-To: <578423.rc4858956206@nixpkgs.nixlore.dev>
+References: <578423@nixpkgs.nixlore.dev> <578423.rc4858956206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599947/commits/7d2561a413090e7b1ebe420c5092d2d8dd601e42
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423#discussion_r4861023280
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now the source archive are disabled on the librewolf.dev instance
-use git instead.
----
- pkgs/by-name/li/librewolf-unwrapped/src.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/me/mediagoblin/package.nix b/pkgs/by-name/me/mediagoblin/package.nix
+> @@ -13,6 +13,14 @@ let
+>    pythonPackages = python3Packages.overrideScope (
+>      final: prev: {
+>        paste = prev.paste.override { setuptools = prev.setuptools_80; };
+> +      wtforms = prev.wtforms.overridePythonAttrs (oldAttrs: {
+> +        version = "3.2.1";
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.nix b/pkgs/by-name/li/librewolf-unwrapped/src.nix
-index 2d95c207ce98..56278a1316f4 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.nix
-@@ -14,6 +14,7 @@ in
-       domain = "librewolf.dev";
-       owner = "librewolf";
-       repo = "source";
-+      forceFetchGit = true;
-     }
-   );
-   firefox = fetchurl (
+https://github.com/NixOS/nixpkgs/pull/421201
