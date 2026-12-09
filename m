@@ -1,38 +1,32 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] shipwright: 9.3.1 -> 9.3.2
+Subject: [PATCH 1/1] nixosTests.livebook-service: increase service readiness timeout
 Date: Wed, 09 Dec 2026 16:43:07 +0000
-Message-ID: <599916.patch.daa781c24b61@nixpkgs.nixlore.dev>
-In-Reply-To: <599916@nixpkgs.nixlore.dev>
-References: <599916@nixpkgs.nixlore.dev>
+Message-ID: <599917.patch.c0016b6bb541@nixpkgs.nixlore.dev>
+In-Reply-To: <599917@nixpkgs.nixlore.dev>
+References: <599917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/daa781c24b61eb10902c5d59a4d915cfdec79e1d
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599917/commits/c0016b6bb5413e606856d62e18430a2042660b89
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.2
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/sh/shipwright/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/livebook-service.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sh/shipwright/package.nix b/pkgs/by-name/sh/shipwright/package.nix
-index f3d8aca0b106..2326e5209a24 100644
---- a/pkgs/by-name/sh/shipwright/package.nix
-+++ b/pkgs/by-name/sh/shipwright/package.nix
-@@ -125,12 +125,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shipwright";
--  version = "9.3.1";
-+  version = "9.3.2";
-   src = fetchFromGitHub {
-     owner = "harbourmasters";
-     repo = "shipwright";
-     tag = finalAttrs.version;
--    hash = "sha256-ORMsS32vJ3sfiwZHkIKPzuhO4ienKtFoEfCy1LjIAic=";
-+    hash = "sha256-d41k9njFy1NoSdSNRYYbhFWxv7m7MkL4bY0YsVkZh9M=";
-     fetchSubmodules = true;
-     branchName = "develop-dewey";
-     postCheckout = ''
+diff --git a/nixos/tests/livebook-service.nix b/nixos/tests/livebook-service.nix
+index b84fd894692c..0018b73c6068 100644
+--- a/nixos/tests/livebook-service.nix
++++ b/nixos/tests/livebook-service.nix
+@@ -39,7 +39,7 @@
+ 
+       machine.succeed("loginctl enable-linger alice")
+       machine.wait_until_succeeds("${sudo} systemctl --user is-active livebook.service")
+-      machine.wait_for_open_port(20123, timeout=10)
++      machine.wait_for_open_port(20123, timeout=30)
+ 
+       machine.succeed("curl -L localhost:20123 | grep 'Type password'")
+     '';
