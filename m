@@ -1,39 +1,37 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "[Backport release-26.05] librewolf-unwrapped: 161.0.1-1 -> 162.0-1"
-Date: Wed, 09 Dec 2026 21:04:03 +0000
-Message-ID: <600020.patch.ac11534849d8@nixpkgs.nixlore.dev>
-In-Reply-To: <600020@nixpkgs.nixlore.dev>
-References: <600020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stratisd: 3.9.4 -> 3.9.5
+Date: Wed, 09 Dec 2026 21:04:27 +0000
+Message-ID: <599669.c7565780031@nixpkgs.nixlore.dev>
+In-Reply-To: <599669@nixpkgs.nixlore.dev>
+References: <599669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600020/commits/ac11534849d84c1c949a462d28d9d8bffbcd990b
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599669#issuecomment-7565780031
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-unwrapped/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index 4ca7cb3277d9..c55448f8e42b 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "162.0-1",
-+  "packageVersion": "161.0.1-1",
-   "source": {
--    "rev": "162.0-1",
--    "hash": "sha256-RTrTeaeE683xZkXObJauyaNCR7PTlAd0U8MpDNHeuJk="
-+    "rev": "161.0.1-1",
-+    "hash": "sha256-L1SPhxPl6urT8Ib7+u8PicLcKViObMHA7cWW73l1kVc="
-   },
-   "firefox": {
--    "version": "162.0",
--    "hash": "sha512-5LyJhZoHUx/t/YTOYnZW/Df9OtkZ1DRP1ncK/PsDA+lTOmrphvS4uLxpVKDOejJqhji+5vsvjgJlWayWfOpOHQ=="
-+    "version": "161.0.1",
-+    "hash": "sha512-wL7xwnhNK3Nd1pkUZBDbCiNqDOjXrj2me77SO1E0VP0IxDVM6cZ5EBQWRhs/w4f8XaPy1/m3pIWZUCXDkeUI5w=="
-   }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599669`
+Commit: [`5352030020aa4066156abeaa4564756fc88373de`](https://github.com/NixOS/nixpkgs/commit/5352030020aa4066156abeaa4564756fc88373de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5352030020aa4066156abeaa4564756fc88373de..pull/599669/head))
+Merge: [`3132ced06294d59b6b6b9521dbbbda40d2b9dbc7`](https://github.com/NixOS/nixpkgs/commit/3132ced06294d59b6b6b9521dbbbda40d2b9dbc7)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/48402348246/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.blivet
+- stratisd
+- python314Packages.blivet
+- blivet-gui
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
