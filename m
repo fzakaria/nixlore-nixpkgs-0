@@ -1,83 +1,47 @@
 From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vulkan-volk: hardcode libvulkan path
-Date: Wed, 09 Dec 2026 15:08:02 +0000
-Message-ID: <599872.patch.23ef5e4cd19a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bb-launcher: drop vulkan-loader LD_LIBRARY_PATH workaround
+Date: Wed, 09 Dec 2026 15:08:03 +0000
+Message-ID: <599872.patch.1aed53207651@nixpkgs.nixlore.dev>
 In-Reply-To: <599872@nixpkgs.nixlore.dev>
 References: <599872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599872/commits/23ef5e4cd19a57d3854d771fe0b16cb5fb4cae7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599872/commits/1aed5320765188b9907bd1effc8664bbf09d76e3
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-volkInitialize() dlopen()s libvulkan.so.1 by bare name. This fails
-unless libvulkan is already loaded or on the library search path. Use
-the vulkan-loader store path instead.
+vulkan-volk now dlopen()s libvulkan by store path, so the wrapper's
+LD_LIBRARY_PATH entry is no longer needed.
 ---
- pkgs/by-name/vu/vulkan-volk/package.nix | 23 +++++++++++++++++++++++
- pkgs/by-name/vu/vulkan-volk/test.c      |  6 ++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/vu/vulkan-volk/test.c
+ pkgs/by-name/bb/bb-launcher/package.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/by-name/vu/vulkan-volk/package.nix b/pkgs/by-name/vu/vulkan-volk/package.nix
-index 45757845ccf7..d04f031cf835 100644
---- a/pkgs/by-name/vu/vulkan-volk/package.nix
-+++ b/pkgs/by-name/vu/vulkan-volk/package.nix
-@@ -2,8 +2,10 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  runCommandCC,
-   cmake,
+diff --git a/pkgs/by-name/bb/bb-launcher/package.nix b/pkgs/by-name/bb/bb-launcher/package.nix
+index 7d9f9edc77f8..dc693ca6d2ec 100644
+--- a/pkgs/by-name/bb/bb-launcher/package.nix
++++ b/pkgs/by-name/bb/bb-launcher/package.nix
+@@ -14,7 +14,6 @@
+   sdl3,
+   toml11,
    vulkan-headers,
-+  vulkan-loader,
- }:
+-  vulkan-loader,
+   vulkan-volk,
+   zarchive,
+   zstd,
+@@ -97,14 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "USE_WEBENGINE" true)
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -17,11 +19,32 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-bewo8ZLkNrM9ja5QdXzfdcPaakKtDH0uV8TtGSTv/Q8=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace volk.c \
-+      --replace-fail 'dlopen("libvulkan.' 'dlopen("${lib.getLib vulkan-loader}/lib/libvulkan.'
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ vulkan-headers ];
- 
-   cmakeFlags = [ "-DVOLK_INSTALL=1" ];
- 
-+  passthru.tests = {
-+    initialize =
-+      runCommandCC "vulkan-volk-initialize-test"
-+        {
-+          buildInputs = [
-+            finalAttrs.finalPackage
-+            vulkan-headers
-+          ];
-+        }
-+        ''
-+          $CC ${./test.c} -lvolk -o test
-+          ./test
-+          touch $out
-+        '';
-+  };
-+
-   meta = {
-     description = "Meta loader for Vulkan API";
-     homepage = "https://github.com/zeux/volk";
-diff --git a/pkgs/by-name/vu/vulkan-volk/test.c b/pkgs/by-name/vu/vulkan-volk/test.c
-new file mode 100644
-index 000000000000..3439c33103e3
---- /dev/null
-+++ b/pkgs/by-name/vu/vulkan-volk/test.c
-@@ -0,0 +1,6 @@
-+#include <volk.h>
-+
-+int main(void)
-+{
-+	return volkInitialize() != VK_SUCCESS;
-+}
+-  # volk dlopens the loader at runtime
+-  qtWrapperArgs = [
+-    "--prefix"
+-    "LD_LIBRARY_PATH"
+-    ":"
+-    (lib.makeLibraryPath [ vulkan-loader ])
+-  ];
+-
+   passthru.updateScript = nix-update-script {
+     extraArgs = [
+       "--version-regex"
