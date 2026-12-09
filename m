@@ -1,15 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Wed, 09 Dec 2026 04:56:43 +0000
-Message-ID: <598757.c7540840466@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] phpExtensions.snuffleupagus: unbreak on PHP 8.6
+Date: Wed, 09 Dec 2026 09:29:35 +0000
+Message-ID: <598795.r6257511417@nixpkgs.nixlore.dev>
+In-Reply-To: <598795@nixpkgs.nixlore.dev>
+References: <598795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7540840466
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598795#pullrequestreview-6257511417
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to stay building w/e you did yesterday the commits don't materially change anything with regards to testing. (assuming you made a local change to enable testing the `gfx906` target at the time you started)
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
