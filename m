@@ -1,17 +1,15 @@
-From: "kryoseu" <kryoseu@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wyrmrss: init at 0.43.0
-Date: Wed, 09 Dec 2026 23:20:53 +0000
-Message-ID: <599991.c7569157221@nixpkgs.nixlore.dev>
-In-Reply-To: <599991@nixpkgs.nixlore.dev>
-References: <599991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nexusformat: add missing dependencies
+Date: Wed, 09 Dec 2026 23:21:06 +0000
+Message-ID: <598020.merged.1796858466@nixpkgs.nixlore.dev>
+In-Reply-To: <598020@nixpkgs.nixlore.dev>
+References: <598020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599991#issuecomment-7569157221
-X-GitHub-Login: kryoseu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598020
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree to be added as a maintainer. Thanks @tylerstyle for packaging this!
-
-Could you please add `email = "me@kryoseu.com";` to my entry?
+Merged into master as 2be179546cbd3fe2ed3e8f52d2595fc633338527.
