@@ -1,21 +1,30 @@
-From: "ethanthoma" <ethanthoma@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popcorn-cli: 1.3.32 -> 1.3.34
+Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.50.0 -> 0.51.0
 Date: Wed, 09 Dec 2026 20:23:05 +0000
-Message-ID: <597897.c7564634689@nixpkgs.nixlore.dev>
-In-Reply-To: <597897@nixpkgs.nixlore.dev>
-References: <597897@nixpkgs.nixlore.dev>
+Message-ID: <599483.c7564634782@nixpkgs.nixlore.dev>
+In-Reply-To: <599483@nixpkgs.nixlore.dev>
+References: <599483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597897#issuecomment-7564634689
-X-GitHub-Login: ethanthoma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599483#issuecomment-7564634782
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin failure is from the test suite. Upstream binds to localhost listeners but the sandbox denies it (affects 3 tests). The other 6 fail bcause the macos system-proxy discovery panics inside the sandbox.
+## `nixpkgs-review` result
 
-A temporary workaround it to skip these nine tests on Darwin using smthg like `checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [ ... ];` 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The remaining tests/version install check can stay enabled np and the linux testing should remain unchanged
+Command: `nixpkgs-review pr 599483 --checkout commit`
+Commit: `c326f75fa42d556d0b31813c26a1f955e295f1d7`
 
-I cant commit to this (bot) branch, not sure what's standard for this
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python314Packages.perplexityai
+- python314Packages.langchain-perplexity
+- python313Packages.perplexityai
+- python313Packages.langchain-perplexity
