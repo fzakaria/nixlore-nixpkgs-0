@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: 2.5.2 -> 2.5.3
-Date: Wed, 09 Dec 2026 16:35:41 +0000
-Message-ID: <599623.c7558420902@nixpkgs.nixlore.dev>
-In-Reply-To: <599623@nixpkgs.nixlore.dev>
-References: <599623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-principal: 0.4.0 -> 0.5.0
+Date: Wed, 09 Dec 2026 16:35:54 +0000
+Message-ID: <599579.c7558428095@nixpkgs.nixlore.dev>
+In-Reply-To: <599579@nixpkgs.nixlore.dev>
+References: <599579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599623#issuecomment-7558420902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599579#issuecomment-7558428095
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 599623`
-Commit: `8edeefa92bdb7a565aaef5c0d16f576380f79f2c`
+Command: `nixpkgs-review pr 599579`
+Commit: `7a22c91626d24261059666efd1211b2011a13c31`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 6 packages built:
+  ✅ 2 packages built:
 
-- poetry
-- poetryPlugins.poetry-plugin-shell
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poeblix
-- poetryPlugins.poetry-plugin-export
-- poetryPlugins.poetry-plugin-migrate
+- python314Packages.flask-principal
+- python313Packages.flask-principal
