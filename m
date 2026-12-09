@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mreichardt95" <mreichardt95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] lk-jwt-service: 0.9.0 -> 0.10.0
-Date: Wed, 09 Dec 2026 18:09:00 +0000
-Message-ID: <599904.merged.1796839740@nixpkgs.nixlore.dev>
-In-Reply-To: <599904@nixpkgs.nixlore.dev>
-References: <599904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awakened-poe-trade: switch to finalAttrs and appimageTools.wrapType2
+Date: Wed, 09 Dec 2026 18:09:29 +0000
+Message-ID: <591813.r6266389282@nixpkgs.nixlore.dev>
+In-Reply-To: <591813@nixpkgs.nixlore.dev>
+References: <591813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591813#pullrequestreview-6266389282
+X-GitHub-Login: mreichardt95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 4404e08748fa230d0fc362692869718d5d049579.
+Changes requested.
+
+Just found out about `meta.knownVulnerabilities`. If we use the bundled EOL Electron version the package should be labeled accordingly.
