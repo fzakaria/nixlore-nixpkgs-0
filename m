@@ -1,53 +1,37 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pleroma: backport vix pointer argument handling
-Date: Wed, 09 Dec 2026 19:10:27 +0000
-Message-ID: <599984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pleroma: backport vix pointer argument handling
+Date: Wed, 09 Dec 2026 19:10:28 +0000
+Message-ID: <599984.patch.8a0a848ab514@nixpkgs.nixlore.dev>
+In-Reply-To: <599984@nixpkgs.nixlore.dev>
+References: <599984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599984/commits/8a0a848ab5144edf04581233da6c39612c95185c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is broken since https://github.com/NixOS/nixpkgs/pull/595694 was merged. This fix is in https://github.com/akash-akya/vix/releases/tag/v0.44.1 but pleroma is well behind that.
-
 Assisted-By: OpenAI GPT-6.2 Sol in omp/19.4.9
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599984
-base-commit: 585feda9af840e018c32b15cc5c87f924560b87e
+ pkgs/by-name/pl/pleroma/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/pl/pleroma/package.nix b/pkgs/by-name/pl/pleroma/package.nix
+index adade4f84d7d..33528cb3771f 100644
+--- a/pkgs/by-name/pl/pleroma/package.nix
++++ b/pkgs/by-name/pl/pleroma/package.nix
+@@ -98,6 +98,13 @@ beamPackages.mixRelease rec {
+           glib.dev
+         ];
+         env.VIX_COMPILATION_MODE = "PLATFORM_PROVIDED_LIBVIPS";
++        # libvips 8.19 exposes raw C callback arguments; Vix already skips
++        # unsupported optional types once their metadata can be read.
++        postPatch = ''
++          substituteInPlace c_src/g_object/g_param_spec.c \
++            --replace-fail 'G_IS_PARAM_SPEC_OBJECT(pspec)) {' \
++                           'G_IS_PARAM_SPEC_OBJECT(pspec) || G_IS_PARAM_SPEC_POINTER(pspec)) {'
++        '';
+       };
+ 
+       # This needs a different version (1.0.14 -> 1.0.18) to build properly with
