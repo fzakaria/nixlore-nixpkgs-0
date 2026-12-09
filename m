@@ -1,107 +1,15 @@
-From: "Hubz" <duhubz@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zzt-rust: init at 1.0.1
-Date: Wed, 09 Dec 2026 23:37:56 +0000
-Message-ID: <600096.patch.b7de158e58a3@nixpkgs.nixlore.dev>
-In-Reply-To: <600096@nixpkgs.nixlore.dev>
-References: <600096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: disable CoreFoundation in bundled gettext on darwin
+Date: Wed, 09 Dec 2026 23:49:22 +0000
+Message-ID: <565511.c7569741055@nixpkgs.nixlore.dev>
+In-Reply-To: <565511@nixpkgs.nixlore.dev>
+References: <565511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096/commits/b7de158e58a383268a71e1289cf6ba7708633e4e
-X-GitHub-Login: duhubz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#issuecomment-7569741055
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zz/zzt-rust/package.nix | 82 ++++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/zz/zzt-rust/package.nix
-
-diff --git a/pkgs/by-name/zz/zzt-rust/package.nix b/pkgs/by-name/zz/zzt-rust/package.nix
-new file mode 100644
-index 000000000000..6dcc18a55d5a
---- /dev/null
-+++ b/pkgs/by-name/zz/zzt-rust/package.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  alsa-lib,
-+  udev,
-+  libxkbcommon,
-+  wayland,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxrandr,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "zzt-rust";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "duhubz";
-+    repo = "zzt-rust";
-+    tag = "v${version}";
-+    hash = "sha256-YndXVew9E6trNUnzID09BNAFsYxp3Rx2W4iMH42w0bg=";
-+  };
-+
-+  cargoHash = "sha256-uJCGeOt8lriM2FE2+g3bXZGfJdbaZBUV8qqeosGGig0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    udev
-+    libxkbcommon
-+    wayland
-+    libx11
-+    libxcursor
-+    libxi
-+    libxrandr
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 assets/ZZT.DAT "$out/share/zzt-rust/ZZT.DAT"
-+    install -Dm644 reference/reconstruction-of-zzt/RES/DEMO.ZZT "$out/share/zzt-rust/DEMO.ZZT"
-+    install -Dm644 reference/reconstruction-of-zzt/DOC/*.HLP -t "$out/share/zzt-rust/"
-+
-+    mkdir -p "$out/share/applications"
-+    substitute packaging/linux/io.github.duhubz.zzt-rust.desktop \
-+      "$out/share/applications/io.github.duhubz.zzt-rust.desktop" \
-+      --replace-fail "/usr/share/zzt-rust" "$out/share/zzt-rust"
-+
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.metainfo.xml \
-+      "$out/share/metainfo/io.github.duhubz.zzt-rust.metainfo.xml"
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.svg \
-+      "$out/share/icons/hicolor/scalable/apps/io.github.duhubz.zzt-rust.svg"
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.png \
-+      "$out/share/icons/hicolor/256x256/apps/io.github.duhubz.zzt-rust.png"
-+  '';
-+
-+  postFixup = ''
-+    patchelf --add-rpath "${
-+      lib.makeLibraryPath [
-+        libxkbcommon
-+        wayland
-+        libx11
-+        libxcursor
-+        libxi
-+        libxrandr
-+      ]
-+    }" "$out/bin/zzt-rust"
-+  '';
-+
-+  meta = {
-+    description = "Cross-platform Rust port of Tim Sweeney's 1991 DOS game ZZT 3.2";
-+    homepage = "https://github.com/duhubz/zzt-rust";
-+    license = lib.licenses.mit;
-+    mainProgram = "zzt-rust";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Data point: Bazel's `tools/test/generate-xml.sh` runs `cat "$1" | encode_stream`, where `encode_stream` does `LC_ALL=C sed`, once per test. On aarch64-darwin (macOS 27.2) with `sandbox = false`, verible (616 tests) failed 4/4 runs with this segfault; with this PR on top of #599663, all 616 tests pass.
