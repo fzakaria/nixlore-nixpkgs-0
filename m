@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SamueleFacenda" <SamueleFacenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphify: 0.9.91 -> 0.9.128
-Date: Wed, 09 Dec 2026 08:12:27 +0000
-Message-ID: <599601.c7544732312@nixpkgs.nixlore.dev>
-In-Reply-To: <599601@nixpkgs.nixlore.dev>
-References: <599601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal-shana: 0.3.16 -> 0.3.17
+Date: Wed, 09 Dec 2026 08:43:44 +0000
+Message-ID: <599503.r6256801252@nixpkgs.nixlore.dev>
+In-Reply-To: <599503@nixpkgs.nixlore.dev>
+References: <599503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599601#issuecomment-7544732312
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599503#pullrequestreview-6256801252
+X-GitHub-Login: SamueleFacenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry i am not available atm
+Approved.
+
+LGMT
+
+Reviewed-by: SamueleFacenda <SamueleFacenda@users.noreply.github.com>
