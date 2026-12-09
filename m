@@ -1,90 +1,65 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bricolage-grotesque: init at 0-unstable-2023-07-19
-Date: Wed, 09 Dec 2026 16:45:31 +0000
-Message-ID: <599918.patch.441d3c46f6f6@nixpkgs.nixlore.dev>
-In-Reply-To: <599918@nixpkgs.nixlore.dev>
-References: <599918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lk-jwt-service: 0.10.0 -> 0.10.1
+Date: Wed, 09 Dec 2026 16:45:32 +0000
+Message-ID: <599899.c7558719033@nixpkgs.nixlore.dev>
+In-Reply-To: <599899@nixpkgs.nixlore.dev>
+References: <599899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599918/commits/441d3c46f6f6a94944d7b0ffdda6edbd534e341d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599899#issuecomment-7558719033
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b27268cdc14933fbc4ec7196165cdc88bef6b1ce)
----
- .../br/bricolage-grotesque/package.nix        | 64 +++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/br/bricolage-grotesque/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/bricolage-grotesque/package.nix b/pkgs/by-name/br/bricolage-grotesque/package.nix
-new file mode 100644
-index 000000000000..93df99517e09
---- /dev/null
-+++ b/pkgs/by-name/br/bricolage-grotesque/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  fetchFromGitHub,
-+  gftools,
-+  installFonts,
-+  lib,
-+  ninja,
-+  nix-update-script,
-+  python3,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bricolage-grotesque";
-+  version = "0-unstable-2023-07-19";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ateliertriay";
-+    repo = "bricolage";
-+    rev = "84745e5b96261ae5f8c6c856e262fe78d1d6efdd";
-+    hash = "sha256-K79ojosZqVg3S9cfBzI3d7ny+90cLCJq7W4XNotsP14=";
-+  };
-+
-+  postPatch = ''
-+    # remove prebuilt fonts
-+    rm -r fonts
-+
-+    # we use a custom buildPhase and let installFonts handle the installPhase
-+    rm Makefile
-+  '';
-+
-+  nativeBuildInputs = [
-+    gftools
-+    installFonts
-+    ninja
-+  ];
-+
-+  dontUseNinjaBuild = true;
-+  dontUseNinjaInstall = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    gftools builder sources/config.yaml
-+    runHook postBuild
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-+  meta = {
-+    description = "Expressive variable font with weight, width and optical size axis";
-+    homepage = "https://github.com/ateliertriay/bricolage";
-+    license = lib.licenses.ofl;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 599899 --tests`
+Commit: [`b8fab6f138b65886d4bebeaeec1e8f010641e30f`](https://github.com/NixOS/nixpkgs/commit/b8fab6f138b65886d4bebeaeec1e8f010641e30f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8fab6f138b65886d4bebeaeec1e8f010641e30f..pull/599899/head))
+Merge: [`00e27df453463ba5a317c000a596686a87a8c956`](https://github.com/NixOS/nixpkgs/commit/00e27df453463ba5a317c000a596686a87a8c956)
+
+Triggered by @rntpts (325411005)
+Logs: https://github.com/rntpts/nixpkgs-review-gha/actions/runs/48352261802/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
+  ' \
+  /nix/store/018dwsacjpc8vy4n7ffv0zzzgi1fvkq7-vm-test-run-lk-jwt-service \
+  /nix/store/0jdzi8h8njb9785sgibb6sbmd85513n5-lk-jwt-service-0.10.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
+  ' \
+  /nix/store/k4jd7qw8hq5b8kpkkv0xdq9p1mhb7hjw-lk-jwt-service-0.10.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- lk-jwt-service.tests
+:white_check_mark: 1 package built:
+
+- lk-jwt-service
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lk-jwt-service
+:grey_question: 1 package not supported on this runner:
+
+- lk-jwt-service.tests
