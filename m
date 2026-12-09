@@ -1,15 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] vscode: 1.119.0 -> 1.146.0
-Date: Wed, 02 Dec 2026 04:51:07 +0000
-Message-ID: <589550.merged.1796187067@nixpkgs.nixlore.dev>
-In-Reply-To: <589550@nixpkgs.nixlore.dev>
-References: <589550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc1001: init at 10.0.1alpha2
+Date: Wed, 09 Dec 2026 05:53:18 +0000
+Message-ID: <589534.rc4852207795@nixpkgs.nixlore.dev>
+In-Reply-To: <589534.patch.0662c59298ce@nixpkgs.nixlore.dev>
+References: <589534@nixpkgs.nixlore.dev> <589534.patch.0662c59298ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589550
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589534#discussion_r4852207795
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 443996469945687b25a672950a536bcf31e07966.
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -327,6 +335,11 @@ in
+>          ghc = bh.compiler.ghc9142;
+>          compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.14.x.nix { };
+>        };
+> +      ghc1001 = callPackage ../development/haskell-modules {
+> +        buildHaskellPackages = bh.packages.ghc1001;
+> +        ghc = bh.compiler.ghc1000;
+
+This should be bh.compiler.ghc1001
