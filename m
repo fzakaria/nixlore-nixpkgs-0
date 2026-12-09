@@ -1,32 +1,15 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "kevinastone" <kevinastone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyliblo3: allow local networking for Darwin tests
-Date: Wed, 09 Dec 2026 03:06:28 +0000
-Message-ID: <599679.patch.823645b7c0fe@nixpkgs.nixlore.dev>
-In-Reply-To: <599679@nixpkgs.nixlore.dev>
-References: <599679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sofka: init at 0.43.0
+Date: Wed, 09 Dec 2026 03:08:42 +0000
+Message-ID: <588717.c7538935628@nixpkgs.nixlore.dev>
+In-Reply-To: <588717@nixpkgs.nixlore.dev>
+References: <588717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679/commits/823645b7c0feebd1358add55b0c88c59e6777f84
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588717#issuecomment-7538935628
+X-GitHub-Login: kevinastone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyliblo3/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pyliblo3/default.nix b/pkgs/development/python-modules/pyliblo3/default.nix
-index f42af94027e3..6cd0796c81ac 100644
---- a/pkgs/development/python-modules/pyliblo3/default.nix
-+++ b/pkgs/development/python-modules/pyliblo3/default.nix
-@@ -39,6 +39,9 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pyliblo3" ];
- 
-+  # The unit tests bind UDP and TCP sockets.
-+  __darwinAllowLocalNetworking = true;
-+
-   checkPhase = ''
-     runHook preCheck
-     ${python.interpreter} ./test/unit.py
+That makes sense.  Updated to include the bashInteractive nativeCheckInput and removed those checkFlags.  Happy to amend other committers if it makes sense here or equally content if the [other PR](https://github.com/NixOS/nixpkgs/pull/561890) gets refreshed and merged too.
