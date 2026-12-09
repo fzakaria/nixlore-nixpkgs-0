@@ -1,44 +1,56 @@
-From: "jontxux" <jontxux@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cardamum: init at 1.0.0
-Date: Wed, 09 Dec 2026 14:30:01 +0000
-Message-ID: <593850.c7554318308@nixpkgs.nixlore.dev>
-In-Reply-To: <593850@nixpkgs.nixlore.dev>
-References: <593850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/switchable-system: move switch inhibitors to Rust
+Date: Wed, 09 Dec 2026 19:00:43 +0000
+Message-ID: <599980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593850#issuecomment-7554318308
-X-GitHub-Login: jontxux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599980
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209190043.wZwyuGPFD7ZZvPVirefh7IVx5hrJMI9nLXtcsKJH5ho@z>
 
-Thanks for packaging these! I've been running both on NixOS (calendula against Google Calendar, cardamum against Google People) and they work well.
+Moves the switch inhibitor checks into `switch-to-configuration-ng`.
 
-One small thing in `postInstall`: the man pages and completions are generated straight into `$out/share/{man,completions}` and then `installManPage` / `installShellCompletion` copy them again into their standard locations, so every file ends up twice in the output (e.g. `share/man/cardamum-card-list.1.gz` *and* `share/man/man1/cardamum-card-list.1.gz`, plus a stray `share/completions/` with bash/elvish/fish/powershell/zsh files). Same in calendula.
+Output should be unchanged.
 
-Generating them into a temporary directory in the build tree avoids that:
+Main motivation here is to reduce `bash` usage.
 
-```nix
-    ''
-      install -Dm644 config.sample.toml "$out"/share/doc/cardamum/config.sample.toml
-      mkdir -p "$out"/share/schemas generated/{man,completions}
-      ${exe} manual -d generated/man
-      ${exe} completion -d generated/completions bash fish zsh
-      ${exe} json-schema -d "$out"/share/schemas
-    ''
-    + lib.optionalString installManPages ''
-      installManPage generated/man/*
-    ''
-    + lib.optionalString installShellCompletions ''
-      installShellCompletion --cmd cardamum \
-        --bash generated/completions/cardamum.bash \
-        --fish generated/completions/cardamum.fish \
-        --zsh generated/completions/_cardamum
-    '';
-```
+## Things done
 
-With that, the output only has `share/man/man1/*`, `share/{bash-completion,fish,zsh}/…`, `share/doc` and `share/schemas`. I checked that `man cardamum-card-list` resolves and that the zsh completion loads, and the `--bins` tests pass in the Linux sandbox without network.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-(Elvish and PowerShell completions are dropped, since nothing installs them anyway; happy to keep them under `share/` if you prefer.)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Disclosure: I found and tested this with the help of Claude Code (Anthropic); I've reviewed the change and verified the build and outputs myself.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599980
+base-commit: 0c7f0249e11aeb34a77afa8727c22bb3bc3a6ef3
