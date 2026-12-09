@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.humanbound-firewall: 0.3.5 -> 0.4.1
-Date: Tue, 08 Dec 2026 22:50:16 +0000
-Message-ID: <598997.merged.1796770216@nixpkgs.nixlore.dev>
-In-Reply-To: <598997@nixpkgs.nixlore.dev>
-References: <598997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gpclient: 3.2.0 -> 3.7.1
+Date: Wed, 09 Dec 2026 00:49:15 +0000
+Message-ID: <599018.c7536293457@nixpkgs.nixlore.dev>
+In-Reply-To: <599018@nixpkgs.nixlore.dev>
+References: <599018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598997
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599018#issuecomment-7536293457
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1be65f6a1907ca2d73d5cec6a2a93fee6585df2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599018`
+Commit: `78cfb0d9c735718aed988b75074482f5db81de6f`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- gpauth
+- gpclient
