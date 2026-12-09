@@ -1,25 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] chromium,chromedriver: 158.0.8127.107 -> 159.0.8154.58
-Date: Wed, 09 Dec 2026 00:22:45 +0000
-Message-ID: <599647@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] chromium: unbreak M159
+Date: Wed, 09 Dec 2026 00:22:48 +0000
+Message-ID: <599647.patch.f713d0e0a50f@nixpkgs.nixlore.dev>
+In-Reply-To: <599647@nixpkgs.nixlore.dev>
+References: <599647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599647/commits/f713d0e0a50f5db91e83a701480e49a25f063fbf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209002245.c_nGjbasKPpyA6qMe7jPV3TLC5ndVARsPsqIE5R-dmI@z>
 
-Bot-based backport to `release-26.05`, triggered by a label in #599569.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Not-cherry-picked-because: build failure is specific to 26.05
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599647
-base-commit: 8a2b5813539708d96e52ea10143f5ce845f7ebc7
+ pkgs/applications/networking/browsers/chromium/common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 6befa2307aa7..490134b5cfd9 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -1285,6 +1285,10 @@ let
+         # [...]
+         libyuv_use_sme = false;
+       }
++      // lib.optionalAttrs (chromiumVersionAtLeast "159") {
++        # clang diagnosed error: error: unsupported argument 'alloc-token' to option '-fsanitize='
++        use_alloc_token = false;
++      }
+       // lib.optionalAttrs ungoogled (lib.importTOML ./ungoogled-flags.toml)
+       // (extraAttrs.gnFlags or { })
+     );
