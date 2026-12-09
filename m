@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-cli: 1.1.16919734 -> 1.1.17123800
-Date: Wed, 09 Dec 2026 15:59:38 +0000
-Message-ID: <599895.patch.728b63235ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <599895@nixpkgs.nixlore.dev>
-References: <599895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] livebook: 0.19.11 -> 0.19.12
+Date: Wed, 09 Dec 2026 15:59:50 +0000
+Message-ID: <599880.c7557214057@nixpkgs.nixlore.dev>
+In-Reply-To: <599880@nixpkgs.nixlore.dev>
+References: <599880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599895/commits/728b63235ccb4ac78dc1d3c4225f42e8877247e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599880#issuecomment-7557214057
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/android-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/an/android-cli/package.nix b/pkgs/by-name/an/android-cli/package.nix
-index 28f453e4daaa..c69c9b8e5618 100644
---- a/pkgs/by-name/an/android-cli/package.nix
-+++ b/pkgs/by-name/an/android-cli/package.nix
-@@ -9,19 +9,19 @@
- }:
- 
- let
--  version = "1.1.16919734";
-+  version = "1.1.17123800";
-   platformData = {
-     x86_64-linux = fetchurl {
-       url = "https://dl.google.com/android/cli/${version}/linux_x86_64/android-cli";
--      hash = "sha256-mAN4Td8k1GmZKe7OUZ/6iwZq+pork71YdJs8bSyq7uw=";
-+      hash = "sha256-E1Dk8YIBW4M/Xp6AynzejRT59geNEQ1E+++HshVWyT8=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://dl.google.com/android/cli/${version}/linux_arm64/android-cli";
--      hash = "sha256-qmCxPQ7yLmci3oVn4GbOYDtasRFX2jsh162I7v4gTD0=";
-+      hash = "sha256-quCFDc/fdTB7ynD2+U3/+3WuvaNEH8TRnfrrHsBrRtw=";
-     };
-     aarch64-darwin = fetchurl {
-       url = "https://dl.google.com/android/cli/${version}/darwin_arm64/android-cli";
--      hash = "sha256-tVnIuHNztDvTtLukVkyICJgcG3S8fhiqQfVb9q88P1s=";
-+      hash = "sha256-sE4Mpa2cqavV7zNqnPZZmSrCNEHQ6v76Akegq9eKzoM=";
-     };
-   };
- 
+livebook.tests.livebook-service failure on github actions runner is due to lack of kvm and it is not powerful enough to run such nixos tests.
