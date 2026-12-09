@@ -1,101 +1,42 @@
-From: "jyap808" <jyap808@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vcv-rack: pffft dependency source URL is gone (Bitbucket returns HTTP 410)
-Date: Wed, 09 Dec 2026 00:22:23 +0000
-Message-ID: <599646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipwright: 9.3.1 -> 9.3.2
+Date: Wed, 09 Dec 2026 00:26:00 +0000
+Message-ID: <599637.c7535832612@nixpkgs.nixlore.dev>
+In-Reply-To: <599637@nixpkgs.nixlore.dev>
+References: <599637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599646
-X-GitHub-Login: jyap808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599637#issuecomment-7535832612
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
-- Stable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-### Describe the bug
+Command: `nixpkgs-review pr 599637`
+Commit: [`daa781c24b61eb10902c5d59a4d915cfdec79e1d`](https://github.com/NixOS/nixpkgs/commit/daa781c24b61eb10902c5d59a4d915cfdec79e1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/daa781c24b61eb10902c5d59a4d915cfdec79e1d..pull/599637/head))
+Merge: [`dc7e30ee1c866125759ff65ff19aa14caaf889e9`](https://github.com/NixOS/nixpkgs/commit/dc7e30ee1c866125759ff65ff19aa14caaf889e9)
 
-`vcv-rack` no longer builds because the source for one of its vendored dependencies is fetched from a Bitbucket repository that no longer exists. The `pffft` archive URL now returns **HTTP 410 Gone**:
-
-```
-trying https://bitbucket.org/jpommier/pffft/get/74d7261be17cf659d5930d4830609406bd7553e3.tar.gz
-curl: (22) The requested URL returned error: 410
-error: cannot download source from any mirror
-```
-
-The offending fetch is in [`pkgs/by-name/vc/vcv-rack/package.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/vc/vcv-rack/package.nix):
-
-```nix
-pffft-source = fetchFromBitbucket {
-  owner = "jpommier";
-  repo = "pffft";
-  rev = "74d7261be17cf659d5930d4830609406bd7553e3";
-  hash = "sha256-gYaumUeXYf3axAexGqWI/tYBs1dyebjAESo4o/DTjCA=";
-};
-```
-
-The repository `bitbucket.org/jpommier/pffft` has been deleted (the project now lives at https://github.com/marton78/pffft, but that tree has been restructured and does not contain the vendored snapshot that Rack 2.6.6 expects).
-
-### Steps to reproduce
-
-```console
-$ nix build nixpkgs#vcv-rack
-…
-trying https://bitbucket.org/jpommier/pffft/get/74d7261be17cf659d5930d4830609406bd7553e3.tar.gz
-curl: (22) The requested URL returned error: 410
-…
-error: cannot download source from any mirror
-```
-
-### Expected behaviour
-
-`vcv-rack` should build.
-
-### Relevant log output
-
-```console
-error: Cannot build '/nix/store/f40z0430d6j3zd2n6dbkivp5h45dwq7f-source.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/hl46wx53m1xwka5xpq1sa1gaz0h83r5g-source
-       Last 20 log lines:
-       > trying https://bitbucket.org/jpommier/pffft/get/74d7261be17cf659d5930d4830609406bd7553e3.tar.gz
-       > curl: (22) The requested URL returned error: 410
-       > error: cannot download source from any mirror
-error: Cannot build '/nix/store/a42z44bgmx8mpkwfl0csl32hhm6mw9vw-vcv-rack-2.6.6.drv'.
-       Reason: 1 dependency failed.
-```
-
-### Additional context
-
-VCV Rack publishes the exact same dependency snapshot on its own download server:
-
-- https://vcvrack.com/downloads/dep/pffft.zip
-
-That archive unpacks to the **identical recursive hash** as the old Bitbucket tarball (`sha256-gYaumUeXYf3axAexGqWI/tYBs1dyebjAESo4o/DTjCA=`, i.e. `084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1` in nix32), so this is purely a URL change. Because the fixed-output hash is unchanged, no downstream derivation outputs change either.
-
-Suggested fix (the same approach as the earlier #108287, which was later reverted):
-
-```diff
--  pffft-source = fetchFromBitbucket {
--    owner = "jpommier";
--    repo = "pffft";
--    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
-+  pffft-source = fetchzip {
-+    url = "https://vcvrack.com/downloads/dep/pffft.zip";
-     hash = "sha256-gYaumUeXYf3axAexGqWI/tYBs1dyebjAESo4o/DTjCA=";
-   };
-```
-
-(`fetchFromBitbucket` can then be dropped from the function arguments; `fetchzip` needs to be added.)
-
-I have verified this replacement builds `vcv-rack-2.6.6` successfully and produces the exact same store path as the unmodified derivation.
-
-### Notify maintainers
-
-@nathyong @jpotier @ddelabru (from `meta.maintainers`)
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/48190729382/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599646
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- shipwright
