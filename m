@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_4: 4.1.4 -> 4.1.5
-Date: Wed, 09 Dec 2026 08:21:45 +0000
-Message-ID: <599431.c7544939317@nixpkgs.nixlore.dev>
-In-Reply-To: <599431@nixpkgs.nixlore.dev>
-References: <599431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hvplot: 0.12.2 -> 0.13.0
+Date: Wed, 09 Dec 2026 08:34:13 +0000
+Message-ID: <599363.c7545226768@nixpkgs.nixlore.dev>
+In-Reply-To: <599363@nixpkgs.nixlore.dev>
+References: <599363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599431#issuecomment-7544939317
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599363#issuecomment-7545226768
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599735
+Can you run a nixpkgs review to make sure all is well ?
