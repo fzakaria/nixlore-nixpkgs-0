@@ -1,19 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: fix conditional involving warning suppression
-Date: Wed, 09 Dec 2026 17:49:32 +0000
-Message-ID: <598456.r6266097551@nixpkgs.nixlore.dev>
-In-Reply-To: <598456@nixpkgs.nixlore.dev>
-References: <598456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdgmenumaker: 2.6 -> 2.7
+Date: Wed, 09 Dec 2026 17:49:43 +0000
+Message-ID: <599652.merged.1796838583@nixpkgs.nixlore.dev>
+In-Reply-To: <599652@nixpkgs.nixlore.dev>
+References: <599652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598456#pullrequestreview-6266097551
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599652
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-yea that looks right to me.
-
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+Merged into master as af6d4aeb5c8f884c6ef0d9e3d911b02cc7cc0d21.
