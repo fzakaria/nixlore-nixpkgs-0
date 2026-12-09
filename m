@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "untio11" <untio11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdgmenumaker: 2.6 -> 2.7
-Date: Wed, 09 Dec 2026 17:49:43 +0000
-Message-ID: <599652.merged.1796838583@nixpkgs.nixlore.dev>
-In-Reply-To: <599652@nixpkgs.nixlore.dev>
-References: <599652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-java: 1.40.4 -> 1.40.5
+Date: Wed, 09 Dec 2026 17:49:44 +0000
+Message-ID: <598632.r6266100761@nixpkgs.nixlore.dev>
+In-Reply-To: <598632@nixpkgs.nixlore.dev>
+References: <598632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599652
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598632#pullrequestreview-6266100761
+X-GitHub-Login: untio11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af6d4aeb5c8f884c6ef0d9e3d911b02cc7cc0d21.
+Approved.
+
+Reviewed-by: untio11 <untio11@users.noreply.github.com>
