@@ -1,25 +1,84 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {s2n-tls,aws-c-cal}: build against aws-lc
-Date: Wed, 09 Dec 2026 19:44:03 +0000
-Message-ID: <599961.rc4862558886@nixpkgs.nixlore.dev>
-In-Reply-To: <599961.patch.2d0508bae7ec@nixpkgs.nixlore.dev>
-References: <599961@nixpkgs.nixlore.dev> <599961.patch.2d0508bae7ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darling: re init at unstable-2026-06-09
+Date: Wed, 09 Dec 2026 19:44:04 +0000
+Message-ID: <548378.c7563588956@nixpkgs.nixlore.dev>
+In-Reply-To: <548378@nixpkgs.nixlore.dev>
+References: <548378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599961#discussion_r4862558886
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548378#issuecomment-7563588956
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/aws-c-cal/package.nix b/pkgs/by-name/aw/aws-c-cal/package.nix
-> @@ -24,15 +24,23 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    buildInputs = [
->      aws-c-common
-> -    openssl
-> +    aws-lc
+## `nixpkgs-review` result
 
-You can also remove this from buildInputs as propagatedbuildinputs gets concat later in stdenv
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548378 --tests`
+Commit: `6eefb24340962dbd9ec1490f407550a529a7a963`
+
+---
+### `x86_64-linux`
+
+  ⏩ 3 packages marked as broken and skipped:
+
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
+- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
+- nixos-install-tools.tests.nixos-tests.switchToByAttr
+
+  ⏩ 44 packages blacklisted:
+
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
+- nixos-install-tools.tests.nixos-tests.bcache
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
+- nixos-install-tools.tests.nixos-tests.bcachefsMulti
+- nixos-install-tools.tests.nixos-tests.bcachefsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
+- nixos-install-tools.tests.nixos-tests.btrfsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvols
+- nixos-install-tools.tests.nixos-tests.clevisBcachefs
+- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuks
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfs
+- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
+- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
+- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.gptAutoRoot
+- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
+- nixos-install-tools.tests.nixos-tests.luksroot
+- nixos-install-tools.tests.nixos-tests.separateBoot
+- nixos-install-tools.tests.nixos-tests.lvm
+- nixos-install-tools.tests.nixos-tests.luksroot-format1
+- nixos-install-tools.tests.nixos-tests.luksroot-format2
+- nixos-install-tools.tests.nixos-tests.separateBootZfs
+- nixos-install-tools.tests.nixos-tests.separateBootFat
+- nixos-install-tools.tests.nixos-tests.simple
+- nixos-install-tools.tests.nixos-tests.simpleLabels
+- nixos-install-tools.tests.nixos-tests.simpleSpecialised
+- nixos-install-tools.tests.nixos-tests.simpleProvided
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- nixos-install-tools.tests.nixos-tests.stratisRoot
+- nixos-install-tools.tests.nixos-tests.switchToFlake
+- nixos-install-tools.tests.nixos-tests.swraid
+- tests.nixos-functions.nixos-test
+- nixos-install-tools.tests.nixos-tests.zfsroot
+
+  ✅ 1 test built:
+
+- darling.tests.nixos
+
+  ✅ 1 package built:
+
+- darling
