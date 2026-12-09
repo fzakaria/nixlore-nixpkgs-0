@@ -1,24 +1,18 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Wed, 09 Dec 2026 19:40:07 +0000
-Message-ID: <584100.rc4862509544@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.rc4862216306@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.rc4862216306@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 19:42:33 +0000
+Message-ID: <584100.c7563548903@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862509544
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#issuecomment-7563548903
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209194007.zMWIwqTX7vUkISbAVYbX88uWzS8VaM5hmHKdajzXCRo@z>
+Message-ID: <20261209194233.ZTybEVCEssa9LLXx5zq7ZVxvEIpVLUJYvVvWegMkfzk@z>
 
-> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
-> @@ -21,14 +21,14 @@
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "devpi-ldap";
-> -  version = "2.1.1-unstable-2026-01-22";
-> +  version = "2.1.1-unstable-2026-05-08";
+> Important: Did you use AI for any of this work? You didn't say.
 
-Advice changes over time. The preferred order is releases -> tags -> unstable just as we strongly prefer building from a git repo over PyPi.
+No AI in my private work and I don't think I deleted comments other than outdated nixpkgs-reviews.
