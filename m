@@ -1,28 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.compressed-tensors: cleanup, skip failing test on aarch64-linux with cudaSupport
-Date: Wed, 09 Dec 2026 16:52:14 +0000
-Message-ID: <599921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: rename from nixos-rebuild-ng
+Date: Wed, 09 Dec 2026 16:52:39 +0000
+Message-ID: <599922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599921
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599922
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209165214.jIndW2pxjIc0TqCUdJl4vLYLQt4RDFN858HSh42G_WE@z>
+Message-ID: <20261209165239.gPavTG9wwCLr5wBxXM3KYo34WJoS6c9r5zI-O6WcZ8k@z>
 
+see https://github.com/NixOS/nixpkgs/pull/599710#issuecomment-7558658779
+We'll still have to apply `pyprojectVersionPatchHook` on staging.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -47,5 +49,5 @@ Message-ID: <20261209165214.jIndW2pxjIc0TqCUdJl4vLYLQt4RDFN858HSh42G_WE@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599921
-base-commit: 17d2d515f15cd1c04dd17e7e124a7c8cb6eb8992
+GitHub: https://github.com/NixOS/nixpkgs/pull/599922
+base-commit: 20b292df350142ceb0a057a24e792ba067c49c99
