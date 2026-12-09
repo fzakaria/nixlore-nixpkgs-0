@@ -1,30 +1,47 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: remove delafthi from maintainers
-Date: Wed, 09 Dec 2026 09:31:23 +0000
-Message-ID: <599764.patch.77722e95e33f@nixpkgs.nixlore.dev>
-In-Reply-To: <599764@nixpkgs.nixlore.dev>
-References: <599764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.CryptOpenPGP: 1.12 -> 1.22
+Date: Wed, 09 Dec 2026 09:31:34 +0000
+Message-ID: <599759.c7546603538@nixpkgs.nixlore.dev>
+In-Reply-To: <599759@nixpkgs.nixlore.dev>
+References: <599759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599764/commits/77722e95e33f6c1137cdfab8f85df40b39016d2e
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599759#issuecomment-7546603538
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 54d0ae97a9ee..0e5d7d2a9393 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -299,7 +299,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.asl20;
-     mainProgram = "codex";
-     maintainers = with lib.maintainers; [
--      delafthi
-       jeafleohj
-       malo
-     ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599759`
+Commit: [`cdf280bd9141b7e451c921d4051f50bbdc1ac6dd`](https://github.com/NixOS/nixpkgs/commit/cdf280bd9141b7e451c921d4051f50bbdc1ac6dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cdf280bd9141b7e451c921d4051f50bbdc1ac6dd..pull/599759/head))
+Merge: [`a24f140597f9c897e139b2201c89ebc9f4f5c359`](https://github.com/NixOS/nixpkgs/commit/a24f140597f9c897e139b2201c89ebc9f4f5c359)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/48270636435/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- perlPackages.CryptDSAGMP (perl5Packages.CryptDSAGMP)
+- perlPackages.CryptOpenPGP (perl5Packages.CryptOpenPGP)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- perlPackages.CryptDSAGMP (perl5Packages.CryptDSAGMP)
+- perlPackages.CryptOpenPGP (perl5Packages.CryptOpenPGP)
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- perlPackages.CryptDSAGMP (perl5Packages.CryptDSAGMP)
+- perlPackages.CryptOpenPGP (perl5Packages.CryptOpenPGP)
