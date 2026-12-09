@@ -1,22 +1,29 @@
-From: "gruvw" <gruvw@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mornye: init at 5.3.1
-Date: Wed, 09 Dec 2026 17:03:43 +0000
-Message-ID: <589649.rc4860442097@nixpkgs.nixlore.dev>
-In-Reply-To: <589649.rc4860254368@nixpkgs.nixlore.dev>
-References: <589649@nixpkgs.nixlore.dev> <589649.rc4860254368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liblo: 0.35 -> 0.36
+Date: Wed, 09 Dec 2026 17:03:44 +0000
+Message-ID: <599679.rc4860442347@nixpkgs.nixlore.dev>
+In-Reply-To: <599679.rc4859815348@nixpkgs.nixlore.dev>
+References: <599679@nixpkgs.nixlore.dev> <599679.rc4859815348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589649#discussion_r4860442097
-X-GitHub-Login: gruvw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679#discussion_r4860442347
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mornye/update.sh b/pkgs/by-name/mo/mornye/update.sh
+> diff --git a/pkgs/by-name/li/liblo/package.nix b/pkgs/by-name/li/liblo/package.nix
+> @@ -1,31 +1,40 @@
+> [...]
+>    meta = {
+> -    changelog = "https://liblo.sourceforge.net/NEWS.html";
+> -    description = "Lightweight library to handle the sending and receiving of messages according to the Open Sound Control (OSC) protocol";
+> -    homepage = "https://sourceforge.net/projects/liblo";
+> -    license = lib.licenses.gpl2;
+> -    maintainers = [ ];
+> -    platforms = with lib.platforms; linux ++ darwin;
+> +    description = "Lightweight library for Open Sound Control (OSC)";
 
-Thanks for the suggestion. I tested it with an empty `nix.conf`, so no experimental features were enabled:
+it is a rephrase of the readme headline, to make it more clean and clear
 
-- `nix store prefetch-file` with no flag fails with `experimental Nix feature 'nix-command' is disabled`.
-- With only `--extra-experimental-features nix-command`, it works and returns the expected hash.
-
-So `prefetch-file` doesn't seem to need `flakes`, and I'd rather keep the flag minimal. Happy to add it if you still prefer!
+> liblo is a lightweight library that provides an easy to use implementation of the OSC protocol.
