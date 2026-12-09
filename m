@@ -1,22 +1,24 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.17.3 -> 0.17.7
-Date: Wed, 09 Dec 2026 17:05:49 +0000
-Message-ID: <599708.rc4860471638@nixpkgs.nixlore.dev>
-In-Reply-To: <599708.patch.972ee2387416@nixpkgs.nixlore.dev>
-References: <599708@nixpkgs.nixlore.dev> <599708.patch.972ee2387416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 35.0.4 -> 35.0.5
+Date: Wed, 09 Dec 2026 17:05:50 +0000
+Message-ID: <599825.c7559315014@nixpkgs.nixlore.dev>
+In-Reply-To: <599825@nixpkgs.nixlore.dev>
+References: <599825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599708#discussion_r4860471638
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599825#issuecomment-7559315014
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neovide/package.nix b/pkgs/by-name/ne/neovide/package.nix
-> @@ -127,6 +127,8 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
->        install -m444 -Dt $out/share/applications assets/neovide.desktop
->      '';
->  
-> +  __darwinAllowLocalNetworking = true;
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
 
-A short comment here would help: the bridge::session tests bind a TCP listener on 127.0.0.1:0, and the darwin sandbox blocks that without this attribute. Otherwise someone may drop the line later. Not blocking.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-599825-to-release-26.11 origin/release-26.11
+cd .worktree/backport-599825-to-release-26.11
+git switch --create backport-599825-to-release-26.11
+git cherry-pick -x af05906d351c045e917312055d5c69a3c4dab993
+```
