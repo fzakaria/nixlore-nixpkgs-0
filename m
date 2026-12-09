@@ -1,33 +1,41 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.23.0 -> 24.24.0
-Date: Wed, 09 Dec 2026 08:51:40 +0000
-Message-ID: <599748.patch.e7536e883fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <599748@nixpkgs.nixlore.dev>
-References: <599748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-10-29 -> 0.0.1-unstable-2026-12-08
+Date: Wed, 09 Dec 2026 08:52:20 +0000
+Message-ID: <599722.c7545641737@nixpkgs.nixlore.dev>
+In-Reply-To: <599722@nixpkgs.nixlore.dev>
+References: <599722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599748/commits/e7536e883fd1e208c4e948bfc092520ee3cc7050
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599722#issuecomment-7545641737
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 247d7eda786e..38a698122766 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -25,8 +25,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "24.23.0";
--  sha256 = "762120ef4b869f99a4225f6b5c469a6f62e103569b4888ae0f56da82e14b404e";
-+  version = "24.24.0";
-+  sha256 = "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd";
-   patches =
-     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599722`
+Commit: `6d8a40d877100dd234bd8dae14a0031d75139d96`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- uutils-procps
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- uutils-procps
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- uutils-procps
