@@ -1,35 +1,17 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: fix build timestamp
-Date: Wed, 09 Dec 2026 06:41:45 +0000
-Message-ID: <599709.patch.4cabc8618cf4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix build timestamp
+Date: Wed, 09 Dec 2026 06:42:24 +0000
+Message-ID: <599709.c7542791681@nixpkgs.nixlore.dev>
 In-Reply-To: <599709@nixpkgs.nixlore.dev>
 References: <599709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599709/commits/4cabc8618cf4c6616e5019a8da20ceb05a10f264
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599709#issuecomment-7542791681
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* restore human readable timestamp
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Resolves: #599694
-Related: https://github.com/NixOS/nixpkgs/pull/571141#discussion_r4851622983
----
- pkgs/os-specific/linux/kernel/build.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 03b32b17ba74..bb0604fe95cb 100644
---- a/pkgs/os-specific/linux/kernel/build.nix
-+++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -338,7 +338,7 @@ lib.makeOverridable (
- 
-     makeFlags = [
-       "O=$(buildRoot)"
--      "KBUILD_BUILD_TIMESTAMP=@$(SOURCE_DATE_EPOCH)"
-+      "KBUILD_BUILD_TIMESTAMP=$(shell date -ud @$(SOURCE_DATE_EPOCH))"
-       "KBUILD_BUILD_VERSION=1-NixOS"
- 
-       "DTC_FLAGS=-@"
+https://discourse.nixos.org/t/why-is-uname-a-output-missing-human-readable-date/81748/6
