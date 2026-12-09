@@ -1,109 +1,100 @@
-From: "Hubz" <duhubz@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zzt-rust: init at 1.0.1
-Date: Wed, 09 Dec 2026 23:37:56 +0000
-Message-ID: <600096.patch.70703a27cbbe@nixpkgs.nixlore.dev>
-In-Reply-To: <600096@nixpkgs.nixlore.dev>
-References: <600096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-iscsi: enable strictDeps, structuredAttrs, modernize
+Date: Wed, 09 Dec 2026 23:47:04 +0000
+Message-ID: <600100.patch.1a97d7129ee8@nixpkgs.nixlore.dev>
+In-Reply-To: <600100@nixpkgs.nixlore.dev>
+References: <600100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096/commits/70703a27cbbe89e5b8c1393626b22f90a9a73a85
-X-GitHub-Login: duhubz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600100/commits/1a97d7129ee8b307d85aa991869819c4260e1b92
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zz/zzt-rust/package.nix | 84 ++++++++++++++++++++++++++++
- 1 file changed, 84 insertions(+)
- create mode 100644 pkgs/by-name/zz/zzt-rust/package.nix
+Substitution is no longer needed:
+https://github.com/open-iscsi/open-iscsi/commit/f71c5cff9a96f709b67704f1f09177265174bff1
 
-diff --git a/pkgs/by-name/zz/zzt-rust/package.nix b/pkgs/by-name/zz/zzt-rust/package.nix
-new file mode 100644
-index 000000000000..19e948de4dc8
---- /dev/null
-+++ b/pkgs/by-name/zz/zzt-rust/package.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  alsa-lib,
-+  udev,
-+  libxkbcommon,
-+  wayland,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxrandr,
-+}:
+The package is probably still not 100% reproducible because of InitiatorName.
+---
+ pkgs/by-name/op/openiscsi/package.nix | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/op/openiscsi/package.nix b/pkgs/by-name/op/openiscsi/package.nix
+index 96aefed07884..fc30b13964aa 100644
+--- a/pkgs/by-name/op/openiscsi/package.nix
++++ b/pkgs/by-name/op/openiscsi/package.nix
+@@ -10,9 +10,11 @@
+   open-isns,
+   openssl,
+   kmod,
++  bashNonInteractive,
+   systemd,
+   runtimeShell,
+   udevCheckHook,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "open-iscsi";
+     repo = "open-iscsi";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-omQ1cWVqAoIwKJRUUmGBLDyJy80Pwk3OnHWOrfzdvj8=";
+   };
+ 
+@@ -34,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     udevCheckHook
+   ];
+   buildInputs = [
++    bashNonInteractive
+     kmod
+     open-isns
+     openssl
+@@ -41,25 +44,31 @@ stdenv.mkDerivation (finalAttrs: {
+     util-linux
+   ];
+ 
++  strictDeps = true;
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zzt-rust";
-+  version = "1.0.1";
+   preConfigure = ''
++    # Build date gets embedded in the manual
++    export KBUILD_BUILD_TIMESTAMP="$(date -u -d @$SOURCE_DATE_EPOCH)"
+     patchShebangs .
+   '';
+ 
+   prePatch = ''
+-    substituteInPlace etc/systemd/iscsi-init.service.template \
+-      --replace /usr/bin/sh ${runtimeShell}
+     sed -i '/install_dir: db_root/d' meson.build
+   '';
+ 
+   mesonFlags = [
+-    "-Discsi_sbindir=${placeholder "out"}/sbin"
+-    "-Drulesdir=${placeholder "out"}/etc/udev/rules.d"
+-    "-Dsystemddir=${placeholder "out"}/lib/systemd"
+-    "-Ddbroot=/etc/iscsi"
++    (lib.mesonOption "iscsi_sbindir" "${placeholder "out"}/sbin")
++    (lib.mesonOption "rulesdir" "${placeholder "out"}/etc/udev/rules.d")
++    (lib.mesonOption "systemddir" "${placeholder "out"}/lib/systemd")
++    (lib.mesonOption "dbroot" "/etc/iscsi")
+   ];
+ 
+   doInstallCheck = true;
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "duhubz";
-+    repo = "zzt-rust";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YndXVew9E6trNUnzID09BNAFsYxp3Rx2W4iMH42w0bg=";
-+  };
-+
-+  cargoHash = "sha256-uJCGeOt8lriM2FE2+g3bXZGfJdbaZBUV8qqeosGGig0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    udev
-+    libxkbcommon
-+    wayland
-+    libx11
-+    libxcursor
-+    libxi
-+    libxrandr
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 assets/ZZT.DAT "$out/share/zzt-rust/ZZT.DAT"
-+    install -Dm644 reference/reconstruction-of-zzt/RES/DEMO.ZZT "$out/share/zzt-rust/DEMO.ZZT"
-+    install -Dm644 reference/reconstruction-of-zzt/DOC/*.HLP -t "$out/share/zzt-rust/"
-+
-+    mkdir -p "$out/share/applications"
-+    substitute packaging/linux/io.github.duhubz.zzt-rust.desktop \
-+      "$out/share/applications/io.github.duhubz.zzt-rust.desktop" \
-+      --replace-fail "/usr/share/zzt-rust" "$out/share/zzt-rust"
-+
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.metainfo.xml \
-+      "$out/share/metainfo/io.github.duhubz.zzt-rust.metainfo.xml"
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.svg \
-+      "$out/share/icons/hicolor/scalable/apps/io.github.duhubz.zzt-rust.svg"
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.png \
-+      "$out/share/icons/hicolor/256x256/apps/io.github.duhubz.zzt-rust.png"
-+  '';
-+
-+  postFixup = ''
-+    patchelf --add-rpath "${
-+      lib.makeLibraryPath [
-+        libxkbcommon
-+        wayland
-+        libx11
-+        libxcursor
-+        libxi
-+        libxrandr
-+      ]
-+    }" "$out/bin/zzt-rust"
-+  '';
-+
-+  meta = {
-+    description = "Cross-platform Rust port of Tim Sweeney's 1991 DOS game ZZT 3.2";
-+    homepage = "https://github.com/duhubz/zzt-rust";
-+    license = lib.licenses.mit;
-+    mainProgram = "zzt-rust";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+   meta = {
+     description = "High performance, transport independent, multi-platform implementation of RFC3720";
+     license = lib.licenses.gpl2Plus;
+@@ -69,5 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
+       cleverca22
+       zaninime
+     ];
++    pkgConfigModules = [ "libopeniscsiusr" ];
+   };
+ })
