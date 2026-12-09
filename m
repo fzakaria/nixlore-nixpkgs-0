@@ -1,34 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "gquetel" <gquetel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edk2: add adamcstephens as maintainer
-Date: Wed, 09 Dec 2026 19:49:09 +0000
-Message-ID: <599999.patch.d4aa5154ae10@nixpkgs.nixlore.dev>
-In-Reply-To: <599999@nixpkgs.nixlore.dev>
-References: <599999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.{mlflow,mlflow-skinny,mlflow-tracing}: 3.18.0 -> 3.18.1
+Date: Wed, 09 Dec 2026 19:51:09 +0000
+Message-ID: <600000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599999/commits/d4aa5154ae100734a4aee0a1ad72c727cf7e9707
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600000
+X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edk2/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changelog: https://github.com/mlflow/mlflow/releases/tag/v3.18.1. Patch release with security and bug fixes. Only version and hash bumps.
 
-diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-index 43be6a45d98d..9803d569027e 100644
---- a/pkgs/by-name/ed/edk2/package.nix
-+++ b/pkgs/by-name/ed/edk2/package.nix
-@@ -159,7 +159,10 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/tianocore/edk2/releases/tag/edk2-stable${finalAttrs.version}";
-     license = lib.licenses.bsd2;
-     platforms = with lib.platforms; aarch64 ++ arm ++ i686 ++ x86_64 ++ loongarch64 ++ riscv64;
--    maintainers = [ lib.maintainers.mjoerg ];
-+    maintainers = [
-+      lib.maintainers.mjoerg
-+      lib.maintainers.adamcstephens
-+    ];
-   };
- 
-   passthru = {
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600000
+base-commit: 15ea676e9801857c2771a5ab9ccabb3082c87100
