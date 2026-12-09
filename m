@@ -1,24 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] python314: 3.14.10 -> 3.14.11; python315: 3.15.2 -> 3.15.3
-Date: Wed, 09 Dec 2026 09:31:37 +0000
-Message-ID: <599765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python315: 3.15.2 -> 3.15.3
+Date: Wed, 09 Dec 2026 09:31:38 +0000
+Message-ID: <599765.patch.8038e5804e1d@nixpkgs.nixlore.dev>
+In-Reply-To: <599765@nixpkgs.nixlore.dev>
+References: <599765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599765/commits/8038e5804e1d8faf59e279b821bb7a05cb06d239
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #599539.
+https://docs.python.org/release/3.15.3/whatsnew/changelog.html
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes:
+CVE-2026-107784, CVE-2026-113351, CVE-2026-115506, CVE-2026-115559,
+CVE-2026-115791, CVE-2026-116566, CVE-2026-117610, CVE-2026-118370,
+CVE-2026-124249, CVE-2026-124317, CVE-2026-124851, CVE-2026-128241,
+CVE-2026-134703, CVE-2026-16052
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 05c4409a16a31c807ff32e3c17b09a724ffc7c7f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599765
-base-commit: 051576d884d8a74f54ad1e5df7a82717ab7df326
+ pkgs/development/interpreters/python/cpython/default.nix | 2 +-
+ pkgs/development/interpreters/python/default.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 5ed4be532cd6..c710d1edea1b 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -396,7 +396,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # errors.
+     ./virtualenv-permissions.patch
+   ]
+-  ++ optionals (pythonAtLeast "3.13") [
++  ++ optionals (pythonAtLeast "3.13" && pythonOlder "3.15") [
+     ./3.13/virtualenv-permissions.patch
+   ]
+   ++ optionals (mimetypesSupport && pythonAtLeast "3.16") [
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 8ddce68bd172..34899c3ad595 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -79,10 +79,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "15";
+-        patch = "2";
++        patch = "3";
+         suffix = "";
+       };
+-      hash = "sha256-i1U20oAULs9s3+FdEqIbocZeMAu/eyio0M24SVdXl94=";
++      hash = "sha256-VmYvmqQQ4Ed5d7IdzaX4GITl4Ag8kV5yWdL0zN5Psag=";
+       inherit passthruFun;
+     };
+ 
