@@ -1,24 +1,48 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: remove unused/explicit nettle dependency
-Date: Wed, 09 Dec 2026 21:34:38 +0000
-Message-ID: <599239.r6269659904@nixpkgs.nixlore.dev>
-In-Reply-To: <599239@nixpkgs.nixlore.dev>
-References: <599239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parted: use hash, add pkgConfigModules/testMetaPkgConfig
+Date: Wed, 09 Dec 2026 21:35:35 +0000
+Message-ID: <600023.c7566579690@nixpkgs.nixlore.dev>
+In-Reply-To: <600023@nixpkgs.nixlore.dev>
+References: <600023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599239#pullrequestreview-6269659904
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600023#issuecomment-7566579690
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-webkitgtk changes LGTM:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-- Not seeing any relevant mention of nettle in the source
-- Verified that `webkitgtk_{4_1,6_0}{,.tests.pkg-config}` build on `x86_64-linux`
-- Verified basic functionality of `epiphany` (revdep of `webkitgtk_6_0`) and `devhelp` (revdep of `webkitgtk_4_1`)
-- Build output diff for `webkitgtk_{4_1,6_0}` looks harmless
+Command: `nixpkgs-review pr 600023 -p parted.passthru.tests.pkg-config`
+Commit: [`74f3eada7671b7de8caf6bc39221cde862939dda`](https://github.com/NixOS/nixpkgs/commit/74f3eada7671b7de8caf6bc39221cde862939dda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74f3eada7671b7de8caf6bc39221cde862939dda..pull/600023/head))
+Merge: [`b4925bc7929a94dcf4badf9f113a923285bfd79c`](https://github.com/NixOS/nixpkgs/commit/b4925bc7929a94dcf4badf9f113a923285bfd79c)
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/48409018656/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- parted.passthru.tests.pkg-config
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- parted.passthru.tests.pkg-config
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- parted.passthru.tests.pkg-config
