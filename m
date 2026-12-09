@@ -1,31 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Wed, 09 Dec 2026 18:35:32 +0000
-Message-ID: <550095.rc4861668862@nixpkgs.nixlore.dev>
-In-Reply-To: <550095.patch.ed133d855e6c@nixpkgs.nixlore.dev>
-References: <550095@nixpkgs.nixlore.dev> <550095.patch.ed133d855e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] librewolf-unwrapped: fetch source from git
+Date: Wed, 09 Dec 2026 18:35:34 +0000
+Message-ID: <599959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#discussion_r4861668862
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/comfyui/build-custom-node.nix b/pkgs/by-name/co/comfyui/build-custom-node.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  lib,
-> +  stdenvNoCC,
-> +}:
-> +
-> +# ComfyUI loads custom nodes by adding a directory below `custom_nodes/` to
-> +# `sys.path` and importing its `__init__.py`.  Keep the source tree intact at
-> +# `$out` instead of installing it into `site-packages`; the NixOS module links
-> +# `$out` into the data directory.
+Bot-based backport to `release-26.11`, triggered by a label in #599947.
 
-```suggestion
-# ComfyUI loads custom nodes by adding a directory below `custom_nodes/` to
-# `sys.path` and importing its `__init__.py`.
-# The NixOS module then links the packages into the data directory
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599959
+base-commit: 98a97f825cf3639aad45e3fba1827e231ff1d01e
