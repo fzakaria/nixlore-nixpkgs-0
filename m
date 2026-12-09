@@ -1,19 +1,34 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teams-for-linux: does not exit on SIGTERM
-Date: Wed, 09 Dec 2026 17:29:51 +0000
-Message-ID: <599839.c7559998045@nixpkgs.nixlore.dev>
-In-Reply-To: <599839@nixpkgs.nixlore.dev>
-References: <599839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-viewer: 4.05 -> 4.10
+Date: Wed, 09 Dec 2026 17:30:01 +0000
+Message-ID: <599928.c7560002619@nixpkgs.nixlore.dev>
+In-Reply-To: <599928@nixpkgs.nixlore.dev>
+References: <599928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599839#issuecomment-7559998045
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599928#issuecomment-7560002619
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened an upstream PR for this: https://github.com/IsmaelMartinez/teams-for-linux/pull/3340
+## `nixpkgs-review` result
 
-Root cause: because the Nixpkgs package runs `teams-for-linux` with an unpackaged system Electron binary (`app.isPackaged === false`), `electron-log` defaults `transports.ipc.level` to `"silly"`. During systemd shutdown when renderer and zygote processes receive `SIGTERM`, Chromium emits `render-process-gone` while the `RenderFrame` is already disposed, causing shutdown logging to hit `electron-log` IPC forwarding -> `"Error sending from webContents: Render frame was disposed before WebFrameMain could be accessed"` -> `console.error` in an infinite loop until `SIGKILL`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The upstream PR disables `logConfig.transports.ipc.level` by default and suppresses IPC log forwarding once app shutdown begins.
+Command: `nixpkgs-review pr 599928`
+Commit: `5ad749459ebd62b1b4f5232070265067c4ca9fcc`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gpu-viewer
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- gpu-viewer
