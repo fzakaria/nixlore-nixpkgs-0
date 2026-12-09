@@ -1,34 +1,32 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr-desktop: 0.1.20 -> 0.1.21
+Subject: [PATCH 1/1] hostname-debian: enable strictDeps, enable structuredAttrs
 Date: Wed, 09 Dec 2026 23:12:39 +0000
-Message-ID: <599957.c7568978794@nixpkgs.nixlore.dev>
-In-Reply-To: <599957@nixpkgs.nixlore.dev>
-References: <599957@nixpkgs.nixlore.dev>
+Message-ID: <600084.patch.50c93c88a070@nixpkgs.nixlore.dev>
+In-Reply-To: <600084@nixpkgs.nixlore.dev>
+References: <600084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599957#issuecomment-7568978794
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600084/commits/50c93c88a07071be7d04dc65a656179c1697a977
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 599957`
-Commit: `d5487c5f4c93a15da9889b6d338dbf408a4265b7`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ho/hostname-debian/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-  ✅ 1 package built:
-
-- herdr-desktop
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- herdr-desktop
+diff --git a/pkgs/by-name/ho/hostname-debian/package.nix b/pkgs/by-name/ho/hostname-debian/package.nix
+index 225abf7f01f9..b2c90f882d87 100644
+--- a/pkgs/by-name/ho/hostname-debian/package.nix
++++ b/pkgs/by-name/ho/hostname-debian/package.nix
+@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "prefix=${placeholder "out"}"
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   meta = {
+     changelog = "https://salsa.debian.org/meskes/hostname/-/blob/${finalAttrs.src.tag}/debian/changelog";
+     description = "Utility to set/show the host name or domain name";
