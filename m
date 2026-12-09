@@ -1,30 +1,36 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] replace: adopt and update license
-Date: Wed, 09 Dec 2026 20:26:45 +0000
-Message-ID: <600007.c7564733274@nixpkgs.nixlore.dev>
-In-Reply-To: <600007@nixpkgs.nixlore.dev>
-References: <600007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seriesoftubes: 5.12.0 -> 5.13.1
+Date: Wed, 09 Dec 2026 20:26:53 +0000
+Message-ID: <599377.c7564736954@nixpkgs.nixlore.dev>
+In-Reply-To: <599377@nixpkgs.nixlore.dev>
+References: <599377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600007#issuecomment-7564733274
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599377#issuecomment-7564736954
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 9215894a320ddc5c43b6bae70a5aee66b7fe061a → e9cb89f6c0d4c9662c22d6283c6ae2850cfc9547
-```sh
-npb -s aarch64-linux --base 9215894a320ddc5c43b6bae70a5aee66b7fe061a --head e9cb89f6c0d4c9662c22d6283c6ae2850cfc9547
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## :white_check_mark: `nixpkgs-review` result
 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599377`
+Commit: [`01189a2c4597d60a88bc19b23d9a381862dcdd8a`](https://github.com/NixOS/nixpkgs/commit/01189a2c4597d60a88bc19b23d9a381862dcdd8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01189a2c4597d60a88bc19b23d9a381862dcdd8a..pull/599377/head))
+Merge: [`95873ce45ca213363b30cb2c32fc33777274ae80`](https://github.com/NixOS/nixpkgs/commit/95873ce45ca213363b30cb2c32fc33777274ae80)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/48397285623/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- seriesoftubes
+
+---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 1 package
-- `replace`
+- seriesoftubes
