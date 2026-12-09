@@ -1,67 +1,29 @@
-From: "Max" <max@dyren.de>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.149.0 -> 1.150.0
-Date: Wed, 09 Dec 2026 11:54:23 +0000
-Message-ID: <599795.patch.59423875ff61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.149.0 -> 1.150.0
+Date: Wed, 09 Dec 2026 12:00:55 +0000
+Message-ID: <599795.c7550295355@nixpkgs.nixlore.dev>
 In-Reply-To: <599795@nixpkgs.nixlore.dev>
 References: <599795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599795/commits/59423875ff61a4b6b08975e45a38a49cc6f2ebb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599795#issuecomment-7550295355
 X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Visual Studio Code from 1.149.0 to 1.50.0.
+## `nixpkgs-review` result
 
-Updates hashes and version for vscode.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Changelog: https://code.visualstudio.com/updates/v1_150
+Command: `nixpkgs-review pr 599795`
+Commit: `59423875ff61a4b6b08975e45a38a49cc6f2ebb9`
+
 ---
- pkgs/applications/editors/vscode/vscode.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index e6653e454f68..c8621b8fa038 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -34,16 +34,16 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-8d7TcQT14SHUdSVlk79H3ohjrUBCN+jHEQ2O31ThnUY=";
--      aarch64-linux = "sha256-DPPtqhD3Z6hFSu8e37DAxznvU5TaRwIQpx3/jQL7IQo=";
--      aarch64-darwin = "sha256-XpPlUf77YObtonZrWn4E+Fa1ELudVammeDpKSD26Y7A=";
--      armv7l-linux = "sha256-haOwVFvl4qcYmh37oeO47ekOfelxB3lL7JRvsKkRMjI=";
-+      x86_64-linux = "sha256-7smy/vfyAuqWTCn0rSegkl9ZgOS5kyIHplVc2HVmEQU=";
-+      aarch64-linux = "sha256-Wro8LRO+NwDwtp4zRo1jub6OzNHiO1t9TcsxYjibGFg=";
-+      aarch64-darwin = "sha256-MakN3v5oqV62Fkqm406fy/Vlyg/VAPkTX8hWKf8aijM=";
-+      armv7l-linux = "sha256-JEiDAL4bAFehxjGnOZHg2q3yqHKud/Xk3R2hJPzP62U=";
-     }
-     .${system} or throwSystem;
- 
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.149.0";
-+  version = "1.150.0";
- 
-   # The update server (update.code.visualstudio.com) expects the version path
-   # segment in X.Y.Z form, so we normalize X.Y to X.Y.0 (e.g. "1.110" → "1.110.0").
-@@ -51,7 +51,7 @@ let
-   downloadVersion = lib.versions.pad 3 version;
- 
-   # This is used for VS Code - Remote SSH test
--  rev = "fd90a6deb021003d28f232fd2199a70348aa3d28";
-+  rev = "c1c08d4bc39acf595a956a93846b9cd257d466af";
-   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
- in
- buildVscode {
-@@ -85,7 +85,7 @@ buildVscode {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      hash = "sha256-nVPnIyO3apIStrwP/06xZ6BDEurJiJWJx1RgYLMLzrw=";
-+      hash = "sha256-6XgNoOUxh7dUkIUCw8ugGNmyVswk64bfYQeZxlnWaVo=";
-     };
-     stdenv = stdenvNoCC;
-   };
+  ✅ 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
