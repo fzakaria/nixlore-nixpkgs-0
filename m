@@ -1,27 +1,23 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liblo: 0.35 -> 0.36
-Date: Wed, 09 Dec 2026 16:32:26 +0000
-Message-ID: <599679.rc4859968954@nixpkgs.nixlore.dev>
-In-Reply-To: <599679.patch.f8cb49ea7ddc@nixpkgs.nixlore.dev>
-References: <599679@nixpkgs.nixlore.dev> <599679.patch.f8cb49ea7ddc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herdr: add python3 to PATH for agent integration hooks
+Date: Wed, 09 Dec 2026 16:32:48 +0000
+Message-ID: <599873.rc4859975083@nixpkgs.nixlore.dev>
+In-Reply-To: <599873.patch.096da29b596d@nixpkgs.nixlore.dev>
+References: <599873@nixpkgs.nixlore.dev> <599873.patch.096da29b596d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679#discussion_r4859968954
-X-GitHub-Login: ArchercatNEO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599873#discussion_r4859975083
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liblo/package.nix b/pkgs/by-name/li/liblo/package.nix
-> @@ -1,31 +1,40 @@
-> [...]
-> -    maintainers = [ ];
-> -    platforms = with lib.platforms; linux ++ darwin;
-> +    description = "Lightweight library for Open Sound Control (OSC)";
-> +    homepage = "https://liblo.sourceforge.net/";
-> +    changelog = "https://github.com/radarsat1/liblo/releases/tag/${finalAttrs.version}";
-> +    license = lib.licenses.lgpl21Plus;
-> +    maintainers = with lib.maintainers; [ iamanaws ];
-> +    platforms = with lib.platforms; unix ++ windows;
+> diff --git a/pkgs/by-name/he/herdr/package.nix b/pkgs/by-name/he/herdr/package.nix
+> @@ -7,10 +7,13 @@
+>    installAgentSkills,
+>    installShellFiles,
+>    libnotify,
+> +  makeWrapper,
+> +  python3,
 
-On other reviews, I've been warned you should confirm you can build on all of these platforms before extending what platforms are supported. There was a darwin failure further downstream, are you sure other UNIXes won't have similar issues? If you don't have a bunch of virtual machines on hand could you at least test windows?
+Default-on `python3` takes the closure from 109.7 MiB to 271.4 MiB. With `python3Minimal` it would be about 138.8 MiB. The hooks only import `json`, `os`, `random`, `socket`, `subprocess`, `sys` and `time`, and those all import fine on `python3Minimal`. I haven't run a full hook against it though. Could you check whether it works for you and switch if so?
