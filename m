@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shairport-sync-airplay2: 5.6.3 -> 5.8.1
-Date: Wed, 09 Dec 2026 18:54:47 +0000
-Message-ID: <599974.patch.d2a257ce41f9@nixpkgs.nixlore.dev>
-In-Reply-To: <599974@nixpkgs.nixlore.dev>
-References: <599974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-security: 5.8.2 -> 5.9.4
+Date: Wed, 09 Dec 2026 18:54:57 +0000
+Message-ID: <599951.c7562288754@nixpkgs.nixlore.dev>
+In-Reply-To: <599951@nixpkgs.nixlore.dev>
+References: <599951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599974/commits/d2a257ce41f96cf0f9f2d1fa663dbef6f6fa69a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599951#issuecomment-7562288754
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shairport-sync/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Then this pr and #578423 should only be merged when Pgadmin4 works with the newer version.
 
-diff --git a/pkgs/by-name/sh/shairport-sync/package.nix b/pkgs/by-name/sh/shairport-sync/package.nix
-index 57a7f4a29ede..4bf9b35e326c 100644
---- a/pkgs/by-name/sh/shairport-sync/package.nix
-+++ b/pkgs/by-name/sh/shairport-sync/package.nix
-@@ -57,13 +57,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shairport-sync";
--  version = "5.6.3";
-+  version = "5.8.1";
- 
-   src = fetchFromGitHub {
-     repo = "shairport-sync";
-     owner = "mikebrady";
-     tag = finalAttrs.version;
--    hash = "sha256-HcBRsByJ1efl84AkVu3QIYYH8OF1dLYBZsJz2NSoPT4=";
-+    hash = "sha256-7RtViY+WAGxI3esCP7fzQC3a5JR61e9+yV7yGXyCkiI=";
-   };
- 
-   nativeBuildInputs = [
+Having a separate version of flask-security can't be the answer either.
