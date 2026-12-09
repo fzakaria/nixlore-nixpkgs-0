@@ -1,35 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.external-mail-warning: 1.3.1 -> 1.6.2
-Date: Wed, 09 Dec 2026 12:44:41 +0000
-Message-ID: <599816.patch.9daf559113f2@nixpkgs.nixlore.dev>
-In-Reply-To: <599816@nixpkgs.nixlore.dev>
-References: <599816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compressed-tensors: skip tests failing with cudaSupport
+Date: Wed, 09 Dec 2026 12:47:31 +0000
+Message-ID: <599810.c7551481430@nixpkgs.nixlore.dev>
+In-Reply-To: <599810@nixpkgs.nixlore.dev>
+References: <599810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599816/commits/9daf559113f215f597264fdd653e420188c2bae3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599810#issuecomment-7551481430
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..20fe4f0c70af 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -96,10 +96,10 @@ in
-   });
-   external-mail-warning = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-external-mail-warning";
--    version = "1.3.1";
-+    version = "1.6.2";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/external-mail-warning/${finalAttrs.version}";
--      hash = "sha256-J0+WCqc8GGw8txZ1g/4JhnivcLA5iuZOQdlXuUSJMxA=";
-+      hash = "sha256-xDpjCp/APtH9CSQY4Je1Uaaq4Nutaj8PfTJDkhjR0to=";
-       extension = "zip";
-       stripRoot = false;
-     };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599810 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `ddde975c55768c4fbc195f5f9dd7b0c0b5dba3a7`
+
+---
+### `x86_64-linux`
+
+  ⏩ 7 packages marked as broken and skipped:
+
+- vllm
+- python313Packages.vllm
+- python314Packages.vllm
+- python314Packages.kserve
+- python313Packages.kserve
+- python314Packages.torchrl
+- python313Packages.torchrl
+
+  ✅ 2 packages built:
+
+- python314Packages.compressed-tensors
+- python313Packages.compressed-tensors
