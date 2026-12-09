@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.vllm: fix CUDA build
-Date: Wed, 09 Dec 2026 23:09:06 +0000
-Message-ID: <599214.c7568901740@nixpkgs.nixlore.dev>
-In-Reply-To: <599214@nixpkgs.nixlore.dev>
-References: <599214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iceshelf: 0-unstable-2025-06-29 -> 0-unstable-2026-09-17
+Date: Wed, 09 Dec 2026 23:09:13 +0000
+Message-ID: <554554.c7568904257@nixpkgs.nixlore.dev>
+In-Reply-To: <554554@nixpkgs.nixlore.dev>
+References: <554554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599214#issuecomment-7568901740
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554554#issuecomment-7568904257
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 599214 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "12.1a" ]; }' --package vllm`
-Commit: `19600d0d3e008593a35cb6a0905d48f6390b858c`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- vllm
+Already `0-unstable-2026-09-17` on master
