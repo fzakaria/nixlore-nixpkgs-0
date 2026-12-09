@@ -1,40 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xvfb-run: enable structuredAttrs, use hash
-Date: Wed, 09 Dec 2026 21:53:33 +0000
-Message-ID: <600038.patch.66734fed8e22@nixpkgs.nixlore.dev>
-In-Reply-To: <600038@nixpkgs.nixlore.dev>
-References: <600038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] erlang: 29.1.3 -> 29.2, 28.5.0.9 -> 28.5.0.10, 27.3.4.20 -> 27.3.4.21
+Date: Wed, 09 Dec 2026 21:53:34 +0000
+Message-ID: <600039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600038/commits/66734fed8e220c75961a0b05c2c472251c8aedb3
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600039
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xv/xvfb-run/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #599920.
 
-diff --git a/pkgs/by-name/xv/xvfb-run/package.nix b/pkgs/by-name/xv/xvfb-run/package.nix
-index 6743ee4b1fa4..0ea2a5a82309 100644
---- a/pkgs/by-name/xv/xvfb-run/package.nix
-+++ b/pkgs/by-name/xv/xvfb-run/package.nix
-@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
-     owner = "archlinux";
-     repo = "svntogit-packages";
-     rev = "87f67054c49b32511893acd22be94c47ecd44b4a";
--    sha256 = "sha256-KEg92RYgJd7naHFDKbdXEy075bt6NLcmX8VhQROHVPs=";
-+    hash = "sha256-KEg92RYgJd7naHFDKbdXEy075bt6NLcmX8VhQROHVPs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -80,6 +80,8 @@ stdenvNoCC.mkDerivation {
-     updateScript = ./update.sh;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Convenience script to run a virtualized X-Server";
-     homepage = "https://github.com/archlinux/svntogit-packages";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600039
+base-commit: bbea2c6eb1acabf9e70360133cabb405da70b522
