@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] chromium-hsts-preload-list: 159.0.8145.1 -> 161.0.8209.2
-Date: Wed, 09 Dec 2026 16:43:24 +0000
-Message-ID: <599916.patch.570ed324a3df@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] sequoia-sqv: 1.5.0 -> 1.6.0
+Date: Wed, 09 Dec 2026 16:43:25 +0000
+Message-ID: <599916.patch.f8b204406a0a@nixpkgs.nixlore.dev>
 In-Reply-To: <599916@nixpkgs.nixlore.dev>
 References: <599916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/570ed324a3df34cea268c80b590d5798c0104309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/f8b204406a0a66ec444e2c99dc353e82f85bd976
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chromium-hsts-preload-list/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/sequoia-sqv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix b/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-index c9a341615bdc..17ee4b85f62c 100644
---- a/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-+++ b/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/se/sequoia-sqv/package.nix b/pkgs/by-name/se/sequoia-sqv/package.nix
+index cca44247b1c7..25f660d792df 100644
+--- a/pkgs/by-name/se/sequoia-sqv/package.nix
++++ b/pkgs/by-name/se/sequoia-sqv/package.nix
+@@ -10,16 +10,16 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "chromium-hsts-preload-list";
--  version = "159.0.8145.1";
-+  version = "161.0.8209.2";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sequoia-sqv";
+-  version = "1.5.0";
++  version = "1.6.0";
  
-   src = fetchurl {
-     url = "https://raw.github.com/chromium/chromium/${finalAttrs.version}/net/http/transport_security_state_static.json";
--    hash = "sha256-zXE0AIP2qIbW42TeSBp6uYlKZyTUPsvzSpziXUtOcqU=";
-+    hash = "sha256-+v7QxsV4zVFXWpgIE32xJotExVsxtB3Vof8dW45HUBg=";
+   src = fetchFromGitLab {
+     owner = "sequoia-pgp";
+     repo = "sequoia-sqv";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-z8ZZf5+I8YXR6ugP3EF3zynBicQYKoDfCwWmFfrC8FA=";
++    hash = "sha256-IkI8TJi3g0Go4TjYTo/OhpQi090lsGpMISt5KC0KNMc=";
    };
  
-   dontUnpack = true;
+-  cargoHash = "sha256-fsD5LcJ5JTtZbajjU1yaxUGQ+tJk6tyChSmDtJ6k9Bk=";
++  cargoHash = "sha256-lhlTEjQGEXnh76ek7XRSCLnou4FgV+Mr8Hiaflo3XfI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
