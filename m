@@ -1,41 +1,29 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-10-29 -> 0.0.1-unstable-2026-12-08
-Date: Wed, 09 Dec 2026 08:52:20 +0000
-Message-ID: <599722.c7545641737@nixpkgs.nixlore.dev>
-In-Reply-To: <599722@nixpkgs.nixlore.dev>
-References: <599722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] transmission_4: 4.1.4 -> 4.1.5
+Date: Wed, 09 Dec 2026 08:53:12 +0000
+Message-ID: <599734.c7545662426@nixpkgs.nixlore.dev>
+In-Reply-To: <599734@nixpkgs.nixlore.dev>
+References: <599734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599722#issuecomment-7545641737
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599734#issuecomment-7545662426
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nyanloutre wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
 
-Command: `nixpkgs-review pr 599722`
-Commit: `6d8a40d877100dd234bd8dae14a0031d75139d96`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- uutils-procps
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- uutils-procps
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- uutils-procps
+:x: Pull Request could not be merged (#305350)
