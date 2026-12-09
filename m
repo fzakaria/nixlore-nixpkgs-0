@@ -1,17 +1,20 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cartopy: fix build
-Date: Wed, 09 Dec 2026 21:46:26 +0000
-Message-ID: <517131.c7566861000@nixpkgs.nixlore.dev>
-In-Reply-To: <517131@nixpkgs.nixlore.dev>
-References: <517131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
+Date: Wed, 09 Dec 2026 21:46:56 +0000
+Message-ID: <600034.r6269843426@nixpkgs.nixlore.dev>
+In-Reply-To: <600034@nixpkgs.nixlore.dev>
+References: <600034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517131#issuecomment-7566861000
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034#pullrequestreview-6269843426
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked into this a little and it seems the tests are right to fail here: Cartopy 0.25.0 should not be used with PROJ 9.8, due to an underlying change that would silently give wrong results (drawing data up to 24km off).
+Changes requested.
 
-The right fix appears to be upgrading to Cartopy 0.26.0 to pick up the fix in https://github.com/SciTools/cartopy/pull/2653
+The PR's base branch is set to `master`, and this PR causes 673 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
