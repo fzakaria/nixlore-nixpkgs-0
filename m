@@ -1,51 +1,49 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seabios*: enable structuredAttrs, use tag
-Date: Wed, 09 Dec 2026 21:50:44 +0000
-Message-ID: <600036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seabios*: enable structuredAttrs, use tag
+Date: Wed, 09 Dec 2026 21:50:45 +0000
+Message-ID: <600036.patch.98277bf67244@nixpkgs.nixlore.dev>
+In-Reply-To: <600036@nixpkgs.nixlore.dev>
+References: <600036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600036/commits/98277bf67244438379ad3bf2b810d602df6509ad
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes of the outputs (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600036
-base-commit: d43b6010422d8566a98f1f30f3871e219e84a06b
+ pkgs/by-name/se/seabios/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/se/seabios/package.nix b/pkgs/by-name/se/seabios/package.nix
+index ce6fee05e8f1..8d8c40127073 100644
+--- a/pkgs/by-name/se/seabios/package.nix
++++ b/pkgs/by-name/se/seabios/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchgit {
+     url = "https://git.seabios.org/seabios.git";
+-    rev = "rel-${finalAttrs.version}";
++    tag = "rel-${finalAttrs.version}";
+     hash = "sha256-eDQpl8Mf30p9WRvsNW192ISfBnEtMCdsWjUbWMXWmWw=";
+   };
+ 
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   makeFlags = [
+     # https://www.seabios.org/Build_overview#Distribution_builds
+-    "EXTRAVERSION=\"-nixpkgs\""
++    "EXTRAVERSION=-nixpkgs"
+   ];
+ 
+   hardeningDisable = [
+@@ -98,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
+     firmware = "${finalAttrs.finalPackage}/share/seabios/${biosfile}";
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://www.seabios.org";
+     description = "Open source implementation of a 16bit x86 BIOS";
