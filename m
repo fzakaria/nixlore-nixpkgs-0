@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xarcan: explicitly use openssl for SHA1
-Date: Wed, 09 Dec 2026 00:07:01 +0000
-Message-ID: <599242.merged.1796774821@nixpkgs.nixlore.dev>
-In-Reply-To: <599242@nixpkgs.nixlore.dev>
-References: <599242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkGoDerivation: install LICENSE file
+Date: Wed, 09 Dec 2026 00:34:14 +0000
+Message-ID: <599238.r6252076813@nixpkgs.nixlore.dev>
+In-Reply-To: <599238@nixpkgs.nixlore.dev>
+References: <599238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599242
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599238#pullrequestreview-6252076813
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 932beb3c4f0c059cbe27a3248bac382178873b47.
+Approved.
+
+Makes sense to me. While you're at it, maybe add `PATENTS` too?
+
+In the future I'm hoping to rip out this mechanism and replace it with distpack, but unfortunately that has issues with cross-compiling at the moment.
+
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
