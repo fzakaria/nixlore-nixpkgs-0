@@ -1,51 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autobrr: 1.91.1 -> 1.92.0
-Date: Wed, 09 Dec 2026 17:32:37 +0000
-Message-ID: <599941.patch.0613d6962399@nixpkgs.nixlore.dev>
-In-Reply-To: <599941@nixpkgs.nixlore.dev>
-References: <599941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ntfs3g: 2026.9.28 -> 2026.11.30
+Date: Wed, 09 Dec 2026 17:32:41 +0000
+Message-ID: <599413.c7560076704@nixpkgs.nixlore.dev>
+In-Reply-To: <599413@nixpkgs.nixlore.dev>
+References: <599413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599941/commits/0613d6962399262ae2af32e8b345c0d3768b5c29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599413#issuecomment-7560076704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autobrr/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@ryand56 wants to merge this PR.
 
-diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-index 4f373e136d10..d6ffcc1f92e7 100644
---- a/pkgs/by-name/au/autobrr/package.nix
-+++ b/pkgs/by-name/au/autobrr/package.nix
-@@ -18,16 +18,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "autobrr";
--  version = "1.91.1";
-+  version = "1.92.0";
- 
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "autobrr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L5fo77TFnanhIgTQQDQH27W88lIoanj1b6lL/7k+U5o=";
-+    hash = "sha256-bGSYI2l1+Vu8A9/QlDYyvfmJNUCgKPRc0K9v+OlNAkc=";
-   };
- 
--  vendorHash = "sha256-tHcO0+ZlXxZfqygsoDqORuYRyGsvvqQFNfRfmH23Gx4=";
-+  vendorHash = "sha256-mLlO+6JQtiwBibqUxc9MsZ//LqQlRS2ICtPozr7JevY=";
- 
-   excludedPackages = [
-     "cmd/autobrr-desktop"
-@@ -80,7 +80,7 @@ buildGoModule (finalAttrs: {
-           ;
-         inherit pnpm;
-         fetcherVersion = 5;
--        hash = "sha256-JYD+zmxx/kWijYjwHpjLeMgH/Lk61R/3xpgxVtjN+EI=";
-+        hash = "sha256-0xD5qTGnGarCT4zWAvnAdmYGPCiuSjzwCflFFN7WDvc=";
-       };
- 
-       installPhase = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ryand56 is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
