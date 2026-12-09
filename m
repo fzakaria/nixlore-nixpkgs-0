@@ -1,67 +1,27 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "CodeCorrupt" <CodeCorrupt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnutls: make libgnutls-dane optional
-Date: Wed, 09 Dec 2026 21:20:19 +0000
-Message-ID: <600029.patch.1c983ecb7ec6@nixpkgs.nixlore.dev>
-In-Reply-To: <600029@nixpkgs.nixlore.dev>
-References: <600029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chainctl: 0.2.416 -> 0.2.423
+Date: Wed, 09 Dec 2026 21:20:20 +0000
+Message-ID: <599540.r6269449824@nixpkgs.nixlore.dev>
+In-Reply-To: <599540@nixpkgs.nixlore.dev>
+References: <599540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600029/commits/1c983ecb7ec65bad4a594dc1ea0367f3b71f87a8
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599540#pullrequestreview-6269449824
+X-GitHub-Login: CodeCorrupt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I doubt we have any consumers of libgnutls-dane in nixpkgs at the
-moment. The only prominent users I could find were getdns and wget2,
-both of which are built with openssl in nixpkgs.
+Approved.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/gn/gnutls/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Tested on x86_64-linux:
 
-diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index 826bb4348ffe..20b468db82db 100644
---- a/pkgs/by-name/gn/gnutls/package.nix
-+++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -11,6 +11,7 @@
-   libidn2,
-   libiconv,
-   texinfo,
-+  withDane ? false,
-   unbound,
-   dns-root-data,
-   gettext,
-@@ -118,12 +119,15 @@ stdenv.mkDerivation (finalAttrs: {
-       "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
-       "--with-default-trust-store-pkcs11=pkcs11:"
-     ]
-+    ++ lib.optionals withDane [
-+      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-+    ]
-     ++ [
-       "--disable-dependency-tracking"
-       "--enable-fast-install"
--      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-       (lib.withFeature withP11-kit "p11-kit")
-       (lib.enableFeature cxxBindings "cxx")
-+      (lib.enableFeature withDane "libdane")
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       "--enable-ktls"
-@@ -153,12 +157,12 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     gmp
-     libunistring
--    unbound
-     gettext
-     libiconv
-   ]
-   ++ lib.optional withP11-kit p11-kit
--  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers;
-+  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
-+  ++ lib.optionals withDane [ unbound ];
- 
-   nativeBuildInputs = [
-     perl
+- Built chainctl 0.2.423 with nix-build -A chainctl.
+- chainctl version reports 0.2.423.
+- docker-credential-cgr symlink runs (list exits 0).
+- bash, zsh and fish completions are installed.
+- x86_64-linux source hash matches the upstream binary.
+
+Not tested: aarch64-linux and darwin builds.
+
+Reviewed-by: CodeCorrupt <CodeCorrupt@users.noreply.github.com>
