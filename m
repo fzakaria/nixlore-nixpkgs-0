@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] typos: 1.52.2 -> 1.53.0
-Date: Wed, 09 Dec 2026 16:42:37 +0000
-Message-ID: <599916.patch.051d62718261@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.greeclimate: 4.3.3 -> 4.3.5
+Date: Wed, 09 Dec 2026 16:42:38 +0000
+Message-ID: <599916.patch.a9865569f538@nixpkgs.nixlore.dev>
 In-Reply-To: <599916@nixpkgs.nixlore.dev>
 References: <599916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/051d627182611c7ab5bef32802c98e5f9db54d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/a9865569f5383a7822fbeaf5d90c7100b033962a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ty/typos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/greeclimate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ty/typos/package.nix b/pkgs/by-name/ty/typos/package.nix
-index ce258d8b320a..a02310c79249 100644
---- a/pkgs/by-name/ty/typos/package.nix
-+++ b/pkgs/by-name/ty/typos/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/python-modules/greeclimate/default.nix b/pkgs/development/python-modules/greeclimate/default.nix
+index 2fb75cd415d9..f1d2778510cd 100644
+--- a/pkgs/development/python-modules/greeclimate/default.nix
++++ b/pkgs/development/python-modules/greeclimate/default.nix
+@@ -12,14 +12,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "typos";
--  version = "1.52.2";
-+  version = "1.53.0";
+ buildPythonPackage rec {
+   pname = "greeclimate";
+-  version = "4.3.3";
++  version = "4.3.5";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = "typos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3Esl98ZWK8bppTBpWsJ24DB4C+pjAfSLb1p+f5N9e8k=";
-+    hash = "sha256-brEwzHO53L/v0hWup6APZmIIK0bBY5u4qfXXCVaVM7U=";
+     owner = "cmroche";
+     repo = "greeclimate";
+     tag = "v${version}";
+-    hash = "sha256-e8GMss5SR5EfaTkQYkVRTOejX7KPxIzc9vhFRsB/Zek=";
++    hash = "sha256-ohacWiKv++PW9xUdaXO7iAa2q4+LHgDQgQaePzDbV+I=";
    };
  
--  cargoHash = "sha256-WwKhoGaa/lsJnt48quDB/Jen8EWdFJel0L3anykOVZs=";
-+  cargoHash = "sha256-SK4XMI8EVgvyJPU0u3kT4quV/WlwZKA+zcKu6Bzy7mU=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+   pythonRelaxDeps = [ "pycryptodome" ];
