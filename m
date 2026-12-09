@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.liger-kernel: 0.8.5 -> 0.8.6
-Date: Wed, 09 Dec 2026 07:24:54 +0000
-Message-ID: <599717.patch.d5de939b865a@nixpkgs.nixlore.dev>
-In-Reply-To: <599717@nixpkgs.nixlore.dev>
-References: <599717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix build timestamp
+Date: Wed, 09 Dec 2026 07:29:56 +0000
+Message-ID: <599709.c7543767632@nixpkgs.nixlore.dev>
+In-Reply-To: <599709@nixpkgs.nixlore.dev>
+References: <599709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599717/commits/d5de939b865a7f69652c898518fed752bed66ea2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599709#issuecomment-7543767632
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/liger-kernel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also minor consideration, particularly for Kernel maintainers: since this relies on SOURCE_DATE_EPOCH, any `src` derivations where the files don't have `mtime` set will end up printing the generic Jan 1, 1980 date. I ran into this with the XanMod kernel, where `mtime` is set to something that results in Jan 1, 1980. Just a minor thing if that's important.
 
-diff --git a/pkgs/development/python-modules/liger-kernel/default.nix b/pkgs/development/python-modules/liger-kernel/default.nix
-index c94442504d46..40fda09b7c8e 100644
---- a/pkgs/development/python-modules/liger-kernel/default.nix
-+++ b/pkgs/development/python-modules/liger-kernel/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "liger-kernel";
--  version = "0.8.5";
-+  version = "0.8.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "linkedin";
-     repo = "liger-kernel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gsdp+3+r7Vlx+bJurjKZSM5ZK7ucsR2TNWvcMImg7uw=";
-+    hash = "sha256-AmzYFl6OknK+p+dkOsllC6MZ+flgZwz4ukYM+yNg7u4=";
-   };
- 
-   build-system = [
+EDIT: Okay my best guess is because XanMod uses `fetchFromGitLab` so the source materializes directly into the store vs. the default kernel grabbing a tarball, which saves the mtime information for `unpackPhase`.
