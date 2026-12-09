@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Wed, 09 Dec 2026 18:33:34 +0000
-Message-ID: <550095.rc4861641247@nixpkgs.nixlore.dev>
-In-Reply-To: <550095.patch.ed133d855e6c@nixpkgs.nixlore.dev>
-References: <550095@nixpkgs.nixlore.dev> <550095.patch.ed133d855e6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 161.0.1-1 -> 162.0-1
+Date: Wed, 09 Dec 2026 18:33:50 +0000
+Message-ID: <599841.merged.1796841230@nixpkgs.nixlore.dev>
+In-Reply-To: <599841@nixpkgs.nixlore.dev>
+References: <599841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#discussion_r4861641247
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599841
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/comfyui.nix b/nixos/modules/services/misc/comfyui.nix
-> @@ -207,6 +280,19 @@ in
->  
->          # Rebuild model symlinks
->          ${modelSymlinks}
-> +
-> +        mkdir -p "${cfg.dataDir}/custom_nodes"
-> +
-> +        # Remove only the links managed by this module, and only at the top level.
-> +        # A manual node may contain its own symlinks into the store, so do not recurse.
-
-```suggestion
-        # Remove one level deep symlinks into the nix store
-```
+Merged into release-26.05 as 241fa709fd7d4137f436a6885089dd2ea9b04437.
