@@ -1,31 +1,32 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calibre: add darwin support; calibre: add custom update script; calibre: add debtquity as maintainer
-Date: Wed, 09 Dec 2026 07:11:24 +0000
-Message-ID: <599133.c7543375950@nixpkgs.nixlore.dev>
-In-Reply-To: <599133@nixpkgs.nixlore.dev>
-References: <599133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: enable strictDeps, structuredAttrs, modernize
+Date: Wed, 09 Dec 2026 07:39:56 +0000
+Message-ID: <599201.c7544005535@nixpkgs.nixlore.dev>
+In-Reply-To: <599201@nixpkgs.nixlore.dev>
+References: <599201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133#issuecomment-7543375950
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599201#issuecomment-7544005535
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The main concern I have right now is just that this confuses whether the calibre itself is built from source or from upstream builds. 
+## `nixpkgs-review` result
 
-Defining `meta.sourceProvenance` should alleviate this concern. Something like:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-meta.sourceProvenance =  lib.optional stdenv.hostPlatform.isLinux [ lib.sourceTypes.fromSource ]
-++ lib.optional stdenv.hostPlatform.isDarwin [ lib.sourceTypes.binaryNativeCode ];
-```
+Command: `nixpkgs-review pr 599201 --package qpdf.tests --package qpdf`
+Commit: `29dd791a99dd6c26bc283f8017d7dbcab81bdbd1`
 
-> Would it be feasible to, instead of changing the derivation depending on the platform, you add a new calibre-bin package that exclusively pulls from upstream builds? This makes it easier to maintain, and clearer for users what they're getting. I'd happy to be added as a maintainer to such a new package.
-> 
-> Edit: Would also avoid the need for a new custom update script
-> Edit 2: For reference, ghostty does this too, they can't build it on macOS with Nix, so they just have a ghostty-bin package which they use for macOS support.
+---
+### `x86_64-linux`
 
-It's a reasonable ask and does "feel" more maintainable. But have seen conflicting opinions on this pattern. At least one committer mentions having platform specific packages is "highly discouraged" [1].
+  :white_check_mark: 6 packages built:
 
-[1] https://github.com/NixOS/nixpkgs/pull/558123#pullrequestreview-5167764288
+- qpdf
+- qpdf.tests.cmake-config
+- qpdf.tests.cups-filters
+- qpdf.tests.pdfmixtool
+- qpdf.tests.pikepdf
+- qpdf.tests.pkg-config
