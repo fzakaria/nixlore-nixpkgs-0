@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cura-appimage: 5.14.0 -> 5.14.1
-Date: Wed, 09 Dec 2026 18:16:56 +0000
-Message-ID: <599955.patch.e580875ebd71@nixpkgs.nixlore.dev>
-In-Reply-To: <599955@nixpkgs.nixlore.dev>
-References: <599955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
+Date: Wed, 09 Dec 2026 18:17:13 +0000
+Message-ID: <597271.rc4861428966@nixpkgs.nixlore.dev>
+In-Reply-To: <597271.rc4861271447@nixpkgs.nixlore.dev>
+References: <597271@nixpkgs.nixlore.dev> <597271.rc4861271447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599955/commits/e580875ebd71cd4a8095203c7648ce239ef829db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4861428966
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cura-appimage/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -6,38 +6,90 @@
+> [...]
+>  {
+> -  meta.maintainers = [ lib.maintainers.quadradical ];
+> +  meta.maintainers = with lib.maintainers; [ rntpts ];
+> +
+> +  # TODO: drop for 27.11
+> +  imports = [
+> +    ({ options, ... }: {
+> +      options.services.lk-jwt-service.port = lib.mkOption {
 
-diff --git a/pkgs/by-name/cu/cura-appimage/package.nix b/pkgs/by-name/cu/cura-appimage/package.nix
-index 4dd078f958ec..14ba7d344ce0 100644
---- a/pkgs/by-name/cu/cura-appimage/package.nix
-+++ b/pkgs/by-name/cu/cura-appimage/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "cura-appimage";
--  version = "5.14.0";
-+  version = "5.14.1";
- 
-   # Give some good names so the intermediate packages are easy
-   # to recognise by name in the Nix store.
-@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/Ultimaker/Cura/releases/download/${version}/Ultimaker-Cura-${version}-linux-X64.AppImage";
--    hash = "sha256-mIoqZ8zn7nubmoQ6rWXsR1TSzrCnLnDur4hLmVt1mQ8=";
-+    hash = "sha256-/Ql59DrpAsqtcns5vXdNR4E4y5rtlajy8BF2bR2vlNg=";
-   };
- 
-   appimageContents = appimageTools.extract {
+TIL. Apparently yes, I asked on matrix but this didn't come up.
