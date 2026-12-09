@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo-rollouts: 1.10.2 -> 1.11.0
-Date: Wed, 09 Dec 2026 12:16:54 +0000
-Message-ID: <599799.patch.86327fe73dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <599799@nixpkgs.nixlore.dev>
-References: <599799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-channelstatus: fix installation files
+Date: Wed, 09 Dec 2026 12:17:35 +0000
+Message-ID: <599800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599799/commits/86327fe73dbed52551dc38fb1ad484f47a9a0072
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599800
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argo-rollouts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Follow up of https://github.com/NixOS/nixpkgs/pull/598443
 
-diff --git a/pkgs/by-name/ar/argo-rollouts/package.nix b/pkgs/by-name/ar/argo-rollouts/package.nix
-index 29f92f11ea25..4b691ded1e5d 100644
---- a/pkgs/by-name/ar/argo-rollouts/package.nix
-+++ b/pkgs/by-name/ar/argo-rollouts/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "argo-rollouts";
--  version = "1.10.2";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-rollouts";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-UUpJFkEBg+Ue8+i7ygd82Jl5ILB6bh7OTtEZw/T2XA8=";
-+    sha256 = "sha256-pj6vacsOwyJIejpFIphNkeOdyfQLwpndnIgcAaA1jzw=";
-   };
- 
--  vendorHash = "sha256-UccmVVb640CnhmByMc/pB+RyYoDdgBX88U3zhcQ/jpg=";
-+  vendorHash = "sha256-0BzrO/eECJS+pfEVhTCxuexiOuqsaYVcC4/wMAeYVTw=";
- 
-   # Disable tests since some test fail because of missing test data
-   doCheck = false;
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599800
+base-commit: 21f8d38110e0ee1b2da1d2c7a284984891e9e898
