@@ -1,29 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-api-core: 6.2.0 -> 6.3.0
-Date: Wed, 09 Dec 2026 10:18:38 +0000
-Message-ID: <599699.c7547779156@nixpkgs.nixlore.dev>
-In-Reply-To: <599699@nixpkgs.nixlore.dev>
-References: <599699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gremlin-console: add riscv64-linux support
+Date: Wed, 09 Dec 2026 10:18:47 +0000
+Message-ID: <599775.c7547783124@nixpkgs.nixlore.dev>
+In-Reply-To: <599775@nixpkgs.nixlore.dev>
+References: <599775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599699#issuecomment-7547779156
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599775#issuecomment-7547783124
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schembriaiden wants to merge this PR.
+Version :
+```
+gremlin-console --version
+Dec 09, 2026 10:17:52 AM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+gremlin 3.8.2
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: schembriaiden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+ gremlin-server --version
+Configuration file not found.
+Usage: /nix/store/czkfx9p04pi0c02v6a5lj177d77s0q2g-gremlin-server-3.7.0/opt/bin/gremlin-server {start|stop|restart|status|console|install <group> <artifact> <version>|<conf file>}
 
-:x: Pull Request could not be merged (#305350)
+    start        Start the server in the background using conf/gremlin-server.yaml as the
+                 default configuration file
+    stop         Stop the server
+    restart      Stop and start the server
+    status       Check if the server is running
+    console      Start the server in the foreground using conf/gremlin-server.yaml as the
+                 default configuration file
+    install      Install dependencies
+
+If using a custom YAML configuration file then specify it as the only argument for Gremlin
+Server to run in the foreground or specify it via the GREMLIN_YAML environment variable.
+```
