@@ -1,42 +1,65 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "untio11" <untio11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.credsweeper: 1.20.0 -> 1.20.1
-Date: Thu, 10 Dec 2026 08:00:35 +0000
-Message-ID: <600217.patch.8991d143cdcc@nixpkgs.nixlore.dev>
-In-Reply-To: <600217@nixpkgs.nixlore.dev>
-References: <600217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.273.0 -> 3.279.0
+Date: Wed, 09 Dec 2026 18:03:43 +0000
+Message-ID: <592110.c7560921157@nixpkgs.nixlore.dev>
+In-Reply-To: <592110@nixpkgs.nixlore.dev>
+References: <592110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600217/commits/8991d143cdccbbf227e663cc75ce95e7f0356626
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592110#issuecomment-7560921157
+X-GitHub-Login: untio11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209180343.nNomHbJu-OTfA159SIOmupm9-iedG3wktrsOrXMYubc@z>
 
-Diff: https://github.com/Samsung/CredSweeper/compare/v1.20.0...v1.20.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Samsung/CredSweeper/releases/tag/v1.20.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592110`
+Commit: `4aef70f6bcd8144220624e63a3cc56c2c61f945f`
+
 ---
- pkgs/development/python-modules/credsweeper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/development/python-modules/credsweeper/default.nix b/pkgs/development/python-modules/credsweeper/default.nix
-index 404910a59797..26a1524caa67 100644
---- a/pkgs/development/python-modules/credsweeper/default.nix
-+++ b/pkgs/development/python-modules/credsweeper/default.nix
-@@ -46,14 +46,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "credsweeper";
--  version = "1.20.0";
-+  version = "1.20.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Samsung";
-     repo = "CredSweeper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Urmi9/LBrySZ39Ll/NlYrj30YTEYNY+57fOGi0jZQ4w=";
-+    hash = "sha256-EgpoeqEvBFZ4DaouancipPuCIVr9+kFvApzGYOMSP1c=";
-   };
- 
-   build-system = [ hatchling ];
+  ❌ 1 package failed to build:
+
+- pulumi
+
+  ✅ 24 packages built:
+
+- pulumiPackages.pulumi-go
+- pulumiPackages.pulumi-nodejs
+- pulumiPackages.pulumi-bun
+- pulumiPackages.pulumi-python
+- python313Packages.pulumi
+- python313Packages.pulumi-kubernetes
+- python313Packages.pulumi-random
+- python313Packages.pulumiverse-talos
+- python313Packages.pulumi-linode
+- python313Packages.pulumi-command
+- python313Packages.pulumi-aws-native
+- python313Packages.pulumi-aws
+- python313Packages.pulumi-hcloud
+- python313Packages.pulumi-azure-native
+- python314Packages.pulumi
+- python314Packages.pulumi-aws-native
+- python314Packages.pulumi-random
+- python314Packages.pulumiverse-talos
+- python314Packages.pulumi-azure-native
+- python314Packages.pulumi-hcloud
+- python314Packages.pulumi-aws
+- python314Packages.pulumi-linode
+- python314Packages.pulumi-kubernetes
+- python314Packages.pulumi-command
+
+---
+
+I got the following error:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/s0hwf3jw3pyvkqsqk2b330mvw0ki7bv8-pulumi-3.279.0-go-modules.drv':
+         specified: sha256-IPyDFSQNSAOa5YKUt/RVobWzIiMRIo2fcc905YO2QUU=
+            got:    sha256-8DHMntnsI7LNJSQ45orN0BJdyCpj8evmrKrpWCCmPWw=
+error: 1 dependencies of derivation '/nix/store/8sa73jcmiy2hdnzf3ji49qrk74f0if56-pulumi-3.279.0.drv' failed to build
+```
