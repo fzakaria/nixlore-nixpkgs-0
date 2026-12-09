@@ -1,15 +1,15 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay: 2.1.7 -> 2.2.0
-Date: Wed, 09 Dec 2026 17:23:38 +0000
-Message-ID: <599196.closed.1796837018@nixpkgs.nixlore.dev>
-In-Reply-To: <599196@nixpkgs.nixlore.dev>
-References: <599196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moonshine: add missing firewall port opening for web ui, use settings for streaming port
+Date: Wed, 09 Dec 2026 17:24:12 +0000
+Message-ID: <599932.c7559839947@nixpkgs.nixlore.dev>
+In-Reply-To: <599932@nixpkgs.nixlore.dev>
+References: <599932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599196
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599932#issuecomment-7559839947
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/hgaiser/moonshine/pull/303
