@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yajl: enable strictDeps, enable structuredAttrs
-Date: Wed, 09 Dec 2026 22:40:06 +0000
-Message-ID: <600035.merged.1796856006@nixpkgs.nixlore.dev>
-In-Reply-To: <600035@nixpkgs.nixlore.dev>
-References: <600035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cups: 2.4.20 -> 2.4.21
+Date: Wed, 09 Dec 2026 22:40:31 +0000
+Message-ID: <599600.merged.1796856031@nixpkgs.nixlore.dev>
+In-Reply-To: <599600@nixpkgs.nixlore.dev>
+References: <599600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600035
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599600
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c234680e77605aeed9bd97834276826572d1c95.
+Merged into staging as 2e5a88fa462d31568003609da069467df5ab1cce.
