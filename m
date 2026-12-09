@@ -1,50 +1,53 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1.gst-plugins-bad: remove unused gnutls dependency
-Date: Wed, 09 Dec 2026 08:09:59 +0000
-Message-ID: <599731.patch.edc7743494ef@nixpkgs.nixlore.dev>
-In-Reply-To: <599731@nixpkgs.nixlore.dev>
-References: <599731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbmate: 2.38.2 -> 2.39.0
+Date: Wed, 09 Dec 2026 08:35:52 +0000
+Message-ID: <599741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599731/commits/edc7743494ef016c2318ee6f89331160d1020536
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599741
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the gstreamer source code, the only mention of `gnutls` in -bad is
-`libcurl3-gnutls-dev` in a README, nothing in source. `gnutls` does have
-corresponding source in -good, but that does not have an effect while
-openssl is in use. Thus, gnutls seems unused here.
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Diff: https://github.com/amacneil/dbmate/compare/v2.38.2...v2.39.0
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 4fe7af0725e5..84d935edb697 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  fetchpatch,
-   replaceVars,
-   meson,
-   ninja,
-@@ -85,7 +84,6 @@
-   libva,
-   wayland,
-   libwebp,
--  gnutls,
-   mjpegtools,
-   libGL,
-   addDriverRunpath,
-@@ -192,7 +190,6 @@ stdenv.mkDerivation (finalAttrs: {
-     srtp
-     fluidsynth
-     libwebp
--    gnutls
-     game-music-emu
-     openssl
-     libxml2
+Changelog: https://github.com/amacneil/dbmate/releases/tag/v2.39.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599741
+base-commit: 03eed37106ca036b3055f5c45b3a1ce0a8599f16
