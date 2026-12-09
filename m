@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zehuajun" <zehuajun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spsdk-pyocd: 0.3.10 -> 0.3.12
-Date: Wed, 09 Dec 2026 22:21:35 +0000
-Message-ID: <599939.merged.1796854895@nixpkgs.nixlore.dev>
-In-Reply-To: <599939@nixpkgs.nixlore.dev>
-References: <599939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nitypes: 1.1.0 -> 1.2.0.dev0
+Date: Wed, 09 Dec 2026 22:21:50 +0000
+Message-ID: <598626.c7567728509@nixpkgs.nixlore.dev>
+In-Reply-To: <598626@nixpkgs.nixlore.dev>
+References: <598626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599939
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598626#issuecomment-7567728509
+X-GitHub-Login: zehuajun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 709c1126cdd673e51259dfd537158b60a2245931.
+1.2.0.dev0 is a dev version
