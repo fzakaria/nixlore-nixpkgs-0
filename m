@@ -1,17 +1,35 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add systemd-vmspawn system unit
+Subject: [PATCH 1/1] hydralauncher: 4.4.1 -> 4.4.3
 Date: Wed, 09 Dec 2026 21:36:31 +0000
-Message-ID: <600031.r6269687360@nixpkgs.nixlore.dev>
-In-Reply-To: <600031@nixpkgs.nixlore.dev>
-References: <600031@nixpkgs.nixlore.dev>
+Message-ID: <600032.patch.ce47cd809c8d@nixpkgs.nixlore.dev>
+In-Reply-To: <600032@nixpkgs.nixlore.dev>
+References: <600032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600031#pullrequestreview-6269687360
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600032/commits/ce47cd809c8d7f4d94ea144102db75ba62813988
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+---
+ pkgs/by-name/hy/hydralauncher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+diff --git a/pkgs/by-name/hy/hydralauncher/package.nix b/pkgs/by-name/hy/hydralauncher/package.nix
+index 8eaadc51c278..6f1e4d564577 100644
+--- a/pkgs/by-name/hy/hydralauncher/package.nix
++++ b/pkgs/by-name/hy/hydralauncher/package.nix
+@@ -6,10 +6,10 @@
+ }:
+ let
+   pname = "hydralauncher";
+-  version = "4.4.1";
++  version = "4.4.3";
+   src = fetchurl {
+     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
+-    hash = "sha256-zRy/rcz/1hP/JnnzwOQrP3M7DBEc3G8sd44QHu1XoKA=";
++    hash = "sha256-2NxZVH9U6tjem/yPz870q0gY86ccmqa6YemXbUXcPdE=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit pname src version; };
