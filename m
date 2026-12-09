@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvswitch: fix bash completion autoloading
-Date: Wed, 09 Dec 2026 22:33:00 +0000
-Message-ID: <598508.merged.1796855580@nixpkgs.nixlore.dev>
-In-Reply-To: <598508@nixpkgs.nixlore.dev>
-References: <598508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] perl5Packages.SQLAbstract: 2.000001 -> 2.000003
+Date: Wed, 09 Dec 2026 22:33:19 +0000
+Message-ID: <598881.merged.1796855599@nixpkgs.nixlore.dev>
+In-Reply-To: <598881@nixpkgs.nixlore.dev>
+References: <598881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598508
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598881
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77cdb516171ac3f196d4cae032e9504b5a8cb738.
+Merged into release-26.05 as eca7df062a7d0586521693f785ded81c942566c7.
