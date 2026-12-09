@@ -1,62 +1,60 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel_9: fix darwin-sandbox detection inside a sandbox
-Date: Wed, 09 Dec 2026 01:50:34 +0000
-Message-ID: <599663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel_9: fix darwin-sandbox detection inside a sandbox
+Date: Wed, 09 Dec 2026 01:50:35 +0000
+Message-ID: <599663.patch.4ef4dc3b5e52@nixpkgs.nixlore.dev>
+In-Reply-To: <599663@nixpkgs.nixlore.dev>
+References: <599663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599663/commits/4ef4dc3b5e52f1b61bbe6b9c12a4f820b46ad2e1
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bazel probes darwin-sandbox support with `sandbox-exec -p "(version 1) (allow default)" /usr/bin/true`. Nix runs darwin builders under a seatbelt profile even with `sandbox = false`, and nested in it macOS accepts this no-op profile but refuses real ones. Bazel 9 therefore picks darwin-sandbox and every action fails, e.g. verible and bant on Hydra:
-```
-sandbox-exec: sandbox_apply: Operation not permitted
-```
-https://hydra.nixos.org/build/355690124
-https://hydra.nixos.org/build/355689037
-
-The probe now includes `(deny file-write*)`, like every real darwin-sandbox profile. Nested, Bazel falls back to processwrapper-sandbox, as with the Nix sandbox on; unnested, it still uses darwin-sandbox. Linux drvs change only because `darwinPatches` is a derivation attribute.
-
-verible with `sandbox = false` also needs #565511.
-
-AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599663
-base-commit: 3b8b0e448f7ebd1e16d7846fad7c584a55dcba9f
+ pkgs/by-name/ba/bazel_9/package.nix             |  4 ++++
+ .../ba/bazel_9/patches/darwin_sandbox.patch     | 17 +++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/ba/bazel_9/patches/darwin_sandbox.patch
+
+diff --git a/pkgs/by-name/ba/bazel_9/package.nix b/pkgs/by-name/ba/bazel_9/package.nix
+index 7e52c35d6ed1..a21e12c805cb 100644
+--- a/pkgs/by-name/ba/bazel_9/package.nix
++++ b/pkgs/by-name/ba/bazel_9/package.nix
+@@ -144,6 +144,10 @@ stdenv.mkDerivation rec {
+     (replaceVars ./patches/xcode.patch {
+       clangDarwin = "${stdenv.cc}/bin/clang";
+     })
++
++    # The darwin-sandbox support probe must use a real profile: nested inside
++    # the Nix builder's sandbox only a no-op "(allow default)" profile applies.
++    ./patches/darwin_sandbox.patch
+   ];
+ 
+   patches = lib.optionals isDarwin darwinPatches ++ [
+diff --git a/pkgs/by-name/ba/bazel_9/patches/darwin_sandbox.patch b/pkgs/by-name/ba/bazel_9/patches/darwin_sandbox.patch
+new file mode 100644
+index 000000000000..aa9d129a9ccd
+--- /dev/null
++++ b/pkgs/by-name/ba/bazel_9/patches/darwin_sandbox.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java b/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java
++index 8c844d0..a849ef8 100644
++--- a/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java
+++++ b/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java
++@@ -79,7 +79,11 @@ final class DarwinSandboxedSpawnRunner extends AbstractSandboxSpawnRunner {
++   private static boolean computeIsSupported(ImmutableMap<String, String> clientEnv)
++       throws InterruptedException {
++     ImmutableList<String> args =
++-        ImmutableList.of(sandboxExecBinary, "-p", "(version 1) (allow default)", "/usr/bin/true");
+++        ImmutableList.of(
+++            sandboxExecBinary,
+++            "-p",
+++            "(version 1) (allow default) (deny file-write*)",
+++            "/usr/bin/true");
++ 
++     ImmutableMap<String, String> env = ImmutableMap.of();
++     File cwd = new File("/usr/bin");
