@@ -1,18 +1,28 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Wed, 09 Dec 2026 19:48:26 +0000
-Message-ID: <584100.rc4862613977@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.rc4862276083@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.rc4862276083@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 20:26:44 +0000
+Message-ID: <584100.rc4863114706@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.patch.e117b7ea0e3e@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.patch.e117b7ea0e3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862613977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4863114706
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209194826.I2KBG44_NC8YFR7G5L8qRjMDtg7lM_biZf958YBMQnE@z>
+Message-ID: <20261209202644.a91GGHdaQyklLKfKha2yBg-s3yF_OjUZIKmveeoLFQo@z>
 
 > diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -21,14 +21,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "devpi";
+>      repo = "devpi-ldap";
+> -    rev = "5846e66a9206079c16321bd0f65c565ebe32be5f";
+> -    hash = "sha256-2LpreWmG6WMRrc5L7ylSej5Ce6VhfNDAW2eoJ76D49o=";
+> +    tag = finalAttrs.version;
+>    };
 
-This was "delete the no-updates flag"
+The new hash is missing
