@@ -1,49 +1,41 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mumble: override speexdsp to disable fftw in build
-Date: Wed, 09 Dec 2026 16:05:36 +0000
-Message-ID: <599898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumble: override speexdsp to disable fftw in build
+Date: Wed, 09 Dec 2026 16:05:37 +0000
+Message-ID: <599898.patch.c24ae160ad0b@nixpkgs.nixlore.dev>
+In-Reply-To: <599898@nixpkgs.nixlore.dev>
+References: <599898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599898/commits/c24ae160ad0bbe6a40bae23c7ccb248969aa1b7f
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599898
-base-commit: 5ae721197634b44c6cdbfed6311879206b1debf1
+ pkgs/applications/networking/mumble/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index e729c9940496..8ccf7b0d5174 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -40,6 +40,8 @@
+ }:
+ 
+ let
++  speexdsp' = speexdsp.override { withFftw3 = false; };
++
+   generic =
+     overrides: source:
+     (overrides.stdenv or stdenv).mkDerivation (
+@@ -118,7 +120,7 @@ let
+         libopus
+         libsndfile
+         libvorbis
+-        speexdsp
++        speexdsp'
+         qt5.qtsvg
+         rnnoise
+       ]
