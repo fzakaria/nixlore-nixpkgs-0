@@ -1,41 +1,52 @@
-From: "qrzbing" <qrzbing@foxmail.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] picgo: prune development dependencies
-Date: Thu, 10 Dec 2026 07:25:26 +0000
-Message-ID: <600198.patch.224b886ef33c@nixpkgs.nixlore.dev>
-In-Reply-To: <600198@nixpkgs.nixlore.dev>
-References: <600198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jinja2-cli: add jonasfranke to maintainers
+Date: Wed, 09 Dec 2026 12:10:20 +0000
+Message-ID: <599798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600198/commits/224b886ef33c2eef5663656a1a74f555c132f8bb
-X-GitHub-Login: qrzbing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599798
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209121020.70YPrPt-cd_7FKy4g8A4qPjgAKx6elLXFiKbw9JjObs@z>
 
-Tracking: #578375
+## Things done
 
-Reinstall only production dependencies from the offline pnpm store after
-building, removing devDependencies (including electron-builder and its
-vendored 7zip-bin/7za binaries) and avoiding build-time nodejs shebang
-references in the runtime closure.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+#458096 add myself as package maintainer, update package and add an update-script
+
 ---
- pkgs/by-name/pi/picgo/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/pi/picgo/package.nix b/pkgs/by-name/pi/picgo/package.nix
-index d79b7b52df12..1f2518d8de53 100644
---- a/pkgs/by-name/pi/picgo/package.nix
-+++ b/pkgs/by-name/pi/picgo/package.nix
-@@ -48,6 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     pnpm run build
- 
-+    # Reinstall production dependencies cleanly from the offline store rather than
-+    # using `pnpm prune`, avoiding dangling symlinks and build-time nodejs shebangs
-+    # in the runtime closure.
-+    rm -rf node_modules
-+    CI=true pnpm install --offline --frozen-lockfile --ignore-scripts --prod
-+
-     runHook postBuild
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/599798
+base-commit: 696cd32ccac649d67917cd8922f65ea52caf20f7
