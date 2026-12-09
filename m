@@ -1,33 +1,53 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] grafanaPlugins.victoriametrics-metrics-datasource: add maintainer
-Date: Wed, 09 Dec 2026 03:39:42 +0000
-Message-ID: <599683.patch.1a0872e5520d@nixpkgs.nixlore.dev>
-In-Reply-To: <599683@nixpkgs.nixlore.dev>
-References: <599683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zensical: 0.1.4 -> 0.1.6
+Date: Wed, 09 Dec 2026 03:40:24 +0000
+Message-ID: <599684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599683/commits/1a0872e5520da8b8a83edb5e605c413191e52657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599684
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/victoriametrics-metrics-datasource/default.nix   | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Diff: https://github.com/zensical/zensical/compare/v0.1.4...v0.1.6
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-index b8e95f09f629..88cf4bf7f891 100644
---- a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-@@ -6,6 +6,9 @@ grafanaPlugin {
-   meta = {
-     description = "VictoriaMetrics metrics datasource for Grafana";
-     license = lib.licenses.agpl3Only;
--    maintainers = [ lib.maintainers.shawn8901 ];
-+    maintainers = [
-+      lib.maintainers.shawn8901
-+      lib.maintainers.zowoq
-+    ];
-   };
- }
+Changelog: https://github.com/zensical/zensical/releases/tag/v0.1.6
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599684
+base-commit: 276ffc24b2c9cfc457b030ea22adea3cb8fbc5f3
