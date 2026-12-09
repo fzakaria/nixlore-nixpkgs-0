@@ -1,60 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.weasel: 1.0.1 -> 1.1.0
-Date: Wed, 09 Dec 2026 22:40:01 +0000
-Message-ID: <600064.patch.e137762e020f@nixpkgs.nixlore.dev>
-In-Reply-To: <600064@nixpkgs.nixlore.dev>
-References: <600064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/steve: init
+Date: Wed, 09 Dec 2026 22:52:42 +0000
+Message-ID: <594632.rc4864893411@nixpkgs.nixlore.dev>
+In-Reply-To: <594632.patch.af65e81bd8b5@nixpkgs.nixlore.dev>
+References: <594632@nixpkgs.nixlore.dev> <594632.patch.af65e81bd8b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600064/commits/e137762e020f0c9f284ce69ff1083ec5aafed83a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594632#discussion_r4864893411
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209225242.5aDLgJD3bqNxloYNo3RNMeUM8i4LTh5Aewh-MuUkFqw@z>
 
-Diff: https://github.com/explosion/weasel/compare/release-v1.0.1...release-v1.1.0
+> diff --git a/nixos/modules/services/system/steve.nix b/nixos/modules/services/system/steve.nix
+> @@ -0,0 +1,179 @@
+> [...]
+> +
+> +      (lib.mkIf cfg.enableAutomaticSandboxPathSetup {
+> +        nix.settings.sandbox-paths = [ cfg.device ];
+> +      })
+> +
+> +      (lib.mkIf cfg.enableAutomaticJobserverAdvertisement {
+> +        # As soon as this gets passed, `stdenv/setup.sh` and co. will stop passing -j, see `inJobserver` function.
+> +        nix.envVars.MAKEFLAGS = lib.mkDefault "--jobserver-auth=fifo:${cfg.device}";
 
-Changelog: https://github.com/explosion/weasel/releases/tag/release-v1.1.0
----
- pkgs/development/python-modules/weasel/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+perhaps a bit of a silly question, we might be misunderstanding, but uh, how does this work? we wanted to use this to test your other stdenv pr, but the derivations aren't picking up on the existence of the jobserver. the line below works fine in the ambient user environment, including control with `stevie`, but we don't quite see how this line would make the env var available to nix builds. this `MAKEFLAGS` value ends up in the nix daemon's systemd service, but aren't those environment variables stripped before it's made available to the nix sandbox?
 
-diff --git a/pkgs/development/python-modules/weasel/default.nix b/pkgs/development/python-modules/weasel/default.nix
-index 8ab1d06a296a..cb646d50ccf3 100644
---- a/pkgs/development/python-modules/weasel/default.nix
-+++ b/pkgs/development/python-modules/weasel/default.nix
-@@ -10,7 +10,7 @@
-   click,
-   cloudpathlib,
-   confection,
--  httpx,
-+  httpx2,
-   pydantic,
-   smart-open,
-   srsly,
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "weasel";
--  version = "1.0.1";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "explosion";
-     repo = "weasel";
-     tag = "release-v${finalAttrs.version}";
--    hash = "sha256-QDGPYu/6+Hdc45F9jH95taQsomzef1COXCGgeJBPx5M=";
-+    hash = "sha256-TDlcl45vvS519UJCbwvOkTv4AV4wttt6lkLMw7aCWwE=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
-     click
-     cloudpathlib
-     confection
--    httpx
-+    httpx2
-     pydantic
-     smart-open
-     srsly
+(it's also possible this is something about our wacky experimental lix setup; we're currently using 2.97.0-dev-c958d3c with auto-allocate-uids, cgroups, experimental rpc, and maybe other things. but even `NIX_REMOTE="" nom-build --option auto-allocate-uids false --no-use-cgroups -A some-attr` seems not to be working so…. if this does work for you, let us know, and we'll try to figure out what knobs to turn, but at present, we don't see how this should work even in principle.)
