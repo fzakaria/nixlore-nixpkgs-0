@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.147.0 -> 1.148.0
-Date: Wed, 02 Dec 2026 09:05:07 +0000
-Message-ID: <593055.c7340352054@nixpkgs.nixlore.dev>
-In-Reply-To: <593055@nixpkgs.nixlore.dev>
-References: <593055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rayfish: init at 0.3.0
+Date: Wed, 09 Dec 2026 23:59:36 +0000
+Message-ID: <540771.c7569943724@nixpkgs.nixlore.dev>
+In-Reply-To: <540771@nixpkgs.nixlore.dev>
+References: <540771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593055#issuecomment-7340352054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540771#issuecomment-7569943724
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209235936.y-9BOQ0C0f2x1hqyjS4Fh5nrLz-n94qXr1E1IeLCBpk@z>
 
-Successfully created backport PR for `release-26.11`:
-- #596509
+Superseded by #561773 , adding as maintainer would be better as a new PR I think
