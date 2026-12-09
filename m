@@ -1,54 +1,32 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.livebook-service: increase service readiness timeout
-Date: Wed, 09 Dec 2026 16:43:06 +0000
-Message-ID: <599917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.livebook-service: increase service readiness timeout
+Date: Wed, 09 Dec 2026 16:43:07 +0000
+Message-ID: <599917.patch.b3de6d5c8541@nixpkgs.nixlore.dev>
+In-Reply-To: <599917@nixpkgs.nixlore.dev>
+References: <599917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599917/commits/b3de6d5c85413f1b1bbabfebeff0bcbd34db93ea
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209164306.zpn1foT8G7WcJvKJg1himih-udlN6gG5U5zD4JEpPYs@z>
 
-It was flaky or, right on the edge of 10 seconds. So increased it to ~~30~~ 80.
-
-Context: https://github.com/NixOS/nixpkgs/pull/599880#issuecomment-7558502686
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599917
-base-commit: 96547251cac9a412ee275c4a5c8c479655630afe
+ nixos/tests/livebook-service.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/livebook-service.nix b/nixos/tests/livebook-service.nix
+index b84fd894692c..2166352b2ed7 100644
+--- a/nixos/tests/livebook-service.nix
++++ b/nixos/tests/livebook-service.nix
+@@ -39,7 +39,7 @@
+ 
+       machine.succeed("loginctl enable-linger alice")
+       machine.wait_until_succeeds("${sudo} systemctl --user is-active livebook.service")
+-      machine.wait_for_open_port(20123, timeout=10)
++      machine.wait_for_open_port(20123, timeout=80)
+ 
+       machine.succeed("curl -L localhost:20123 | grep 'Type password'")
+     '';
