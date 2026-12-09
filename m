@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Wed, 09 Dec 2026 18:45:53 +0000
-Message-ID: <550095.rc4861809466@nixpkgs.nixlore.dev>
-In-Reply-To: <550095.patch.9bcc344d14dd@nixpkgs.nixlore.dev>
-References: <550095@nixpkgs.nixlore.dev> <550095.patch.9bcc344d14dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] cc-wrapper: fix conditional involving warning suppression
+Date: Wed, 09 Dec 2026 18:47:28 +0000
+Message-ID: <599970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#discussion_r4861809466
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599970
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/comfyui.nix b/nixos/tests/comfyui.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +        pkgs.comfyui-custom-nodes.comfyui-crystools
-> +        testNode
-> +      ];
-> +    };
-> +
-> +    virtualisation = {
-> +      cores = 2;
-> +      memorySize = 4096;
+Bot-based backport to `staging-26.11`, triggered by a label in #598456.
 
-Is this really required?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599970
+base-commit: f0d1e7f433a9b596077101e70d5973b3d1cbec7e
