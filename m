@@ -1,43 +1,48 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 1.1.0 -> 1.3.0
-Date: Wed, 09 Dec 2026 12:22:37 +0000
-Message-ID: <599803.patch.b9e02b74fca6@nixpkgs.nixlore.dev>
-In-Reply-To: <599803@nixpkgs.nixlore.dev>
-References: <599803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-channelstatus: fix installation files
+Date: Wed, 09 Dec 2026 12:25:06 +0000
+Message-ID: <599800.c7550908672@nixpkgs.nixlore.dev>
+In-Reply-To: <599800@nixpkgs.nixlore.dev>
+References: <599800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599803/commits/b9e02b74fca6a5b727b19b08e95ce9dcc9cd2ed9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599800#issuecomment-7550908672
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/1.3.0
-Diff: https://github.com/astral-sh/ty/compare/1.1.0...1.3.0
-(cherry picked from commit f44ad76157ff73d49b820fd46b026a7ddde21e3c)
----
- pkgs/by-name/ty/ty/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 2b7d4e6a2493..643618c9036f 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -20,7 +20,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "1.1.0";
-+  version = "1.3.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-gbk9L2bvBK9/XxK3FObkxdYEMnkgEiHpekMAP/m+nkA=";
-+    hash = "sha256-hCUt4DM81wUYFnNItYPqRJ2S94hp2W1tLl+fY/e8Rnc=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599800`
+Commit: [`ba052a487f8762b7724246753339543b0234146c`](https://github.com/NixOS/nixpkgs/commit/ba052a487f8762b7724246753339543b0234146c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba052a487f8762b7724246753339543b0234146c..pull/599800/head))
+Merge: [`bcb8e725e476640291b8fcdaf13cd3c8a64ccde9`](https://github.com/NixOS/nixpkgs/commit/bcb8e725e476640291b8fcdaf13cd3c8a64ccde9)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/48300325064/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixos-channelstatus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixos-channelstatus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixos-channelstatus
