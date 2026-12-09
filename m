@@ -1,15 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parca: 0.29.1 -> 0.30.0
-Date: Wed, 09 Dec 2026 22:22:59 +0000
-Message-ID: <589435.merged.1796854979@nixpkgs.nixlore.dev>
-In-Reply-To: <589435@nixpkgs.nixlore.dev>
-References: <589435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: allow customizing Cargo features
+Date: Wed, 09 Dec 2026 22:23:15 +0000
+Message-ID: <598625.rc4864561052@nixpkgs.nixlore.dev>
+In-Reply-To: <598625.patch.2d771633a7cf@nixpkgs.nixlore.dev>
+References: <598625@nixpkgs.nixlore.dev> <598625.patch.2d771633a7cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589435
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598625#discussion_r4864561052
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4baadbe4c53960f25ce8559cd48fc9b3f60ec79.
+> diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
+> @@ -24,8 +24,20 @@
+> [...]
+>  
+> +assert lib.assertMsg (
+> +  withDefaultFeatures -> (withKafka && withJemalloc)
+> +) "vector: withKafka and withJemalloc cannot be disabled when withDefaultFeatures is true";
+> +
+> +let
+> +  inherit (stdenv.hostPlatform) isLinux isDarwin;
+> +in
+
+```suggestion
+let
+  inherit (stdenv.hostPlatform) isLinux isDarwin;
+
+  withKafka =
+    withDefaultFeatures || lib.elem "sinks-kafka" features || lib.elem "sources-kafka" features;
+  withJemalloc = withDefaultFeatures || lib.elem "tikv-jemallocator" features;
+in
+```
+
+What about something like this instead, along with removing the withKafka and withJemalloc from above?
