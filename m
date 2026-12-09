@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_26: 1.26.11 -> 1.26.12
-Date: Wed, 09 Dec 2026 01:13:27 +0000
-Message-ID: <599490.c7536780466@nixpkgs.nixlore.dev>
-In-Reply-To: <599490@nixpkgs.nixlore.dev>
-References: <599490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rimgo: 1.4.2 -> 2.1.0
+Date: Wed, 09 Dec 2026 01:31:25 +0000
+Message-ID: <599367.c7537122290@nixpkgs.nixlore.dev>
+In-Reply-To: <599367@nixpkgs.nixlore.dev>
+References: <599367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599490#issuecomment-7536780466
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599367#issuecomment-7537122290
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599658
+package works
+module needs update, but should still work (ADDRESS was renamed to ADDR, but ADDRESS is still an alias and works)
