@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "aarontrom" <aarontrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icewm: 4.1.0 -> 4.2.0
-Date: Wed, 09 Dec 2026 02:55:50 +0000
-Message-ID: <599023.merged.1796784950@nixpkgs.nixlore.dev>
-In-Reply-To: <599023@nixpkgs.nixlore.dev>
-References: <599023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update nitrokey app2
+Date: Wed, 09 Dec 2026 09:56:02 +0000
+Message-ID: <598998.c7547209196@nixpkgs.nixlore.dev>
+In-Reply-To: <598998@nixpkgs.nixlore.dev>
+References: <598998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599023
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598998#issuecomment-7547209196
+X-GitHub-Login: aarontrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 833f12d7f6a1188b564468071d7cee83952e50c7.
+ahh okay thx @panicgh - I was not aware of this. Should I then simply close this PR?
