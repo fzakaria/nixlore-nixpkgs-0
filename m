@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.11] policyserv: init at 1.8.1; policyserv-setup-bot: init at 0.0.8
-Date: Wed, 09 Dec 2026 16:47:00 +0000
-Message-ID: <599908.merged.1796834820@nixpkgs.nixlore.dev>
-In-Reply-To: <599908@nixpkgs.nixlore.dev>
-References: <599908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mocket: 3.14.4 -> 3.15.1
+Date: Wed, 09 Dec 2026 16:47:14 +0000
+Message-ID: <599037.merged.1796834834@nixpkgs.nixlore.dev>
+In-Reply-To: <599037@nixpkgs.nixlore.dev>
+References: <599037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599908
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599037
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 2b6310dac0321254ae319579fc654dde46bd44fa.
+Merged into staging as ad593d4a769d29a9aa5c35fb2414c196a98af113.
