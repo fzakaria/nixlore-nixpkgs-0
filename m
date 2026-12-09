@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk: 9.6.2 -> 9.7.0; vtk_9_6, vtk_9_5: drop
-Date: Tue, 08 Dec 2026 19:57:58 +0000
-Message-ID: <562871.c7529413739@nixpkgs.nixlore.dev>
-In-Reply-To: <562871@nixpkgs.nixlore.dev>
-References: <562871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
+Date: Wed, 09 Dec 2026 10:21:11 +0000
+Message-ID: <562683.c7547842788@nixpkgs.nixlore.dev>
+In-Reply-To: <562683@nixpkgs.nixlore.dev>
+References: <562683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562871#issuecomment-7529413739
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-7547842788
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you still interested in this change? Otherwise I'll do it.
+we asked if anyone had objections to going ahead in #staging yesterday, and none were voiced. there remain some outstanding fixes that need merged, but we can fix those as followups. let's make this happen :D
