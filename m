@@ -1,40 +1,44 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mornye: init at 5.3.1
-Date: Wed, 09 Dec 2026 17:03:49 +0000
-Message-ID: <589649.c7559256169@nixpkgs.nixlore.dev>
-In-Reply-To: <589649@nixpkgs.nixlore.dev>
-References: <589649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-discovery: 2.1.7 -> 2.2.0
+Date: Wed, 09 Dec 2026 17:03:58 +0000
+Message-ID: <599197.c7559260348@nixpkgs.nixlore.dev>
+In-Reply-To: <599197@nixpkgs.nixlore.dev>
+References: <599197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589649#issuecomment-7559256169
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599197#issuecomment-7559260348
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 589649`
-Commit: [`a684132f58f4b8d20f92b5382461af3a0181889a`](https://github.com/NixOS/nixpkgs/commit/a684132f58f4b8d20f92b5382461af3a0181889a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a684132f58f4b8d20f92b5382461af3a0181889a..pull/589649/head))
-Merge: [`f82c97d3a16ecfa96ddc97314bcd331ca9c290e1`](https://github.com/NixOS/nixpkgs/commit/f82c97d3a16ecfa96ddc97314bcd331ca9c290e1)
-
-Triggered by @jackrosenberg (56937175)
-Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/48354886493/attempts/1
+Command: `nixpkgs-review pr 599197 --tests`
+Commit: `867f7faef4a5bfb356f6ef72ed04bbb9878f42a1`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- mornye
+  ✅ 10 tests built:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+- syncthing.tests.syncthing-defaults (syncthing-relay.tests.syncthing-defaults)
+- syncthing.tests.syncthing-init (syncthing-relay.tests.syncthing-init)
+- syncthing.tests.syncthing-no-settings (syncthing-relay.tests.syncthing-no-settings)
+- syncthing.tests.syncthing-many-devices (syncthing-relay.tests.syncthing-many-devices)
+- syncthing.tests.syncthing (syncthing-relay.tests.syncthing)
+- syncthing.tests.syncthing-relay (syncthing-relay.tests.syncthing-relay)
+- syncthing.tests.syncthing-folders (syncthing-relay.tests.syncthing-folders)
+- syncthing.tests.syncthing-private-relay (syncthing-relay.tests.syncthing-private-relay)
+- syncthing.tests.syncthing-guiPasswordFile (syncthing-relay.tests.syncthing-guiPasswordFile)
+- syncthing.tests.syncthing-guiPassword (syncthing-relay.tests.syncthing-guiPassword)
 
-- mornye
+  ✅ 5 packages built:
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- syncthing
+- syncthing-discovery
+- syncthing-relay
+- syncthingtray-minimal
+- syncthingtray
