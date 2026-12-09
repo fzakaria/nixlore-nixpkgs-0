@@ -1,27 +1,23 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbmate: 2.38.2 -> 2.39.0
-Date: Wed, 09 Dec 2026 19:29:51 +0000
-Message-ID: <599741.c7563218141@nixpkgs.nixlore.dev>
-In-Reply-To: <599741@nixpkgs.nixlore.dev>
-References: <599741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Wed, 09 Dec 2026 19:30:04 +0000
+Message-ID: <584100.rc4862385418@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.rc4862216306@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.rc4862216306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599741#issuecomment-7563218141
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862385418
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -21,14 +21,14 @@
+>  
+>  buildPythonPackage (finalAttrs: {
+>    pname = "devpi-ldap";
+> -  version = "2.1.1-unstable-2026-01-22";
+> +  version = "2.1.1-unstable-2026-05-08";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 599741 --checkout commit`
-Commit: `685222c799a85040110d8731739529f324af0c57`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- dbmate
+Okay, last time I did this, which was about half a year ago, I was told unstable was the way to go :shrug:
