@@ -1,50 +1,30 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/rimgo: update for rimgo 2.x
-Date: Wed, 09 Dec 2026 02:02:56 +0000
-Message-ID: <599668.patch.9a8b203763f7@nixpkgs.nixlore.dev>
-In-Reply-To: <599668@nixpkgs.nixlore.dev>
-References: <599668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretive: 4.0.0 -> 4.1.0
+Date: Wed, 09 Dec 2026 02:11:04 +0000
+Message-ID: <599666.c7537875792@nixpkgs.nixlore.dev>
+In-Reply-To: <599666@nixpkgs.nixlore.dev>
+References: <599666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599668/commits/9a8b203763f7de33b8fc99087a88bf0440b1b308
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599666#issuecomment-7537875792
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-package update done in https://github.com/NixOS/nixpkgs/pull/599367
----
- nixos/modules/services/web-apps/rimgo.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/rimgo.nix b/nixos/modules/services/web-apps/rimgo.nix
-index 21c5b9ec5b5a..d76e84fe8dea 100644
---- a/nixos/modules/services/web-apps/rimgo.nix
-+++ b/nixos/modules/services/web-apps/rimgo.nix
-@@ -10,6 +10,7 @@ let
-     mkOption
-     mkEnableOption
-     mkPackageOption
-+    mkRenamedOptionModule
-     mkIf
-     types
-     literalExpression
-@@ -24,6 +25,9 @@ in
-     package = mkPackageOption pkgs "rimgo" { };
-     settings = mkOption {
-       type = types.submodule {
-+        imports = [
-+          (mkRenamedOptionModule [ "ADDRESS" ] [ "ADDR" ])
-+        ];
-         freeformType = with types; attrsOf str;
-         options = {
-           PORT = mkOption {
-@@ -32,7 +36,7 @@ in
-             example = 69420;
-             description = "The port to use.";
-           };
--          ADDRESS = mkOption {
-+          ADDR = mkOption {
-             type = types.str;
-             default = "127.0.0.1";
-             example = "1.1.1.1";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 599666`
+Commit: [`89d33a93bd12bcdcc92680f955060ff110cda9a8`](https://github.com/NixOS/nixpkgs/commit/89d33a93bd12bcdcc92680f955060ff110cda9a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89d33a93bd12bcdcc92680f955060ff110cda9a8..pull/599666/head))
+Merge: [`0087bf05d2f7ef0ab5f1965f42c5365a0c0af2d2`](https://github.com/NixOS/nixpkgs/commit/0087bf05d2f7ef0ab5f1965f42c5365a0c0af2d2)
+
+Triggered by @samirbgno (96266166)
+Logs: https://github.com/samirbgno/nixpkgs-review-gha/actions/runs/48210396131/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- secretive
