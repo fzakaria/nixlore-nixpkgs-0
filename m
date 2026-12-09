@@ -1,15 +1,24 @@
-From: "lair001" <lair001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-starport-9: init at 0.1.0
-Date: Wed, 09 Dec 2026 00:56:24 +0000
-Message-ID: <599602.c7536432330@nixpkgs.nixlore.dev>
-In-Reply-To: <599602@nixpkgs.nixlore.dev>
-References: <599602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] go_1_27: 1.27.4 -> 1.27.5
+Date: Wed, 09 Dec 2026 00:56:49 +0000
+Message-ID: <599655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599602#issuecomment-7536432330
-X-GitHub-Login: lair001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599655
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by a new PR from the same branch: an accidental force-push of a parentless commit closed this one, and GitHub will not reopen it. The package content is unchanged apart from dropping the redundant `__structuredAttrs = true;` that failed Eval.
+Bot-based backport to `staging-26.11`, triggered by a label in #599489.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599655
+base-commit: 3ca8f3bd5ef120f26a3d2d622c26244f37686625
