@@ -1,56 +1,116 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.CryptOpenPGP: 1.12 -> 1.22
-Date: Wed, 09 Dec 2026 09:20:25 +0000
-Message-ID: <599759@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.CryptOpenPGP: 1.12 -> 1.23
+Date: Wed, 09 Dec 2026 09:20:27 +0000
+Message-ID: <599759.patch.e12d11fa1b4d@nixpkgs.nixlore.dev>
+In-Reply-To: <599759@nixpkgs.nixlore.dev>
+References: <599759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599759/commits/e12d11fa1b4da2ae224ad448719a36f88f049a46
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209092025.gzuyks6jLIrHQrpmDG5wMqGARveHskAF15rIdOWXbVY@z>
 
-Fixes #599440.
+Update to the latest upstream release to fix multiple security issues.
 
-`perlPackages.CryptDSAGMP` is added first, as `perlPackages.CryptOpenPGP` has required it instead of `perlPackages.CryptDSA` since 1.20.
+Fixes the following CVEs:
+- CVE-2026-107442
+- CVE-2026-125429
+- CVE-2026-134622
+- CVE-2026-134725
+- CVE-2026-134727
+- CVE-2026-134728
+- CVE-2026-134729
+- CVE-2026-134760
+- CVE-2026-134869
+- CVE-2026-137701
 
-Changelog: https://metacpan.org/release/TIMLEGGE/Crypt-OpenPGP-1.22/changes
+Changelog: https://metacpan.org/release/TIMLEGGE/Crypt-OpenPGP-1.23/changes
 
-## Things done
+Fixes #599440
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599759
-base-commit: 405e6427e8e43d01ed07e6654b5886aa1e01cc29
+ ...t-openpgp-remove-impure-keygen-tests.patch | 30 -------------------
+ pkgs/top-level/perl-packages.nix              | 16 ++++------
+ 2 files changed, 6 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/perl-modules/crypt-openpgp-remove-impure-keygen-tests.patch
+
+diff --git a/pkgs/development/perl-modules/crypt-openpgp-remove-impure-keygen-tests.patch b/pkgs/development/perl-modules/crypt-openpgp-remove-impure-keygen-tests.patch
+deleted file mode 100644
+index 70dc0826276b..000000000000
+--- a/pkgs/development/perl-modules/crypt-openpgp-remove-impure-keygen-tests.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+-diff --git a/t/13-keygen.t b/t/13-keygen.t
+-index f430ffb..2050624 100644
+---- a/t/13-keygen.t
+-+++ b/t/13-keygen.t
+-@@ -1,5 +1,5 @@
+- use strict;
+--use Test::More tests => 29;
+-+use Test::More tests => 25;
+- 
+- use Crypt::OpenPGP;
+- use Crypt::OpenPGP::Message;
+-@@ -26,9 +26,6 @@ for my $type ( qw( RSA DSA ) ) {
+-     isa_ok $pub->key, 'Crypt::OpenPGP::Certificate';
+-     isa_ok $sec->key, 'Crypt::OpenPGP::Certificate';
+- 
+--    is $pub->key->key_id, $sec->key->key_id,
+--        'public key_id matches secret key_id';
+--
+-     is $pub->primary_uid, $id, 'primary_uid matches';
+- 
+-     is $pub->key->key->size, $bits, 'keysize (in bits) matches for pubkey';
+-@@ -47,8 +44,6 @@ for my $type ( qw( RSA DSA ) ) {
+-     isa_ok $pieces[1], 'Crypt::OpenPGP::UserID';
+-     isa_ok $pieces[2], 'Crypt::OpenPGP::Signature';
+- 
+--    is $pieces[0]->key_id, $sec->key->key_id,
+--        'serialized public key_id matches secret key_id';
+- }
+- 
+- {
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6d30ce022eae..514f124fd1c8 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -7845,21 +7845,19 @@ with self;
+ 
+   CryptOpenPGP = buildPerlPackage {
+     pname = "Crypt-OpenPGP";
+-    version = "1.12";
++    version = "1.23";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SR/SROMANOV/Crypt-OpenPGP-1.12.tar.gz";
+-      hash = "sha256-6Kf/Kpk7dqaa1t/9vlV1W+Vni4Tm7ElNzZq5Zvdm9Q4=";
++      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Crypt-OpenPGP-1.23.tar.gz";
++      hash = "sha256-+Jb1rGQzSt7Ykdz3tO8cfNJus6MoByLG97bR8Rrh0lo=";
+     };
+-    patches = [
+-      # See https://github.com/NixOS/nixpkgs/pull/93599
+-      ../development/perl-modules/crypt-openpgp-remove-impure-keygen-tests.patch
+-    ];
+     buildInputs = [ TestException ];
+     propagatedBuildInputs = [
+       AltCryptRSABigInt
++      BytesRandomSecure
++      CryptBlowfish
+       CryptCAST5_PP
+       CryptDES_EDE3
+-      CryptDSA
++      CryptDSAGMP
+       CryptIDEA
+       CryptRIPEMD160
+       CryptRijndael
+@@ -7868,8 +7866,6 @@ with self;
+       LWP
+     ];
+ 
+-    doCheck = false; # test fails with 'No random source available!'
+-
+     meta = {
+       description = "Pure-Perl OpenPGP implementation";
+       homepage = "https://github.com/btrott/Crypt-OpenPGP";
