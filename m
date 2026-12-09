@@ -1,84 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darling: re init at unstable-2026-06-09
-Date: Wed, 09 Dec 2026 19:44:04 +0000
-Message-ID: <548378.c7563588956@nixpkgs.nixlore.dev>
-In-Reply-To: <548378@nixpkgs.nixlore.dev>
-References: <548378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Wed, 09 Dec 2026 19:45:07 +0000
+Message-ID: <584100.c7563616438@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548378#issuecomment-7563588956
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#issuecomment-7563616438
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Important: Did you use AI for any of this work? You didn't say.
+> 
+> No AI in my private work and I don't think I deleted comments other than outdated nixpkgs-reviews.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548378 --tests`
-Commit: `6eefb24340962dbd9ec1490f407550a529a7a963`
-
----
-### `x86_64-linux`
-
-  ⏩ 3 packages marked as broken and skipped:
-
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
-- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
-- nixos-install-tools.tests.nixos-tests.switchToByAttr
-
-  ⏩ 44 packages blacklisted:
-
-- nixos-install-tools
-- nixos-install-tools.tests.nixos-install-help
-- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
-- nixos-install-tools.tests.nixos-tests.bcache
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
-- nixos-install-tools.tests.nixos-tests.bcachefsMulti
-- nixos-install-tools.tests.nixos-tests.bcachefsSimple
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
-- nixos-install-tools.tests.nixos-tests.btrfsSimple
-- nixos-install-tools.tests.nixos-tests.btrfsSubvols
-- nixos-install-tools.tests.nixos-tests.clevisBcachefs
-- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
-- nixos-install-tools.tests.nixos-tests.clevisLuks
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfs
-- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
-- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
-- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
-- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
-- nixos-install-tools.tests.nixos-tests.gptAutoRoot
-- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
-- nixos-install-tools.tests.nixos-tests.luksroot
-- nixos-install-tools.tests.nixos-tests.separateBoot
-- nixos-install-tools.tests.nixos-tests.lvm
-- nixos-install-tools.tests.nixos-tests.luksroot-format1
-- nixos-install-tools.tests.nixos-tests.luksroot-format2
-- nixos-install-tools.tests.nixos-tests.separateBootZfs
-- nixos-install-tools.tests.nixos-tests.separateBootFat
-- nixos-install-tools.tests.nixos-tests.simple
-- nixos-install-tools.tests.nixos-tests.simpleLabels
-- nixos-install-tools.tests.nixos-tests.simpleSpecialised
-- nixos-install-tools.tests.nixos-tests.simpleProvided
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
-- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
-- nixos-install-tools.tests.nixos-tests.stratisRoot
-- nixos-install-tools.tests.nixos-tests.switchToFlake
-- nixos-install-tools.tests.nixos-tests.swraid
-- tests.nixos-functions.nixos-test
-- nixos-install-tools.tests.nixos-tests.zfsroot
-
-  ✅ 1 test built:
-
-- darling.tests.nixos
-
-  ✅ 1 package built:
-
-- darling
+Thank you. You can check the "AI/Automation policy" in future PRs. (TL;dr it says you're the last line of defense in everything you submit, so AI and/or automated updates should be reviewed before putting in a PR. There are exceptions for the formatter, updater, and the like.)
