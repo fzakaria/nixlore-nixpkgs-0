@@ -1,34 +1,17 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-initrd: drop redundant initrd-switch-root deps
-Date: Wed, 09 Dec 2026 20:41:07 +0000
-Message-ID: <600011.patch.8b23fa9cda89@nixpkgs.nixlore.dev>
-In-Reply-To: <600011@nixpkgs.nixlore.dev>
-References: <600011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updatecli: 0.125.0 -> 0.126.0
+Date: Wed, 09 Dec 2026 20:41:11 +0000
+Message-ID: <599134.r6268849085@nixpkgs.nixlore.dev>
+In-Reply-To: <599134@nixpkgs.nixlore.dev>
+References: <599134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600011/commits/8b23fa9cda89081c84979bb7ca3908989e25ad15
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599134#pullrequestreview-6268849085
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd/initrd.nix | 5 -----
- 1 file changed, 5 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index b8ba4626a292..fbe20aae5f84 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -799,11 +799,6 @@ in
-       services.initrd-switch-root =
-         if config.system.nixos-init.enable then
-           {
--            path = [
--              cfg.package
--              cfg.package.util-linux
--              config.system.nixos-init.package
--            ];
-             serviceConfig = {
-               ExecStart = [
-                 ""
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
