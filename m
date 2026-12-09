@@ -1,17 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
-Date: Wed, 09 Dec 2026 23:17:33 +0000
-Message-ID: <595331.c7569086245@nixpkgs.nixlore.dev>
-In-Reply-To: <595331@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.puremagic: 1.30 -> 2.2.0
+Date: Wed, 09 Dec 2026 23:17:34 +0000
+Message-ID: <544854.c7569086295@nixpkgs.nixlore.dev>
+In-Reply-To: <544854@nixpkgs.nixlore.dev>
+References: <544854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7569086245
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544854#issuecomment-7569086295
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Likely, but for packaged application is the hash verification still useful? It is disabled on linux, so I've added a patch also disabling that on darwin: [43dc236](https://github.com/NixOS/nixpkgs/pull/595331/commits/43dc236683000957d9e0834915aaefe4ed2adc98)
-
-I have a feel disabling the pin upstream will be troublesome. So I will be very thankful if you test the patch so that it could be upstreamed that way at least (if you need an upstream fix).
+Hi, sorry but it seems that package was updated by someone else. Closing
