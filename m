@@ -1,54 +1,65 @@
-From: "Mr-Banana-Egg" <Mr-Banana-Egg@users.noreply.github.com>
+From: "Mr.Banana Egg" <183596302+Mr-Banana-Egg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitkraken: add aarch64-linux support
-Date: Wed, 09 Dec 2026 06:04:48 +0000
-Message-ID: <599704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitkraken: add aarch64-linux support
+Date: Wed, 09 Dec 2026 06:04:49 +0000
+Message-ID: <599704.patch.c8237ad6a737@nixpkgs.nixlore.dev>
+In-Reply-To: <599704@nixpkgs.nixlore.dev>
+References: <599704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599704/commits/c8237ad6a73750af44f53f3415d1adf9a8835052
 X-GitHub-Login: Mr-Banana-Egg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simply added aarch64-linux support to the package  ¯\\_(ツ)_/¯
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-[![Open with GitKraken](https://gitkraken.dev/images/figures/gitkraken-review-badge-light.svg)](<https://gitkraken.dev/review/github/NixOS/nixpkgs/pull/599704?source=pr_review_chip>)
+ pkgs/by-name/gi/gitkraken/package.nix | 16 +++++++++++++---
+ pkgs/by-name/gi/gitkraken/update.sh   |  1 +
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/599704
-base-commit: 4aa50e75357d4f90328607010a5d99d08003c889
+diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
+index 1c3eb5b898c6..abdbe5e882d2 100644
+--- a/pkgs/by-name/gi/gitkraken/package.nix
++++ b/pkgs/by-name/gi/gitkraken/package.nix
+@@ -66,6 +66,11 @@ let
+       hash = "sha256-6KCgoCq95IhK6xA0WQ13+0sYgdxbq4UCECvtJgGgbrQ=";
+     };
+ 
++    aarch64-linux = fetchzip {
++      url = "https://api.gitkraken.dev/releases/production/linux/arm64/${version}/gitkraken-aarch64.tar.gz";
++      hash = "sha256-DJgUUNWmj3UsV+UFkCowV0YTlszS8tCs/l3+pNyeXn0=";
++    };
++
+     aarch64-darwin = fetchzip {
+       url = "https://api.gitkraken.dev/releases/production/darwin/arm64/${version}/GitKraken-v${version}.zip";
+       hash = "sha256-UlbbaNBD9DYhCNheadg4mGcWtcrwBp9VIsAMuP86HzQ=";
+@@ -203,9 +208,14 @@ let
+ 
+       # SSL and permissions fix for bundled nodegit
+       pushd $out/share/${pname}/resources/app.asar.unpacked/node_modules/@axosoft/nodegit/build/Release
+-      mv nodegit-x64-ubuntu-20.node nodegit-x64-ubuntu-20-ssl-1.1.1.node
+-      mv nodegit-x64-ubuntu-20-ssl-static.node nodegit-x64-ubuntu-20.node
+-      chmod 755 nodegit-x64-ubuntu-20.node
++      if [ -d nodegit-x64-ubuntu-20.node ]; then
++        arch="x64"
++      else
++        arch="arm64"
++      fi
++      mv nodegit-$arch-ubuntu-20.node nodegit-$arch-ubuntu-20-ssl-1.1.1.node
++      mv nodegit-$arch-ubuntu-20-ssl-static.node nodegit-$arch-ubuntu-20.node
++      chmod 755 nodegit-$arch-ubuntu-20.node
+       popd
+ 
+       # Devendor bundled git
+diff --git a/pkgs/by-name/gi/gitkraken/update.sh b/pkgs/by-name/gi/gitkraken/update.sh
+index 3330868113c0..d0dd2b1ac3b2 100755
+--- a/pkgs/by-name/gi/gitkraken/update.sh
++++ b/pkgs/by-name/gi/gitkraken/update.sh
+@@ -14,6 +14,7 @@ version=$(curl -fsSL https://api.gitkraken.dev/releases/production/linux/x64/REL
+ # Hardcoded URLs to compute hashes
+ declare -A tarballs=(
+   ["x86_64-linux"]="https://api.gitkraken.dev/releases/production/linux/x64/${version}/gitkraken-amd64.tar.gz"
++  ["aarch64-darwin"]="https://api.gitkraken.dev/releases/production/linux/arm64/${version}/gitkraken-aarch64.tar.gz"
+   ["aarch64-darwin"]="https://api.gitkraken.dev/releases/production/darwin/arm64/${version}/GitKraken-v${version}.zip"
+ )
+ 
