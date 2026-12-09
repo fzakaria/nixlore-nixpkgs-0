@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretspec: 0.21.1 -> 0.22.0
-Date: Wed, 09 Dec 2026 20:49:36 +0000
-Message-ID: <599783.c7565402571@nixpkgs.nixlore.dev>
-In-Reply-To: <599783@nixpkgs.nixlore.dev>
-References: <599783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfmt: enable structuredAttrs
+Date: Wed, 09 Dec 2026 20:49:37 +0000
+Message-ID: <599943.r6268989961@nixpkgs.nixlore.dev>
+In-Reply-To: <599943@nixpkgs.nixlore.dev>
+References: <599943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599783#issuecomment-7565402571
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599943#pullrequestreview-6268989961
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The idea is to use `nixpkgs-review-gha` so I can have a idea of how it behave on more platforms and merge quickly this thing.
+Approved.
+
+Reviewed-by: mahyarmirrashed <mahyarmirrashed@users.noreply.github.com>
