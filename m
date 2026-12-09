@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Giacomo Di Clerico" <giacomodiclerico@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] tcptrack: fix license
-Date: Wed, 09 Dec 2026 18:48:47 +0000
-Message-ID: <599972@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] neovim: update desktop file name for 0.13.0
+Date: Wed, 09 Dec 2026 18:48:48 +0000
+Message-ID: <599971.patch.653484a3d796@nixpkgs.nixlore.dev>
+In-Reply-To: <599971@nixpkgs.nixlore.dev>
+References: <599971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971/commits/653484a3d796a821f8462a3a1d415ac89183c52c
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #599804.
+Neovim 0.13.0 renamed runtime/nvim.desktop to
+runtime/org.neovim.nvim.desktop, update the wrapper and the
+xdg.mime example accordingly.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/neovim/neovim/commit/87c3d519aa1fe21dcaa5c978180701ecdb5bdda7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599972
-base-commit: 241fa709fd7d4137f436a6885089dd2ea9b04437
+ nixos/modules/config/xdg/mime.nix            | 2 +-
+ pkgs/applications/editors/neovim/wrapper.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
+index 59d62a32010b..db2fac901cb1 100644
+--- a/nixos/modules/config/xdg/mime.nix
++++ b/nixos/modules/config/xdg/mime.nix
+@@ -33,7 +33,7 @@ in
+       example = {
+         "application/pdf" = "firefox.desktop";
+         "text/*" = [
+-          "nvim.desktop"
++          "org.neovim.nvim.desktop"
+           "codium.desktop"
+         ];
+       };
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 71b7066367de..9c66c701a6f3 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -375,8 +375,8 @@ let
+         # extra actions upon
+         postBuild =
+           lib.optionalString stdenv.hostPlatform.isLinux ''
+-            rm $out/share/applications/nvim.desktop
+-            substitute ${neovim-unwrapped}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
++            rm $out/share/applications/org.neovim.nvim.desktop
++            substitute ${neovim-unwrapped}/share/applications/org.neovim.nvim.desktop $out/share/applications/org.neovim.nvim.desktop \
+               --replace-warn 'Name=Neovim' 'Name=Neovim wrapper'
+           ''
+           + lib.optionalString finalAttrs.vimAlias ''
