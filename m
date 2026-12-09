@@ -1,99 +1,51 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linuxKernel: `uname -a` no longer contains human readable date
-Date: Wed, 09 Dec 2026 05:17:24 +0000
-Message-ID: <599694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nss_latest: 3.134 -> 3.135
+Date: Wed, 09 Dec 2026 05:38:22 +0000
+Message-ID: <599700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599694
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599700
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+https://source.firefox.dev/docs/security/nss/releases/nss_3_135.html
 
-- Unstable (27.05)
+## Things done
 
-### Describe the bug
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Previously, `uname -a` would print a human readable date in the output. 
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
-# uname -a
-Linux mantic 6.18.39 #1-NixOS SMP PREEMPT Sat Jul 18 14:53:38 UTC 2026 aarch64 GNU/Linux
-```
-
-However, since at least October 2026, `uname -a` output contains an epoch date.
-
-```
-# uname -a
-Linux deepfake 6.18.66 #1-NixOS SMP PREEMPT_DYNAMIC @1796039645 x86_64 GNU/Linux
-```
-
-### Steps to reproduce
-
-1. `uname -a` 
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-`uname -a` should return human readable date, `... Mon Nov 30  at 11:54:05 UTC 2026 ...`, instead of epoch date, `... @1796039645 ...`
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-Previously posted question on discourse [1]. @Frontear pointed me in direction of likely cause and provided possible fix [2].
-
-Currently, building that fix on a `x86_64-linux` machine. Will upstream fix once it's tested/confirmed.
-
-[1] https://discourse.nixos.org/t/why-is-uname-a-output-missing-human-readable-date/81748
-[2] https://github.com/NixOS/nixpkgs/pull/571141#discussion_r4851622983
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.66, NixOS, 27.05 (Axolotl), 27.05.20261203.9166c1c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/rdc7skzw7mgf9mbkra1b5hy3hq3y5zya-source`
-
-### Notify maintainers
-
-@NixOS/linux-kernel @NixOS/security-review @emilazy @thoughtpolice 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/599694
+GitHub: https://github.com/NixOS/nixpkgs/pull/599700
+base-commit: cb0131dc64ec55c8aeb05a85e8d153c1cae41b49
