@@ -1,30 +1,51 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "tylerstyle" <tylerstyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
-Date: Wed, 09 Dec 2026 19:22:51 +0000
-Message-ID: <584100.rc4862294931@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.patch.3d7bf7506020@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.patch.3d7bf7506020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wyrmrss: init at 0.43.0
+Date: Wed, 09 Dec 2026 19:30:56 +0000
+Message-ID: <599991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862294931
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599991
+X-GitHub-Login: tylerstyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209192251.fqKiYQ4zAmWFt1_vjxX2yFLPmXDkt7O6jtUn3n7yMzY@z>
+Message-ID: <20261209193056.GOUR0jV-14PuzeVL28m5wTWw4OmXEjt0uUJOdQJKrgQ@z>
 
-> diff --git a/pkgs/development/python-modules/devpi-web/default.nix b/pkgs/development/python-modules/devpi-web/default.nix
-> @@ -71,10 +69,14 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    # https://github.com/devpi/devpi/issues/1136
-> +    "test_markdown_description_with_content_type"
-> +  ]
-> +  ++ (lib.optionals stdenv.hostPlatform.isDarwin [
->      # https://github.com/devpi/devpi/issues/1114
->      "test_dont_index_deleted_mirror"
-> -  ];
-> +  ]);
+Wyrm is a free, self-hosted RSS and Atom reader for web and mobile, also available as a desktop app. A server can host several accounts, each with its own feeds and settings.
+Project at https://github.com/wyrmrss/WyrmRSS and https://wyrmrss.com
 
-```suggestion
-  ];
-```
+The scope of this PR is the wyrm-server and web frontend, not the desktop app.
+The dev, @kryoseu (see wyrmrss/WyrmRSS#476), will be co-maintainer of this package.
+
+My testing was done on a nixOS Server and multiple clients and the draft for package.nix, the derivation and testing was done with the help of AI, as stated in the commits.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599991
+base-commit: 993317911c5e3d2a38cf434524a28ac5bdcee2c7
