@@ -1,53 +1,53 @@
 From: "vmlane" <vmlane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] herdr-desktop: 0.1.20 -> 0.1.21
-Date: Wed, 09 Dec 2026 18:32:39 +0000
-Message-ID: <599957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] herdr-desktop: 0.1.20 -> 0.1.21
+Date: Wed, 09 Dec 2026 18:32:40 +0000
+Message-ID: <599957.patch.d5487c5f4c93@nixpkgs.nixlore.dev>
+In-Reply-To: <599957@nixpkgs.nixlore.dev>
+References: <599957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599957/commits/d5487c5f4c93a15da9889b6d338dbf408a4265b7
 X-GitHub-Login: vmlane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update herdr-desktop 0.1.20 -> 0.1.21.
-
-https://github.com/herdrdev/herdr-app/releases/tag/v0.1.21
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] ~~[Package tests] at `passthru.tests`.~~ (N/A)
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] ~~Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.~~ (N/a)
-- [Nixpkgs Release Notes]
-  - [ ] ~~Package update: when the change is major or breaking.~~ (n/a)
-- [NixOS Release Notes]
-  - [ ] ~~Module addition: when adding a new NixOS module.~~ (n/a)
-  - [ ] ~~Module update: when the change is significant.~~ (n/a)
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599957
-base-commit: 865af1887503a92aa6714d7abcf138cf2edd0b8f
+ pkgs/by-name/he/herdr-desktop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
+index fa1a0e49dfe8..a6cb643f7cba 100644
+--- a/pkgs/by-name/he/herdr-desktop/package.nix
++++ b/pkgs/by-name/he/herdr-desktop/package.nix
+@@ -33,7 +33,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "herdr-desktop";
+-  version = "0.1.20";
++  version = "0.1.21";
+ 
+   __structuredAttrs = true;
+ 
+@@ -42,10 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "herdr-app";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-8W9n2DqsIWNDKSKEl9UyW1g81nLw/O4UgGqODqffLk0=";
++    hash = "sha256-u9E+FTT43D1nOgHU1htZbwM8xqe7VrI2iyqVLNSBNlc=";
+   };
+ 
+-  cargoHash = "sha256-ppyJ74xOUZKgyooWfIycTFKfdXcWMFebrvklCYjLw3I=";
++  cargoHash = "sha256-o+FGd+1LlDLYLSI7ijxaXsqexUElvsDk0S8OSzGzXyo=";
+ 
+   # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
+   # Zig reads its root certificates from the system keychains, which the
+@@ -118,7 +118,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       # Settings tells a Nix build to update with git; drop this once
+       # https://github.com/herdrdev/herdr-app/issues/136 is fixed.
+       substituteInPlace defaults/frame/settings/main.js \
+-        --replace-fail '"A build from source: it updates with git, not here."' \
++        --replace-fail '"This build updates with git."' \
+           '"Managed by nix: update it there."'
+     '';
+ 
