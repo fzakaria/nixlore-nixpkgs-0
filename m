@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "silicalet" <188071249+silicalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] atomgit-cli: 0.7.4 -> 0.7.5
-Date: Wed, 09 Dec 2026 08:35:45 +0000
-Message-ID: <599740.patch.77bfa379fbbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] atomgit-cli: allow loopback networking for Darwin tests
+Date: Wed, 09 Dec 2026 08:35:46 +0000
+Message-ID: <599740.patch.3a8bd8ed7527@nixpkgs.nixlore.dev>
 In-Reply-To: <599740@nixpkgs.nixlore.dev>
 References: <599740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599740/commits/77bfa379fbbd5ca6df68ac4d9724054132835c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599740/commits/3a8bd8ed75276634c5fc793fdd0099da2455ad52
 X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6e61a93de6a1d235d48b63a825360b3d41a4083)
+https://github.com/NixOS/nixpkgs/pull/598167#issuecomment-7505586473
+
+Assisted-by: oh my pi (gpt-6.2-sol)
+
+(cherry picked from commit 196bb8282e36c2e3095f9b5ca362b225fa399d5e)
 ---
- pkgs/by-name/at/atomgit-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/at/atomgit-cli/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/at/atomgit-cli/package.nix b/pkgs/by-name/at/atomgit-cli/package.nix
-index 18690c5cc2f2..669b5ba7638e 100644
+index 669b5ba7638e..7ac76b56c2b5 100644
 --- a/pkgs/by-name/at/atomgit-cli/package.nix
 +++ b/pkgs/by-name/at/atomgit-cli/package.nix
-@@ -17,12 +17,12 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
+@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
  
-   pname = "atomgit-cli";
--  version = "0.7.4";
-+  version = "0.7.5";
+   subPackages = [ "cmd/ag-cli" ];
  
-   src = fetchgit {
-     url = "https://atomgit.com/hust-open-atom-club/atomgit-cli.git";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-8Q/LvACc3qsPwhCCYrq0LU+ji39KhjZ90qkhGM/v6AQ=";
-+    hash = "sha256-StG1smozkl7hLypXoMtaONtzkkPk+0y5D7ZwLzyr0B8=";
-   };
- 
-   vendorHash = "sha256-2YBsLa+pX6+ZAf+kLh2I0FJdbggdC8TBUAOOcoJuhaQ=";
++  __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck;
+   preCheck = ''
+     # Test all packages, not only cmd/ag-cli.
+     unset subPackages
