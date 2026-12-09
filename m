@@ -1,38 +1,54 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] s2n-tls: 1.7.12 -> 1.7.15
-Date: Wed, 09 Dec 2026 10:40:19 +0000
-Message-ID: <599779.patch.2f156aaea74d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] s2n-tls: build against aws-lc
+Date: Wed, 09 Dec 2026 10:40:20 +0000
+Message-ID: <599779.patch.ee388a29ee5a@nixpkgs.nixlore.dev>
 In-Reply-To: <599779@nixpkgs.nixlore.dev>
 References: <599779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599779/commits/2f156aaea74d5b47a94febb0ade6ae3682cd5875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599779/commits/ee388a29ee5a528995610f8c411dc72580007657
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+s2n-tls only does PQC when linked against aws-lc [1].
+It temporarily allows linking openssl 4.0 [2], but
+that will be unsupported eventually.
+
+[1] https://github.com/aws/s2n-tls/blob/a57eb3c58afb73ee3d4fda229811f30e8901f183/docs/usage-guide/topics/ch16-post-quantum.md?plain=1#L27
+[2] https://github.com/aws/s2n-tls/blob/a57eb3c58afb73ee3d4fda229811f30e8901f183/docs/BUILD.md?plain=1#L148
 ---
- pkgs/by-name/s2/s2n-tls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/s2/s2n-tls/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
-index 201c70440d84..80a880dc26b8 100644
+index 80a880dc26b8..3cd247798c91 100644
 --- a/pkgs/by-name/s2/s2n-tls/package.nix
 +++ b/pkgs/by-name/s2/s2n-tls/package.nix
-@@ -9,13 +9,13 @@
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   ninja,
+-  openssl,
++  aws-lc,
+   nix,
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "s2n-tls";
--  version = "1.7.12";
-+  version = "1.7.15";
+@@ -30,11 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+   ];
  
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "s2n-tls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2DbRhS4TQCK8ttFLVlIL9QYa1LHMJSoZWF9q7qVqGaY=";
-+    hash = "sha256-elxb/PBqFNYlWsibHdic2mhfJuTRLXGPANdCzpwiXXA=";
-   };
+-  buildInputs = [ openssl ];
++  propagatedBuildInputs = [ aws-lc ]; # s2n-config has find_dependency(LibCrypto).
  
-   outputs = [
+-  propagatedBuildInputs = [ openssl ]; # s2n-config has find_dependency(LibCrypto).
+-
+-  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" true) ];
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
++    (lib.cmakeBool "S2N_AWSLC_DIST_PKG" true)
++  ];
+ 
+   doCheck = true;
+   preCheck = "unset NIX_SSL_CERT_FILE";
