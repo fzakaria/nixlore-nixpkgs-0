@@ -1,12 +1,12 @@
 From: "Alvaro Viejo" <alvaro.viejo@yoquec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] smithy-language-server: enables tests
-Date: Wed, 09 Dec 2026 01:50:56 +0000
-Message-ID: <599664.patch.dc088445268d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] smithy-language-server: adds updateScript
+Date: Wed, 09 Dec 2026 01:50:57 +0000
+Message-ID: <599664.patch.40fdbf9bcdd7@nixpkgs.nixlore.dev>
 In-Reply-To: <599664@nixpkgs.nixlore.dev>
 References: <599664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599664/commits/dc088445268de9f8a46911941fa9b5dfae962183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599664/commits/40fdbf9bcdd7b49994280dd9e8e58b8d93dfa788
 X-GitHub-Login: Yoquec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/sm/smithy-language-server/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/sm/smithy-language-server/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/sm/smithy-language-server/package.nix b/pkgs/by-name/sm/smithy-language-server/package.nix
-index 528ebd0a3632..2eadb7e96f00 100644
+index 2eadb7e96f00..fa7eca057f41 100644
 --- a/pkgs/by-name/sm/smithy-language-server/package.nix
 +++ b/pkgs/by-name/sm/smithy-language-server/package.nix
-@@ -28,9 +28,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -6,6 +6,8 @@
+   jre,
+   gradle,
+   runCommand,
++  writeShellScript,
++  nix-update,
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "smithy-language-server";
+@@ -58,6 +60,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   gradleBuildTask = "installDist";
- 
--  # NOTE: in 0.9.0, test ProjectLoaderTest.loadsProjectWithMavenDep() is failing.
--  # Once the test is fixed, checking should be re-enabled.
--  # doCheck = true;
-+  # `ProjectLoaderTest.loadsProjectWithMavenDep() resolves dependencies from
-+  # Maven Central at test time, which is impossible in the build sandbox.
-+  postPatch = ''
-+    substituteInPlace src/test/java/software/amazon/smithy/lsp/project/ProjectLoaderTest.java \
-+      --replace-fail \
-+        "public void loadsProjectWithMavenDep()" \
-+        "@org.junit.jupiter.api.Disabled(\"requires network access\") public void loadsProjectWithMavenDep()"
++  passthru.updateScript = writeShellScript "update-smithy-language-server" ''
++    ${lib.getExe nix-update} smithy-language-server
++    $(nix-build -A smithy-language-server.mitmCache.updateScript --no-out-link)
 +  '';
-+  doCheck = true;
- 
-   mitmCache = gradle.fetchDeps {
-     inherit (finalAttrs) pname;
++
+   passthru.tests = {
+     help = runCommand "${finalAttrs.pname}-help-test" { } ''
+       ${lib.getExe finalAttrs.finalPackage} --help &> $out
