@@ -1,15 +1,24 @@
-From: "porst17" <porst17@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wpa_supplicant: udev rule restarts wpa_supplicant when a Wi-Fi Direct (P2P) group interface is created, breaking all P2P connections (Miracast)
-Date: Wed, 09 Dec 2026 17:53:32 +0000
-Message-ID: <599681.c7560648125@nixpkgs.nixlore.dev>
-In-Reply-To: <599681@nixpkgs.nixlore.dev>
-References: <599681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] grist-core: 1.7.22 -> 1.7.23
+Date: Wed, 09 Dec 2026 17:53:52 +0000
+Message-ID: <599948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599681#issuecomment-7560648125
-X-GitHub-Login: porst17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strong +1 for skipping the rule whenever NetworkManager is enabled, rather than only excluding p2p-*. I am seeing wpa_supplicant error messages during boot when udev renames wlan0 to wlo1. wpa_supplicant gets killed and restarted. I am not using Wifi actively on this host, but seeing errors and failed units during boot is still annoying.
+Bot-based backport to `release-26.11`, triggered by a label in #599321.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599948
+base-commit: ce2d957b3f03e81fdb07849985195903eaff8e1c
