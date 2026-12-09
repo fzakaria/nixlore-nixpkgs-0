@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trillian: 1.8.0 -> 1.8.1
+Subject: Re: [PATCH 0/1] herdr: add python3 to PATH for agent integration hooks
 Date: Wed, 09 Dec 2026 20:32:15 +0000
-Message-ID: <599398.merged.1796848335@nixpkgs.nixlore.dev>
-In-Reply-To: <599398@nixpkgs.nixlore.dev>
-References: <599398@nixpkgs.nixlore.dev>
+Message-ID: <599873.r6268683099@nixpkgs.nixlore.dev>
+In-Reply-To: <599873@nixpkgs.nixlore.dev>
+References: <599873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599398
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599873#pullrequestreview-6268683099
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43299967131bd5bd7ebb4146d13178fdea7468e7.
+Approved.
+
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
