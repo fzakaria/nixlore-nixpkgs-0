@@ -1,35 +1,17 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yanone-kaffeesatz: build from source, use installFonts
-Date: Wed, 09 Dec 2026 00:21:12 +0000
-Message-ID: <531833.rc4849776331@nixpkgs.nixlore.dev>
-In-Reply-To: <531833.patch.9cf1d0c66e14@nixpkgs.nixlore.dev>
-References: <531833@nixpkgs.nixlore.dev> <531833.patch.9cf1d0c66e14@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 00:25:51 +0000
+Message-ID: <531833.r6251904381@nixpkgs.nixlore.dev>
+In-Reply-To: <531833@nixpkgs.nixlore.dev>
+References: <531833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531833#discussion_r4849776331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531833#pullrequestreview-6251904381
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yanone-kaffeesatz/package.nix b/pkgs/by-name/ya/yanone-kaffeesatz/package.nix
-> @@ -1,32 +1,73 @@
-> [...]
-> +      --replace-fail ". venv/bin/activate; " ""
-> +  '';
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    make build
-> +    runHook postBuild
-> +  '';
+Changes requested.
 
-```suggestion
-  buildPhase = ''
-    runHook preBuild
-    # Remove prebuilt fonts
-    rm -r fonts
-    gftools builder sources/config.yaml
-    runHook postBuild
-  '';
-```
+could we call gftools builder directly and drop the makefile patch and extra build inputs?
