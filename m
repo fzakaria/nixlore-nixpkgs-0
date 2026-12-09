@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium,chromedriver: 158.0.8127.107 -> 159.0.8154.58
-Date: Wed, 09 Dec 2026 00:22:58 +0000
-Message-ID: <599569.c7535770743@nixpkgs.nixlore.dev>
-In-Reply-To: <599569@nixpkgs.nixlore.dev>
-References: <599569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.wrappers: deny more env vars
+Date: Wed, 09 Dec 2026 00:55:22 +0000
+Message-ID: <599597.merged.1796777722@nixpkgs.nixlore.dev>
+In-Reply-To: <599597@nixpkgs.nixlore.dev>
+References: <599597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599569#issuecomment-7535770743
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599597
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599648
+Merged into staging-nixos as 4291810955bda270551e82d461480abf4aa7bc01.
