@@ -1,51 +1,40 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xvfb-run: enable structuredAttrs, use hash
-Date: Wed, 09 Dec 2026 21:53:32 +0000
-Message-ID: <600038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xvfb-run: enable structuredAttrs, use hash
+Date: Wed, 09 Dec 2026 21:53:33 +0000
+Message-ID: <600038.patch.66734fed8e22@nixpkgs.nixlore.dev>
+In-Reply-To: <600038@nixpkgs.nixlore.dev>
+References: <600038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600038/commits/66734fed8e220c75961a0b05c2c472251c8aedb3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600038
-base-commit: 276d243301233d9c407137eae7bb9630826f9cbe
+ pkgs/by-name/xv/xvfb-run/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/xv/xvfb-run/package.nix b/pkgs/by-name/xv/xvfb-run/package.nix
+index 6743ee4b1fa4..0ea2a5a82309 100644
+--- a/pkgs/by-name/xv/xvfb-run/package.nix
++++ b/pkgs/by-name/xv/xvfb-run/package.nix
+@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
+     owner = "archlinux";
+     repo = "svntogit-packages";
+     rev = "87f67054c49b32511893acd22be94c47ecd44b4a";
+-    sha256 = "sha256-KEg92RYgJd7naHFDKbdXEy075bt6NLcmX8VhQROHVPs=";
++    hash = "sha256-KEg92RYgJd7naHFDKbdXEy075bt6NLcmX8VhQROHVPs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -80,6 +80,8 @@ stdenvNoCC.mkDerivation {
+     updateScript = ./update.sh;
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Convenience script to run a virtualized X-Server";
+     homepage = "https://github.com/archlinux/svntogit-packages";
