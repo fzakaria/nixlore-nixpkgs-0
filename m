@@ -1,41 +1,35 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "0x57e11a" <0x57e11a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Tue, 08 Dec 2026 23:48:32 +0000
-Message-ID: <552103.c7535040538@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 00:36:30 +0000
+Message-ID: <552103.c7536043867@nixpkgs.nixlore.dev>
 In-Reply-To: <552103@nixpkgs.nixlore.dev>
 References: <552103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7535040538
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7536043867
+X-GitHub-Login: 0x57e11a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a fresh enterprise installation with no pre-existing DB, provisioning fails:
-```
-Plan: 4 updates, 6 reconciles (17 objects)
-✓ Updated Enterprise (1 object)
-✓ Updated Http (1 object)
-✓ Updated MtaSts (1 object)
-✗ Reconcile DnsServer failed: jmap error: invalidResultReference: Invalid reference to non-existing object "tenant-mgmt-domain.test" from "dns-hetzner-mgmt-domain.test"
-Done: 3 updated, 1 failed
-error: jmap error: invalidResultReference: Invalid reference to non-existing object "tenant-mgmt-domain.test" from "dns-hetzner-mgmt-domain.test"
-```
+> On a fresh enterprise installation with no pre-existing DB, provisioning fails:
+> 
+> ```
+> Plan: 4 updates, 6 reconciles (17 objects)
+> ✓ Updated Enterprise (1 object)
+> ✓ Updated Http (1 object)
+> ✓ Updated MtaSts (1 object)
+> ✗ Reconcile DnsServer failed: jmap error: invalidResultReference: Invalid reference to non-existing object "tenant-mgmt-domain.test" from "dns-hetzner-mgmt-domain.test"
+> Done: 3 updated, 1 failed
+> error: jmap error: invalidResultReference: Invalid reference to non-existing object "tenant-mgmt-domain.test" from "dns-hetzner-mgmt-domain.test"
+> ```
+> 
+> [...]
+> 
+> Would this require an `upsert` for `Tenant` first? You mentioned in an earlier comment wanting to rework the plan ordering, based on the schema's per-object references. Would this issue be covered by this as well?
 
-The corresponding plan:
-```JSON
-{"@type":"update","object":"Enterprise","value":{"apiKey":{"@type":"File","filePath":"/run/credentials/stalwart.service/enterprise.apikey"},"licenseKey":{"@type":"File","filePath":"/run/credentials/stalwart.service/enterprise.licensekey"}}}
-{"@type":"update","object":"Http","value":{"clientIpSource":"xForwardedFor","usePermissiveCors":true}}
-{"@type":"update","object":"MtaSts","value":{"mode":"enforce"}}
-{"@type":"reconcile","matchOn":["name"],"object":"Tenant","scope":null,"value":{"tenant-domain-one.test":{"name":"domain-one.test"},"tenant-mgmt-domain.test":{"name":"mgmt-domain.test"}}}
-{"@type":"reconcile","matchOn":["description"],"object":"AcmeProvider","scope":null,"value":{"acme-letsencrypt-domain-one.test":{"challengeType":"Dns01","contact":{"postmaster@mgmt-domain.test":true},"description":"Let's Encrypt Production for domain-one.test","directory":"https://acme-v02.api.letsencrypt.org/directory","memberTenantId":"#tenant-domain-one.test"},"acme-letsencrypt-staging-domain-one.test":{"challengeType":"Dns01","contact":{"postmaster@mgmt-domain.test":true},"description":"Let's Encrypt Staging for domain-one.test","directory":"https://acme-staging-v02.api.letsencrypt.org/directory","memberTenantId":"#tenant-domain-one.test"},"acme-letsencrypt-staging-mgmt-domain.test":{"challengeType":"Dns01","contact":{"postmaster@mgmt-domain.test":true},"description":"Let's Encrypt Staging for mgmt-domain.test","directory":"https://acme-staging-v02.api.letsencrypt.org/directory","memberTenantId":"#tenant-mgmt-domain.test"},"acme-letsencrypt-mgmt-domain.test":{"challengeType":"Dns01","contact":{"postmaster@mgmt-domain.test":true},"description":"Let's Encrypt Production for mgmt-domain.test","directory":"https://acme-v02.api.letsencrypt.org/directory","memberTenantId":"#tenant-mgmt-domain.test"}}}
-{"@type":"reconcile","matchOn":["@type","description"],"object":"DnsServer","scope":null,"value":{"dns-hetzner-domain-one.test":{"@type":"Hetzner","description":"Hetzner DNS for zone domain-one.test","secret":{"@type":"File","filePath":"/run/credentials/stalwart.service/hetzner-dns-token.domain-one.test"}},"dns-hetzner-mgmt-domain.test":{"@type":"Hetzner","description":"Hetzner DNS for zone mgmt-domain.test","secret":{"@type":"File","filePath":"/run/credentials/stalwart.service/hetzner-dns-token.mgmt-domain.test"}}}}
-{"@type":"reconcile","matchOn":["name"],"object":"Domain","scope":null,"value":{"domain-domain-one.test":{"catchAllAddress":"all@domain-one.test","certificateManagement":{"@type":"Automatic","acmeProviderId":"#acme-letsencrypt-staging-domain-one.test"},"dkimManagement":{"@type":"Automatic","deleteAfter":2592000000,"retireAfter":604800000,"rotateAfter":7776000000,"selectorTemplate":"v{version}-{algorithm}-{date-%Y%m%d}"},"dnsManagement":{"@type":"Automatic","dnsServerId":"#dns-hetzner-domain-one.test","publishRecords":{"autoConfig":true,"autoConfigLegacy":true,"autoDiscover":true,"dkim":true,"dmarc":true,"mtaSts":true,"mx":true,"spf":true,"srv":true,"tlsRpt":true,"tlsa":true}},"enable":true,"memberTenantId":"#tenant-domain-one.test","name":"domain-one.test","reportAddressUri":"mailto:postmaster@domain-one.test","subAddressing":{"@type":"Enabled"}},"domain-mgmt-domain.test":{"catchAllAddress":"all@mgmt-domain.test","certificateManagement":{"@type":"Automatic","acmeProviderId":"#acme-letsencrypt-staging-mgmt-domain.test"},"dkimManagement":{"@type":"Automatic","deleteAfter":2592000000,"retireAfter":604800000,"rotateAfter":7776000000,"selectorTemplate":"v{version}-{algorithm}-{date-%Y%m%d}"},"dnsManagement":{"@type":"Automatic","dnsServerId":"#dns-hetzner-mgmt-domain.test","publishRecords":{"autoConfig":true,"autoConfigLegacy":true,"autoDiscover":true,"dkim":true,"dmarc":true,"mtaSts":true,"mx":true,"spf":true,"srv":true,"tlsRpt":true,"tlsa":true}},"enable":true,"memberTenantId":"#tenant-mgmt-domain.test","name":"mgmt-domain.test","reportAddressUri":"mailto:postmaster@mgmt-domain.test","subAddressing":{"@type":"Enabled"}}}}
-{"@type":"update","object":"SystemSettings","value":{"defaultDomainId":"#domain-mgmt-domain.test","defaultHostname":"mail.mgmt-domain.test"}}
-{"@type":"reconcile","matchOn":["domainId","name"],"object":"Account","scope":null,"value":{"user-info@mgmt-domain.test":{"@type":"User","credentials":{},"description":"Admin","domainId":"#domain-mgmt-domain.test","memberTenantId":"#tenant-mgmt-domain.test","name":"info","roles":{"@type":"Admin"}},"user-mail@domain-one.test":{"@type":"User","description":"John Doe","domainId":"#domain-domain-one.test","locale":"de-DE","memberTenantId":"#tenant-domain-one.test","name":"mail","timeZone":"Europe/Berlin"}}}
-{"@type":"reconcile","matchOn":["name"],"object":"NetworkListener","scope":null,"value":{"listener-imap":{"bind":{"[::]:993":true},"implicitTls":true,"name":"imap","protocol":"imap"},"listener-mgmt":{"bind":{"[::1]:8080":true},"implicitTls":false,"name":"http","protocol":"http"},"listener-sieve":{"bind":{"[::]:4190":true},"implicitTls":true,"name":"sieve","protocol":"manageSieve"},"listener-smtp-relay":{"bind":{"[::]:25":true},"implicitTls":false,"name":"relay","protocol":"smtp"},"listener-smtp-submissions":{"bind":{"[::]:465":true},"implicitTls":true,"name":"submissions","protocol":"smtp"}}}
-```
+uhhhhhh this looks to me like that is not the plan stalwart-cli is trying to apply..? it seems to be reconciling the `DnsServer` before `Tenant` despite the NDJSON you sent showing `Tenant` first
 
-Would this require an `upsert` for `Tenant` first?
-You mentioned in an earlier comment wanting to rework the plan ordering, based on the schema's per-object references. Would this issue be covered by this as well?
+unless this is an issue with stalwart-cli itself.....?
+
+i already reworked plan ordering based on the schema itself (yea the diff is kinda hard to read given that it also involved a rebase, in the future i will refrain from rebasing and making changes in the same push), so it *should* be fine
