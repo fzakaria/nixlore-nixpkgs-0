@@ -1,68 +1,107 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warpgate: 0.30.6 -> 0.32.0
-Date: Wed, 09 Dec 2026 12:40:10 +0000
-Message-ID: <599812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warpgate: 0.30.6 -> 0.32.0
+Date: Wed, 09 Dec 2026 12:40:11 +0000
+Message-ID: <599812.patch.8a70332af0b6@nixpkgs.nixlore.dev>
+In-Reply-To: <599812@nixpkgs.nixlore.dev>
+References: <599812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599812/commits/8a70332af0b6a8cf366ad0493288a0f738827d1c
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog : https://github.com/warp-tech/warpgate/releases/tag/v0.32.0
-Diff : https://github.com/warp-tech/warpgate/compare/v0.30.6...v0.32.0
-
-CVE :
-
-- [GHSA-crrq-jm9w-rv67](https://github.com/warp-tech/warpgate/security/advisories/GHSA-crrq-jm9w-rv67)
-- [GHSA-rjg6-g84c-6286](https://github.com/warp-tech/warpgate/security/advisories/GHSA-rjg6-g84c-6286)
-- [GHSA-44c9-68w4-qf5j](https://github.com/warp-tech/warpgate/security/advisories/GHSA-44c9-68w4-qf5j)
-- [GHSA-vv28-4wq5-g7q8](https://github.com/warp-tech/warpgate/security/advisories/GHSA-vv28-4wq5-g7q8)
-- [GHSA-fpvw-5j34-323q](https://github.com/warp-tech/warpgate/security/advisories/GHSA-fpvw-5j34-323q)
-- [GHSA-6g78-qqp6-mhcv](https://github.com/warp-tech/warpgate/security/advisories/GHSA-6g78-qqp6-mhcv)
-- [GHSA-687f-c4c8-7hh9](https://github.com/warp-tech/warpgate/security/advisories/GHSA-687f-c4c8-7hh9)
-- [GHSA-jw77-g2vh-4p4r](https://github.com/warp-tech/warpgate/security/advisories/GHSA-jw77-g2vh-4p4r)
-- [GHSA-q59c-j6jj-x756](https://github.com/warp-tech/warpgate/security/advisories/GHSA-q59c-j6jj-x756)
-- [GHSA-r86f-pgmf-4c7f](https://github.com/warp-tech/warpgate/security/advisories/GHSA-r86f-pgmf-4c7f)
-- [GHSA-9c2p-c9r6-j5xx](https://github.com/warp-tech/warpgate/security/advisories/GHSA-9c2p-c9r6-j5xx)
-- [GHSA-893j-96w5-q4g7](https://github.com/warp-tech/warpgate/security/advisories/GHSA-893j-96w5-q4g7)
-- [GHSA-vpgp-pg4v-f9m3](https://github.com/warp-tech/warpgate/security/advisories/GHSA-vpgp-pg4v-f9m3)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599812
-base-commit: 71801d2271913b0eaa3f964a1e481122459d3a04
+ pkgs/by-name/wa/warpgate/package.nix        | 11 ++++---
+ pkgs/by-name/wa/warpgate/rustc-compat.patch | 36 +++++++++++++++++++++
+ 2 files changed, 43 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/wa/warpgate/rustc-compat.patch
+
+diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
+index 66c32513074b..5fcd73149192 100644
+--- a/pkgs/by-name/wa/warpgate/package.nix
++++ b/pkgs/by-name/wa/warpgate/package.nix
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (
+         ./web-ui-package-json.patch
+       ];
+ 
+-      npmDepsHash = "sha256-jeNoQ884pv3mfigZ7srLSVMFbvE04zXd/2XxqN5t0LI=";
++      npmDepsHash = "sha256-e81IWZoxLU437Km3Qzqi7UoEok6T0daaUQk6AmmC7mI=";
+ 
+       nativeBuildInputs = [ openapi-generator-cli ];
+ 
+@@ -46,25 +46,28 @@ rustPlatform.buildRustPackage (
+   in
+   {
+     pname = "warpgate";
+-    version = "0.30.6";
++    version = "0.32.0";
+ 
+     src = fetchFromGitHub {
+       owner = "warp-tech";
+       repo = "warpgate";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-XZr/Ikqhr7j27aJlIWp6J7PWxHb9MuIPM/KzoudI51g=";
++      hash = "sha256-T4IfRoofoZc8WfeR3xOiJUQ4wiKZqYM3zZEUX2DejrY=";
+     };
+ 
+-    cargoHash = "sha256-ok5cIjoVlUEm0aMvFoiXaFFkegtlQfOusgQxyEv0R5E=";
++    cargoHash = "sha256-wP+NJ54PeiALALKaZtJgTY6/AuSOupJYK1zMWuBGdiw=";
+ 
+     patches = [
+       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
++      ./rustc-compat.patch
+     ];
+ 
+     env = {
+       # uses nightly feature: gethostname, once_cell_try
+       RUSTC_BOOTSTRAP = true;
+       RUSTFLAGS = "--cfg tokio_unstable";
++      # trim-paths is still unstable in cargo; must be the string "true"
++      CARGO_UNSTABLE_TRIM_PATHS = "true";
+     };
+ 
+     nativeBuildInputs = [
+diff --git a/pkgs/by-name/wa/warpgate/rustc-compat.patch b/pkgs/by-name/wa/warpgate/rustc-compat.patch
+new file mode 100644
+index 000000000000..109fcce057e6
+--- /dev/null
++++ b/pkgs/by-name/wa/warpgate/rustc-compat.patch
+@@ -0,0 +1,36 @@
++diff --git a/warpgate-desktop-ui/src/lib.rs b/warpgate-desktop-ui/src/lib.rs
++index 2388fd1..5cf89df 100644
++--- a/warpgate-desktop-ui/src/lib.rs
+++++ b/warpgate-desktop-ui/src/lib.rs
++@@ -135,19 +135,19 @@ fn render(screen: Screen, tick: u64, text: &str, boxes: Option<CharBoxes>) -> Ve
++         .max(0);
++     Image::new(image, Point::new(x0, logo_y))
++         .draw(&mut fb)
++-        .into_ok();
+++        .unwrap_or_else(|e| match e {});
++ 
++     bouncy_ball::bouncy_ball(tick, cx, cy)
++         .into_styled(PrimitiveStyle::with_fill(FG))
++         .draw(&mut fb)
++-        .into_ok();
+++        .unwrap_or_else(|e| match e {});
++ 
++     let style = MonoTextStyle::new(&FONT_10X20, FG);
++     let mut y = cy + 88;
++     for line in text.split('\n') {
++         Text::with_alignment(line, Point::new(cx, y), style, Alignment::Center)
++             .draw(&mut fb)
++-            .into_ok();
+++            .unwrap_or_else(|e| match e {});
++         y += 26;
++     }
++ 
++diff --git a/warpgate-protocol-vnc/src/lib.rs b/warpgate-protocol-vnc/src/lib.rs
++index 047e7c6..20ed69c 100644
++--- a/warpgate-protocol-vnc/src/lib.rs
+++++ b/warpgate-protocol-vnc/src/lib.rs
++@@ -1,3 +1,4 @@
+++#![feature(slice_split_once)]
++ #![recursion_limit = "256"]
++ use std::fmt::Debug;
++ 
