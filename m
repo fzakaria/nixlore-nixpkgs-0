@@ -1,128 +1,23 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turingdb: cleanup, fix build
-Date: Wed, 09 Dec 2026 22:37:41 +0000
-Message-ID: <600062.patch.3b82fb801013@nixpkgs.nixlore.dev>
-In-Reply-To: <600062@nixpkgs.nixlore.dev>
-References: <600062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.1
+Date: Wed, 09 Dec 2026 23:00:47 +0000
+Message-ID: <599824.c7568719334@nixpkgs.nixlore.dev>
+In-Reply-To: <599824@nixpkgs.nixlore.dev>
+References: <599824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600062/commits/3b82fb8010134912443f6805008b03160805bab3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599824#issuecomment-7568719334
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turingdb/gcc15-cstdint.patch | 45 ++++++++++++++++++++
- pkgs/by-name/tu/turingdb/package.nix         | 35 ++++++++++++---
- 2 files changed, 74 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/tu/turingdb/gcc15-cstdint.patch
+> @CohenCyril thanks! I hadn't realized that we never merged my PR despite it being ready.
+> 
+> It seems that your PR does not contain the line disabling the auto-update as claimed in the PR description though. (You can copy it from mine.)
+> 
+> While you are at it, if you don't mind, it would be good to rebase on top of the commits in my PR to keep the clean separation of concerns.
+> 
+> Feel free to ping me again when this is ready to merge (direct mentions reach me more easily than the rest of my GitHub notifications).
 
-diff --git a/pkgs/by-name/tu/turingdb/gcc15-cstdint.patch b/pkgs/by-name/tu/turingdb/gcc15-cstdint.patch
-new file mode 100644
-index 000000000000..3fad27b55c09
---- /dev/null
-+++ b/pkgs/by-name/tu/turingdb/gcc15-cstdint.patch
-@@ -0,0 +1,45 @@
-+diff --git a/common/BumpPtrAllocator.cpp b/common/BumpPtrAllocator.cpp
-+index 4359cab27..fd946885d 100644
-+--- a/common/BumpPtrAllocator.cpp
-++++ b/common/BumpPtrAllocator.cpp
-+@@ -1,5 +1,6 @@
-+ #include "BumpPtrAllocator.h"
-+ 
-++#include <cstdint>
-+ #include <new>
-+ #include <stdlib.h>
-+ #include <memory>
-+diff --git a/common/EnumToString.h b/common/EnumToString.h
-+index e85a29fde..98eb25eda 100644
-+--- a/common/EnumToString.h
-++++ b/common/EnumToString.h
-+@@ -2,6 +2,7 @@
-+ 
-+ #include <algorithm>
-+ #include <array>
-++#include <cstdint>
-+ #include <string_view>
-+ 
-+ /**
-+diff --git a/query/plan/PlanGraphNodeManager.h b/query/plan/PlanGraphNodeManager.h
-+index 7e26ea91d..8be7244a1 100644
-+--- a/query/plan/PlanGraphNodeManager.h
-++++ b/query/plan/PlanGraphNodeManager.h
-+@@ -1,5 +1,6 @@
-+ #pragma once
-+ 
-++#include <cstdint>
-+ #include <memory>
-+ #include <span>
-+ #include <vector>
-+diff --git a/vector/RandomGenerator.h b/vector/RandomGenerator.h
-+index b2725f3da..e1272eb41 100644
-+--- a/vector/RandomGenerator.h
-++++ b/vector/RandomGenerator.h
-+@@ -1,5 +1,6 @@
-+ #pragma once
-+ 
-++#include <cstdint>
-+ #include <functional>
-+ #include <memory>
-+ #include <optional>
-diff --git a/pkgs/by-name/tu/turingdb/package.nix b/pkgs/by-name/tu/turingdb/package.nix
-index 1cfd1264093f..3606f36eaab3 100644
---- a/pkgs/by-name/tu/turingdb/package.nix
-+++ b/pkgs/by-name/tu/turingdb/package.nix
-@@ -58,23 +58,46 @@ turingstdenv.mkDerivation (finalAttrs: {
-     '';
-   };
- 
-+  patches = [
-+    # Fix build with GCC 15: 'uint8_t' does not name a type
-+    ./gcc15-cstdint.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace storage/dump/DumpConfig.h \
--      --replace-fail HEAD_COMMIT_TIMESTAMP "$(cat $src/HEAD_COMMIT_TIMESTAMP)"
-+      --replace-fail \
-+        HEAD_COMMIT_TIMESTAMP \
-+        "$(cat $src/HEAD_COMMIT_TIMESTAMP)"
- 
-     substituteInPlace io/parquet/CMakeLists.txt \
--      --replace-fail "Parquet::parquet_static" "Parquet::parquet_shared"
-+      --replace-fail \
-+        "Parquet::parquet_static" \
-+        "Parquet::parquet_shared"
- 
-     substituteInPlace CMakeLists.txt \
--      --replace-fail 'COMMAND git rev-parse HEAD' 'COMMAND cat HEAD_COMMIT_HASH' \
--      --replace-fail 'COMMAND git show --no-patch --format=%at' 'COMMAND cat HEAD_COMMIT_TIMESTAMP'
-+      --replace-fail \
-+        'COMMAND git rev-parse HEAD' \
-+        'COMMAND cat HEAD_COMMIT_HASH' \
-+      --replace-fail \
-+        'COMMAND git show --no-patch --format=%at' \
-+        'COMMAND cat HEAD_COMMIT_TIMESTAMP'
- 
-     substituteInPlace tools/turingdb/TuringDBTool.cpp \
--      --replace-fail '"turingdb", "1.0"' '"turingdb", "${finalAttrs.version}"'
-+      --replace-fail \
-+        '"turingdb", "1.0"' \
-+        '"turingdb", "${finalAttrs.version}"'
- 
-     for dir in test samples regress fuzz examples; do
--      substituteInPlace CMakeLists.txt --replace-fail "add_subdirectory($dir)" ""
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail "add_subdirectory($dir)" ""
-     done
-+  ''
-+  # Python 3.14's pyconfig.h redefines _POSIX_C_SOURCE/_XOPEN_SOURCE, which fails with -Werror
-+  + ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        '-Wall -Werror' \
-+        '-Wall'
-   '';
- 
-   strictDeps = true;
+Right, TBH I didn't see your PR at first and wrote mine independently, then made them converge manually. It's better to do it your way, so done now.
