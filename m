@@ -1,49 +1,101 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "jyap808" <jyap808@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noctalia: drop released patch for tomlplusplus compat
-Date: Wed, 09 Dec 2026 00:18:42 +0000
-Message-ID: <599645.patch.d17d4d68d6be@nixpkgs.nixlore.dev>
-In-Reply-To: <599645@nixpkgs.nixlore.dev>
-References: <599645@nixpkgs.nixlore.dev>
+Subject: vcv-rack: pffft dependency source URL is gone (Bitbucket returns HTTP 410)
+Date: Wed, 09 Dec 2026 00:22:23 +0000
+Message-ID: <599646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599645/commits/d17d4d68d6be8fd27e6238db93c19eaf165d5d00
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599646
+X-GitHub-Login: jyap808
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0cb937470e9c8ac67ae58c38c26fb5ba5463f57a was merged just hours before
-c65549689aa2d279a95e14fd4f94244bd3f7ca53 was made, so the latter didn't
-have the patch in its parent and see it needed to be removed.
----
- pkgs/by-name/no/noctalia/package.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-index ba6c2a29d632..6c0d1c953f57 100644
---- a/pkgs/by-name/no/noctalia/package.nix
-+++ b/pkgs/by-name/no/noctalia/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   nix-update-script,
- 
-   # build
-@@ -68,15 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-cYii5OGvs1KscSM72T1zr0BuTxSM6OyaRiGtIzCTwxs=";
+- Unstable (26.11)
+- Stable (26.11)
+
+### Describe the bug
+
+`vcv-rack` no longer builds because the source for one of its vendored dependencies is fetched from a Bitbucket repository that no longer exists. The `pffft` archive URL now returns **HTTP 410 Gone**:
+
+```
+trying https://bitbucket.org/jpommier/pffft/get/74d7261be17cf659d5930d4830609406bd7553e3.tar.gz
+curl: (22) The requested URL returned error: 410
+error: cannot download source from any mirror
+```
+
+The offending fetch is in [`pkgs/by-name/vc/vcv-rack/package.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/vc/vcv-rack/package.nix):
+
+```nix
+pffft-source = fetchFromBitbucket {
+  owner = "jpommier";
+  repo = "pffft";
+  rev = "74d7261be17cf659d5930d4830609406bd7553e3";
+  hash = "sha256-gYaumUeXYf3axAexGqWI/tYBs1dyebjAESo4o/DTjCA=";
+};
+```
+
+The repository `bitbucket.org/jpommier/pffft` has been deleted (the project now lives at https://github.com/marton78/pffft, but that tree has been restructured and does not contain the vendored snapshot that Rack 2.6.6 expects).
+
+### Steps to reproduce
+
+```console
+$ nix build nixpkgs#vcv-rack
+…
+trying https://bitbucket.org/jpommier/pffft/get/74d7261be17cf659d5930d4830609406bd7553e3.tar.gz
+curl: (22) The requested URL returned error: 410
+…
+error: cannot download source from any mirror
+```
+
+### Expected behaviour
+
+`vcv-rack` should build.
+
+### Relevant log output
+
+```console
+error: Cannot build '/nix/store/f40z0430d6j3zd2n6dbkivp5h45dwq7f-source.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/hl46wx53m1xwka5xpq1sa1gaz0h83r5g-source
+       Last 20 log lines:
+       > trying https://bitbucket.org/jpommier/pffft/get/74d7261be17cf659d5930d4830609406bd7553e3.tar.gz
+       > curl: (22) The requested URL returned error: 410
+       > error: cannot download source from any mirror
+error: Cannot build '/nix/store/a42z44bgmx8mpkwfl0csl32hhm6mw9vw-vcv-rack-2.6.6.drv'.
+       Reason: 1 dependency failed.
+```
+
+### Additional context
+
+VCV Rack publishes the exact same dependency snapshot on its own download server:
+
+- https://vcvrack.com/downloads/dep/pffft.zip
+
+That archive unpacks to the **identical recursive hash** as the old Bitbucket tarball (`sha256-gYaumUeXYf3axAexGqWI/tYBs1dyebjAESo4o/DTjCA=`, i.e. `084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1` in nix32), so this is purely a URL change. Because the fixed-output hash is unchanged, no downstream derivation outputs change either.
+
+Suggested fix (the same approach as the earlier #108287, which was later reverted):
+
+```diff
+-  pffft-source = fetchFromBitbucket {
+-    owner = "jpommier";
+-    repo = "pffft";
+-    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
++  pffft-source = fetchzip {
++    url = "https://vcvrack.com/downloads/dep/pffft.zip";
+     hash = "sha256-gYaumUeXYf3axAexGqWI/tYBs1dyebjAESo4o/DTjCA=";
    };
- 
--  patches = [
--    # See https://github.com/noctalia-dev/noctalia/pull/5507
--    (fetchpatch2 {
--      name = "noctalia-tomlplusplus-3.5.0-compat.patch";
--      url = "https://github.com/noctalia-dev/noctalia/commit/3f790cf06ebc93284e571f43100e07cef3c8af0f.diff?full_index=1";
--      hash = "sha256-9kbqfImN5//uZGLCSQbyqxzBmUV2i1wKDdCl6EERFms=";
--    })
--  ];
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+```
+
+(`fetchFromBitbucket` can then be dropped from the function arguments; `fetchzip` needs to be added.)
+
+I have verified this replacement builds `vcv-rack-2.6.6` successfully and produces the exact same store path as the unmodified derivation.
+
+### Notify maintainers
+
+@nathyong @jpotier @ddelabru (from `meta.maintainers`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/599646
