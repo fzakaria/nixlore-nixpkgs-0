@@ -1,34 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli-extensions.confcom: 2.4.1 -> 2.5.0
-Date: Wed, 09 Dec 2026 20:11:01 +0000
-Message-ID: <600005.patch.98cf2383438c@nixpkgs.nixlore.dev>
-In-Reply-To: <600005@nixpkgs.nixlore.dev>
-References: <600005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordend: init at 0.14.0
+Date: Wed, 09 Dec 2026 20:11:06 +0000
+Message-ID: <597060.rc4862903059@nixpkgs.nixlore.dev>
+In-Reply-To: <597060.rc4862894282@nixpkgs.nixlore.dev>
+References: <597060@nixpkgs.nixlore.dev> <597060.rc4862894282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600005/commits/98cf2383438cf1924b0e34ca1375ec801a458878
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060#discussion_r4862903059
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/no/nordend/package.nix b/pkgs/by-name/no/nordend/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Fast, native file manager for Wayland, made for photographers";
+> +    homepage = "https://github.com/0rgl/nordend-fm";
+> +    changelog = "https://github.com/0rgl/nordend-fm/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    platforms = [ "x86_64-linux" ];
+> +    mainProgram = "nordend";
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 15f0ce4f782f..8f852910321a 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -193,9 +193,9 @@
- 
-   confcom = mkAzExtension rec {
-     pname = "confcom";
--    version = "2.4.1";
-+    version = "2.5.0";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/confcom-${version}-py3-none-any.whl";
--    hash = "sha256-TZZWBFIEmudV6rGdPuIOcnO5jpVfxF0hTOVoNtBs9tA=";
-+    hash = "sha256-1r0+V1b9Cf9IilQZzsGCJFbHlqZYJFLyJp7We/CtuOY=";
-     description = "Microsoft Azure Command-Line Tools Confidential Container Security Policy Generator Extension";
-     nativeBuildInputs = [ autoPatchelfHook ];
-     buildInputs = [ openssl ];
+Also I would suggest to leave the PR template (the checkbox list) in place.
