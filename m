@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] erlang: 29.1.3 -> 29.2, 28.5.0.9 -> 28.5.0.10, 27.3.4.20 -> 27.3.4.21
-Date: Wed, 09 Dec 2026 16:45:23 +0000
-Message-ID: <599916.closed.1796834723@nixpkgs.nixlore.dev>
-In-Reply-To: <599916@nixpkgs.nixlore.dev>
-References: <599916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] karakeep: 0.35.0 -> 0.36.0
+Date: Wed, 09 Dec 2026 16:45:30 +0000
+Message-ID: <599918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-26.11`, triggered by a label in #599055.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599918
+base-commit: 2ead9f36bee899454c0ae18122fcbad81985e8a4
