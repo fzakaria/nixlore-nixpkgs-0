@@ -1,26 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pollaris: init at 1.2.3
-Date: Sat, 10 Oct 2026 08:49:08 +0000
-Message-ID: <572421.r5478369612@nixpkgs.nixlore.dev>
-In-Reply-To: <572421@nixpkgs.nixlore.dev>
-References: <572421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] unbound: 1.26.2 -> 1.26.3
+Date: Wed, 09 Dec 2026 22:36:21 +0000
+Message-ID: <599966.r6270513173@nixpkgs.nixlore.dev>
+In-Reply-To: <599966@nixpkgs.nixlore.dev>
+References: <599966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572421#pullrequestreview-5478369612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599966#pullrequestreview-6270513173
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Approved.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Cherry-picked it onto `nixos-26.11` and grafted `unbound-with-systemd` with it. Works fine though I have tested it on an unstable system and only in the unbound.service.
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Reviewed-by: cvengler <cvengler@users.noreply.github.com>
