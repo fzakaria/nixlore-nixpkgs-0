@@ -1,69 +1,26 @@
-From: "Issai H" <git@issai.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] betaflight-app: include upstream udev rules
-Date: Wed, 09 Dec 2026 04:56:02 +0000
-Message-ID: <599691.patch.f40c7aa5d2bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] betaflight-configurator: rename to betaflight-app, 2026.6.2 -> 2026.12.1, include udev rules
+Date: Wed, 09 Dec 2026 04:56:41 +0000
+Message-ID: <599691.r6254354859@nixpkgs.nixlore.dev>
 In-Reply-To: <599691@nixpkgs.nixlore.dev>
 References: <599691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599691/commits/f40c7aa5d2bd616ca418393f38dfc08576d81d7a
-X-GitHub-Login: TheLimifiedLime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599691#pullrequestreview-6254354859
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../be/betaflight-app/72-betaflight.rules        | 16 ++++++++++++++++
- pkgs/by-name/be/betaflight-app/package.nix       |  9 +++++++++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/be/betaflight-app/72-betaflight.rules
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/be/betaflight-app/72-betaflight.rules b/pkgs/by-name/be/betaflight-app/72-betaflight.rules
-new file mode 100644
-index 000000000000..74caebfc3976
---- /dev/null
-+++ b/pkgs/by-name/be/betaflight-app/72-betaflight.rules
-@@ -0,0 +1,16 @@
-+# Rules from https://betaflight.com/docs/wiki/guides/current/USB-Flashing#fedora (fetched on 2026-12-08)
-+# USB bootloaders (DFU for STM32, GD32, AT32, APM32, X32 and UM32; BOOTSEL for RP2350)
-+# STM32
-+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", TAG+="uaccess"
-+# GD32
-+SUBSYSTEM=="usb", ATTRS{idVendor}=="28e9", ATTRS{idProduct}=="0189", TAG+="uaccess"
-+# AT32
-+SUBSYSTEM=="usb", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="df11", TAG+="uaccess"
-+# APM32
-+SUBSYSTEM=="usb", ATTRS{idVendor}=="314b", ATTRS{idProduct}=="0106", TAG+="uaccess"
-+# X32
-+SUBSYSTEM=="usb", ATTRS{idVendor}=="3997", ATTRS{idProduct}=="df11", TAG+="uaccess"
-+# UM32
-+SUBSYSTEM=="usb", ATTRS{idVendor}=="396a", ATTRS{idProduct}=="df00", TAG+="uaccess"
-+# RP2350 BOOTSEL (Raspberry Pi Pico)
-+SUBSYSTEM=="usb", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="000f", TAG+="uaccess"
-diff --git a/pkgs/by-name/be/betaflight-app/package.nix b/pkgs/by-name/be/betaflight-app/package.nix
-index 4ba13779f40c..93d14e4fefa8 100644
---- a/pkgs/by-name/be/betaflight-app/package.nix
-+++ b/pkgs/by-name/be/betaflight-app/package.nix
-@@ -12,6 +12,7 @@
-   glib-networking,
-   udev,
-   nix-update-script,
-+  udevCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -67,6 +68,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     runHook postCheck
-   '';
- 
-+  # include udev rules that allow usb flashing to flight controllers. usable as:
-+  # services.udev.packages = [ pkgs.betaflight-app ];
-+  nativeInstallCheckInputs = [ udevCheckHook ];
-+  doInstallCheck = true;
-+  postInstall = ''
-+    install -Dm444 ${./72-betaflight.rules} $out/lib/udev/rules.d/72-betaflight.rules
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
