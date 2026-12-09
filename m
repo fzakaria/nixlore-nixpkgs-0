@@ -1,10 +1,12 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] certbot: 5.10.0 -> 5.11.0
-Date: Wed, 09 Dec 2026 09:04:28 +0000
-Message-ID: <599754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] certbot: 5.10.0 -> 5.11.0
+Date: Wed, 09 Dec 2026 09:04:29 +0000
+Message-ID: <599754.patch.e8ded8d18637@nixpkgs.nixlore.dev>
+In-Reply-To: <599754@nixpkgs.nixlore.dev>
+References: <599754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599754/commits/e8ded8d186378fafbe5d97e60b3a96f6be06ec11
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/certbot/certbot/compare/v5.10.0...v5.11.0
 
 Changelog: https://github.com/certbot/certbot/blob/v5.11.0/certbot/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599754
-base-commit: 9421436ce0e8ea5dce0bcc664b751fe40fc76736
+ pkgs/development/python-modules/certbot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
+index ab0e48974883..25eda53cf8f6 100644
+--- a/pkgs/development/python-modules/certbot/default.nix
++++ b/pkgs/development/python-modules/certbot/default.nix
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "certbot";
+-  version = "5.10.0";
++  version = "5.11.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "certbot";
+     repo = "certbot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+XPoVRF/1RgeETGHNIzgrojMAl2JWrJQ4B+EZn3u/40=";
++    hash = "sha256-yOOCK5aj+YzWcuaOGvtYdSUOJNswz6/1VlblPlwB7Os=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/certbot";
