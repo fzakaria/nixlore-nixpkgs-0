@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karakeep: 0.35.0 -> 0.36.0
-Date: Wed, 09 Dec 2026 16:45:34 +0000
-Message-ID: <599055.c7558720223@nixpkgs.nixlore.dev>
-In-Reply-To: <599055@nixpkgs.nixlore.dev>
-References: <599055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.11] policyserv: init at 1.8.1; policyserv-setup-bot: init at 0.0.8
+Date: Wed, 09 Dec 2026 16:47:00 +0000
+Message-ID: <599908.merged.1796834820@nixpkgs.nixlore.dev>
+In-Reply-To: <599908@nixpkgs.nixlore.dev>
+References: <599908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599055#issuecomment-7558720223
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599908
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #599918
+Merged into release-26.11 as 2b6310dac0321254ae319579fc654dde46bd44fa.
