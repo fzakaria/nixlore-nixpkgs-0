@@ -1,30 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "silicalet" <silicalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] atomgit-cli: 0.7.4 -> 0.7.5
-Date: Wed, 09 Dec 2026 08:41:51 +0000
-Message-ID: <599740.c7545399040@nixpkgs.nixlore.dev>
-In-Reply-To: <599740@nixpkgs.nixlore.dev>
-References: <599740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] atomgit-cli: 0.7.4 -> 0.7.5
+Date: Wed, 09 Dec 2026 08:46:10 +0000
+Message-ID: <599744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599740#issuecomment-7545399040
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599744
+X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@silicalet wants to merge this PR.
+Backport of #598167 and #599062 to `release-26.11`.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: silicalet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: silicalet is a maintainer of all touched packages on the release-26.11 branch.
+## Commits
 
-:x: Pull Request could not be merged (#305350)
+- `a6e61a93d` — atomgit-cli: 0.7.4 -> 0.7.5 (#598167)
+- `196bb8282` — atomgit-cli: allow loopback networking for Darwin tests (#599062)
+
+Both commits are on `master`. The Darwin fix has to come along with the version
+bump: 0.7.5's tests bind a loopback port and fail in the Darwin sandbox
+(`panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted`).
+
+Minor version update without breaking changes; `vendorHash` is unchanged, so only
+`atomgit-cli` itself is rebuilt.
+
+## Tested
+
+- [x] `nixfmt --check`
+- [x] `nix-instantiate --eval -E '(import ./. {}).atomgit-cli.version'` → `"0.7.5"` on `release-26.11`
+- [x] resulting `pkgs/by-name/at/atomgit-cli/package.nix` is byte-identical to `master`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599744
+base-commit: d6c656e748b5802e24db308d95cd101b4c13f307
