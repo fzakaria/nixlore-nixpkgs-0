@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.flask-wtf: unmark as broken, since it builds fine with wtforms 3.2 and 3.3
-Date: Wed, 09 Dec 2026 15:42:59 +0000
-Message-ID: <599887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flask-wtf: don't mark as broken, since it builds fine with wtforms 3.2 and 3.3
+Date: Wed, 09 Dec 2026 15:43:00 +0000
+Message-ID: <599887.patch.95c4b4e67f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <599887@nixpkgs.nixlore.dev>
+References: <599887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599887/commits/95c4b4e67f2daccad2e1a3a020f822edc79b830f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599876.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e97134b5f19afba4780b5c0f6c64e6c69ddf30d8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599887
-base-commit: d76a7190dcdf93c0c404c651123dd0b6b5a0134a
+ pkgs/development/python-modules/flask-wtf/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
+index d6912df3ed64..b3875c6cbb67 100644
+--- a/pkgs/development/python-modules/flask-wtf/default.nix
++++ b/pkgs/development/python-modules/flask-wtf/default.nix
+@@ -50,6 +50,5 @@ buildPythonPackage rec {
+     ];
+     homepage = "https://github.com/pallets-eco/flask-wtf/";
+     changelog = "https://github.com/pallets-eco/flask-wtf/releases/tag/v${version}";
+-    broken = lib.versionOlder wtforms.version "3.3.0";
+   };
+ }
