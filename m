@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 1.1.0 -> 1.3.0
-Date: Wed, 09 Dec 2026 12:22:39 +0000
-Message-ID: <597832.c7550846404@nixpkgs.nixlore.dev>
-In-Reply-To: <597832@nixpkgs.nixlore.dev>
-References: <597832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/_1password-gui: support custom allowed browsers
+Date: Wed, 09 Dec 2026 13:11:19 +0000
+Message-ID: <597793.c7552109716@nixpkgs.nixlore.dev>
+In-Reply-To: <597793@nixpkgs.nixlore.dev>
+References: <597793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597832#issuecomment-7550846404
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597793#issuecomment-7552109716
+X-GitHub-Login: tallesCoelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.11`:
-- #599803
+Hi @khaneliman, this is the backport of #572651, which you approved on master. Could you take a look at this one as well when you get a chance?
