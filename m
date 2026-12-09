@@ -1,55 +1,32 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-unwrapped: fetch source from git
-Date: Wed, 09 Dec 2026 17:46:03 +0000
-Message-ID: <599947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: fetch source from git
+Date: Wed, 09 Dec 2026 17:46:04 +0000
+Message-ID: <599947.patch.7d2561a41309@nixpkgs.nixlore.dev>
+In-Reply-To: <599947@nixpkgs.nixlore.dev>
+References: <599947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599947/commits/7d2561a413090e7b1ebe420c5092d2d8dd601e42
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now the source archive are disabled on the librewolf.dev instance use git instead.
-
-I confirmed on #librewolf:matrix.org that it is disabled.
-
-Also checked that the hash is still correct.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+For now the source archive are disabled on the librewolf.dev instance
+use git instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599947
-base-commit: 0208b7abb2d194087cf6d42f27abab802dc36680
+ pkgs/by-name/li/librewolf-unwrapped/src.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.nix b/pkgs/by-name/li/librewolf-unwrapped/src.nix
+index 2d95c207ce98..56278a1316f4 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/src.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/src.nix
+@@ -14,6 +14,7 @@ in
+       domain = "librewolf.dev";
+       owner = "librewolf";
+       repo = "source";
++      forceFetchGit = true;
+     }
+   );
+   firefox = fetchurl (
