@@ -1,26 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Daste745" <Daste745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretspec: 0.21.1 -> 0.22.0
-Date: Wed, 09 Dec 2026 11:06:26 +0000
-Message-ID: <599783.r6258973179@nixpkgs.nixlore.dev>
-In-Reply-To: <599783@nixpkgs.nixlore.dev>
-References: <599783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Wed, 09 Dec 2026 11:36:31 +0000
+Message-ID: <584100.r6259388795@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599783#pullrequestreview-6258973179
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#pullrequestreview-6259388795
+X-GitHub-Login: Daste745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+## `nixpkgs-review` result
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Command: `nixpkgs-review pr 584100`
+Commit: `99e6a8047f9770f5ce409116cb53dfac5ea83507`
+
+---
+### `aarch64-darwin`
+
+  ✅ 10 packages built:
+
+- devpi-client
+- devpi-server
+- python313Packages.devpi-common
+- python313Packages.devpi-ldap
+- python313Packages.devpi-server
+- python313Packages.devpi-web
+- python314Packages.devpi-common
+- python314Packages.devpi-ldap
+- python314Packages.devpi-server
+- python314Packages.devpi-web
+
+Reviewed-by: Daste745 <Daste745@users.noreply.github.com>
