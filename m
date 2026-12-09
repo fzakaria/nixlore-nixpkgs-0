@@ -1,42 +1,31 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 161.0.1-1 -> 162.0-1
-Date: Wed, 09 Dec 2026 08:44:52 +0000
-Message-ID: <599743.patch.23c68047f852@nixpkgs.nixlore.dev>
-In-Reply-To: <599743@nixpkgs.nixlore.dev>
-References: <599743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
+Date: Wed, 09 Dec 2026 09:05:40 +0000
+Message-ID: <564975.c7545968894@nixpkgs.nixlore.dev>
+In-Reply-To: <564975@nixpkgs.nixlore.dev>
+References: <564975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599743/commits/23c68047f8520c41a35347a8ec712a097638b365
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#issuecomment-7545968894
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://librewolf.dev/librewolf/source/compare/161.0.1-1...162.0-1
+> > > For context: the desktop app I split out of this PR is now up as a draft, built from source: #599573 (`theme-forge-nebular-fusion: init at 0.8.0`).
+> > > It depends on this PR. Its sidecar and payloads come from the three packages added here, so until this one merges, #599573 also shows these four commits. Only its last commit belongs to it. No action needed here; I'll rebase it onto `master` once this PR lands.
+> > 
+> > 
+> > So... why exactly have you put it out of this pr?
+> 
+> Mostly to keep this one reviewable and mergeable on its own. When you reviewed it, Nebular Fusion was still a repackaged prebuilt app bundle. Doing it properly meant a Rust/Tauri source build with vendored Cargo dependencies, a frontend build and Linux GUI dependencies. That's a different builder and a much bigger review than three buildNpmPackage CLIs.
+> 
+> The dependency only goes one way: Nebular Fusion uses these three packages, but they don't need it. So this PR can land as it is, while #599573 gets its own review without holding up the packages you've already approved.
 
-mfsa: https://www.mozilla.org/en-US/security/advisories/mfsa2026-136
----
- pkgs/by-name/li/librewolf-unwrapped/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Speaking from my own experience, I can tell you that this approach is not always met with approval. As a general rule: the commit you have now separated out builds upon the commits in this PR. Furthermore, your reasoning is, on the whole, problematic. Every commit in nixpkgs must  remain functional on its own. This means:
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index c55448f8e42b..4ca7cb3277d9 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "161.0.1-1",
-+  "packageVersion": "162.0-1",
-   "source": {
--    "rev": "161.0.1-1",
--    "hash": "sha256-L1SPhxPl6urT8Ib7+u8PicLcKViObMHA7cWW73l1kVc="
-+    "rev": "162.0-1",
-+    "hash": "sha256-RTrTeaeE683xZkXObJauyaNCR7PTlAd0U8MpDNHeuJk="
-   },
-   "firefox": {
--    "version": "161.0.1",
--    "hash": "sha512-wL7xwnhNK3Nd1pkUZBDbCiNqDOjXrj2me77SO1E0VP0IxDVM6cZ5EBQWRhs/w4f8XaPy1/m3pIWZUCXDkeUI5w=="
-+    "version": "162.0",
-+    "hash": "sha512-5LyJhZoHUx/t/YTOYnZW/Df9OtkZ1DRP1ncK/PsDA+lTOmrphvS4uLxpVKDOejJqhji+5vsvjgJlWayWfOpOHQ=="
-   }
- }
+- first commit -> works on his own.
+- second commit -> needs eventually stuff from the first commit and works than on his own
+- third -> needs eventually the two commits before and works than on his own.
+
+I’ve taken a look at your commits, and as far as I can tell, the only dependency involved in your PR is the requirement for you to add yourself to the maintainers list—which is what your first commit does. Otherwise, your PR currently consists of three completely independent packages that have nothing to do with one another, except for the fact that they relate to another commit—one that’s part of a separate PR. What happens if this PR gets merged, and then, when we reach the subsequent PR, we discover that all the packages added here need to be rewritten because your consumer suddenly requires behavior that isn’t covered by the current implementation? You’d end up with four commits regardless, since every change to a package counts as an individual commit.
