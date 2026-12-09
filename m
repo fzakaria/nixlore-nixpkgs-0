@@ -1,62 +1,34 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commafeed: 7.4.1 -> 7.6.2 (#599393)
-Date: Wed, 09 Dec 2026 20:59:24 +0000
-Message-ID: <600017.patch.cdfc5b19c96a@nixpkgs.nixlore.dev>
-In-Reply-To: <600017@nixpkgs.nixlore.dev>
-References: <600017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asteroid-filterbanks: skip failing tests
+Date: Wed, 09 Dec 2026 20:59:41 +0000
+Message-ID: <600009.c7565659075@nixpkgs.nixlore.dev>
+In-Reply-To: <600009@nixpkgs.nixlore.dev>
+References: <600009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600017/commits/cdfc5b19c96aa71ae603d02d251e278c60e1a42f
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600009#issuecomment-7565659075
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/co/commafeed/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/commafeed/package.nix b/pkgs/by-name/co/commafeed/package.nix
-index 2c612dc46847..48496462bc1e 100644
---- a/pkgs/by-name/co/commafeed/package.nix
-+++ b/pkgs/by-name/co/commafeed/package.nix
-@@ -13,13 +13,13 @@
-   nix-update-script,
- }:
- let
--  version = "7.4.1";
-+  version = "7.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "Athou";
-     repo = "commafeed";
-     tag = version;
--    hash = "sha256-r0JQ07Aa8TPclBEOznCEuH6QvvVbgdIO5GWIwPFv0Hs=";
-+    hash = "sha256-H4VVEGOUWaxAtki0dYYfszfLNUpdy8NMRDxFLYFDlCc=";
-   };
- 
-   frontend = buildNpmPackage {
-@@ -29,10 +29,12 @@ let
- 
-     sourceRoot = "${src.name}/commafeed-client";
- 
--    npmDepsHash = "sha256-CHb84GlbbUq7hH8SbfC4eN2a90Xuc1RUsVSf4lMVSss=";
-+    npmDepsHash = "sha256-Zr9d5VmVL8k3VyonBxEa7a8C2o8G6L+Pu1ZeICAd0vo=";
- 
-     nativeBuildInputs = [ biome ];
- 
-+    env.BIOME_BINARY = lib.getExe biome;
-+
-     installPhase = ''
-       runHook preInstall
- 
-@@ -55,7 +57,7 @@ maven.buildMavenPackage {
- 
-   pname = "commafeed";
- 
--  mvnHash = "sha256-HxQaFyRngXYq9WaPCSgeTiuAcxwSuZS/9o3HLrDaIsg=";
-+  mvnHash = "sha256-j9OMYq6GPZ/A0XSR4CIGXkkOGIUTCcOrcmnQWdX0CIw=";
-   mvnJdk = jdk25;
- 
-   mvnParameters = lib.escapeShellArgs [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600009`
+Commit: `689ae524c336413ea7c49d17fa444659981357fe`
+
+---
+### `aarch64-linux`
+
+  ✅ 8 packages built:
+
+- python313Packages.asteroid-filterbanks
+- python314Packages.asteroid-filterbanks
+- python314Packages.pyannote-audio
+- python314Packages.whisperx
+- whisper-ctranslate2
+- whisperx
+- python313Packages.whisperx
+- python313Packages.pyannote-audio
