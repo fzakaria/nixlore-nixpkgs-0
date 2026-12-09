@@ -1,19 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "fabiob" <fabiob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Add 26.11 release notes entry for changed channel name
-Date: Wed, 09 Dec 2026 04:18:32 +0000
-Message-ID: <599587.r6254052254@nixpkgs.nixlore.dev>
-In-Reply-To: <599587@nixpkgs.nixlore.dev>
-References: <599587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: 3.9.2.89815 -> 3.10.0.90010
+Date: Wed, 09 Dec 2026 05:33:19 +0000
+Message-ID: <599616.c7541493879@nixpkgs.nixlore.dev>
+In-Reply-To: <599616@nixpkgs.nixlore.dev>
+References: <599616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599587#pullrequestreview-6254052254
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599616#issuecomment-7541493879
+X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Works fine on Linux x86.
 
-Good catch
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
