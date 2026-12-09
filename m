@@ -1,17 +1,28 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-viewer: 4.05 -> 4.10
-Date: Wed, 09 Dec 2026 19:36:25 +0000
-Message-ID: <599928.r6267790878@nixpkgs.nixlore.dev>
-In-Reply-To: <599928@nixpkgs.nixlore.dev>
-References: <599928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] culmus-fancy: init at 0.0.20240129.1
+Date: Wed, 09 Dec 2026 19:36:50 +0000
+Message-ID: <552619.rc4862469036@nixpkgs.nixlore.dev>
+In-Reply-To: <552619.patch.f14be098a3e7@nixpkgs.nixlore.dev>
+References: <552619@nixpkgs.nixlore.dev> <552619.patch.f14be098a3e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599928#pullrequestreview-6267790878
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552619#discussion_r4862469036
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cu/culmus-fancy/package.nix b/pkgs/by-name/cu/culmus-fancy/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +}:
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "culmus-fancy";
+> +  version = "0.0.20240129.1";
+> +
+> +  # Each font is maintained independently and upstream doesn't provide
+> +  # versioned links. Downloading directly would break on update.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+```suggestion
+```
