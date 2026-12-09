@@ -1,15 +1,26 @@
-From: "tasokait" <tasokait@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spoutwire: init at 0.4.5, pipedflow: init at 0.3.2
-Date: Tue, 08 Dec 2026 04:21:47 +0000
-Message-ID: <509289.c7505805225@nixpkgs.nixlore.dev>
-In-Reply-To: <509289@nixpkgs.nixlore.dev>
-References: <509289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firewall-nftables: add flowtableOffload option
+Date: Wed, 09 Dec 2026 14:46:46 +0000
+Message-ID: <509262.r6262517693@nixpkgs.nixlore.dev>
+In-Reply-To: <509262@nixpkgs.nixlore.dev>
+References: <509262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509289#issuecomment-7505805225
-X-GitHub-Login: tasokait
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509262#pullrequestreview-6262517693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liquidnya you could do preparations, I'm working on a couple of refactors, that is why the new release is not ready yet.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
