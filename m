@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gokrazy: 0-unstable-2026-11-28 -> 0-unstable-2026-12-03
-Date: Wed, 09 Dec 2026 21:09:47 +0000
-Message-ID: <599499.r6269293897@nixpkgs.nixlore.dev>
-In-Reply-To: <599499@nixpkgs.nixlore.dev>
-References: <599499@nixpkgs.nixlore.dev>
+Subject: Re: Dgraph 25.4.0 through 25.5.1 Zero Admin Token Disclosure via Debug Endpoints
+Date: Wed, 09 Dec 2026 21:10:08 +0000
+Message-ID: <599312.c7565926884@nixpkgs.nixlore.dev>
+In-Reply-To: <599312@nixpkgs.nixlore.dev>
+References: <599312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599499#pullrequestreview-6269293897
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599312#issuecomment-7565926884
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Upstream tracking bug: https://github.com/dgraph-io/dgraph/issues/9914
