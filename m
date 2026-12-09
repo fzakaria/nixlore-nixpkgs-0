@@ -1,67 +1,66 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "Nikita Rudenko" <rudenkornk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] register custom XKB layouts with IBus
-Date: Wed, 09 Dec 2026 22:44:59 +0000
-Message-ID: <600069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ibus-with-plugins: support generating XKB engines from custom rules
+Date: Wed, 09 Dec 2026 22:45:00 +0000
+Message-ID: <600069.patch.b70b6dc333e1@nixpkgs.nixlore.dev>
+In-Reply-To: <600069@nixpkgs.nixlore.dev>
+References: <600069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600069/commits/b70b6dc333e13fad2fc7452017ac7f9aefd5676e
 X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209224459.CvBtPUe8u5XArzPdcnzjW1jHXcyYJ3GHZUeYUfNXqXQ@z>
-
-## Motivation
-
-I use custom English and Russian keyboard layouts, configured through `services.xserver.xkb.extraLayouts`.
-Although these layouts are available to the desktop environment, I encountered repeated errors from GNOME Shell in the boot journal:
-```
-Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.Failed: Cannot find engine xkb:qwerty_rnk::eng.
-```
-This happens because IBus generates its XKB engine registry (`share/ibus/component/simple.xml`) at package build time using the standard XKB rules.
-Consequently, custom layouts defined in the NixOS configuration are missing from the IBus registry.
-As a workaround, I maintained a local overlay that manually registered my custom layouts in simple.xml. This PR generalizes that workaround for all NixOS users with custom XKB layouts.
-
-Changes
-- Add an optional `xkbRules` argument to `ibus-with-plugins`.
-- Regenerate `simple.xml` using the upstream IBus generator and the NixOS-generated XKB rules when custom layouts are configured.
-- Preserve existing behavior for systems without custom layouts.
-- Extend the IBus NixOS test to verify that both custom and standard XKB engines are registered.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600069
-base-commit: 02afbaee0e34f94feda2ddde2a924a9283a33185
+ pkgs/by-name/ib/ibus-with-plugins/package.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ib/ibus-with-plugins/package.nix b/pkgs/by-name/ib/ibus-with-plugins/package.nix
+index 0166fa777d70..5d1fdf40c48e 100644
+--- a/pkgs/by-name/ib/ibus-with-plugins/package.nix
++++ b/pkgs/by-name/ib/ibus-with-plugins/package.nix
+@@ -5,10 +5,24 @@
+   dconf,
+   hicolor-icon-theme,
+   ibus,
++  isocodes,
+   librsvg,
++  python3,
+   plugins ? [ ],
++  xkbRules ? null,
+ }:
+ 
++let
++  generateSimpleXml = lib.optionalString (xkbRules != null) ''
++    unlink "$out/share/ibus/component/simple.xml"
++    ${python3.pythonOnBuildForHost.interpreter} ${ibus.src}/engine/gensimple.py \
++        --input=${lib.escapeShellArg xkbRules} \
++        --output="$out/share/ibus/component/simple.xml" \
++        --iso-path=${isocodes}/share/xml/iso-codes/iso_639.xml \
++        --exec-path=${ibus}/libexec/ibus-engine-simple \
++        --version=${lib.getVersion ibus}
++  '';
++in
+ buildEnv {
+   name = "ibus-with-plugins-" + lib.getVersion ibus;
+ 
+@@ -25,7 +39,8 @@ buildEnv {
+     "/share/dbus-1/services"
+     "/share/systemd/user"
+     "/share/systemd/user/gnome-session.target.wants"
+-  ];
++  ]
++  ++ lib.optional (xkbRules != null) "/share/ibus/component";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -33,7 +48,7 @@ buildEnv {
+ 
+   buildInputs = [ ibus ] ++ plugins;
+ 
+-  postBuild = ''
++  postBuild = generateSimpleXml + ''
+     for prog in ibus; do
+         wrapProgram "$out/bin/$prog" \
+           --set GDK_PIXBUF_MODULE_FILE ${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache \
