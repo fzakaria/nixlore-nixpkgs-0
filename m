@@ -1,15 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syswatch: 0.14.6 -> 0.14.7
-Date: Wed, 09 Dec 2026 07:56:28 +0000
-Message-ID: <599727.c7544381593@nixpkgs.nixlore.dev>
-In-Reply-To: <599727@nixpkgs.nixlore.dev>
-References: <599727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.11] Firefox: 161.0.1 -> 162.0; nss_latest: 3.133 -> 3.134
+Date: Wed, 09 Dec 2026 07:57:05 +0000
+Message-ID: <599632.c7544394514@nixpkgs.nixlore.dev>
+In-Reply-To: <599632@nixpkgs.nixlore.dev>
+References: <599632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599727#issuecomment-7544381593
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599632#issuecomment-7544394514
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Such approach sounds fine to me.
