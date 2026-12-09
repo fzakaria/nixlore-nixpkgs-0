@@ -1,24 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.wtforms: 3.2.1 -> 3.3.2
-Date: Wed, 09 Dec 2026 17:46:25 +0000
-Message-ID: <578423.rc4861023280@nixpkgs.nixlore.dev>
-In-Reply-To: <578423.rc4858956206@nixpkgs.nixlore.dev>
-References: <578423@nixpkgs.nixlore.dev> <578423.rc4858956206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pmutils: enable strictDeps, structuredAttrs, modernize
+Date: Wed, 09 Dec 2026 22:58:02 +0000
+Message-ID: <600077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423#discussion_r4861023280
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600077
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209174625.HaTDRJEA_0ND3O9P-A4F6f8YVK-6AUGXLcJIkkxGyxE@z>
+Message-ID: <20261209225802.JnQTfqHeubmJGIz2g_B01yfqUZ0-bjbYIY2uoTqT7Zk@z>
 
-> diff --git a/pkgs/by-name/me/mediagoblin/package.nix b/pkgs/by-name/me/mediagoblin/package.nix
-> @@ -13,6 +13,14 @@ let
->    pythonPackages = python3Packages.overrideScope (
->      final: prev: {
->        paste = prev.paste.override { setuptools = prev.setuptools_80; };
-> +      wtforms = prev.wtforms.overridePythonAttrs (oldAttrs: {
-> +        version = "3.2.1";
+No change in CA hash of the output.
 
-https://github.com/NixOS/nixpkgs/pull/421201
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600077
+base-commit: 2e7ac78f4217786e2088734d25838c73efc5a275
