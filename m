@@ -1,54 +1,44 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libnice: build with openssl
-Date: Wed, 09 Dec 2026 08:24:11 +0000
-Message-ID: <599736.patch.eb1184a13603@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libnice: use meson disabledTests
+Date: Wed, 09 Dec 2026 08:24:12 +0000
+Message-ID: <599736.patch.b2f8e4b07ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <599736@nixpkgs.nixlore.dev>
 References: <599736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599736/commits/eb1184a13603b2864c479785c583efc6b450b866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599736/commits/b2f8e4b07ff2c2019ce0975e9f85b94619bcc862
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnutls does not support PQC and is generally not that well maintained.
-Upstream supports both openssl and gnutls, so use openssl.
 ---
- pkgs/by-name/li/libnice/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libnice/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
-index 8a162fcbeb4f..670a7882577a 100644
+index 670a7882577a..8c3626a7b9bb 100644
 --- a/pkgs/by-name/li/libnice/package.nix
 +++ b/pkgs/by-name/li/libnice/package.nix
-@@ -10,7 +10,7 @@
-   glib,
-   gupnp-igd,
-   gst_all_1,
--  gnutls,
-+  openssl,
-   enableDocumentation ? stdenv.buildPlatform == stdenv.hostPlatform,
-   gtk-doc,
-   docbook_xsl,
-@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
--    gnutls
-+    openssl
-     gupnp-igd
-   ];
+@@ -58,15 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace docs/reference/libnice/meson.build \
+       --replace-fail "version: '<1.30', " ""
+-  ''
+-  # Manually remove failing tests until we have disabledTests for meson
+-  # The failures are due to the sandbox restricting network sockets
+-  + ''
+-    substituteInPlace tests/meson.build \
+-      --replace-fail "'test-slow-resolving'," "" \
+-      --replace-fail "'test-set-port-range'," ""
+   '';
  
-@@ -94,7 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-   ];
- 
--  mesonFlags = lib.mapAttrsToList lib.mesonEnable {
-+  mesonFlags = [
-+    (lib.mesonOption "crypto-library" "openssl")
-+  ]
-+  ++ lib.mapAttrsToList lib.mesonEnable {
-     gtk_doc = enableDocumentation;
-     introspection = withIntrospection;
- 
++  # The failures are due to the sandbox restricting network sockets
++  disabledTests = [
++    "test-slow-resolving"
++    "test-set-port-range"
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
