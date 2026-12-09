@@ -1,43 +1,40 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.datalab-platform: 1.4.1 -> 1.4.2
-Date: Wed, 09 Dec 2026 05:18:27 +0000
-Message-ID: <599695.patch.c542def4723e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.sigimax: 1.1.1 -> 1.1.2
+Date: Wed, 09 Dec 2026 05:18:28 +0000
+Message-ID: <599695.patch.0a32622dd9ef@nixpkgs.nixlore.dev>
 In-Reply-To: <599695@nixpkgs.nixlore.dev>
 References: <599695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695/commits/c542def4723eb84a3027da8b20c2d9cb6b68b18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695/commits/0a32622dd9ef97a80414635d8113bccd48d4b928
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/DataLab-Platform/DataLab/releases/tag/v1.4.2
-Diff: https://github.com/DataLab-Platform/DataLab/compare/v1.4.1...v1.4.2
-
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/development/python-modules/datalab-platform/default.nix | 4 ++--
+ pkgs/development/python-modules/sigimax/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datalab-platform/default.nix b/pkgs/development/python-modules/datalab-platform/default.nix
-index d8704c012d31..20bf579932af 100644
---- a/pkgs/development/python-modules/datalab-platform/default.nix
-+++ b/pkgs/development/python-modules/datalab-platform/default.nix
-@@ -64,14 +64,14 @@
+diff --git a/pkgs/development/python-modules/sigimax/default.nix b/pkgs/development/python-modules/sigimax/default.nix
+index 74ac36b8b0ba..8ec78700f13d 100644
+--- a/pkgs/development/python-modules/sigimax/default.nix
++++ b/pkgs/development/python-modules/sigimax/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "datalab-platform";
--  version = "1.4.1";
-+  version = "1.4.2";
+   pname = "sigimax";
+-  version = "1.1.1";
++  version = "1.1.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "DataLab-Platform";
-     repo = "DataLab";
+     repo = "SigimaX";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-hbGXTjuSScPgC/nIocIqJWiO5w7DEjCGwh0+iNZTWk0=";
-+    hash = "sha256-xkTQDjw4Drzk0YLmabQrzrvihy+/MmVlv+Ha3ufshq8=";
+-    hash = "sha256-OrbAjw4wS9Fcg34ViO1bwWtZinipPIC50L9QYDr0iNs=";
++    hash = "sha256-xmnHPlXoOw58TD9IRJOfAO9V+Q26Ei4GC3zuBTln2uo=";
    };
  
-   nativeBuildInputs = [
+   build-system = [
