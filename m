@@ -1,17 +1,16 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "kwinz" <kwinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] umbriel: 0-unstable-2026-12-07 -> 1.0.0
-Date: Wed, 09 Dec 2026 00:58:54 +0000
-Message-ID: <599397.r6252320027@nixpkgs.nixlore.dev>
-In-Reply-To: <599397@nixpkgs.nixlore.dev>
-References: <599397@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.openexr
+Date: Wed, 09 Dec 2026 01:00:21 +0000
+Message-ID: <599382.c7536511552@nixpkgs.nixlore.dev>
+In-Reply-To: <599382@nixpkgs.nixlore.dev>
+References: <599382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599397#pullrequestreview-6252320027
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599382#issuecomment-7536511552
+X-GitHub-Login: kwinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iynaix <iynaix@users.noreply.github.com>
+Since this breaks `immich` on stable additionally pinging `immich` maintainers:
+@diogotcorreia @dotlambda @jvanbruegge @Scrumplex @titaniumtown
