@@ -1,51 +1,29 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flask-wtf: unmark as broken, since it builds fine with wtforms 3.2 and 3.3
-Date: Wed, 09 Dec 2026 15:25:57 +0000
-Message-ID: <599876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flask-wtf: don't mark as broken, since it builds fine with wtforms 3.2 and 3.3
+Date: Wed, 09 Dec 2026 15:25:58 +0000
+Message-ID: <599876.patch.e97134b5f19a@nixpkgs.nixlore.dev>
+In-Reply-To: <599876@nixpkgs.nixlore.dev>
+References: <599876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599876/commits/e97134b5f19afba4780b5c0f6c64e6c69ddf30d8
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixup on https://github.com/NixOS/nixpkgs/pull/588387
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599876
-base-commit: 768fc03da22dd17ca790f7932cc6be7b617d17e0
+ pkgs/development/python-modules/flask-wtf/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
+index d6912df3ed64..b3875c6cbb67 100644
+--- a/pkgs/development/python-modules/flask-wtf/default.nix
++++ b/pkgs/development/python-modules/flask-wtf/default.nix
+@@ -50,6 +50,5 @@ buildPythonPackage rec {
+     ];
+     homepage = "https://github.com/pallets-eco/flask-wtf/";
+     changelog = "https://github.com/pallets-eco/flask-wtf/releases/tag/v${version}";
+-    broken = lib.versionOlder wtforms.version "3.3.0";
+   };
+ }
