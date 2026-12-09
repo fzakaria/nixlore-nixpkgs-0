@@ -1,49 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] livebook: 0.19.11 -> 0.19.12
-Date: Wed, 09 Dec 2026 14:39:35 +0000
-Message-ID: <599864.patch.c7bc7ad51108@nixpkgs.nixlore.dev>
-In-Reply-To: <599864@nixpkgs.nixlore.dev>
-References: <599864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspectrum: 1.8.0 -> 1.9.0
+Date: Wed, 09 Dec 2026 14:44:58 +0000
+Message-ID: <599840.c7554759313@nixpkgs.nixlore.dev>
+In-Reply-To: <599840@nixpkgs.nixlore.dev>
+References: <599840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599864/commits/c7bc7ad51108474bfde707fd70952c8572eed293
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599840#issuecomment-7554759313
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/livebook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/beam-modules/livebook/default.nix b/pkgs/development/beam-modules/livebook/default.nix
-index 858c4b3f7077..da5c4b1fb5f3 100644
---- a/pkgs/development/beam-modules/livebook/default.nix
-+++ b/pkgs/development/beam-modules/livebook/default.nix
-@@ -15,7 +15,7 @@
- 
- beamPackages.mixRelease (finalAttrs: {
-   pname = "livebook";
--  version = "0.19.11";
-+  version = "0.19.12";
- 
-   buildInputs = [ beamPackages.erlang ];
- 
-@@ -29,7 +29,7 @@ beamPackages.mixRelease (finalAttrs: {
-     owner = "livebook-dev";
-     repo = "livebook";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oaaOQ5IWakcgEMPP2VxoO2Ni5XAWvix5aatAiOKnmcM=";
-+    hash = "sha256-GyLimDwl9Sy6IzMoSJTTdzg+VvtWlwLCoqZTmc1fgZc=";
-   };
- 
-   mixFodDeps = beamPackages.fetchMixDeps {
-@@ -69,7 +69,7 @@ beamPackages.mixRelease (finalAttrs: {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-GZHyd33GDaWSLLlNSf0zyOyrP4HNyWn5oYiOz0jdqCY=";
-+    outputHash = "sha256-cnHaEQl0nI0YXMH0/4tlIYkVoglR+8qruxXZOWiTRnw=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599840`
+Commit: [`9beb21350b75ffad21ee2e8d81ccc9b65f0123e3`](https://github.com/NixOS/nixpkgs/commit/9beb21350b75ffad21ee2e8d81ccc9b65f0123e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9beb21350b75ffad21ee2e8d81ccc9b65f0123e3..pull/599840/head))
+Merge: [`7b3f71f8d2056e4882bffbe146bd9456db032a8b`](https://github.com/NixOS/nixpkgs/commit/7b3f71f8d2056e4882bffbe146bd9456db032a8b)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/48326766695/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- libspectrum
+- fuse-emulator
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- libspectrum
+- fuse-emulator
