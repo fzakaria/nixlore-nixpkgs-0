@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pillow-jpls: fix tests with Pillow 13
-Date: Wed, 09 Dec 2026 03:27:46 +0000
-Message-ID: <598036.r6253649994@nixpkgs.nixlore.dev>
-In-Reply-To: <598036@nixpkgs.nixlore.dev>
-References: <598036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ns-3: 47 -> 49
+Date: Wed, 09 Dec 2026 07:02:11 +0000
+Message-ID: <598052.r6255539022@nixpkgs.nixlore.dev>
+In-Reply-To: <598052@nixpkgs.nixlore.dev>
+References: <598052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598036#pullrequestreview-6253649994
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598052#pullrequestreview-6255539022
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Reviewed-by: teto <teto@users.noreply.github.com>
