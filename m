@@ -1,29 +1,17 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commafeed: 7.4.1 -> 7.6.2
-Date: Wed, 09 Dec 2026 20:59:44 +0000
-Message-ID: <600017.c7565660378@nixpkgs.nixlore.dev>
-In-Reply-To: <600017@nixpkgs.nixlore.dev>
-References: <600017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compressed-tensors: cleanup, skip failing test on aarch64-linux with cudaSupport
+Date: Wed, 09 Dec 2026 20:59:56 +0000
+Message-ID: <599921.r6269146061@nixpkgs.nixlore.dev>
+In-Reply-To: <599921@nixpkgs.nixlore.dev>
+References: <599921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600017#issuecomment-7565660378
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599921#pullrequestreview-6269146061
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `cdfc5b19c96aa71ae603d02d251e278c60e1a42f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- commafeed
-
-Assisted by Claude Code (Claude Opus 5.5).
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
