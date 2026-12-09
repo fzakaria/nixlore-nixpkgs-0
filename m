@@ -1,10 +1,12 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlyre: 0.14.1 -> 0.15.0
-Date: Wed, 09 Dec 2026 04:56:49 +0000
-Message-ID: <599692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlyre: 0.14.1 -> 0.15.0
+Date: Wed, 09 Dec 2026 04:56:50 +0000
+Message-ID: <599692.patch.0fb9705f86cb@nixpkgs.nixlore.dev>
+In-Reply-To: <599692@nixpkgs.nixlore.dev>
+References: <599692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599692/commits/0fb9705f86cba9e183720d91df73813c387807c7
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,47 @@ Content-Transfer-Encoding: 8bit
 Changelog: https://github.com/TeXlyre/texlyre/releases/tag/v0.15.0
 Diff: https://github.com/TeXlyre/texlyre/compare/v0.14.1...v0.15.0
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599692
-base-commit: d9e2adc3293bf4063996c3d684e4145702bfd600
+ pkgs/by-name/te/texlyre/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/te/texlyre/package.nix b/pkgs/by-name/te/texlyre/package.nix
+index 020ec13cd736..6238fe7ce593 100644
+--- a/pkgs/by-name/te/texlyre/package.nix
++++ b/pkgs/by-name/te/texlyre/package.nix
+@@ -13,16 +13,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "texlyre";
+-  version = "0.14.1";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TeXlyre";
+     repo = "texlyre";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JS4j+TXexPO1Ye/Sz0fxWGjaBjIqrA60F3a4VRUL2kE=";
++    hash = "sha256-mhJijOsW/EEa70p7pEPIphQ+ZOeHtCUCOS+JR2yFxyo=";
+   };
+ 
+-  npmDepsHash = "sha256-MNJo0A6y1PaifgpiFLyeVS2B6mBuDO9tjZFlZXGU9sQ=";
++  npmDepsHash = "sha256-UMBXQHkMfGUnZA3R1KizLmDq8BGis9wQdcycDvVpTzk=";
+ 
+   postPatch = ''
+     sed -i 's/"version": ".*"/"version": "${finalAttrs.version}"/' package.json
+@@ -71,12 +71,12 @@ buildNpmPackage (finalAttrs: {
+     updateScript = ./update.sh;
+     drawioEmbed = stdenvNoCC.mkDerivation (finalAttrs: {
+       pname = "drawio-embed";
+-      version = "31.6.1";
++      version = "32.7.10";
+       src = fetchFromGitHub {
+         owner = "TeXlyre";
+         repo = "drawio-embed-mirror";
+         tag = "v${finalAttrs.version}";
+-        hash = "sha256-lcttcu7N61ZoKGQgUPn7l7yRF8MXmO0tD9uzJ1V9Z94=";
++        hash = "sha256-2m9VL3viNwQD2WdR4AZMgm4colr7BBah6jc3pzR7zK0=";
+       };
+       dontBuild = true;
+       installPhase = "cp -a . $out";
