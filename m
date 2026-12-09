@@ -1,15 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: 2.0.1 -> 2.0.3
-Date: Wed, 09 Dec 2026 15:03:20 +0000
-Message-ID: <599220.merged.1796828600@nixpkgs.nixlore.dev>
-In-Reply-To: <599220@nixpkgs.nixlore.dev>
-References: <599220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] keeper-commander: init at 18.1.12
+Date: Wed, 09 Dec 2026 15:37:08 +0000
+Message-ID: <599253.rc4859107405@nixpkgs.nixlore.dev>
+In-Reply-To: <599253.patch.a0e1a90d3e13@nixpkgs.nixlore.dev>
+References: <599253@nixpkgs.nixlore.dev> <599253.patch.a0e1a90d3e13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599220
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253#discussion_r4859107405
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4b10b77d5a700174d3e277b8caa06f7b3a11bd7.
+> diff --git a/pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix b/pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  buildInputs = [ darwin.libffi ];
+> +
+> +  nativeBuildInputs = [
+> +    darwin.DarwinTools # sw_vers
+> +  ];
+
+At the source code `nativeBuildInputs` == `build-system`. Additionally, I think `DarwinTools` would better fit in `build-system`. Are they're always needed or only in darwin installations?
