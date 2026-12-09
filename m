@@ -1,46 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.9-a.4
-Date: Wed, 09 Dec 2026 08:30:43 +0000
-Message-ID: <599227.c7545147035@nixpkgs.nixlore.dev>
-In-Reply-To: <599227@nixpkgs.nixlore.dev>
-References: <599227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm-sequoia: build with openssl
+Date: Wed, 09 Dec 2026 11:47:00 +0000
+Message-ID: <599247.rc4855963022@nixpkgs.nixlore.dev>
+In-Reply-To: <599247.patch.817fd0798a4d@nixpkgs.nixlore.dev>
+References: <599247@nixpkgs.nixlore.dev> <599247.patch.817fd0798a4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#issuecomment-7545147035
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599247#discussion_r4855963022
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/rp/rpm-sequoia/package.nix b/pkgs/by-name/rp/rpm-sequoia/package.nix
+> @@ -43,8 +47,13 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -  # Ensure the generated .pc file gets the correct prefix
+> -  env.PREFIX = placeholder "out";
+> +  env = {
+> +    # Ensure the generated .pc file gets the correct prefix
+> +    PREFIX = placeholder "out";
+> +    # https://github.com/rpm-software-management/rpm-sequoia/blob/8e0b76e1e75c83d7d8e6f38976b0c83b52ebe7ee/tests/symbols.rs#L12-L15
+> +    # unit tests by default re-invoke `cargo build`, which ignores nixpkgs custom build flags (such as using openssl instead of nettle backend)
+> +    TEST_DONT_BUILD_LIB = true;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 599227`
-Commit: [`38062c102a2f9cf596a76d843b3f04eee6b5fc10`](https://github.com/NixOS/nixpkgs/commit/38062c102a2f9cf596a76d843b3f04eee6b5fc10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38062c102a2f9cf596a76d843b3f04eee6b5fc10..pull/599227/head))
-Merge: [`e9cff4be55dc7e1f4d7de266e656c840e843d15f`](https://github.com/NixOS/nixpkgs/commit/e9cff4be55dc7e1f4d7de266e656c840e843d15f)
-
-Triggered by @andrew-field (27866671)
-Logs: https://github.com/andrew-field/nixpkgs-review-gha/actions/runs/48260211292/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- iw4x-launcher
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- iw4x-launcher
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package marked as broken and skipped:
-
-- iw4x-launcher
+This seems like a good change relevant regardless of the nettle->openssl change. Hence I think it should have appeared in a separate commit.
