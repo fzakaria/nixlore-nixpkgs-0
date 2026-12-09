@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trillian: 1.8.0 -> 1.8.1
-Date: Wed, 09 Dec 2026 20:25:20 +0000
-Message-ID: <599398.r6268555700@nixpkgs.nixlore.dev>
-In-Reply-To: <599398@nixpkgs.nixlore.dev>
-References: <599398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode: 1.149.0 -> 1.150.0
+Date: Wed, 09 Dec 2026 20:25:44 +0000
+Message-ID: <599805.c7564703618@nixpkgs.nixlore.dev>
+In-Reply-To: <599805@nixpkgs.nixlore.dev>
+References: <599805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599398#pullrequestreview-6268555700
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599805#issuecomment-7564703618
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I don't know if there is a better way to do this, and I cannot rerun the actions; I just force-pushed an empty amend.
