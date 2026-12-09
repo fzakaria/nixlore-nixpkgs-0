@@ -1,104 +1,49 @@
-From: "Hubz" <duhubz@users.noreply.github.com>
+From: "cizordj" <cizordj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zzt-rust: init at 1.0.1
-Date: Wed, 09 Dec 2026 23:37:56 +0000
-Message-ID: <600096.patch.2a86ba6258aa@nixpkgs.nixlore.dev>
-In-Reply-To: <600096@nixpkgs.nixlore.dev>
-References: <600096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainer: remove cizordj
+Date: Wed, 09 Dec 2026 23:42:14 +0000
+Message-ID: <600099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096/commits/2a86ba6258aabcbafdbe9c4f5ec8cc53f3e589ca
-X-GitHub-Login: duhubz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600099
+X-GitHub-Login: cizordj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zz/zzt-rust/package.nix | 79 ++++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100755 pkgs/by-name/zz/zzt-rust/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/zz/zzt-rust/package.nix b/pkgs/by-name/zz/zzt-rust/package.nix
-new file mode 100755
-index 000000000000..a0bfe0feb832
---- /dev/null
-+++ b/pkgs/by-name/zz/zzt-rust/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  alsa-lib,
-+  udev,
-+  libxkbcommon,
-+  wayland,
-+  xorg,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "zzt-rust";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "duhubz";
-+    repo = "zzt-rust";
-+    tag = "v${version}";
-+    hash = "sha256-YndXVew9E6trNUnzID09BNAFsYxp3Rx2W4iMH42w0bg=";
-+  };
-+
-+  cargoHash = "sha256-uJCGeOt8lriM2FE2+g3bXZGfJdbaZBUV8qqeosGGig0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    udev
-+    libxkbcommon
-+    wayland
-+    xorg.libX11
-+    xorg.libXcursor
-+    xorg.libXi
-+    xorg.libXrandr
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 assets/ZZT.DAT "$out/share/zzt-rust/ZZT.DAT"
-+    install -Dm644 reference/reconstruction-of-zzt/RES/DEMO.ZZT "$out/share/zzt-rust/DEMO.ZZT"
-+    install -Dm644 reference/reconstruction-of-zzt/DOC/*.HLP -t "$out/share/zzt-rust/"
-+
-+    mkdir -p "$out/share/applications"
-+    substitute packaging/linux/io.github.duhubz.zzt-rust.desktop \
-+      "$out/share/applications/io.github.duhubz.zzt-rust.desktop" \
-+      --replace-fail "/usr/share/zzt-rust" "$out/share/zzt-rust"
-+
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.metainfo.xml \
-+      "$out/share/metainfo/io.github.duhubz.zzt-rust.metainfo.xml"
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.svg \
-+      "$out/share/icons/hicolor/scalable/apps/io.github.duhubz.zzt-rust.svg"
-+    install -Dm644 packaging/linux/io.github.duhubz.zzt-rust.png \
-+      "$out/share/icons/hicolor/256x256/apps/io.github.duhubz.zzt-rust.png"
-+  '';
-+
-+  postFixup = ''
-+    patchelf --add-rpath "${
-+      lib.makeLibraryPath [
-+        libxkbcommon
-+        wayland
-+        xorg.libX11
-+        xorg.libXcursor
-+        xorg.libXi
-+        xorg.libXrandr
-+      ]
-+    }" "$out/bin/zzt-rust"
-+  '';
-+
-+  meta = {
-+    description = "Cross-platform Rust port of Tim Sweeney's 1991 DOS game ZZT 3.2";
-+    homepage = "https://github.com/duhubz/zzt-rust";
-+    license = lib.licenses.mit;
-+    mainProgram = "zzt-rust";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600099
+base-commit: 0c7f0249e11aeb34a77afa8727c22bb3bc3a6ef3
