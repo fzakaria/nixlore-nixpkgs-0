@@ -1,63 +1,50 @@
-From: "SaherSec" <SaherSec@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/cosmic: `fonts.packages` (fira, open-sans) can't be excluded
-Date: Wed, 09 Dec 2026 16:22:05 +0000
-Message-ID: <599903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] erlang: 29.1.3 -> 29.2, 28.5.0.9 -> 28.5.0.10, 27.3.4.20 -> 27.3.4.21
+Date: Wed, 09 Dec 2026 16:49:06 +0000
+Message-ID: <599920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599903
-X-GitHub-Login: SaherSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599920
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209164906.0VayIixUh6RbioGcXvPRwNOYvg17bJc13HS3yLKtV5k@z>
 
-## Summary
+## Things done
 
-`nixos/modules/services/desktop-managers/cosmic.nix` adds three fonts to
-`fonts.packages` unconditionally:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```nix
-fonts.packages = with pkgs; [
-  fira
-  noto-fonts
-  open-sans
-];
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-`environment.cosmic.excludePackages` only filters `environment.systemPackages`,
-so a system that themes COSMIC with other fonts carries them anyway. Fira
-alone is 104 MB:
-
-| Package (nixos-26.11, `8ffbc60`) | Closure size |
-|---|---|
-| `fira-4.301` | 104 056 896 B |
-| `open-sans-1.11` | 2 873 368 B |
-| `noto-fonts-2026.11.01` | 51 461 664 B |
-
-The only way out today is `fonts.packages = lib.mkForce [ … ]`, which also
-silently drops every font that other modules or the user's own config add.
-
-## Proposal
-
-Run the list through the same filter as the packages, so the existing option
-covers it:
-
-```nix
-fonts.packages = utils.removePackagesByName (with pkgs; [
-  fira
-  noto-fonts
-  open-sans
-]) config.environment.cosmic.excludePackages;
-```
-
-Then `environment.cosmic.excludePackages = [ pkgs.fira pkgs.open-sans ];`
-works as users expect. The defaults don't change. (A separate
-`services.desktopManager.cosmic.fonts.enable` option would also work; reusing
-`excludePackages` needs no new option.)
-
-## Versions
-
-- nixpkgs `nixos-26.11` at `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`
-- COSMIC 1.11
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/599903
+GitHub: https://github.com/NixOS/nixpkgs/pull/599920
+base-commit: 17d2d515f15cd1c04dd17e7e124a7c8cb6eb8992
