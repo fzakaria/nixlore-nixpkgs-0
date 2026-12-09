@@ -1,57 +1,74 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mako: 1.4.1 -> 1.4.3 (#569074)
-Date: Wed, 09 Dec 2026 21:25:08 +0000
-Message-ID: <600030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mako: 1.4.1 -> 1.4.3 (#569074)
+Date: Wed, 09 Dec 2026 21:25:09 +0000
+Message-ID: <600030.patch.b84044a76de6@nixpkgs.nixlore.dev>
+In-Reply-To: <600030@nixpkgs.nixlore.dev>
+References: <600030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600030/commits/b84044a76de646eb7ac496b2cd907ed4aff4cdbe
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses #569074. The vulnerability reported applies to Windows, which is probably not an issue for Nix. But this bump was easy and should resolve that alert and had to happen at some point.
-
-Removed the pygments patch, upstream does not have this issue anymore. The disabled patches are now enabled because they just pass now.
-
-This will trigger a mass rebuild.
-
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600030
-base-commit: 276d243301233d9c407137eae7bb9630826f9cbe
+ .../python-modules/mako/default.nix           | 22 +++----------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mako/default.nix b/pkgs/development/python-modules/mako/default.nix
+index 2aaa2aa96fee..e7da494b4c44 100644
+--- a/pkgs/development/python-modules/mako/default.nix
++++ b/pkgs/development/python-modules/mako/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+   isPyPy,
+ 
+   # build-system
+@@ -23,25 +22,16 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mako";
+-  version = "1.4.1";
++  version = "1.4.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "sqlalchemy";
+     repo = "mako";
+     tag = "rel_${lib.replaceString "." "_" finalAttrs.version}";
+-    hash = "sha256-vVjCn1UaxflEiWp1GRra1aU7GUVGDvIgRXt5E4+lESU=";
++    hash = "sha256-Up7i/jR4r0k2MQiAeoX5FWJpqfHv2PC4cgn+7KisJnI=";
+   };
+ 
+-  patches = [
+-    # https://github.com/sqlalchemy/mako/issues/440
+-    (fetchpatch2 {
+-      name = "pygments-2.21.0-compat.patch";
+-      url = "https://github.com/sqlalchemy/mako/commit/411b4ac6cf054e61a8fb44c236990fda1e41ade4.patch?full_index=1";
+-      hash = "sha256-dQk3Qmi42rwX6ZTYXycict21ZcRJC4dPQaSTg8Vjzug=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail 'tag-build = "dev"' ""
+@@ -64,13 +54,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+-  disabledTests = [
+-    # AssertionError
+-    "test_py_utf8_html_error_template"
+-    "test_utf8_format_exceptions_pygments"
+-    "test_custom_tback"
+-  ]
+-  ++ lib.optionals isPyPy [
++  disabledTests = lib.optionals isPyPy [
+     # https://github.com/sqlalchemy/mako/issues/315
+     "test_alternating_file_names"
+     # https://github.com/sqlalchemy/mako/issues/238
