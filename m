@@ -1,107 +1,29 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warpgate: 0.30.6 -> 0.32.0
-Date: Wed, 09 Dec 2026 12:40:11 +0000
-Message-ID: <599812.patch.8a70332af0b6@nixpkgs.nixlore.dev>
-In-Reply-To: <599812@nixpkgs.nixlore.dev>
-References: <599812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 161.0.1-1 -> 162.0-1
+Date: Wed, 09 Dec 2026 12:41:33 +0000
+Message-ID: <599743.c7551325686@nixpkgs.nixlore.dev>
+In-Reply-To: <599743@nixpkgs.nixlore.dev>
+References: <599743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599812/commits/8a70332af0b6a8cf366ad0493288a0f738827d1c
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599743#issuecomment-7551325686
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warpgate/package.nix        | 11 ++++---
- pkgs/by-name/wa/warpgate/rustc-compat.patch | 36 +++++++++++++++++++++
- 2 files changed, 43 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/wa/warpgate/rustc-compat.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
-index 66c32513074b..5fcd73149192 100644
---- a/pkgs/by-name/wa/warpgate/package.nix
-+++ b/pkgs/by-name/wa/warpgate/package.nix
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (
-         ./web-ui-package-json.patch
-       ];
- 
--      npmDepsHash = "sha256-jeNoQ884pv3mfigZ7srLSVMFbvE04zXd/2XxqN5t0LI=";
-+      npmDepsHash = "sha256-e81IWZoxLU437Km3Qzqi7UoEok6T0daaUQk6AmmC7mI=";
- 
-       nativeBuildInputs = [ openapi-generator-cli ];
- 
-@@ -46,25 +46,28 @@ rustPlatform.buildRustPackage (
-   in
-   {
-     pname = "warpgate";
--    version = "0.30.6";
-+    version = "0.32.0";
- 
-     src = fetchFromGitHub {
-       owner = "warp-tech";
-       repo = "warpgate";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-XZr/Ikqhr7j27aJlIWp6J7PWxHb9MuIPM/KzoudI51g=";
-+      hash = "sha256-T4IfRoofoZc8WfeR3xOiJUQ4wiKZqYM3zZEUX2DejrY=";
-     };
- 
--    cargoHash = "sha256-ok5cIjoVlUEm0aMvFoiXaFFkegtlQfOusgQxyEv0R5E=";
-+    cargoHash = "sha256-wP+NJ54PeiALALKaZtJgTY6/AuSOupJYK1zMWuBGdiw=";
- 
-     patches = [
-       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
-+      ./rustc-compat.patch
-     ];
- 
-     env = {
-       # uses nightly feature: gethostname, once_cell_try
-       RUSTC_BOOTSTRAP = true;
-       RUSTFLAGS = "--cfg tokio_unstable";
-+      # trim-paths is still unstable in cargo; must be the string "true"
-+      CARGO_UNSTABLE_TRIM_PATHS = "true";
-     };
- 
-     nativeBuildInputs = [
-diff --git a/pkgs/by-name/wa/warpgate/rustc-compat.patch b/pkgs/by-name/wa/warpgate/rustc-compat.patch
-new file mode 100644
-index 000000000000..109fcce057e6
---- /dev/null
-+++ b/pkgs/by-name/wa/warpgate/rustc-compat.patch
-@@ -0,0 +1,36 @@
-+diff --git a/warpgate-desktop-ui/src/lib.rs b/warpgate-desktop-ui/src/lib.rs
-+index 2388fd1..5cf89df 100644
-+--- a/warpgate-desktop-ui/src/lib.rs
-++++ b/warpgate-desktop-ui/src/lib.rs
-+@@ -135,19 +135,19 @@ fn render(screen: Screen, tick: u64, text: &str, boxes: Option<CharBoxes>) -> Ve
-+         .max(0);
-+     Image::new(image, Point::new(x0, logo_y))
-+         .draw(&mut fb)
-+-        .into_ok();
-++        .unwrap_or_else(|e| match e {});
-+ 
-+     bouncy_ball::bouncy_ball(tick, cx, cy)
-+         .into_styled(PrimitiveStyle::with_fill(FG))
-+         .draw(&mut fb)
-+-        .into_ok();
-++        .unwrap_or_else(|e| match e {});
-+ 
-+     let style = MonoTextStyle::new(&FONT_10X20, FG);
-+     let mut y = cy + 88;
-+     for line in text.split('\n') {
-+         Text::with_alignment(line, Point::new(cx, y), style, Alignment::Center)
-+             .draw(&mut fb)
-+-            .into_ok();
-++            .unwrap_or_else(|e| match e {});
-+         y += 26;
-+     }
-+ 
-+diff --git a/warpgate-protocol-vnc/src/lib.rs b/warpgate-protocol-vnc/src/lib.rs
-+index 047e7c6..20ed69c 100644
-+--- a/warpgate-protocol-vnc/src/lib.rs
-++++ b/warpgate-protocol-vnc/src/lib.rs
-+@@ -1,3 +1,4 @@
-++#![feature(slice_split_once)]
-+ #![recursion_limit = "256"]
-+ use std::fmt::Debug;
-+ 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599743`
+Commit: `23c68047f8520c41a35347a8ec712a097638b365`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librewolf-unwrapped
+
+https://github.com/user-attachments/assets/768183af-1ba1-4d4b-8008-fe6292b55065
