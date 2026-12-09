@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spsdk-pyocd: 0.3.10 -> 0.3.12
-Date: Wed, 09 Dec 2026 17:31:10 +0000
-Message-ID: <599939.patch.f7e9ebb4da31@nixpkgs.nixlore.dev>
-In-Reply-To: <599939@nixpkgs.nixlore.dev>
-References: <599939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprdynamicmonitors: enable structuredAttrs
+Date: Wed, 09 Dec 2026 17:32:26 +0000
+Message-ID: <599940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599939/commits/f7e9ebb4da3148b5ed41e03b1b5abf9398f3bf49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599940
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spsdk-pyocd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+differs in elf section order
 
-diff --git a/pkgs/development/python-modules/spsdk-pyocd/default.nix b/pkgs/development/python-modules/spsdk-pyocd/default.nix
-index be25a3c09202..b463fe8c32ee 100644
---- a/pkgs/development/python-modules/spsdk-pyocd/default.nix
-+++ b/pkgs/development/python-modules/spsdk-pyocd/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "spsdk-pyocd";
--  version = "0.3.10";
-+  version = "0.3.12";
-   pyproject = true;
- 
-   # Latest tag missing on GitHub
-   src = fetchPypi {
-     pname = "spsdk_pyocd";
-     inherit version;
--    hash = "sha256-JKXrhhTyLFMNs4zZDC3Ke4xWvx33fAMsWNSrfaY5CW8=";
-+    hash = "sha256-EKzfy2CA90jNm15NABf1wiL0pAS+xOmtl3kCYXg9tRM=";
-   };
- 
-   build-system = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599940
+base-commit: 1c3422a68c8da0f44d017d2789366907d44fc06f
