@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cups: 2.4.20 -> 2.4.21
-Date: Wed, 09 Dec 2026 17:28:48 +0000
-Message-ID: <599600.closed.1796837328@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 17:28:53 +0000
+Message-ID: <599600.reopened.1796837333@nixpkgs.nixlore.dev>
 In-Reply-To: <599600@nixpkgs.nixlore.dev>
 References: <599600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
