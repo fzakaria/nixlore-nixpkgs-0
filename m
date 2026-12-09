@@ -1,19 +1,28 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "jhtrace" <jhtrace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] go_1_27: 1.27.4 -> 1.27.5
-Date: Wed, 09 Dec 2026 03:42:39 +0000
-Message-ID: <599655.r6253769023@nixpkgs.nixlore.dev>
-In-Reply-To: <599655@nixpkgs.nixlore.dev>
-References: <599655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uni-algo: 1.2.0 -> 1.7.0
+Date: Wed, 09 Dec 2026 04:25:11 +0000
+Message-ID: <599687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599655#pullrequestreview-6253769023
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599687
+X-GitHub-Login: jhtrace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The upstream repository (uni-algo/uni-algo) appears to be inactive: there have been no commits since January 2024, and an issue asking about its maintenance status (uni-algo/uni-algo#48) has received no response from the maintainer.
 
-built `go` on this commit and `go.tests` on the release-26.11/staging-26.11 merge base on all three major platforms. seems fine.
+This PR switches the source to the maintained fork, jhtrace/uni-algo, and updates the package to 1.7.0. The fork is already used by vcpkg (microsoft/vcpkg#55437).
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Changes:
+
+- Switch `src` to `jhtrace/uni-algo`
+- Update version to 1.7.0
+- Update `meta.homepage` to point to the fork
+- Add `unlicense` and `unicode-30` to `meta.license`
+
+Disclosure: I am the maintainer of the fork.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599687
+base-commit: 98b21369fbd3cdf1acd0de400e39c9e9f52c2be8
