@@ -1,28 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-licenses: drop wrapper
-Date: Tue, 08 Dec 2026 15:01:51 +0000
-Message-ID: <599237.rc4842763221@nixpkgs.nixlore.dev>
-In-Reply-To: <599237.rc4841302905@nixpkgs.nixlore.dev>
-References: <599237@nixpkgs.nixlore.dev> <599237.rc4841302905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2026-07-19 -> 0-unstable-2026-11-04
+Date: Wed, 09 Dec 2026 04:12:59 +0000
+Message-ID: <582257.r6254007716@nixpkgs.nixlore.dev>
+In-Reply-To: <582257@nixpkgs.nixlore.dev>
+References: <582257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237#discussion_r4842763221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582257#pullrequestreview-6254007716
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208150151.p808EMV1MLIiowLwvSVFF6S6u2QsYAtofBr3bzTi7dE@z>
 
-> diff --git a/pkgs/by-name/go/go-licenses/package.nix b/pkgs/by-name/go/go-licenses/package.nix
-> @@ -1,56 +1,33 @@
-> [...]
-> -
-> -    # workaround empty output when GOROOT differs from built environment
-> -    # see https://github.com/google/go-licenses/issues/149
-> +  postBuild = ''
-> +    rm $out/bin/go-licenses
-> +    cp ${lib.getExe go-licenses-unwrapped} $out/bin/go-licenses
->      wrapProgram "$out/bin/go-licenses" \
->        --set GOROOT '${go}/share/go'
+Approved.
 
-Then we add go to aaaaxy instead if necessary. 😅
+LGTM! Tested on x86_64-linux, builds and runs correctly. quake3arena variants fail nixpkgs-review due to retail game data that is needed.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
