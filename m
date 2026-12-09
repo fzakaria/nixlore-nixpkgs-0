@@ -1,39 +1,34 @@
-From: "Tobias Frischmann" <tobias.frischmann@proton.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawy: 1.0.2 -> 1.1.0
-Date: Wed, 09 Dec 2026 07:44:38 +0000
-Message-ID: <599726.patch.6f8edc32f7b8@nixpkgs.nixlore.dev>
-In-Reply-To: <599726@nixpkgs.nixlore.dev>
-References: <599726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedpl: 2022.14.0 -> 2022.15.0
+Date: Wed, 09 Dec 2026 07:44:58 +0000
+Message-ID: <599721.c7544129738@nixpkgs.nixlore.dev>
+In-Reply-To: <599721@nixpkgs.nixlore.dev>
+References: <599721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599726/commits/6f8edc32f7b859a5f3345a25a3e2d3666a259f3c
-X-GitHub-Login: ToBinio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599721#issuecomment-7544129738
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drawy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dr/drawy/package.nix b/pkgs/by-name/dr/drawy/package.nix
-index 8b38a0af1e16..02234ee7f61e 100644
---- a/pkgs/by-name/dr/drawy/package.nix
-+++ b/pkgs/by-name/dr/drawy/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "drawy";
--  version = "1.0.2";
-+  version = "1.1.0";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "graphics";
-     repo = "drawy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lFI4q5/RKA49rcI2iSJuwYfShgOjM+EAfXM+5ZSG8SA=";
-+    hash = "sha256-7eINJjzG7tQGfoUpDsNbhoLexpj5lL6e/qeEhkeMW2g=";
-   };
- 
-   __structuredAttrs = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9c29f46`](https://github.com/Defelo/nixpkgs-review-gha/commit/9c29f460f89e04c9a60a8b9fcb6e314367fa291f))
+
+Command: `nixpkgs-review pr 599721`
+Commit: [`76b8018dcac836db3a193e8b657d52b80e2dbc5b`](https://github.com/NixOS/nixpkgs/commit/76b8018dcac836db3a193e8b657d52b80e2dbc5b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76b8018dcac836db3a193e8b657d52b80e2dbc5b..pull/599721/head))
+Merge: [`dbab53fc57662cc73523a9c0d02b0168456db42e`](https://github.com/NixOS/nixpkgs/commit/dbab53fc57662cc73523a9c0d02b0168456db42e)
+
+Triggered by @github-actions[bot] (41898282)
+Logs: https://github.com/arunoruto/nixpkgs-review-gha/actions/runs/48254250898/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- onedpl
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
