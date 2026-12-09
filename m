@@ -1,69 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus-glib: enable strictDeps, structuredAttrs, modernize
-Date: Wed, 09 Dec 2026 23:16:52 +0000
-Message-ID: <600087.patch.f92e1be2db7a@nixpkgs.nixlore.dev>
-In-Reply-To: <600087@nixpkgs.nixlore.dev>
-References: <600087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] s2n-tls: add crypto backend selection
+Date: Wed, 09 Dec 2026 23:29:02 +0000
+Message-ID: <514447.c7569325977@nixpkgs.nixlore.dev>
+In-Reply-To: <514447@nixpkgs.nixlore.dev>
+References: <514447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600087/commits/f92e1be2db7a8a841ff26f77d324ee0160b4cb52
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514447#issuecomment-7569325977
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbus-glib/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/db/dbus-glib/package.nix b/pkgs/by-name/db/dbus-glib/package.nix
-index 231d0ab12410..11c5193eca46 100644
---- a/pkgs/by-name/db/dbus-glib/package.nix
-+++ b/pkgs/by-name/db/dbus-glib/package.nix
-@@ -9,6 +9,7 @@
-   libiconv,
-   dbus,
-   glib,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -17,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-4/PUSH4og4AHcO1Yme0RG9xLpwVq80olXExGrYokhvM=";
-+    hash = "sha256-4/PUSH4og4AHcO1Yme0RG9xLpwVq80olXExGrYokhvM=";
-   };
- 
-   outputs = [
-@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-   ];
- 
-+  strictDeps = true;
-+
-   configureFlags = [
-     "--exec-prefix=${placeholder "dev"}"
-   ]
-@@ -52,7 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = false;
- 
--  passthru = { inherit dbus glib; };
-+  passthru = {
-+    inherit dbus glib;
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
-+
-+  __structuredAttrs = true;
- 
-   meta = {
-     changelog = "https://gitlab.freedesktop.org/dbus/dbus-glib/-/blob/dbus-glib-${finalAttrs.version}/NEWS";
-@@ -65,5 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "dbus-binding-tool";
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "dbus-glib-1" ];
-   };
- })
+as of https://github.com/NixOS/nixpkgs/commit/3356ce65b594f281719577b902ea0ad9f5275e2a, we now link to aws-lc instead of openssl. since that supports all the features we want from the crypto backend (esp. pqc), i don't think there's a need to make it swappable. it's much easier for us to maintain and test one configuration rather than four, i think.
