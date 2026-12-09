@@ -1,10 +1,12 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lk-jwt-service: 0.10.0 -> 0.10.1
-Date: Wed, 09 Dec 2026 16:12:21 +0000
-Message-ID: <599899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lk-jwt-service: 0.10.0 -> 0.10.1
+Date: Wed, 09 Dec 2026 16:12:22 +0000
+Message-ID: <599899.patch.b8fab6f138b6@nixpkgs.nixlore.dev>
+In-Reply-To: <599899@nixpkgs.nixlore.dev>
+References: <599899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599899/commits/b8fab6f138b65886d4bebeaeec1e8f010641e30f
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,43 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/element-hq/lk-jwt-service/compare/v0.10.0...v0.10.1
 
 Changelog: https://github.com/element-hq/lk-jwt-service/releases/tag/v0.10.1
-
-Fixes https://rustsec.org/advisories/RUSTSEC-2026-0650
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599899
-base-commit: 488c999ffdd388f179d5e0fefa0322a872bbf0e6
+ pkgs/by-name/lk/lk-jwt-service/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lk/lk-jwt-service/package.nix b/pkgs/by-name/lk/lk-jwt-service/package.nix
+index 17088294e4cc..a84045842c8b 100644
+--- a/pkgs/by-name/lk/lk-jwt-service/package.nix
++++ b/pkgs/by-name/lk/lk-jwt-service/package.nix
+@@ -10,7 +10,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lk-jwt-service";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "element-hq";
+     repo = "lk-jwt-service";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wZCIWkq1dwoj0Se86jHw0EIGAFUkiOZ+Dc94oTr+6a0=";
++    hash = "sha256-Ne5NyRX5Vl66mxem9gaaAEYL+zZdbr6MGvB/8solfJk=";
+   };
+ 
+-  cargoHash = "sha256-lUsjLpTYZvPJc3UIxKwiMOiJZb2+w8Ju00gn7wxcVGY=";
++  cargoHash = "sha256-PzixNYycRNz1+3ET7KCyIlYXmVJaJDx/ihWqLAapa0A=";
+ 
+   buildInputs = [
+     aws-lc
