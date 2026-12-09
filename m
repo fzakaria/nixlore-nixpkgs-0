@@ -1,29 +1,31 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gensio: 3.0.2 -> 3.0.5
-Date: Wed, 09 Dec 2026 22:25:02 +0000
-Message-ID: <600057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.weasel: 1.0.1 -> 1.1.0
+Date: Wed, 09 Dec 2026 22:40:00 +0000
+Message-ID: <600064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600057
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600064
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209222502.h5o7uaW5bJifaGiLtV1UYtwD-PyxEit2o4Pw-mfD1DI@z>
+Message-ID: <20261209224000.2FQjWSP2Nx8-AVJ9gORt4vQuGNaCWdh5y_WObwXKxoI@z>
 
-https://github.com/NixOS/nixpkgs/issues/599458 <-Security Issue, consider back porting.
+
+Diff: https://github.com/explosion/weasel/compare/release-v1.0.1...release-v1.1.0
+Changelog: https://github.com/explosion/weasel/releases/tag/release-v1.1.0
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +50,5 @@ https://github.com/NixOS/nixpkgs/issues/599458 <-Security Issue, consider back p
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600057
-base-commit: e1e02aaae6b5505ae6fa93cb14dca75448a91493
+GitHub: https://github.com/NixOS/nixpkgs/pull/600064
+base-commit: fbe7332cde207d806652490ed91c6fc55674e0d0
