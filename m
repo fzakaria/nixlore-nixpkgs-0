@@ -1,33 +1,59 @@
-From: "Skye Soss" <skye@soss.website>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcptrack: fix license
-Date: Wed, 09 Dec 2026 12:25:10 +0000
-Message-ID: <599804.patch.85a120cfe9ae@nixpkgs.nixlore.dev>
-In-Reply-To: <599804@nixpkgs.nixlore.dev>
-References: <599804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vscode: 1.149.0 -> 1.150.0
+Date: Wed, 09 Dec 2026 12:29:07 +0000
+Message-ID: <599805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599804/commits/85a120cfe9ae9f535b22b3123cf66fa61cd26a29
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599805
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Each file's comment header says GPL-2.0-or-later; the COPYING file
-just incorrectly includes the Lesser GPL.
----
- pkgs/by-name/tc/tcptrack/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Backports https://github.com/NixOS/nixpkgs/pull/599795 (vscode from 1.149.0 to 1.150.0 on release-26.05)
 
-diff --git a/pkgs/by-name/tc/tcptrack/package.nix b/pkgs/by-name/tc/tcptrack/package.nix
-index 55b1b2201fa3..e47c70e69c58 100644
---- a/pkgs/by-name/tc/tcptrack/package.nix
-+++ b/pkgs/by-name/tc/tcptrack/package.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs.src.meta) homepage;
-     description = "libpcap based program for live TCP connection monitoring";
-     mainProgram = "tcptrack";
--    license = lib.licenses.lgpl21;
-+    license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.bjornfor ];
-   };
+Since [nixpkgs-commit-check](https://github.com/apps/nixpkgs-commit-check) will probably warn because of the difference between e5fbfc4450e70d1c3c7359bc707c20cf1a233348 and the original commit 59423875ff61a4b6b08975e45a38a49cc6f2ebb9, the reason is that master and 26.1 have dropped x86_64-darwin support, so that line would be missing if not modified.
+
+> Update Visual Studio Code from 1.149.0 to 1.50.0.
+
+> Updates hashes and version for vscode.
+
+Changelog: https://code.visualstudio.com/updates/v1_150 (cherry picked from commit 59423875ff61a4b6b08975e45a38a49cc6f2ebb9)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599805
+base-commit: 309304be1417790fe69b9a8bd319cfa79c1deb61
