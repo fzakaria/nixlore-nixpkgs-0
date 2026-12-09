@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.svelte.svelte-vscode: 110.3.2 -> 110.3.4
-Date: Wed, 09 Dec 2026 20:55:00 +0000
-Message-ID: <599641.merged.1796849700@nixpkgs.nixlore.dev>
-In-Reply-To: <599641@nixpkgs.nixlore.dev>
-References: <599641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bomly: 0.30.1 -> 0.30.2
+Date: Wed, 09 Dec 2026 20:55:54 +0000
+Message-ID: <599628.r6269087122@nixpkgs.nixlore.dev>
+In-Reply-To: <599628@nixpkgs.nixlore.dev>
+References: <599628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599628#pullrequestreview-6269087122
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5db2a187ef3f50fe094b50a5358b74eeb4707996.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
