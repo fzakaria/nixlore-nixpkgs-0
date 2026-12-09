@@ -1,17 +1,17 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lark-oapi: 1.8.0 -> 1.9.0
-Date: Wed, 09 Dec 2026 12:31:56 +0000
-Message-ID: <599738.r6260190281@nixpkgs.nixlore.dev>
-In-Reply-To: <599738@nixpkgs.nixlore.dev>
-References: <599738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: 9.17.0 -> 9.19.0
+Date: Wed, 09 Dec 2026 12:34:09 +0000
+Message-ID: <599705.c7551132664@nixpkgs.nixlore.dev>
+In-Reply-To: <599705@nixpkgs.nixlore.dev>
+References: <599705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599738#pullrequestreview-6260190281
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705#issuecomment-7551132664
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I made a [PR](https://github.com/NixOS/nixpkgs/pull/597298) also updating to 9.19.0, but since this one has some extra stuff I can close mine.
 
-Reviewed-by: knightfemale <knightfemale@users.noreply.github.com>
+If you want, I didn't realise you'd already worked on it. Thank you so much for keeping up with the updates as well!
