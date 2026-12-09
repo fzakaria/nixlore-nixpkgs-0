@@ -1,49 +1,47 @@
-From: "cizordj" <cizordj@users.noreply.github.com>
+From: "cizordj" <32869222+cizordj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainer: remove cizordj
-Date: Wed, 09 Dec 2026 23:42:14 +0000
-Message-ID: <600099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainer: remove cizordj
+Date: Wed, 09 Dec 2026 23:42:15 +0000
+Message-ID: <600099.patch.a9fc5df06fcd@nixpkgs.nixlore.dev>
+In-Reply-To: <600099@nixpkgs.nixlore.dev>
+References: <600099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600099/commits/a9fc5df06fcda8bc9e345cc0e28fb00468c9f93d
 X-GitHub-Login: cizordj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600099
-base-commit: 0c7f0249e11aeb34a77afa8727c22bb3bc3a6ef3
+ maintainers/maintainer-list.nix          | 5 -----
+ pkgs/by-name/so/sonarlint-ls/package.nix | 1 -
+ 2 files changed, 6 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 915e13a726ef..bf37b31cd487 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5548,11 +5548,6 @@
+     githubId = 114656678;
+     name = "Gabriel Hosquet";
+   };
+-  cizordj = {
+-    github = "cizordj";
+-    githubId = 32869222;
+-    name = "Cézar Augusto";
+-  };
+   cizra = {
+     email = "todurov+nix@gmail.com";
+     github = "cizra";
+diff --git a/pkgs/by-name/so/sonarlint-ls/package.nix b/pkgs/by-name/so/sonarlint-ls/package.nix
+index 0f31578d6a5d..cd834722a6d6 100644
+--- a/pkgs/by-name/so/sonarlint-ls/package.nix
++++ b/pkgs/by-name/so/sonarlint-ls/package.nix
+@@ -107,7 +107,6 @@ maven.buildMavenPackage rec {
+     license = lib.licenses.lgpl3;
+     maintainers = with lib.maintainers; [
+       tricktron
+-      cizordj
+     ];
+   };
+ }
