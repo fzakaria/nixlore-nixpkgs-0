@@ -1,21 +1,19 @@
-From: "benknight135" <benknight135@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] playwright: 1.64.1 -> 1.65.2, python3Packages.playwright: 1.64.0 -> 1.65.3, playwright-mcp: 0.0.83 -> 0.0.84
-Date: Wed, 09 Dec 2026 18:18:31 +0000
-Message-ID: <594554.c7561318308@nixpkgs.nixlore.dev>
-In-Reply-To: <594554@nixpkgs.nixlore.dev>
-References: <594554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: fetch source from git
+Date: Wed, 09 Dec 2026 18:19:38 +0000
+Message-ID: <599947.r6266568400@nixpkgs.nixlore.dev>
+In-Reply-To: <599947@nixpkgs.nixlore.dev>
+References: <599947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594554#issuecomment-7561318308
-X-GitHub-Login: benknight135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599947#pullrequestreview-6266568400
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @jas7457 I don't have merge rights, you can try and ask others to review and merge in https://discourse.nixos.org/t/prs-ready-for-review/3032 or matrix nixos chat I guess
-> 
-> 
-> 
-> Thanks, I made a post on the discourse!
+Approved.
 
-Thanks for posting that! Any chance you can edit the post to make it clear this is important as the version includes multiple security fixes in chrome shipped with playwright.
+Downloads [through their forge API](https://librewolf.dev/api/packages/librewolf/generic/librewolf-source/162.0-1/librewolf-162.0-1.source.tar.gz) still function without any issue. Following the thread we could also try to switch to http://dl.librewolf.net ([example](http://dl.librewolf.net/librewolf-source/162.0-1/librewolf-162.0-1.source.tar.gz)) in the future, though it's pre-patched.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
