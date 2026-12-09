@@ -1,68 +1,18 @@
-From: "Max" <max@dyren.de>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.149.0 -> 1.150.0
-Date: Wed, 09 Dec 2026 13:02:44 +0000
-Message-ID: <599821.patch.ab719201c016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] vscode: 1.149.0 -> 1.150.0
+Date: Wed, 09 Dec 2026 13:03:22 +0000
+Message-ID: <599821.c7551898067@nixpkgs.nixlore.dev>
 In-Reply-To: <599821@nixpkgs.nixlore.dev>
 References: <599821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599821/commits/ab719201c01604664498f6d410d0bc240c0f5464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599821#issuecomment-7551898067
 X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209130322.2_kDtR2ap3-OxmM6E2gChPRcP5fCrUN_Gv4fMmG4qSY@z>
 
-Update Visual Studio Code from 1.149.0 to 1.50.0.
+~~Please only merge this after [https://github.com/NixOS/nixpkgs/pull/599795](https://github.com/NixOS/nixpkgs/pull/599795?utm_source) has been merged.~~
 
-Updates hashes and version for vscode.
-
-Changelog: https://code.visualstudio.com/updates/v1_150
-(cherry picked from commit 59423875ff61a4b6b08975e45a38a49cc6f2ebb9)
----
- pkgs/applications/editors/vscode/vscode.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 6956fa690542..9d7101d799c8 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -34,16 +34,16 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-8d7TcQT14SHUdSVlk79H3ohjrUBCN+jHEQ2O31ThnUY=";
--      aarch64-linux = "sha256-DPPtqhD3Z6hFSu8e37DAxznvU5TaRwIQpx3/jQL7IQo=";
--      aarch64-darwin = "sha256-XpPlUf77YObtonZrWn4E+Fa1ELudVammeDpKSD26Y7A=";
--      armv7l-linux = "sha256-haOwVFvl4qcYmh37oeO47ekOfelxB3lL7JRvsKkRMjI=";
-+      x86_64-linux = "sha256-7smy/vfyAuqWTCn0rSegkl9ZgOS5kyIHplVc2HVmEQU=";
-+      aarch64-linux = "sha256-Wro8LRO+NwDwtp4zRo1jub6OzNHiO1t9TcsxYjibGFg=";
-+      aarch64-darwin = "sha256-MakN3v5oqV62Fkqm406fy/Vlyg/VAPkTX8hWKf8aijM=";
-+      armv7l-linux = "sha256-JEiDAL4bAFehxjGnOZHg2q3yqHKud/Xk3R2hJPzP62U=";
-     }
-     .${system} or throwSystem;
- 
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.149.0";
-+  version = "1.150.0";
- 
-   # The update server (update.code.visualstudio.com) expects the version path
-   # segment in X.Y.Z form, so we normalize X.Y to X.Y.0 (e.g. "1.110" → "1.110.0").
-@@ -51,7 +51,7 @@ let
-   downloadVersion = lib.versions.pad 3 version;
- 
-   # This is used for VS Code - Remote SSH test
--  rev = "fd90a6deb021003d28f232fd2199a70348aa3d28";
-+  rev = "c1c08d4bc39acf595a956a93846b9cd257d466af";
- in
- buildVscode {
-   pname = "vscode" + lib.optionalString isInsiders "-insiders";
-@@ -84,7 +84,7 @@ buildVscode {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      hash = "sha256-nVPnIyO3apIStrwP/06xZ6BDEurJiJWJx1RgYLMLzrw=";
-+      hash = "sha256-6XgNoOUxh7dUkIUCw8ugGNmyVswk64bfYQeZxlnWaVo=";
-     };
-     stdenv = stdenvNoCC;
-   };
+~~You can run `gh pr ready` once 599795 has been merged (if committers are allowed to do that, I'm not sure). If that's not possible, just ping me.~~
