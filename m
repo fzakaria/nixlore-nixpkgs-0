@@ -1,19 +1,63 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SaherSec" <SaherSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] perlPackages.URI: 5.21 -> 5.36, perlPackages.MIMEBase32: init at 1.303
-Date: Wed, 09 Dec 2026 16:13:18 +0000
-Message-ID: <590483.r6264346230@nixpkgs.nixlore.dev>
-In-Reply-To: <590483@nixpkgs.nixlore.dev>
-References: <590483@nixpkgs.nixlore.dev>
+Subject: nixos/cosmic: `fonts.packages` (fira, open-sans) can't be excluded
+Date: Wed, 09 Dec 2026 16:22:05 +0000
+Message-ID: <599903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590483#pullrequestreview-6264346230
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599903
+X-GitHub-Login: SaherSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Summary
 
-LGTM
+`nixos/modules/services/desktop-managers/cosmic.nix` adds three fonts to
+`fonts.packages` unconditionally:
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+```nix
+fonts.packages = with pkgs; [
+  fira
+  noto-fonts
+  open-sans
+];
+```
+
+`environment.cosmic.excludePackages` only filters `environment.systemPackages`,
+so a system that themes COSMIC with other fonts carries them anyway. Fira
+alone is 104 MB:
+
+| Package (nixos-26.11, `8ffbc60`) | Closure size |
+|---|---|
+| `fira-4.301` | 104 056 896 B |
+| `open-sans-1.11` | 2 873 368 B |
+| `noto-fonts-2026.11.01` | 51 461 664 B |
+
+The only way out today is `fonts.packages = lib.mkForce [ … ]`, which also
+silently drops every font that other modules or the user's own config add.
+
+## Proposal
+
+Run the list through the same filter as the packages, so the existing option
+covers it:
+
+```nix
+fonts.packages = utils.removePackagesByName (with pkgs; [
+  fira
+  noto-fonts
+  open-sans
+]) config.environment.cosmic.excludePackages;
+```
+
+Then `environment.cosmic.excludePackages = [ pkgs.fira pkgs.open-sans ];`
+works as users expect. The defaults don't change. (A separate
+`services.desktopManager.cosmic.fonts.enable` option would also work; reusing
+`excludePackages` needs no new option.)
+
+## Versions
+
+- nixpkgs `nixos-26.11` at `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`
+- COSMIC 1.11
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/599903
