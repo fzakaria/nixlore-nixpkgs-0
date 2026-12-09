@@ -1,94 +1,42 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] aurelia: init at 0.5.7
-Date: Wed, 09 Dec 2026 16:42:43 +0000
-Message-ID: <599916.patch.ce29a9404305@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] rust-analyzer-unwrapped: 2026-11-30 -> 2026-12-07
+Date: Wed, 09 Dec 2026 16:42:44 +0000
+Message-ID: <599916.patch.25d0b8a54007@nixpkgs.nixlore.dev>
 In-Reply-To: <599916@nixpkgs.nixlore.dev>
 References: <599916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/ce29a9404305c80692629dc6e9a01eea9a0a01f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/25d0b8a54007412c97c707c8428653d684b4f9df
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Drackrath/Aurelia/releases/tag/v0.5.7
+Changes: https://github.com/rust-lang/rust-analyzer/releases/2026-12-07
 ---
- pkgs/by-name/au/aurelia/package.nix | 68 +++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/au/aurelia/package.nix
+ pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/au/aurelia/package.nix b/pkgs/by-name/au/aurelia/package.nix
-new file mode 100644
-index 000000000000..bb017d8c0775
---- /dev/null
-+++ b/pkgs/by-name/au/aurelia/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPackages_1_100,
-+  fetchFromGitHub,
-+  aws-lc,
-+  cacert,
-+  dbus,
-+  nix-update-script,
-+  pkg-config,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+  xz,
-+}:
-+
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "aurelia";
-+  version = "0.5.7";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Drackrath";
-+    repo = "Aurelia";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9qgTdFaGWKDVGnhFx0dJqJnoEQJvC88V8uy8uSgIaeA=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    aws-lc
-+    dbus
-+    xz
-+  ];
-+
-+  cargoHash = "sha256-eNpYSVqWdFI/Lt6ys+ttVtN6oPRz+Dg0NUekZ4oGHFQ=";
-+
-+  nativeCheckInputs = [
-+    cacert
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  # Tests start HTTP servers on localhost
-+  __darwinAllowLocalNetworking = true;
-+
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Calls /usr/bin/plutil, which isn't available in the sandbox
-+    "--skip=launch::stages::resolve_components::tests::app_bundle::native_runner_reads_binary_info_plists"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  checkType = "debug";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Headless command-line Steam client";
-+    homepage = "https://github.com/Drackrath/Aurelia";
-+    changelog = "https://github.com/Drackrath/Aurelia/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "aurelia";
-+  };
-+})
+diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+index 87bf7440a2d3..66e4f33c4b65 100644
+--- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
++++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+@@ -15,15 +15,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-analyzer-unwrapped";
+-  version = "2026-11-30";
++  version = "2026-12-07";
+ 
+-  cargoHash = "sha256-g8f03wFX0mO3viuk/9E1VzsY9MqhtXkFlx5kvJZdxcU=";
++  cargoHash = "sha256-fNsGx1llOkvN7ojjNwoCSpCTDGt0zr3JGYUZEETQrZk=";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rust-analyzer";
+     rev = finalAttrs.version;
+-    hash = "sha256-KE1qmB81n6AhfKj6s+ARLYb2W51zkoe9eNCqB/orgso=";
++    hash = "sha256-fNGYi66o5X8i9zzaIiTPjlUW5mekpgVaQsP/JjhEMxU=";
+   };
+ 
+   cargoBuildFlags = [
