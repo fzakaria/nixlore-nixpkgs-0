@@ -1,17 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-security: 5.8.2 -> 5.9.4
-Date: Wed, 09 Dec 2026 18:54:57 +0000
-Message-ID: <599951.c7562288754@nixpkgs.nixlore.dev>
-In-Reply-To: <599951@nixpkgs.nixlore.dev>
-References: <599951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] descent3-unwrapped: 1.5.0-beta-unstable-2026-11-10 -> 1.5.0-beta-unstable-2026-11-24
+Date: Wed, 09 Dec 2026 18:55:06 +0000
+Message-ID: <597444.r6267147988@nixpkgs.nixlore.dev>
+In-Reply-To: <597444@nixpkgs.nixlore.dev>
+References: <597444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599951#issuecomment-7562288754
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597444#pullrequestreview-6267147988
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then this pr and #578423 should only be merged when Pgadmin4 works with the newer version.
+Approved.
 
-Having a separate version of flask-security can't be the answer either.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
