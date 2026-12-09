@@ -1,15 +1,23 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code: fix build on darwin
-Date: Wed, 09 Dec 2026 16:38:06 +0000
-Message-ID: <598112.merged.1796834286@nixpkgs.nixlore.dev>
-In-Reply-To: <598112@nixpkgs.nixlore.dev>
-References: <598112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liblo: 0.35 -> 0.36
+Date: Wed, 09 Dec 2026 16:38:13 +0000
+Message-ID: <599679.rc4860060827@nixpkgs.nixlore.dev>
+In-Reply-To: <599679.patch.823645b7c0fe@nixpkgs.nixlore.dev>
+References: <599679@nixpkgs.nixlore.dev> <599679.patch.823645b7c0fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598112
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679#discussion_r4860060827
+X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab3a2bc5c95a2f134b384a093d076eebaf7a2c0a.
+> diff --git a/pkgs/development/python-modules/pyliblo3/default.nix b/pkgs/development/python-modules/pyliblo3/default.nix
+> @@ -39,6 +39,9 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "pyliblo3" ];
+>  
+> +  # The unit tests bind UDP and TCP sockets.
+> +  __darwinAllowLocalNetworking = true;
+
+Did building pyliblo work before you added this or was this added to try to make it compile? There's still a build fail that needs to be resolved.
