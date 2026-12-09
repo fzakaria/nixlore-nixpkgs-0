@@ -1,34 +1,17 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminer: 6.3.1 -> 6.3.2
-Date: Wed, 09 Dec 2026 21:46:13 +0000
-Message-ID: <600033.c7566855739@nixpkgs.nixlore.dev>
-In-Reply-To: <600033@nixpkgs.nixlore.dev>
-References: <600033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cartopy: fix build
+Date: Wed, 09 Dec 2026 21:46:26 +0000
+Message-ID: <517131.c7566861000@nixpkgs.nixlore.dev>
+In-Reply-To: <517131@nixpkgs.nixlore.dev>
+References: <517131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600033#issuecomment-7566855739
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517131#issuecomment-7566861000
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I looked into this a little and it seems the tests are right to fail here: Cartopy 0.25.0 should not be used with PROJ 9.8, due to an underlying change that would silently give wrong results (drawing data up to 24km off).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600033 --tests`
-Commit: `1f39935486fc4d65d987ddeefbd0a34f490ab9b1`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- adminer
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- adminer
+The right fix appears to be upgrading to Cartopy 0.26.0 to pick up the fix in https://github.com/SciTools/cartopy/pull/2653
