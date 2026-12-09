@@ -1,17 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {s2n-tls,aws-c-cal}: build against aws-lc
-Date: Wed, 09 Dec 2026 19:53:11 +0000
-Message-ID: <599961.c7563825980@nixpkgs.nixlore.dev>
-In-Reply-To: <599961@nixpkgs.nixlore.dev>
-References: <599961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-cli: 1.1.16919734 -> 1.1.17123800
+Date: Wed, 09 Dec 2026 19:53:14 +0000
+Message-ID: <599895.merged.1796845994@nixpkgs.nixlore.dev>
+In-Reply-To: <599895@nixpkgs.nixlore.dev>
+References: <599895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599961#issuecomment-7563825980
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599895
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do note that aws-c-io doesn't currently use s2n on Darwin, even though it's built against it. Without a magic env variable it fell back to apple SecureTransport as of a couple of months ago when we had to patch it due to fork safety reasons.
-
-Since SecureTransport doesn't even support TLS 1.3 it seems like a more pressing matter?
+Merged into master as 993317911c5e3d2a38cf434524a28ac5bdcee2c7.
