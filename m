@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-11-29 -> 0-unstable-2026-12-04
-Date: Wed, 09 Dec 2026 09:53:17 +0000
-Message-ID: <599495.merged.1796809997@nixpkgs.nixlore.dev>
-In-Reply-To: <599495@nixpkgs.nixlore.dev>
-References: <599495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.82.6 -> 15.84.7
+Date: Wed, 09 Dec 2026 11:02:53 +0000
+Message-ID: <599381.c7548877724@nixpkgs.nixlore.dev>
+In-Reply-To: <599381@nixpkgs.nixlore.dev>
+References: <599381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599495
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599381#issuecomment-7548877724
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc8a66cc0c3aa69bf030fa56206eb035b76a89d7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8151
