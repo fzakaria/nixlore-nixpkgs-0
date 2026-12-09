@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftpgo: 2.7.6 -> 2.8.0
-Date: Wed, 09 Dec 2026 20:57:54 +0000
-Message-ID: <599643.merged.1796849874@nixpkgs.nixlore.dev>
-In-Reply-To: <599643@nixpkgs.nixlore.dev>
-References: <599643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uproot: 5.7.7 -> 5.7.9
+Date: Wed, 09 Dec 2026 20:58:18 +0000
+Message-ID: <599854.r6269122013@nixpkgs.nixlore.dev>
+In-Reply-To: <599854@nixpkgs.nixlore.dev>
+References: <599854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599643
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599854#pullrequestreview-6269122013
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0494bfbeecf465c5e0c87718f08129bd93ba97ce.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
