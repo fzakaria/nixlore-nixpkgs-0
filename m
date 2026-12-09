@@ -1,53 +1,49 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noctalia: drop released patch for tomlplusplus compat
-Date: Wed, 09 Dec 2026 00:18:41 +0000
-Message-ID: <599645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noctalia: drop released patch for tomlplusplus compat
+Date: Wed, 09 Dec 2026 00:18:42 +0000
+Message-ID: <599645.patch.d17d4d68d6be@nixpkgs.nixlore.dev>
+In-Reply-To: <599645@nixpkgs.nixlore.dev>
+References: <599645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599645/commits/d17d4d68d6be8fd27e6238db93c19eaf165d5d00
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0cb937470e9c8ac67ae58c38c26fb5ba5463f57a was merged just hours before c65549689aa2d279a95e14fd4f94244bd3f7ca53 was made, so the latter didn't have the patch in its parent and see it needed to be removed.
-
-ref #599442, #591380
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+0cb937470e9c8ac67ae58c38c26fb5ba5463f57a was merged just hours before
+c65549689aa2d279a95e14fd4f94244bd3f7ca53 was made, so the latter didn't
+have the patch in its parent and see it needed to be removed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599645
-base-commit: 932beb3c4f0c059cbe27a3248bac382178873b47
+ pkgs/by-name/no/noctalia/package.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
+index ba6c2a29d632..6c0d1c953f57 100644
+--- a/pkgs/by-name/no/noctalia/package.nix
++++ b/pkgs/by-name/no/noctalia/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch2,
+   nix-update-script,
+ 
+   # build
+@@ -68,15 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-cYii5OGvs1KscSM72T1zr0BuTxSM6OyaRiGtIzCTwxs=";
+   };
+ 
+-  patches = [
+-    # See https://github.com/noctalia-dev/noctalia/pull/5507
+-    (fetchpatch2 {
+-      name = "noctalia-tomlplusplus-3.5.0-compat.patch";
+-      url = "https://github.com/noctalia-dev/noctalia/commit/3f790cf06ebc93284e571f43100e07cef3c8af0f.diff?full_index=1";
+-      hash = "sha256-9kbqfImN5//uZGLCSQbyqxzBmUV2i1wKDdCl6EERFms=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
