@@ -1,51 +1,69 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus-glib: enable strictDeps, structuredAttrs, modernize
-Date: Wed, 09 Dec 2026 23:16:51 +0000
-Message-ID: <600087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus-glib: enable strictDeps, structuredAttrs, modernize
+Date: Wed, 09 Dec 2026 23:16:52 +0000
+Message-ID: <600087.patch.b8e6ef359b20@nixpkgs.nixlore.dev>
+In-Reply-To: <600087@nixpkgs.nixlore.dev>
+References: <600087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600087/commits/b8e6ef359b201b2ce06913b66ae868dededce95d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes of the `$out` and `$devdoc` outputs, only path changes in `$dev`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600087
-base-commit: 7d26b50821033c791dc15ad0072477eaf9ad7563
+ pkgs/by-name/db/dbus-glib/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbus-glib/package.nix b/pkgs/by-name/db/dbus-glib/package.nix
+index 231d0ab12410..11c5193eca46 100644
+--- a/pkgs/by-name/db/dbus-glib/package.nix
++++ b/pkgs/by-name/db/dbus-glib/package.nix
+@@ -9,6 +9,7 @@
+   libiconv,
+   dbus,
+   glib,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -17,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-4/PUSH4og4AHcO1Yme0RG9xLpwVq80olXExGrYokhvM=";
++    hash = "sha256-4/PUSH4og4AHcO1Yme0RG9xLpwVq80olXExGrYokhvM=";
+   };
+ 
+   outputs = [
+@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+   ];
+ 
++  strictDeps = true;
++
+   configureFlags = [
+     "--exec-prefix=${placeholder "dev"}"
+   ]
+@@ -52,7 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = false;
+ 
+-  passthru = { inherit dbus glib; };
++  passthru = {
++    inherit dbus glib;
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
++
++  __structuredAttrs = true;
+ 
+   meta = {
+     changelog = "https://gitlab.freedesktop.org/dbus/dbus-glib/-/blob/dbus-glib-${finalAttrs.version}/NEWS";
+@@ -65,5 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "dbus-binding-tool";
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "dbus-glib-1" ];
+   };
+ })
