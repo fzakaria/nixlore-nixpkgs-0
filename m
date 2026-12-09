@@ -1,52 +1,103 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mistral-vibe: 3.1.5 -> 3.2.2
-Date: Wed, 09 Dec 2026 21:00:52 +0000
-Message-ID: <600018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.agent-client-protocol: 0.12.1 -> 1.0.0
+Date: Wed, 09 Dec 2026 21:00:53 +0000
+Message-ID: <600018.patch.1d46b4ef6f65@nixpkgs.nixlore.dev>
+In-Reply-To: <600018@nixpkgs.nixlore.dev>
+References: <600018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600018/commits/1d46b4ef6f65bbe9cdea513a8a8fb67cadb86d17
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mistralai/mistral-vibe/compare/v3.1.5...v3.2.2
-Changelog: https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.2
+Diff:
+https://github.com/agentclientprotocol/python-sdk/compare/0.12.1...1.0.0
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/agentclientprotocol/python-sdk/releases/tag/1.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600018
-base-commit: 2e95d8fb37d4553358174119f4435e46c71d349d
+ .../agent-client-protocol/default.nix         | 33 ++++++++++++++-----
+ 1 file changed, 25 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
+index 3a1703ce8557..d25a7e8ffd02 100644
+--- a/pkgs/development/python-modules/agent-client-protocol/default.nix
++++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
+@@ -8,11 +8,13 @@
+ 
+   # dependencies
+   pydantic,
++  pydantic-core,
+ 
+   # optional-dependencies
+-  h2,
+-  httpx,
++  httpx2,
++  logfire,
+   opentelemetry-sdk,
++  starlette,
+   websockets,
+ 
+   # tests
+@@ -23,32 +25,42 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "agent-client-protocol";
+-  version = "0.12.1";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "agentclientprotocol";
+     repo = "python-sdk";
+     tag = finalAttrs.version;
+-    hash = "sha256-GBMzhDHOiXGQDyHtDEBpGL4SH/I16Zh/QMePhiLHJSE=";
++    hash = "sha256-p7Q796nFjuutBb6/cfJ799vTJU2LSbDq/8CNdbnFX9E=";
+   };
+ 
+   build-system = [
+     pdm-backend
+   ];
+ 
++  # pyproject.toml still says 0.12.1
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        'version = "0.12.1"' \
++        'version = "${finalAttrs.version}"'
++  '';
++
+   dependencies = [
+     pydantic
++    pydantic-core
+   ];
+ 
+   optional-dependencies = {
+     http = [
+-      h2
+-      httpx
++      httpx2
++      starlette
+       websockets
+-    ];
++    ]
++    ++ httpx2.optional-dependencies.http2;
+     logfire = [
+-      # logfire (unpackaged)
++      logfire
+       opentelemetry-sdk
+     ];
+   };
+@@ -67,6 +79,11 @@ buildPythonPackage (finalAttrs: {
+     "test_spawn_agent_process_roundtrip"
+   ];
+ 
++  disabledTestPaths = [
++    # Tests the schema code generator (requires datamodel-code-generator)
++    "tests/test_gen_all.py"
++  ];
++
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = {
