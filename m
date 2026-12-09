@@ -1,101 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxqt.lxqt-clip: init at 2.5.0
-Date: Wed, 09 Dec 2026 18:05:20 +0000
-Message-ID: <599953.patch.c568d65afdd0@nixpkgs.nixlore.dev>
-In-Reply-To: <599953@nixpkgs.nixlore.dev>
-References: <599953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyberia: 0.2.8 -> 0.3.0
+Date: Wed, 09 Dec 2026 18:05:22 +0000
+Message-ID: <599117.c7560965384@nixpkgs.nixlore.dev>
+In-Reply-To: <599117@nixpkgs.nixlore.dev>
+References: <599117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599953/commits/c568d65afdd0e5e9efdaa993a296be73e1202720
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599117#issuecomment-7560965384
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lxqt/default.nix           |  2 +
- pkgs/desktops/lxqt/lxqt-clip/default.nix | 55 ++++++++++++++++++++++++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/desktops/lxqt/lxqt-clip/default.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
-index f55995fe7307..a89098d7bb4a 100644
---- a/pkgs/desktops/lxqt/default.nix
-+++ b/pkgs/desktops/lxqt/default.nix
-@@ -54,6 +54,7 @@ let
-       qps = callPackage ./qps { };
-       screengrab = callPackage ./screengrab { };
-       qlipper = callPackage ./qlipper { };
-+      lxqt-clip = callPackage ./lxqt-clip { };
-       lxqt-archiver = callPackage ./lxqt-archiver { };
-       xdg-desktop-portal-lxqt = callPackage ./xdg-desktop-portal-lxqt { };
- 
-@@ -107,6 +108,7 @@ let
-         qterminal
-         obconf-qt
-         lximage-qt
-+        lxqt-clip
-         lxqt-archiver
- 
-         ### QtDesktop project
-diff --git a/pkgs/desktops/lxqt/lxqt-clip/default.nix b/pkgs/desktops/lxqt/lxqt-clip/default.nix
-new file mode 100644
-index 000000000000..57b9e288c326
---- /dev/null
-+++ b/pkgs/desktops/lxqt/lxqt-clip/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  kwindowsystem,
-+  kguiaddons,
-+  liblxqt,
-+  libqtxdg,
-+  lxqt-build-tools,
-+  lxqt-themes,
-+  qtsvg,
-+  qttools,
-+  qtwayland,
-+  wrapQtAppsHook,
-+  gitUpdater,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "lxqt-clip";
-+  version = "2.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "lxqt";
-+    repo = "lxqt-clip";
-+    rev = version;
-+    hash = "sha256-g+gv4OJhqyUvPcpD7tXR6DovwROCUPB7k7M6HAaRI80=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    lxqt-build-tools
-+    qttools
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    kwindowsystem
-+    kguiaddons
-+    liblxqt
-+    libqtxdg
-+    qtsvg
-+    qtwayland
-+  ];
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    homepage = "https://github.com/lxqt/lxqt-clip";
-+    description = "LXQt clipboard history applet";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    teams = [ lib.teams.lxqt ];
-+  };
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599117`
+Commit: [`96b11b711408b09e86f5068c4effd34aa3ea863d`](https://github.com/NixOS/nixpkgs/commit/96b11b711408b09e86f5068c4effd34aa3ea863d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96b11b711408b09e86f5068c4effd34aa3ea863d..pull/599117/head))
+Merge: [`6ef9b5ac0e93623d9fc6bdfea08ca36b3e39c442`](https://github.com/NixOS/nixpkgs/commit/6ef9b5ac0e93623d9fc6bdfea08ca36b3e39c442)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/48366299328/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cyberia
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cyberia
