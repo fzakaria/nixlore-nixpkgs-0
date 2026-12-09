@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] ghc/bootstrap: add GHC 6.12.3
-Date: Wed, 09 Dec 2026 16:32:19 +0000
-Message-ID: <599909.patch.e956d51bdacb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] ghc/bootstrap: add GHC 7.4.2
+Date: Wed, 09 Dec 2026 16:32:20 +0000
+Message-ID: <599909.patch.a4d4a1c9becb@nixpkgs.nixlore.dev>
 In-Reply-To: <599909@nixpkgs.nixlore.dev>
 References: <599909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599909/commits/e956d51bdacb8d1105a924e2f49ebba4b48547fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599909/commits/a4d4a1c9becb7781fbd5df1d63719e480773faa5
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- .../compilers/ghc/bootstrap/6.12.3/build.mk   | 25 +++++++++++++++++++
- .../ghc/bootstrap/6.12.3/default.nix          | 25 +++++++++++++++++++
- .../6.12.3/rts-gnuc-visibility.patch          | 16 ++++++++++++
+ .../compilers/ghc/bootstrap/7.4.2/build.mk    | 23 +++++++++++++++
+ .../compilers/ghc/bootstrap/7.4.2/default.nix | 29 +++++++++++++++++++
  .../compilers/ghc/bootstrap/default.nix       |  1 +
- 4 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/compilers/ghc/bootstrap/6.12.3/build.mk
- create mode 100644 pkgs/development/compilers/ghc/bootstrap/6.12.3/default.nix
- create mode 100644 pkgs/development/compilers/ghc/bootstrap/6.12.3/rts-gnuc-visibility.patch
+ 3 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/compilers/ghc/bootstrap/7.4.2/build.mk
+ create mode 100644 pkgs/development/compilers/ghc/bootstrap/7.4.2/default.nix
 
-diff --git a/pkgs/development/compilers/ghc/bootstrap/6.12.3/build.mk b/pkgs/development/compilers/ghc/bootstrap/6.12.3/build.mk
+diff --git a/pkgs/development/compilers/ghc/bootstrap/7.4.2/build.mk b/pkgs/development/compilers/ghc/bootstrap/7.4.2/build.mk
 new file mode 100644
-index 000000000000..1f5a758bf72f
+index 000000000000..318d7ce352e1
 --- /dev/null
-+++ b/pkgs/development/compilers/ghc/bootstrap/6.12.3/build.mk
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/compilers/ghc/bootstrap/7.4.2/build.mk
+@@ -0,0 +1,23 @@
 +# A registerised compiler with the native code generator, without GHCi,
-+# profiling or documentation.  Stage 1 is compiled by the unregisterised boot
-+# compiler via C, and everything stage 1 compiles is native code.
++# profiling or documentation
 +GhcUnregisterised = NO
 +GhcWithNativeCodeGen = YES
 +GhcWithInterpreter = NO
@@ -49,71 +46,52 @@ index 000000000000..1f5a758bf72f
 +GhcStage2HcOpts = -O -fasm
 +GhcLibHcOpts = -O -fasm
 +
-+# C flags for 2010 C, and -fwrapv for the C the unregisterised boot compiler
-+# generates
++# C flags for 2012 C, and -fwrapv for any C the compilers generate
 +SRC_HC_OPTS = -H64m -O -optc-std=gnu89 -optc-fpermissive -optc-w -optc-fwrapv
 +SRC_CC_OPTS += -std=gnu89 -fpermissive -w -fwrapv
 +SRC_HSC2HS_OPTS += --cflag=-std=gnu89 --cflag=-fpermissive --cflag=-w
-diff --git a/pkgs/development/compilers/ghc/bootstrap/6.12.3/default.nix b/pkgs/development/compilers/ghc/bootstrap/6.12.3/default.nix
+diff --git a/pkgs/development/compilers/ghc/bootstrap/7.4.2/default.nix b/pkgs/development/compilers/ghc/bootstrap/7.4.2/default.nix
 new file mode 100644
-index 000000000000..f08ffd15d724
+index 000000000000..fc894058cf95
 --- /dev/null
-+++ b/pkgs/development/compilers/ghc/bootstrap/6.12.3/default.nix
-@@ -0,0 +1,25 @@
-+# GHC 6.12.3 built by GHC 6.10.4, the first release of the ghc.mk build
-+# system and the first registerised GHC of the chain: the native code
-+# generator, without GHCi or profiling (build.mk).  The tarball's generated
-+# parsers and lexers are used as shipped.
++++ b/pkgs/development/compilers/ghc/bootstrap/7.4.2/default.nix
+@@ -0,0 +1,29 @@
++# GHC 7.4.2 built by GHC 6.12.3: registerised with the native code generator,
++# without GHCi or profiling (build.mk).  7.4.2 asks for a 6.12 or later as the
++# bootstrapping compiler, so 7.0 and 7.2 are skipped.  The tarball's
++# generated parsers and lexers are used as shipped.
 +{
 +  mkGhc,
 +  ncurses,
 +  gmp,
-+  ghc6104,
++  ghc6123,
 +}:
 +
 +mkGhc {
-+  version = "6.12.3";
-+  hash = "sha256-bL2+QVAR8sfRXk2FB1jY05P3Bhe4jLMjfSxgK7YOXmg=";
-+  boot = ghc6104;
++  version = "7.4.2";
++  hash = "sha256-8u4SiaM8xwU5KHEphBrMfq8WESu2DFm1pu6RiHv9g20=";
++  boot = ghc6123;
 +  buildMk = ./build.mk;
 +  configureCFlags = "-std=gnu89 -fpermissive -w";
 +
-+  patches = [ ./rts-gnuc-visibility.patch ];
++  # The tarball comes with utils/ghc-pwd/dist-boot, a ghc-pwd binary built by
++  # the release's own GHC.  configure rebuilds it anyway.
++  postUnpack = ''
++    rm -r "$sourceRoot/utils/ghc-pwd/dist-boot"
++  '';
 +
 +  buildInputs = [
 +    gmp
 +    ncurses
 +  ];
 +}
-diff --git a/pkgs/development/compilers/ghc/bootstrap/6.12.3/rts-gnuc-visibility.patch b/pkgs/development/compilers/ghc/bootstrap/6.12.3/rts-gnuc-visibility.patch
-new file mode 100644
-index 000000000000..5d60f2440c46
---- /dev/null
-+++ b/pkgs/development/compilers/ghc/bootstrap/6.12.3/rts-gnuc-visibility.patch
-@@ -0,0 +1,16 @@
-+Rts.h defines BEGIN_RTS_PRIVATE and END_RTS_PRIVATE as "#pragma GCC
-+visibility" lines for gcc 5 and later, which did not exist in 2010.  A
-+directive cannot come from a macro expansion, so every use fails to compile.
-+Take the branch every gcc of the time took.
-+
-+--- a/includes/Rts.h
-++++ b/includes/Rts.h
-+@@ -57,7 +57,7 @@
-+ #define RTS_PRIVATE  /* disabled: RTS_PRIVATE */
-+ #endif
-+ 
-+-#if __GNUC__ > 4
-++#if 0
-+ #define BEGIN_RTS_PRIVATE #pragma GCC visibility push(hidden)
-+ #define END_RTS_PRIVATE   #pragma GCC visibility pop
-+ #else
 diff --git a/pkgs/development/compilers/ghc/bootstrap/default.nix b/pkgs/development/compilers/ghc/bootstrap/default.nix
-index 9b68811a200f..d22234775a79 100644
+index d22234775a79..145c8579d8c2 100644
 --- a/pkgs/development/compilers/ghc/bootstrap/default.nix
 +++ b/pkgs/development/compilers/ghc/bootstrap/default.nix
-@@ -43,4 +43,5 @@ lib.makeScope newScope (self: {
-   mkGhc = self.callPackage ./make.nix { };
+@@ -44,4 +44,5 @@ lib.makeScope newScope (self: {
    ghc66 = self.callPackage ./6.6 { };
    ghc6104 = self.callPackage ./6.10.4 { };
-+  ghc6123 = self.callPackage ./6.12.3 { };
+   ghc6123 = self.callPackage ./6.12.3 { };
++  ghc742 = self.callPackage ./7.4.2 { };
  })
