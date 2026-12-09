@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpstan: 2.3.7 -> 2.4.0
-Date: Wed, 09 Dec 2026 18:45:08 +0000
-Message-ID: <599969.patch.8eb2da0bcc92@nixpkgs.nixlore.dev>
-In-Reply-To: <599969@nixpkgs.nixlore.dev>
-References: <599969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: disallow LLM output in issues
+Date: Wed, 09 Dec 2026 18:45:38 +0000
+Message-ID: <599952.r6266985968@nixpkgs.nixlore.dev>
+In-Reply-To: <599952@nixpkgs.nixlore.dev>
+References: <599952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599969/commits/8eb2da0bcc9293b09124e45cb2997b31b18ff6b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599952#pullrequestreview-6266985968
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpstan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ph/phpstan/package.nix b/pkgs/by-name/ph/phpstan/package.nix
-index 325b1fdd8f73..c6ebf7e982e9 100644
---- a/pkgs/by-name/ph/phpstan/package.nix
-+++ b/pkgs/by-name/ph/phpstan/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "phpstan";
--  version = "2.3.7";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "phpstan";
-     repo = "phpstan";
-     tag = finalAttrs.version;
--    hash = "sha256-M712uI008BoZda2hs7nUzk8ux68U5cdBY1d1Oz6g2C4=";
-+    hash = "sha256-MRISqcvv5/dG24lDMUd/9NiCsb68MFIACi40u8uwjaM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-       owner = "phpstan";
-       repo = "turbo-ext";
-       tag = finalAttrs.version;
--      hash = "sha256-tYVPcCJU1a+0ZpYT7HWRtXWTnKn5msEr7Tbky33HGfE=";
-+      hash = "sha256-/Y8C2fvUXkwiFTNgnVwKeoduJYgaLtAgn9E+eW8j+Qc=";
-     };
- 
-     turbo = php.buildPecl {
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
