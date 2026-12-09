@@ -1,31 +1,49 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd/tmpfiles: gate systemd-nspawn.conf on machined
-Date: Wed, 09 Dec 2026 21:08:09 +0000
-Message-ID: <600022.patch.ba2e15c7d98c@nixpkgs.nixlore.dev>
-In-Reply-To: <600022@nixpkgs.nixlore.dev>
-References: <600022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parted: use hash, add pkgConfigModules/testMetaPkgConfig
+Date: Wed, 09 Dec 2026 21:08:26 +0000
+Message-ID: <600023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600022/commits/ba2e15c7d98cacb9296238c8f726db07c98d8495
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600023
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd/tmpfiles.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-index 20c3fc23a9f1..69d1628c85f0 100644
---- a/nixos/modules/system/boot/systemd/tmpfiles.nix
-+++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
-@@ -326,7 +326,7 @@ in
-         ln -s "${systemd}/example/tmpfiles.d/static-nodes-permissions.conf"
-         ln -s "${systemd}/example/tmpfiles.d/systemd.conf"
-         ln -s "${systemd}/example/tmpfiles.d/systemd-nologin.conf"
--        ln -s "${systemd}/example/tmpfiles.d/systemd-nspawn.conf"
-+        ${optionalString systemd.withMachined ''ln -s "${systemd}/example/tmpfiles.d/systemd-nspawn.conf"''}
-         ln -s "${systemd}/example/tmpfiles.d/systemd-tmp.conf"
-         ln -s "${systemd}/example/tmpfiles.d/tmp.conf"
-         ln -s "${systemd}/example/tmpfiles.d/var.conf"
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600023
+base-commit: d0118c101e80ee632f2ae74195ac4de953347890
