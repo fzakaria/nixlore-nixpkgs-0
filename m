@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] luciole: init at 1.1.0 (#589626)
-Date: Wed, 09 Dec 2026 16:42:50 +0000
-Message-ID: <599916.patch.a10ca49ef376@nixpkgs.nixlore.dev>
-In-Reply-To: <599916@nixpkgs.nixlore.dev>
-References: <599916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: 2.5.2 -> 2.5.3
+Date: Wed, 09 Dec 2026 16:42:51 +0000
+Message-ID: <599623.merged.1796834571@nixpkgs.nixlore.dev>
+In-Reply-To: <599623@nixpkgs.nixlore.dev>
+References: <599623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/a10ca49ef3760d00e434dde5874b3a0cb9610853
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599623
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a10ca49ef3760d00e434dde5874b3a0cb9610853 is a merge and has no patch of its own.]
+Merged into master as f8dd9fd67f1319c4ef979364c095edd39c9aaaab.
