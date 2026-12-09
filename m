@@ -1,56 +1,25 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups: build with openssl
-Date: Tue, 08 Dec 2026 21:53:28 +0000
-Message-ID: <599589.patch.2a2e338fb402@nixpkgs.nixlore.dev>
-In-Reply-To: <599589@nixpkgs.nixlore.dev>
-References: <599589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] chromium,chromedriver: 158.0.8127.107 -> 159.0.8154.58
+Date: Wed, 09 Dec 2026 00:22:45 +0000
+Message-ID: <599647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599589/commits/2a2e338fb402254ef8fc63da0ee14d35e3d503e4
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209002245.nXiZ0Ix9ffX44k8Ul0nqHMy39EfFF2sf4FwMaHV8mzc@z>
 
-OpenSSL is supported by cups upstream [1]. OpenSSL is better maintained
-than gnutls and already supports PQC.
+Bot-based backport to `release-26.05`, triggered by a label in #599569.
 
-[1] https://github.com/OpenPrinting/cups/blob/ef80eeaea51430a055948240eea3f28ef5354edf/config-scripts/cups-tls.m4#L12
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/cu/cups/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index 2a39faf06a7e..39385402ce96 100644
---- a/pkgs/by-name/cu/cups/package.nix
-+++ b/pkgs/by-name/cu/cups/package.nix
-@@ -17,7 +17,7 @@
-   gmp,
-   darwin,
-   libusb1 ? null,
--  gnutls ? null,
-+  openssl ? null,
-   avahi ? null,
-   libpaper ? null,
-   coreutils,
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libpng
-     libtiff
-     libusb1
--    gnutls
-+    openssl
-     libpaper
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-@@ -100,7 +100,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-dbusdir=${placeholder "out"}/share/dbus-1"
-   ]
-   ++ lib.optional (libusb1 != null) "--enable-libusb"
--  ++ lib.optional (gnutls != null) "--enable-ssl"
-+  ++ lib.optionals (openssl != null) [
-+    "--enable-ssl"
-+    "--with-tls=openssl"
-+  ]
-   ++ lib.optional (avahi != null) "--enable-avahi"
-   ++ lib.optional (libpaper != null) "--enable-libpaper";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/599647
+base-commit: 7bcfb8aed9a583019e6af58491462d2efe0cb1c9
