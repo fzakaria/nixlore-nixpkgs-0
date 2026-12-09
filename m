@@ -1,26 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 1.1.4 -> 26.3
-Date: Wed, 09 Dec 2026 22:26:11 +0000
-Message-ID: <597281.rc4864595332@nixpkgs.nixlore.dev>
-In-Reply-To: <597281.rc4864040313@nixpkgs.nixlore.dev>
-References: <597281@nixpkgs.nixlore.dev> <597281.rc4864040313@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] [Backport release-26.11] COSMIC 1.12.0
+Date: Wed, 09 Dec 2026 11:20:21 +0000
+Message-ID: <599787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597281#discussion_r4864595332
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -125,6 +119,7 @@ freecad-utils.makeCustomizable (
->        "-Wno-dev" # turns off warnings which otherwise makes it hard to see what is going on
->        (lib.cmakeBool "BUILD_DRAWING" true)
->        (lib.cmakeBool "BUILD_FLAT_MESH" true)
-> +      (lib.cmakeBool "ENABLE_DEVELOPER_TESTS" false)
->        (lib.cmakeBool "INSTALL_TO_SITEPACKAGES" false)
->        (lib.cmakeBool "FREECAD_USE_PYBIND11" true)
->        (lib.cmakeBool "BUILD_QT5" false)
+Bot-based backport to `release-26.11`, triggered by a label in #594799.
 
-https://github.com/user-attachments/assets/31607c80-2bea-4b55-8c74-01fa48f2a7d4
-yep, with this change pivy/coin show as external, which is what we want
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599787
+base-commit: d76a7190dcdf93c0c404c651123dd0b6b5a0134a
