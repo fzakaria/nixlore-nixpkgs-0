@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Firefox: 161.0.1 -> 162.0; nss_latest: 3.133 -> 3.134
-Date: Tue, 08 Dec 2026 23:57:49 +0000
-Message-ID: <599384.c7535227753@nixpkgs.nixlore.dev>
-In-Reply-To: <599384@nixpkgs.nixlore.dev>
-References: <599384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_27: 1.27.4 -> 1.27.5
+Date: Wed, 09 Dec 2026 00:29:14 +0000
+Message-ID: <599489.r6252024690@nixpkgs.nixlore.dev>
+In-Reply-To: <599489@nixpkgs.nixlore.dev>
+References: <599489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599384#issuecomment-7535227753
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599489#pullrequestreview-6252024690
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to figure out where to copy the header files from, and then we can update latest to 3.135, barring any further API breakage. I'm here to test Firefox Rapid, if you need that, but for now I need to ship 162 to the stable releases.
+Approved.
+
+Built some things on amd64, and cross-compiled a bit, and encountered no issues. The only thing that caught my eye of the upstream changelog was this commit: https://github.com/golang/go/commit/6990a1564e5ced9b7d2e5bf31bfd5697d9f6cfd6. But we disable the sumdb in buildGoModule anyway, so no issues in any case.
+
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
