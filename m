@@ -1,42 +1,21 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "lair001" <lair001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxMainline: 1.31.10 -> 1.31.11
-Date: Wed, 09 Dec 2026 16:38:42 +0000
-Message-ID: <599915.patch.fba9824773d0@nixpkgs.nixlore.dev>
-In-Reply-To: <599915@nixpkgs.nixlore.dev>
-References: <599915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
+Date: Wed, 09 Dec 2026 16:38:55 +0000
+Message-ID: <564975.c7558522061@nixpkgs.nixlore.dev>
+In-Reply-To: <564975@nixpkgs.nixlore.dev>
+References: <564975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599915/commits/fba9824773d03cb6b87e3e882504d5a568694f1b
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#issuecomment-7558522061
+X-GitHub-Login: lair001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes:
-  - CVE-2026-137663
-  - CVE-2026-141128
-  - CVE-2026-141132
-  - CVE-2026-141133
-  - CVE-2026-141135
-  - CVE-2026-141138
+Fair enough. I've folded it in. This PR now also has `theme-forge-nebular-fusion: init at 0.8.0` (`973cb2e`). That's a fast-forward: its parent is the previous head, `b3b616f`, so the three CLI commits you approved haven't changed. I'm closing #599573.
 
-https://nginx.org/en/CHANGES
+Each commit still builds on its own. The app's commit only adds `pkgs/by-name/th/theme-forge-nebular-fusion/`, and it uses the three packages exactly as they are. At `973cb2e`, the app and its `passthru.tests.smoke` built on x86_64-linux and aarch64-linux with `sandbox = true` (run 48166228329), and on aarch64-darwin.
 
-(cherry picked from commit 2da12483dbc3b002bd8ca0f19fbc5287ca26af49)
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 7edd59969ef3..22b9954d8e2c 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.31.10";
--  hash = "sha256-qbaQlX/KhKva6Km1LWaxu0WSgtfwH+S5S0mO2Ol3vbM=";
-+  version = "1.31.11";
-+  hash = "sha256-cKlCPArbgsYJLOKu17ckwPtaUMoVdJsb429ddusZkV4=";
- }
+Two things in the app's commit need a look of their own:
+- **Patched Node pin.** Upstream pins the official Node.js 22.23.4 binary as the app's embedded runtime. `postPatch` rebinds that pin (version, V8, executable SHA-256 and size) to the `nodejs_22` used for the build. I've asked upstream to accept the build's own Node in nix-source mode (Knowledge-Forge-AI/theme-forge-nebular-fusion#22), which would remove this patch.
+- **Bytes kept as built.** The app checks its sidecar runtime and every payload file against SHA-256 digests compiled into the binary. The package therefore sets `dontStrip`, `dontPatchELF`, `dontPatchShebangs` and `dontWrapGApps`. On Linux, only the GUI executable is wrapped.
