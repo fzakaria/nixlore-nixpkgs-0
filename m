@@ -1,54 +1,80 @@
-From: "untio11" <untio11@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 3.273.0 -> 3.279.0
-Date: Wed, 09 Dec 2026 18:03:43 +0000
-Message-ID: <592110.c7560921157@nixpkgs.nixlore.dev>
-In-Reply-To: <592110@nixpkgs.nixlore.dev>
-References: <592110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] edk2: add patches for CVE-2026-14968 and CVE-2026-18448
+Date: Wed, 09 Dec 2026 18:04:03 +0000
+Message-ID: <599829.r6266326361@nixpkgs.nixlore.dev>
+In-Reply-To: <599829@nixpkgs.nixlore.dev>
+References: <599829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592110#issuecomment-7560921157
-X-GitHub-Login: untio11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599829#pullrequestreview-6266326361
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 592110`
-Commit: `4aef70f6bcd8144220624e63a3cc56c2c61f945f`
+Command: `nixpkgs-review pr 599829 --additional-package edk2.tests`
+Commit: `60c1a73ee2304aeb4c8bbb415a818af1d15ccb1d`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  ❌ 1 package failed to build:
+  ✅ 2 tests built:
 
-- pulumi
+- edk2.tests.systemdBootExtraEntries
+- edk2.tests.uefiUsb
 
-  ✅ 24 packages built:
+  ✅ 45 packages built:
 
-- pulumiPackages.pulumi-go
-- pulumiPackages.pulumi-nodejs
-- pulumiPackages.pulumi-bun
-- pulumiPackages.pulumi-python
-- python313Packages.pulumi
-- python313Packages.pulumi-kubernetes
-- python313Packages.pulumi-random
-- python313Packages.pulumiverse-talos
-- python313Packages.pulumi-linode
-- python313Packages.pulumi-command
-- python313Packages.pulumi-aws-native
-- python313Packages.pulumi-aws
-- python313Packages.pulumi-hcloud
-- python313Packages.pulumi-azure-native
-- python314Packages.pulumi
-- python314Packages.pulumi-aws-native
-- python314Packages.pulumi-random
-- python314Packages.pulumiverse-talos
-- python314Packages.pulumi-azure-native
-- python314Packages.pulumi-hcloud
-- python314Packages.pulumi-aws
-- python314Packages.pulumi-linode
-- python314Packages.pulumi-kubernetes
-- python314Packages.pulumi-command
+- OVMF
+- OVMF-xen
+- OVMF-cloud-hypervisor
+- OVMF-inteltdx
+- OVMF-amdsev
+- OVMFFull
+- edk2
+- edk2-uefi-shell
+- collectd
+- appvm
+- field-monitor
+- gnome-boxes
+- goldboot
+- kraft
+- libguestfs (python314Packages.guestfs)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-glib
+- libvmi
+- mgmt
+- minikube
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- ocamlPackages.oxenstored (ocamlPackages_latest.oxenstored)
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.guestfs
+- python313Packages.libvirt-python
+- python313Packages.xen
+- python314Packages.libvirt-python
+- xen (python314Packages.xen)
+- qemu_xen
+- quickemu
+- quickgui
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- rubyPackages_4_0.ruby-libvirt
+- vagrant
+- virt-manager
+- virt-top
+- diffoscope
+- virt-viewer
+- virtnbdbackup
+- xen-guest-agent
+- virt-v2v
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
