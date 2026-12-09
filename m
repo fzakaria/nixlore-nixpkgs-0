@@ -11,6 +11,7 @@ X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209222315.0T7kg397Qzb4RAQ8Y_2_i1W2eADuKACNP2VbHdcrDcM@z>
 
 > diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
 > @@ -24,8 +24,20 @@
@@ -34,4 +35,4 @@ let
 in
 ```
 
-What about something like this instead, along with removing the withKafka and withJemalloc from above?
+What about something like this instead, along with removing the withKafka and withJemalloc from the arguments?
