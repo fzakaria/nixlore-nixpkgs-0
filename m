@@ -1,15 +1,19 @@
-From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/_1password-gui: support custom allowed browsers
-Date: Wed, 09 Dec 2026 13:11:19 +0000
-Message-ID: <597793.c7552109716@nixpkgs.nixlore.dev>
-In-Reply-To: <597793@nixpkgs.nixlore.dev>
-References: <597793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.45.14 -> 0.45.19
+Date: Wed, 09 Dec 2026 13:53:19 +0000
+Message-ID: <597796.r6261506967@nixpkgs.nixlore.dev>
+In-Reply-To: <597796@nixpkgs.nixlore.dev>
+References: <597796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597793#issuecomment-7552109716
-X-GitHub-Login: tallesCoelho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597796#pullrequestreview-6261506967
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @khaneliman, this is the backport of #572651, which you approved on master. Could you take a look at this one as well when you get a chance?
+Approved.
+
+tested login locally
+
+Reviewed-by: hauskens <hauskens@users.noreply.github.com>
