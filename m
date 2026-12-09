@@ -1,31 +1,53 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {s2n-tls,aws-c-cal}: build against aws-lc
-Date: Wed, 09 Dec 2026 19:39:37 +0000
-Message-ID: <599961.rc4862503544@nixpkgs.nixlore.dev>
-In-Reply-To: <599961.patch.3356ce65b594@nixpkgs.nixlore.dev>
-References: <599961@nixpkgs.nixlore.dev> <599961.patch.3356ce65b594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-initrd: make less optional
+Date: Wed, 09 Dec 2026 19:43:15 +0000
+Message-ID: <599996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599961#discussion_r4862503544
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599996
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209193937.fiOF2TAOVhPHnfO-9ST2V-I_NHb8bUrn6k2y26ncMI0@z>
 
-> diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
-> @@ -30,11 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  buildInputs = [ aws-lc ];
->  
-> -  propagatedBuildInputs = [ openssl ]; # s2n-config has find_dependency(LibCrypto).
-> +  propagatedBuildInputs = [ aws-lc ]; # s2n-config has find_dependency(crypto).
->  
-> -  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" true) ];
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+Only include `less` in initrd when `boot.initrd.systemd.shell.enable` and `programs.less.enable` are enabled.
 
-More of a nit than anything. Feel free to ignore if it you want.
-```suggestion
-    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
-```
+Also respects `programs.less.package`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599996
+base-commit: 15ea676e9801857c2771a5ab9ccabb3082c87100
