@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
-Date: Wed, 09 Dec 2026 21:15:44 +0000
-Message-ID: <599954.c7566069618@nixpkgs.nixlore.dev>
-In-Reply-To: <599954@nixpkgs.nixlore.dev>
-References: <599954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsd: add protobufc to nativeBuildInputs
+Date: Wed, 09 Dec 2026 21:15:48 +0000
+Message-ID: <599482.c7566071308@nixpkgs.nixlore.dev>
+In-Reply-To: <599482@nixpkgs.nixlore.dev>
+References: <599482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#issuecomment-7566069618
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599482#issuecomment-7566071308
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I agree with «must understand in full details what one posts», the history of compromising on this point (in various shapes) is way older than LLMs but always annoying.
+> Please also set strictDeps, so we can catch these earlier.
 
-I just don't want to forbid including a post-verified translation with a warning.
+Explanation: protobufc is used both at build time (`protoc-gen-c`) and runtime (`libprotobuf-c.so`), thus we need it in both `nativeBuildInputs` and `buildInputs`. For native compilation without strictDeps set, these two aren't really distinguished, hiding the problem.
