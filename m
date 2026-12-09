@@ -1,49 +1,74 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nftables: enable strictDeps, structuredAttrs, modernize
-Date: Wed, 09 Dec 2026 23:10:43 +0000
-Message-ID: <600083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nftables: enable strictDeps, structuredAttrs, modernize
+Date: Wed, 09 Dec 2026 23:10:44 +0000
+Message-ID: <600083.patch.1a40d73ce5a7@nixpkgs.nixlore.dev>
+In-Reply-To: <600083@nixpkgs.nixlore.dev>
+References: <600083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600083/commits/1a40d73ce5a77a9b08b37f18002e16efe4a511b3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600083
-base-commit: fbe7332cde207d806652490ed91c6fc55674e0d0
+ pkgs/by-name/nf/nftables/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nf/nftables/package.nix b/pkgs/by-name/nf/nftables/package.nix
+index 6ba71a0b4b8b..ad54c7d7cb53 100644
+--- a/pkgs/by-name/nf/nftables/package.nix
++++ b/pkgs/by-name/nf/nftables/package.nix
+@@ -24,14 +24,15 @@
+   nixosTests,
+   gitUpdater,
+   ncurses,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   version = "1.1.7";
+   pname = "nftables";
+ 
+   src = fetchurl {
+-    url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.xz";
++    url = "https://netfilter.org/projects/nftables/files/nftables-${finalAttrs.version}.tar.xz";
+     hash = "sha256-pvvwYNjU//ABUXorlPNWu0Nmv78Lo2Y2b50nzDjKpY8=";
+   };
+ 
+@@ -66,6 +67,8 @@ stdenv.mkDerivation rec {
+   ++ lib.optional withCli libedit
+   ++ lib.optional withXtables iptables;
+ 
++  strictDeps = true;
++
+   env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-lncursesw";
+ 
+   configureFlags = [
+@@ -80,6 +83,7 @@ stdenv.mkDerivation rec {
+   passthru.tests = {
+     inherit (nixosTests) firewall-nftables;
+     nat = { inherit (nixosTests.nat.nftables) firewall standalone; };
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
+ 
+   passthru.updateScript = gitUpdater {
+@@ -87,6 +91,8 @@ stdenv.mkDerivation rec {
+     rev-prefix = "v";
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Project that aims to replace the existing {ip,ip6,arp,eb}tables framework";
+     homepage = "https://netfilter.org/projects/nftables/";
+@@ -94,5 +100,6 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ izorkin ];
+     mainProgram = "nft";
++    pkgConfigModules = [ "libnftables" ];
+   };
+-}
++})
