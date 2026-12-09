@@ -1,43 +1,15 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edk2: add patches for CVE-2026-14968 and CVE-2026-18448
-Date: Wed, 09 Dec 2026 08:11:06 +0000
-Message-ID: <599732.patch.0fbc19a20a13@nixpkgs.nixlore.dev>
-In-Reply-To: <599732@nixpkgs.nixlore.dev>
-References: <599732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rehex: 0.64.0 -> 0.65.0
+Date: Wed, 09 Dec 2026 08:12:04 +0000
+Message-ID: <599730.c7544723921@nixpkgs.nixlore.dev>
+In-Reply-To: <599730@nixpkgs.nixlore.dev>
+References: <599730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599732/commits/0fbc19a20a1322e81b60ac38e4e3ea98dd8cc394
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599730#issuecomment-7544723921
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tianocore/edk2/security/advisories/GHSA-979r-6wfh-gq4h
-https://github.com/tianocore/edk2/security/advisories/GHSA-7v86-66vf-h88j
-
-fixes #586751
----
- pkgs/by-name/ed/edk2/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-index 698bcce5870e..43be6a45d98d 100644
---- a/pkgs/by-name/ed/edk2/package.nix
-+++ b/pkgs/by-name/ed/edk2/package.nix
-@@ -54,6 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     patches = [
-       ./fix-cross-compilation-antlr-dlg.patch
-+      (fetchpatch {
-+        url = "https://github.com/tianocore/edk2/pull/13444.patch";
-+        name = "CVE-2026-14968.patch";
-+        hash = "sha256-7hxHfjVN/ONACdjcEaLwmDfG03WgTuuCtS1H1+uhHCI=";
-+      })
-+      (fetchpatch {
-+        url = "https://github.com/tianocore/edk2/pull/13478.patch";
-+        name = "CVE-2026-18448.patch";
-+        hash = "sha256-XO8v0NhoIE/Dgwnc82QHOtK24iMv+CEvTmQqPdLDTHM=";
-+      })
-     ];
- 
-     postPatch = ''
+There seems to be some regressions on darwin, so Iet me double-check before merging!
