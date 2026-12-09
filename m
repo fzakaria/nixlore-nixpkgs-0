@@ -1,15 +1,27 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-prompt: 1.28.4 -> 1.28.5
-Date: Wed, 09 Dec 2026 19:16:04 +0000
-Message-ID: <599977.c7562853220@nixpkgs.nixlore.dev>
-In-Reply-To: <599977@nixpkgs.nixlore.dev>
-References: <599977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Wed, 09 Dec 2026 19:16:43 +0000
+Message-ID: <584100.rc4862216306@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.patch.77b6581cb0f2@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.patch.77b6581cb0f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599977#issuecomment-7562853220
-X-GitHub-Login: Pablo1107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862216306
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -21,14 +21,14 @@
+>  
+>  buildPythonPackage (finalAttrs: {
+>    pname = "devpi-ldap";
+> -  version = "2.1.1-unstable-2026-01-22";
+> +  version = "2.1.1-unstable-2026-05-08";
+
+```suggestion
+  version = "2.2.0";
+```
+
+They don't have releases but they do have tags. `Unstable` is highly discouraged.
