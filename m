@@ -1,50 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] libvirt: enable structuredAttrs, modernize
-Date: Wed, 09 Dec 2026 22:30:06 +0000
-Message-ID: <600058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libvirt: remove obsolete substitution
+Date: Wed, 09 Dec 2026 22:30:07 +0000
+Message-ID: <600058.patch.170a4ddb812a@nixpkgs.nixlore.dev>
+In-Reply-To: <600058@nixpkgs.nixlore.dev>
+References: <600058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600058/commits/170a4ddb812ae391b19587a58a1a125766376167
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209223006.mCq_O7dovjWfb4GCOeJu3cBbxRY89_ZLOB4w67f9pZQ@z>
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/libvirt/libvirt/commit/a3977c246ea63224443bafc602f891d76ed37979
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600058
-base-commit: 9c234680e77605aeed9bd97834276826572d1c95
+ pkgs/by-name/li/libvirt/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
+index fd251c221873..5840f2db2906 100644
+--- a/pkgs/by-name/li/libvirt/package.nix
++++ b/pkgs/by-name/li/libvirt/package.nix
+@@ -275,9 +275,6 @@ stdenv.mkDerivation rec {
+         --replace "gmake" "make" \
+         --replace "ggrep" "grep"
+ 
+-      substituteInPlace src/util/virpolkit.h \
+-        --replace '"/usr/bin/pkttyagent"' '"${if isLinux then polkit.bin else "/usr"}/bin/pkttyagent"'
+-
+       substituteInPlace src/util/virpci.c \
+          --replace '/lib/modules' '${
+            if isLinux then "/run/booted-system/kernel-modules" else ""
