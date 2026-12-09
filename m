@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordend: init at 0.14.0
-Date: Wed, 09 Dec 2026 20:11:06 +0000
-Message-ID: <597060.rc4862903059@nixpkgs.nixlore.dev>
-In-Reply-To: <597060.rc4862894282@nixpkgs.nixlore.dev>
-References: <597060@nixpkgs.nixlore.dev> <597060.rc4862894282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] open-webui: 0.13.3 -> 0.13.4
+Date: Wed, 09 Dec 2026 20:11:09 +0000
+Message-ID: <594612.merged.1796847069@nixpkgs.nixlore.dev>
+In-Reply-To: <594612@nixpkgs.nixlore.dev>
+References: <594612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060#discussion_r4862903059
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594612
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nordend/package.nix b/pkgs/by-name/no/nordend/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Fast, native file manager for Wayland, made for photographers";
-> +    homepage = "https://github.com/0rgl/nordend-fm";
-> +    changelog = "https://github.com/0rgl/nordend-fm/blob/v${finalAttrs.version}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    platforms = [ "x86_64-linux" ];
-> +    mainProgram = "nordend";
-
-Also I would suggest to leave the PR template (the checkbox list) in place.
+Merged into release-26.11 as 86414d078209344daedb0deb0d2955d0924e9600.
