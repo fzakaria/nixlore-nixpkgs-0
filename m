@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: override speexdsp to disable fftw in build
-Date: Wed, 09 Dec 2026 17:43:45 +0000
-Message-ID: <599898.r6266002464@nixpkgs.nixlore.dev>
-In-Reply-To: <599898@nixpkgs.nixlore.dev>
-References: <599898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moonshine: add missing firewall port opening for web ui, use settings for streaming port
+Date: Wed, 09 Dec 2026 17:44:51 +0000
+Message-ID: <599932.merged.1796838291@nixpkgs.nixlore.dev>
+In-Reply-To: <599932@nixpkgs.nixlore.dev>
+References: <599932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599898#pullrequestreview-6266002464
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599932
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Add a comment why we do that, including linking to the upstream issue that has the full details, then I think we can merge that straight away.
+Merged into master as 0208b7abb2d194087cf6d42f27abab802dc36680.
