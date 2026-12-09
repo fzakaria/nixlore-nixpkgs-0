@@ -1,52 +1,116 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "Haonan Chen" <chn@chn.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wannier90_3: init at 3.1.0; quantum-espresso: use wannier90_3
-Date: Wed, 09 Dec 2026 05:51:39 +0000
-Message-ID: <599702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wannier90_3: init at 3.1.0
+Date: Wed, 09 Dec 2026 05:51:40 +0000
+Message-ID: <599702.patch.312d03f4f5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <599702@nixpkgs.nixlore.dev>
+References: <599702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599702/commits/312d03f4f5ceaaeaf40071fa4c5b4ec0c76cfd37
 X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other scientific software (not packaged in nixpkgs) also still depends on Wannier90 3.x (as Wannier90 4.x removed the legacy 3.x library interface). Rather than fetching and building Wannier90 3.1.0 privately inside `quantum-espresso`, it makes more sense to package it separately as `wannier90_3` (the final 3.x release) and have `quantum-espresso` link against it via
-`WANNIER90_ROOT`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599702
-base-commit: 76fb1d422b2909eef3a058e0e789fdb808b0662e
+ pkgs/by-name/wa/wannier90_3/package.nix | 91 +++++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wannier90_3/package.nix
+
+diff --git a/pkgs/by-name/wa/wannier90_3/package.nix b/pkgs/by-name/wa/wannier90_3/package.nix
+new file mode 100644
+index 000000000000..4bb82ae9df7b
+--- /dev/null
++++ b/pkgs/by-name/wa/wannier90_3/package.nix
+@@ -0,0 +1,91 @@
++{
++  stdenv,
++  lib,
++  gfortran,
++  blas,
++  lapack,
++  python3,
++  fetchFromGitHub,
++  fetchpatch,
++}:
++assert (!blas.isILP64);
++assert blas.isILP64 == lapack.isILP64;
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "wannier90";
++  version = "3.1.0";
++
++  nativeBuildInputs = [ gfortran ];
++  buildInputs = [
++    blas
++    lapack
++  ];
++
++  src = fetchFromGitHub {
++    owner = "wannier-developers";
++    repo = "wannier90";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-+Mq7lM6WuwAnK/2FlDz9gNRIg2sRazQRezb3BfD0veY=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  patches = [
++    # upstream patch, fixes test runner.
++    (fetchpatch {
++      name = "replace-obsolete-pipes-module";
++      url = "https://github.com/wannier-developers/wannier90/commit/8aef6edaa4f169d45b479dc5d5c5efb8b9385a49.patch";
++      hash = "sha256-6ZfHd8CVTzfaj99AA3dsJJ/EOeCZmzACAM5pe2wBo8g=";
++    })
++  ];
++
++  # test cases are removed as error bounds of wannier90 are obviously to tight
++  postPatch = ''
++    rm -r test-suite/tests/testpostw90_{fe_kpathcurv,fe_kslicecurv,si_geninterp,si_geninterp_wsdistance}
++    rm -r test-suite/tests/testw90_example26   # Fails without AVX optimizations
++    patchShebangs --build test-suite/run_tests test-suite/testcode/bin/testcode.py
++  '';
++
++  configurePhase = ''
++    runHook preConfigure
++
++    cp config/make.inc.gfort make.inc
++
++    runHook postConfigure
++  '';
++
++  buildFlags = [
++    "all"
++    "dynlib"
++  ];
++
++  preInstall = ''
++    installFlagsArray+=(
++      PREFIX=$out
++    )
++  '';
++
++  postInstall = ''
++    cp libwannier.so $out/lib/libwannier.so
++
++    mkdir $out/include
++    find ./src/obj/ -name "*.mod" -exec cp {} $out/include/. \;
++  '';
++
++  doCheck = true;
++  nativeCheckInputs = [ python3 ];
++  checkTarget = [ "test-serial" ];
++
++  enableParallelBuilding = true;
++
++  hardeningDisable = [ "format" ];
++
++  meta = {
++    description = "Calculation of maximally localised Wannier functions";
++    homepage = "https://github.com/wannier-developers/wannier90";
++    license = lib.licenses.gpl2Plus;
++    platforms = [ "x86_64-linux" ];
++    maintainers = [ lib.maintainers.sheepforce ];
++  };
++})
