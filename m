@@ -1,15 +1,15 @@
-From: "ekhh" <ekhh@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyphen: refactor, update, and add new languages
-Date: Fri, 04 Dec 2026 20:33:30 +0000
-Message-ID: <584346.c7423478203@nixpkgs.nixlore.dev>
-In-Reply-To: <584346@nixpkgs.nixlore.dev>
-References: <584346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-source-record: 0.4.8 -> 0.5.0
+Date: Wed, 09 Dec 2026 03:28:08 +0000
+Message-ID: <584374.closed.1796786888@nixpkgs.nixlore.dev>
+In-Reply-To: <584374@nixpkgs.nixlore.dev>
+References: <584374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584346#issuecomment-7423478203
-X-GitHub-Login: ekhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584374
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If and when this PR is merged, I hope it would be possible to backport the changes as well.
+Closed without merging.
