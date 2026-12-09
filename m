@@ -1,45 +1,53 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edk2: add patches for CVE-2026-14968 and CVE-2026-18448
-Date: Wed, 09 Dec 2026 13:27:39 +0000
-Message-ID: <599829.patch.60c1a73ee230@nixpkgs.nixlore.dev>
-In-Reply-To: <599829@nixpkgs.nixlore.dev>
-References: <599829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 2.15.0 -> 2.16.0
+Date: Wed, 09 Dec 2026 13:44:16 +0000
+Message-ID: <599835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599829/commits/60c1a73ee2304aeb4c8bbb415a818af1d15ccb1d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599835
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tianocore/edk2/security/advisories/GHSA-979r-6wfh-gq4h
-https://github.com/tianocore/edk2/security/advisories/GHSA-7v86-66vf-h88j
+Diff: https://github.com/golangci/golangci-lint/compare/v2.15.0...v2.16.0
 
-fixes #586751
+Changelog: https://github.com/golangci/golangci-lint/blob/v2.16.0/CHANGELOG.md
 
-(cherry picked from commit 0fbc19a20a1322e81b60ac38e4e3ea98dd8cc394)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ed/edk2/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-index 698bcce5870e..43be6a45d98d 100644
---- a/pkgs/by-name/ed/edk2/package.nix
-+++ b/pkgs/by-name/ed/edk2/package.nix
-@@ -54,6 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     patches = [
-       ./fix-cross-compilation-antlr-dlg.patch
-+      (fetchpatch {
-+        url = "https://github.com/tianocore/edk2/pull/13444.patch";
-+        name = "CVE-2026-14968.patch";
-+        hash = "sha256-7hxHfjVN/ONACdjcEaLwmDfG03WgTuuCtS1H1+uhHCI=";
-+      })
-+      (fetchpatch {
-+        url = "https://github.com/tianocore/edk2/pull/13478.patch";
-+        name = "CVE-2026-18448.patch";
-+        hash = "sha256-XO8v0NhoIE/Dgwnc82QHOtK24iMv+CEvTmQqPdLDTHM=";
-+      })
-     ];
- 
-     postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/599835
+base-commit: 0065b2d636400bab7f9c8c9cd30b8a94fa435fa5
