@@ -1,24 +1,38 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] erlang: 29.1.3 -> 29.2, 28.5.0.9 -> 28.5.0.10, 27.3.4.20 -> 27.3.4.21
-Date: Wed, 09 Dec 2026 16:42:21 +0000
-Message-ID: <599916.r6264928915@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] doc: Add 26.11 release notes entry for changed channel name
+Date: Wed, 09 Dec 2026 16:42:22 +0000
+Message-ID: <599916.patch.9d3430676c77@nixpkgs.nixlore.dev>
 In-Reply-To: <599916@nixpkgs.nixlore.dev>
 References: <599916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916#pullrequestreview-6264928915
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/9d3430676c77181a2adf3a87218509af8a36f5af
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+26.11 is the first stable version to replace `nixpkgs-<version>-darwin`
+channels with `nixpkgs-<version>`.
 
-The PR's base branch is set to `backport-599864-to-release-26.11`, but 9892 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `backport-599864-to-release-26.11` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/backport-599864-to-release-26.11 HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 8d7adf10bf0789cc5f58ecd511ee9f94334c429a 29b8bcb2c6f3d72186d8673e87d6441a90d89bbf
-  git push --force-with-lease
-  ```
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+---
+ doc/release-notes/rl-2611.section.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index f81ecf4713d0..6e96ac1d0c23 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -19,6 +19,11 @@
+   (Note: It is recommended to use these channel tarballs instead of `github:NixOS/nixpkgs` inputs in cases where
+   specific revisions do not need to be pinned. Benefits include smaller download sizes and IPv6 support.)
+ 
++- The `nixpkgs-<version>-darwin` channels have been removed in favor of
++  `nixpkgs-<version>`. If you were using `nixpkgs-26.05-darwin` (or older),
++  switch to `nixpkgs-26.11` to upgrade. You can see all supported channels at
++  <https://status.nixos.org/>.
++
+ - GCC has been updated from GCC 15 to GCC 16. This introduces some backwards-incompatible changes. Refer to the [upstream porting guide](https://gcc.gnu.org/gcc-16/porting_to.html) for details.
+ 
+ - Emacs has been updated to 31.
