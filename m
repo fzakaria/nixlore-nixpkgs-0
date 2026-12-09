@@ -1,103 +1,58 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: syncthingtray
-Date: Wed, 09 Dec 2026 02:22:26 +0000
-Message-ID: <599673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_9: fix darwin-sandbox detection inside a sandbox
+Date: Wed, 09 Dec 2026 02:26:28 +0000
+Message-ID: <599663.c7538160278@nixpkgs.nixlore.dev>
+In-Reply-To: <599663@nixpkgs.nixlore.dev>
+References: <599663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599673
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599663#issuecomment-7538160278
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 599663`
+Commit: `4ef4dc3b5e52f1b61bbe6b9c12a4f820b46ad2e1`
 
-- Build *syncthingtray* based off of https://github.com/NixOS/nixpkgs/commit/c8885d2a398f53541d10ffc942829889bb43c941
+---
+### `aarch64-darwin`
 
-### Can Hydra reproduce this build failure?
+  ❌ 1 package failed to build:
 
-Yes, Hydra can reproduce this build failure.
+- bant
 
-### Link to Hydra build job
+  ✅ 2 packages built:
 
-https://hydra.nixos.org/build/356589183
-
-### Relevant log output
-
-```console
-error: Cannot build '/nix/store/3mwyzsxps8zp6jzxi6x3dvyqjhgpslcy-syncthingtray-2.1.7.drv'.
-       Reason: builder failed with exit code 2.
-       Output paths:
-         /nix/store/phsa8mg92wpc8l866z8149k2zr0lyxjl-syncthingtray-2.1.7
-       Last 25 log lines:
-       > 5: 2026-12-09 02:17:58 INF Relay listener shutting down (id=dynamic+https://relays.syncthing.net/endpoint log.pkg=connections)
-       > 5: 2026-12-09 02:17:58 WRN Service failed (error="Get \"https://relays.syncthing.net/endpoint\": dial tcp: lookup relays.syncthing.net on [::1]:53: read udp [::1]:38631->[::1]:53: read: connection refused" supervisor=listenerSupervisor@dynamic+https://relays.syncthing.net/endpoint service=dynamic+https://relays.syncthing.net/endpoint log.pkg=svcutil)
-       > 5: 2026-12-09 02:17:59 INF Measured hashing performance (perf="2240.21 MB/s" log.pkg=syncthing)
-       > 5:
-       > 5: PASS   : WizardTests::cleanupTestCase()
-       > 5: Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 41924ms
-       > 5: ********* Finished testing of WizardTests *********
-       > 5: Info: Received reply for: http://127.0.0.1:4001/rest/events?events=Starting,StateChanged,FolderRejected,FolderErrors,FolderSummary,FolderCompletion,FolderScanProgress,FolderPaused,FolderResumed,DeviceRejected,DeviceConnected,DeviceDisconnected,DevicePaused,DeviceResumed,ConfigSaved,LocalIndexUpdated,DownloadProgress&limit=1&timeout=60
-       > 5: Info: Received reply for: http://127.0.0.1:4001/rest/events/disk?limit=25&events=LocalChangeDetected,RemoteChangeDetected&timeout=60
-       > 5/5 Test #5: syncthingwidgets_run_wizard_tests ...   Passed   41.99 sec
-       >
-       > 80% tests passed, 1 tests failed out of 5
-       >
-       > Total Test time (real) =  49.33 sec
-       >
-       > The following tests FAILED:
-       >          1 - syncthingconnector_run_tests (Failed)
-       > Errors while running CTest
-       > make[3]: *** [syncthingconnector/CMakeFiles/check.dir/build.make:73: syncthingconnector/CMakeFiles/check] Error 8
-       > make[3]: Leaving directory '/build/source/build'
-       > make[2]: *** [CMakeFiles/Makefile2:395: syncthingconnector/CMakeFiles/check.dir/all] Error 2
-       > make[2]: Leaving directory '/build/source/build'
-       > make[1]: *** [CMakeFiles/Makefile2:402: syncthingconnector/CMakeFiles/check.dir/rule] Error 2
-       > make[1]: Leaving directory '/build/source/build'
-       > make: *** [Makefile:182: check] Error 2
-       For full logs, run:
-         nix log /nix/store/3mwyzsxps8zp6jzxi6x3dvyqjhgpslcy-syncthingtray-2.1.7.drv
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.7, NixOS, 26.11 (Zokor), 26.11.20261201.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/cl47dmvajbvx1b6sy9qw922cv61mwzy3-source`
-
-### Notify maintainers
-
-@doronbehar 
+- bazel_9
+- verible
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+bant
+<pre>		return execute(repository_ctx, [script_path] + dirs)
+	File &quot;/nix/var/nix/builds/nix-70696-1626474011/output/external/rules_cc+/cc/private/toolchain/lib_cc_configure.bzl&quot;, line 206, column 32, in execute
+		auto_configure_fail(
+	File &quot;/nix/var/nix/builds/nix-70696-1626474011/output/external/rules_cc+/cc/private/toolchain/lib_cc_configure.bzl&quot;, line 112, column 9, in auto_configure_fail
+		fail(&quot;\n%sAuto-Configuration Error:%s %s\n&quot; % (red, no_color, msg))
+Error in fail:
+Auto-Configuration Error: non-zero exit code: 1, command [&quot;/nix/var/nix/builds/nix-70696-1626474011/output/external/rules_cc+/cc/private/toolchain/generate_system_module_map.sh&quot;, &quot;/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include&quot;, &quot;/nix/store/9qgm2xyfnnmkp1a67lm9dkzvsbwa7d6k-compiler-rt-libc-21.1.8-dev/include&quot;, &quot;/nix/store/z0rf8pclb4ia2rc1q85v04ibj65gd5mf-libiconv-115.100.1-dev/include&quot;, &quot;/nix/store/2niw8x9qx8nd5r38pf7v4hzwqhbdv3wp-libresolv-96-dev/include&quot;, &quot;/nix/store/ak84vsy66ylzhsadakrl7vb8iabf811x-libsbuf-14.1.0-dev/include&quot;, &quot;/nix/store/vca87x7l8ga68dl6zh8ig6y1s84hlgdq-clang-wrapper-21.1.8/resource-root/include&quot;, &quot;/nix/store/2zkz5kim8b8qg8f8ngl78mi9wkzbcklw-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include&quot;, &quot;/nix/store/2zkz5kim8b8qg8f8ngl78mi9wkzbcklw-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks&quot;, &quot;/nix/store/6g1ijxm39v6lp7jh9zjb36dx09fs6fir-libSystem-B/include&quot;, &quot;/nix/store/vca87x7l8ga68dl6zh8ig6y1s84hlgdq-clang-wrapper-21.1.8/resource-root/share&quot;, &quot;/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include/c++/v1&quot;, &quot;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk&quot;], stderr: (src/main/tools/process-wrapper-legacy.cc:80: &quot;execvp(/nix/var/nix/builds/nix-70696-1626474011/output/external/rules_cc+/cc/private/toolchain/generate_system_module_map.sh, ...)&quot;: Operation not permitted
+)
+ERROR: no such package &#x27;@@rules_cc++cc_configure_extension+local_config_cc//&#x27;:
+Auto-Configuration Error: non-zero exit code: 1, command [&quot;/nix/var/nix/builds/nix-70696-1626474011/output/external/rules_cc+/cc/private/toolchain/generate_system_module_map.sh&quot;, &quot;/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include&quot;, &quot;/nix/store/9qgm2xyfnnmkp1a67lm9dkzvsbwa7d6k-compiler-rt-libc-21.1.8-dev/include&quot;, &quot;/nix/store/z0rf8pclb4ia2rc1q85v04ibj65gd5mf-libiconv-115.100.1-dev/include&quot;, &quot;/nix/store/2niw8x9qx8nd5r38pf7v4hzwqhbdv3wp-libresolv-96-dev/include&quot;, &quot;/nix/store/ak84vsy66ylzhsadakrl7vb8iabf811x-libsbuf-14.1.0-dev/include&quot;, &quot;/nix/store/vca87x7l8ga68dl6zh8ig6y1s84hlgdq-clang-wrapper-21.1.8/resource-root/include&quot;, &quot;/nix/store/2zkz5kim8b8qg8f8ngl78mi9wkzbcklw-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include&quot;, &quot;/nix/store/2zkz5kim8b8qg8f8ngl78mi9wkzbcklw-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks&quot;, &quot;/nix/store/6g1ijxm39v6lp7jh9zjb36dx09fs6fir-libSystem-B/include&quot;, &quot;/nix/store/vca87x7l8ga68dl6zh8ig6y1s84hlgdq-clang-wrapper-21.1.8/resource-root/share&quot;, &quot;/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include/c++/v1&quot;, &quot;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk&quot;], stderr: (src/main/tools/process-wrapper-legacy.cc:80: &quot;execvp(/nix/var/nix/builds/nix-70696-1626474011/output/external/rules_cc+/cc/private/toolchain/generate_system_module_map.sh, ...)&quot;: Operation not permitted
+)
+ERROR: /nix/var/nix/builds/nix-70696-1626474011/source/bant/frontend/BUILD:82:11: //bant/frontend:node-printer depends on @@rules_cc++cc_configure_extension+local_config_cc//:cc-compiler-darwin_arm64 in repository @@rules_cc++cc_configure_extension+local_config_cc which failed to fetch. no such package &#x27;@@rules_cc++cc_configure_extension+local_config_cc//&#x27;:
+Auto-Configuration Error: non-zero exit code: 1, command [&quot;/nix/var/nix/builds/nix-70696-1626474011/output/external/rules_cc+/cc/private/toolchain/generate_system_module_map.sh&quot;, &quot;/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include&quot;, &quot;/nix/store/9qgm2xyfnnmkp1a67lm9dkzvsbwa7d6k-compiler-rt-libc-21.1.8-dev/include&quot;, &quot;/nix/store/z0rf8pclb4ia2rc1q85v04ibj65gd5mf-libiconv-115.100.1-dev/include&quot;, &quot;/nix/store/2niw8x9qx8nd5r38pf7v4hzwqhbdv3wp-libresolv-96-dev/include&quot;, &quot;/nix/store/ak84vsy66ylzhsadakrl7vb8iabf811x-libsbuf-14.1.0-dev/include&quot;, &quot;/nix/store/vca87x7l8ga68dl6zh8ig6y1s84hlgdq-clang-wrapper-21.1.8/resource-root/include&quot;, &quot;/nix/store/2zkz5kim8b8qg8f8ngl78mi9wkzbcklw-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include&quot;, &quot;/nix/store/2zkz5kim8b8qg8f8ngl78mi9wkzbcklw-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks&quot;, &quot;/nix/store/6g1ijxm39v6lp7jh9zjb36dx09fs6fir-libSystem-B/include&quot;, &quot;/nix/store/vca87x7l8ga68dl6zh8ig6y1s84hlgdq-clang-wrapper-21.1.8/resource-root/share&quot;, &quot;/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0/include/c++/v1&quot;, &quot;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk&quot;], stderr: (src/main/tools/process-wrapper-legacy.cc:80: &quot;execvp(/nix/var/nix/builds/nix-70696-1626474011/output/external/rules_cc+/cc/private/toolchain/generate_system_module_map.sh, ...)&quot;: Operation not permitted
+)
+ERROR: Analysis of target &#x27;//bant/frontend:node-printer&#x27; failed; build aborted: Analysis failed
+INFO: Elapsed time: 3.157s, Critical Path: 0.31s
+INFO: 3 processes: 1 internal, 2 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+ERROR: No test targets were found, yet testing was requested
+</pre>
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/599673
+Built with `--option sandbox true`.
