@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: 2.5.2 -> 2.5.3
+Subject: [PATCH 063/100] tranquil-pds{,-frontend}: 0.9.1 -> 0.10.0 (#599471)
 Date: Wed, 09 Dec 2026 16:42:51 +0000
-Message-ID: <599623.merged.1796834571@nixpkgs.nixlore.dev>
-In-Reply-To: <599623@nixpkgs.nixlore.dev>
-References: <599623@nixpkgs.nixlore.dev>
+Message-ID: <599916.patch.12f6877d970b@nixpkgs.nixlore.dev>
+In-Reply-To: <599916@nixpkgs.nixlore.dev>
+References: <599916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599623
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599916/commits/12f6877d970b5ea6b193e8c2b534436d8572feed
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8dd9fd67f1319c4ef979364c095edd39c9aaaab.
+[nixlore: commit 12f6877d970b5ea6b193e8c2b534436d8572feed is a merge and has no patch of its own.]
