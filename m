@@ -1,51 +1,56 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vfox: 1.1.0 -> 1.1.1
-Date: Wed, 09 Dec 2026 06:27:36 +0000
-Message-ID: <599706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vfox: 1.1.0 -> 1.1.1
+Date: Wed, 09 Dec 2026 06:27:37 +0000
+Message-ID: <599706.patch.cc6c47083810@nixpkgs.nixlore.dev>
+In-Reply-To: <599706@nixpkgs.nixlore.dev>
+References: <599706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599706/commits/cc6c47083810d139bf67834b0ded0bc838cd397b
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/version-fox/vfox/releases/tag/v1.1.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599706
-base-commit: d37cb3e8fc2b27e37e6807f7d684deb2da54354f
+ pkgs/by-name/vf/vfox/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vf/vfox/package.nix b/pkgs/by-name/vf/vfox/package.nix
+index 1b43b200a9e1..3586e254f356 100644
+--- a/pkgs/by-name/vf/vfox/package.nix
++++ b/pkgs/by-name/vf/vfox/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "vfox";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "version-fox";
+     repo = "vfox";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-j7MprO2ko3dLbWrgEbaiVnpKBP5fjEBZD5uD30mFPCc=";
++    hash = "sha256-iymqWnlL0AF3k6F0sgQmkemJVBeuVG2lHjGpBB2zpKQ=";
+   };
+ 
+-  vendorHash = "sha256-494nqL6KiUk4VeKlG9YHFpgACgaYC3SR1I1EViD71Jw=";
++  vendorHash = "sha256-NjvIGzdpPVSlLkUVebB8bh1IFbyImnJ1KcAtiIxZWFQ=";
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+@@ -36,6 +36,13 @@ buildGoModule (finalAttrs: {
+         "TestGetRequest"
+         "TestHeadRequest"
+         "TestDownloadFile"
++        # chmod with setgid/setuid bits is not permitted in the sandbox
++        "TestMigrateCrossDevicePreservesSpecialDirModeBits"
++        "TestMigrateCrossDevicePreservesOwnerAndDropsSetuidOnChownFailure"
++        "TestMigrateCreatedDestRootPreservesOwnerGroupAndMode"
++        "TestMigrateResumedCreatedDestAppliesOldRootSettingsAtFinish"
++        "TestMigrateCrossDeviceKeepsDestAndCopiedDirsOwnerOnlyWhileCopying"
++        "TestMigrateResumedCreatedDestAppliesModeAndACLAfterFailedRerun"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
