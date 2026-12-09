@@ -1,41 +1,51 @@
-From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] teleport_18: 18.10.0 -> 18.11.10
-Date: Thu, 10 Dec 2026 21:41:26 +0000
-Message-ID: <600511.patch.c52113d7d7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <600511@nixpkgs.nixlore.dev>
-References: <600511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocmPackages.rccl: build with MSCCL++
+Date: Wed, 09 Dec 2026 22:43:20 +0000
+Message-ID: <600067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600511/commits/c52113d7d7bf492acd0c83af44c85a705b74f84d
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209224320.LBWFAlB7610RQOA0XV6QW6ECL9Sx9YH50g5OV6FGsgs@z>
 
-Changelog: https://github.com/gravitational/teleport/blob/branch/v18/CHANGELOG.md
-Diff: https://github.com/gravitational/teleport/compare/v18.10.0...v18.11.10
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/te/teleport_18/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
-index 5093fc9450d7..05b52d7d3655 100644
---- a/pkgs/by-name/te/teleport_18/package.nix
-+++ b/pkgs/by-name/te/teleport_18/package.nix
-@@ -7,11 +7,11 @@
- }:
- 
- buildTeleport {
--  version = "18.10.0";
--  hash = "sha256-df2VEtMTsnB72WIQj7iButC3b/U7tpv2e6dQEZm5zVA=";
--  vendorHash = "sha256-5uTZuWOSgL4319iUg8QuIqY4rACr4xBUHzdLXyG6Xo0=";
--  pnpmHash = "sha256-Fvp2ROOcr7g0yqjQheiLTaBEMysmyLLyzir6pYh09SQ=";
--  cargoHash = "sha256-cjks+Gv4CdlqWaJFFeyFsIuc3KsE7A/1MEDQB36pTkk=";
-+  version = "18.11.10";
-+  hash = "sha256-FNRICnGsmNrDoVUnRlpF+ccm81v/gYzpPaOGP2WnPDM=";
-+  vendorHash = "sha256-ZAhKa9ipbWZGDBKsqWuK42bFBJucP82mXYahIO+bz4I=";
-+  pnpmHash = "sha256-Mk49jHFKGTZIjRkXIPD78Fym081A23lVDsnSQbtktEQ=";
-+  cargoHash = "sha256-LDcGziWtPAw5arqoVV3NWnt++7OpZBa9NGKhvWAaf4s=";
- 
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_122;
-   # Go is pinned for github.com/charlievieth/strcase, which panics at
+GitHub: https://github.com/NixOS/nixpkgs/pull/600067
+base-commit: be79497455938e2c4050ad19ae683eccc65909c6
