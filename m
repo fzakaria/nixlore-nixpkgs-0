@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asteroid-filterbanks: skip failing tests
-Date: Wed, 09 Dec 2026 20:59:41 +0000
-Message-ID: <600009.c7565659075@nixpkgs.nixlore.dev>
-In-Reply-To: <600009@nixpkgs.nixlore.dev>
-References: <600009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commafeed: 7.4.1 -> 7.6.2
+Date: Wed, 09 Dec 2026 20:59:44 +0000
+Message-ID: <600017.c7565660378@nixpkgs.nixlore.dev>
+In-Reply-To: <600017@nixpkgs.nixlore.dev>
+References: <600017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600009#issuecomment-7565659075
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600017#issuecomment-7565660378
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 600009`
-Commit: `689ae524c336413ea7c49d17fa444659981357fe`
+Command: `nixpkgs-review`
+Commit: `cdfc5b19c96aa71ae603d02d251e278c60e1a42f`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  ✅ 8 packages built:
+  ✅ 1 package built:
 
-- python313Packages.asteroid-filterbanks
-- python314Packages.asteroid-filterbanks
-- python314Packages.pyannote-audio
-- python314Packages.whisperx
-- whisper-ctranslate2
-- whisperx
-- python313Packages.whisperx
-- python313Packages.pyannote-audio
+- commafeed
+
+Assisted by Claude Code (Claude Opus 5.5).
