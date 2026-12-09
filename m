@@ -1,51 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asteroid-filterbanks: skip failing tests
-Date: Wed, 09 Dec 2026 20:33:13 +0000
-Message-ID: <600009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asteroid-filterbanks: skip failing tests
+Date: Wed, 09 Dec 2026 20:33:14 +0000
+Message-ID: <600009.patch.689ae524c336@nixpkgs.nixlore.dev>
+In-Reply-To: <600009@nixpkgs.nixlore.dev>
+References: <600009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600009/commits/689ae524c336413ea7c49d17fa444659981357fe
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently failing on `master`.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600009
-base-commit: 43299967131bd5bd7ebb4146d13178fdea7468e7
+ .../python-modules/asteroid-filterbanks/default.nix       | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
+index 5eba6e0d1c42..69e6accd3884 100644
+--- a/pkgs/development/python-modules/asteroid-filterbanks/default.nix
++++ b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
+@@ -74,6 +74,14 @@ buildPythonPackage {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     # Flaky: AssertionError: Tensor-likes are not close!
+     "test_fb_def_and_forward_lowdim"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    # Fatal Python error: Aborted (Xbyak_aarch64::Error: label is redefined)
++    # https://github.com/uxlfoundation/oneDNN/issues/6461
++    "test_griffinlim"
++    "test_misi"
++    "test_perfect_istft_default_parameters"
++    "test_perfect_resyn_window"
+   ];
+ 
+   meta = {
