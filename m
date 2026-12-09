@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bluecurrent-api: 1.3.3 -> .1.3.3
-Date: Tue, 17 Nov 2026 10:41:06 +0000
-Message-ID: <470893.c6945718658@nixpkgs.nixlore.dev>
-In-Reply-To: <470893@nixpkgs.nixlore.dev>
-References: <470893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-image-reaction: init at 1.3
+Date: Wed, 09 Dec 2026 03:31:43 +0000
+Message-ID: <471024.c7539350491@nixpkgs.nixlore.dev>
+In-Reply-To: <471024@nixpkgs.nixlore.dev>
+References: <471024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470893#issuecomment-6945718658
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471024#issuecomment-7539350491
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken tag, I've made a request for a fix upstream https://github.com/bluecurrent/HomeAssistantAPI/issues/41
+Hi there, would you mind rebasing on main and ensuring that this plugin follows the current conventions :)
