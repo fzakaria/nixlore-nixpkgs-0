@@ -1,20 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretive: 4.0.0 -> 4.1.0
-Date: Wed, 09 Dec 2026 02:15:34 +0000
-Message-ID: <599666.r6253013644@nixpkgs.nixlore.dev>
-In-Reply-To: <599666@nixpkgs.nixlore.dev>
-References: <599666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown2html-converter: 1.1.12 -> 2.1.1
+Date: Wed, 09 Dec 2026 02:17:35 +0000
+Message-ID: <599670.c7537996207@nixpkgs.nixlore.dev>
+In-Reply-To: <599670@nixpkgs.nixlore.dev>
+References: <599670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599666#pullrequestreview-6253013644
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599670#issuecomment-7537996207
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM! Thanks.
-Confirmed the hash matches the release file. Build attestation, code signature and version in Info.plist are also as expected.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Command: `nixpkgs-review pr 599670`
+Commit: `4c64ff003a5e47bcf96152b15a87d7740c1f3abb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- markdown2html-converter
