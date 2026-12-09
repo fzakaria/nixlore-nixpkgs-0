@@ -1,27 +1,57 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
+Subject: [PATCH 1/1] unbound: 1.26.2 -> 1.26.3
 Date: Wed, 09 Dec 2026 18:41:55 +0000
-Message-ID: <550095.rc4861754725@nixpkgs.nixlore.dev>
-In-Reply-To: <550095.patch.8180e6bfedb7@nixpkgs.nixlore.dev>
-References: <550095@nixpkgs.nixlore.dev> <550095.patch.8180e6bfedb7@nixpkgs.nixlore.dev>
+Message-ID: <599965.patch.3f69e7a79da2@nixpkgs.nixlore.dev>
+In-Reply-To: <599965@nixpkgs.nixlore.dev>
+References: <599965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#discussion_r4861754725
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599965/commits/3f69e7a79da248aaf3c6c52b69139cd6a630ff1e
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/comfyui/custom-nodes/comfyui-crystools/package.nix b/pkgs/by-name/co/comfyui/custom-nodes/comfyui-crystools/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      --replace-fail 'extensions/comfyui-crystools/monitor.css' 'extensions/ComfyUI-Crystools/monitor.css'
-> +    substituteInPlace web/monitor.css \
-> +      --replace-fail '.comfyui-menu #crystools-monitors-root {' '#crystools-monitors-root {'
-> +    substituteInPlace web/monitorUI.js \
-> +      --replace-fail '.comfyui-menu #crystools-monitors-root .crystools-monitor .crystools-content' '#crystools-monitors-root .crystools-monitor .crystools-content'
-> +  '';
-> +
-> +  # torch, numpy, Pillow and psutil are already part of ComfyUI's environment.
+https://community.nlnetlabs.nl/t/unbound-1-26-3-released/3531
+https://nlnetlabs.nl/projects/unbound/security-advisories/
 
-We should add it anyhow, as otherwise any dependency change might break things.
+Fixes the following CVEs:
+
+- CVE-2026-133557
+- CVE-2026-133569
+- CVE-2026-129515
+- CVE-2026-131913
+- CVE-2026-129554
+- CVE-2026-133572
+- CVE-2026-134904
+- CVE-2026-134909
+- CVE-2026-134918
+- CVE-2026-137154
+- CVE-2026-134912
+
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+(cherry picked from commit de0d9a16668f904d6636e6078a5684dc0d261561)
+---
+ pkgs/by-name/un/unbound/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
+index 6e2793ae6362..97f399c09887 100644
+--- a/pkgs/by-name/un/unbound/package.nix
++++ b/pkgs/by-name/un/unbound/package.nix
+@@ -63,13 +63,13 @@ assert lib.assertMsg (
+ ) "unbound: withDoQ requires OpenSSL with QUIC support (OpenSSL >= 3.5)";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unbound";
+-  version = "1.26.2";
++  version = "1.26.3";
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = "unbound";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-2CcDPUwzBRjRFzkXVinc7N956Cieb5QSS3BqDfFGgz0=";
++    hash = "sha256-BX+5+lZGgFFhGVGW8hAvSjrpT2jc8yOwhlSSTfqjgB4=";
+   };
+ 
+   outputs = [
