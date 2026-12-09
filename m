@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ser2net 4.2.1 before 4.6.10 Format String via Admin Interface YAML Command
-Date: Wed, 09 Dec 2026 20:41:36 +0000
-Message-ID: <599266.closed.1796848896@nixpkgs.nixlore.dev>
-In-Reply-To: <599266@nixpkgs.nixlore.dev>
-References: <599266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ser2net: 4.6.7 -> 4.6.10
+Date: Wed, 09 Dec 2026 20:41:57 +0000
+Message-ID: <600013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599266
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600013
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.11`, triggered by a label in #599348.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600013
+base-commit: 86414d078209344daedb0deb0d2955d0924e9600
