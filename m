@@ -1,15 +1,17 @@
-From: "iridiae" <iridiae@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ftb-app: 1.30.0 -> 1.30.2, use finalAttrs
-Date: Tue, 08 Dec 2026 23:14:26 +0000
-Message-ID: <596812.closed.1796771666@nixpkgs.nixlore.dev>
-In-Reply-To: <596812@nixpkgs.nixlore.dev>
-References: <596812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] isabelle: 2025-2 -> 2026
+Date: Wed, 09 Dec 2026 06:41:19 +0000
+Message-ID: <596822.c7542770279@nixpkgs.nixlore.dev>
+In-Reply-To: <596822@nixpkgs.nixlore.dev>
+References: <596822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596812
-X-GitHub-Login: iridiae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#issuecomment-7542770279
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> x86_64 seems to be weird on my machine; hangs on your other PR as well so I am assuming environmental issues on my end
+
+I have just been waiting for electron to build before doing any nixpkgs-review runs. Would you prefer to update this PR to include all the changes, or do you want me to open one myself?
