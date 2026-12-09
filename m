@@ -1,28 +1,19 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "silicalet" <silicalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextflow: 26.10.5 -> 26.10.7
-Date: Wed, 09 Dec 2026 09:10:59 +0000
-Message-ID: <599678.c7546098049@nixpkgs.nixlore.dev>
-In-Reply-To: <599678@nixpkgs.nixlore.dev>
-References: <599678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] atomgit-cli: 0.7.4 -> 0.7.5
+Date: Wed, 09 Dec 2026 09:11:03 +0000
+Message-ID: <599753.r6257233888@nixpkgs.nixlore.dev>
+In-Reply-To: <599753@nixpkgs.nixlore.dev>
+References: <599753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599678#issuecomment-7546098049
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599753#pullrequestreview-6257233888
+X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 599678`
-Commit: `a3acc97f700e09a6e157b186202ecef23bfb06cd`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- nextflow
-- nf-test
+Reviewed-by: silicalet <silicalet@users.noreply.github.com>
