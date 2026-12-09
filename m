@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mjpegtools: enable strictDeps, enable structuredAttrs, modernize
-Date: Tue, 08 Dec 2026 20:40:51 +0000
-Message-ID: <597961.merged.1796762451@nixpkgs.nixlore.dev>
-In-Reply-To: <597961@nixpkgs.nixlore.dev>
-References: <597961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticity: 26.2.9 -> 26.2.13
+Date: Wed, 09 Dec 2026 00:12:50 +0000
+Message-ID: <598024.c7535541501@nixpkgs.nixlore.dev>
+In-Reply-To: <598024@nixpkgs.nixlore.dev>
+References: <598024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597961
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598024#issuecomment-7535541501
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 24416493fe91a65e14605564dff72be37f84e9a3.
+@NixOS/nixpkgs-merge-bot merge
