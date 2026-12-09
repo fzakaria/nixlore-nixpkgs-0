@@ -1,28 +1,22 @@
-From: "fabianhm-cicada" <fabianhm-cicada@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: remap Darwin libpython debug paths to reduce closure size
-Date: Wed, 09 Dec 2026 21:20:22 +0000
-Message-ID: <599884.c7566190563@nixpkgs.nixlore.dev>
-In-Reply-To: <599884@nixpkgs.nixlore.dev>
-References: <599884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: make libgnutls-dane optional
+Date: Wed, 09 Dec 2026 21:20:46 +0000
+Message-ID: <600029.r6269456176@nixpkgs.nixlore.dev>
+In-Reply-To: <600029@nixpkgs.nixlore.dev>
+References: <600029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599884#issuecomment-7566190563
-X-GitHub-Login: fabianhm-cicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600029#pullrequestreview-6269456176
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 599884 --package semgrep-core --package yq`
-Commit: `8ea46c68b47254a63fb727bf6aa20f56b3a1c927` ( https://github.com/NixOS/nixpkgs/commit/8ea46c68b47254a63fb727bf6aa20f56b3a1c927 )
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- semgrep-core
-- yq
+The PR's base branch is set to `master`, but 1978 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 07962160455d20bacfad7d1b0928c9b27eba3287 276d243301233d9c407137eae7bb9630826f9cbe
+  git push --force-with-lease
+  ```
