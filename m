@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethanthoma" <ethanthoma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-server-fetch: 2.6.0 -> 2.7.0
-Date: Wed, 09 Dec 2026 20:22:14 +0000
-Message-ID: <600008.patch.4e25392413c2@nixpkgs.nixlore.dev>
-In-Reply-To: <600008@nixpkgs.nixlore.dev>
-References: <600008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popcorn-cli: 1.3.32 -> 1.3.34
+Date: Wed, 09 Dec 2026 20:23:05 +0000
+Message-ID: <597897.c7564634689@nixpkgs.nixlore.dev>
+In-Reply-To: <597897@nixpkgs.nixlore.dev>
+References: <597897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600008/commits/4e25392413c2ead0ed3dbaee9f806fbf2ac95f70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597897#issuecomment-7564634689
+X-GitHub-Login: ethanthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-server-fetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The darwin failure is from the test suite. Upstream binds to localhost listeners but the sandbox denies it (affects 3 tests). The other 6 fail bcause the macos system-proxy discovery panics inside the sandbox.
 
-diff --git a/pkgs/by-name/mc/mcp-server-fetch/package.nix b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-index 39d402b8abdc..2e9b19a49ef3 100644
---- a/pkgs/by-name/mc/mcp-server-fetch/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-server-fetch";
--  version = "2.6.0";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "servers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fX12VKFA4fdEaUVCnLjgHtPlReTGIoIUZtxE4NNA5uc=";
-+    hash = "sha256-cqwLeXPUvDR/4HMYhJYJG0Ny4kpKKz8G7nJqIGUkPr4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/fetch/";
+A temporary workaround it to skip these nine tests on Darwin using smthg like `checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [ ... ];` 
+
+The remaining tests/version install check can stay enabled np and the linux testing should remain unchanged
+
+I cant commit to this (bot) branch, not sure what's standard for this
