@@ -1,52 +1,40 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] {llvmPackages.{compiler-rt,libcxx,libunwind},windows.mingw_w64}: enable ARM64X
-Date: Wed, 09 Dec 2026 18:24:56 +0000
-Message-ID: <599956@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] llvmPackages.compiler-rt: build ARM64X on ARM64EC
+Date: Wed, 09 Dec 2026 18:24:58 +0000
+Message-ID: <599956.patch.9454c695837c@nixpkgs.nixlore.dev>
+In-Reply-To: <599956@nixpkgs.nixlore.dev>
+References: <599956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956/commits/9454c695837cc581a0ec8461b31c289bf0043f68
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209182456.tOjjChmDJ35nv3WrqMgEKuQtbxj1PZobsP5D5X2-lXQ@z>
-
-This is needed to build DXVK for ARM64X and have it work in a Wine prefix using FEX for emulation. I’m not sure whether we should always build ARM64X for ARM64EC. Normally, targets are single-architecture. For Darwin, we can `lipo` binaries together when we need a universal binary, but that’s not how ARM64X works. The combination has to be done at link time. This also means it’s build-system specific. Wine and MinGW-W64 do it their own ways while DXVK and LLVM have you pass `-marm64x` as flags to Meson and CMake.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599956
-base-commit: 736f931797a4fc5a340979c80306c48dfe586743
+ .../compilers/llvm/common/compiler-rt/default.nix     | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index 7ecfdee983cb..532a39d36142 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -254,6 +254,17 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
+     (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
+   ]
++  # Build ARM64EC as ARM64X to support applications that want to build for ARM64X. This is supported only by Clang 23+.
++  ++
++    lib.optionals
++      (
++        stdenv.hostPlatform.isWindows && stdenv.hostPlatform.isEC && lib.versionAtLeast release_version "23"
++      )
++      [
++        (lib.cmakeFeature "CMAKE_ASM_FLAGS_INIT" "-marm64x")
++        (lib.cmakeFeature "CMAKE_C_FLAGS_INIT" "-marm64x")
++        (lib.cmakeFeature "CMAKE_CXX_FLAGS_INIT" "-marm64x")
++      ]
+   ++ lib.optionals stdenv.hostPlatform.isMinGW [
+     # LLVM expects to find the compiler-rt builtins in the per-target runtime folder for ARM64EC.
+     (lib.cmakeBool "LLVM_ENABLE_PER_TARGET_RUNTIME_DIR" true)
