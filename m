@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seconlay: 0-unstable-2026-11-14 -> 0-unstable-2026-12-09
-Date: Wed, 09 Dec 2026 19:39:49 +0000
-Message-ID: <599995.patch.70208dfce4e5@nixpkgs.nixlore.dev>
-In-Reply-To: <599995@nixpkgs.nixlore.dev>
-References: <599995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Wed, 09 Dec 2026 19:40:07 +0000
+Message-ID: <584100.rc4862509544@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.rc4862216306@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.rc4862216306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599995/commits/70208dfce4e5b488be31878937c7f2ae5ec3d16f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862509544
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seconlay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -21,14 +21,14 @@
+>  
+>  buildPythonPackage (finalAttrs: {
+>    pname = "devpi-ldap";
+> -  version = "2.1.1-unstable-2026-01-22";
+> +  version = "2.1.1-unstable-2026-05-08";
 
-diff --git a/pkgs/by-name/se/seconlay/package.nix b/pkgs/by-name/se/seconlay/package.nix
-index 38d9201a2585..efbd5c8e9739 100644
---- a/pkgs/by-name/se/seconlay/package.nix
-+++ b/pkgs/by-name/se/seconlay/package.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "seconlay";
--  version = "0-unstable-2026-11-14";
-+  version = "0-unstable-2026-12-09";
- 
-   src = fetchFromGitLab {
-     group = "alasca.cloud";
-     owner = "scl";
-     repo = "scl-management";
--    rev = "b28c06cfeaad0ca8477b3104c851fd395a890103";
--    hash = "sha256-apkl8cAQtUI/iQi/N1ZRHP4T4UG9ZMurhVYaoZNgRjE=";
-+    rev = "3875c791cd2c7c583b2d563fae7629008f03a010";
-+    hash = "sha256-NoaXuI+3rV0y8Sr16JaXs3Ug6gCrP+jX8wlKbeqbGU4=";
-   };
- 
-   cargoHash = "sha256-njFKZScbr+owYMsqvDwdDnwd4hzxHcPqPoElF0U1u7c=";
+Advice changes over time. The preferred order is releases -> tags -> unstable just as we strongly prefer building from a git repo over PyPi.
