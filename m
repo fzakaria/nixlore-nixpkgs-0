@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 12.4.2 -> 12.4.3
-Date: Tue, 08 Dec 2026 23:32:39 +0000
-Message-ID: <598094.c7534716513@nixpkgs.nixlore.dev>
-In-Reply-To: <598094@nixpkgs.nixlore.dev>
-References: <598094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.citeproc-py: 0.12.3 -> 0.13.0
+Date: Wed, 09 Dec 2026 02:30:17 +0000
+Message-ID: <598071.r6253140160@nixpkgs.nixlore.dev>
+In-Reply-To: <598071@nixpkgs.nixlore.dev>
+References: <598071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598094#issuecomment-7534716513
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598071#pullrequestreview-6253140160
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks pikepdf: https://github.com/pikepdf/pikepdf/issues/773
+Approved.
+
+`python3Packages.duecredit` is already broken on trunk
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
