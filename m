@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyglossary: 5.5.0 -> 5.6.0
-Date: Wed, 09 Dec 2026 14:00:25 +0000
-Message-ID: <599844.patch.0e7ba96a8e41@nixpkgs.nixlore.dev>
-In-Reply-To: <599844@nixpkgs.nixlore.dev>
-References: <599844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] wordpress: add new release, drop unmaintained version, update packages
+Date: Wed, 09 Dec 2026 14:05:00 +0000
+Message-ID: <599846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599844/commits/0e7ba96a8e41bc344c24f93487a56e9b1f399af7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599846
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyglossary/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- **wordpress_6_9: drop**
+- **wordpress_7_2: init at 7.2**
+- **wordpress: 7.1.5 -> 7.2**
+- **wordpressPackages: update plugins and themes**
 
-diff --git a/pkgs/development/python-modules/pyglossary/default.nix b/pkgs/development/python-modules/pyglossary/default.nix
-index aa2ce97f57df..195f1fe0bc3c 100644
---- a/pkgs/development/python-modules/pyglossary/default.nix
-+++ b/pkgs/development/python-modules/pyglossary/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyglossary";
--  version = "5.5.0";
-+  version = "5.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ilius";
-     repo = "pyglossary";
-     tag = finalAttrs.version;
--    hash = "sha256-1paJ3P83vNvUALi+3HMF4O11RaNc8o33uFjKPJMYYuw=";
-+    hash = "sha256-s8UU9zcbcZCgaHN0tn6PU38TMYs2oa4ao9VK1zv4348=";
-   };
- 
-   build-system = [
+Announcement: https://wordpress.org/news/2026/12/vince/
+Release notes: https://wordpress.org/documentation/wordpress-version/version-7.2/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599846
+base-commit: 6ddde187e01c3fc6314f0c2a39fbbacf22d7a2e5
