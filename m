@@ -1,17 +1,17 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] isabelle: 2025-2 -> 2026
-Date: Wed, 09 Dec 2026 06:41:19 +0000
-Message-ID: <596822.c7542770279@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 06:43:03 +0000
+Message-ID: <596822.c7542804435@nixpkgs.nixlore.dev>
 In-Reply-To: <596822@nixpkgs.nixlore.dev>
 References: <596822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#issuecomment-7542770279
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#issuecomment-7542804435
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> x86_64 seems to be weird on my machine; hangs on your other PR as well so I am assuming environmental issues on my end
+Electron do be chonky
 
-I have just been waiting for electron to build before doing any nixpkgs-review runs. Would you prefer to update this PR to include all the changes, or do you want me to open one myself?
+I'll push the changes I have
