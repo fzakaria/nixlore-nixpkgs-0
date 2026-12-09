@@ -1,15 +1,15 @@
-From: "jolheiser" <jolheiser@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mazanoke: init at 1.1.5
-Date: Wed, 09 Dec 2026 19:12:37 +0000
-Message-ID: <416021.closed.1796843557@nixpkgs.nixlore.dev>
-In-Reply-To: <416021@nixpkgs.nixlore.dev>
-References: <416021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Wed, 09 Dec 2026 19:13:40 +0000
+Message-ID: <584100.c7562790788@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416021
-X-GitHub-Login: jolheiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#issuecomment-7562790788
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Important: Did you use AI for any of this work? You didn't say.
