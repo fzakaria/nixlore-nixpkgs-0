@@ -1,55 +1,35 @@
 From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] replace: set and comply with license terms
-Date: Wed, 09 Dec 2026 20:18:40 +0000
-Message-ID: <600007.patch.0c76837487cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] replace: correctly set outputs
+Date: Wed, 09 Dec 2026 20:18:41 +0000
+Message-ID: <600007.patch.241b2ed2f712@nixpkgs.nixlore.dev>
 In-Reply-To: <600007@nixpkgs.nixlore.dev>
 References: <600007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600007/commits/0c76837487cdd5250730bbcc1dbd9262e9c0f217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600007/commits/241b2ed2f712656d39ddee80df0671a2b60ccb69
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source code explicitly states it is "freely modifiable and
-re-distributable, providing the original unmodified text of the README
-is supplied with any re-distribution."  So copy the unmodified text of
-the README into the distribution, and record the package as having a
-free license.
+The package only builds a single output.  Don't try to claim otherwise.
 ---
- pkgs/by-name/re/replace/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/replace/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/re/replace/package.nix b/pkgs/by-name/re/replace/package.nix
-index 4c7aa605294c..b6a02ce0facc 100644
+index b6a02ce0facc..058e2c6e66ac 100644
 --- a/pkgs/by-name/re/replace/package.nix
 +++ b/pkgs/by-name/re/replace/package.nix
-@@ -29,7 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   preInstall = "mkdir -p $out/share/man";
--  postInstall = "mv $out/bin/replace $out/bin/replace-literal";
-+  postInstall = ''
-+    mv $out/bin/replace $out/bin/replace-literal
-+
-+    # Required for license compliance
-+    mkdir -p $out/share/doc/replace
-+    cp README $out/share/doc/replace/README
-+  '';
- 
-   patches = [ ./malloc.patch ];
- 
-@@ -39,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "replace-literal";
-     maintainers = [ lib.maintainers.me-and ];
-     platforms = lib.platforms.unix;
--    license = lib.licenses.unfree;
-+    # From HPUX.Install in the source package:
-+    #
-+    #     This software is freely modifiable and re-distributable, providing
-+    #     the original unmodified text of the README is supplied with any
-+    #     re-distribution.
-+    license = lib.licenses.free;
+@@ -13,11 +13,6 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "18hkwhaz25s6209n5mpx9hmkyznlzygqj488p2l7nvp9zrlxb9sf";
    };
- })
+ 
+-  outputs = [
+-    "out"
+-    "man"
+-  ];
+-
+   makeFlags = [
+     "TREE=$(out)"
+     "MANTREE=$(TREE)/share/man"
