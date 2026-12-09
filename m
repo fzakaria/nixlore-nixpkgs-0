@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.httpx2: 2.16.2 -> 2.18.1
-Date: Wed, 09 Dec 2026 16:48:24 +0000
-Message-ID: <599541.c7558804303@nixpkgs.nixlore.dev>
-In-Reply-To: <599541@nixpkgs.nixlore.dev>
-References: <599541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] librewolf-unwrapped: 161.0.1-1 -> 162.0-1
+Date: Wed, 09 Dec 2026 16:48:52 +0000
+Message-ID: <599843.c7558818284@nixpkgs.nixlore.dev>
+In-Reply-To: <599843@nixpkgs.nixlore.dev>
+References: <599843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599541#issuecomment-7558804303
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599843#issuecomment-7558818284
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.11
-git worktree add -d .worktree/backport-599541-to-staging-26.11 origin/staging-26.11
-cd .worktree/backport-599541-to-staging-26.11
-git switch --create backport-599541-to-staging-26.11
-git cherry-pick -x 203a23ce6a70d79e3c94f0eaaca189397bd1afc3 07c0a734b7f78b6e1e730808fd514c749c777163
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599843`
+Commit: `5f843412338adae86131a9947f27b9e6478c9e8a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librewolf-unwrapped
