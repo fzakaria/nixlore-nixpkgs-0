@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.11] Firefox: 161.0.1 -> 162.0; nss_latest: 3.133 -> 3.134
-Date: Wed, 09 Dec 2026 09:17:36 +0000
-Message-ID: <599632.merged.1796807856@nixpkgs.nixlore.dev>
-In-Reply-To: <599632@nixpkgs.nixlore.dev>
-References: <599632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.10.5 -> 26.10.7
+Date: Wed, 09 Dec 2026 09:18:28 +0000
+Message-ID: <599678.c7546282550@nixpkgs.nixlore.dev>
+In-Reply-To: <599678@nixpkgs.nixlore.dev>
+References: <599678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599632
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599678#issuecomment-7546282550
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 87e4397fdd7741eccdd54d34bb62584b3a9f7ee9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599678`
+Commit: `a3acc97f700e09a6e157b186202ecef23bfb06cd`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- nextflow
+- nf-test
