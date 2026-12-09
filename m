@@ -1,28 +1,44 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
-Date: Mon, 07 Dec 2026 11:37:40 +0000
-Message-ID: <580073.rc4824729902@nixpkgs.nixlore.dev>
-In-Reply-To: <580073.patch.32ecfefb9881@nixpkgs.nixlore.dev>
-References: <580073@nixpkgs.nixlore.dev> <580073.patch.32ecfefb9881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] planetblupi: init at 1.16.0-beta1
+Date: Wed, 09 Dec 2026 04:00:33 +0000
+Message-ID: <583741.c7539854422@nixpkgs.nixlore.dev>
+In-Reply-To: <583741@nixpkgs.nixlore.dev>
+References: <583741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073#discussion_r4824729902
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583741#issuecomment-7539854422
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207113740.O_8sWN5MeDJlo3Wdzf_jLBuBPVgJqDa2O-DNN574GjQ@z>
 
-> diff --git a/pkgs/by-name/bi/biliup/package.nix b/pkgs/by-name/bi/biliup/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    strictDeps = true;
-> +
-> +    nativeBuildInputs = [ makeWrapper ];
-> +
-> +    passthru.unwrapped = biliup-unwrapped;
-> +
-> +    meta = (biliup-unwrapped.meta or { }) // {
-> +      mainProgram = "biliup";
+## `nixpkgs-review` result
 
-Add `description = biliup-unwrapped.meta.description;` to make `meta.position` point to this file.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583741`
+Commit: `c4f1a333a24a52f9f6cd411da69ce4f1ffb4d3b5`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- sdl-kitchensink
+- planetblupi
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- sdl-kitchensink
+- planetblupi
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- sdl-kitchensink
+- planetblupi
