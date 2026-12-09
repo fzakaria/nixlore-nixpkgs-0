@@ -1,52 +1,35 @@
-From: "Giacomo Di Clerico" <giacomodiclerico@gmail.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] neovim: update desktop file name for 0.13.0
+Subject: [PATCH 1/1] tcptrack: fix license
 Date: Wed, 09 Dec 2026 18:48:48 +0000
-Message-ID: <599971.patch.653484a3d796@nixpkgs.nixlore.dev>
-In-Reply-To: <599971@nixpkgs.nixlore.dev>
-References: <599971@nixpkgs.nixlore.dev>
+Message-ID: <599972.patch.1a7f06fad2b1@nixpkgs.nixlore.dev>
+In-Reply-To: <599972@nixpkgs.nixlore.dev>
+References: <599972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971/commits/653484a3d796a821f8462a3a1d415ac89183c52c
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599972/commits/1a7f06fad2b1d174ce1504ea8844127f7e6ef2fb
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neovim 0.13.0 renamed runtime/nvim.desktop to
-runtime/org.neovim.nvim.desktop, update the wrapper and the
-xdg.mime example accordingly.
+Each file's comment header says GPL-2.0-or-later; the COPYING file
+just incorrectly includes the Lesser GPL.
 
-https://github.com/neovim/neovim/commit/87c3d519aa1fe21dcaa5c978180701ecdb5bdda7
+(cherry picked from commit 85a120cfe9ae9f535b22b3123cf66fa61cd26a29)
 ---
- nixos/modules/config/xdg/mime.nix            | 2 +-
- pkgs/applications/editors/neovim/wrapper.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tc/tcptrack/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
-index 59d62a32010b..db2fac901cb1 100644
---- a/nixos/modules/config/xdg/mime.nix
-+++ b/nixos/modules/config/xdg/mime.nix
-@@ -33,7 +33,7 @@ in
-       example = {
-         "application/pdf" = "firefox.desktop";
-         "text/*" = [
--          "nvim.desktop"
-+          "org.neovim.nvim.desktop"
-           "codium.desktop"
-         ];
-       };
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index 71b7066367de..9c66c701a6f3 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -375,8 +375,8 @@ let
-         # extra actions upon
-         postBuild =
-           lib.optionalString stdenv.hostPlatform.isLinux ''
--            rm $out/share/applications/nvim.desktop
--            substitute ${neovim-unwrapped}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
-+            rm $out/share/applications/org.neovim.nvim.desktop
-+            substitute ${neovim-unwrapped}/share/applications/org.neovim.nvim.desktop $out/share/applications/org.neovim.nvim.desktop \
-               --replace-warn 'Name=Neovim' 'Name=Neovim wrapper'
-           ''
-           + lib.optionalString finalAttrs.vimAlias ''
+diff --git a/pkgs/by-name/tc/tcptrack/package.nix b/pkgs/by-name/tc/tcptrack/package.nix
+index e50ff6c60c5f..232d7dc49ce3 100644
+--- a/pkgs/by-name/tc/tcptrack/package.nix
++++ b/pkgs/by-name/tc/tcptrack/package.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs.src.meta) homepage;
+     description = "libpcap based program for live TCP connection monitoring";
+     mainProgram = "tcptrack";
+-    license = lib.licenses.lgpl21;
++    license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.bjornfor ];
+   };
