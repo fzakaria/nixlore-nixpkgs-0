@@ -1,17 +1,24 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liblo: 0.35 -> 0.36
-Date: Wed, 09 Dec 2026 17:16:56 +0000
-Message-ID: <599679.r6265561502@nixpkgs.nixlore.dev>
-In-Reply-To: <599679@nixpkgs.nixlore.dev>
-References: <599679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mesa: 26.3.1 -> 26.3.2
+Date: Wed, 09 Dec 2026 17:17:03 +0000
+Message-ID: <599936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679#pullrequestreview-6265561502
-X-GitHub-Login: ArchercatNEO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #599931.
 
-Reviewed-by: ArchercatNEO <ArchercatNEO@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599936
+base-commit: 802c998c4b2cfe5bcbc366220e6c760afdd2b986
