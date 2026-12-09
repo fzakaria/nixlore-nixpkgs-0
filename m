@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: make libgnutls-dane optional
-Date: Wed, 09 Dec 2026 21:20:46 +0000
-Message-ID: <600029.r6269456176@nixpkgs.nixlore.dev>
-In-Reply-To: <600029@nixpkgs.nixlore.dev>
-References: <600029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: 0.48.2 -> 0.48.3
+Date: Wed, 09 Dec 2026 21:22:07 +0000
+Message-ID: <599496.merged.1796851327@nixpkgs.nixlore.dev>
+In-Reply-To: <599496@nixpkgs.nixlore.dev>
+References: <599496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600029#pullrequestreview-6269456176
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599496
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 1978 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 07962160455d20bacfad7d1b0928c9b27eba3287 276d243301233d9c407137eae7bb9630826f9cbe
-  git push --force-with-lease
-  ```
+Merged into master as 26819e075af85b2fce048762e23e35d59d00cd8a.
