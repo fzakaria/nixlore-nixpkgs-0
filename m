@@ -1,29 +1,25 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
-Date: Wed, 09 Dec 2026 19:17:48 +0000
-Message-ID: <584100.rc4862229665@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.patch.77b6581cb0f2@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.patch.77b6581cb0f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] chromium,chromedriver: 158.0.8127.107 -> 159.0.8154.58
+Date: Wed, 09 Dec 2026 19:18:46 +0000
+Message-ID: <599648.r6267527343@nixpkgs.nixlore.dev>
+In-Reply-To: <599648@nixpkgs.nixlore.dev>
+References: <599648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862229665
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599648#pullrequestreview-6267527343
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
-> @@ -21,14 +21,14 @@
-> [...]
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "devpi";
->      repo = "devpi-ldap";
-> -    rev = "5846e66a9206079c16321bd0f65c565ebe32be5f";
-> -    hash = "sha256-2LpreWmG6WMRrc5L7ylSej5Ce6VhfNDAW2eoJ76D49o=";
-> +    rev = "542db8a84ca4ee066b47c5266595b7a33b0d8a05";
+Approved.
 
-```suggestion
-    tag = finalAttrs.version;
-```
+`x86_64-linux` builds without issue and tests pass.
+
+`aarch64-linux` on the other hand has been building for 4 hours now on the overloaded community builder (`aarch64-build-box.nix-community.org`) and will likely take another 3 or so hours to finish. The likelihood of `aarch64-linux` failing to build but not `x86_64-linux` is low, and I'd rather not wait another day to merge.
+
+Let's just hope this does not end up being a channel blocker on `aarch64-linux`. It's very rare, but did happen in the past 🫠 
+
+PS: I would usually post the output of a `nixpkgs-review` run on `x86_64-linux`, but my previous run has since been invalidated by #599658
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
