@@ -1,15 +1,33 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] perl5Packages.SQLAbstract: 2.000001 -> 2.000003
-Date: Wed, 09 Dec 2026 22:33:19 +0000
-Message-ID: <598881.merged.1796855599@nixpkgs.nixlore.dev>
-In-Reply-To: <598881@nixpkgs.nixlore.dev>
-References: <598881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cups: 2.4.20 -> 2.4.21
+Date: Wed, 09 Dec 2026 22:33:28 +0000
+Message-ID: <599600.c7568074225@nixpkgs.nixlore.dev>
+In-Reply-To: <599600@nixpkgs.nixlore.dev>
+References: <599600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598881
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599600#issuecomment-7568074225
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as eca7df062a7d0586521693f785ded81c942566c7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599600 --package cups --package cups.tests`
+Commit: `a7e8b8436d939f458c5995a24cfce35d1275b178`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- cups
+- cups.tests.cups-pdf
+- cups.tests.pkg-config
+- cups.tests.printing-service
+- cups.tests.printing-service-notcp
+- cups.tests.printing-socket
+- cups.tests.printing-socket-notcp
