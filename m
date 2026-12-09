@@ -1,17 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.90.0 -> 0.91.0
-Date: Wed, 09 Dec 2026 20:07:58 +0000
-Message-ID: <598755.r6268266403@nixpkgs.nixlore.dev>
-In-Reply-To: <598755@nixpkgs.nixlore.dev>
-References: <598755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blake3: 1.0.8 -> 1.0.12
+Date: Wed, 09 Dec 2026 20:08:04 +0000
+Message-ID: <599611.r6268267954@nixpkgs.nixlore.dev>
+In-Reply-To: <599611@nixpkgs.nixlore.dev>
+References: <599611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598755#pullrequestreview-6268266403
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599611#pullrequestreview-6268267954
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
