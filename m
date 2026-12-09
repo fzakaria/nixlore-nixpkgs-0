@@ -1,42 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.iamdata: 0.1.202612081 -> 0.1.202612091
-Date: Wed, 09 Dec 2026 07:33:04 +0000
-Message-ID: <599719.patch.98f9345bfedc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.iamdata: 0.1.202612071 -> 0.1.202612081
+Date: Wed, 09 Dec 2026 07:42:37 +0000
+Message-ID: <599719.c7544070537@nixpkgs.nixlore.dev>
 In-Reply-To: <599719@nixpkgs.nixlore.dev>
 References: <599719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599719/commits/98f9345bfedc3bee8a00b9912d2ba725a0299166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599719#issuecomment-7544070537
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209074237.s89gki9ziWcB6Kn-1KQ8hyB-mx_4f4u9WbIj4sKR3NY@z>
 
-Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612081...v0.1.202612091
+## `nixpkgs-review` result
 
-Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612091
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599719`
+Commit: `4388773efa34fd198c011b9da0ca10e59f24cf5c`
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index c6edf443b4e9..e4ae727a48d5 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202612081";
-+  version = "0.1.202612091";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "act-security-labs";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b2nVDp6lpYPVCU7wcrx3s7ZKQ+himSHDMvtqBzfr1tY=";
-+    hash = "sha256-5D6aVJbAz7RorpQpyEisf2hGhJCUrVzTh/XBxr1HjT0=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  ✅ 5 packages built:
+
+- python314Packages.iamdata
+- python313Packages.iamdata
+- python314Packages.py-iam-expand
+- python313Packages.py-iam-expand
+- prowler
