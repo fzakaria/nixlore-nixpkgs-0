@@ -1,17 +1,16 @@
-From: "allonhadaya-maven" <allonhadaya-maven@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: 12.9.0 -> 12.28.0
-Date: Wed, 09 Dec 2026 15:28:34 +0000
-Message-ID: <599874.c7556181019@nixpkgs.nixlore.dev>
-In-Reply-To: <599874@nixpkgs.nixlore.dev>
-References: <599874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: 0.19.11 -> 0.19.12
+Date: Wed, 09 Dec 2026 15:30:06 +0000
+Message-ID: <599864.c7556231209@nixpkgs.nixlore.dev>
+In-Reply-To: <599864@nixpkgs.nixlore.dev>
+References: <599864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599874#issuecomment-7556181019
-X-GitHub-Login: allonhadaya-maven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599864#issuecomment-7556231209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please see [#569968 (comment)](https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-7532022042) for why this hasn't been done so far
-
-aha 🥲 thanks for directing me to the latest efforts on this front @whispersofthedawn
+Successfully created backport PR for `release-26.11`:
+- #599880
