@@ -1,15 +1,28 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tensorflow: 2.21.0 -> 2.22.0
-Date: Wed, 09 Dec 2026 06:01:21 +0000
-Message-ID: <595805.merged.1796796081@nixpkgs.nixlore.dev>
-In-Reply-To: <595805@nixpkgs.nixlore.dev>
-References: <595805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordend: init at 0.15.1
+Date: Wed, 09 Dec 2026 20:10:26 +0000
+Message-ID: <597060.rc4862894282@nixpkgs.nixlore.dev>
+In-Reply-To: <597060.patch.d1b7ef0880b2@nixpkgs.nixlore.dev>
+References: <597060@nixpkgs.nixlore.dev> <597060.patch.d1b7ef0880b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595805
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060#discussion_r4862894282
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209201026.6MDtyCQHXPNyoytwru73gk-hbsukXERZCDEumgmZEts@z>
 
-Merged into master as 4aa50e75357d4f90328607010a5d99d08003c889.
+> diff --git a/pkgs/by-name/no/nordend/package.nix b/pkgs/by-name/no/nordend/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Fast, native file manager for Wayland, made for photographers";
+> +    homepage = "https://github.com/0rgl/nordend-fm";
+> +    changelog = "https://github.com/0rgl/nordend-fm/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    platforms = [ "x86_64-linux" ];
+> +    mainProgram = "nordend";
+
+Can you add yourself to maintainer-list.nix and then add a maintainers array here? Other than that it looks good to me :)
