@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 161.0.1-1 -> 162.0-1
-Date: Wed, 09 Dec 2026 13:57:40 +0000
-Message-ID: <599743.merged.1796824660@nixpkgs.nixlore.dev>
-In-Reply-To: <599743@nixpkgs.nixlore.dev>
-References: <599743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 35.0.4 -> 35.0.5
+Date: Wed, 09 Dec 2026 13:57:44 +0000
+Message-ID: <599825.r6261585235@nixpkgs.nixlore.dev>
+In-Reply-To: <599825@nixpkgs.nixlore.dev>
+References: <599825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599743
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599825#pullrequestreview-6261585235
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ddde187e01c3fc6314f0c2a39fbbacf22d7a2e5.
+Approved.
+
+Reviewed-by: Max-42 <Max-42@users.noreply.github.com>
