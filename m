@@ -1,33 +1,43 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libvirt: remove obsolete substitution
-Date: Wed, 09 Dec 2026 22:30:07 +0000
-Message-ID: <600058.patch.6387369d264e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libvirt: use --replace-fail in postPatch / preConfigure
+Date: Wed, 09 Dec 2026 22:30:08 +0000
+Message-ID: <600058.patch.f3e5ac5f004c@nixpkgs.nixlore.dev>
 In-Reply-To: <600058@nixpkgs.nixlore.dev>
 References: <600058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600058/commits/6387369d264e931b2f7a7e3e9c01ad0136c82a22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600058/commits/f3e5ac5f004c1ce9ec16bd58a49b6bc10a1ca9d1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libvirt/libvirt/commit/a3977c246ea63224443bafc602f891d76ed37979
 ---
- pkgs/by-name/li/libvirt/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/li/libvirt/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
-index fd251c221873..5840f2db2906 100644
+index 5840f2db2906..68845e0172e5 100644
 --- a/pkgs/by-name/li/libvirt/package.nix
 +++ b/pkgs/by-name/li/libvirt/package.nix
-@@ -275,9 +275,6 @@ stdenv.mkDerivation rec {
-         --replace "gmake" "make" \
-         --replace "ggrep" "grep"
+@@ -268,15 +268,15 @@ stdenv.mkDerivation rec {
+       # the path to qemu-kvm will be stored in VM's .xml and .save files
+       # do not use "''${qemu_kvm}/bin/qemu-kvm" to avoid bound VMs to particular qemu derivations
+       substituteInPlace src/lxc/lxc_conf.c \
+-        --replace 'lxc_path,' '"/run/libvirt/nix-emulators/libvirt_lxc",'
++        --replace-fail 'lxc_path,' '"/run/libvirt/nix-emulators/libvirt_lxc",'
  
--      substituteInPlace src/util/virpolkit.h \
--        --replace '"/usr/bin/pkttyagent"' '"${if isLinux then polkit.bin else "/usr"}/bin/pkttyagent"'
--
+       substituteInPlace build-aux/meson.build \
+-        --replace "gsed" "sed" \
+-        --replace "gmake" "make" \
+-        --replace "ggrep" "grep"
++        --replace-fail "gsed" "sed" \
++        --replace-fail "gmake" "make" \
++        --replace-fail "ggrep" "grep"
+ 
        substituteInPlace src/util/virpci.c \
-          --replace '/lib/modules' '${
+-         --replace '/lib/modules' '${
++         --replace-fail '/lib/modules' '${
             if isLinux then "/run/booted-system/kernel-modules" else ""
+          }/lib/modules'
+ 
