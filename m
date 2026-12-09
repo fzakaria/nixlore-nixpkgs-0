@@ -1,15 +1,15 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-11-30 -> 2026-12-07
-Date: Wed, 09 Dec 2026 12:54:23 +0000
-Message-ID: <599619.closed.1796820863@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 12:54:24 +0000
+Message-ID: <599619.c7551662344@nixpkgs.nixlore.dev>
 In-Reply-To: <599619@nixpkgs.nixlore.dev>
 References: <599619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599619#issuecomment-7551662344
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as duplicate of #599609
