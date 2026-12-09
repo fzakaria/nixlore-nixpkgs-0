@@ -1,29 +1,15 @@
-From: "Max-42" <Max-42@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] vscode: 1.149.0 -> 1.150.0
-Date: Wed, 09 Dec 2026 20:33:11 +0000
-Message-ID: <599821.c7564922825@nixpkgs.nixlore.dev>
-In-Reply-To: <599821@nixpkgs.nixlore.dev>
-References: <599821@nixpkgs.nixlore.dev>
+Subject: Re: freecad: invisible tooltip text
+Date: Wed, 09 Dec 2026 20:33:13 +0000
+Message-ID: <597630.c7564924068@nixpkgs.nixlore.dev>
+In-Reply-To: <597630@nixpkgs.nixlore.dev>
+References: <597630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599821#issuecomment-7564922825
-X-GitHub-Login: Max-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597630#issuecomment-7564924068
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 599821`
-Commit: `ab719201c01604664498f6d410d0bc240c0f5464`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- vscode
-- vscode-fhs
-- vscode-with-extensions
+I suspect the theme has been updated for 26.3 which has caused this issue on the current active version 1.1.4. I will update the 26.3 PR and hopefully get it merged soon.
