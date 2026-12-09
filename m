@@ -1,21 +1,53 @@
-From: "ignic" <ignic@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.it87: install module through modules_install
-Date: Wed, 09 Dec 2026 17:55:01 +0000
-Message-ID: <576605.c7560687986@nixpkgs.nixlore.dev>
-In-Reply-To: <576605@nixpkgs.nixlore.dev>
-References: <576605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.spsdk: 3.11.0 -> 3.14.1
+Date: Wed, 09 Dec 2026 17:55:19 +0000
+Message-ID: <599949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#issuecomment-7560687986
-X-GitHub-Login: ignic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599949
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @JohnRTitor, I’m quoting you regarding PR [587980](https://github.com/NixOS/nixpkgs/pull/587980), which was recently merged.
 
-I don’t mean to stir up any controversy, but since this was my first contribution, I’d like to understand what went wrong—why this PR was overlooked, even though it was created several weeks before [587980](https://github.com/NixOS/nixpkgs/pull/587980).
+Diff: https://github.com/nxp-mcuxpresso/spsdk/compare/v3.11.0...v3.14.1
+Changelog: https://github.com/nxp-mcuxpresso/spsdk/blob/v3.14.1/docs/release_notes.rst
 
-Furthermore, I believe this PR is "better" than the one that was merged; it places the module in the `updates` directory, which takes higher priority during module loading. This prevents the in-tree kernel version of the module from being loaded instead of this fixed version—a point correctly identified by @luvvlyjude.
+## Things done
 
-Thank you!!!
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599949
+base-commit: 4594c4fcdb26d2fb7d7fd32b8edc18afdb56dee7
