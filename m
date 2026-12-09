@@ -1,20 +1,70 @@
-From: "Max-42" <Max-42@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode: 1.149.0 -> 1.150.0
-Date: Wed, 09 Dec 2026 12:30:24 +0000
-Message-ID: <599805.c7551039950@nixpkgs.nixlore.dev>
-In-Reply-To: <599805@nixpkgs.nixlore.dev>
-References: <599805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.vllm: fix CUDA build
+Date: Wed, 09 Dec 2026 12:36:03 +0000
+Message-ID: <599214.c7551183820@nixpkgs.nixlore.dev>
+In-Reply-To: <599214@nixpkgs.nixlore.dev>
+References: <599214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599805#issuecomment-7551039950
-X-GitHub-Login: Max-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599214#issuecomment-7551183820
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209123024.YYhNTWU6Do2mOE71733DHmq8_mHSYQlH3zvtLroGJ40@z>
 
-~~Please only merge this after [https://github.com/NixOS/nixpkgs/pull/599795](https://github.com/NixOS/nixpkgs/pull/599795) has been merged.~~
+## `nixpkgs-review` result
 
-~~You can run `gh pr ready` once 599795 has been merged (if committers are allowed to do that, I'm not sure). If that's not possible, just ping me.~~
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Edit: This in no longer relevant.
+Command: `nixpkgs-review pr 599214`
+Commit: `e5ec65935766838136fbdfcd029401aae674cd6e`
+
+---
+### `x86_64-linux`
+
+  ✅ 19 packages built:
+
+- python313Packages.nvidia-cutlass-dsl
+- python313Packages.nvidia-cudnn-frontend
+- python314Packages.nvidia-cudnn-frontend
+- python313Packages.flash-attn-4
+- python314Packages.quack-kernels
+- python314Packages.nvidia-cutlass-dsl
+- python313Packages.quack-kernels
+- python314Packages.nvidia-cutlass-operators
+- python313Packages.nvidia-cutlass-operators
+- python314Packages.flash-attn-4
+- python313Packages.torchtitan
+- python313Packages.kserve
+- python313Packages.torchrl
+- python313Packages.vllm
+- python314Packages.vllm
+- python314Packages.kserve
+- vllm
+- python314Packages.torchtitan
+- python314Packages.torchrl
+
+---
+### `aarch64-linux`
+
+  ✅ 19 packages built:
+
+- python314Packages.nvidia-cutlass-dsl
+- python313Packages.nvidia-cutlass-dsl
+- python314Packages.nvidia-cudnn-frontend
+- python313Packages.nvidia-cudnn-frontend
+- python314Packages.flash-attn-4
+- python314Packages.nvidia-cutlass-operators
+- python314Packages.quack-kernels
+- python313Packages.flash-attn-4
+- python313Packages.quack-kernels
+- python313Packages.nvidia-cutlass-operators
+- vllm
+- python314Packages.vllm
+- python314Packages.torchtitan
+- python313Packages.vllm
+- python314Packages.kserve
+- python314Packages.torchrl
+- python313Packages.torchtitan
+- python313Packages.kserve
+- python313Packages.torchrl
