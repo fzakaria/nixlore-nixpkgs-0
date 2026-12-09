@@ -1,17 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm-sequoia: build with openssl
-Date: Wed, 09 Dec 2026 11:49:55 +0000
-Message-ID: <599247.r6259536503@nixpkgs.nixlore.dev>
-In-Reply-To: <599247@nixpkgs.nixlore.dev>
-References: <599247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.9-a.4
+Date: Wed, 09 Dec 2026 13:34:48 +0000
+Message-ID: <599227.rc4857276299@nixpkgs.nixlore.dev>
+In-Reply-To: <599227.rc4842290919@nixpkgs.nixlore.dev>
+References: <599227@nixpkgs.nixlore.dev> <599227.rc4842290919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599247#pullrequestreview-6259536503
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#discussion_r4857276299
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are my 2 cents in case you were wondering. See also:
+> diff --git a/pkgs/by-name/iw/iw4x-launcher/package.nix b/pkgs/by-name/iw/iw4x-launcher/package.nix
+> @@ -37,6 +281,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      license = lib.licenses.gpl3Only;
+>      maintainers = with lib.maintainers; [ andrewfield ];
+>      mainProgram = "iw4x-launcher";
+> -    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +    platforms = lib.platforms.linux;
 
-- https://github.com/NixOS/nixpkgs/pull/400934
+Unfortunately I couldn't get it to work on Darwin.
