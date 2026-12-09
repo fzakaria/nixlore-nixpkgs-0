@@ -1,22 +1,27 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cargo-tauri: 2.12.6 -> 2.13.0
-Date: Wed, 09 Dec 2026 09:47:51 +0000
-Message-ID: <596864.rc4854546704@nixpkgs.nixlore.dev>
-In-Reply-To: <596864@nixpkgs.nixlore.dev>
-References: <596864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvsneslib: 4.2.0 -> 4.8.0
+Date: Wed, 09 Dec 2026 12:09:56 +0000
+Message-ID: <596844.rc4856232449@nixpkgs.nixlore.dev>
+In-Reply-To: <596844.rc4816883936@nixpkgs.nixlore.dev>
+References: <596844@nixpkgs.nixlore.dev> <596844.rc4816883936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596864#discussion_r4854546704
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596844#discussion_r4856232449
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-tauri/hook.sh b/pkgs/by-name/ca/cargo-tauri/hook.sh
-> @@ -63,6 +63,7 @@ tauriBuildHook() {
+> diff --git a/pkgs/by-name/pv/pvsneslib/package.nix b/pkgs/by-name/pv/pvsneslib/package.nix
+> @@ -3,79 +3,71 @@
+> [...]
+> +    hash = "sha256-buk4U/h65tnIl0obEXz6E8iS8CuEsX6+IGKZHRb7YyQ=";
+>      fetchSubmodules = true;
+>    };
 >  
->      concatTo tauriFlagsArray tauriBuildFlags
->  
-> +    @gstPluginEnv@
+>    nativeBuildInputs = [
+> -    gcc
+>      cmake
+> +    which
 
-I would prefer if we don't need an extra environment variable, especially as upstream went a different way. Let's rather just patch out the binary bundling for NixOS, and keep using our existing bundling approach.
+ahah interesting.
