@@ -1,49 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/moonshine: add missing firewall port opening for web ui, use settings for streaming port
-Date: Wed, 09 Dec 2026 17:08:50 +0000
-Message-ID: <599932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/moonshine: add missing firewall port opening for web ui, use settings for streaming port
+Date: Wed, 09 Dec 2026 17:08:51 +0000
+Message-ID: <599932.patch.c8e81f28bcfd@nixpkgs.nixlore.dev>
+In-Reply-To: <599932@nixpkgs.nixlore.dev>
+References: <599932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599932/commits/c8e81f28bcfdd9b185a99667141082f700e7140d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599932
-base-commit: ce487a6f64b7c10bef6465f504eae6792891c2df
+ nixos/modules/services/networking/moonshine.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
+index b1d2e53d7650..c90630b9ebd1 100644
+--- a/nixos/modules/services/networking/moonshine.nix
++++ b/nixos/modules/services/networking/moonshine.nix
+@@ -141,13 +141,14 @@ in
+ 
+     networking.firewall.interfaces = lib.genAttrs cfg.firewallInterfaces (_: {
+       allowedTCPPorts = [
++        (cfg.settings.ui.port or 47990) # web ui
+         (cfg.settings.webserver.port_https or 47984)
+         (cfg.settings.webserver.port or 47989)
+         (cfg.settings.stream.port or 48010)
+       ];
+       allowedUDPPorts = [
+         5353 # moonshine has an embedded mDNS responder that does not conflict with avahi
+-        47990 # browser streaming
++        (cfg.settings.ui.port or 47990) # browser streaming
+         (cfg.settings.stream.video.port or 47998)
+         (cfg.settings.stream.control.port or 47999)
+         (cfg.settings.stream.audio.port or 48000)
