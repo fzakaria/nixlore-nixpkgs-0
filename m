@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libspiro: 20240903 -> 20261208
-Date: Wed, 09 Dec 2026 13:18:37 +0000
-Message-ID: <599826.patch.d39a068dd1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libspiro: add meta.changelog
+Date: Wed, 09 Dec 2026 13:18:38 +0000
+Message-ID: <599826.patch.2126b20e5055@nixpkgs.nixlore.dev>
 In-Reply-To: <599826@nixpkgs.nixlore.dev>
 References: <599826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599826/commits/d39a068dd1dc930c5707618ad8b352df37f3d409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599826/commits/2126b20e5055ffa72f78c8ca4e251d2de8808cc9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libspiro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libspiro/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/libspiro/package.nix b/pkgs/by-name/li/libspiro/package.nix
-index 1d5706ed67c1..6defdf9ec17f 100644
+index 6defdf9ec17f..be88bc142c7e 100644
 --- a/pkgs/by-name/li/libspiro/package.nix
 +++ b/pkgs/by-name/li/libspiro/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libspiro";
--  version = "20240903";
-+  version = "20261208";
- 
-   src = fetchFromGitHub {
-     owner = "fontforge";
-     repo = "libspiro";
-     rev = finalAttrs.version;
--    sha256 = "sha256-psEF1SWkire6ngEUcMU0xnGYaT8ktqDCBlBckToGUMg=";
-+    sha256 = "sha256-mIADVGy1abMDseHyWOj+xa+YvTVhzaPBFZTD/xloLME=";
+@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Library that simplifies the drawing of beautiful curves";
+     homepage = "https://github.com/fontforge/libspiro";
++    changelog = "https://github.com/fontforge/libspiro/releases/tag/${finalAttrs.src.rev}";
+     license = lib.licenses.gpl3Plus;
+     maintainers = [ lib.maintainers.erictapen ];
    };
- 
-   nativeBuildInputs = [
