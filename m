@@ -1,33 +1,46 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] secretspec: 0.21.1 -> 0.22.0
-Date: Wed, 09 Dec 2026 11:05:28 +0000
-Message-ID: <599783@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.secretspec: fix native library dependency
+Date: Wed, 09 Dec 2026 11:05:30 +0000
+Message-ID: <599783.patch.7cac21df1307@nixpkgs.nixlore.dev>
+In-Reply-To: <599783@nixpkgs.nixlore.dev>
+References: <599783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599783/commits/7cac21df130789e2f1003a2afe5aba868eb24d82
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209110528.jSzWSQyuKSJArSw8Daj-P5wwAf-y-2n7-E8NRccK_p8@z>
+
+https://github.com/NixOS/nixpkgs/pull/599783
 
 Assisted-by: Codex (GPT-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] `cargo test` in the Nix sandbox
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599783
-base-commit: 5687a1337b700ae13fdbc4045c289ece03a5ac25
+ .../haskell-modules/configuration-nix.nix          | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index b606179c1604..18e059342d6c 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -546,6 +546,20 @@ builtins.intersectAttrs super {
+     ];
+   }) super.esqueleto-postgis;
+ 
++  secretspec = overrideCabal (drv: {
++    # cabal2nix selects the CLI for extra-libraries: secretspec.
++    librarySystemDepends = [ ];
++    libraryPkgconfigDepends = [ pkgs.libsecretspec ];
++    configureFlags = (drv.configureFlags or [ ]) ++ [ "-fuse-pkg-config" ];
++
++    # The Hackage tarball omits the conformance fixtures.
++    preCheck = (drv.preCheck or "") + ''
++      export HOME="$TMPDIR"
++      mkdir -p ../conformance
++      ln -s ${pkgs.libsecretspec.src}/conformance/fixtures ../conformance/fixtures
++    '';
++  }) super.secretspec;
++
+   shelly = overrideCabal (drv: {
+     # /usr/bin/env is unavailable in the sandbox
+     preCheck = drv.preCheck or "" + ''
