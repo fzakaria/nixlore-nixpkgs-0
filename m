@@ -1,15 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Anthony Wang" <a@unnamed.website>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emilua: 0.12.1 -> 0.12.2
-Date: Wed, 09 Dec 2026 12:13:07 +0000
-Message-ID: <596726.merged.1796818387@nixpkgs.nixlore.dev>
-In-Reply-To: <596726@nixpkgs.nixlore.dev>
-References: <596726@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ocamlPackages.memprof-limits: 0.2.1 -> 0.3.0
+Date: Wed, 09 Dec 2026 13:11:35 +0000
+Message-ID: <599824.patch.3d17d12fc37f@nixpkgs.nixlore.dev>
+In-Reply-To: <599824@nixpkgs.nixlore.dev>
+References: <599824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596726
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599824/commits/3d17d12fc37f1bf7c7c20bbc30f209b2923a6ac5
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f005c12c3f5a34ede1ea0dd7b4579cb56237d06a.
+---
+ pkgs/development/ocaml-modules/memprof-limits/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/memprof-limits/default.nix b/pkgs/development/ocaml-modules/memprof-limits/default.nix
+index 7f1d9694ffe2..93238d5ed187 100644
+--- a/pkgs/development/ocaml-modules/memprof-limits/default.nix
++++ b/pkgs/development/ocaml-modules/memprof-limits/default.nix
+@@ -3,17 +3,18 @@
+   buildDunePackage,
+   fetchFromGitLab,
+   ocaml,
++  cppo,
+ }:
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "memprof-limits";
+-  version = "0.2.1";
++  version = "0.3.0";
+ 
+   src = fetchFromGitLab {
+     owner = "gadmm";
+     repo = "memprof-limits";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Pmuln5TihPoPZuehZlqPfERif6lf7O+0454kW9y3aKc=";
++    hash = "sha256-k/uB1jDQtE/PkVPU8zg8cpOmlPttTWVpKerQ0HuWfuI=";
+   };
+   nativeBuildInputs = [ cppo ];
+ 
+@@ -24,6 +25,5 @@ buildDunePackage (finalAttrs: {
+     description = "Memory limits, allocation limits, and thread cancellation for OCaml";
+     license = lib.licenses.lgpl3;
+     maintainers = with lib.maintainers; [ alizter ];
+-    broken = !(lib.versionOlder ocaml.version "5.0.0");
+   };
+ })
