@@ -1,34 +1,24 @@
-From: "yihanwu1024" <48046869+yihanwu1024@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird-153-unwrapped: 153.7.0esr -> 153.9.0esr
-Date: Wed, 09 Dec 2026 14:47:55 +0000
-Message-ID: <599865.patch.ce547ff9ef77@nixpkgs.nixlore.dev>
-In-Reply-To: <599865@nixpkgs.nixlore.dev>
-References: <599865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] thunderbird-latest-unwrapped: 161.0 -> 162.0; thunderbird-153-unwrapped: 153.7.0esr -> 153.9.0esr
+Date: Wed, 09 Dec 2026 14:48:05 +0000
+Message-ID: <599866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599865/commits/ce547ff9ef773ea33954a6e14598b9564638db38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599866
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 034440f2b3c0e43657c46f10904fb34c1dba05e1)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #599559.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 41d21275f12c..cb726b8f6061 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -98,8 +98,8 @@ rec {
-   thunderbird-153 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "153.7.0esr";
--    sha512 = "fb963b005cfb255c607acab81762d385a0768dff2c09ce3f373f6d7f6fd04c3448bfe526aef1f772775f2a779e5d85457ec9989316fd6d82e7a620621429bef3";
-+    version = "153.9.0esr";
-+    sha512 = "906f3718a42eadfc6df609064bef6df3e5cde730295ef97594d83951d6579a5698e5e86b4fc09584b827a5d214ef6055bc505dd59be47999801f24becaa14568";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-153";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599866
+base-commit: d76a7190dcdf93c0c404c651123dd0b6b5a0134a
