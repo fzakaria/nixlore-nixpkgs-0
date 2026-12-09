@@ -1,51 +1,61 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nss_latest: 3.134 -> 3.135
-Date: Wed, 09 Dec 2026 05:38:22 +0000
-Message-ID: <599700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss_latest: 3.134 -> 3.135
+Date: Wed, 09 Dec 2026 05:38:23 +0000
+Message-ID: <599700.patch.24014f1873e1@nixpkgs.nixlore.dev>
+In-Reply-To: <599700@nixpkgs.nixlore.dev>
+References: <599700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599700/commits/24014f1873e1a973418932d804715ccef0ea38e8
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://source.firefox.dev/docs/security/nss/releases/nss_3_135.html
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599700
-base-commit: cb0131dc64ec55c8aeb05a85e8d153c1cae41b49
+ pkgs/development/libraries/nss/generic.nix | 7 ++++++-
+ pkgs/development/libraries/nss/latest.nix  | 4 ++--
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index ac0f11d02d85..7a748e378722 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -29,6 +29,7 @@
+ 
+ let
+   underscoreVersion = lib.replaceStrings [ "." ] [ "_" ] version;
++  pre_3_135 = lib.versionOlder version "3.135";
+ in
+ stdenv.mkDerivation rec {
+   pname = "nss";
+@@ -172,9 +173,13 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
++  ''
++  + lib.optionalString pre_3_135 ''
+     rm -rf $out/private
++  ''
++  + ''
+     find $out -name "*.TOC" -delete
+-    mv $out/public $out/include
++    mv ${if pre_3_135 then "$out" else "../dist"}/public $out/include
+ 
+     ln -s lib $out/lib64
+ 
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 9ec7654afb5f..384bc4d76d26 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,8 +5,8 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.134";
+-  hash = "sha256-xTAKUzXyPcuLiDZxIixd0/WOaH785MAS6CaypZonM08=";
++  version = "3.135";
++  hash = "sha256-bTdaE66bojcUwNV3oCIxwgGUt1niBDEbNL+k623p5zs=";
+   filename = "latest.nix";
+   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
+ }
