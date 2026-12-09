@@ -1,53 +1,54 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "Tristin Stagg" <tristinstagg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.11] starsector: 0.98.5a-RC7 -> 0.98.5a-RC10
-Date: Wed, 09 Dec 2026 15:32:52 +0000
-Message-ID: <599882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] starsector: 0.98.5a-RC7 -> 0.98.5a-RC9
+Date: Wed, 09 Dec 2026 15:32:53 +0000
+Message-ID: <599882.patch.8254d71b6c99@nixpkgs.nixlore.dev>
+In-Reply-To: <599882@nixpkgs.nixlore.dev>
+References: <599882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599882/commits/8254d71b6c9920621d6a395e7f119bfc8e3ad1b5
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of two update PRs merged into master:
-- 930fb4bee4d8b0b8ff351489a0b0c19ab5bb1b84 (#595264)
-- 7517aa15970f91d30758f64728ea3745832ad998 (#599784)
+Bumps starsector to 0.98.5a-RC9, the current release candidate.
 
-## Things done
+0.98.5a finished the Sindrian Diktat storyline and added Survival Mode:
+<https://fractalsoftworks.com/2026-11-11/starsector-0-98-5a-release/>
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+I bumped this by hand because the update script can't see the release. It
+scrapes the version string out of <https://fractalsoftworks.com/preorder/>,
+which answers 403 to curl, with and without a browser user agent. The download
+host is fine and serves RC9 normally, so only the version and the source hash
+change here.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+The packaging is unchanged. All five substitutions in postPatch still matched,
+and both paths the install phase drops are still there, so RC9 didn't move the
+launcher layout. The launcher starts and finds the mods installed under the XDG
+data directory.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: pi-coding-agent 1.7.0:deepseek-v4.1-flash
+(cherry picked from commit 930fb4bee4d8b0b8ff351489a0b0c19ab5bb1b84)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599882
-base-commit: d76a7190dcdf93c0c404c651123dd0b6b5a0134a
+ pkgs/by-name/st/starsector/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/starsector/package.nix b/pkgs/by-name/st/starsector/package.nix
+index 7ec12e145902..359461306400 100644
+--- a/pkgs/by-name/st/starsector/package.nix
++++ b/pkgs/by-name/st/starsector/package.nix
+@@ -17,11 +17,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "starsector";
+-  version = "0.98.5a-RC7";
++  version = "0.98.5a-RC9";
+ 
+   src = fetchzip {
+     url = "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-${version}.zip";
+-    sha256 = "sha256-O2tKd1hOMsfHdk1spn33X7WZl2YiHupKXQQhVInH8n4=";
++    sha256 = "sha256-9OevINVphu5ZKcOPFxiXVYo5uqfsgO1bRBYUau5BH2c=";
+   };
+ 
+   nativeBuildInputs = [
