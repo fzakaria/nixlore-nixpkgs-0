@@ -1,27 +1,18 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.9-a.4
-Date: Wed, 09 Dec 2026 05:05:41 +0000
-Message-ID: <599227.rc4851868928@nixpkgs.nixlore.dev>
-In-Reply-To: <599227.rc4842330071@nixpkgs.nixlore.dev>
-References: <599227@nixpkgs.nixlore.dev> <599227.rc4842330071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calibre: add darwin support; calibre: add custom update script; calibre: add debtquity as maintainer
+Date: Wed, 09 Dec 2026 06:24:45 +0000
+Message-ID: <599133.c7542457236@nixpkgs.nixlore.dev>
+In-Reply-To: <599133@nixpkgs.nixlore.dev>
+References: <599133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#discussion_r4851868928
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133#issuecomment-7542457236
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/iw/iw4x-launcher/package.nix b/pkgs/by-name/iw/iw4x-launcher/package.nix
-> @@ -1,32 +1,276 @@
-> [...]
-> +  strictDeps = true;
-> +
-> +  # At the moment there is a hard requirement for the executable to be in the game directory, which breaks with the nix store.
-> +  # Until this has changed upstream, patch out that requirement.
-> +  postPatch = ''
-> +    substituteInPlace launcher/launcher/launcher.cxx \
-> +      --replace-fail 'path d (self_path ().parent_path ());' \
-> +                     'path d (current_path ());'
+Thank you for looking into this. The main concern I have right now is just that this confuses whether the calibre itself is built from source or from upstream builds. Would it be feasible to, instead of changing the derivation depending on the platform, you add a new `calibre-bin` package that exclusively pulls from upstream builds? This makes it easier to maintain, and clearer for users what they're getting. I'd happy to be added as a maintainer to such a new package.
 
-that's fair enough really, leave it as is unless anyone else objects I think
+Edit: Would also avoid the need for a new custom update script
+Edit 2: For reference, `ghostty` does this too, they can't build it on macOS with Nix, so they just have a `ghostty-bin` package which they use for macOS support.
