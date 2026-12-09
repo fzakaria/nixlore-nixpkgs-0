@@ -1,15 +1,28 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qiskit: 2.5.2 -> 2.6.2
-Date: Sun, 29 Nov 2026 03:27:29 +0000
-Message-ID: <531567.merged.1795922849@nixpkgs.nixlore.dev>
-In-Reply-To: <531567@nixpkgs.nixlore.dev>
-References: <531567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yanone-kaffeesatz: build from source, use installFonts
+Date: Wed, 09 Dec 2026 00:16:42 +0000
+Message-ID: <531833.rc4849737615@nixpkgs.nixlore.dev>
+In-Reply-To: <531833.patch.9cf1d0c66e14@nixpkgs.nixlore.dev>
+References: <531833@nixpkgs.nixlore.dev> <531833.patch.9cf1d0c66e14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531567
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531833#discussion_r4849737615
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a65b2403b61b831eb17b826188e1a831f778618.
+> diff --git a/pkgs/by-name/ya/yanone-kaffeesatz/package.nix b/pkgs/by-name/ya/yanone-kaffeesatz/package.nix
+> @@ -1,32 +1,73 @@
+>  {
+>    lib,
+>    stdenvNoCC,
+> -  fetchzip,
+> +  fetchFromGitHub,
+> +  yq-go,
+> +  python3Packages,
+
+```suggestion
+  fetchFromGitHub,
+  python3Packages,
+```
