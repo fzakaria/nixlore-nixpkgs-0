@@ -1,55 +1,57 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] zoom-us: add wayland tests, remove complicated and wrong overrides
-Date: Wed, 09 Dec 2026 16:47:16 +0000
-Message-ID: <599919@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] nixos/zoom-us: take portals only from xdg.portal.extraPortals
+Date: Wed, 09 Dec 2026 16:47:17 +0000
+Message-ID: <599919.patch.4fe35fafdbb1@nixpkgs.nixlore.dev>
+In-Reply-To: <599919@nixpkgs.nixlore.dev>
+References: <599919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599919/commits/4fe35fafdbb16e962127fd24cc45a76e291b81ea
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Wayland tests for Zoom, and undo the complicated override business I introduced in https://github.com/NixOS/nixpkgs/pull/403064, deprecating it and making `programs.zoom-us.enable = true` just do the right work.
-
-This PR originates due to doing a deeper investigation on exactly how modern Zoom client interfaces with Wayland.
-
-The Darwin derivation is unchanged, as you might imagine.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599919
-base-commit: 17d2d515f15cd1c04dd17e7e124a7c8cb6eb8992
+ nixos/modules/programs/zoom-us.nix | 28 +---------------------------
+ 1 file changed, 1 insertion(+), 27 deletions(-)
+
+diff --git a/nixos/modules/programs/zoom-us.nix b/nixos/modules/programs/zoom-us.nix
+index 5398d1be4f20..a8674f3645bd 100644
+--- a/nixos/modules/programs/zoom-us.nix
++++ b/nixos/modules/programs/zoom-us.nix
+@@ -23,33 +23,7 @@
+             || (config.services.pipewire.enable && config.services.pipewire.pulse.enable)
+           );
+ 
+-        # Support Plasma 6 desktop environment if it's enabled on the system.
+-        plasma6XdgDesktopPortalSupport =
+-          prev.plasma6XdgDesktopPortalSupport or config.services.desktopManager.plasma6.enable;
+-
+-        # Support LXQT desktop environment if it's enabled on the system.
+-        # There's also `config.services.xserver.desktopManager.lxqt.enable`
+-        lxqtXdgDesktopPortalSupport = prev.lxqtXdgDesktopPortalSupport or config.xdg.portal.lxqt.enable;
+-
+-        # Support GNOME desktop environment if it's enabled on the system.
+-        gnomeXdgDesktopPortalSupport =
+-          prev.gnomeXdgDesktopPortalSupport or config.services.desktopManager.gnome.enable;
+-
+-        # Support Hyprland desktop for Wayland if it's enabled on the system.
+-        hyprlandXdgDesktopPortalSupport =
+-          prev.hyprlandXdgDesktopPortalSupport or config.programs.hyprland.enable;
+-
+-        # Support `wlroots` XDG desktop portal support if it's enabled.
+-        wlrXdgDesktopPortalSupport = prev.wlrXdgDesktopPortalSupport or config.xdg.portal.wlr.enable;
+-
+-        # Support xapp XDG desktop portals if the Cinnamon desktop environment is enabled.
+-        # The site claims that it's also used for Xfce4 and MATE; consider adding those to the
+-        # default in the future.
+-        xappXdgDesktopPortalSupport =
+-          prev.xappXdgDesktopPortalSupport or config.services.desktopManager.cinnamon.enable;
+-
+-        # Finally, if the `xdg.portal.enable` option is set somehow, use the `targetPkgs` function
+-        # to add those relevant packages in.
++        # Unlike per-desktop flags, this honors overrides such as `programs.hyprland.portalPackage`.
+         targetPkgs =
+           prev.targetPkgs or (
+             pkgs:
