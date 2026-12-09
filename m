@@ -1,15 +1,27 @@
-From: "Max-42" <Max-42@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode: 1.149.0 -> 1.150.0
-Date: Wed, 09 Dec 2026 20:25:44 +0000
-Message-ID: <599805.c7564703618@nixpkgs.nixlore.dev>
-In-Reply-To: <599805@nixpkgs.nixlore.dev>
-References: <599805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Wed, 09 Dec 2026 20:26:44 +0000
+Message-ID: <584100.rc4863114706@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.patch.3d7bf7506020@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.patch.3d7bf7506020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599805#issuecomment-7564703618
-X-GitHub-Login: Max-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4863114706
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if there is a better way to do this, and I cannot rerun the actions; I just force-pushed an empty amend.
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -21,14 +21,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "devpi";
+>      repo = "devpi-ldap";
+> -    rev = "5846e66a9206079c16321bd0f65c565ebe32be5f";
+> -    hash = "sha256-2LpreWmG6WMRrc5L7ylSej5Ce6VhfNDAW2eoJ76D49o=";
+> +    tag = finalAttrs.version;
+>    };
+
+The new hash is missing
