@@ -1,30 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intelli-shell: 3.4.8 -> 3.5.0
+Subject: [PATCH 4/4] nixos/release-notes: remove liberaforms from 2705 release notes
 Date: Wed, 09 Dec 2026 14:54:21 +0000
-Message-ID: <599857.c7555061617@nixpkgs.nixlore.dev>
-In-Reply-To: <599857@nixpkgs.nixlore.dev>
-References: <599857@nixpkgs.nixlore.dev>
+Message-ID: <599868.patch.c2986cc40e00@nixpkgs.nixlore.dev>
+In-Reply-To: <599868@nixpkgs.nixlore.dev>
+References: <599868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599857#issuecomment-7555061617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599868/commits/c2986cc40e00d5ae1af45fafe9d3ee75c7507096
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lasantosr wants to merge this PR.
+Not-cherry-picked-because: It should not exist in 27.05 notes on 26.11 release
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+---
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 --
+ 1 file changed, 2 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: lasantosr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: lasantosr is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index bbcc0fac0dd8..3b7a3b31f544 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -12,8 +12,6 @@
+ 
+ - Create the first release note entry in this section!
+ 
+-- [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
+-
+ ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
