@@ -1,23 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
-Date: Wed, 09 Dec 2026 19:40:07 +0000
-Message-ID: <584100.rc4862509544@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.rc4862216306@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.rc4862216306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0.7.0-unstable-2026-11-24 -> 0.7.0-unstable-2026-12-09
+Date: Wed, 09 Dec 2026 19:40:22 +0000
+Message-ID: <599981.merged.1796845222@nixpkgs.nixlore.dev>
+In-Reply-To: <599981@nixpkgs.nixlore.dev>
+References: <599981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862509544
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
-> @@ -21,14 +21,14 @@
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "devpi-ldap";
-> -  version = "2.1.1-unstable-2026-01-22";
-> +  version = "2.1.1-unstable-2026-05-08";
-
-Advice changes over time. The preferred order is releases -> tags -> unstable just as we strongly prefer building from a git repo over PyPi.
+Merged into master as b40924f77a56667f23b53783135242b6ade59cbb.
