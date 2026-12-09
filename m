@@ -1,23 +1,58 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.fetch{git,FromGitHub}: correct .git cleanup
-Date: Wed, 09 Dec 2026 01:20:53 +0000
-Message-ID: <596048.rc4850249504@nixpkgs.nixlore.dev>
-In-Reply-To: <596048.patch.b014149914bc@nixpkgs.nixlore.dev>
-References: <596048@nixpkgs.nixlore.dev> <596048.patch.b014149914bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport staging-26.05] go_1_26: 1.26.11 -> 1.26.12
+Date: Wed, 09 Dec 2026 01:32:45 +0000
+Message-ID: <599661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596048#discussion_r4850249504
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599661
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
-> @@ -97,12 +97,15 @@
->      name = "submodule-deep-source";
->      url = "https://github.com/pineapplehunter/nix-test-repo-with-submodule";
->      rev = "26473335b84ead88ee0a3b649b1c7fa4a91cfd4a";
-> -    sha256 = "sha256-3zWogs6EZBnzUfz6gBnigETTKGYl9KFKFgsy6Bl4DME=";
-> +    sha256 = "sha256-rmP8PQT0wJBopdtr/hsB7Y/L1G+ZPdHC2r9LB05Qrj4=";
+manual backport of #599490
 
-this hash matches `submodule-simple`, meaning we won't observe a difference between the two. Perhaps leave empty `.git-was-here` files next to each `.git` directory before removing them?
+changelog: https://go.dev/doc/devel/release#go1.26.minor
+diff: https://github.com/golang/go/compare/go1.26.11...go1.26.12
+
+Fixes: CVE-2026-97048, CVE-2026-97050, CVE-2026-97049, CVE-2026-97044, CVE-2026-97047, CVE-2026-97053
+
+Not-cherry-picked-because: compiler was extracted into generic.nix on unstable
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599661
+base-commit: dbfdf1f5eb28a8190e1ee5eae1e55bb7ebbe7c29
