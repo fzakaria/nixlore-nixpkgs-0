@@ -1,17 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] nodejs_24: 24.23.0 -> 24.24.0
-Date: Wed, 09 Dec 2026 09:14:20 +0000
-Message-ID: <599758.r6257281474@nixpkgs.nixlore.dev>
-In-Reply-To: <599758@nixpkgs.nixlore.dev>
-References: <599758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.9.2 -> 0.9.4
+Date: Wed, 09 Dec 2026 09:14:33 +0000
+Message-ID: <599629.c7546186113@nixpkgs.nixlore.dev>
+In-Reply-To: <599629@nixpkgs.nixlore.dev>
+References: <599629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599758#pullrequestreview-6257281474
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599629#issuecomment-7546186113
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Upstream started including a Cargo.lock in 0.9.3, so we can drop the vendored one and use cargoHash.
 
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+:tada:
