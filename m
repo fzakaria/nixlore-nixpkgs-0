@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.50.0 -> 0.51.0
-Date: Wed, 09 Dec 2026 20:23:39 +0000
-Message-ID: <599483.r6268532217@nixpkgs.nixlore.dev>
-In-Reply-To: <599483@nixpkgs.nixlore.dev>
-References: <599483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnftnl: enable strictDeps, structuredAttrs, modernize
+Date: Wed, 09 Dec 2026 20:24:25 +0000
+Message-ID: <598012.merged.1796847865@nixpkgs.nixlore.dev>
+In-Reply-To: <598012@nixpkgs.nixlore.dev>
+References: <598012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599483#pullrequestreview-6268532217
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598012
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into staging as 23419402912bc19bd483b53f4bce73ba2e4fc8d3.
