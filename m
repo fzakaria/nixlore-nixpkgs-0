@@ -1,13 +1,13 @@
-From: "kafu-densha" <kafu-densha@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cups: build with openssl
-Date: Wed, 09 Dec 2026 08:40:27 +0000
-Message-ID: <599589.rc4853738084@nixpkgs.nixlore.dev>
-In-Reply-To: <599589.patch.2a2e338fb402@nixpkgs.nixlore.dev>
-References: <599589@nixpkgs.nixlore.dev> <599589.patch.2a2e338fb402@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 08:44:30 +0000
+Message-ID: <599589.rc4853783558@nixpkgs.nixlore.dev>
+In-Reply-To: <599589.rc4853738084@nixpkgs.nixlore.dev>
+References: <599589@nixpkgs.nixlore.dev> <599589.rc4853738084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599589#discussion_r4853738084
-X-GitHub-Login: kafu-densha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599589#discussion_r4853783558
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,5 +22,9 @@ Content-Transfer-Encoding: 8bit
 > +    "--enable-ssl"
 > +    "--with-tls=openssl"
 
-do we need to specify this directly? it seems that it looks for openssl itself, unless that doesn’t work?
-https://github.com/OpenPrinting/cups/blob/ef80eeaea51430a055948240eea3f28ef5354edf/config-scripts/cups-tls.m4#L24
+I make a habit of explcitly writing down these things for a few reasons:
+- it'll loudly complain and fail the build if depending on openssl goes wrong, not silently fall back to something
+- it'll loudly complain when upstream changes something about the support state of openssl
+- it documents the fact using openssl here is a deliberate choice we make
+
+Yes, it is slightly more code, but code is part of the documentation imo, i like to be explicit. Especially with stuff that'd be bad if it went wrong.
