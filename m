@@ -1,53 +1,76 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] halloy: 2026.10 -> 2026.10.1
-Date: Wed, 09 Dec 2026 11:16:10 +0000
-Message-ID: <599786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] halloy: 2026.10 -> 2026.10.1
+Date: Wed, 09 Dec 2026 11:16:11 +0000
+Message-ID: <599786.patch.62c21a1e62da@nixpkgs.nixlore.dev>
+In-Reply-To: <599786@nixpkgs.nixlore.dev>
+References: <599786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599786/commits/62c21a1e62dad65ce20013b19aa367dc2afcc084
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Halloy from 2026.10 to 2026.10.1 with the new release containing support for X25519MLKEM768 for the first time.
+Updates Halloy from 2026.10 to 2026.10.1 with the new release containing
+support for X25519MLKEM768 for the first type.
 
-Because of the PQ-TLS cipher support, I would argue that a backport is justified, given the recent accelerated pace in terms of PQ deployment and the fact that certain services, including my own IRC bouncer, are now hybrid-PQ only for authentication, making this patch required for continued use.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Because of the PQ-TLS cipher support, I would argue that a backport is
+justified, given the recent accelerated pace in terms of PQ deployment
+and the fact that certain services, including my own IRC bouncer, are
+now hybrid-PQ only for authentication, making this patch required for
+continued use.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599786
-base-commit: 0065b2d636400bab7f9c8c9cd30b8a94fa435fa5
+ pkgs/by-name/ha/halloy/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
+index dbea6f7c9543..dc3671348030 100644
+--- a/pkgs/by-name/ha/halloy/package.nix
++++ b/pkgs/by-name/ha/halloy/package.nix
+@@ -7,7 +7,6 @@
+   libxkbcommon,
+   makeBinaryWrapper,
+   nix-update-script,
+-  openssl,
+   sqlite,
+   pkg-config,
+   rustPlatform,
+@@ -19,6 +18,7 @@
+   libxcb,
+   alsa-lib,
+   zstd,
++  aws-lc,
+ 
+   # Halloy comes with native support for a Tor proxy using Arti
+   # https://halloy.chat/configuration/proxy#tor
+@@ -27,16 +27,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "halloy";
+-  version = "2026.10";
++  version = "2026.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "squidowl";
+     repo = "halloy";
+     tag = finalAttrs.version;
+-    hash = "sha256-DgyS7uoLxXoH7NkcEohW9xbuWnm6VBbjIODBW3IGSUA=";
++    hash = "sha256-A+Nu/5mQtUAdPoyZVN2+9gvt9qaPC9GZ7F8/GHHocQg=";
+   };
+ 
+-  cargoHash = "sha256-S/6JHaAbT6aylj9qx40YEiMpN7Am8RFy2EpoYkbaWl4=";
++  cargoHash = "sha256-ug4NNP9DcS5mRvv19qsiwcHBYeNpJcGvr60pYklF+gU=";
+ 
+   buildFeatures = lib.optional withTor "tor";
+ 
+@@ -47,8 +47,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    openssl
+     sqlite
++    aws-lc
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
