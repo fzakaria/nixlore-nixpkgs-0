@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipwright: 9.3.1 -> 9.3.2
-Date: Wed, 09 Dec 2026 00:26:00 +0000
-Message-ID: <599637.c7535832612@nixpkgs.nixlore.dev>
-In-Reply-To: <599637@nixpkgs.nixlore.dev>
-References: <599637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] redmine: 7.0.3 -> 7.0.4
+Date: Wed, 09 Dec 2026 00:34:33 +0000
+Message-ID: <599635.c7536004614@nixpkgs.nixlore.dev>
+In-Reply-To: <599635@nixpkgs.nixlore.dev>
+References: <599635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599637#issuecomment-7535832612
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599635#issuecomment-7536004614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@felixsinger wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 599637`
-Commit: [`daa781c24b61eb10902c5d59a4d915cfdec79e1d`](https://github.com/NixOS/nixpkgs/commit/daa781c24b61eb10902c5d59a4d915cfdec79e1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/daa781c24b61eb10902c5d59a4d915cfdec79e1d..pull/599637/head))
-Merge: [`dc7e30ee1c866125759ff65ff19aa14caaf889e9`](https://github.com/NixOS/nixpkgs/commit/dc7e30ee1c866125759ff65ff19aa14caaf889e9)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/48190729382/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- shipwright
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- shipwright
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- shipwright
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
