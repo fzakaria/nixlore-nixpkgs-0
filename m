@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocs-build-plantuml-plugin: 2.1.0 -> 2.1.1
-Date: Wed, 09 Dec 2026 11:35:17 +0000
-Message-ID: <599791.patch.d198963acf32@nixpkgs.nixlore.dev>
-In-Reply-To: <599791@nixpkgs.nixlore.dev>
-References: <599791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-phoenix: init at 2.0.101056
+Date: Wed, 09 Dec 2026 11:37:48 +0000
+Message-ID: <599792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599791/commits/d198963acf32bd8d6a1fdf6898a2d8035732bac4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599792
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mkdocs-build-plantuml-plugin/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Discord Phoenix is Discord's new native desktop client, written in Rust
 
-diff --git a/pkgs/development/python-modules/mkdocs-build-plantuml-plugin/default.nix b/pkgs/development/python-modules/mkdocs-build-plantuml-plugin/default.nix
-index 0495c7c684ff..6edf68722c1e 100644
---- a/pkgs/development/python-modules/mkdocs-build-plantuml-plugin/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-build-plantuml-plugin/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mkdocs-build-plantuml";
--  version = "2.1.0";
-+  version = "2.1.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "christo-ph";
-     repo = "mkdocs_build_plantuml";
-     tag = finalAttrs.version;
--    hash = "sha256-KTtZXeMZwbrx1M6Keu9BzT3GmarsVx9kEmn63rwHatI=";
-+    hash = "sha256-JNA9k8FKibJ7KlVKD88xPn41hSkLtgU49rcHLIpdFhc=";
-   };
- 
-   # There's only one substitution, no patch is needed.
+I'm adding it as `discord-phoenix` rather than changing `discord`: Phoenix hasn't replaced the stable client, and the rollout has been gradual _(I expect a migration of this size to take a while)_
+
+When Phoenix becomes Discord's default stable client, we can move it to `discord` and keep `discord-phoenix` as a package alias
+
+Resolves: https://github.com/NixOS/nixpkgs/issues/583381
+
+I've been testing Phoenix, and everything works as expected
+
+If you don't have an invite yet, You can use [Vendicated's DiscordPhoenixPatcher](https://github.com/Vendicated/DiscordPhoenixPatcher) to try Phoenix for this PR (but ofc, at your own risk!!!!)
+
+@Artturin @Infinidoge @jopejoe1 @Scrumplex @sophiebsw - since you already maintain `discord`, would any of you like to also maintain `discord-phoenix`?
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599792
+base-commit: 903d32ee5eedb7fdadbc15fda9bde3624072650d
