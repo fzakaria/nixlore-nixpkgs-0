@@ -1,155 +1,306 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.philips-sonicare-ble: 0.38.0 -> 0.38.1
-Date: Wed, 09 Dec 2026 14:17:57 +0000
-Message-ID: <599856.patch.53f7e3feb586@nixpkgs.nixlore.dev>
-In-Reply-To: <599856@nixpkgs.nixlore.dev>
-References: <599856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.wtforms: 3.2.1 -> 3.3.2
+Date: Wed, 09 Dec 2026 14:18:03 +0000
+Message-ID: <578423.c7553970706@nixpkgs.nixlore.dev>
+In-Reply-To: <578423@nixpkgs.nixlore.dev>
+References: <578423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599856/commits/53f7e3feb586548e7c14947af3905f804ec73856
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423#issuecomment-7553970706
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mtheli/philips_sonicare_ble/compare/v0.38.0...v0.38.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/mtheli/philips_sonicare_ble/releases/tag/v0.38.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578423`
+Commit: `15f1bf49a282f8148390a3ad96da5f9ff1317f7a`
+
 ---
- .../ha-2026.12-tests.patch                    | 98 -------------------
- .../philips-sonicare-ble/package.nix          | 10 +-
- 2 files changed, 2 insertions(+), 106 deletions(-)
- delete mode 100644 pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/ha-2026.12-tests.patch
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/ha-2026.12-tests.patch b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/ha-2026.12-tests.patch
-deleted file mode 100644
-index 7e11d158f511..000000000000
---- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/ha-2026.12-tests.patch
-+++ /dev/null
-@@ -1,98 +0,0 @@
--From 95e13e91f35a9f1ef12311f67dc8b77b37bb62a4 Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Sandro=20J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
--Date: Tue, 8 Dec 2026 14:50:30 +0100
--Subject: [PATCH] Fix device registry tests on Home Assistant 2026.12
--
-----
-- tests/test_condor_port_gating.py   | 11 +++--------
-- tests/test_device_registry_info.py | 15 ++++++++++-----
-- tests/test_sub_device_link.py      |  8 ++++++--
-- 3 files changed, 19 insertions(+), 15 deletions(-)
--
--diff --git a/tests/test_condor_port_gating.py b/tests/test_condor_port_gating.py
--index 44b98bb..15c1b81 100644
----- a/tests/test_condor_port_gating.py
--+++ b/tests/test_condor_port_gating.py
--@@ -688,9 +688,7 @@ async def test_the_empty_brushhead_subdevice_goes_too(hass) -> None:
-- 
--     _async_drop_unserved_condor_entities(hass, entry)
-- 
---    assert (
---        dev_reg.async_get_device(identifiers={(DOMAIN, f"{ADDRESS}_brushhead")}) is None
---    )
--+    assert dev_reg.async_get(sub.id) is None
-- 
-- 
-- async def test_the_brushhead_subdevice_survives_a_served_port(hass) -> None:
--@@ -702,17 +700,14 @@ async def test_the_brushhead_subdevice_survives_a_served_port(hass) -> None:
-- 
--     entry = make_entry(hass, HX742X_PORTS)
--     dev_reg = dr.async_get(hass)
---    dev_reg.async_get_or_create(
--+    sub = dev_reg.async_get_or_create(
--         config_entry_id=entry.entry_id,
--         identifiers={(DOMAIN, f"{ADDRESS}_brushhead")},
--     )
-- 
--     _async_drop_unserved_condor_entities(hass, entry)
-- 
---    assert (
---        dev_reg.async_get_device(identifiers={(DOMAIN, f"{ADDRESS}_brushhead")})
---        is not None
---    )
--+    assert dev_reg.async_get(sub.id) is not None
-- 
-- 
-- async def test_dropping_session_storage_removes_both_sensors(hass) -> None:
--diff --git a/tests/test_device_registry_info.py b/tests/test_device_registry_info.py
--index 47c3715..aa5b335 100644
----- a/tests/test_device_registry_info.py
--+++ b/tests/test_device_registry_info.py
--@@ -210,10 +210,15 @@ def test_sub_device_names_are_translatable(hass) -> None:
--         (PhilipsConnectionEntity, "connection"),
--     ):
--         info = _sub_device_info(hass, cls)
---        assert info["translation_key"] == key
---        assert info["translation_placeholders"] == {"device_name": "Bathroom Sonicare"}
---        # A leftover "name" would win over the key and silently undo this.
---        assert "name" not in info
--+        if isinstance(info, dict):  # DeviceInfo before HA 2026.12
--+            assert info["translation_key"] == key
--+            assert info["translation_placeholders"] == {"device_name": "Bathroom Sonicare"}
--+            # A leftover "name" would win over the key and silently undo this.
--+            assert "name" not in info
--+        else:
--+            assert info.translation_key == key
--+            assert info.translation_placeholders == {"device_name": "Bathroom Sonicare"}
--+            assert info.name is dr.Undefined
-- 
-- 
-- def test_sub_device_keys_resolve_to_the_localized_names(hass) -> None:
--@@ -221,7 +226,7 @@ def test_sub_device_keys_resolve_to_the_localized_names(hass) -> None:
-- 
--     A wrong key path or a renamed placeholder makes async_get_or_create fall
--     back to the bare key — "brush_head", parent name lost — which the
---    dict-level test above cannot see. Templates come from the real
--+    DeviceInfo-level test above cannot see. Templates come from the real
--     strings.json, so a renamed key or a missing device section fails here.
--     """
--     strings = json.loads(
--diff --git a/tests/test_sub_device_link.py b/tests/test_sub_device_link.py
--index 6585e84..fd432d5 100644
----- a/tests/test_sub_device_link.py
--+++ b/tests/test_sub_device_link.py
--@@ -104,8 +104,12 @@ def test_sub_device_info_names_no_parent(hass) -> None:
--     coordinator = PhilipsSonicareCoordinator(hass, entry, StubTransport())
--     for cls in (PhilipsBrushHeadEntity, PhilipsConnectionEntity):
--         info = cls(coordinator, entry)._attr_device_info
---        assert "via_device" not in info
---        assert "via_device_id" not in info
--+        if isinstance(info, dict):  # DeviceInfo before HA 2026.12
--+            assert "via_device" not in info
--+            assert "via_device_id" not in info
--+        else:
--+            assert info.via_device is dr.Undefined
--+            assert info.via_device_id is dr.Undefined
-- 
-- 
-- def test_link_hangs_both_sub_devices_under_the_brush(hass) -> None:
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-index 9500f30edea0..da0c0a4569cc 100644
---- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-@@ -10,21 +10,15 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "mtheli";
-   domain = "philips_sonicare_ble";
--  version = "0.38.0";
-+  version = "0.38.1";
- 
-   src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "philips_sonicare_ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cRH8l7DXed8quxbT/71IgJPuTVdl6pjKw2SlwEVzkyE=";
-+    hash = "sha256-QOx6HqJ7hrSgs0XV1L8f/u+h0Mmxz8IYdqL9BIq81b4=";
-   };
- 
--  patches = [
--    # Fix device registry tests on Home Assistant 2026.12
--    # https://github.com/mtheli/philips_sonicare_ble/pull/59
--    ./ha-2026.12-tests.patch
--  ];
--
-   nativeCheckInputs = [
-     pytest-homeassistant-custom-component
-     pytestCheckHook
+  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- python313Packages.wtforms_3_3
+- python314Packages.wtforms_3_3
+
+  ❌ 4 packages failed to build:
+
+- beanhub-cli
+- irrd
+- python313Packages.beanhub-cli
+- python314Packages.beanhub-cli
+
+  ✅ 47 packages built:
+
+- calibre-web
+- canaille
+- changedetection-io
+- etesync-dav
+- liberaforms
+- mediagoblin
+- pgadmin4
+- pgadmin4-desktopmode
+- python313Packages.beanhub-forms
+- python313Packages.deal
+- python313Packages.flask-admin
+- python313Packages.flask-ldap3-login
+- python313Packages.flask-mongoengine
+- python313Packages.flask-security
+- python313Packages.flask-wtf
+- python313Packages.flask-wtforms-htmx
+- python313Packages.icontract
+- python313Packages.pylddwrap
+- python313Packages.pysfcgal
+- python313Packages.starlette-wtf
+- python313Packages.vaa
+- python313Packages.wtf-peewee
+- python313Packages.wtforms
+- python313Packages.wtforms-bootstrap5
+- python313Packages.wtforms-htmx
+- python313Packages.wtforms-htmx-components
+- python313Packages.wtforms-sqlalchemy
+- python314Packages.beanhub-forms
+- python314Packages.deal
+- python314Packages.flask-admin
+- python314Packages.flask-ldap3-login
+- python314Packages.flask-mongoengine
+- python314Packages.flask-security
+- python314Packages.flask-wtf
+- python314Packages.flask-wtforms-htmx
+- python314Packages.icontract
+- python314Packages.pylddwrap
+- python314Packages.pysfcgal
+- python314Packages.starlette-wtf
+- python314Packages.vaa
+- python314Packages.wtf-peewee
+- python314Packages.wtforms
+- python314Packages.wtforms-bootstrap5
+- python314Packages.wtforms-htmx
+- python314Packages.wtforms-htmx-components
+- python314Packages.wtforms-sqlalchemy
+- vwsfriend
+
+---
+### `aarch64-darwin`
+
+  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- python313Packages.wtforms_3_3
+- python314Packages.wtforms_3_3
+
+  ❌ 3 packages failed to build:
+
+- beanhub-cli
+- python313Packages.beanhub-cli
+- python314Packages.beanhub-cli
+
+  ✅ 42 packages built:
+
+- calibre-web
+- changedetection-io
+- mediagoblin
+- pgadmin4
+- pgadmin4-desktopmode
+- python313Packages.beanhub-forms
+- python313Packages.deal
+- python313Packages.flask-admin
+- python313Packages.flask-ldap3-login
+- python313Packages.flask-mongoengine
+- python313Packages.flask-security
+- python313Packages.flask-wtf
+- python313Packages.flask-wtforms-htmx
+- python313Packages.icontract
+- python313Packages.pysfcgal
+- python313Packages.starlette-wtf
+- python313Packages.vaa
+- python313Packages.wtf-peewee
+- python313Packages.wtforms
+- python313Packages.wtforms-bootstrap5
+- python313Packages.wtforms-htmx
+- python313Packages.wtforms-htmx-components
+- python313Packages.wtforms-sqlalchemy
+- python314Packages.beanhub-forms
+- python314Packages.deal
+- python314Packages.flask-admin
+- python314Packages.flask-ldap3-login
+- python314Packages.flask-mongoengine
+- python314Packages.flask-security
+- python314Packages.flask-wtf
+- python314Packages.flask-wtforms-htmx
+- python314Packages.icontract
+- python314Packages.pysfcgal
+- python314Packages.starlette-wtf
+- python314Packages.vaa
+- python314Packages.wtf-peewee
+- python314Packages.wtforms
+- python314Packages.wtforms-bootstrap5
+- python314Packages.wtforms-htmx
+- python314Packages.wtforms-htmx-components
+- python314Packages.wtforms-sqlalchemy
+- vwsfriend
+
+---
+
+Error logs: `x86_64-linux`
+
+beanhub-cli
+<pre>beanhub_cli/format.py:17: in &lt;module&gt;
+    from .cli import cli
+beanhub_cli/cli.py:5: in &lt;module&gt;
+    from rich.logging import Console
+E   ImportError: cannot import name &#x27;Console&#x27; from &#x27;rich.logging&#x27; (/nix/store/jcadkccp4cpwvgh9casg6ssmix63lvfq-python3.14-rich-15.0.0/lib/python3.14/site-packages/rich/logging.py). Did you mean: &#x27;console&#x27;?
+=============================== warnings summary ===============================
+tests/forms/app/conftest.py:11
+  /build/source/tests/forms/app/conftest.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/connect/test_dump.py
+ERROR tests/connect/test_sync.py
+ERROR tests/forms/test_validator.py
+ERROR tests/inbox/test_dump.py
+ERROR tests/test_format.py
+ERROR tests/test_login.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 6 errors in 0.99s =========================</pre>
+
+irrd
+<pre>/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:697: in app
+    await route.handle(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:457: in handle
+    await self.app(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:697: in app
+    await route.handle(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:457: in handle
+    await self.app(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:697: in app
+    await route.handle(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:282: in handle
+    await self.app(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/routing.py:65: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+/nix/store/wp8s4i1fi7mzr8z4pkv3cl6llaw0jzdx-python3.14-starlette-1.7.0/lib/python3.14/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    rais</pre>
+
+python313Packages.beanhub-cli
+<pre>beanhub_cli/format.py:17: in &lt;module&gt;
+    from .cli import cli
+beanhub_cli/cli.py:5: in &lt;module&gt;
+    from rich.logging import Console
+E   ImportError: cannot import name &#x27;Console&#x27; from &#x27;rich.logging&#x27; (/nix/store/349kb2pi8jlg5xs5000vw9vv12s4wb29-python3.13-rich-15.0.0/lib/python3.13/site-packages/rich/logging.py). Did you mean: &#x27;console&#x27;?
+=============================== warnings summary ===============================
+tests/forms/app/conftest.py:11
+  /build/source/tests/forms/app/conftest.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/connect/test_dump.py
+ERROR tests/connect/test_sync.py
+ERROR tests/forms/test_validator.py
+ERROR tests/inbox/test_dump.py
+ERROR tests/test_format.py
+ERROR tests/test_login.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 6 errors in 0.98s =========================</pre>
+
+python314Packages.beanhub-cli
+<pre>beanhub_cli/format.py:17: in &lt;module&gt;
+    from .cli import cli
+beanhub_cli/cli.py:5: in &lt;module&gt;
+    from rich.logging import Console
+E   ImportError: cannot import name &#x27;Console&#x27; from &#x27;rich.logging&#x27; (/nix/store/jcadkccp4cpwvgh9casg6ssmix63lvfq-python3.14-rich-15.0.0/lib/python3.14/site-packages/rich/logging.py). Did you mean: &#x27;console&#x27;?
+=============================== warnings summary ===============================
+tests/forms/app/conftest.py:11
+  /build/source/tests/forms/app/conftest.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/connect/test_dump.py
+ERROR tests/connect/test_sync.py
+ERROR tests/forms/test_validator.py
+ERROR tests/inbox/test_dump.py
+ERROR tests/test_format.py
+ERROR tests/test_login.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 6 errors in 0.92s =========================</pre>
+
+---
+
+Error logs: `aarch64-darwin`
+
+beanhub-cli
+<pre>beanhub_cli/format.py:17: in &lt;module&gt;
+    from .cli import cli
+beanhub_cli/cli.py:5: in &lt;module&gt;
+    from rich.logging import Console
+E   ImportError: cannot import name &#x27;Console&#x27; from &#x27;rich.logging&#x27; (/nix/store/ww33bjqmgl01j2vb1fygx982ya3sx2mz-python3.14-rich-15.0.0/lib/python3.14/site-packages/rich/logging.py). Did you mean: &#x27;console&#x27;?
+=============================== warnings summary ===============================
+tests/forms/app/conftest.py:11
+  /nix/var/nix/b/7rdn55f4f4gjnkwbd55qgfp9l6/source/tests/forms/app/conftest.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/connect/test_dump.py
+ERROR tests/connect/test_sync.py
+ERROR tests/forms/test_validator.py
+ERROR tests/inbox/test_dump.py
+ERROR tests/test_format.py
+ERROR tests/test_login.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 6 errors in 0.51s =========================</pre>
+
+python313Packages.beanhub-cli
+<pre>beanhub_cli/format.py:17: in &lt;module&gt;
+    from .cli import cli
+beanhub_cli/cli.py:5: in &lt;module&gt;
+    from rich.logging import Console
+E   ImportError: cannot import name &#x27;Console&#x27; from &#x27;rich.logging&#x27; (/nix/store/7ahsc129839ybn6i92j9j9hvlkqqr8h2-python3.13-rich-15.0.0/lib/python3.13/site-packages/rich/logging.py). Did you mean: &#x27;console&#x27;?
+=============================== warnings summary ===============================
+tests/forms/app/conftest.py:11
+  /nix/var/nix/b/461vw7az3a07r05149lm32xgaf/source/tests/forms/app/conftest.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/connect/test_dump.py
+ERROR tests/connect/test_sync.py
+ERROR tests/forms/test_validator.py
+ERROR tests/inbox/test_dump.py
+ERROR tests/test_format.py
+ERROR tests/test_login.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 6 errors in 0.42s =========================</pre>
+
+python314Packages.beanhub-cli
+<pre>beanhub_cli/format.py:17: in &lt;module&gt;
+    from .cli import cli
+beanhub_cli/cli.py:5: in &lt;module&gt;
+    from rich.logging import Console
+E   ImportError: cannot import name &#x27;Console&#x27; from &#x27;rich.logging&#x27; (/nix/store/ww33bjqmgl01j2vb1fygx982ya3sx2mz-python3.14-rich-15.0.0/lib/python3.14/site-packages/rich/logging.py). Did you mean: &#x27;console&#x27;?
+=============================== warnings summary ===============================
+tests/forms/app/conftest.py:11
+  /nix/var/nix/b/606nslqg64fs7yr2g7qk5i0587/source/tests/forms/app/conftest.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/connect/test_dump.py
+ERROR tests/connect/test_sync.py
+ERROR tests/forms/test_validator.py
+ERROR tests/inbox/test_dump.py
+ERROR tests/test_format.py
+ERROR tests/test_login.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 6 errors in 0.49s =========================</pre>
