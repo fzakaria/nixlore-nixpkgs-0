@@ -1,30 +1,23 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darling: re init at unstable-2026-06-09
-Date: Wed, 09 Dec 2026 15:26:37 +0000
-Message-ID: <548378.c7556116747@nixpkgs.nixlore.dev>
-In-Reply-To: <548378@nixpkgs.nixlore.dev>
-References: <548378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.wtforms: 3.2.1 -> 3.3.2
+Date: Wed, 09 Dec 2026 15:27:54 +0000
+Message-ID: <578423.rc4858956206@nixpkgs.nixlore.dev>
+In-Reply-To: <578423.patch.be033368a1b0@nixpkgs.nixlore.dev>
+References: <578423@nixpkgs.nixlore.dev> <578423.patch.be033368a1b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548378#issuecomment-7556116747
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423#discussion_r4858956206
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build currently fails on master. `fuse2` has been removed from nixpkgs (#526161) and `fuse` now points to `fuse3`. Darling's `darling-dmg` submodule still requires `fuse2`, so configure fails:
+> diff --git a/pkgs/by-name/me/mediagoblin/package.nix b/pkgs/by-name/me/mediagoblin/package.nix
+> @@ -13,6 +13,14 @@ let
+>    pythonPackages = python3Packages.overrideScope (
+>      final: prev: {
+>        paste = prev.paste.override { setuptools = prev.setuptools_80; };
+> +      wtforms = prev.wtforms.overridePythonAttrs (oldAttrs: {
+> +        version = "3.2.1";
 
-```
--- Checking for module 'fuse'
---   No package 'fuse' found
-CMake Error at .../FindPkgConfig.cmake:1243 (message):
-  The following required packages were not found:
-
-   - fuse
-
-Call Stack (most recent call first):
-  .../FindPkgConfig.cmake:1295 (_pkg_check_modules_internal)
-  src/external/darling-dmg/CMakeLists.txt:122 (pkg_check_modules)
-```
-
-This is blocked on `fuse3` support in `darling-dmg`. See darlinghq/darling-dmg#108.
+I don't think people will appreciate this. Can we just copy it next to a 3_2? You can set me as a maintainer.
