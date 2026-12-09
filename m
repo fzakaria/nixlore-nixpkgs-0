@@ -1,20 +1,16 @@
-From: "BenZuckier" <BenZuckier@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add BenZuckier
-Date: Tue, 08 Dec 2026 23:51:30 +0000
-Message-ID: <596845.c7535099707@nixpkgs.nixlore.dev>
-In-Reply-To: <596845@nixpkgs.nixlore.dev>
-References: <596845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.17.0 -> 6.18.0
+Date: Wed, 09 Dec 2026 06:48:02 +0000
+Message-ID: <596852.c7542903493@nixpkgs.nixlore.dev>
+In-Reply-To: <596852@nixpkgs.nixlore.dev>
+References: <596852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596845#issuecomment-7535099707
-X-GitHub-Login: BenZuckier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596852#issuecomment-7542903493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey there.
-> 
-> It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
-
-moved the change and added to a test here: https://github.com/NixOS/nixpkgs/pull/586540 
-if you could take a look that would be great, tia!
+Successfully created backport PR for `release-26.05`:
+- #599711
