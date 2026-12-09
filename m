@@ -1,17 +1,18 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
-Date: Wed, 09 Dec 2026 07:20:07 +0000
-Message-ID: <598884.r6255728152@nixpkgs.nixlore.dev>
-In-Reply-To: <598884@nixpkgs.nixlore.dev>
-References: <598884@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ngx: PDF conversion fails due to gotenberg version
+Date: Wed, 09 Dec 2026 13:09:03 +0000
+Message-ID: <598858.c7552050345@nixpkgs.nixlore.dev>
+In-Reply-To: <598858@nixpkgs.nixlore.dev>
+References: <598858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#pullrequestreview-6255728152
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598858#issuecomment-7552050345
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Upstream is not that enthusiastic about updating right now 😅 
 
-Fetch upstream PR as patch instead.
+https://github.com/paperless-ngx/paperless-ngx/discussions/14914
+https://github.com/stumpylog/gotenberg-client/discussions/150
