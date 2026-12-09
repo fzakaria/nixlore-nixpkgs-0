@@ -1,51 +1,69 @@
-From: "gquetel" <gquetel@users.noreply.github.com>
+From: "gquetel" <quetel.gregor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.{mlflow,mlflow-skinny,mlflow-tracing}: 3.18.0 -> 3.18.1
-Date: Wed, 09 Dec 2026 19:51:09 +0000
-Message-ID: <600000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.{mlflow,mlflow-skinny,mlflow-tracing}: 3.18.0 -> 3.18.1
+Date: Wed, 09 Dec 2026 19:51:10 +0000
+Message-ID: <600000.patch.36066e1f3876@nixpkgs.nixlore.dev>
+In-Reply-To: <600000@nixpkgs.nixlore.dev>
+References: <600000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600000/commits/36066e1f387657fdf1850e06e1468ff736700cfc
 X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mlflow/mlflow/releases/tag/v3.18.1. Patch release with security and bug fixes. Only version and hash bumps.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/mlflow/mlflow/releases/tag/v3.18.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600000
-base-commit: 15ea676e9801857c2771a5ab9ccabb3082c87100
+ pkgs/development/python-modules/mlflow-skinny/default.nix  | 2 +-
+ pkgs/development/python-modules/mlflow-tracing/default.nix | 2 +-
+ pkgs/development/python-modules/mlflow/default.nix         | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mlflow-skinny/default.nix b/pkgs/development/python-modules/mlflow-skinny/default.nix
+index 04a2b6699b76..a2682ac04de3 100644
+--- a/pkgs/development/python-modules/mlflow-skinny/default.nix
++++ b/pkgs/development/python-modules/mlflow-skinny/default.nix
+@@ -41,7 +41,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "mlflow";
+     repo = "mlflow";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GSgyzG8V84Z103WjBqQV3hTxhkdkMpZLJ5yL2yDyvsc=";
++    hash = "sha256-Y2kMGtNwG3u1OxQ9JEPh46znq3hZ6kdpQwqzxVr8QbM=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/mlflow-tracing/default.nix b/pkgs/development/python-modules/mlflow-tracing/default.nix
+index c363a9f35376..b6540e20c3be 100644
+--- a/pkgs/development/python-modules/mlflow-tracing/default.nix
++++ b/pkgs/development/python-modules/mlflow-tracing/default.nix
+@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "mlflow";
+     repo = "mlflow";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GSgyzG8V84Z103WjBqQV3hTxhkdkMpZLJ5yL2yDyvsc=";
++    hash = "sha256-Y2kMGtNwG3u1OxQ9JEPh46znq3hZ6kdpQwqzxVr8QbM=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+index c125e6da3751..e77064c59777 100644
+--- a/pkgs/development/python-modules/mlflow/default.nix
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -28,7 +28,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mlflow";
+-  version = "3.18.0";
++  version = "3.18.1";
+   format = "wheel";
+ 
+   # We build from the PyPI wheel rather than fetchFromGitHub, because the mlflow-server
+@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+     format = "wheel";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-vn2Eug0LEjkvW1MmDNs+bXt+9LgMKdqQqJtaH223EC8=";
++    hash = "sha256-CbbBX08O7k4pPUK/5KPP5+aqPqMu5HS2JaXXZT/lDts=";
+   };
+ 
+   # Nix-wrapped python populates sys.path via NIX_PYTHONPATH/site hooks,
