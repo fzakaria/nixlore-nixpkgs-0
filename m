@@ -1,33 +1,55 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cups: 2.4.20 -> 2.4.21
-Date: Wed, 09 Dec 2026 16:07:38 +0000
-Message-ID: <599600.c7557487006@nixpkgs.nixlore.dev>
-In-Reply-To: <599600@nixpkgs.nixlore.dev>
-References: <599600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lk-jwt-service: 0.10.0 -> 0.10.1
+Date: Wed, 09 Dec 2026 16:12:21 +0000
+Message-ID: <599899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599600#issuecomment-7557487006
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599899
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would handle the following upstream advisories:
+Diff: https://github.com/element-hq/lk-jwt-service/compare/v0.10.0...v0.10.1
 
-| Advisory            |                 | Title                                                                                                                                                                     |
-|---------------------|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| GHSA-5v9q-84cf-2ww4 |                 | CUPS Local Authentication Certificate Disclosure via Attacker-Controlled AF_UNIX Printer URI                                                                              |
-| GHSA-8g82-45xh-j7qh |                 | CUPS: auth-info-required=none causes an infinite loop in save_auth_info()                                                                                                 |
-| GHSA-x75c-fjjg-wmmp |                 | NULL dereference in ippValidateAttributes from a 22-byte malformed IPP response (no-value tag upgraded to TEXT on a continuation value)                                   |
-| GHSA-w5p3-jrq8-wx4v |                 | Unauthenticated RCE via octetString Newline Injection into FoomaticRIPCommandLine PPD Keyword                                                                             |
-| GHSA-hp44-ph36-rc52 |                 | Persistent Default Printer Override via Newline Injection in CUPS Destination Names                                                                                       |
-| GHSA-p6cf-j6h3-rcf7 |                 | CUPS cupsd vulnerable to denial of service through improper IPP attribute validation                                                                                      |
-| GHSA-g863-fq3c-86jm |                 | Stack Buffer Overflow in CUPS SNMP Supply Processing Allows Persistent Print Backend DoS                                                                                  |
-| GHSA-fw5x-gqfr-7jh7 |                 | CUPS cupsd: use-after-free when dereferencing job->filetypes from a printer-private document-format                                                                       |
-| GHSA-f33q-qc2j-585m |                 | cupsd local certificates come from random(), which cupsd re-seeds with time(NULL) when a job's saved authentication data is removed (2.4.x and master without arc4random) |
-| GHSA-8q78-mrwh-rm85 |                 | CUPS cupsd local authentication leaks the root certificate token, granting cupsd administrator privileges                                                                 |
-| GHSA-5cpc-rwrw-jp83 |                 | CUPS: SNMP marker-levels formatting overflows a stack buffer in backendSNMPSupplies() of the network backends (ANT-2026-JRXF4QFG)                                         |
-| GHSA-56v5-mj3w-4f59 |                 | CUPS: Print-Job with many INT_MIN resolution values overflows the get_options() heap buffer in cupsd (ANT-2026-AS9CM0E9)                                                  |
-| GHSA-3mc2-9qgx-j5rx |                 | CUPS cupsd: use-after-free in Set-Job-Attributes handling of job-printer-state-message                                                                                    |
-| GHSA-58wv-9ffm-5w78 | CVE-2026-107655 | Embedded job ticket comments can lead to a crash                                                                                                                          |
-| GHSA-hhw5-qqmc-p6rg | CVE-2026-107885 | Incomplete Send-Document request globally suppresses job submission timeouts, allowing unauthenticated DoS                                                                |
+Changelog: https://github.com/element-hq/lk-jwt-service/releases/tag/v0.10.1
+
+Fixes https://rustsec.org/advisories/RUSTSEC-2026-0650
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599899
+base-commit: 488c999ffdd388f179d5e0fefa0322a872bbf0e6
