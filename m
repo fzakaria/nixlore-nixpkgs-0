@@ -1,47 +1,15 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bb-launcher: drop vulkan-loader LD_LIBRARY_PATH workaround
-Date: Wed, 09 Dec 2026 15:08:03 +0000
-Message-ID: <599872.patch.1aed53207651@nixpkgs.nixlore.dev>
-In-Reply-To: <599872@nixpkgs.nixlore.dev>
-References: <599872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slixmpp: 1.17.0 -> 1.18.0
+Date: Wed, 09 Dec 2026 15:08:30 +0000
+Message-ID: <599860.closed.1796828910@nixpkgs.nixlore.dev>
+In-Reply-To: <599860@nixpkgs.nixlore.dev>
+References: <599860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599872/commits/1aed5320765188b9907bd1effc8664bbf09d76e3
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599860
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vulkan-volk now dlopen()s libvulkan by store path, so the wrapper's
-LD_LIBRARY_PATH entry is no longer needed.
----
- pkgs/by-name/bb/bb-launcher/package.nix | 9 ---------
- 1 file changed, 9 deletions(-)
-
-diff --git a/pkgs/by-name/bb/bb-launcher/package.nix b/pkgs/by-name/bb/bb-launcher/package.nix
-index 7d9f9edc77f8..dc693ca6d2ec 100644
---- a/pkgs/by-name/bb/bb-launcher/package.nix
-+++ b/pkgs/by-name/bb/bb-launcher/package.nix
-@@ -14,7 +14,6 @@
-   sdl3,
-   toml11,
-   vulkan-headers,
--  vulkan-loader,
-   vulkan-volk,
-   zarchive,
-   zstd,
-@@ -97,14 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "USE_WEBENGINE" true)
-   ];
- 
--  # volk dlopens the loader at runtime
--  qtWrapperArgs = [
--    "--prefix"
--    "LD_LIBRARY_PATH"
--    ":"
--    (lib.makeLibraryPath [ vulkan-loader ])
--  ];
--
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
+Closed without merging.
