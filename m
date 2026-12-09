@@ -1,51 +1,43 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/labeler.yml, ci/OWNERS: add kmod to kernel
-Date: Wed, 09 Dec 2026 03:56:26 +0000
-Message-ID: <599686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/labeler.yml, ci/OWNERS: add kmod to kernel
+Date: Wed, 09 Dec 2026 03:56:27 +0000
+Message-ID: <599686.patch.70abc7999add@nixpkgs.nixlore.dev>
+In-Reply-To: <599686@nixpkgs.nixlore.dev>
+References: <599686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599686/commits/70abc7999addc2cc01de4820ac17473a62e96dbd
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kernel team should be notified for PRs like https://github.com/NixOS/nixpkgs/pull/599087.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599686
-base-commit: 276ffc24b2c9cfc457b030ea22adea3cb8fbc5f3
+ .github/labeler.yml | 1 +
+ ci/OWNERS           | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 8b475303120f..536c2451985e 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -264,6 +264,7 @@
+               - nixos/tests/kernel-generic/**/*
+               - pkgs/build-support/kernel/**/*
+               - pkgs/os-specific/linux/kernel/**/*
++              - pkgs/os-specific/linux/kmod/**/*
+               - pkgs/top-level/linux-kernels.nix
+ 
+ "6.topic: lib":
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 40c2bc6bfd45..4d148479f9f1 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -306,6 +306,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /nixos/tests/kernel-generic/ @NixOS/linux-kernel
+ /pkgs/build-support/kernel/ @NixOS/linux-kernel
+ /pkgs/os-specific/linux/kernel/ @NixOS/linux-kernel
++/pkgs/os-specific/linux/kmod/ @NixOS/linux-kernel
+ /pkgs/top-level/linux-kernels.nix @NixOS/linux-kernel
+ 
+ # Network Time Daemons
