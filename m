@@ -1,51 +1,41 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libc7zip: 1.10.0 -> 1.11.0
-Date: Wed, 09 Dec 2026 16:38:35 +0000
-Message-ID: <599914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libc7zip: 1.10.0 -> 1.11.0
+Date: Wed, 09 Dec 2026 16:38:36 +0000
+Message-ID: <599914.patch.bb2a9fa7c210@nixpkgs.nixlore.dev>
+In-Reply-To: <599914@nixpkgs.nixlore.dev>
+References: <599914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599914/commits/bb2a9fa7c210cd24ac46a870d1ccaa294041565a
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/itchio/libc7zip/releases/tag/v1.11.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599914
-base-commit: ab3a2bc5c95a2f134b384a093d076eebaf7a2c0a
+ pkgs/by-name/li/libc7zip/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libc7zip/package.nix b/pkgs/by-name/li/libc7zip/package.nix
+index be1a0e4fcfb5..b1a3d564ac09 100644
+--- a/pkgs/by-name/li/libc7zip/package.nix
++++ b/pkgs/by-name/li/libc7zip/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libc7zip";
+-  version = "1.10.0";
++  version = "1.11.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "itchio";
+     repo = "libc7zip";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dh761z1PK+G76r/cn0MV+kW2uaCPpK79jtYJ7fN1IdQ=";
++    hash = "sha256-XDKHYx47XceY0HpjVWZ3pWddsbSgXcVlMQ+vktT2mP0=";
+   };
+ 
+   postPatch = ''
