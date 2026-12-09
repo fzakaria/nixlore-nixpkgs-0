@@ -1,40 +1,56 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secretive: 4.0.0 -> 4.1.0
-Date: Wed, 09 Dec 2026 01:57:40 +0000
-Message-ID: <599666.patch.89d33a93bd12@nixpkgs.nixlore.dev>
-In-Reply-To: <599666@nixpkgs.nixlore.dev>
-References: <599666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xercesc: modernize
+Date: Wed, 09 Dec 2026 01:58:12 +0000
+Message-ID: <599667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599666/commits/89d33a93bd12bcdcc92680f955060ff110cda9a8
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599667
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release brings P384 keys (used by default for new keys).
+I need the cmake install files for something I'm doing. I made this change in my local pkg repo and am now contributing it upstream.
 
-https://github.com/maxgoedjen/secretive/releases#release-v4.1.0
-https://github.com/maxgoedjen/secretive/releases#release-v4.0.1
+This PR:
+
+* autotools -> Cmake
+* fetch tarball -> fetchFromGithub
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/se/secretive/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/se/secretive/package.nix b/pkgs/by-name/se/secretive/package.nix
-index 898127daf442..bd2f2d83dea2 100644
---- a/pkgs/by-name/se/secretive/package.nix
-+++ b/pkgs/by-name/se/secretive/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "secretive";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchzip {
-     url = "https://github.com/maxgoedjen/secretive/releases/download/v${finalAttrs.version}/Secretive.zip";
--    hash = "sha256-AP/ubwV9h/9EYj7J6psSUAkzBjee3QB3a4/7hv7nWYk=";
-+    hash = "sha256-SSt0KKqCiyMJfBRaBTBfQKteoJiQoRus4B0u4AMoImk=";
-     stripRoot = false;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/599667
+base-commit: 770c6bfbf02325a49cef56a74c1cb4b21ccb9c7c
