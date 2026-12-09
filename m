@@ -1,67 +1,53 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] maintainers/scripts(vanity.sh): escape names injected into sed scripts
-Date: Wed, 09 Dec 2026 14:15:34 +0000
-Message-ID: <599855.patch.03505e2b78fd@nixpkgs.nixlore.dev>
-In-Reply-To: <599855@nixpkgs.nixlore.dev>
-References: <599855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.philips-sonicare-ble: 0.38.0 -> 0.38.1
+Date: Wed, 09 Dec 2026 14:17:56 +0000
+Message-ID: <599856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599855/commits/03505e2b78fd02f17a2b159628d24d5047b04fdf
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599856
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/vanity.sh | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+Diff: https://github.com/mtheli/philips_sonicare_ble/compare/v0.38.0...v0.38.1
 
-diff --git a/maintainers/scripts/vanity.sh b/maintainers/scripts/vanity.sh
-index b879488165df..4644874f0a34 100755
---- a/maintainers/scripts/vanity.sh
-+++ b/maintainers/scripts/vanity.sh
-@@ -54,6 +54,17 @@ denormalize_name () {
-     sed -e 's/%20/ /g; s/%27/'\''/g; s/%22/"/g; s/%60/`/g; s/%5e/^/g; s/%25/%/g;';
- }
- 
-+# Escape text before it is spliced into a dynamically generated sed
-+# script (cleaner_script / github_adder_script below), so a name cannot
-+# break out of the substitution it is placed in.
-+escape_dynamic_sed () {
-+    case "$1" in
-+        '#'|'|') ;;
-+        *) echo "escape_dynamic_sed: unsupported delimiter '$1'" >&2; exit 1 ;;
-+    esac
-+    sed -e 's/\\/\\\\/g; s/&/\\&/g' -e "s/$1/\\\\$1/g"
-+}
-+
- n3="$(mktemp --suffix .n3)"
- 
- # «The same person» relation and a sorting hint
-@@ -96,7 +107,7 @@ github_name_list="$(
- # Take first spelling option for every person
- name_list_canonical="$(echo "$name_list" | cut -f 1,2 | uniq -f1)"
- 
--cleaner_script="$(echo "$name_list_canonical" | denormalize_name |
-+cleaner_script="$(echo "$name_list_canonical" | denormalize_name | escape_dynamic_sed '#' |
-   sed -re 's/(.*)\t(.*)/s#^\2$#\1#g/g')"
- 
- # Add github usernames
-@@ -105,7 +116,7 @@ if [ -n "$NIXPKGS_GITHUB_NAME_CACHE" ]; then
-     echo "$github_name_list" |
-         grep -E "$(echo "$name_list_canonical" | cut -f 2 |
-         tr '\n' '|' )" |
--    sort | uniq |
-+    sort | uniq | escape_dynamic_sed '|' |
-         sed -re 's/(.*)\t(.*)/s| \1$| \1\t\2|g;/' |
-     denormalize_name > "$github_adder_script"
- else
-@@ -117,6 +128,6 @@ echo "$name_list" | denormalize_name
- echo
- 
- echo "$git_data" | cut -f 1 |
--    sed -e "$cleaner_script" |
--    sort | uniq -c | sort -k1n | sed -rf "$github_adder_script" |
-+    sed --sandbox -e "$cleaner_script" |
-+    sort | uniq -c | sort -k1n | sed --sandbox -f "$github_adder_script" |
-     sed -re 's/^ *([0-9]+) /\1\t/'
+Changelog: https://github.com/mtheli/philips_sonicare_ble/releases/tag/v0.38.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599856
+base-commit: 2c53e4c2906fe6d2ec3bd80a3768641817ad2302
