@@ -1,39 +1,28 @@
-From: "Jonas Franke" <info@jonasfranke.xyz>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jinja2-cli: add update script
-Date: Wed, 09 Dec 2026 12:10:23 +0000
-Message-ID: <599798.patch.9bb0f098cd19@nixpkgs.nixlore.dev>
-In-Reply-To: <599798@nixpkgs.nixlore.dev>
-References: <599798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jinja2-cli: add jonasfranke to maintainers
+Date: Wed, 09 Dec 2026 20:50:07 +0000
+Message-ID: <599798.rc4863435449@nixpkgs.nixlore.dev>
+In-Reply-To: <599798.patch.9bb0f098cd19@nixpkgs.nixlore.dev>
+References: <599798@nixpkgs.nixlore.dev> <599798.patch.9bb0f098cd19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599798/commits/9bb0f098cd19ae893dbe6a8eb617965698517eaf
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599798#discussion_r4863435449
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209205007.dx7ErR2y0xmp-DkgCs-PfQKbN4dMj8ewppPk-d8e1oU@z>
 
----
- pkgs/by-name/ji/jinja2-cli/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/ji/jinja2-cli/package.nix b/pkgs/by-name/ji/jinja2-cli/package.nix
+> @@ -13,26 +14,31 @@
+>  
+>  python3.pkgs.buildPythonApplication rec {
+>    pname = "jinja2-cli";
+> -  version = "0.8.2";
+> +  version = "v1.0.1";
 
-diff --git a/pkgs/by-name/ji/jinja2-cli/package.nix b/pkgs/by-name/ji/jinja2-cli/package.nix
-index 4272e7e6ccc3..88b8e63d37d6 100644
---- a/pkgs/by-name/ji/jinja2-cli/package.nix
-+++ b/pkgs/by-name/ji/jinja2-cli/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  nix-update-script,
-   extras ? [
-     "hjson"
-     "json5"
-@@ -54,6 +55,8 @@ python3Packages.buildPythonApplication rec {
-     yaml = [ pyyaml ];
-   };
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "CLI for Jinja2";
-     homepage = "https://github.com/mattrobenolt/jinja2-cli";
+```suggestion
+  version = "1.0.1";
+```
+I think due to backwards compatibility this is not allowed. See here:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md?plain=1#L472-L473
