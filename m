@@ -1,39 +1,51 @@
-From: "matthieu-db" <matthieu.de+axpo@beule.be>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea-actions-runner: add git to the runner unit PATH
-Date: Wed, 09 Dec 2026 12:05:30 +0000
-Message-ID: <599797.patch.51a01e2390fa@nixpkgs.nixlore.dev>
-In-Reply-To: <599797@nixpkgs.nixlore.dev>
-References: <599797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-build-plantuml-plugin: 2.1.0 -> 2.1.1
+Date: Wed, 09 Dec 2026 12:08:21 +0000
+Message-ID: <599791.c7550482387@nixpkgs.nixlore.dev>
+In-Reply-To: <599791@nixpkgs.nixlore.dev>
+References: <599791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599797/commits/51a01e2390fab2669603ef8eff5670a592f02408
-X-GitHub-Login: matthieu-db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599791#issuecomment-7550482387
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gitea-runner 6 replaced the vendored go-git library with the git CLI: it
-clones action repositories and reusable workflows from the runner host,
- (`exec.CommandContext(ctx, "git", ...)` in
-act/common/git/git.go). For example,
-`Prepare all required actions` fails with
+## :white_check_mark: `nixpkgs-review` result
 
-    git clone --no-checkout https://github.com/actions/checkout ...:
-    exec: "git": executable file not found in $PATH
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599791`
+Commit: [`d198963acf32bd8d6a1fdf6898a2d8035732bac4`](https://github.com/NixOS/nixpkgs/commit/d198963acf32bd8d6a1fdf6898a2d8035732bac4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d198963acf32bd8d6a1fdf6898a2d8035732bac4..pull/599791/head))
+Merge: [`9d8770e1a2b063dbdb7e1c390c0b669b24f7c4be`](https://github.com/NixOS/nixpkgs/commit/9d8770e1a2b063dbdb7e1c390c0b669b24f7c4be)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/48297594365/attempts/1
+
 ---
- .../services/continuous-integration/gitea-actions-runner.nix    | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-index 35045850bead..fedae1778166 100644
---- a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-+++ b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-@@ -252,6 +252,8 @@ in
-               with pkgs;
-               [
-                 coreutils
-+                # Needed by the runner to fetch actions
-+                gitMinimal
-               ]
-               ++ lib.optionals wantsHost instance.hostPackages;
-             serviceConfig = {
+  :white_check_mark: 2 packages built:
+
+- python314Packages.mkdocs-build-plantuml-plugin
+- python313Packages.mkdocs-build-plantuml-plugin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.mkdocs-build-plantuml-plugin
+- python314Packages.mkdocs-build-plantuml-plugin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.mkdocs-build-plantuml-plugin
+- python314Packages.mkdocs-build-plantuml-plugin
