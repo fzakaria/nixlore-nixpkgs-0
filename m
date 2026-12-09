@@ -1,21 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.1
-Date: Wed, 09 Dec 2026 19:58:42 +0000
-Message-ID: <599824.c7563970848@nixpkgs.nixlore.dev>
-In-Reply-To: <599824@nixpkgs.nixlore.dev>
-References: <599824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pkgsite: 0.6.0-unstable-2026-11-17 -> 0.7.0-unstable-2026-11-24
+Date: Wed, 09 Dec 2026 20:00:02 +0000
+Message-ID: <599990.merged.1796846402@nixpkgs.nixlore.dev>
+In-Reply-To: <599990@nixpkgs.nixlore.dev>
+References: <599990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599824#issuecomment-7563970848
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599990
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CohenCyril thanks! I hadn't realized that we never merged my PR despite it being ready.
-
-It seems that your PR does not contain the line disabling the auto-update as claimed in the PR description though. (You can copy it from mine.)
-
-While you are at it, if you don't mind, it would be good to rebase on top of the commits in my PR to keep the clean separation of concerns.
-
-Feel free to ping me again when this is ready to merge (direct mentions reach me more easily than the rest of my GitHub notifications).
+Merged into release-26.11 as f2809ce503050eacff384d7ea2bf7a0bd57c2d25.
