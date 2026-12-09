@@ -1,94 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.compressed-tensors: cleanup, skip failing test on aarch64-linux with cudaSupport
-Date: Wed, 09 Dec 2026 16:52:15 +0000
-Message-ID: <599921.patch.9feafd4723c0@nixpkgs.nixlore.dev>
-In-Reply-To: <599921@nixpkgs.nixlore.dev>
-References: <599921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: rename from nixos-rebuild-ng
+Date: Wed, 09 Dec 2026 16:52:39 +0000
+Message-ID: <599922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599921/commits/9feafd4723c0ae2edfcf5ae17596fa16c38d077b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599922
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compressed-tensors/default.nix            | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+see https://github.com/NixOS/nixpkgs/pull/599710#issuecomment-7558658779
+We'll still have to apply `pyprojectVersionPatchHook` on staging.
 
-diff --git a/pkgs/development/python-modules/compressed-tensors/default.nix b/pkgs/development/python-modules/compressed-tensors/default.nix
-index 9e1dbb5302cf..db1da3787e09 100644
---- a/pkgs/development/python-modules/compressed-tensors/default.nix
-+++ b/pkgs/development/python-modules/compressed-tensors/default.nix
-@@ -24,6 +24,10 @@
-   writableTmpDirAsHomeHook,
- }:
- 
-+let
-+  inherit (stdenv.hostPlatform) isLinux isDarwin isAarch64;
-+  inherit (torch) cudaSupport;
-+in
- buildPythonPackage (finalAttrs: {
-   pname = "compressed-tensors";
-   version = "0.20.1";
-@@ -83,7 +87,7 @@ buildPythonPackage (finalAttrs: {
-     "test_target_prioritization"
-     "test_expand_targets_with_llama_stories"
-   ]
--  ++ lib.optionals (!torch.cudaSupport) [
-+  ++ lib.optionals (!cudaSupport) [
-     # AssertionError: Torch not compiled with CUDA enabled
-     "test_all_functions_with_regex"
-     "test_apply_config_detects_deepseekv3_attention_and_hooks"
-@@ -122,13 +126,18 @@ buildPythonPackage (finalAttrs: {
-     "test_compressed_model_inference_with_hook"
-     "test_quantize_dequantize_matches_sequential"
-   ]
--  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+  ++ lib.optionals (isLinux && isAarch64) [
-     # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
-     # RuntimeError: Failed to initialize cpuinfo!
-     "test_mxfp4_scales_e2e"
-     "test_mxfp8_scales_e2e"
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  ++ lib.optionals (isLinux && isAarch64 && cudaSupport) [
-+    # assert torch.all(quantized_model_output == quantized_model(inp))
-+    # AssertionError
-+    "test_quantization_enabled_disabled"
-+  ]
-+  ++ lib.optionals isDarwin [
-     # AssertionError: Numerical precision error
-     "test_quantization_enabled_disabled"
- 
-@@ -148,26 +157,26 @@ buildPythonPackage (finalAttrs: {
-     "tests/test_compressors/model_compressors/test_model_compressor_distributed.py"
-     "tests/test_offload"
-   ]
--  ++ lib.optionals torch.cudaSupport [
-+  ++ lib.optionals cudaSupport [
-     # Need a GPU
-     # RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU
-     "tests/test_compressors/test_compress_decompress_module.py"
-     "tests/test_transform/factory/test_serialization.py"
-   ]
--  ++ lib.optionals (!torch.cudaSupport) [
-+  ++ lib.optionals (!cudaSupport) [
-     # AssertionError: Torch not compiled with CUDA enabled
-     "tests/test_compressors/test_compress_decompress_module.py"
-     "tests/test_transform/utils/test_hadamard.py"
-     "tests/test_utils/test_match.py"
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  ++ lib.optionals isDarwin [
-     # AssertionError: Torch not compiled with CUDA enabled
-     "tests/test_quantization"
- 
-     # UnboundLocalError: cannot access local variable 'a'...
-     "tests/test_entrypoints/convert/test_convert_memory.py"
-   ]
--  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+  ++ lib.optionals (isLinux && isAarch64) [
-     # Failed to initialize cpuinfo
-     "tests/test_entrypoints/convert/converters/test_fp8block_dequantizer.py"
-   ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599922
+base-commit: 17d2d515f15cd1c04dd17e7e124a7c8cb6eb8992
