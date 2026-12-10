@@ -1,72 +1,44 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "xqtc161" <xqtc161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuplot: Add info output + add myself as maintainer
-Date: Thu, 10 Dec 2026 11:35:57 +0000
-Message-ID: <487343.rc4871645905@nixpkgs.nixlore.dev>
-In-Reply-To: <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
-References: <487343@nixpkgs.nixlore.dev> <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkd: add support for ProxyNeighbor
+Date: Thu, 10 Dec 2026 11:36:03 +0000
+Message-ID: <600300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343#discussion_r4871645905
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600300
+X-GitHub-Login: xqtc161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnuplot/package.nix b/pkgs/by-name/gn/gnuplot/package.nix
-> @@ -121,12 +128,17 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    enableParallelBuilding = true;
->  
-> +  installTargets = [
-> +    "install"
-> +    "install-info"
+Adds support and test for the `ProxyNeighbor` directive, that deprecated `IPv6ProxyNDPAddress`. [This](https://github.com/systemd/systemd/commit/80922ebbc58768304d5dd503a0eac1b9a923ef15) is the relevant commit upstream. The test also tests backwards compat with `IPv6ProxyNDPAddress`.
 
+## Things done
 
-When cross-compiling (`!stdenv.buildPlatform.canExecute stdenv.hostPlatform`), the package sets:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy]. I did not use any AI tooling
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [NixOS tests] in [nixos/tests].
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```nix
-makeFlags = [ "-C src" ];
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-However, `stdenv`'s `installPhase` also passes `makeFlags` to `make`. As a result, the install command becomes:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-```sh
-make -C src install install-info
-```
-
-`src/Makefile` has an empty `install-info-am` target and never touches `$(infodir)` (`$info/share/info`), so `$info` is never created. Because Nix requires every path declared in `outputs` to exist at the end of the build, cross-compilation fails with an error like:
-
-```text
-error: builder for '...-gnuplot-6.0.6.drv' failed to produce output path for output 'info' at '...-gnuplot-6.0.6-info'
-```
-
-### Suggested fix
-
-Only build/install the info documentation (and pull in Emacs) when not cross-compiling:
-
-```nix
-nativeBuildInputs = [
-  makeWrapper
-  pkg-config
-  texinfo
-]
-++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-  emacs-nox
-]
-++ lib.optionals withQt [
-  qt5.qttools
-  qt5.wrapQtAppsHook
-];
-
-installTargets = [
-  "install"
-]
-++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-  "install-info"
-];
-
-# Ensure the declared `info` output directory exists when docs are skipped:
-preFixup = ''
-  mkdir -p "$info/share/info"
-'';
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600300
+base-commit: 757c2cfeec356a94854d90d8519b120979780174
