@@ -1,35 +1,55 @@
-From: "DerEchteJoghurt" <69429360+DerEchteJoghurt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] botan3: Fixup library path for cmake
-Date: Thu, 10 Dec 2026 17:31:48 +0000
-Message-ID: <600434.patch.348a3844774e@nixpkgs.nixlore.dev>
-In-Reply-To: <600434@nixpkgs.nixlore.dev>
-References: <600434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] redis: 8.8.4 -> 8.8.6
+Date: Thu, 10 Dec 2026 12:14:25 +0000
+Message-ID: <600320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600434/commits/348a3844774e47f88d12bf85b929d3251874b634
-X-GitHub-Login: DerEchteJoghurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600320
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210121425.TLp0k8dMoNNMtuDPulY3HIssARcOinNbBllQyab6k4k@z>
 
-`_Botan_LIB_PREFIX` points to `-dev` which doesn't contain the library.
+changelog: https://github.com/redis/redis/releases/tag/8.8.6
+diff: https://github.com/redis/redis/compare/8.8.4...8.8.6
+
+Not a backport since master is on `8.12`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/bo/botan3/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/bo/botan3/package.nix b/pkgs/by-name/bo/botan3/package.nix
-index 0964cae4b7b4..b5f7b7daf6e8 100644
---- a/pkgs/by-name/bo/botan3/package.nix
-+++ b/pkgs/by-name/bo/botan3/package.nix
-@@ -179,6 +179,11 @@ stdenv.mkDerivation (finalAttrs: {
-       ln -s botan-*.pc botan.pc || true
-     '';
- 
-+  postFixup = ''
-+    substituteInPlace $dev/lib/cmake/Botan-*/botan-config.cmake \
-+      --replace-fail "\''${_Botan_LIB_PREFIX}/" "$out/lib/"
-+  '';
-+
-   doCheck = true;
- 
-   passthru.tests = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/600320
+base-commit: fd4a8c3bb6d657780032081c98a6b863ee7bc44c
