@@ -1,35 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/33] python3Packages.nomadnet: remove myself from maintainership
-Date: Thu, 10 Dec 2026 06:41:54 +0000
-Message-ID: <600188.patch.2eb5f9a71d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/33] python3Packages.rns: remove myself from maintainership
+Date: Thu, 10 Dec 2026 06:41:55 +0000
+Message-ID: <600188.patch.a85b308b2a2e@nixpkgs.nixlore.dev>
 In-Reply-To: <600188@nixpkgs.nixlore.dev>
 References: <600188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/2eb5f9a71d85506bbb74af763b53554e08ec3e29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/a85b308b2a2e7d175ffdc7bf11d48d01fe3ed678
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59eaced4eb449f4f896127969072704de8f744d4)
+(cherry picked from commit 1a0bc15290a35d2b9f150bb5dc2f777a18cd8193)
 ---
- pkgs/development/python-modules/nomadnet/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/rns/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
-index d76bce9e742d..07a8c6388506 100644
---- a/pkgs/development/python-modules/nomadnet/default.nix
-+++ b/pkgs/development/python-modules/nomadnet/default.nix
-@@ -39,10 +39,7 @@ buildPythonPackage (finalAttrs: {
-     description = "Off-grid, resilient mesh communication";
-     homepage = "https://github.com/markqvist/NomadNet";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [
+diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
+index f5c419350e08..03f38f23a920 100644
+--- a/pkgs/development/python-modules/rns/default.nix
++++ b/pkgs/development/python-modules/rns/default.nix
+@@ -50,7 +50,6 @@ buildPythonPackage (finalAttrs: {
+     changelog = "https://github.com/markqvist/Reticulum/blob/${finalAttrs.version}/Changelog.md";
+     license = lib.licenses.reticulum;
+     maintainers = with lib.maintainers; [
 -      drupol
--      fab
--    ];
-+    maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "nomadnet";
-   };
- })
+       fab
+       qbit
+     ];
