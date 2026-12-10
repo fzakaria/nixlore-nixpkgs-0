@@ -1,42 +1,52 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] example-robot-data: dont build doc in cross
-Date: Thu, 10 Dec 2026 11:41:30 +0000
-Message-ID: <600304.patch.909419dd78a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] crocoddyl: dont build doc in cross
+Date: Thu, 10 Dec 2026 11:41:31 +0000
+Message-ID: <600304.patch.ac2ba88e8301@nixpkgs.nixlore.dev>
 In-Reply-To: <600304@nixpkgs.nixlore.dev>
 References: <600304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600304/commits/909419dd78a09fd8e34f4e2ecd17e3fdcd54fcaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600304/commits/ac2ba88e8301fe839bf53866fe545491d1f020ce
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ex/example-robot-data/package.nix | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ pkgs/by-name/cr/crocoddyl/package.nix | 24 ++++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ex/example-robot-data/package.nix b/pkgs/by-name/ex/example-robot-data/package.nix
-index 85fab58e6132..163a58a62ac1 100644
---- a/pkgs/by-name/ex/example-robot-data/package.nix
-+++ b/pkgs/by-name/ex/example-robot-data/package.nix
-@@ -1,8 +1,13 @@
+diff --git a/pkgs/by-name/cr/crocoddyl/package.nix b/pkgs/by-name/cr/crocoddyl/package.nix
+index d66f2c857466..d059e88bef11 100644
+--- a/pkgs/by-name/cr/crocoddyl/package.nix
++++ b/pkgs/by-name/cr/crocoddyl/package.nix
+@@ -1,18 +1,22 @@
  {
--  fetchFromGitHub,
-   lib,
--  jrl-cmakemodules,
++  lib,
 +
 +  fetchFromGitHub,
-   stdenv,
++  stdenv,
 +
 +  cmake,
-+  jrl-cmakemodules,
-+
+   blas,
+   example-robot-data,
+   jrl-cmakemodules,
+-  fetchFromGitHub,
+   fontconfig,
+   ffmpeg,
+   ipopt,
+   lapack,
+   llvmPackages,
+-  lib,
+   pinocchio,
+-  stdenv,
+ 
+   withMultithread ? true,
 +  withDoc ? stdenv.hostPlatform == stdenv.buildPlatform,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -18,18 +23,24 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -28,12 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
  
    outputs = [
      "out"
@@ -53,15 +63,21 @@ index 85fab58e6132..163a58a62ac1 100644
 +  ]
 +  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs;
  
-   buildInputs = [
-     jrl-cmakemodules
+   propagatedBuildInputs = [
+     blas
+@@ -54,12 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ffmpeg
    ];
  
--  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [ (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false) ];
+-  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
 +  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
+     (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
+     (lib.cmakeBool "BUILD_EXAMPLES" false)
+     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
+     (lib.cmakeBool "BUILD_WITH_MULTITHREADS" withMultithread)
+-  ];
 +  ]
 +  ++ lib.optionals withDoc jrl-cmakemodules.docsCmakeFlags;
  
-   doCheck = true;
+   passthru = { inherit withMultithread; };
  
