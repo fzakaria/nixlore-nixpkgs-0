@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apify-cli: init at 1.12.0; mcpc: init at 0.8.0
-Date: Sat, 14 Nov 2026 01:17:12 +0000
-Message-ID: <581763.merged.1794619032@nixpkgs.nixlore.dev>
-In-Reply-To: <581763@nixpkgs.nixlore.dev>
-References: <581763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codebase-memory-mcp: 0.12.1 -> 0.13.0
+Date: Thu, 10 Dec 2026 04:49:36 +0000
+Message-ID: <600153.c7575419539@nixpkgs.nixlore.dev>
+In-Reply-To: <600153@nixpkgs.nixlore.dev>
+References: <600153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581763
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600153#issuecomment-7575419539
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79f65d7147d5e82462d5de9fe69e4247da232d5e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600153`
+Commit: `23084df1a39dc0dfde1734f94954c9ae9be53360`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- codebase-memory-mcp
