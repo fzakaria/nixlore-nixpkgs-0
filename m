@@ -1,16 +1,15 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc_2: init at 2.6.0
-Date: Thu, 10 Dec 2026 22:08:32 +0000
-Message-ID: <411219.c7602099230@nixpkgs.nixlore.dev>
-In-Reply-To: <411219@nixpkgs.nixlore.dev>
-References: <411219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 4.8.0 -> 4.9.4
+Date: Thu, 10 Dec 2026 22:08:52 +0000
+Message-ID: <597765.c7602107573@nixpkgs.nixlore.dev>
+In-Reply-To: <597765@nixpkgs.nixlore.dev>
+References: <597765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#issuecomment-7602099230
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597765#issuecomment-7602107573
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems all green 😄
-I think we can go ahead this time
+@NixOS/nixpkgs-merge-bot merge
