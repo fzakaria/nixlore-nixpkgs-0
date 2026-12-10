@@ -1,127 +1,52 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/bifroest: init
-Date: Mon, 09 Nov 2026 16:52:03 +0000
-Message-ID: <585575.patch.6c24754ae69b@nixpkgs.nixlore.dev>
-In-Reply-To: <585575@nixpkgs.nixlore.dev>
-References: <585575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnpm_12: fix CVE-2026-145650
+Date: Thu, 10 Dec 2026 10:10:34 +0000
+Message-ID: <600266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/6c24754ae69b2e14ba4125b6af3b75469d5608cd
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600266
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210101034.qIUtQawXulGrGn1vGuB-E8Mk-9kLsA00C_cb-K60jBU@z>
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Closes #599586
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../manual/release-notes/rl-2705.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../modules/services/networking/bifroest.nix  | 74 +++++++++++++++++++
- 3 files changed, 77 insertions(+)
- create mode 100644 nixos/modules/services/networking/bifroest.nix
-
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f5dfe90c7fbb..11d067512cef 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -14,6 +14,8 @@
- 
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
- 
-+- [Bifröst](https://bifroest.engity.org/), highly customizable SSH server with several ways to authorize a user and where and how to execute its session. Available as [services.bifroest](#opt-services.bifroest.enable).
-+
- - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
- 
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f94da27e010a..fc2e666a41fb 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1204,6 +1204,7 @@
-   ./services/networking/babeld.nix
-   ./services/networking/bee.nix
-   ./services/networking/biboumi.nix
-+  ./services/networking/bifroest.nix
-   ./services/networking/bind.nix
-   ./services/networking/bird-lg.nix
-   ./services/networking/bird.nix
-diff --git a/nixos/modules/services/networking/bifroest.nix b/nixos/modules/services/networking/bifroest.nix
-new file mode 100644
-index 000000000000..afb1be279056
---- /dev/null
-+++ b/nixos/modules/services/networking/bifroest.nix
-@@ -0,0 +1,74 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib)
-+    getExe
-+    mapAttrsToList
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    singleton
-+    ;
-+
-+  inherit (lib.types) attrsOf str;
-+
-+  cfg = config.services.bifroest;
-+  yaml = pkgs.formats.yaml { };
-+in
-+{
-+  options.services.bifroest = {
-+    enable = mkEnableOption "Engity's Bifröst, a feature-rich SSH server";
-+    pakckage = mkPackageOption pkgs "bifroest" { };
-+    settings = mkOption {
-+      inherit (yaml) type;
-+      description = "Structured settings for Bifröst. Please see the [configuration reference](https://bifroest.engity.org/reference/configuration/) upstream.";
-+      default = { };
-+    };
-+    tests = mkOption {
-+      type = attrsOf str;
-+      description = "Lua tests for Bifröst to be checked before the system is activated. Please see the [testing guide](https://bifroest.engity.org/guides/testing/) upstream.";
-+      default = { };
-+    };
-+  };
-+  config =
-+    let
-+      bifroest = getExe cfg.package;
-+      configFile = yaml.generate "bifroest.yaml" cfg.settings;
-+      testDir = pkgs.symlinkJoin {
-+        name = "bifroest-tests-directory";
-+        paths = mapAttrsToList (name: code: pkgs.writeText "bifroest-test-${name}" code) cfg.tests;
-+      };
-+    in
-+    mkIf cfg.enable {
-+      assertions = singleton {
-+        assertion = cfg.settings != { };
-+        message = "The Bifröst server has not been configured. Use 'services.bifroest.settings' to define a configuration for the server to use.";
-+      };
-+
-+      system.checks = lib.mkIf (cfg.tests != { }) [
-+        (pkgs.runCommand "bifroest-tests-runner" { } ''
-+          "${bifroest} test --configuration=${configFile} ${testDir}"
-+        '')
-+      ];
-+
-+      systemd.services.bifroest = {
-+        wants = [ "network.target" ];
-+        after = [ "network.target" ];
-+        wantedBy = [ "multi-user.target" ];
-+        unitConfig = {
-+          Description = "Bifröst Server";
-+          Documentation = "https://bifroest.engity.org";
-+        };
-+        serviceConfig = {
-+          ExecStart = "${bifroest} run --configuration=${configFile}";
-+          Restart = "always";
-+          Type = "simple";
-+        };
-+      };
-+    };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/600266
+base-commit: d1d94eaa686bfdeb94b3935449f02322355efec7
