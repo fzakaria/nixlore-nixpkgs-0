@@ -1,29 +1,28 @@
-From: "smolsheep" <smolsheep@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wang-fonts: init at 1.3.0
-Date: Thu, 10 Dec 2026 09:04:48 +0000
-Message-ID: <600243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] limine: 12.11.2 -> 12.11.3
+Date: Thu, 10 Dec 2026 09:22:48 +0000
+Message-ID: <600251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600243
-X-GitHub-Login: smolsheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600251
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210090448.6_4QkRELua7q3tstgxMXsOTku7P6AIDnZHDnRAQb-JU@z>
 
-Init wang-fonts, a beautiful set of Chinese fonts.
+Manual backport of #594946
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +47,5 @@ Init wang-fonts, a beautiful set of Chinese fonts.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600243
-base-commit: e437e4953c6566ea343a39fda6e50a9304d04d95
+GitHub: https://github.com/NixOS/nixpkgs/pull/600251
+base-commit: f441e0571cc1a8919c6336a8bb31b1131c95949b
