@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-lc: 5.15.0 -> 5.16.0
-Date: Thu, 10 Dec 2026 07:52:11 +0000
-Message-ID: <599604.merged.1796889131@nixpkgs.nixlore.dev>
-In-Reply-To: <599604@nixpkgs.nixlore.dev>
-References: <599604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.11] aws-lc: 5.15.0 -> 5.16.0
+Date: Thu, 10 Dec 2026 07:52:31 +0000
+Message-ID: <600213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599604
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600213
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab72d2d12583ae4f9b2d59a1f4fddf209c463bc5.
+Bot-based backport to `staging-26.11`, triggered by a label in #599604.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600213
+base-commit: aa671c50a100b374fe416b3686ebbcecb0e29aef
