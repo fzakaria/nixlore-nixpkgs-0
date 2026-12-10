@@ -1,15 +1,15 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: enable structuredAttrs for some dependencies
-Date: Mon, 07 Dec 2026 10:03:41 +0000
-Message-ID: <583105.c7478517440@nixpkgs.nixlore.dev>
-In-Reply-To: <583105@nixpkgs.nixlore.dev>
-References: <583105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch: 26.13.0 -> 26.22.0
+Date: Thu, 10 Dec 2026 03:49:54 +0000
+Message-ID: <599879.c7574339702@nixpkgs.nixlore.dev>
+In-Reply-To: <599879@nixpkgs.nixlore.dev>
+References: <599879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583105#issuecomment-7478517440
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599879#issuecomment-7574339702
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Oh it's as simple as `version="$(curl https://broth.itch.zone/itch-setup/linux-amd64/LATEST)"` for `itch-setup`.
