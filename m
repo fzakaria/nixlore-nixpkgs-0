@@ -1,76 +1,30 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_12: fix CVE-2026-145650
-Date: Thu, 10 Dec 2026 10:10:35 +0000
-Message-ID: <600266.patch.55fc26ea8bcf@nixpkgs.nixlore.dev>
-In-Reply-To: <600266@nixpkgs.nixlore.dev>
-References: <600266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_12: fix CVE-2026-145650
+Date: Thu, 10 Dec 2026 10:40:45 +0000
+Message-ID: <600266.rc4871002680@nixpkgs.nixlore.dev>
+In-Reply-To: <600266.patch.55fc26ea8bcf@nixpkgs.nixlore.dev>
+References: <600266@nixpkgs.nixlore.dev> <600266.patch.55fc26ea8bcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600266/commits/55fc26ea8bcf40e47e92fc39012cd2c9475265e2
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600266#discussion_r4871002680
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210104045.wwHb7VAKfnVaAF20Ht6KsRxRPE9paS0Gu1raO8a3Erg@z>
 
----
- pkgs/development/tools/pnpm/default.nix      | 13 +++++++++++++
- pkgs/development/tools/pnpm/generic-rust.nix |  8 +++++++-
- 2 files changed, 20 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+> @@ -56,6 +57,18 @@ let
+>        version = "12.9.0";
+>        srcHash = "sha256-lcs9nh9GIKfy5QYabUCj/pIpePAjLeeKBlu4UKm8zgM=";
+>        cargoHash = "sha256-Kyow1HuClzc8qBh1GUUaboOB28ut321hUNVSzctyKEE=";
+> +      patches = [
+> +        (fetchpatch {
+> +          name = "CVE-2026-145650.patch";
+> +          url = "https://github.com/pnpm/pnpm/commit/6bfdae0fbb280b0774e1e8a2cf75932692e81cf8.patch";
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 5333cbe69310..7f5df3a33832 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   callPackage,
-+  fetchpatch,
- }:
- let
-   inherit (lib) mapAttrs' nameValuePair;
-@@ -56,6 +57,18 @@ let
-       version = "12.9.0";
-       srcHash = "sha256-lcs9nh9GIKfy5QYabUCj/pIpePAjLeeKBlu4UKm8zgM=";
-       cargoHash = "sha256-Kyow1HuClzc8qBh1GUUaboOB28ut321hUNVSzctyKEE=";
-+      patches = [
-+        (fetchpatch {
-+          name = "CVE-2026-145650.patch";
-+          url = "https://github.com/pnpm/pnpm/commit/6bfdae0fbb280b0774e1e8a2cf75932692e81cf8.patch?full_index=1";
-+          excludes = [
-+            ".changeset/*"
-+            "*/tests/*"
-+            "*/tests.rs"
-+          ];
-+          hash = "sha256-1drm6HKIeC83aNS9dJyBTlZA4q3M1zeIGWsJgV2TD0M=";
-+        })
-+      ];
-       # webpki-root-certs 1.0.10 removes emSign ECC Root CA - G3.
-       # rustls-webpki 0.103.16 blocks the revoked eMudhra intermediates.
-       cargoPatches = [ ./12-bump-webpki.patch ];
-diff --git a/pkgs/development/tools/pnpm/generic-rust.nix b/pkgs/development/tools/pnpm/generic-rust.nix
-index ce0df00121f0..61a702bd9459 100644
---- a/pkgs/development/tools/pnpm/generic-rust.nix
-+++ b/pkgs/development/tools/pnpm/generic-rust.nix
-@@ -16,6 +16,7 @@
-   version,
-   srcHash,
-   cargoHash,
-+  patches ? [ ],
-   cargoPatches ? [ ],
-   knownVulnerabilities ? [ ],
- }:
-@@ -24,7 +25,12 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pnpm";
--  inherit version cargoHash cargoPatches;
-+  inherit
-+    version
-+    cargoHash
-+    cargoPatches
-+    patches
-+    ;
- 
-   src = fetchFromGitHub {
-     owner = "pnpm";
+To avoid changes to the patch, we should add `full_index=1`
+
+```suggestion
+          url = "https://github.com/pnpm/pnpm/commit/6bfdae0fbb280b0774e1e8a2cf75932692e81cf8.patch?full_index=1";
+```
