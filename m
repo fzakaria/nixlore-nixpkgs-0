@@ -1,16 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zzt-rust: init at 1.0.1
-Date: Thu, 10 Dec 2026 01:05:26 +0000
-Message-ID: <600096.r6272054415@nixpkgs.nixlore.dev>
-In-Reply-To: <600096@nixpkgs.nixlore.dev>
-References: <600096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.70.0 -> 1.71.0
+Date: Thu, 10 Dec 2026 01:30:11 +0000
+Message-ID: <582298.r6272276510@nixpkgs.nixlore.dev>
+In-Reply-To: <582298@nixpkgs.nixlore.dev>
+References: <582298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#pullrequestreview-6272054415
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582298#pullrequestreview-6272276510
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210010526.Rm86nG_5wwMkEODkXaC6OAg6JhGGsWwo0ValsMw0KZg@z>
 
-Changes requested.
+Approved.
+
+changelog looks fine, and we don't see any obvious breaking changes or anything of the sort in diff; mainly just additions and doc updates in headers. built `nghttp2` on all three major platforms. `curl` and `unbound` `withDoH` build fine on x86_64-linux.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
