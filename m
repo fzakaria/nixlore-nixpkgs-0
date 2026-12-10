@@ -1,122 +1,54 @@
-From: "Etienne Robert" <etiennerobert33@gmail.com>
+From: "lhecker" <lhecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writers.makeScriptWriter: add runtimeInputs and inheritPath
-Date: Thu, 10 Dec 2026 15:46:29 +0000
-Message-ID: <600384.patch.4eda95909e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <600384@nixpkgs.nixlore.dev>
-References: <600384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/firewalld: Fix zones not allowing for target=default
+Date: Thu, 10 Dec 2026 15:56:45 +0000
+Message-ID: <600389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600384/commits/4eda95909e3db76a826dda9815b088b430e1d883
-X-GitHub-Login: etrobert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600389
+X-GitHub-Login: lhecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210155645.DH61VwUg-2UMtVpKNQ-AbjPTouh5-HWD03fDf2qAOoc@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+`services.firewalld.zones.<name>.target` doesn't allow to omit the target, which is the only way to generate a `meta l4proto { icmp, ipv6-icmp } accept` block while rejecting all other packets. Notably, omitting the target is firewalld's default and matches the public, external, etc., zones: https://firewalld.org/documentation/man-pages/firewalld.zone.html#zone
+
+Typically, firewalld users will not notice this issue, because the builtin `allow-host-ipv6` policy permitts sufficient ICMPv6 from ANY to HOST to get IPv6 working. However, it is often advisable to disable the `allow-host-ipv6` policy, blocking e.g. local Docker from accessing the host's network entirely, and only opening up ICMP for specific zones. (Is this a pro-tip for others? :D) After disabling `allow-host-ipv6`, the most convenient way to open up ICMP then is omitting the target, which this PR will now allow for.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/build-support/writers/scripts.nix | 23 +++++++++++++++++++-
- pkgs/build-support/writers/test.nix    | 30 ++++++++++++++++++++++++++
- 2 files changed, 52 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 24673d2bd6ce..6d5a72410836 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -33,6 +33,10 @@ rec {
-       : the [interpreter](https://en.wikipedia.org/wiki/Shebang_(Unix)) to use for the script.
-     : `check` (String)
-       : A command to check the script. For example, this could be a linting check.
-+    : `runtimeInputs` (Optional, [Derivation or String], Default: [])
-+      : Inputs to add to the script's `$PATH` at runtime, as in [`lib.strings.makeBinPath`](#function-library-lib.strings.makeBinPath).
-+    : `inheritPath` (Optional, Boolean, Default: true)
-+      : Whether the script will inherit the `PATH` from its parent environment.
-     : `makeWrapperArgs` (Optional, [String], Default: [])
-       : Arguments forwarded to (`makeWrapper`)[#fun-makeWrapper].
- 
-@@ -94,6 +98,8 @@ rec {
-     {
-       interpreter,
-       check ? "",
-+      runtimeInputs ? [ ],
-+      inheritPath ? true,
-       makeWrapperArgs ? [ ],
-     }:
-     nameOrPath: content:
-@@ -105,6 +111,21 @@ rec {
-       nameIsPath = types.path.check nameOrPath;
-       name = last (builtins.split "/" nameOrPath);
-       path = if nameIsPath then nameOrPath else "/bin/${name}";
-+      pathWrapperArgs =
-+        if inheritPath then
-+          lib.optionals (runtimeInputs != [ ]) [
-+            "--prefix"
-+            "PATH"
-+            ":"
-+            (lib.makeBinPath runtimeInputs)
-+          ]
-+        else
-+          [
-+            "--set"
-+            "PATH"
-+            # An empty value would be lost when makeWrapperArgs is split into words.
-+            (if runtimeInputs == [ ] then "${pkgs.emptyDirectory}" else lib.makeBinPath runtimeInputs)
-+          ];
-       # The inner derivation which creates the executable under $out/bin (never at $out directly)
-       # This is required in order to support wrapping, as wrapped programs consist of
-       # at least two files: the executable and the wrapper.
-@@ -112,7 +133,7 @@ rec {
-         pkgs.runCommandLocal name
-           (
-             {
--              inherit makeWrapperArgs;
-+              makeWrapperArgs = pathWrapperArgs ++ makeWrapperArgs;
-               nativeBuildInputs = [ makeBinaryWrapper ];
-               meta.mainProgram = name;
-             }
-diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
-index 894be508c660..9d894bb778cd 100644
---- a/pkgs/build-support/writers/test.nix
-+++ b/pkgs/build-support/writers/test.nix
-@@ -1,5 +1,6 @@
- {
-   haskellPackages,
-+  hello,
-   lib,
-   guile-lib,
-   akkuPackages,
-@@ -670,6 +671,35 @@ recurseIntoAttrs {
-         ''
-     );
- 
-+    runtime-inputs = expectSuccess (
-+      writeBash "test-writers-wrapping-runtime-inputs" { runtimeInputs = [ hello ]; } ''
-+        if command -v hello > /dev/null && command -v ls > /dev/null; then
-+          echo "success"
-+        fi
-+      ''
-+    );
-+
-+    no-inherit-path = expectSuccess (
-+      writeBash "test-writers-wrapping-no-inherit-path"
-+        {
-+          runtimeInputs = [ hello ];
-+          inheritPath = false;
-+        }
-+        ''
-+          if command -v hello > /dev/null && ! command -v ls > /dev/null; then
-+            echo "success"
-+          fi
-+        ''
-+    );
-+
-+    no-inherit-path-no-runtime-inputs = expectSuccess (
-+      writeBash "test-writers-wrapping-no-inherit-path-no-runtime-inputs" { inheritPath = false; } ''
-+        if ! command -v ls > /dev/null; then
-+          echo "success"
-+        fi
-+      ''
-+    );
-+
-     no-empty-wrapper =
-       let
-         bin = writeBashBin "bin" { makeWrapperArgs = [ ]; } "true";
+GitHub: https://github.com/NixOS/nixpkgs/pull/600389
+base-commit: 6daa259a126b71eadb1ac9d1f6e14e2540c1b46d
