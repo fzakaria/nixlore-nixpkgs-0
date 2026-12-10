@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.mailparse: 3.2.1 -> 3.2.2
+Subject: Re: PACKAGENAME: COSMIC Desktop 1.12.0 has issues after updating from 1.11.0
 Date: Thu, 10 Dec 2026 18:20:08 +0000
-Message-ID: <600227.merged.1796926808@nixpkgs.nixlore.dev>
-In-Reply-To: <600227@nixpkgs.nixlore.dev>
-References: <600227@nixpkgs.nixlore.dev>
+Message-ID: <600424.c7596020767@nixpkgs.nixlore.dev>
+In-Reply-To: <600424@nixpkgs.nixlore.dev>
+References: <600424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600227
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600424#issuecomment-7596020767
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf961ac608e7b6ce349a8f291524bc8ce57ccc63.
+Can you check if #600449 fixes this issue for you?
