@@ -1,83 +1,78 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] proxsuite: dont build doc in cross
-Date: Thu, 10 Dec 2026 11:41:27 +0000
-Message-ID: <600304.patch.fb81a2472b78@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] coal: dont build doc in cross
+Date: Thu, 10 Dec 2026 11:41:28 +0000
+Message-ID: <600304.patch.53b5a63d9012@nixpkgs.nixlore.dev>
 In-Reply-To: <600304@nixpkgs.nixlore.dev>
 References: <600304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600304/commits/fb81a2472b7823722d94ecb112542d4232be7d0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600304/commits/53b5a63d901203a7f7f5da625b532a74d59f8258
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/proxsuite/package.nix | 30 ++++++++++++++++-----------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ pkgs/by-name/co/coal/package.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proxsuite/package.nix b/pkgs/by-name/pr/proxsuite/package.nix
-index 2d56b5042957..d42a173cd67a 100644
---- a/pkgs/by-name/pr/proxsuite/package.nix
-+++ b/pkgs/by-name/pr/proxsuite/package.nix
-@@ -7,6 +7,9 @@
-   pythonSupport ? false,
-   python3Packages,
- 
-+  # nativeBuildInputs
+diff --git a/pkgs/by-name/co/coal/package.nix b/pkgs/by-name/co/coal/package.nix
+index 98d764680a91..9fa90d0c11e8 100644
+--- a/pkgs/by-name/co/coal/package.nix
++++ b/pkgs/by-name/co/coal/package.nix
+@@ -3,12 +3,15 @@
+   stdenv,
+   fetchFromGitHub,
+   boost,
 +  cmake,
-+
-   # buildInputs
+   eigen,
    jrl-cmakemodules,
-   llvmPackages,
-@@ -23,6 +26,7 @@
-   catch2_3,
-   matio,
- 
+   assimp,
+   octomap,
+   qhull,
+   zlib,
++
 +  withDoc ? stdenv.hostPlatform == stdenv.buildPlatform,
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proxsuite";
-@@ -36,28 +40,30 @@ stdenv.mkDerivation (finalAttrs: {
-   };
  
-   outputs = [
--    "doc"
-     "out"
--  ];
-+    "dev"
+ stdenv.mkDerivation (finalAttrs: {
+@@ -24,7 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
+-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
++  nativeBuildInputs = [
++    cmake
 +  ]
-+  ++ lib.optional withDoc "doc";
++  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs;
+ 
+   buildInputs = [
+     jrl-cmakemodules
+@@ -39,20 +45,22 @@ stdenv.mkDerivation (finalAttrs: {
+     eigen
+   ];
  
 -  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
--    (lib.cmakeBool "BUILD_DOCUMENTATION" true)
 +  cmakeFlags = [
-     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
-     (lib.cmakeBool "BUILD_WITH_OPENMP_SUPPORT" true)
-     (lib.cmakeBool "BUILD_WITH_VECTORIZATION_SUPPORT" true)
+     (lib.cmakeBool "COAL_BACKWARD_COMPATIBILITY_WITH_HPP_FCL" true)
+     (lib.cmakeBool "COAL_HAS_QHULL" true)
 -    (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
-     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
-     (lib.cmakeBool "GENERATE_PYTHON_STUBS" pythonSupport)
++    (lib.cmakeBool "INSTALL_DOCUMENTATION" withDoc)
+     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
 -  ];
 +  ]
 +  ++ lib.optionals withDoc jrl-cmakemodules.docsCmakeFlags;
  
-   strictDeps = true;
+   doCheck = true;
  
--  nativeBuildInputs =
--    jrl-cmakemodules.docsNativeBuildInputs
--    ++ lib.optionals pythonSupport [
--      python3Packages.python
--      python3Packages.pythonImportsCheckHook
--    ];
-+  nativeBuildInputs = [
-+    cmake
+   outputs = [
+     "dev"
+     "out"
+-    "doc"
+-  ];
 +  ]
-+  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs
-+  ++ lib.optionals pythonSupport [
-+    python3Packages.python
-+    python3Packages.pythonImportsCheckHook
-+  ];
- 
-   buildInputs = [
-     jrl-cmakemodules
++  ++ lib.optional withDoc "doc";
++
+   postFixup = ''
+     moveToOutput share/ament_index "$dev"
+     moveToOutput share/coal "$dev"
