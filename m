@@ -1,17 +1,39 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
-Date: Thu, 10 Dec 2026 20:01:54 +0000
-Message-ID: <540863.c7598756498@nixpkgs.nixlore.dev>
-In-Reply-To: <540863@nixpkgs.nixlore.dev>
-References: <540863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim-unwrapped: 0.12.7 -> 0.13.0
+Date: Thu, 10 Dec 2026 20:03:08 +0000
+Message-ID: <599971.c7598788418@nixpkgs.nixlore.dev>
+In-Reply-To: <599971@nixpkgs.nixlore.dev>
+References: <599971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-7598756498
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971#issuecomment-7598788418
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210200308.v-ka24ApRd7neA1pnhoPbuC1spph3wPgqAgzVvE_kXA@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Just apply this patch, and we can close https://github.com/NixOS/nixpkgs/issues/600285
 
-https://discourse.nixos.org/t/modular-services-backend-switch/81738/15
+```patch
+diff --git a/pkgs/by-name/ne/neovide/package.nix b/pkgs/by-name/ne/neovide/package.nix
+index d977617f89c9..a381da975f88 100644
+--- a/pkgs/by-name/ne/neovide/package.nix
++++ b/pkgs/by-name/ne/neovide/package.nix
+@@ -87,6 +87,11 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
+     rustPlatform.bindgenHook
+   ];
+ 
++  checkFlags = [
++    # https://github.com/NixOS/nixpkgs/issues/600285
++    "--skip=failed_restart_clears_exitreason_on_surviving_server"
++  ];
++
+   postFixup =
+     let
+       libPath = lib.makeLibraryPath (
+```
+
+```sh
+$ git apply ./fix.patch
+```
