@@ -1,54 +1,24 @@
-From: "smolsheep" <smolsheep@opensuse.org>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wang-fonts: init at 1.3.0
-Date: Thu, 10 Dec 2026 09:04:50 +0000
-Message-ID: <600243.patch.9805988c7bb0@nixpkgs.nixlore.dev>
-In-Reply-To: <600243@nixpkgs.nixlore.dev>
-References: <600243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvicare: 2.67.0 -> 2.68.0
+Date: Thu, 10 Dec 2026 09:05:22 +0000
+Message-ID: <600063.r6276747673@nixpkgs.nixlore.dev>
+In-Reply-To: <600063@nixpkgs.nixlore.dev>
+References: <600063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600243/commits/9805988c7bb0e990680287b4673644c9401b5c99
-X-GitHub-Login: smolsheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600063#pullrequestreview-6276747673
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wang-fonts/package.nix | 29 ++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/wa/wang-fonts/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/wa/wang-fonts/package.nix b/pkgs/by-name/wa/wang-fonts/package.nix
-new file mode 100644
-index 000000000000..1d1a189bfa5c
---- /dev/null
-+++ b/pkgs/by-name/wa/wang-fonts/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  installFonts,
-+}:
-+stdenvNoCC.mkDerivation rec {
-+  pname = "wang-fonts";
-+  version = "1.3.0";
-+
-+  outputs = [
-+    "out"
-+  ];
-+
-+  src = fetchurl {
-+    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/wangfonts/wangfonts-${version}.tar.gz";
-+    hash = "sha256-dkScZxup9+VlGLPbWBDFAzo66f7zhqbItuteFVkaU+c=";
-+  };
-+
-+  nativeBuildInputs = [ installFonts ];
-+
-+  meta = {
-+    description = "Chinese TrueType fonts by Dr. Hann-Tzong Wang";
-+    homepage = "https://code.google.com/archive/p/wangfonts/";
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [ sheep ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+Approved
+
+I Checked
+- [x] Upstream changes: no breaking changes
+- [x] Package builds successfully on x86_64 linux: `nix build github:r-ryantm/nixpkgs/1d3e8d6d35188bbc2e5f662ab8798ba0ef107fde#python3Packages.pyvicare`
+- [x] Diff is version and hashes only
+
+Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
