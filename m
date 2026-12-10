@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: fix flaky test
-Date: Thu, 10 Dec 2026 11:05:51 +0000
-Message-ID: <600282.merged.1796900751@nixpkgs.nixlore.dev>
-In-Reply-To: <600282@nixpkgs.nixlore.dev>
-References: <600282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.165.0 -> 1.167.0
+Date: Thu, 10 Dec 2026 10:57:52 +0000
+Message-ID: <600275.c7583695789@nixpkgs.nixlore.dev>
+In-Reply-To: <600275@nixpkgs.nixlore.dev>
+References: <600275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600282
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600275#issuecomment-7583695789
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6390fd67b3d436a8637a8389cba07fdd475e55ac.
+Tested on aarch64-linux and x86_64-linux.
