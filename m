@@ -1,48 +1,40 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] dbus: 1.16.4 -> 1.16.6
-Date: Thu, 10 Dec 2026 17:54:31 +0000
-Message-ID: <600426.c7595292665@nixpkgs.nixlore.dev>
-In-Reply-To: <600426@nixpkgs.nixlore.dev>
-References: <600426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asynch: 0.4.0 -> 0.4.1
+Date: Thu, 10 Dec 2026 17:49:05 +0000
+Message-ID: <600441.patch.cb34fd67ac37@nixpkgs.nixlore.dev>
+In-Reply-To: <600441@nixpkgs.nixlore.dev>
+References: <600441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600426#issuecomment-7595292665
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600441/commits/cb34fd67ac37387599e83a06cd8cba01ee57a454
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600426 --package python3Packages.jeepney --package libsecret --package dbus --package xdg-desktop-portal --package python3Packages.dbus-fast --package cups --package tinysparql --package polkit`
-Commit: `e4e6019bd3890fa56b6d7684a18f4e73b52ae14f`
+Message-ID: <20261210174905.XJdpmUEm9J3infbGlPrOMhmjPIzSsV_arkRMTAfOAHs@z>
 
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/asynch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ❌ 8 packages failed to build:
-
-- dbus
-- cups
-- polkit
-- libsecret
-- tinysparql
-- python3Packages.dbus-fast
-- python3Packages.jeepney
-- xdg-desktop-portal
-
----
-### `aarch64-linux`
-
-  ❌ 8 packages failed to build:
-
-- cups
-- dbus
-- polkit
-- python3Packages.jeepney
-- tinysparql
-- libsecret
-- python3Packages.dbus-fast
-- xdg-desktop-portal
+diff --git a/pkgs/development/python-modules/asynch/default.nix b/pkgs/development/python-modules/asynch/default.nix
+index c32a3e468444..741447fe3ec2 100644
+--- a/pkgs/development/python-modules/asynch/default.nix
++++ b/pkgs/development/python-modules/asynch/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "asynch";
+-  version = "0.4.0";
++  version = "0.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "long2ice";
+     repo = "asynch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iLhhk7EiNHMVzxlw7HWjS00GwZ8cRXPz3jih1edWde4=";
++    hash = "sha256-WY3pmgZU5FmdUYgCKX21d2faa8cyBY2ZntNBkuhTjIY=";
+   };
+ 
+   disabled = pythonOlder "3.11";
