@@ -9,6 +9,7 @@ X-GitHub-Login: MaddyGuthridge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210123147.FFBmWHSCraxQJhQ_inboJ_nLRjsk-TzDDu3xoazA-a8@z>
 
 ### Nixpkgs version
 
@@ -16,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-When I update my system, Insomnia appears to download many times. Specifically:
+When I update my system, Insomnia appears to download multiple times. Specifically:
 
 * `Insomnia.Core-13.3.1.AppImage` (591MiB)
 * `insomnia-13.3.1-extracted` (1.5 GiB)
