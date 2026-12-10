@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.134 -> 3.135
-Date: Thu, 10 Dec 2026 17:39:39 +0000
-Message-ID: <599700.c7594886566@nixpkgs.nixlore.dev>
-In-Reply-To: <599700@nixpkgs.nixlore.dev>
-References: <599700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
+Date: Thu, 10 Dec 2026 17:39:40 +0000
+Message-ID: <597271.rc4876525354@nixpkgs.nixlore.dev>
+In-Reply-To: <597271.rc4871617430@nixpkgs.nixlore.dev>
+References: <597271@nixpkgs.nixlore.dev> <597271.rc4871617430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599700#issuecomment-7594886566
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4876525354
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #600437
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -6,38 +6,78 @@
+> [...]
+>      };
+> 
+> -    port = lib.mkOption {
+> -      type = lib.types.port;
+> -      default = 8080;
+> -      description = "Port that lk-jwt-service should listen on.";
+> +    environmentFile = lib.mkOption {
+> +      type = lib.types.nullOr (lib.types.pathWith { inStore = false; });
+
+Switched to `listOf` and updated name and description.
