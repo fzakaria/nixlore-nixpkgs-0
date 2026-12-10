@@ -1,38 +1,36 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] superscs: fix cross
-Date: Thu, 10 Dec 2026 11:41:25 +0000
-Message-ID: <600304.patch.a3289825cc41@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] fatrop: add BUILD_TESTS
+Date: Thu, 10 Dec 2026 11:41:26 +0000
+Message-ID: <600304.patch.e3b9241d3ecf@nixpkgs.nixlore.dev>
 In-Reply-To: <600304@nixpkgs.nixlore.dev>
 References: <600304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600304/commits/a3289825cc41d695391bb875e071440d539b24fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600304/commits/e3b9241d3ecf309a822c1905bb89b943a178414c
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix:
+fix cross where doCheck is false, and therefore cmake fallback to
+failing fetch:
 ```
-$ nix build .#pkgsCross.aarch64-multiplatform.superscs
-> /nix/store/1cyiaq51190ixf0i9zs3rk4wqrfcxsvl-bash-5.3p20/bin/bash: line 1: ar: command not found```
+-- Could NOT find GTest (missing: GTEST_LIBRARY GTEST_INCLUDE_DIR GTEST_MAIN_LIBRARY)
+-- System Google Test not found. Falling back to fetching Google Test.
+```
 ---
- pkgs/by-name/su/superscs/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/fa/fatrop/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/su/superscs/package.nix b/pkgs/by-name/su/superscs/package.nix
-index 7bce24bc5bea..3cca5483a7c3 100644
---- a/pkgs/by-name/su/superscs/package.nix
-+++ b/pkgs/by-name/su/superscs/package.nix
-@@ -34,7 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
-     lapack
+diff --git a/pkgs/by-name/fa/fatrop/package.nix b/pkgs/by-name/fa/fatrop/package.nix
+index eaec8c8b422f..f51df8091623 100644
+--- a/pkgs/by-name/fa/fatrop/package.nix
++++ b/pkgs/by-name/fa/fatrop/package.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.openmp ];
+ 
+   cmakeFlags = [
++    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+     (lib.cmakeBool "BUILD_WITH_BLASFEO" false)
    ];
- 
--  makeFlags = [ "PREFIX=$(out)" ];
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "AR=${stdenv.cc.targetPrefix}ar"
-+  ];
- 
-   doCheck = true;
  
