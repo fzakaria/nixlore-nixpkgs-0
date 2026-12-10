@@ -1,17 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcu: 1.1.128 -> 1.1.132
-Date: Thu, 10 Dec 2026 18:35:09 +0000
-Message-ID: <600257.r6285932630@nixpkgs.nixlore.dev>
-In-Reply-To: <600257@nixpkgs.nixlore.dev>
-References: <600257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lichii: init at 457
+Date: Thu, 10 Dec 2026 18:35:10 +0000
+Message-ID: <596440.rc4877265627@nixpkgs.nixlore.dev>
+In-Reply-To: <596440.rc4876990496@nixpkgs.nixlore.dev>
+References: <596440@nixpkgs.nixlore.dev> <596440.rc4876990496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600257#pullrequestreview-6285932630
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596440#discussion_r4877265627
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/lichii/package.nix b/pkgs/by-name/li/lichii/package.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "VERY experimental Nintendo Switch 2 emulator";
+> +    homepage = "https://github.com/zortos293/lichii";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ amdlift ];
+> +    platforms = lib.platforms.linux;
 
-Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
+@amdlift add `oaknut` to dependencies only on arm, should be fine then
