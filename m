@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible: 15.0.0 -> 15.1.0
-Date: Thu, 10 Dec 2026 19:38:35 +0000
-Message-ID: <599593.merged.1796931515@nixpkgs.nixlore.dev>
-In-Reply-To: <599593@nixpkgs.nixlore.dev>
-References: <599593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cloudpickle: 3.1.2 -> 3.1.3
+Date: Thu, 10 Dec 2026 19:38:47 +0000
+Message-ID: <590487.merged.1796931527@nixpkgs.nixlore.dev>
+In-Reply-To: <590487@nixpkgs.nixlore.dev>
+References: <590487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599593
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590487
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 210140acccc386e8d915af5aec507c513ca9547f.
+Merged into staging as 404e0e155f38eb8e6b41729ca29d017ec5d50233.
