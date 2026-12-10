@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.expert: 0.2.4 -> 0.2.6
-Date: Thu, 10 Dec 2026 17:19:46 +0000
-Message-ID: <600415.merged.1796923186@nixpkgs.nixlore.dev>
-In-Reply-To: <600415@nixpkgs.nixlore.dev>
-References: <600415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] dbus: 1.16.4 -> 1.16.6
+Date: Thu, 10 Dec 2026 17:19:54 +0000
+Message-ID: <600427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600415
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600427
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93c59f76989a8c6d2f8018e02e81949a1e17826a.
+Bot-based backport to `staging-26.11`, triggered by a label in #599554.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600427
+base-commit: 578f3076efa7212b2d3c7eea67947710078cb4d8
