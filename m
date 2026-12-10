@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libguestfs: switch to fuse3 and unbreak
-Date: Sat, 05 Dec 2026 10:55:01 +0000
-Message-ID: <581034.merged.1796468101@nixpkgs.nixlore.dev>
-In-Reply-To: <581034@nixpkgs.nixlore.dev>
-References: <581034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.26.2 -> 1.26.3
+Date: Thu, 10 Dec 2026 05:31:45 +0000
+Message-ID: <599935.c7576184269@nixpkgs.nixlore.dev>
+In-Reply-To: <599935@nixpkgs.nixlore.dev>
+References: <599935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581034
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599935#issuecomment-7576184269
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 877ae3e699792497849754120b0f33d9b79e291e.
+> Rebuild: linux 32163
+
+Current staging-next is ~12k aarch64-linux left.  (the other platforms are long done but they're faster anyway, so they don't matter for the decision really)  So I don't think it's suitable.
+
+Also it won't help with the two stable branches.  If you want to improve this significantly in future, it's probably not difficult:
+https://discourse.nixos.org/t/security-fixes-should-bypass-staging-unbound-cve-batch-as-a-case-study/78147/11
