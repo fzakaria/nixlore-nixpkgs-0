@@ -1,18 +1,29 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vector: allow customizing Cargo features
-Date: Thu, 10 Dec 2026 13:09:49 +0000
-Message-ID: <598625.c7587090494@nixpkgs.nixlore.dev>
-In-Reply-To: <598625@nixpkgs.nixlore.dev>
-References: <598625@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 13:25:14 +0000
+Message-ID: <598625.rc4872993221@nixpkgs.nixlore.dev>
+In-Reply-To: <598625.rc4864561052@nixpkgs.nixlore.dev>
+References: <598625@nixpkgs.nixlore.dev> <598625.rc4864561052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598625#issuecomment-7587090494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598625#discussion_r4872993221
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210130949.5OVf_yEKjay-42gl52Y3WvSBn8feaYCoKKj30Sk-r3E@z>
 
-> If you strip out everything but the features you demonstrated in the description, how long does a build take?
+> diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
+> @@ -24,8 +24,20 @@
+> [...]
+>  
+> +assert lib.assertMsg (
+> +  withDefaultFeatures -> (withKafka && withJemalloc)
+> +) "vector: withKafka and withJemalloc cannot be disabled when withDefaultFeatures is true";
+> +
+> +let
+> +  inherit (stdenv.hostPlatform) isLinux isDarwin;
+> +in
 
-With only `sources-journald transforms-remap sinks-vector tls-ring`, I built in about 7 minutes on x86_64-linux (22 cores).
+Gave that a try, but feature-name matching misses too much. In `Cargo.toml`, `dep:rdkafka` is also pulled in via `sources-logs`, `sinks-logs`, `sinks-metrics` (plus `sources`/`sinks`), and `tikv-jemallocator` comes in through `default-cmake`, `default-musl`, and every `target-*` feature. Hit any of those and `withKafka`/`withJemalloc` stay false, silently falling back to bundled static libs. Keeping that mapping in sync with upstream isn't really worth it.
+
+Left `buildInputs` and `CARGO_FEATURE_DYNAMIC_LINKING` as-is instead. Unused inputs don't leak into the runtime closure anyway (minimal build is still 89.4 MiB, no `rdkafka`, `cyrus_sasl`, or `jemalloc` in `nix-store -qR`), so the change is just passing `buildNoDefaultFeatures` and `buildFeatures`.
