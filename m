@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.4.1 -> 1.4.2
-Date: Thu, 10 Dec 2026 14:15:19 +0000
-Message-ID: <598236.merged.1796912119@nixpkgs.nixlore.dev>
-In-Reply-To: <598236@nixpkgs.nixlore.dev>
-References: <598236@nixpkgs.nixlore.dev>
+Subject: Re: dotnet-sdk_11: dotnet 11 breaks all debuggers (to varying degrees) due to faulty patching of symbols from `libunwind` in `libmscordaccore.so`
+Date: Thu, 10 Dec 2026 14:16:31 +0000
+Message-ID: <563805.c7588902726@nixpkgs.nixlore.dev>
+In-Reply-To: <563805@nixpkgs.nixlore.dev>
+References: <563805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598236
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563805#issuecomment-7588902726
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ce41f6bf69661143d06aead84001bb6116c1264.
+Does anyone know a simple and ideally automated way to reproduce this?  netcoredbg maybe?  lldb with the dotnet plugins?
