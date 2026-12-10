@@ -1,49 +1,27 @@
-From: "Katherine Jennifer Jamison" <axertheaxe@proton.me>
+From: "mosra" <mosra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: remove axertheaxe
-Date: Thu, 10 Dec 2026 20:37:37 +0000
-Message-ID: <600489.patch.9ae2da4ee238@nixpkgs.nixlore.dev>
-In-Reply-To: <600489@nixpkgs.nixlore.dev>
-References: <600489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
+Date: Thu, 10 Dec 2026 20:38:47 +0000
+Message-ID: <583190.rc4878882458@nixpkgs.nixlore.dev>
+In-Reply-To: <583190.rc4485979149@nixpkgs.nixlore.dev>
+References: <583190@nixpkgs.nixlore.dev> <583190.rc4485979149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600489/commits/9ae2da4ee238e3b16ee530bfcb29248d927a68a1
-X-GitHub-Login: AxerTheAxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4878882458
+X-GitHub-Login: mosra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive.
----
- maintainers/maintainer-list.nix               | 6 ------
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 1 -
- 2 files changed, 7 deletions(-)
+> diff --git a/pkgs/by-name/ma/magnum-examples/package.nix b/pkgs/by-name/ma/magnum-examples/package.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +  withTriangleSokolExample ? false,
+> +}:
+> +
+> +let
+> +  magnumPlugins = magnum-plugins.override (
+> +    lib.optionalAttrs withAnimatedGifExample { withStbImageImporter = true; }
+> +    # FIXME: Text::FreeTypeFont::fillGlyphCache(): cannot fit 96 glyphs with a total area of 330719 pixels into a cache of size Vector(1024, 512, 1) and Vector(1024, 174, 1) filled so far
+> +    // lib.optionalAttrs withArealightsExample { withDdsImporter = true; }
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3c40525263db..75e8156c6e92 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3134,12 +3134,6 @@
-     githubId = 114652332;
-     email = "git@leon-hubrich.de";
-   };
--  axertheaxe = {
--    email = "axertheaxe@proton.me";
--    github = "AxerTheAxe";
--    githubId = 99703210;
--    name = "Katherine Jamison";
--  };
-   axka = {
-     name = "Axel Karjalainen";
-     email = "axel@axka.fi";
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index a95624287493..1a29ea9ef0b2 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -90,7 +90,6 @@ buildLinux (
-       maintainers = with lib.maintainers; [
-         thiagokokada
-         jerrysm64
--        axertheaxe
-         eljamm
-       ];
-       teams = [ ];
+This is fixed as of mosra/magnum-extras@637d1848cf03ea8cf4fdf7218e626afc412d3057 and mosra/magnum-extras@7fe1a3c3d6038ef7c4d80dfefdb21e5a16c30143.
