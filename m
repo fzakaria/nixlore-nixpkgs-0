@@ -1,18 +1,16 @@
-From: "arcayr" <arcayr@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/mautrix: unify bridge modules
-Date: Wed, 09 Dec 2026 10:06:46 +0000
-Message-ID: <581772.r6258073748@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 01:54:56 +0000
+Message-ID: <581772.c7572217255@nixpkgs.nixlore.dev>
 In-Reply-To: <581772@nixpkgs.nixlore.dev>
 References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-6258073748
-X-GitHub-Login: arcayr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7572217255
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209100646.gMrmD5rbajkgEHswWJyHcrXr-GS8UyJITiaHg57KzcM@z>
+Message-ID: <20261210015456.3z39oK32YL0GpOA7lpBoH6UJJj42Evqmw9H-CaAtg5Q@z>
 
-Approved.
-
-Reviewed-by: arcayr <arcayr@users.noreply.github.com>
+I've had  thought, given this is such a big rewrite, yuo should consider adding yourself as maintainer to all touched files
