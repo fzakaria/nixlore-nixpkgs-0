@@ -1,19 +1,24 @@
-From: "id3v1669" <id3v1669@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wayshot: install Nushell completion and add maintainer
-Date: Thu, 10 Dec 2026 11:46:05 +0000
-Message-ID: <600200.r6279127328@nixpkgs.nixlore.dev>
-In-Reply-To: <600200@nixpkgs.nixlore.dev>
-References: <600200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ocamlPackages.superbol-studio-oss: 1.0.0 -> 1.1.0
+Date: Thu, 10 Dec 2026 11:46:09 +0000
+Message-ID: <600306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600200#pullrequestreview-6279127328
-X-GitHub-Login: id3v1669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #594848.
 
-lgtm, Thx
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: id3v1669 <id3v1669@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600306
+base-commit: 9301e2d6769330bc7d9b088ca7565eabd983567b
