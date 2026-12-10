@@ -1,44 +1,64 @@
-From: "xqtc161" <xqtc161@users.noreply.github.com>
+From: "xqtc" <tila@heroin.trade>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: add support for ProxyNeighbor
-Date: Thu, 10 Dec 2026 11:36:03 +0000
-Message-ID: <600300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: add support for ProxyNeighbor
+Date: Thu, 10 Dec 2026 11:36:04 +0000
+Message-ID: <600300.patch.605a4350f1ef@nixpkgs.nixlore.dev>
+In-Reply-To: <600300@nixpkgs.nixlore.dev>
+References: <600300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600300/commits/605a4350f1ef7a1c0deea842c614c0dfc4ab48d4
 X-GitHub-Login: xqtc161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support and test for the `ProxyNeighbor` directive, that deprecated `IPv6ProxyNDPAddress`. [This](https://github.com/systemd/systemd/commit/80922ebbc58768304d5dd503a0eac1b9a923ef15) is the relevant commit upstream. The test also tests backwards compat with `IPv6ProxyNDPAddress`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. I did not use any AI tooling
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [NixOS tests] in [nixos/tests].
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600300
-base-commit: 757c2cfeec356a94854d90d8519b120979780174
+ nixos/modules/system/boot/networkd.nix |  1 +
+ nixos/tests/systemd-networkd.nix       | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 4db3f73133a5..00fcdb54393a 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -1171,6 +1171,7 @@ let
+           "IPv4ProxyARP"
+           "IPv4ProxyARPPrivateVLAN"
+           "IPv6ProxyNDP"
++          "ProxyNeighbor"
+           "IPv6ProxyNDPAddress"
+           "IPv6SendRA"
+           "DHCPPrefixDelegation"
+diff --git a/nixos/tests/systemd-networkd.nix b/nixos/tests/systemd-networkd.nix
+index 940192b1ad7f..ae16fbc9fadc 100644
+--- a/nixos/tests/systemd-networkd.nix
++++ b/nixos/tests/systemd-networkd.nix
+@@ -84,6 +84,13 @@ let
+               "192.168.1.${nodeId}/24"
+               "fe80::${nodeId}/64"
+             ];
++            networkConfig = {
++              ProxyNeighbor = [
++                "192.168.1.100"
++                "2001:db8::100"
++              ];
++              IPv6ProxyNDPAddress = "2001:db8::200"; # should still work
++            };
+             routingPolicyRules = [
+               {
+                 Table = 10;
+@@ -175,6 +182,14 @@ in
+     node1.succeed("grep RouteTable=custom:23 /etc/systemd/networkd.conf")
+     node1.succeed("sudo ip route show table custom | grep '10.0.0.0/24 via 10.0.0.1 dev wg0 proto static'")
+ 
++    with subtest("Neighbor proxies"):
++        for node in (node1, node2):
++            node.succeed(
++                "ip -4 neighbour show proxy dev eth1 | grep -Fw 192.168.1.100",
++                "ip -6 neighbour show proxy dev eth1 | grep -Fw 2001:db8::100",
++                "ip -6 neighbour show proxy dev eth1 | grep -Fw 2001:db8::200",
++            )
++
+     # ================================
+     # Wireguard
+     # ================================
