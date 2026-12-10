@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] mypaint: fix build
-Date: Thu, 10 Dec 2026 22:59:04 +0000
-Message-ID: <600541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mypaint: fix build
+Date: Thu, 10 Dec 2026 22:59:05 +0000
+Message-ID: <600541.patch.593db0c1a204@nixpkgs.nixlore.dev>
+In-Reply-To: <600541@nixpkgs.nixlore.dev>
+References: <600541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600541/commits/593db0c1a20483f878ef1c95664275da15e26306
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600361.
+Fix copied from
+https://github.com/NixOS/nixpkgs/pull/573723#issuecomment-7467249757,
+thanks UlyssesZh!
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1a671df1ac3bd25f6357f9eb426370f0b92a15ed)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600541
-base-commit: c36819f6f9fc276b16559d1c387063c3cca904f5
+ pkgs/by-name/my/mypaint/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/my/mypaint/package.nix b/pkgs/by-name/my/mypaint/package.nix
+index 59aa45b1bf1d..f8821ac89258 100644
+--- a/pkgs/by-name/my/mypaint/package.nix
++++ b/pkgs/by-name/my/mypaint/package.nix
+@@ -106,6 +106,10 @@ buildPythonApplication (finalAttrs: {
+   postPatch = ''
+     substituteInPlace lib/glib.py gui/device.py gui/inputtestwindow.py \
+       --replace-fail .value_name .name
++
++    # SWIG 4.5 no longer provides Python 2 compatibility macros.
++    substituteInPlace lib/tiledsurface.hpp \
++      --replace-fail PyString_FromString PyUnicode_FromString
+   '';
+ 
+   nativeBuildInputs = [
