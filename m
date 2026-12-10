@@ -1,16 +1,27 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/mautrix: unify bridge modules
-Date: Thu, 10 Dec 2026 01:54:56 +0000
-Message-ID: <581772.c7572217255@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] the-island-of-linux: init at 1.1.2
+Date: Thu, 10 Dec 2026 09:27:01 +0000
+Message-ID: <600246.rc4870109681@nixpkgs.nixlore.dev>
+In-Reply-To: <600246.patch.9aa536668735@nixpkgs.nixlore.dev>
+References: <600246@nixpkgs.nixlore.dev> <600246.patch.9aa536668735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7572217255
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246#discussion_r4870109681
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210015456.3z39oK32YL0GpOA7lpBoH6UJJj42Evqmw9H-CaAtg5Q@z>
 
-I've had  thought, given this is such a big rewrite, yuo should consider adding yourself as maintainer to all touched files
+> diff --git a/pkgs/by-name/th/the-island-of-linux/package.nix b/pkgs/by-name/th/the-island-of-linux/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    makeWrapper
+> +    qt6.qtbase
+> +  ];
+
+Is there a particular reason why you don't use the `qt6.wrapQtAppsHook`? https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/qt.section.md
