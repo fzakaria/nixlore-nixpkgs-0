@@ -1,18 +1,17 @@
-From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
+From: "hulr" <hulr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
-Date: Thu, 10 Dec 2026 20:13:56 +0000
-Message-ID: <600468.c7599081706@nixpkgs.nixlore.dev>
-In-Reply-To: <600468@nixpkgs.nixlore.dev>
-References: <600468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.11] python3Packages.pykcs11: 1.5.18 -> 1.5.21
+Date: Thu, 10 Dec 2026 20:17:41 +0000
+Message-ID: <598195.r6287552394@nixpkgs.nixlore.dev>
+In-Reply-To: <598195@nixpkgs.nixlore.dev>
+References: <598195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#issuecomment-7599081706
-X-GitHub-Login: lucasbclarke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598195#pullrequestreview-6287552394
+X-GitHub-Login: hulr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210201356.iyJapxr3KePkcq5hReVUOzZPdclitO2Rx6Z8fbGh3Ho@z>
 
-> Also, each plugin should go in an individual commit. In the future, please separate them into individual PRs so it would be easier to review
+Approved.
 
-I apologise I will ensure this is done in the future.
+Reviewed-by: hulr <hulr@users.noreply.github.com>
