@@ -1,32 +1,23 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libspectrum: add iedame to maintainers
-Date: Thu, 10 Dec 2026 10:40:25 +0000
-Message-ID: <600278.patch.1389aecf56bc@nixpkgs.nixlore.dev>
-In-Reply-To: <600278@nixpkgs.nixlore.dev>
-References: <600278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright-chromium: init at 156.0.8078.4
+Date: Thu, 10 Dec 2026 10:40:33 +0000
+Message-ID: <572572.c7583257896@nixpkgs.nixlore.dev>
+In-Reply-To: <572572@nixpkgs.nixlore.dev>
+References: <572572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600278/commits/1389aecf56bce03d20b8985a7e6676689c9ea407
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572#issuecomment-7583257896
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/li/libspectrum/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for this! Before going further, I wanted to check what you actually need. I'm hesitant to add a top-level package that wraps playwright's internal browser layout. It makes the per-arch directory structure a public interface, and the version lags Chrome stable, which runs into the browser maintainership policy.
 
-diff --git a/pkgs/by-name/li/libspectrum/package.nix b/pkgs/by-name/li/libspectrum/package.nix
-index 9dbe874426df..862a81acaeff 100644
---- a/pkgs/by-name/li/libspectrum/package.nix
-+++ b/pkgs/by-name/li/libspectrum/package.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://fuse-emulator.sourceforge.net/libspectrum.php";
-     changelog = "https://sourceforge.net/p/fuse-emulator/libspectrum/ci/libspectrum-${finalAttrs.version}/tree/ChangeLog";
-     license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iedame ];
-     platforms = lib.platforms.unix;
-     pkgConfigModules = [ "libspectrum" ];
-   };
+On Darwin, `google-chrome` is already packaged, and I've confirmed it works with chrome-devtools-mcp on aarch64-darwin:
+
+```
+npx chrome-devtools-mcp@latest --executablePath "${google-chrome}/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+Would that cover your use case? Or do you specifically need the Playwright-pinned Chrome (e.g. to match your Playwright tests)? If it's the latter, I'd rather expose the executable path as a passthru on `playwright-driver.components.chromium` than add a new package.
