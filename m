@@ -1,17 +1,24 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantus: 0.6.8 -> 0.10.0
-Date: Thu, 10 Dec 2026 21:02:12 +0000
-Message-ID: <599993.c7600336407@nixpkgs.nixlore.dev>
-In-Reply-To: <599993@nixpkgs.nixlore.dev>
-References: <599993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.swoole: 6.2.3 -> 6.3.1
+Date: Thu, 10 Dec 2026 21:02:44 +0000
+Message-ID: <600495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599993#issuecomment-7600336407
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated with the binaryBytecode provenance thank you, just wasn't sure if there was any precedence when it came to shader binaries but does make sense from a transparency POV.
-I was aware of the RUSTC_BOOTSTRAP but to the best of my knowledge (after a few tries with it) that doesn't seem to support rustc nightly internals that rust-gpu needs for it's compilation target.
-If it is preferable for nixpkgs I could compile the shaders to wgsl then it is technically I suppose source code not a binary blob? Not sure what difference that makes from a security or transparency POV.
+Bot-based backport to `release-26.11`, triggered by a label in #599796.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600495
+base-commit: ae3414257a914621d3a48bab1df99b9f2f5ab726
