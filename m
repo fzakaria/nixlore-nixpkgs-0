@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensordict: 0.15.6 -> 0.15.7
-Date: Thu, 10 Dec 2026 20:34:58 +0000
-Message-ID: <600403.r6287816577@nixpkgs.nixlore.dev>
-In-Reply-To: <600403@nixpkgs.nixlore.dev>
-References: <600403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gitlab: 19.5.9 -> 19.5.10
+Date: Thu, 10 Dec 2026 20:35:03 +0000
+Message-ID: <600248.c7599643413@nixpkgs.nixlore.dev>
+In-Reply-To: <600248@nixpkgs.nixlore.dev>
+References: <600248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600403#pullrequestreview-6287816577
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600248#issuecomment-7599643413
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Fix PR is merged: https://github.com/NixOS/nixpkgs/pull/600288. This builds now
