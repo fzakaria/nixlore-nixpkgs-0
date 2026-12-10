@@ -1,33 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
-Date: Fri, 04 Dec 2026 11:43:49 +0000
-Message-ID: <597473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awscrt: link system aws libraries
+Date: Thu, 10 Dec 2026 11:22:27 +0000
+Message-ID: <596784.c7584310693@nixpkgs.nixlore.dev>
+In-Reply-To: <596784@nixpkgs.nixlore.dev>
+References: <596784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596784#issuecomment-7584310693
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204114349.7eK__FAS7v6-YREZC0y88FOjqaoaQFgYJwHo3rMWEFE@z>
+Message-ID: <20261210112227.8RKgJvTz_b9NkVdRjQOm5IRUfh9D9BFQ5gYaqk7SuuE@z>
 
-This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/597473
-base-commit: 3f9de1221dc731150b4df302e775a9b6503e5d9e
+it was in conjunction with https://github.com/NixOS/nixpkgs/commit/2f269b8b143ca37d4077e1eeabb52af6117ca25f (which was missing from the merge base i tested on) which added apis not available in the versions of aws-c-* that we had
