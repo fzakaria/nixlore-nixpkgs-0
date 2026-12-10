@@ -1,30 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parlay: 0.11.0 -> 0.11.1
-Date: Thu, 10 Dec 2026 22:31:00 +0000
-Message-ID: <600321.c7602650422@nixpkgs.nixlore.dev>
-In-Reply-To: <600321@nixpkgs.nixlore.dev>
-References: <600321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable-bin: 1.17.1+20261130git7999bc117 -> 1.17.1+20261210gita821b3141
+Date: Thu, 10 Dec 2026 22:31:02 +0000
+Message-ID: <600499.c7602651082@nixpkgs.nixlore.dev>
+In-Reply-To: <600499@nixpkgs.nixlore.dev>
+References: <600499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600321#issuecomment-7602650422
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600499#issuecomment-7602651082
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@otavio wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: otavio is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 600321`
-Commit: [`330ab16a68d3b31adcee4f4ffe054c30fc17588b`](https://github.com/NixOS/nixpkgs/commit/330ab16a68d3b31adcee4f4ffe054c30fc17588b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/330ab16a68d3b31adcee4f4ffe054c30fc17588b..pull/600321/head))
-Merge: [`5f7745e992944b61c460cf6bf19f710dd9f0ffc0`](https://github.com/NixOS/nixpkgs/commit/5f7745e992944b61c460cf6bf19f710dd9f0ffc0)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48661991211/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- parlay
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
