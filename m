@@ -1,17 +1,17 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "RealHypnoticOcelot" <RealHypnoticOcelot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-server: 3.11.0 -> 3.12.0
-Date: Sat, 05 Dec 2026 13:53:58 +0000
-Message-ID: <586071.c7439124211@nixpkgs.nixlore.dev>
-In-Reply-To: <586071@nixpkgs.nixlore.dev>
-References: <586071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch: 26.13.0 -> 26.22.0
+Date: Thu, 10 Dec 2026 02:26:15 +0000
+Message-ID: <599879.c7572806493@nixpkgs.nixlore.dev>
+In-Reply-To: <599879@nixpkgs.nixlore.dev>
+References: <599879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586071#issuecomment-7439124211
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599879#issuecomment-7572806493
+X-GitHub-Login: RealHypnoticOcelot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @graham33 hass 2026.11.3 (and presumably 2026.11) is incompatible with zwave-js-server 3.11. Do you have time to consider merging this?
+I think this would require building `itch-setup` from source(maybe worth considering splitting it into its own package like `butler`)?
 
-Sorry I didn't get to it in time, but looks good!
+I'm also looking into building itch from source right now, since #365210 is stale, but no promises(I've not packaged Electron apps before).
