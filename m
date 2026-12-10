@@ -1,51 +1,28 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_nixos/movim:_concatStringsSep_+_map_=E2=86=92_conca?= =?utf-8?q?tMapStringsSep?=
-Date: Sat, 21 Nov 2026 05:45:43 +0000
-Message-ID: <591174.patch.cbb43e9427f7@nixpkgs.nixlore.dev>
-In-Reply-To: <591174@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/movim: finalPackage pattern + minor fixups
+Date: Thu, 10 Dec 2026 19:18:47 +0000
+Message-ID: <591174.rc4877828367@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.patch.cbb43e9427f7@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.patch.cbb43e9427f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/cbb43e9427f709749ec819ceef73eb726e50a5f9
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4877828367
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210191847._VHMN3Na8jyEPoqP5yTa_Jxgin8OniRp6LsE4xUpHNI@z>
 
----
- nixos/modules/services/web-apps/movim.nix | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -609,6 +511,105 @@ in
+> [...]
+> +                    rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
+> +                    ln -s ${cfg.dataDir}/.env ${appDir}/.env
+> +                    ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
+> +                    ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
+> +                    ln -s ${cfg.logDir} ${appDir}/log
+> +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
+> +                    # Expose PHP Composer for scripts
+> +                    mkdir -p $out/bin
 
-diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-index 7a8bbd15d5ca..e4671c9083f8 100644
---- a/nixos/modules/services/web-apps/movim.nix
-+++ b/nixos/modules/services/web-apps/movim.nix
-@@ -515,18 +515,16 @@ in
-           let
-             appDir = "$out/share/php/movim";
- 
--            findTextFileNames = lib.concatStringsSep " -o " (
--              map (n: ''-iname "*.${n}"'') [
--                "css"
--                "ini"
--                "js"
--                "json"
--                "manifest"
--                "mjs"
--                "svg"
--                "webmanifest"
--              ]
--            );
-+            findTextFileNames = lib.concatMapStringsSep " -o " (n: ''-iname "*.${n}"'') [
-+              "css"
-+              "ini"
-+              "js"
-+              "json"
-+              "manifest"
-+              "mjs"
-+              "svg"
-+              "webmanifest"
-+            ];
-           in
-           (cfg.package.override (
-             {
+does `$out/bin` not exist already in the `postInstall`?
