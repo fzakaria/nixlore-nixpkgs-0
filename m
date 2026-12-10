@@ -1,54 +1,15 @@
-From: "Jacek Galowicz" <jacek@applicative.systems>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sis: init at 1.0.1
-Date: Thu, 10 Dec 2026 08:54:51 +0000
-Message-ID: <600240.patch.dd59f1606788@nixpkgs.nixlore.dev>
-In-Reply-To: <600240@nixpkgs.nixlore.dev>
-References: <600240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 2.6.7 -> 2.6.9
+Date: Thu, 10 Dec 2026 08:54:53 +0000
+Message-ID: <600211.merged.1796892893@nixpkgs.nixlore.dev>
+In-Reply-To: <600211@nixpkgs.nixlore.dev>
+References: <600211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240/commits/dd59f160678806b7045d2df8ebd437a1d5f96e2b
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sis/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/si/sis/package.nix
-
-diff --git a/pkgs/by-name/si/sis/package.nix b/pkgs/by-name/si/sis/package.nix
-new file mode 100644
-index 000000000000..f03260820e24
---- /dev/null
-+++ b/pkgs/by-name/si/sis/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchCrate,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sis";
-+  version = "1.0.1";
-+
-+  src = fetchCrate {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-g8GKVXiYoTp7RUO54U20JloqbvSsCrBQmeYzBVeUqug=";
-+  };
-+
-+  cargoHash = "sha256-zDLg9aEWn35ux9GZz9dSKQEjK/mvCfDEKjrL1LqCWng=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal UI for systemd units, timers, sockets and the journal";
-+    homepage = "https://code.kmein.de/sis";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ kmein tfc ];
-+    mainProgram = "sis";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Merged into master as 52b1067721e4931f0cbaba44c1b6ee1150e4ae69.
