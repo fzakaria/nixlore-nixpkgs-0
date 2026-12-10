@@ -1,34 +1,32 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/33] python3Packages.pyobjus: remove myself from maintainership
-Date: Thu, 10 Dec 2026 06:41:59 +0000
-Message-ID: <600188.patch.bbb2d5cdc8d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/33] apm-cli: remove myself from maintainership
+Date: Thu, 10 Dec 2026 06:42:00 +0000
+Message-ID: <600188.patch.448009966d84@nixpkgs.nixlore.dev>
 In-Reply-To: <600188@nixpkgs.nixlore.dev>
 References: <600188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/bbb2d5cdc8d2e75319d90a8788bb5ac304a7bdfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/448009966d84ad551b3bd1750c4a5e08cc042b4e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 89889a64a95eef9fb7336794f43dc424d65b3c8d)
+(cherry picked from commit 1a2adf04b7e37213943b9c39843843b187a8448e)
 ---
- pkgs/development/python-modules/pyobjus/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/ap/apm-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyobjus/default.nix b/pkgs/development/python-modules/pyobjus/default.nix
-index ddbb31f8ba5a..76b9f4e1d261 100644
---- a/pkgs/development/python-modules/pyobjus/default.nix
-+++ b/pkgs/development/python-modules/pyobjus/default.nix
-@@ -63,9 +63,7 @@ buildPythonPackage (finalAttrs: {
-     description = "Access Objective-C classes from Python";
-     homepage = "https://github.com/kivy/pyobjus";
+diff --git a/pkgs/by-name/ap/apm-cli/package.nix b/pkgs/by-name/ap/apm-cli/package.nix
+index 15ecf61867be..dc905d30a1af 100644
+--- a/pkgs/by-name/ap/apm-cli/package.nix
++++ b/pkgs/by-name/ap/apm-cli/package.nix
+@@ -84,7 +84,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     homepage = "https://github.com/microsoft/apm";
+     changelog = "https://github.com/microsoft/apm/blob/${finalAttrs.src.rev}/CHANGELOG.md";
      license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      drupol
--    ];
+-    maintainers = with lib.maintainers; [ drupol ];
 +    maintainers = [ ];
-     platforms = lib.platforms.darwin;
+     mainProgram = "apm";
    };
  })
