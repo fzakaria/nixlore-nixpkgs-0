@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blazesym-c: fix build on aarch64-linux
-Date: Sat, 14 Nov 2026 09:59:21 +0000
-Message-ID: <586040.closed.1794650361@nixpkgs.nixlore.dev>
-In-Reply-To: <586040@nixpkgs.nixlore.dev>
-References: <586040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases.nix: fix various typos
+Date: Thu, 10 Dec 2026 02:49:35 +0000
+Message-ID: <600124.merged.1796870975@nixpkgs.nixlore.dev>
+In-Reply-To: <600124@nixpkgs.nixlore.dev>
+References: <600124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586040
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600124
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 155e0562cb7d44f05ee0cfcac1e39ff0b0351bd9.
