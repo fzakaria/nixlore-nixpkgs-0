@@ -1,71 +1,51 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] kdePackages.dragon-media-backend: init at 0.90.1
-Date: Thu, 10 Dec 2026 14:12:57 +0000
-Message-ID: <600359.patch.dd40ed536342@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] kdePackages.qrtfreader: init at 1.0.0
+Date: Thu, 10 Dec 2026 14:12:58 +0000
+Message-ID: <600359.patch.5cc99cd4642e@nixpkgs.nixlore.dev>
 In-Reply-To: <600359@nixpkgs.nixlore.dev>
 References: <600359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600359/commits/dd40ed5363422c655a944775f160c61103ae8ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600359/commits/5cc99cd4642e140196c756d0dc4d24807b453eed
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/default.nix                          |  1 +
- .../kde/misc/dragon-media-backend/default.nix | 33 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/kde/misc/dragon-media-backend/default.nix
+ pkgs/kde/default.nix                 |  1 +
+ pkgs/kde/misc/qrtfreader/default.nix | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/kde/misc/qrtfreader/default.nix
 
 diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index 2b7d55a76741..ba2851b01f41 100644
+index ba2851b01f41..8b1300b9493c 100644
 --- a/pkgs/kde/default.nix
 +++ b/pkgs/kde/default.nix
-@@ -70,6 +70,7 @@ let
+@@ -91,6 +91,7 @@ let
+         plasma-wayland-protocols = self.callPackage ./misc/plasma-wayland-protocols { };
+         polkit-qt-1 = self.callPackage ./misc/polkit-qt-1 { };
+         pulseaudio-qt = self.callPackage ./misc/pulseaudio-qt { };
++        qrtfreader = self.callPackage ./misc/qrtfreader { };
  
-         alpaka = self.callPackage ./misc/alpaka { };
-         cxx-rust-cssparser = self.callPackage ./misc/cxx-rust-cssparser { };
-+        dragon-media-backend = self.callPackage ./misc/dragon-media-backend { };
-         glaxnimate = self.callPackage ./misc/glaxnimate { };
-         kdiagram = self.callPackage ./misc/kdiagram { };
-         kdevelop-pg-qt = self.callPackage ./misc/kdevelop-pg-qt { };
-diff --git a/pkgs/kde/misc/dragon-media-backend/default.nix b/pkgs/kde/misc/dragon-media-backend/default.nix
+         applet-window-buttons6 = self.callPackage ./third-party/applet-window-buttons6 { };
+         dynamic-workspaces = self.callPackage ./third-party/dynamic-workspaces { };
+diff --git a/pkgs/kde/misc/qrtfreader/default.nix b/pkgs/kde/misc/qrtfreader/default.nix
 new file mode 100644
-index 000000000000..eee387e52752
+index 000000000000..230de18c1212
 --- /dev/null
-+++ b/pkgs/kde/misc/dragon-media-backend/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/kde/misc/qrtfreader/default.nix
+@@ -0,0 +1,13 @@
 +{
 +  mkKdeDerivation,
 +  fetchurl,
-+  pkg-config,
-+  ffmpeg,
-+  kissfftFloat,
-+  libcdio,
-+  libpulseaudio,
-+  pipewire,
-+  sdl3,
 +}:
 +mkKdeDerivation rec {
-+  pname = "dragon-media-backend";
-+  version = "0.90.1";
++  pname = "qrtfreader";
++  version = "1.0.0";
 +
 +  src = fetchurl {
-+    url = "mirror://kde/unstable/dragon-media-backend/dragon-media-backend-${version}.tar.xz";
-+    hash = "sha256-rM7IOynQpVz09w3hvDKz19h2/nbAM/2pSjdukYHC2aM=";
++    url = "mirror://kde/stable/qrtfreader/qrtfreader-${version}.tar.xz";
++    hash = "sha256-J05vvogsnuju/6wVgbG0rqfNJsJ7JB7sC+pSJm/pbyU=";
 +  };
-+
-+  extraNativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  extraBuildInputs = [
-+    ffmpeg
-+    kissfftFloat
-+    libcdio
-+    libpulseaudio
-+    pipewire
-+    sdl3
-+  ];
 +}
