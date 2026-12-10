@@ -1,68 +1,30 @@
-From: "Albert Bogusz" <albert@bogusz.co.uk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dotnet: Generate native shell completions for SDK 10+
-Date: Thu, 10 Dec 2026 13:21:29 +0000
-Message-ID: <600349.patch.6e050dcae3d1@nixpkgs.nixlore.dev>
-In-Reply-To: <600349@nixpkgs.nixlore.dev>
-References: <600349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 51.0.0 -> 51.0.1
+Date: Thu, 10 Dec 2026 18:37:24 +0000
+Message-ID: <600373.c7596482153@nixpkgs.nixlore.dev>
+In-Reply-To: <600373@nixpkgs.nixlore.dev>
+References: <600373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600349/commits/6e050dcae3d15d48702f33ee4e69c5bdb25791a3
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600373#issuecomment-7596482153
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dotnet/wrapper.nix | 39 +++++++++++++++----
- 1 file changed, 32 insertions(+), 7 deletions(-)
+@ereslibre wants to merge this PR.
 
-diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
-index 718f44dd1a7b..7a0e5ddeb7fb 100644
---- a/pkgs/development/compilers/dotnet/wrapper.nix
-+++ b/pkgs/development/compilers/dotnet/wrapper.nix
-@@ -65,13 +65,38 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  postInstall = ''
--    # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete
--    installShellCompletion --cmd dotnet \
--      --bash ${./completions/dotnet.bash} \
--      --zsh ${./completions/dotnet.zsh} \
--      --fish ${./completions/dotnet.fish}
--  '';
-+  # completions are SDK-only
-+  postInstall = lib.optionalString (type == "sdk") (
-+    # `dotnet completions script <shell>` was added in .NET 10
-+    if
-+      lib.versionAtLeast unwrapped.version "10"
-+      && stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform
-+    then
-+      let
-+        completions = "$out/bin/dotnet completions script";
-+        # Nushell output was only fixed in .NET 11: https://github.com/dotnet/sdk/pull/54743
-+        withNu = lib.versionAtLeast unwrapped.version "11";
-+      in
-+      ''
-+        (
-+          source ${./dotnet-setup-hook.sh}
-+          installShellCompletion --cmd dotnet \
-+            --powershell <(${completions} pwsh) \
-+            --bash <(${completions} bash) \
-+            --zsh <(${completions} zsh) \
-+            --fish <(${completions} fish) \
-+            ${lib.optionalString withNu "--nushell <(${completions} nushell)"}
-+        )
-+      ''
-+    else
-+      ''
-+        # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete#dynamic-completion-scripts-all-versions
-+        installShellCompletion --cmd dotnet \
-+          --bash ${./completions/dotnet.bash} \
-+          --zsh ${./completions/dotnet.zsh} \
-+          --fish ${./completions/dotnet.fish}
-+      ''
-+  );
- 
-   doInstallCheck = true;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ereslibre is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
