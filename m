@@ -1,60 +1,36 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrefly: 1.4.1 -> 1.5.2
-Date: Thu, 10 Dec 2026 17:24:24 +0000
-Message-ID: <595980.c7594403108@nixpkgs.nixlore.dev>
-In-Reply-To: <595980@nixpkgs.nixlore.dev>
-References: <595980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pob-redux: init at 0.9.2
+Date: Thu, 10 Dec 2026 17:24:48 +0000
+Message-ID: <595048.c7594415514@nixpkgs.nixlore.dev>
+In-Reply-To: <595048@nixpkgs.nixlore.dev>
+References: <595048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595980#issuecomment-7594403108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595048#issuecomment-7594415514
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 595980`
-Commit: [`fbd6e44ca343c44ade3095798f2e41f5c9832c15`](https://github.com/NixOS/nixpkgs/commit/fbd6e44ca343c44ade3095798f2e41f5c9832c15) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fbd6e44ca343c44ade3095798f2e41f5c9832c15..pull/595980/head))
-Merge: [`46b8066e7ce7d2d57da22d2ec5a24dc093221e90`](https://github.com/NixOS/nixpkgs/commit/46b8066e7ce7d2d57da22d2ec5a24dc093221e90)
+Command: `nixpkgs-review pr 595048`
+Commit: [`b1db952c13f904f2937c892295e07b629165e060`](https://github.com/NixOS/nixpkgs/commit/b1db952c13f904f2937c892295e07b629165e060) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1db952c13f904f2937c892295e07b629165e060..pull/595048/head))
+Merge: [`cde736e97cee10582bf7b02c08211eaada6368c5`](https://github.com/NixOS/nixpkgs/commit/cde736e97cee10582bf7b02c08211eaada6368c5)
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/48602033366/attempts/1
+Triggered by @bddvlpr (17461028)
+Logs: https://github.com/bddvlpr/nixpkgs-review-gha/actions/runs/48595861467/attempts/1
 
 ---
 ### `x86_64-linux`
-:x: 7 packages failed to build:
+:white_check_mark: 1 package built:
 
-- pyrefly
-- python313Packages.shacl2code
-- python314Packages.shacl2code
-- python313Packages.spdx-python-model
-- vscode-extensions.meta.pyrefly
-- sbom-cve-check
-- python314Packages.spdx-python-model
+- pob-redux
 
 ---
 ### `aarch64-linux`
-:x: 7 packages failed to build:
+:white_check_mark: 1 package built:
 
-- pyrefly
-- python314Packages.shacl2code
-- python314Packages.spdx-python-model
-- sbom-cve-check
-- vscode-extensions.meta.pyrefly
-- python313Packages.shacl2code
-- python313Packages.spdx-python-model
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 7 packages failed to build:
-
-- pyrefly
-- python313Packages.shacl2code
-- python313Packages.spdx-python-model
-- python314Packages.shacl2code
-- python314Packages.spdx-python-model
-- sbom-cve-check
-- vscode-extensions.meta.pyrefly
+- pob-redux
