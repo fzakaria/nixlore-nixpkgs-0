@@ -1,51 +1,38 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeradius: 3.2.10 -> 3.2.11
-Date: Thu, 10 Dec 2026 11:20:08 +0000
-Message-ID: <600291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeradius: 3.2.10 -> 3.2.11
+Date: Thu, 10 Dec 2026 11:20:09 +0000
+Message-ID: <600291.patch.657482cf3b41@nixpkgs.nixlore.dev>
+In-Reply-To: <600291@nixpkgs.nixlore.dev>
+References: <600291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600291/commits/657482cf3b4191cd55b49255edd2d090f54551a0
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FreeRADIUS/freeradius-server/releases/tag/release_3_2_11
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600291
-base-commit: 75a47750fc508ea52acfada881ef05d2f568f0dd
+ pkgs/by-name/fr/freeradius/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freeradius/package.nix b/pkgs/by-name/fr/freeradius/package.nix
+index 638c4c0b677c..1ce05b0366e9 100644
+--- a/pkgs/by-name/fr/freeradius/package.nix
++++ b/pkgs/by-name/fr/freeradius/package.nix
+@@ -39,13 +39,13 @@ assert withRest -> withJson;
+ 
+ stdenv.mkDerivation rec {
+   pname = "freeradius";
+-  version = "3.2.10";
++  version = "3.2.11";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeRADIUS";
+     repo = "freeradius-server";
+     tag = "release_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-+pFV6dDnL7T5G309cLACa+/0vGppCEdk3ghOQhgSjTs=";
++    hash = "sha256-Hhm8ne9ZY8K+mGNSzA3Gs4j7QBcaUxPPpleaJqfDcuU=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
