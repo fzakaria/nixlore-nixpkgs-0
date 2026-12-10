@@ -1,20 +1,23 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] innoextract: use mold over ld.gold
-Date: Thu, 10 Dec 2026 08:54:29 +0000
-Message-ID: <600239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sis: init at 1.0.1
+Date: Thu, 10 Dec 2026 08:54:50 +0000
+Message-ID: <600240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600239
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210085429.HuPPfC95KAmqjppWADFncb9pk6FIl2L0NLar-5fhKPI@z>
+Message-ID: <20261210085450.fm2-oiuib_aUcBvqIrs9B3KUwZptDy45qD5BVi7oCKw@z>
 
-The package's preference is mold > lld > ld.gold > ld.bfd. Gold is deprecated, so use the preferred linker instead (mold).
-Logic is [here](https://github.com/dscharrer/innoextract/blob/6e9e34ed0876014fdb46e684103ef8c3605e382e/cmake/BuildType.cmake#L142).
+init the `sis` systemd tool which is cool because it gives a TUI and fast hotkeys to typical admin actions and data gathering. We use it across the org a lot.
 
-Part of #450815
+website: https://code.kmein.de/sis/about/
+
+https://github.com/user-attachments/assets/5100dbc4-3a08-404d-baad-ca800ae24a05
+
+AI: i am sure the app is coded with heavy AI assistance, but i am only the author of this PR. used code formatting tools while writing the nix expression.
 
 ## Things done
 
@@ -25,8 +28,8 @@ Part of #450815
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -51,5 +54,5 @@ Part of #450815
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600239
-base-commit: bacbe72737de4af0b23cac4a158c5a8ef8187f0e
+GitHub: https://github.com/NixOS/nixpkgs/pull/600240
+base-commit: 402d2096a638424a08d8c7caa3a58b3b3f6dac9c
