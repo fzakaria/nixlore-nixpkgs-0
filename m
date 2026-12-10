@@ -1,24 +1,28 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 1.12.0 -> 1.15.0
-Date: Thu, 10 Dec 2026 10:35:44 +0000
-Message-ID: <597896.c7583136812@nixpkgs.nixlore.dev>
-In-Reply-To: <597896@nixpkgs.nixlore.dev>
-References: <597896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmutils: enable strictDeps, structuredAttrs, modernize
+Date: Thu, 10 Dec 2026 10:42:12 +0000
+Message-ID: <600077.rc4871019461@nixpkgs.nixlore.dev>
+In-Reply-To: <600077.rc4870518551@nixpkgs.nixlore.dev>
+References: <600077@nixpkgs.nixlore.dev> <600077.rc4870518551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597896#issuecomment-7583136812
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600077#discussion_r4871019461
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210103544.C0Dxk2pfIfSB_cksW2CptfZyI5kTt7qAOZVlbav-gpI@z>
+Message-ID: <20261210104212.drA0BEmJ7HJfUyHgdyqTld98-CbG3DPojVzoPv7Mamk@z>
 
-The `meta.homepage` looks to be the correct one (https://www.librelp.com/), the link in the GitHub repo gives a 404.
+> diff --git a/pkgs/by-name/pm/pmutils/package.nix b/pkgs/by-name/pm/pmutils/package.nix
+> @@ -36,20 +38,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    substituteInPlace man/Makefile.in --replace-fail '@HAVE_XMLTO_TRUE@' ""
+>  
+>      # Set the PATH properly.
+> -    substituteInPlace pm/pm-functions.in --replace '/sbin:/usr/sbin:/bin:/usr/bin' '$PATH:${binPath}:${sbinPath}'
+> +    substituteInPlace pm/pm-functions.in --replace-fail '/sbin:/usr/sbin:/bin:/usr/bin' '$PATH:${binPath}:${sbinPath}'
+>  
+> -    substituteInPlace src/pm-action.in --replace 'tr ' '${coreutils}/bin/tr '
+> +    substituteInPlace src/pm-action.in --replace-fail 'tr ' '${coreutils}/bin/tr '
 
-The CVE was fixed in 1.14.0, see rsyslog/librelp#326
-
-License was changed in 1.15.0, see rsyslog/librelp#345
-
-The [release notes](https://github.com/rsyslog/librelp/releases/tag/v1.15.0) state that the behaviour changes are backwards compatible.
-Version 2.0.0 was released 2 days ago, which drops support for older OpenSSL and
-GnuTLS versions. I expect the bot will update this PR soon.
+oh the space is vicious!
