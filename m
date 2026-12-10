@@ -1,19 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
-Date: Thu, 10 Dec 2026 13:43:04 +0000
-Message-ID: <599954.rc4873226528@nixpkgs.nixlore.dev>
-In-Reply-To: <599954.rc4872949241@nixpkgs.nixlore.dev>
-References: <599954@nixpkgs.nixlore.dev> <599954.rc4872949241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.413 -> 0.414
+Date: Thu, 10 Dec 2026 13:43:43 +0000
+Message-ID: <598496.r6280967402@nixpkgs.nixlore.dev>
+In-Reply-To: <598496@nixpkgs.nixlore.dev>
+References: <598496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#discussion_r4873226528
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598496#pullrequestreview-6280967402
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+Approved.
 
-> whether they will read a correct version.
+@NixOS/nixpkgs-merge-bot merge
 
-I.e. the untranslated version?
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
