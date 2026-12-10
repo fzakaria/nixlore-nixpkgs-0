@@ -1,34 +1,40 @@
 From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cups: add kafu-densha to maintainers
-Date: Thu, 10 Dec 2026 22:29:59 +0000
-Message-ID: <600532.patch.c05935c35d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cups: 2.4.20 -> 2.4.21
+Date: Thu, 10 Dec 2026 22:30:00 +0000
+Message-ID: <600532.patch.78a0aba30b08@nixpkgs.nixlore.dev>
 In-Reply-To: <600532@nixpkgs.nixlore.dev>
 References: <600532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600532/commits/c05935c35d0780323306795b8e36517c68b0242e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600532/commits/78a0aba30b08d42c4701cdbb97a69f93b178df91
 X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2abc4c13627745729ec51105a40c6446d13a12e9)
+Diff: https://github.com/OpenPrinting/cups/compare/v2.4.20...v2.4.21
+
+Changelog: https://github.com/OpenPrinting/cups/blob/v2.4.21/CHANGES.md
+(cherry picked from commit a7e8b8436d939f458c5995a24cfce35d1275b178)
 ---
- pkgs/by-name/cu/cups/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/cu/cups/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index 5edd554325a1..aa2d9dd477bf 100644
+index aa2d9dd477bf..4109e8af9efd 100644
 --- a/pkgs/by-name/cu/cups/package.nix
 +++ b/pkgs/by-name/cu/cups/package.nix
-@@ -193,7 +193,9 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Standards-based printing system for UNIX";
-     changelog = "https://github.com/OpenPrinting/cups/blob/v${finalAttrs.version}/CHANGES.md";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      kafu-densha
-+    ];
-     platforms = lib.platforms.unix;
-     pkgConfigModules = [ "cups" ];
+@@ -27,11 +27,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cups";
+-  version = "2.4.20";
++  version = "2.4.21";
+ 
+   src = fetchurl {
+     url = "https://github.com/OpenPrinting/cups/releases/download/v${finalAttrs.version}/cups-${finalAttrs.version}-source.tar.gz";
+-    hash = "sha256-q02c1/PlgGAJHSsklyIj1kAWdfEcSbZav09u8x3qIv8=";
++    hash = "sha256-fsSM8qgYJmox+MOMtMmGxon3d2YF3oOzUqVecoG+pw8=";
    };
+ 
+   __structuredAttrs = true;
