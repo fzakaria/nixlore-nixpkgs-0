@@ -1,51 +1,107 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: 19.5.9 -> 19.5.10
-Date: Thu, 10 Dec 2026 08:40:47 +0000
-Message-ID: <600236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: 19.5.9 -> 19.5.10
+Date: Thu, 10 Dec 2026 08:40:48 +0000
+Message-ID: <600236.patch.7571e59a4e57@nixpkgs.nixlore.dev>
+In-Reply-To: <600236@nixpkgs.nixlore.dev>
+References: <600236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600236/commits/7571e59a4e5759387461d6ae7e848ad8754f465f
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600236
-base-commit: 61edfbc17ddeb6bf11cc8f64c6fb29fde7d4487f
+ pkgs/by-name/gi/gitaly/package.nix                 |  4 ++--
+ pkgs/by-name/gi/gitlab-pages/package.nix           |  4 ++--
+ pkgs/by-name/gi/gitlab/data.json                   | 14 +++++++-------
+ .../by-name/gi/gitlab/gitlab-workhorse/default.nix |  2 +-
+ 4 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitaly/package.nix b/pkgs/by-name/gi/gitaly/package.nix
+index 3ae5557f2c8b..775dda14c2a0 100644
+--- a/pkgs/by-name/gi/gitaly/package.nix
++++ b/pkgs/by-name/gi/gitaly/package.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ let
+-  version = "19.5.9";
++  version = "19.5.10";
+   package_version = "v${lib.versions.major version}";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
+ 
+@@ -21,7 +21,7 @@ let
+       owner = "gitlab-org";
+       repo = "gitaly";
+       rev = "v${version}";
+-      hash = "sha256-DTG/Oqu/SX6Bvd+vqGIUwYHf5eKHnp8J+0mhAArdPO0=";
++      hash = "sha256-pWhtcruUdwVJ70NCd2hFUQZWTXflag0q9erMbiTC68A=";
+     };
+ 
+     vendorHash = "sha256-oQwSX0FZ38ahGoaPf3cEL/lkkbXictNP4ZK0AEojfjY=";
+diff --git a/pkgs/by-name/gi/gitlab-pages/package.nix b/pkgs/by-name/gi/gitlab-pages/package.nix
+index d429d43465df..e833a49ff671 100644
+--- a/pkgs/by-name/gi/gitlab-pages/package.nix
++++ b/pkgs/by-name/gi/gitlab-pages/package.nix
+@@ -6,14 +6,14 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-pages";
+-  version = "19.5.9";
++  version = "19.5.10";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-pages";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-REYTnNZHULLMury+Q8nJPL8ObLStl4mdperran8fHzY=";
++    hash = "sha256-CGkzuQpmxlf9uq6hU3ztPS8n5M93d8XDVHDjGScjEVA=";
+   };
+ 
+   vendorHash = "sha256-oOTts4+u+bGGldUtXofoSqUY1XjLb+TjrsIL5tDNeic=";
+diff --git a/pkgs/by-name/gi/gitlab/data.json b/pkgs/by-name/gi/gitlab/data.json
+index 82bafcabcfe3..32c5d0c03475 100644
+--- a/pkgs/by-name/gi/gitlab/data.json
++++ b/pkgs/by-name/gi/gitlab/data.json
+@@ -1,17 +1,17 @@
+ {
+-  "version": "19.5.9",
+-  "repo_hash": "sha256-acVbWIRhxxqvwBIlHvbiHzoo1/ftZqDcECcoe1DXLs0=",
++  "version": "19.5.10",
++  "repo_hash": "sha256-pYtVNFZjMdYUvPfJupr4PLDWXb8NhxpFCiBCLCCw8cQ=",
+   "yarn_hash": "sha256-Rr5LDzycTsW/zBlk3esuzPnHeK42KcK4ZIFGY/n2bt0=",
+   "frontend_islands_yarn_hash": "sha256-EvGQin+5DqqIgM36jlVkVI49WcJzVvceYnkSS9ybfcY=",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v19.5.9-ee",
++  "rev": "v19.5.10-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "19.5.9",
+-    "GITLAB_KAS_VERSION": "19.5.9",
+-    "GITLAB_PAGES_VERSION": "19.5.9",
++    "GITALY_SERVER_VERSION": "19.5.10",
++    "GITLAB_KAS_VERSION": "19.5.10",
++    "GITLAB_PAGES_VERSION": "19.5.10",
+     "GITLAB_SHELL_VERSION": "14.58.0",
+     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.14.17",
+-    "GITLAB_WORKHORSE_VERSION": "19.5.9"
++    "GITLAB_WORKHORSE_VERSION": "19.5.10"
+   }
+ }
+diff --git a/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix b/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix
+index 4a0068f24ee8..2e9c133668d9 100644
+--- a/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix
+@@ -10,7 +10,7 @@ in
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-workhorse";
+ 
+-  version = "19.5.9";
++  version = "19.5.10";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {
