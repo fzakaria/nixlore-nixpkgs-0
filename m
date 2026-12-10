@@ -1,47 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddd: 3.4.0 -> 3.5.0
-Date: Mon, 02 Nov 2026 16:05:41 +0000
-Message-ID: <582049.c6581880868@nixpkgs.nixlore.dev>
-In-Reply-To: <582049@nixpkgs.nixlore.dev>
-References: <582049@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/33] [Backport release-26.11] various: remove myself from maintainership
+Date: Thu, 10 Dec 2026 06:41:27 +0000
+Message-ID: <600188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582049#issuecomment-6581880868
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261102160541.4PdmU28djBkjpbIQUBzngTh14SxJJPAA_NqkViDxWNA@z>
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #597230.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 582049`
-Commit: [`96e15adc0d0c089c537a2c2cd633ef8912de360e`](https://github.com/NixOS/nixpkgs/commit/96e15adc0d0c089c537a2c2cd633ef8912de360e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96e15adc0d0c089c537a2c2cd633ef8912de360e..pull/582049/head))
-Merge: [`1ce71923cf562f894be1772dc109495073b20283`](https://github.com/NixOS/nixpkgs/commit/1ce71923cf562f894be1772dc109495073b20283)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/41475936663/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- ddd
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- ddd
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- ddd
+GitHub: https://github.com/NixOS/nixpkgs/pull/600188
+base-commit: af84a6d07a0c84d83855e0bd1dd22e173a3b17b0
