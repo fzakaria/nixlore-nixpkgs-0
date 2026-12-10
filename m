@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fjaraskupan: 2.3.4 -> 2.3.5
-Date: Thu, 10 Dec 2026 08:08:47 +0000
-Message-ID: <600215.c7579539106@nixpkgs.nixlore.dev>
-In-Reply-To: <600215@nixpkgs.nixlore.dev>
-References: <600215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiopvapi: 3.4.1 -> 3.4.3
+Date: Thu, 10 Dec 2026 08:08:49 +0000
+Message-ID: <600222.c7579539807@nixpkgs.nixlore.dev>
+In-Reply-To: <600222@nixpkgs.nixlore.dev>
+References: <600222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600215#issuecomment-7579539106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600222#issuecomment-7579539807
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 600215`
-Commit: `6fbf2c1a0be3fb8d22615a78285403d20196909d`
+Command: `nixpkgs-review pr 600222`
+Commit: `b9274ef270a275329ff9fdbb7fc1aa42f364ce8f`
 
 ---
 ### `x86_64-linux`
 
   ✅ 3 packages built:
 
-- python313Packages.fjaraskupan
-- python314Packages.fjaraskupan
-- tests.home-assistant-components.fjaraskupan
+- python314Packages.aiopvapi
+- python313Packages.aiopvapi
+- tests.home-assistant-components.hunterdouglas_powerview
