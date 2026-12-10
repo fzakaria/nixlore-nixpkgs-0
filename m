@@ -1,35 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.openexr: update postPatch
-Date: Fri, 04 Dec 2026 11:45:29 +0000
-Message-ID: <597473.patch.84db2a52c2ce@nixpkgs.nixlore.dev>
-In-Reply-To: <597473@nixpkgs.nixlore.dev>
-References: <597473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 2.6.7 -> 2.6.9
+Date: Thu, 10 Dec 2026 08:48:15 +0000
+Message-ID: <600211.c7580452046@nixpkgs.nixlore.dev>
+In-Reply-To: <600211@nixpkgs.nixlore.dev>
+References: <600211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473/commits/84db2a52c2ceb00129a81e11ed1ad86df3e5c043
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600211#issuecomment-7580452046
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204114529.jlHTlk3x7b_3U_UXjSpU1lWSiRYgRGXekLTkS5cJDhc@z>
 
-(cherry picked from commit 300de5f2dc21af5e6392ddee3c14cb2691ce627e)
-https://hydra.nixos.org/build/355604900/step/4/log/tail
----
- pkgs/development/python-modules/openexr/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+@maxence-lefebvre wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/openexr/default.nix b/pkgs/development/python-modules/openexr/default.nix
-index 4893fe0ae351..623d77a33671 100644
---- a/pkgs/development/python-modules/openexr/default.nix
-+++ b/pkgs/development/python-modules/openexr/default.nix
-@@ -18,8 +18,7 @@ buildPythonPackage {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "==" ">=" \
--      --replace-fail "cmake.targets" "build.targets"
-+      --replace-fail "==" ">="
-   '';
- 
-   cmakeFlags = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: maxence-lefebvre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: maxence-lefebvre is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
