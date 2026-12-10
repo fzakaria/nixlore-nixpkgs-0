@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.413 -> 0.414
-Date: Thu, 10 Dec 2026 13:45:35 +0000
-Message-ID: <598496.c7588046577@nixpkgs.nixlore.dev>
-In-Reply-To: <598496@nixpkgs.nixlore.dev>
-References: <598496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-time: 2.6.0 -> 2.7.0
+Date: Thu, 10 Dec 2026 13:45:45 +0000
+Message-ID: <600350.c7588051085@nixpkgs.nixlore.dev>
+In-Reply-To: <600350@nixpkgs.nixlore.dev>
+References: <600350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598496#issuecomment-7588046577
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600350#issuecomment-7588051085
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PedroHLC wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: PedroHLC is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: PedroHLC is a maintainer of all touched packages on the staging branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+Command: `nixpkgs-review pr 600350`
+Commit: [`e2a06d8d1fdc7f46ac03f302cf9f35ea6e2b0463`](https://github.com/NixOS/nixpkgs/commit/e2a06d8d1fdc7f46ac03f302cf9f35ea6e2b0463) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e2a06d8d1fdc7f46ac03f302cf9f35ea6e2b0463..pull/600350/head))
+Merge: [`04384e22881a61bce86681d29c112d657db2b707`](https://github.com/NixOS/nixpkgs/commit/04384e22881a61bce86681d29c112d657db2b707)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/48559034072/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-time
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-time
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-time
