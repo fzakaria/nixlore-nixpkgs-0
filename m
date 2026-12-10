@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bailey-Moir" <Bailey-Moir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] src-cli: 8.2.0 -> 8.3.0
-Date: Thu, 10 Dec 2026 21:21:35 +0000
-Message-ID: <600505.patch.c0b999ef5c21@nixpkgs.nixlore.dev>
-In-Reply-To: <600505@nixpkgs.nixlore.dev>
-References: <600505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.deadalus: init at 3.0.5
+Date: Thu, 10 Dec 2026 21:21:48 +0000
+Message-ID: <600199.rc4879412765@nixpkgs.nixlore.dev>
+In-Reply-To: <600199.rc4879267572@nixpkgs.nixlore.dev>
+References: <600199@nixpkgs.nixlore.dev> <600199.rc4879267572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600505/commits/c0b999ef5c2150e1e3a14ff8381c10062fbcadaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4879412765
+X-GitHub-Login: Bailey-Moir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sr/src-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +    description = "A flexible framework for solving PDEs with modern spectral methods";
+> +    longDescription = "Dedalus is a flexible framework for solving partial differential equations using modern spectral methods. The code is open-source and developed by a team of researchers studying astrophysical, geophysical, and biological fluid dynamics.";
+> +    homepage = "https://dedalus-project.github.io/";
+> +    changelog = "https://github.com/DedalusProject/dedalus/releases/tag/v${version}";
+> +    license = lib.licenses.gpl3;
+> +    maintainers = with lib.maintainers; [ charps ];
+> +  };
+> +}
 
-diff --git a/pkgs/by-name/sr/src-cli/package.nix b/pkgs/by-name/sr/src-cli/package.nix
-index e759ca62d183..4ff15c0d6fc4 100644
---- a/pkgs/by-name/sr/src-cli/package.nix
-+++ b/pkgs/by-name/sr/src-cli/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "src-cli";
--  version = "8.2.0";
-+  version = "8.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "sourcegraph";
-     repo = "src-cli";
-     rev = version;
--    hash = "sha256-h2DIYniW0J1a8eRhKaBKfyZjOa8/EsKyqSuU0TYgxlA=";
-+    hash = "sha256-6PiS2wWwcb1rntvRmuba//fraeiPDV72JQ25OKZYkW8=";
-   };
- 
-   vendorHash = "sha256-glwV5kJQ2xB1WSUZ5DEfdEWByr5BHJBLxxP8w17hReo=";
+Sorry there has been a miscommunication. All the comments I resolved without comment were ones I had already fixed locally after reading through your stuff, but hadn't committed yet, as I was waiting to confirm the buildInputs thing.
