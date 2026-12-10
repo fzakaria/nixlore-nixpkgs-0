@@ -1,106 +1,97 @@
-From: "HypnoticOcelot" <57046530+RealHypnoticOcelot@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itch: 26.13.0 -> 26.22.0
-Date: Wed, 09 Dec 2026 15:28:19 +0000
-Message-ID: <599879.patch.47bb47586d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <599879@nixpkgs.nixlore.dev>
-References: <599879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ppsspp: 1.20.4 -> 2.0
+Date: Thu, 10 Dec 2026 04:03:23 +0000
+Message-ID: <600103.c7574587602@nixpkgs.nixlore.dev>
+In-Reply-To: <600103@nixpkgs.nixlore.dev>
+References: <600103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599879/commits/47bb47586d7add31f12b122c93a2314267413913
-X-GitHub-Login: RealHypnoticOcelot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600103#issuecomment-7574587602
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210040323.syJZ_MQqaHYbnULTomcJzRrzV8vCeR8AGvjYvN3oWAY@z>
 
----
- pkgs/by-name/it/itch/package.nix | 49 +++++++++++++++-----------------
- 1 file changed, 23 insertions(+), 26 deletions(-)
+I did some testing and here are some suggested changes:
 
-diff --git a/pkgs/by-name/it/itch/package.nix b/pkgs/by-name/it/itch/package.nix
-index c9a14712a105..4e173b07b6bc 100644
---- a/pkgs/by-name/it/itch/package.nix
-+++ b/pkgs/by-name/it/itch/package.nix
-@@ -9,36 +9,24 @@
-   makeWrapper,
+- we need curl to enable HTTPS (otherwise the store and RetroAchievements fall back to plain HTTP, including the login)
+- there's a tiny typo in the wrapper
+- ffmpeg patch can go because it is not needed anymore, and ~without it system ffmpeg builds. It built with the default ffmpeg (9.0.2) too, but I'd keep 6 and only switch to a newer one after properly testing it.~ Edit: it builds, but fails upstream test suite. I will investigate, but as-is it is not 100% compatible and upstream knows it.
+- `rev` -> `tag`
+
+Regarding ppsspp-qt, I'd suggest using a throw since the Qt frontend was removed upstream and pointing ppsspp-qt at the SDL build silently changes what Qt users get. But that's an optional nit.
+
+Diff for the suggested changes
+```diff
+diff --git a/pkgs/by-name/pp/ppsspp/fix-ffmpeg-6.patch b/pkgs/by-name/pp/ppsspp/fix-ffmpeg-6.patch
+deleted file mode 100644
+index fb7f41621539..000000000000
+diff --git a/pkgs/by-name/pp/ppsspp/package.nix b/pkgs/by-name/pp/ppsspp/package.nix
+index 61a8f6d9df68..4127e31a3efa 100644
+--- a/pkgs/by-name/pp/ppsspp/package.nix
++++ b/pkgs/by-name/pp/ppsspp/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
    copyDesktopItems,
-   makeDesktopItem,
-+  writeScript,
- }:
- 
--let
--  version = "26.13.0";
--
--  itch-setup = fetchzip {
--    url = "https://broth.itch.zone/itch-setup/linux-amd64/1.29.0/archive.zip";
--    stripRoot = false;
--    hash = "sha256-T4xvso3jJ9XsiG7QTpYdcvcClg2ejbGS4R/+goaHl18=";
--  };
--
--  sparseCheckout = "/release/images/itch-icons";
--  icons =
--    fetchFromGitHub {
--      owner = "itchio";
--      repo = "itch";
--      rev = "v${version}";
--      hash = "sha256-v/2y9F+uigGaVsEy4gaa7WGTByW1wqYosti6AEOsaQQ=";
--      sparseCheckout = [ sparseCheckout ];
--    }
--    + sparseCheckout;
--in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "itch";
--  inherit version;
-+  version = "26.22.0";
-+  setupVersion = "1.31.0";
- 
-   src = fetchzip {
-     url = "https://github.com/itchio/itch/releases/download/v${finalAttrs.version}/itch-v${finalAttrs.version}-linux-amd64.tar.gz";
-     stripRoot = false;
--    hash = "sha256-//QA4aW9uwZ/yhKf1xJRthj36YqfXuu/6yU1yGXQeFo=";
-+    hash = "sha256-thje9qhdG+WuZs8HD9Fvq+sdIRh69bcaZwnZocJntmc=";
-+  };
-+
-+  itch-setup = fetchzip {
-+    url = "https://broth.itch.zone/itch-setup/linux-amd64/${finalAttrs.setupVersion}/archive.zip";
-+    stripRoot = false;
-+    hash = "sha256-VMwDPcoZ5+oChD4ftl4Tj+dSmwu2X0AZV0uTRHmZib4=";
++  curl,
+   ffmpeg_6,
+   fontconfig,
+   fribidi,
+@@ -33,17 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "hrydgard";
+     repo = "ppsspp";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+     hash = "sha256-xRaFRH1BvMO3gMxl6u0Baa0wDX4CUI2L+XsWSmB8oTE=";
    };
  
-   nativeBuildInputs = [
-@@ -72,9 +60,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     install -Dm644 LICENSE -t "$out/share/licenses/$pkgname/"
-     install -Dm644 LICENSES.chromium.html -t "$out/share/licenses/$pkgname/"
- 
--    for icon in ${icons}/icon*.png
-+    for icon in ${finalAttrs.src}/release/images/itch-icons/icon*.png
-     do
--      iconsize="''${icon#${icons}/icon}"
-+      iconsize="''${icon#${finalAttrs.src}/release/images/itch-icons/icon}"
-       iconsize="''${iconsize%.png}"
-       icondir="$out/share/icons/hicolor/''${iconsize}x''${iconsize}/apps/"
-       install -Dm644 "$icon" "$icondir/itch.png"
-@@ -88,13 +76,22 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       --add-flags ${electron}/bin/electron \
-       --add-flags $out/share/itch/resources/app \
-       --set BROTH_USE_LOCAL butler,itch-setup \
--      --prefix PATH : ${butler}/bin/:${itch-setup}
-+      --prefix PATH : ${butler}/bin/:${finalAttrs.itch-setup}
-+  '';
-+
-+  passthru.updateScript = writeScript "update-${finalAttrs.pname}" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p common-updater-scripts curl
-+    version="$(curl -s https://broth.itch.zone/itch/linux-amd64/LATEST)"
-+    setupversion="$(curl -s https://broth.itch.zone/itch-setup/linux-amd64/LATEST)"
-+    update-source-version ${finalAttrs.pname} "$version"
-+    update-source-version ${finalAttrs.pname} "$setupversion" --version-key=setupVersion --source-key=itch-setup
+-  patches = lib.optionals useSystemFfmpeg [
+-    ./fix-ffmpeg-6.patch
+-  ];
+-
+   postPatch = ''
+-    substituteInPlace git-version.cmake --replace-fail unknown ${finalAttrs.src.rev}
++    substituteInPlace git-version.cmake --replace-fail unknown ${finalAttrs.src.tag}
+     substituteInPlace UI/NativeApp.cpp --replace-fail /usr/share $out/share
    '';
  
-   meta = {
-     description = "Best way to play itch.io games";
-     homepage = "https://github.com/itchio/itch";
--    changelog = "https://github.com/itchio/itch/releases/tag/v${version}";
-+    changelog = "https://github.com/itchio/itch/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+@@ -56,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    curl
+     fontconfig
+     fribidi
+     glew
+@@ -107,8 +105,11 @@ stdenv.mkDerivation (finalAttrs: {
+     mv assets $out/share/ppsspp
+     mv ../icons/hicolor $out/share/icons
+     makeWrapper $out/share/ppsspp/bin/PPSSPPSDL $out/bin/ppsspp --prefix LD_LIBRARY_PATH : ${
+-      lib.makeLibraryPath [ vulkan-loader ]
+-    }''';
++      lib.makeLibraryPath [
++        curl
++        vulkan-loader
++      ]
++    }
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d3a843987d93..5caafb5a48e3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2342,7 +2342,7 @@ mapAliases {
+   powerdns = throw "'powerdns' has been renamed to/replaced by 'pdns'"; # Converted to throw 2025-10-27
+   powwow = throw "'powwow' has been removed, since it's unmaintained since 2021 and doesn't build with glibc 2.42"; # Added 2025-09-28
+   pplatex = throw "'pplatex' has been removed as it is unmaintained and depends on pcre, which is deprecated"; # Added 2026-09-17
+-  ppsspp-qt = ppsspp; # Added 2026-12-10
++  ppsspp-qt = throw "'ppsspp-qt' has been removed, as upstream dropped the Qt frontend in 2.0. Use 'ppsspp' instead"; # Added 2026-12-10
+   ppsspp-sdl = ppsspp; # Added 2026-12-10
+   ppsspp-sdl-wayland = ppsspp; # Added 2026-12-10
+   pqos-wrapper = throw "'pqos-wrapper' has been removed, since it's unmaintained since 2022 and archived upstream"; # Added 2026-05-13
+```
