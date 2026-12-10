@@ -1,53 +1,53 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mihomo: add `bindPrivilegedPorts` option
-Date: Sun, 06 Dec 2026 14:09:05 +0000
-Message-ID: <580494.r6211085248@nixpkgs.nixlore.dev>
-In-Reply-To: <580494@nixpkgs.nixlore.dev>
-References: <580494@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.awscrt: depends on libcrypto
+Date: Thu, 10 Dec 2026 05:25:46 +0000
+Message-ID: <600168.patch.9dedbba16bce@nixpkgs.nixlore.dev>
+In-Reply-To: <600168@nixpkgs.nixlore.dev>
+References: <600168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580494#pullrequestreview-6211085248
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600168/commits/9dedbba16bcef5d26cb42d8794e291b69049ee77
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Without openssl or aws-lc the build fails with
 
-welcome to nixpkgs. Otherwise LGTM.
+    /nix/store/zmgigwj6svrmkhjf5xz91ggrz2dc5f34-binutils-2.46.1/bin/ld.bfd: cannot find -lcrypto: No such file or directory
+---
+ pkgs/development/python-modules/awscrt/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Could you add test coverage for the new option? This is exactly the part that could silently regress — e.g. if PrivateUsers stops being disabled, CAP_NET_BIND_SERVICE becomes ineffective and nothing else would catch it.
-Something like this in nixos/tests/mihomo.nix should work:
-
-```patch
---- a/nixos/tests/mihomo.nix
-+++ b/nixos/tests/mihomo.nix
-@@ -13,10 +13,12 @@
+diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
+index c7fa3e5abce6..2f67adbb6f9a 100644
+--- a/pkgs/development/python-modules/awscrt/default.nix
++++ b/pkgs/development/python-modules/awscrt/default.nix
+@@ -13,6 +13,7 @@
+   aws-c-mqtt,
+   aws-c-s3,
+   aws-checksums,
++  aws-lc,
+   s2n-tls,
+ }:
  
-     services.mihomo = {
-       enable = true;
-+      bindPrivilegedPorts = true;
-       configFile = pkgs.writeTextFile {
-         name = "config.yaml";
-         text = ''
-           mixed-port: 7890
-+          port: 53
-           external-controller: 127.0.0.1:9090
-           authentication:
-           - "user:supersecret"
-@@ -31,10 +33,12 @@
-     machine.wait_for_unit("mihomo.service")
-     machine.wait_for_open_port(80)
-     machine.wait_for_open_port(7890)
-+    machine.wait_for_open_port(53)
-     machine.wait_for_open_port(9090)
+@@ -26,6 +27,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
+   };
  
-     # Proxy
-     machine.succeed("curl --fail --max-time 10 --proxy http://user:supersecret@localhost:7890 http://localhost")
-+    machine.succeed("curl --fail --max-time 10 --proxy http://user:supersecret@localhost:53 http://localhost")
-     machine.succeed("curl --fail --max-time 10 --proxy socks5://user:supersecret@localhost:7890 http://localhost")
-     machine.fail("curl --fail --max-time 10 --proxy http://user:supervillain@localhost:7890 http://localhost")
-     machine.fail("curl --fail --max-time 10 --proxy socks5://user:supervillain@localhost:7890 http://localhost")
-```
-
-The test VM's net.ipv4.ip_unprivileged_port_start is 1024, so port 53 can only be opened if the capability is actually effective in the host network namespace — which also exercises the PrivateUsers = false override. The existing 7890/9090 assertions stay unchanged.
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "libname='crypto'" "libname='crypto-awslc'"
++  '';
++
+   build-system = [ setuptools ];
+ 
+   buildInputs = [
+@@ -39,6 +45,7 @@ buildPythonPackage (finalAttrs: {
+     aws-c-mqtt
+     aws-c-s3
+     aws-checksums
++    aws-lc
+     s2n-tls
+   ];
+ 
