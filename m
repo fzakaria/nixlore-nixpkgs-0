@@ -1,15 +1,23 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] routedns: 1.0.4 -> 1.0.8
-Date: Thu, 10 Dec 2026 14:55:05 +0000
-Message-ID: <600366.patch.133c3e133c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <600366@nixpkgs.nixlore.dev>
-References: <600366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: build driver with kernelModuleMakeFlags
+Date: Thu, 10 Dec 2026 14:55:29 +0000
+Message-ID: <580470.c7590111295@nixpkgs.nixlore.dev>
+In-Reply-To: <580470@nixpkgs.nixlore.dev>
+References: <580470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600366/commits/133c3e133c0b1399c79089a7bf4c7e3dce966466
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580470#issuecomment-7590111295
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 133c3e133c0b1399c79089a7bf4c7e3dce966466 is not available, so this message has no patch.]
+I thought I'd check how sysdig works on nixos-26.05 to have a reference before checking if this PR is a complete fix for nixpkgs-unstable / nixos-26.11, but on the old stable it crashes on startup:
+
+```
+$ sudo sysdig 
+*** buffer overflow detected ***: terminated
+Aborted                    sudo sysdig
+```
+
+(Same with `csysdig`.)
