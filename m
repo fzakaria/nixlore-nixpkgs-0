@@ -1,12 +1,12 @@
 From: "thomwiggers" <thomwiggers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlive: 2025-final -> 2026.20261101
-Date: Thu, 10 Dec 2026 16:11:30 +0000
-Message-ID: <582441.rc4875394943@nixpkgs.nixlore.dev>
-In-Reply-To: <582441.patch.d84912bf2bcb@nixpkgs.nixlore.dev>
-References: <582441@nixpkgs.nixlore.dev> <582441.patch.d84912bf2bcb@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 16:13:38 +0000
+Message-ID: <582441.rc4875426312@nixpkgs.nixlore.dev>
+In-Reply-To: <582441.rc4875394943@nixpkgs.nixlore.dev>
+References: <582441@nixpkgs.nixlore.dev> <582441.rc4875394943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582441#discussion_r4875394943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582441#discussion_r4875426312
 X-GitHub-Login: thomwiggers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        publicDomain
 > +      unfree
 
-Seems that this makes texLive require `allowUnfree`?
+Claude claims that this is the result of `juniamaroc-beamer` containing some protected assets
