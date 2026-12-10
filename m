@@ -1,19 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] aligator: fix cross, bonmin: fix cross, coal: fix cross, crocoddyl: fix cross, eiquadprog: fix cross, example-robot-data: fix cross, fatrop: fix cross, ipopt: fix cross, mim-solvers: fix cross, mumps: fix cross, ndcurves: fix cross, pinocchio: fix cross, proxsuite: fix cross, superscs: fix cross, tsid: fix cross
-Date: Thu, 10 Dec 2026 16:02:51 +0000
-Message-ID: <600304.r6283493497@nixpkgs.nixlore.dev>
-In-Reply-To: <600304@nixpkgs.nixlore.dev>
-References: <600304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: 3.10.2 -> 3.10.3
+Date: Thu, 10 Dec 2026 16:02:57 +0000
+Message-ID: <600379.c7592098079@nixpkgs.nixlore.dev>
+In-Reply-To: <600379@nixpkgs.nixlore.dev>
+References: <600379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600304#pullrequestreview-6283493497
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600379#issuecomment-7592098079
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+Spot checked with a couple of packages. It looks like this needs a treewide mvnHash update. Going to work on that tomorrow.
