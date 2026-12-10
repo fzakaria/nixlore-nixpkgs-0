@@ -1,15 +1,16 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaco-modbus: 1.1.0 -> 2.0.0
-Date: Mon, 07 Dec 2026 23:17:33 +0000
-Message-ID: <583136.closed.1796685453@nixpkgs.nixlore.dev>
-In-Reply-To: <583136@nixpkgs.nixlore.dev>
-References: <583136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch: 26.13.0 -> 26.22.0
+Date: Thu, 10 Dec 2026 03:49:54 +0000
+Message-ID: <599879.c7574339702@nixpkgs.nixlore.dev>
+In-Reply-To: <599879@nixpkgs.nixlore.dev>
+References: <599879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583136
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599879#issuecomment-7574339702
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210034954.VH4Mu-UqpZoVVoXEu189ZUJXVLhYCEZZUps822w5UIc@z>
 
-Closed without merging.
+Oh it's as simple as `version="$(curl -s https://broth.itch.zone/itch-setup/linux-amd64/LATEST)"` for `itch-setup`.
