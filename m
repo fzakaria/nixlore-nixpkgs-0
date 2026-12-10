@@ -1,31 +1,30 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.portion: 2.6.3 -> 2.6.4
-Date: Thu, 10 Dec 2026 15:56:44 +0000
-Message-ID: <600388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensordict: 0.15.6 -> 0.15.7
+Date: Thu, 10 Dec 2026 16:27:29 +0000
+Message-ID: <600403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600403
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210155644.k1SInk2s_Yxc0mVdXtpTn-WpZQK0DIoSNHPpg4EY1Fw@z>
 
 
-Diff: https://github.com/AlexandreDecan/portion/compare/2.6.3...2.6.4
-Changelog: https://github.com/AlexandreDecan/portion/blob/2.6.4/CHANGELOG.md
+Diff: https://github.com/pytorch/tensordict/compare/v0.15.6...v0.15.7
+Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.15.7
 
 ## Things done
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +49,5 @@ Changelog: https://github.com/AlexandreDecan/portion/blob/2.6.4/CHANGELOG.md
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600388
-base-commit: 6daa259a126b71eadb1ac9d1f6e14e2540c1b46d
+GitHub: https://github.com/NixOS/nixpkgs/pull/600403
+base-commit: 3788b83a83028a651669d594b04f72f4f1feb1a5
