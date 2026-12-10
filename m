@@ -1,15 +1,31 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libtensorflow
-Date: Thu, 08 Oct 2026 10:01:40 +0000
-Message-ID: <421617.c6057425545@nixpkgs.nixlore.dev>
-In-Reply-To: <421617@nixpkgs.nixlore.dev>
-References: <421617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongoc_2: init at 2.6.0
+Date: Thu, 10 Dec 2026 12:36:39 +0000
+Message-ID: <411219.rc4872384005@nixpkgs.nixlore.dev>
+In-Reply-To: <411219.patch.b68154dfecec@nixpkgs.nixlore.dev>
+References: <411219@nixpkgs.nixlore.dev> <411219.patch.b68154dfecec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421617#issuecomment-6057425545
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r4872384005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210123639.rvOq3DfC_JRtsb2PrUfO54V5mPCYpEwfFYanoyhUtbc@z>
 
-Seems abandoned, I think the package should either be updated or removed
+> diff --git a/pkgs/by-name/mo/mongoc/generic.nix b/pkgs/by-name/mo/mongoc/generic.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    "-DENABLE_UNINSTALL=OFF"
+> +    "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF"
+> +    "-DCMAKE_INSTALL_LIBDIR=lib"
+> +  ];
+> +
+> +  # remove forbidden reference to $TMPDIR
+> +  preFixup = ''
+> +    rm -rf src/{libmongoc,libbson}
+
+```suggestion
+    rm -r src/{libmongoc,libbson}
+```
+we want to notice when they are done
