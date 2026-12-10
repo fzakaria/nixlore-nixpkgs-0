@@ -1,53 +1,40 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cliproxyapi: 8.1.18 -> 8.1.20
-Date: Thu, 10 Dec 2026 05:27:28 +0000
-Message-ID: <600169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cliproxyapi: 8.1.18 -> 8.1.20
+Date: Thu, 10 Dec 2026 05:27:29 +0000
+Message-ID: <600169.patch.ec2ca148fd46@nixpkgs.nixlore.dev>
+In-Reply-To: <600169@nixpkgs.nixlore.dev>
+References: <600169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600169/commits/ec2ca148fd46bffc2fd70e817a4068a2cc505ea5
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-- https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.19
-- https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.20
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.19
+https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.20
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600169
-base-commit: aa994752b26810444f71141fd14eb427c0748824
+ pkgs/by-name/cl/cliproxyapi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
+index 24c3fecf8caf..01431d5c2593 100644
+--- a/pkgs/by-name/cl/cliproxyapi/package.nix
++++ b/pkgs/by-name/cl/cliproxyapi/package.nix
+@@ -11,13 +11,13 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "cliproxyapi";
+-  version = "8.1.18";
++  version = "8.1.20";
+ 
+   src = fetchFromGitHub {
+     owner = "router-for-me";
+     repo = "CLIProxyAPI";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tJIN9I/qp3fmArPXpUT+ByvM1dP4X5kVJZ88310rrE0=";
++    hash = "sha256-NkvZzUjD8KxiBgcsiIq5/D2JXfYFSUJ4BwQlQ28XAF4=";
+   };
+ 
+   vendorHash = "sha256-WUbMD30d1CU1KWFey8dIG0K/lO4TCObiuDJowITRwk8=";
