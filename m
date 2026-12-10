@@ -1,40 +1,36 @@
 From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cups: add update script
-Date: Thu, 10 Dec 2026 22:29:57 +0000
-Message-ID: <600532.patch.eedcf68cfb15@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maintainers: add kafu-densha
+Date: Thu, 10 Dec 2026 22:29:58 +0000
+Message-ID: <600532.patch.f689e24bf234@nixpkgs.nixlore.dev>
 In-Reply-To: <600532@nixpkgs.nixlore.dev>
 References: <600532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600532/commits/eedcf68cfb15b95d4af95735b0f7fe9e7f9d3cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600532/commits/f689e24bf2348af3969680c52acaa783adefdd6b
 X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b7c8fa0cb775233ad0316f3e50320fd34df898e)
+(cherry picked from commit 84f8cabf7aeff6f996cb3d18c28cb8a0b8aba692)
 ---
- pkgs/by-name/cu/cups/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index d74ce4d0eeb7..5edd554325a1 100644
---- a/pkgs/by-name/cu/cups/package.nix
-+++ b/pkgs/by-name/cu/cups/package.nix
-@@ -22,6 +22,7 @@
-   libpaper ? null,
-   coreutils,
-   nixosTests,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -185,6 +186,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0c2ddbc5eb1e..b47b37921907 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15027,6 +15027,12 @@
+     github = "fractal-l";
+     githubId = 99148867;
    };
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://openprinting.github.io/cups/";
-     description = "Standards-based printing system for UNIX";
++  kafu-densha = {
++    name = "elena";
++    email = "git@kafu.observer";
++    github = "kafu-densha";
++    githubId = 33404760;
++  };
+   kagehisa = {
+     name = "Sven Woelfel";
+     email = "woelfel.pub@gmail.com";
