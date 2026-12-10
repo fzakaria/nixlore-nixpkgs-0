@@ -1,32 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/33] rs-lxmf: remove myself from maintainership
-Date: Thu, 10 Dec 2026 06:41:43 +0000
-Message-ID: <600188.patch.1745755e4e2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/33] rs-reticulum: remove myself from maintainership
+Date: Thu, 10 Dec 2026 06:41:44 +0000
+Message-ID: <600188.patch.c3814ff9d596@nixpkgs.nixlore.dev>
 In-Reply-To: <600188@nixpkgs.nixlore.dev>
 References: <600188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/1745755e4e2a22cf71fa5f7a3c5ab8e83509fb0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/c3814ff9d596d9fe183283d82836e0a9aeae697f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4c50900c11610872480d6061412810c1fb9548fe)
+(cherry picked from commit 12d59bf46656581e8e806bf6c5a7cf9a97115a4e)
 ---
- pkgs/by-name/rs/rs-lxmf/package.nix | 2 +-
+ pkgs/by-name/rs/rs-reticulum/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/rs/rs-lxmf/package.nix b/pkgs/by-name/rs/rs-lxmf/package.nix
-index f5c4096ea70c..2d8869e271f9 100644
---- a/pkgs/by-name/rs/rs-lxmf/package.nix
-+++ b/pkgs/by-name/rs/rs-lxmf/package.nix
-@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Rust implementation of LXMF for Reticulum";
-     homepage = "https://github.com/ratspeak/rsLXMF";
-     license = lib.licenses.agpl3Only;
+diff --git a/pkgs/by-name/rs/rs-reticulum/package.nix b/pkgs/by-name/rs/rs-reticulum/package.nix
+index 104f2d2924de..4a3d9cf0942a 100644
+--- a/pkgs/by-name/rs/rs-reticulum/package.nix
++++ b/pkgs/by-name/rs/rs-reticulum/package.nix
+@@ -56,6 +56,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Rust implementation of the Reticulum networking stack";
+     homepage = "https://github.com/ratspeak/rsReticulum";
+     license = lib.licenses.reticulum;
 -    maintainers = with lib.maintainers; [ drupol ];
 +    maintainers = [ ];
-     mainProgram = "lxmd-rs";
    };
  })
