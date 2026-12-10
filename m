@@ -1,22 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kdePackages: Gear 26.08 -> 26.12
-Date: Thu, 10 Dec 2026 22:41:36 +0000
-Message-ID: <600359.rc4880357530@nixpkgs.nixlore.dev>
-In-Reply-To: <600359.patch.b391c5036bdd@nixpkgs.nixlore.dev>
-References: <600359@nixpkgs.nixlore.dev> <600359.patch.b391c5036bdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualisation/podman: fix account-utils edge-case
+Date: Thu, 10 Dec 2026 22:42:31 +0000
+Message-ID: <591360.c7602945317@nixpkgs.nixlore.dev>
+In-Reply-To: <591360@nixpkgs.nixlore.dev>
+References: <591360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600359#discussion_r4880357530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591360#issuecomment-7602945317
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/generated/dependencies.json b/pkgs/kde/generated/dependencies.json
-> @@ -4342,6 +4380,26 @@
->        "kholidays",
->        "ki18n"
->      ],
-> +    "kwi": [
+## `nixpkgs-review` result
 
-Do we have kwi now, twice? 😅
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591360 --tests --package podman`
+Commit: `d0d7d43384e4d701b50bd0e2a4e8b591c6f8f5e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 tests built:
+
+- podman.tests.oci-containers-podman
+- podman.tests.oci-containers-podman-rootless-conmon
+- podman.tests.oci-containers-podman-rootless-healthy
+- podman.tests.podman-dns
+- podman.tests.podman
+- podman.tests.podman-tls-ghostunnel
+- podman.tests.podman-with-account-utils
+
+  ✅ 1 package built:
+
+- podman
