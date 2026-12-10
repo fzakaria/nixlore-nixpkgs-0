@@ -1,29 +1,29 @@
-From: "fkobi" <fkobi@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: add whitespace before extraArgs
-Date: Sat, 05 Dec 2026 10:56:10 +0000
-Message-ID: <590925.rc4810603027@nixpkgs.nixlore.dev>
-In-Reply-To: <590925.rc4810585790@nixpkgs.nixlore.dev>
-References: <590925@nixpkgs.nixlore.dev> <590925.rc4810585790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zzt-rust: init at 1.0.1
+Date: Thu, 10 Dec 2026 00:34:48 +0000
+Message-ID: <600096.rc4865806150@nixpkgs.nixlore.dev>
+In-Reply-To: <600096.patch.70703a27cbbe@nixpkgs.nixlore.dev>
+References: <600096@nixpkgs.nixlore.dev> <600096.patch.70703a27cbbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590925#discussion_r4810603027
-X-GitHub-Login: fkobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#discussion_r4865806150
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/p2pool.nix b/nixos/modules/services/networking/p2pool.nix
-> @@ -192,15 +192,17 @@ in
->        + "${lib.optionalString (cfg.sidechain == "nano") " \\\n --nano"}"
->        + "${lib.optionalString cfg.socks5.enable " \\\n--socks5 ${cfg.socks5.ip}:${toString cfg.socks5.port}"}"
->        + "${lib.optionalString (cfg.walletAddress != "") " \\\n--wallet ${cfg.walletAddress}"}"
-> -      + lib.optionalString (cfg.extraArgs != [ ]) (lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
-> +      + lib.optionalString (cfg.extraArgs != [ ]) (
-> +        " \\\n" + lib.strings.concatStringsSep " \\\n" cfg.extraArgs
+> diff --git a/pkgs/by-name/zz/zzt-rust/package.nix b/pkgs/by-name/zz/zzt-rust/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    install -Dm644 assets/ZZT.DAT "$out/share/zzt-rust/ZZT.DAT"
+> +    install -Dm644 reference/reconstruction-of-zzt/RES/DEMO.ZZT "$out/share/zzt-rust/DEMO.ZZT"
+> +    install -Dm644 reference/reconstruction-of-zzt/DOC/*.HLP -t "$out/share/zzt-rust/"
+> +
+> +    mkdir -p "$out/share/applications"
+> +    substitute packaging/linux/io.github.duhubz.zzt-rust.desktop \
 
-like that?
-```nix
-lib.optionalString (cfg.extraArgs != [ ]) (
-  lib.strings.concatStringsSep " \\\n" ([ "" ] ++ cfg.extraArgs)
-)
+```suggestion
+    substituteInPlace packaging/linux/io.github.duhubz.zzt-rust.desktop \
 ```
