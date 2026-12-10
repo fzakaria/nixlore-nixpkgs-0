@@ -1,44 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmpd: 0.19.0 -> 0.19.1
-Date: Thu, 10 Dec 2026 18:21:40 +0000
-Message-ID: <600451.patch.981ac7c2edd8@nixpkgs.nixlore.dev>
-In-Reply-To: <600451@nixpkgs.nixlore.dev>
-References: <600451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright-chromium: init at 156.0.8078.4
+Date: Thu, 10 Dec 2026 18:27:53 +0000
+Message-ID: <572572.c7596227339@nixpkgs.nixlore.dev>
+In-Reply-To: <572572@nixpkgs.nixlore.dev>
+References: <572572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600451/commits/981ac7c2edd8ac936d8a753e3f34c27f584cf613
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572#issuecomment-7596227339
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210182140.PJzNV7h7WcZ69YID7la3KM5gJXxvmGm1ImrGSukKsQ8@z>
 
----
- pkgs/by-name/rm/rmpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi @kalekseev, thanks so much for such a prompt reply!
 
-diff --git a/pkgs/by-name/rm/rmpd/package.nix b/pkgs/by-name/rm/rmpd/package.nix
-index 0fbb1897081b..67ad58575dac 100644
---- a/pkgs/by-name/rm/rmpd/package.nix
-+++ b/pkgs/by-name/rm/rmpd/package.nix
-@@ -15,17 +15,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rmpd";
--  version = "0.19.0";
-+  version = "0.19.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "M0Rf30";
-     repo = "rmpd";
-     tag = finalAttrs.version;
--    hash = "sha256-fjOD3W8VSA1smFhMP3iqSsz9+9zthwi/kFeGmyNuBMA=";
-+    hash = "sha256-n6miRQCFYNibBJoAI70QC/6Z1JHxCxkACXW3X5utte8=";
-   };
- 
--  cargoHash = "sha256-kfgkZovTA4DAuVEywMhzhM0ezDz1ZCDVLhbVZfF7j0Y=";
-+  cargoHash = "sha256-F4SBRpkA+QfOcBnoBvdb7vGynvxzS5X3q7IUVOkhndY=";
- 
-   postPatch = ''
-     rm .cargo/config.toml
+I'll respond to you in sections:
+
+> On Darwin, google-chrome is already packaged, and I've confirmed it works with chrome-devtools-mcp on aarch64-darwin. Would that cover your use case?
+
+Unfortunately not _however_ I'll admit this is mostly going to be a me problem.
+
+google-chrome would work on most people's machines, agreed 👍. Unfortunately, Due to managed policies at work only `com.google.chrome.for.testing` has the ability to the remote debugging feature on chrome which is required for the MCP to work.
+
+> Or do you specifically need the Playwright-pinned Chrome (e.g. to match your Playwright)
+
+Yep! This is a part of the usecase I wanted. We're already using Playwright and so I'd rather share a version of Playwright rather than introduce another variable to the mix when figuring out why a bug is reproducible in one place but not another.
+
+> I'd rather expose the executable path as a passthru on playwright-driver.components.chromium than add a new package.
+
+For context, having to think about keeping the executable path up to date with whatever's in `playwright-driver` was the piece that I didn't want to have to maintain myself on my own - Which is why I figured I'd make this PR.
+
+If you're suggesting something like `playwright-driver.components.chromium.executablePath` and that variable would switch between the different architecture paths like "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing", "chrome-linux-arm64/chrome" and "chrome-linux64/chrome" depending on the Nix system arch then I'd be happy with that option :)
