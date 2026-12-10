@@ -1,29 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awscrt: 0.38.1 -> 0.38.3
-Date: Thu, 10 Dec 2026 06:45:25 +0000
-Message-ID: <600186.c7577760117@nixpkgs.nixlore.dev>
-In-Reply-To: <600186@nixpkgs.nixlore.dev>
-References: <600186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/nix-prefetch-git/common-updater-scripts: escape values going into sed scripts
+Date: Thu, 10 Dec 2026 06:45:43 +0000
+Message-ID: <599855.c7577766041@nixpkgs.nixlore.dev>
+In-Reply-To: <599855@nixpkgs.nixlore.dev>
+References: <599855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600186#issuecomment-7577760117
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599855#issuecomment-7577766041
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Oh I hate this. `sed` is just not the right tool for this sort of job, for exactly this reason.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yeah I hate this too. I went with that because that seemed the least invasive change for something we need to backport.
 
-Command: `nixpkgs-review pr 600186 --package python3Packages.awsiotsdk --package python3Packages.boto3 --package python3Packages.awscrt`
-Commit: `3a28bf7fc9155084956aaf77d9b750d782a2c1d8`
+> But perfect is the enemy of good. I'll add this to my stack to review.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python3Packages.awscrt
-- python3Packages.awsiotsdk
-- python3Packages.boto3
+Thanks! 💚
