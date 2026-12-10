@@ -1,47 +1,37 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] libglycin: 2.2.3 -> 2.2.6
-Date: Thu, 10 Dec 2026 21:53:05 +0000
-Message-ID: <600515.patch.d0f0142c8ea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] gnome-boxes: 50.0 -> 50.1
+Date: Thu, 10 Dec 2026 21:53:06 +0000
+Message-ID: <600515.patch.a15e9956c684@nixpkgs.nixlore.dev>
 In-Reply-To: <600515@nixpkgs.nixlore.dev>
 References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/d0f0142c8ea722b2ebf169dd051e648ca31e51be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/a15e9956c684bf7d63af49083b59397ebc8c5ce3
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/2.2.3...2.2.6
+https://gitlab.gnome.org/GNOME/gnome-boxes/-/compare/50.0...50.1
 ---
- pkgs/by-name/li/libglycin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gn/gnome-boxes/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index e9e6554fd0f9..069c2e589f55 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -31,7 +31,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libglycin";
--  version = "2.2.3";
-+  version = "2.2.6";
+diff --git a/pkgs/by-name/gn/gnome-boxes/package.nix b/pkgs/by-name/gn/gnome-boxes/package.nix
+index 291511cfb19d..2b8f2b6b8678 100644
+--- a/pkgs/by-name/gn/gnome-boxes/package.nix
++++ b/pkgs/by-name/gn/gnome-boxes/package.nix
+@@ -50,11 +50,11 @@
  
-   outputs = [
-     "out"
-@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-boxes";
+-  version = "50.0";
++  version = "50.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-p2d3ZEL84f6nvaAXi0xEPSQcM6xy4O+DxuBsrqqn2fo=";
-+    hash = "sha256-ahFKoRF+wte9V4yM79I12ZMwTe39GmJXXcMb6aFGt5E=";
+     url = "mirror://gnome/sources/gnome-boxes/${lib.versions.major finalAttrs.version}/gnome-boxes-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-/Wpd4Y0QkJRsqZ8fWjSqPhXcgYP2pyIm6NFQShNnLWc=";
++    hash = "sha256-5JSf3LvVsAS7DupsNAtK70GHa2Dpi9hHeTZvOtOgZ3s=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-S0jj5wtrtwmlZcGXQd6FZMBOTb1Lto5Tj4+lsavZUTg=";
-+    hash = "sha256-wp/KZSiTdw3vJDZwh8UpvuJRXu/9vpCC/J3q0HhIa6c=";
-   };
- 
-   nativeBuildInputs = [
+   patches = [
