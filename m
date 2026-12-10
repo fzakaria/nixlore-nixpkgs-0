@@ -1,17 +1,30 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 3.7.10 -> 3.7.11
-Date: Thu, 10 Dec 2026 19:36:30 +0000
-Message-ID: <598774.r6286886148@nixpkgs.nixlore.dev>
-In-Reply-To: <598774@nixpkgs.nixlore.dev>
-References: <598774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Date: Thu, 10 Dec 2026 19:36:48 +0000
+Message-ID: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598774#pullrequestreview-6286886148
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468
+X-GitHub-Login: lucasbclarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Add three new Neovim plugins:
+- [blender.nvim](https://github.com/b0o/blender.nvim)
+- [nui-components.nvim](https://github.com/grapp-dev/nui-components.nvim)
+- [nvim-dap-repl-highlights](https://github.com/LiadOz/nvim-dap-repl-highlights)
 
-Reviewed-by: globin <globin@users.noreply.github.com>
+`nvim-dap-repl-highlights` includes a custom `buildPhase` to compile the Tree-sitter parser.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- Built on platform:
+ - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600468
+base-commit: 9aa2c50f37e52743c662e0a6e09707ba5df09d6a
