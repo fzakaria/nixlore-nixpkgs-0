@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.microsoft-kiota-abstractions: 1.19.0 -> 1.19.1
-Date: Thu, 10 Dec 2026 08:35:42 +0000
-Message-ID: <600234.patch.0109800dc516@nixpkgs.nixlore.dev>
-In-Reply-To: <600234@nixpkgs.nixlore.dev>
-References: <600234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp.services.default: init
+Date: Thu, 10 Dec 2026 08:35:55 +0000
+Message-ID: <598624.c7580165161@nixpkgs.nixlore.dev>
+In-Reply-To: <598624@nixpkgs.nixlore.dev>
+References: <598624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600234/commits/0109800dc5169b592195a86d065a4b75a4b79b3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598624#issuecomment-7580165161
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/microsoft-kiota-abstractions/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I agree with making it modular itself, but if it is to be adopted, I think you should discuss with @azahi and @newam, and replace services.llama-cpp on top of this modular service to unify them.
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
-index e2013853250c..60e2a7a41548 100644
---- a/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "microsoft-kiota-abstractions";
--  version = "1.19.0";
-+  version = "1.19.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-abstractions-v${finalAttrs.version}";
--    hash = "sha256-6+4QSiEkf5C5qdCQZeGpFXiiI/8r5vcymLsOq3AvQOo=";
-+    hash = "sha256-q2+JjMZ8D7+L0WsU52I3H62bjGAd2lSnERm4nM9Fmxg=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/abstractions/";
+@azahi @newam What do you think?
