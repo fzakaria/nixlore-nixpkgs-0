@@ -1,24 +1,26 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.renault-api: 0.6.3 -> 0.6.4
-Date: Thu, 10 Dec 2026 09:01:52 +0000
-Message-ID: <599987.r6276699964@nixpkgs.nixlore.dev>
-In-Reply-To: <599987@nixpkgs.nixlore.dev>
-References: <599987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gum: fix reproducibility
+Date: Thu, 10 Dec 2026 09:02:07 +0000
+Message-ID: <600241.r6276703371@nixpkgs.nixlore.dev>
+In-Reply-To: <600241@nixpkgs.nixlore.dev>
+References: <600241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599987#pullrequestreview-6276699964
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600241#pullrequestreview-6276703371
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved
+```
+$ nix-build -A gum
+...
+/nix/store/vs497j9zb9zv4i4dsx2cnylmyfayza3k-gum-2.0.2
+$ nix-build -A gum --check
+...
+/nix/store/vs497j9zb9zv4i4dsx2cnylmyfayza3k-gum-2.0.2
+```
 
-Checked
-- [x] Upstream changes: no breaking changes
-- [x] Package builds successfully on x86_64 linux: `nix build github:r-ryantm/nixpkgs/bd7f1cfe8615e274a8d9c3214fb26bbed2e00413#python3Packages.renault-api`
-- [x] Diff is version and hashes only
-
-Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
+Reviewed-by: thetayloredman <thetayloredman@users.noreply.github.com>
