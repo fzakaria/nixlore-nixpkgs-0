@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-vnc: 1.6.0 -> 1.6.1
-Date: Thu, 10 Dec 2026 12:08:28 +0000
-Message-ID: <600318.patch.77edecb1ef8a@nixpkgs.nixlore.dev>
-In-Reply-To: <600318@nixpkgs.nixlore.dev>
-References: <600318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awscrt: link system aws libraries
+Date: Thu, 10 Dec 2026 11:22:27 +0000
+Message-ID: <596784.c7584310693@nixpkgs.nixlore.dev>
+In-Reply-To: <596784@nixpkgs.nixlore.dev>
+References: <596784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600318/commits/77edecb1ef8aeda60add5d49459ab07d4ab1e241
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596784#issuecomment-7584310693
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210112227.07h5b1D7E-beJHhlpckTa9AYkpwToaOcN2uqVbBYqpo@z>
 
----
- pkgs/by-name/gt/gtk-vnc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gt/gtk-vnc/package.nix b/pkgs/by-name/gt/gtk-vnc/package.nix
-index 1225758ddcdb..c348810ffe45 100644
---- a/pkgs/by-name/gt/gtk-vnc/package.nix
-+++ b/pkgs/by-name/gt/gtk-vnc/package.nix
-@@ -26,7 +26,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk-vnc";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   outputs = [
-     "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk-vnc/${lib.versions.majorMinor finalAttrs.version}/gtk-vnc-${finalAttrs.version}.tar.xz";
--    sha256 = "DhoQI/GRqELplOXRAFO74OdtX1+57C61JeL4/epXNH8=";
-+    sha256 = "qevHjm1mLHGs4Ky5ULC/oJbi03Qn99f4GqwtLOlvjaQ=";
-   };
- 
-   nativeBuildInputs = [
+it was in conjunction with https://github.com/NixOS/nixpkgs/commit/2f269b8b143ca37d4077e1eeabb52af6117ca25f, which added apis not available in the versions of aws-c-* that we had on our merge base
