@@ -1,17 +1,20 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] treewide: use cacert setup hook
-Date: Mon, 16 Nov 2026 20:12:13 +0000
-Message-ID: <582104.rc4590946160@nixpkgs.nixlore.dev>
-In-Reply-To: <582104.patch.b1917d855005@nixpkgs.nixlore.dev>
-References: <582104@nixpkgs.nixlore.dev> <582104.patch.b1917d855005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch: 26.13.0 -> 26.22.0
+Date: Thu, 10 Dec 2026 03:49:54 +0000
+Message-ID: <599879.c7574339702@nixpkgs.nixlore.dev>
+In-Reply-To: <599879@nixpkgs.nixlore.dev>
+References: <599879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582104#discussion_r4590946160
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599879#issuecomment-7574339702
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210034954.BTOdNH4dqazUXKRwFGvzGg4DoUupZCJTEJ3J_ZbOKmY@z>
 
-> diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
+Oh it's as simple as `version="$(curl -s https://broth.itch.zone/itch-setup/linux-amd64/LATEST)"` for `itch-setup`.
 
-This package builds the same without `cacert` at all (checked via diffoscope)
+Documentation: https://github.com/itchio/itch-setup#broth
+
+Can see where it gets complicated with all the other sources involved. Think it's still doable though.
