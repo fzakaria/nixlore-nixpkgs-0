@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfga: 1.23.0 -> 1.23.1
-Date: Thu, 10 Dec 2026 10:05:17 +0000
-Message-ID: <600262.patch.864efb6c0e80@nixpkgs.nixlore.dev>
-In-Reply-To: <600262@nixpkgs.nixlore.dev>
-References: <600262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bombsquad: update hashes for all platforms in updateScript
+Date: Thu, 10 Dec 2026 10:05:29 +0000
+Message-ID: <600263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600262/commits/864efb6c0e805168c06a1f678ae2ed43895c5345
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600263
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfga/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The recent #600162 only updated the x86_64 hash so this aims to update the hashes for all platforms.
 
-diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
-index b8068ac7cce9..00214818ca5b 100644
---- a/pkgs/by-name/op/openfga/package.nix
-+++ b/pkgs/by-name/op/openfga/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openfga";
--  version = "1.23.0";
-+  version = "1.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "openfga";
-     repo = "openfga";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LCFPfmdg2YWHn9xtyjoTi8+o0Y/5rZ2FqTahNcB1wr0=";
-+    hash = "sha256-9BblsGi/Sq+HSaTtHW+yF0xzIK+bkU8Kak0R88oCJhE=";
-   };
- 
--  vendorHash = "sha256-O7hh2FGNg0uf0HlDOEqh4joidAYBcOiwhoCuOkIWrn8=";
-+  vendorHash = "sha256-0YRfp1rl1/gx09/dWPMWcMWl53tfRBxOA9pTN7uj3FE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600263
+base-commit: d1d94eaa686bfdeb94b3935449f02322355efec7
