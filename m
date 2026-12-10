@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
-Date: Thu, 10 Dec 2026 20:09:44 +0000
-Message-ID: <600468.r6287368013@nixpkgs.nixlore.dev>
-In-Reply-To: <600468@nixpkgs.nixlore.dev>
-References: <600468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 161.0b2 -> 163.0b1
+Date: Thu, 10 Dec 2026 20:10:14 +0000
+Message-ID: <599998.merged.1796933414@nixpkgs.nixlore.dev>
+In-Reply-To: <599998@nixpkgs.nixlore.dev>
+References: <599998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#pullrequestreview-6287368013
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599998
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please squash the commits instead of adding `nixpkgs:`
-
-Assisted-by: Claude Code <Claude Opus 5.5>
+Merged into master as 8996343ed1578f92f0cb9cc5da754b34cbd3c22d.
