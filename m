@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goawk: 1.32.0 -> 1.33.0
-Date: Thu, 10 Dec 2026 08:24:06 +0000
-Message-ID: <600230.patch.6ea177f0750d@nixpkgs.nixlore.dev>
-In-Reply-To: <600230@nixpkgs.nixlore.dev>
-References: <600230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awsiotsdk: 1.31.1 -> 1.31.2
+Date: Thu, 10 Dec 2026 08:24:15 +0000
+Message-ID: <600219.c7579895906@nixpkgs.nixlore.dev>
+In-Reply-To: <600219@nixpkgs.nixlore.dev>
+References: <600219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600230/commits/6ea177f0750dfe2fd29bab4efb18fa586be3fdad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600219#issuecomment-7579895906
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goawk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/goawk/package.nix b/pkgs/by-name/go/goawk/package.nix
-index a65a11088667..7f4f2af3e380 100644
---- a/pkgs/by-name/go/goawk/package.nix
-+++ b/pkgs/by-name/go/goawk/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goawk";
--  version = "1.32.0";
-+  version = "1.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "benhoyt";
-     repo = "goawk";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-eYybVWqaN9iSoMe2HG0dOyzaYZOmYJsV8RN1Q2w2L6w=";
-+    hash = "sha256-3vBijQE2ZxJyUYnbmk0h/qn0NVN0+p5QUj9KreLrIq8=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600219`
+Commit: `3edd05b1ee22c7a7b3d18a53df81b5bca05c8631`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- python314Packages.awsiotsdk
+- python313Packages.awsiotsdk
+- python314Packages.pyworxcloud
+- python313Packages.pyworxcloud
+- python314Packages.thinqconnect
+- python313Packages.thinqconnect
+- tests.home-assistant-components.lg_thinq
+- home-assistant-custom-components.homewhiz
