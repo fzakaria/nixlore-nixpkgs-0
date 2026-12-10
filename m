@@ -1,23 +1,15 @@
-From: "kafu-densha" <kafu-densha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
-Date: Thu, 10 Dec 2026 21:58:40 +0000
-Message-ID: <600500.c7601857176@nixpkgs.nixlore.dev>
-In-Reply-To: <600500@nixpkgs.nixlore.dev>
-References: <600500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capy: init at 0.11.0
+Date: Thu, 10 Dec 2026 21:58:48 +0000
+Message-ID: <599057.merged.1796939928@nixpkgs.nixlore.dev>
+In-Reply-To: <599057@nixpkgs.nixlore.dev>
+References: <599057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500#issuecomment-7601857176
-X-GitHub-Login: kafu-densha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599057
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600500 --checkout commit`
-Commit: `9208cba9ad5432ae13f4adffb9de9173d8a9c60d`
-
----
-### `x86_64-linux`
+Merged into master as c1d3401c6c9d267d0787b4d2951ff1b6fb8768e9.
