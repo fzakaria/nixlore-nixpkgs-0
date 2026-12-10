@@ -1,53 +1,39 @@
-From: "Spaceey1" <bruno@gadula.ca>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] cyberia: 0.2.8 -> 0.3.0
-Date: Thu, 10 Dec 2026 17:37:27 +0000
-Message-ID: <600436.patch.86e5710a764e@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] onyx: copy desktop item to package
+Date: Thu, 10 Dec 2026 17:37:28 +0000
+Message-ID: <600436.patch.bf3084a6e96d@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/86e5710a764e99877463cc4c291f4fdd80e3492a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/bf3084a6e96d59d6f6c4b5fb1eddc06030a928c1
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.gay/zutyosh/Cyberia/src/branch/main/CHANGELOG.md
 ---
- pkgs/by-name/cy/cyberia/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/on/onyx/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/cy/cyberia/package.nix b/pkgs/by-name/cy/cyberia/package.nix
-index 4f868d1c670c..a19a484f23aa 100644
---- a/pkgs/by-name/cy/cyberia/package.nix
-+++ b/pkgs/by-name/cy/cyberia/package.nix
-@@ -18,7 +18,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cyberia";
--  version = "0.2.8";
-+  version = "0.3.0";
+diff --git a/pkgs/by-name/on/onyx/package.nix b/pkgs/by-name/on/onyx/package.nix
+index 17ffc459d714..39a4abd30381 100644
+--- a/pkgs/by-name/on/onyx/package.nix
++++ b/pkgs/by-name/on/onyx/package.nix
+@@ -1,4 +1,5 @@
+ {
++  copyDesktopItems,
+   fetchFromGitHub,
+   flutter335,
+   lib,
+@@ -23,6 +24,10 @@ flutter335.buildFlutterApplication rec {
+     libsecret
+   ];
  
-   __structuredAttrs = true;
++  nativeBuildInputs = [
++    copyDesktopItems
++  ];
++
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
  
-@@ -27,17 +27,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zutyosh";
-     repo = "Cyberia";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MKq3Q0g02JiTnwyjUNv1CzCCmG43ZFCffRa7BmUU5SU=";
-+    hash = "sha256-r0q6l7C9B6vXbMaDqiGjB07OVfSb5OU3je1yAqxQJ98=";
-   };
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
--  cargoHash = "sha256-ghdZyJt/hE+r/D+FqyLrUNSvVDZf+FRv463K33XrNbs=";
-+  cargoHash = "sha256-OOWop+8aBK5wGmW0IAca4KYDo7GSozDkdSmetMhmupQ=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
--    hash = "sha256-aZsQHb1Hj7dmz/04E6KJ5AMKKTcN+4fSK8phwDg2YAU=";
-+    hash = "sha256-3dlxf+hNgZXh0ZAk6fSJIOoj7Bo+OBThrWuagN3Oc6k=";
-   };
- 
-   nativeBuildInputs = [
+   gitHashes = {
