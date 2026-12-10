@@ -1,31 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] [Backport release-26.05] Firefox: 161.0.1 -> 162.0; nss_latest: 3.133 -> 3.134
-Date: Wed, 09 Dec 2026 12:22:23 +0000
-Message-ID: <599772.c7550840007@nixpkgs.nixlore.dev>
-In-Reply-To: <599772@nixpkgs.nixlore.dev>
-References: <599772@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 00:07:43 +0000
+Message-ID: <599772.rc4865583090@nixpkgs.nixlore.dev>
+In-Reply-To: <599772.patch.5c016d313d55@nixpkgs.nixlore.dev>
+References: <599772@nixpkgs.nixlore.dev> <599772.patch.5c016d313d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599772#issuecomment-7550840007
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599772#discussion_r4865583090
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209122223.Kf-6XmyNtVPVUr_jX1APy-3QgfauGNbQ7kiPHqB7wMw@z>
+Message-ID: <20261210000743.Q1orjqiHQooeJwdOWibU2WGufbQNRO9DyW45OuJt05M@z>
 
-```
-firefox-unwrapped-aarch64-darwin> In file included from /nix/var/nix/builds/nix-22166-3904364930/firefox-162.0/objdir/widget/cocoa/Unified_mm_widget_cocoa2.mm:11:
-firefox-unwrapped-aarch64-darwin> /nix/var/nix/builds/nix-22166-3904364930/firefox-162.0/widget/cocoa/nsMenuItemX.mm:104:23: error: property 'preferredImageVisibility' not found on object of type 'NSMenuItem *'
-firefox-unwrapped-aarch64-darwin>   104 |       mNativeMenuItem.preferredImageVisibility =
-firefox-unwrapped-aarch64-darwin>       |                       ^
-firefox-unwrapped-aarch64-darwin> /nix/var/nix/builds/nix-22166-3904364930/firefox-162.0/widget/cocoa/nsMenuItemX.mm:105:11: error: use of undeclared identifier 'NSMenuItemImageVisibilityVisible'
-firefox-unwrapped-aarch64-darwin>   105 |           NSMenuItemImageVisibilityVisible;
-firefox-unwrapped-aarch64-darwin>       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-firefox-unwrapped-aarch64-darwin> In file included from /nix/var/nix/builds/nix-22166-3904364930/firefox-162.0/objdir/widget/cocoa/Unified_mm_widget_cocoa2.mm:29:
-firefox-unwrapped-aarch64-darwin> /nix/var/nix/builds/nix-22166-3904364930/firefox-162.0/widget/cocoa/nsMenuX.mm:151:21: error: property 'preferredImageVisibility' not found on object of type 'NSMenuItem *'
-firefox-unwrapped-aarch64-darwin>   151 |     mNativeMenuItem.preferredImageVisibility = NSMenuItemImageVisibilityVisible;
-firefox-unwrapped-aarch64-darwin>       |                     ^
-firefox-unwrapped-aarch64-darwin> /nix/var/nix/builds/nix-22166-3904364930/firefox-162.0/widget/cocoa/nsMenuX.mm:151:48: error: use of undeclared identifier 'NSMenuItemImageVisibilityVisible'
-firefox-unwrapped-aarch64-darwin>   151 |     mNativeMenuItem.preferredImageVisibility = NSMenuItemImageVisibilityVisible;
-firefox-unwrapped-aarch64-darwin>       |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-```
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+> @@ -578,14 +612,7 @@ buildStdenv.mkDerivation {
+>      zip
+>    ]
+>    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> -    (
+> -      if lib.versionAtLeast version "145" then
+
+Oh this change also switched the sdk version for 140 esr build (26.11 doesn't have this old build so it's not a problem there). I'll revert this change back.
