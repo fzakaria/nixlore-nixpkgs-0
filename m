@@ -1,19 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacs: remove
-Date: Thu, 10 Dec 2026 10:50:29 +0000
-Message-ID: <600259.r6278327170@nixpkgs.nixlore.dev>
-In-Reply-To: <600259@nixpkgs.nixlore.dev>
-References: <600259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
+Date: Thu, 10 Dec 2026 10:50:31 +0000
+Message-ID: <580073.c7583512616@nixpkgs.nixlore.dev>
+In-Reply-To: <580073@nixpkgs.nixlore.dev>
+References: <580073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600259#pullrequestreview-6278327170
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073#issuecomment-7583512616
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Leaf package drop, authored by the relevant maintainer. Reason seems sound and throw is working as i would expect it too. Thanks for the cleanup :)
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Wait, your commit message and PR title says 1.4.3, but actual version is 1.3.4.
