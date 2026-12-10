@@ -1,37 +1,35 @@
-From: "DerEchteJoghurt" <DerEchteJoghurt@users.noreply.github.com>
+From: "DerEchteJoghurt" <69429360+DerEchteJoghurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] botan3: Fixup library path for cmake
-Date: Thu, 10 Dec 2026 17:31:47 +0000
-Message-ID: <600434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] botan3: Fixup library path for cmake
+Date: Thu, 10 Dec 2026 17:31:48 +0000
+Message-ID: <600434.patch.348a3844774e@nixpkgs.nixlore.dev>
+In-Reply-To: <600434@nixpkgs.nixlore.dev>
+References: <600434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600434/commits/348a3844774e47f88d12bf85b929d3251874b634
 X-GitHub-Login: DerEchteJoghurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 `_Botan_LIB_PREFIX` points to `-dev` which doesn't contain the library.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600434
-base-commit: c96e97a94b23cbc6535fa60c6c2cd363ceb1246f
+ pkgs/by-name/bo/botan3/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/bo/botan3/package.nix b/pkgs/by-name/bo/botan3/package.nix
+index 0964cae4b7b4..b5f7b7daf6e8 100644
+--- a/pkgs/by-name/bo/botan3/package.nix
++++ b/pkgs/by-name/bo/botan3/package.nix
+@@ -179,6 +179,11 @@ stdenv.mkDerivation (finalAttrs: {
+       ln -s botan-*.pc botan.pc || true
+     '';
+ 
++  postFixup = ''
++    substituteInPlace $dev/lib/cmake/Botan-*/botan-config.cmake \
++      --replace-fail "\''${_Botan_LIB_PREFIX}/" "$out/lib/"
++  '';
++
+   doCheck = true;
+ 
+   passthru.tests = {
