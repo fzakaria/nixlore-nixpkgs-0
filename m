@@ -1,86 +1,73 @@
 From: "qrzbing" <qrzbing@foxmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] picgo: 3.0.3 -> 3.0.5
-Date: Thu, 10 Dec 2026 07:25:24 +0000
-Message-ID: <600198.patch.f0185ce91946@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] picgo: use default nodejs
+Date: Thu, 10 Dec 2026 07:25:25 +0000
+Message-ID: <600198.patch.7f1ee1cf9352@nixpkgs.nixlore.dev>
 In-Reply-To: <600198@nixpkgs.nixlore.dev>
 References: <600198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600198/commits/f0185ce9194641e6b9a64c3bc282d83af5210eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600198/commits/7f1ee1cf935293b1a01ec7cdb1f24cb1fa496799
 X-GitHub-Login: qrzbing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Molunerfinn/PicGo/releases/tag/v3.0.5
-Diff: https://github.com/Molunerfinn/PicGo/compare/v3.0.3...v3.0.5
+Tracking: #581880
 
-- Includes the fix for CVE-2026-145888 (from v3.0.4)
-- Drop postPatch for restoring maximized window state, fixed upstream in v3.0.5
-- Bump fetchPnpmDeps fetcherVersion from 3 to 5
-- Add meta.changelog and update outdated meta.longDescription
+- Migrate from nodejs_22 to default nodejs (matches upstream Node 24)
+- Enable strictDeps
+- Remove redundant writableTmpDirAsHomeHook (propagated by pnpmConfigHook) and unused env.NODE_ENV
 ---
- pkgs/by-name/pi/picgo/package.nix | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ pkgs/by-name/pi/picgo/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/pi/picgo/package.nix b/pkgs/by-name/pi/picgo/package.nix
-index 057a6e00a2ca..10dd8844db0d 100644
+index 10dd8844db0d..d79b7b52df12 100644
 --- a/pkgs/by-name/pi/picgo/package.nix
 +++ b/pkgs/by-name/pi/picgo/package.nix
-@@ -18,21 +18,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  nodejs_22,
++  nodejs,
+   pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+@@ -10,7 +10,6 @@
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+-  writableTmpDirAsHomeHook,
+   nix-update-script,
+ }:
+ let
+@@ -20,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "picgo";
--  version = "3.0.3";
-+  version = "3.0.5";
+   version = "3.0.5";
  
++  strictDeps = true;
++
    src = fetchFromGitHub {
      owner = "Molunerfinn";
      repo = "PicGo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jbmhufj7GwwpSrYiO54SSD3gz0sOjiKIMffSlspyyUY=";
-+    hash = "sha256-8n3Xg6ddFBeBPBfpAHMp7NmuV62utHRf9DLU53d0VE4=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
--    inherit (finalAttrs) version src;
-+    inherit (finalAttrs) pname version src;
-     inherit pnpm;
--    pname = "picgo";
--    hash = "sha256-x7q1vqWGzSLjy92lCyyGF4AGBlEu3FiINTLvakpVTH0=";
--    fetcherVersion = 3; # lockfileVersion 9.0 corresponds to fetcherVersion 3
-+    hash = "sha256-Lh4Goa7zeV53UqvA2a4hrrnHaJ2LxWt+G7+K/YsMDdo=";
-+    fetcherVersion = 5;
+@@ -35,18 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
    nativeBuildInputs = [
-@@ -48,15 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
-     NODE_ENV = "development";
-   };
+-    nodejs_22
++    nodejs
+     pnpm
+     pnpmConfigHook
+     makeWrapper
+     copyDesktopItems
+-    writableTmpDirAsHomeHook
+   ];
  
--  postPatch = ''
--    # Maximizing a hidden BrowserWindow makes it visible on Linux. Defer restoring
--    # the maximized state until the main window is explicitly shown.
--    # https://github.com/Molunerfinn/PicGo/blob/4676326eb88d087432989366d71e61e17a039e98/src/main/apis/app/window/windowList.ts#L83-L94
--    substituteInPlace src/main/apis/app/window/windowList.ts \
--      --replace-fail "      window.maximize()" \
--        "      window.once('show', () => window.maximize())"
--  '';
+-  env = {
+-    NODE_ENV = "development";
+-  };
 -
    buildPhase = ''
      runHook preBuild
  
-@@ -139,11 +129,12 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Simple tool for uploading pictures";
-     longDescription = ''
--      PicGo is a simple & beautiful tool for uploading pictures built by `electron-vue`.
-+      PicGo is a simple & beautiful tool for uploading pictures.
-       It supports uploading images to various cloud storage services and clipboard management.
-       The application features a plugin system for extending functionality.
-     '';
-     homepage = "https://picgo.app";
-+    changelog = "https://github.com/Molunerfinn/PicGo/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
-     mainProgram = "picgo";
