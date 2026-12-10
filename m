@@ -1,28 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/activation: warn about deprecated activation scripts
-Date: Fri, 28 Aug 2026 13:13:42 +0000
-Message-ID: <557322.rc3880860881@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 15:45:08 +0000
+Message-ID: <557322.rc4875023601@nixpkgs.nixlore.dev>
 In-Reply-To: <557322.patch.7d9b4209a5ae@nixpkgs.nixlore.dev>
 References: <557322@nixpkgs.nixlore.dev> <557322.patch.7d9b4209a5ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557322#discussion_r3880860881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557322#discussion_r4875023601
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260828131342.8-Rj2jtL-u4ULBRGVbJEVQhIpNS2sdAdWHyVWzqsrEc@z>
+Message-ID: <20261210154508.04GxfguXR8p2OZTcxCeeSvLC5AN58UP2FyLkgGAGWS4@z>
 
-> diff --git a/nixos/modules/system/activation/restrict-activation-scripts.nix b/nixos/modules/system/activation/restrict-activation-scripts.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +{
-> +  meta.maintainers = with lib.maintainers; [ rvdp ];
-> +
-> +  config = {
-> +    warnings = lib.optional (offenders != [ ]) ''
-> +      Activation scripts are deprecated and will be removed soon.
-> +      See https://github.com/NixOS/nixpkgs/issues/475305 for alternatives.
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -46,6 +46,9 @@
+>    - `clockenstein` replaces `gnome-calendar`, `unfold` replaces `file-roller`, `velocitty` replaces `gnome-terminal`, and `cinnamon-screenshot` replaces `gnome-screenshot`.
+>    - `nemo-seahorse` is now a Nemo action instead of a Nemo extension. Install it directly with `environment.systemPackages` instead of overriding `nemo-with-extensions`.
+>  
+> +- Activation scripts (`system.activationScripts`) are deprecated and now emit a warning.
 
-We should definitely mention https://wiki.nixos.org/wiki/Replacing_activationScripts here
+I feel like we should sync the added link to the wiki to here, too.
