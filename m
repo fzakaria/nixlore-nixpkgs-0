@@ -11,8 +11,9 @@ X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210100935.sMtMLQL5N05uPGfPe2DsQD117kQqGXd33yeRnC9P-iE@z>
 
-Sorry, but this doesn't build. I'm reverting this, as it also blocks the channel because of `nixosTests.gitlab`. Please at least build the package before merging it.
+Sorry, but this doesn't build. I'm reverting this, as it also blocks the channel because of `nixosTests.gitlab`.
 
 ```
 not ok 4528 sequential/test-performance-eventloopdelay
