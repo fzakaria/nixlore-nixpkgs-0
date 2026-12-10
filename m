@@ -1,15 +1,339 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] various: fix builds, modernize
-Date: Mon, 23 Nov 2026 21:07:32 +0000
-Message-ID: <585126.closed.1795468052@nixpkgs.nixlore.dev>
-In-Reply-To: <585126@nixpkgs.nixlore.dev>
-References: <585126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dos2unix: set meta.mainProgram
+Date: Thu, 10 Dec 2026 02:53:20 +0000
+Message-ID: <597561.c7573299994@nixpkgs.nixlore.dev>
+In-Reply-To: <597561@nixpkgs.nixlore.dev>
+References: <597561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597561#issuecomment-7573299994
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · d9e47f32b10b196841ed4c3276f900bed1c4a344 → 5fa60ed9cc539ff383d4e9ea65cdc8ea6609c0ac
+```sh
+npb -s x86_64-linux -s aarch64-linux --base d9e47f32b10b196841ed4c3276f900bed1c4a344 --head 6fa7096e13a4b6675f4660db087eaf11ab434393 --patch 6fa7096e13a4b6675f4660db087eaf11ab4343c
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+❌ → ❌ · 2 packages
+- `python313Packages.mip`
+- `python314Packages.mip`
+
+✅ → ✅ · 157 packages (152 unique)
+- `acltoolkit`
+- `ad-ldap-enum`
+- `adcskiller`
+- `adenum`
+- `adidnsdump`
+- `adscan`
+- `apachetomcatscanner`
+- `authentik`
+- `bambuddy`
+- `bloodhound-py`
+- `bwbasic`
+- `calendar-cli`
+- `certi`
+- `certipy`
+- `certsync`
+- `classicube`
+- `clockenstein`
+- `coercer`
+- `conpass`
+- `copyparty-full-buggy`
+- `credwolf`
+- `dfhack` = `dwarf-fortress-full` = `dwarf-fortress-packages.dwarf-fortress-full`
+- `donpapi`
+- `dos2unix`
+- `dssat`
+- `dwarf-fortress-packages.soundSense`
+- `edid-generator`
+- `enum4linux-ng`
+- `epson-escpr`
+- `erosmb`
+- `errands`
+- `gtg`
+- `halfempty`
+- `hekatomb`
+- `keepwn`
+- `kerbrute`
+- `kerbwolf`
+- `knowsmore`
+- `kodiPackages.steam-launcher`
+- `krbjack`
+- `ldapdomaindump`
+- `ldapmonitor`
+- `libpgf`
+- `linuxKernel.packages.linux_6_1.ax99100`
+- `linuxKernel.packages.linux_6_6.ax99100`
+- `matrix-synapse-plugins.matrix-synapse-ldap3`
+- `mitmproxy`
+- `moonraker.tests.moonraker`
+- `moonraker`
+- `msldapdump`
+- `netexec`
+- `networkminer`
+- `ntlm-challenger`
+- `open-web-calendar.tests.open-web-calendar`
+- `open-web-calendar`
+- `open-webui.tests.open-webui`
+- `open-webui`
+- `openraPackages_2019.engines.bleed`
+- `openraPackages_2019.engines.playtest`
+- `openraPackages_2019.mods.ca`
+- `openraPackages_2019.mods.d2`
+- `openraPackages_2019.mods.dr`
+- `openraPackages_2019.mods.gen`
+- `openraPackages_2019.mods.kknd`
+- `openraPackages_2019.mods.mw`
+- `openraPackages_2019.mods.ra2`
+- `openraPackages_2019.mods.raclassic`
+- `openraPackages_2019.mods.rv`
+- `openraPackages_2019.mods.sp`
+- `openraPackages_2019.mods.ss`
+- `openraPackages_2019.mods.ura`
+- `openraPackages_2019.mods.yr`
+- `openra_2019` = `openraPackages_2019.engines.release`
+- `plann.tests`
+- `plann`
+- `polenum`
+- `powerview`
+- `pre2k`
+- `pygpoabuse`
+- `pyldapsearch`
+- `pysqlrecon`
+- `python313Packages.automx2`
+- `python313Packages.bloodhound`
+- `python313Packages.caldav`
+- `python313Packages.certihound`
+- `python313Packages.certipy-ad`
+- `python313Packages.devpi-ldap`
+- `python313Packages.dploot`
+- `python313Packages.impacket`
+- `python313Packages.jupyterhub-ldapauthenticator`
+- `python313Packages.ldap3-ad-auth`
+- `python313Packages.ldap3`
+- `python313Packages.ldapdomaindump`
+- `python313Packages.lsassy`
+- `python313Packages.masky`
+- `python313Packages.ms-active-directory`
+- `python313Packages.pyldapsearch`
+- `python313Packages.pywerview`
+- `python313Packages.radicale-infcloud`
+- `python313Packages.sectools`
+- `python314Packages.automx2`
+- `python314Packages.bloodhound`
+- `python314Packages.caldav`
+- `python314Packages.certihound`
+- `python314Packages.certipy-ad`
+- `python314Packages.devpi-ldap`
+- `python314Packages.dploot`
+- `python314Packages.impacket`
+- `python314Packages.jupyterhub-ldapauthenticator`
+- `python314Packages.ldap3-ad-auth`
+- `python314Packages.ldap3`
+- `python314Packages.ldapdomaindump`
+- `python314Packages.lsassy`
+- `python314Packages.masky`
+- `python314Packages.ms-active-directory`
+- `python314Packages.pyldapsearch`
+- `python314Packages.pywerview`
+- `python314Packages.radicale-infcloud`
+- `python314Packages.sectools`
+- `pywhisker`
+- `qucs-s`
+- `qucsator-rf`
+- `radicale.tests.radicale` = `calendar-cli.tests.radicale`
+- `radicale`
+- `rnote`
+- `rubiks`
+- `saga`
+- `sage.tests` = `sageWithDoc.tests`
+- `sageWithDoc`
+- `sage`
+- `sccmhunter`
+- `scowl`
+- `smbclient-ng`
+- `smbcrawler`
+- `smbmap`
+- `smbscan`
+- `social-engineer-toolkit`
+- `spearspray`
+- `spraycharles`
+- `squeak`
+- `subedit`
+- `sumorobot-manager`
+- `taskhound`
+- `tests.home-assistant-components.caldav`
+- `tinyscheme.tests.fileIo`
+- `tinyscheme.tests.helpText`
+- `tinyscheme.tests.simple`
+- `tinyscheme`
+- `vice`
+- `vicinae`
+- `wmiexec-pro`
+- `zxtune`
+
+### `aarch64-linux`
+
+❌ → ❌ · 2 packages
+- `linuxKernel.packages.linux_6_1.ax99100`
+- `linuxKernel.packages.linux_6_6.ax99100`
+
+✅ → ✅ · 149 packages (146 unique)
+- `acltoolkit`
+- `ad-ldap-enum`
+- `adcskiller`
+- `adenum`
+- `adidnsdump`
+- `adscan`
+- `apachetomcatscanner`
+- `authentik`
+- `bambuddy`
+- `bloodhound-py`
+- `bwbasic`
+- `calendar-cli`
+- `certi`
+- `certipy`
+- `certsync`
+- `classicube`
+- `clockenstein`
+- `coercer`
+- `conpass`
+- `copyparty-full-buggy`
+- `credwolf`
+- `donpapi`
+- `dos2unix`
+- `dwarf-fortress-packages.soundSense`
+- `edid-generator`
+- `enum4linux-ng`
+- `epson-escpr`
+- `erosmb`
+- `errands`
+- `gtg`
+- `halfempty`
+- `hekatomb`
+- `keepwn`
+- `kerbrute`
+- `kerbwolf`
+- `knowsmore`
+- `krbjack`
+- `ldapdomaindump`
+- `ldapmonitor`
+- `libpgf`
+- `matrix-synapse-plugins.matrix-synapse-ldap3`
+- `mitmproxy`
+- `moonraker.tests.moonraker`
+- `moonraker`
+- `msldapdump`
+- `netexec`
+- `networkminer`
+- `ntlm-challenger`
+- `open-web-calendar.tests.open-web-calendar`
+- `open-web-calendar`
+- `open-webui.tests.open-webui`
+- `open-webui`
+- `openraPackages_2019.engines.bleed`
+- `openraPackages_2019.engines.playtest`
+- `openraPackages_2019.mods.ca`
+- `openraPackages_2019.mods.d2`
+- `openraPackages_2019.mods.dr`
+- `openraPackages_2019.mods.gen`
+- `openraPackages_2019.mods.kknd`
+- `openraPackages_2019.mods.mw`
+- `openraPackages_2019.mods.ra2`
+- `openraPackages_2019.mods.raclassic`
+- `openraPackages_2019.mods.rv`
+- `openraPackages_2019.mods.sp`
+- `openraPackages_2019.mods.ss`
+- `openraPackages_2019.mods.ura`
+- `openraPackages_2019.mods.yr`
+- `openra_2019` = `openraPackages_2019.engines.release`
+- `plann.tests`
+- `plann`
+- `polenum`
+- `powerview`
+- `pre2k`
+- `pygpoabuse`
+- `pyldapsearch`
+- `pysqlrecon`
+- `python313Packages.automx2`
+- `python313Packages.bloodhound`
+- `python313Packages.caldav`
+- `python313Packages.certihound`
+- `python313Packages.certipy-ad`
+- `python313Packages.devpi-ldap`
+- `python313Packages.dploot`
+- `python313Packages.impacket`
+- `python313Packages.jupyterhub-ldapauthenticator`
+- `python313Packages.ldap3-ad-auth`
+- `python313Packages.ldap3`
+- `python313Packages.ldapdomaindump`
+- `python313Packages.lsassy`
+- `python313Packages.masky`
+- `python313Packages.ms-active-directory`
+- `python313Packages.pyldapsearch`
+- `python313Packages.pywerview`
+- `python313Packages.radicale-infcloud`
+- `python313Packages.sectools`
+- `python314Packages.automx2`
+- `python314Packages.bloodhound`
+- `python314Packages.caldav`
+- `python314Packages.certihound`
+- `python314Packages.certipy-ad`
+- `python314Packages.devpi-ldap`
+- `python314Packages.dploot`
+- `python314Packages.impacket`
+- `python314Packages.jupyterhub-ldapauthenticator`
+- `python314Packages.ldap3-ad-auth`
+- `python314Packages.ldap3`
+- `python314Packages.ldapdomaindump`
+- `python314Packages.lsassy`
+- `python314Packages.masky`
+- `python314Packages.ms-active-directory`
+- `python314Packages.pyldapsearch`
+- `python314Packages.pywerview`
+- `python314Packages.radicale-infcloud`
+- `python314Packages.sectools`
+- `pywhisker`
+- `qucs-s`
+- `qucsator-rf`
+- `radicale.tests.radicale` = `calendar-cli.tests.radicale`
+- `radicale`
+- `rnote`
+- `rubiks`
+- `saga`
+- `sage.tests` = `sageWithDoc.tests`
+- `sageWithDoc`
+- `sage`
+- `sccmhunter`
+- `scowl`
+- `smbclient-ng`
+- `smbcrawler`
+- `smbmap`
+- `smbscan`
+- `social-engineer-toolkit`
+- `spearspray`
+- `spraycharles`
+- `subedit`
+- `sumorobot-manager`
+- `taskhound`
+- `tests.home-assistant-components.caldav`
+- `tinyscheme.tests.fileIo`
+- `tinyscheme.tests.helpText`
+- `tinyscheme.tests.simple`
+- `tinyscheme`
+- `vice`
+- `vicinae`
+- `wmiexec-pro`
+- `zxtune`
