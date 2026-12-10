@@ -1,53 +1,21 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tauon: 1.14.0 -> 1.15.1
-Date: Thu, 10 Dec 2026 17:48:13 +0000
-Message-ID: <600440.patch.e5bc498cc44f@nixpkgs.nixlore.dev>
-In-Reply-To: <600440@nixpkgs.nixlore.dev>
-References: <600440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sis: init at 1.0.1
+Date: Thu, 10 Dec 2026 19:40:39 +0000
+Message-ID: <600240.rc4878121126@nixpkgs.nixlore.dev>
+In-Reply-To: <600240.patch.33b8ef4a4550@nixpkgs.nixlore.dev>
+References: <600240@nixpkgs.nixlore.dev> <600240.patch.33b8ef4a4550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440/commits/e5bc498cc44f16b4a509887de6e5e3758dfcd128
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240#discussion_r4878121126
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tauon/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/si/sis/package.nix b/pkgs/by-name/si/sis/package.nix
+> @@ -0,0 +1,36 @@
+> +{
 
-diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-index c21f238c3416..f0bd4595e870 100644
---- a/pkgs/by-name/ta/tauon/package.nix
-+++ b/pkgs/by-name/ta/tauon/package.nix
-@@ -31,14 +31,15 @@
-   pulseaudio,
-   rustPlatform,
-   withDiscordRPC ? true,
-+  withRomaji ? true,
- }:
- let
--  version = "14.0.0";
-+  version = "15.1.1";
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "Tauon";
-     tag = "v${version}";
--    hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
-+    hash = "sha256-zBysTeFC/6m0PYu58P1OPt3cQkaLr+0BaWdUjqSUTKo=";
-   };
- 
-   lrclib-solver = rustPlatform.buildRustPackage {
-@@ -135,9 +136,12 @@ python3Packages.buildPythonApplication {
-       setproctitle
-       tidalapi
-       unidecode
-+      watchdog
-       zeroconf
-     ]
-     ++ lib.optional withDiscordRPC pypresence
-+    # ~400MB with DB
-+    ++ lib.optional withRomaji janome
-     ++ lib.optional stdenv.hostPlatform.isLinux dbus-python;
- 
-   makeWrapperArgs = [
+This looks good.
+
+But do you need to specify a dependency on systemd? Nix runs on distros without systemd such as alpine and void.
