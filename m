@@ -1,23 +1,24 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: 2608 -> 2612, fix updateScript
-Date: Thu, 10 Dec 2026 23:19:39 +0000
-Message-ID: <586798.r6290083755@nixpkgs.nixlore.dev>
-In-Reply-To: <586798@nixpkgs.nixlore.dev>
-References: <586798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nodejs_22: fix flaky test
+Date: Thu, 10 Dec 2026 23:20:35 +0000
+Message-ID: <600550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586798#pullrequestreview-6290083755
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #600282.
 
-I don't think it can build it in the gha nixpkgs review
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-It's just some tests timing out. Builds fine on real machines
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/48379915662/job/148574920344
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600550
+base-commit: 6abd31797a49f33be78e082779cd09c6a317dee7
