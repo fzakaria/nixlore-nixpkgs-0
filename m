@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monkeys-audio: 13.50 -> 13.60
-Date: Thu, 10 Dec 2026 17:49:35 +0000
-Message-ID: <600362.merged.1796924975@nixpkgs.nixlore.dev>
-In-Reply-To: <600362@nixpkgs.nixlore.dev>
-References: <600362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.local-audio-yomichan: fix darwin db init
+Date: Thu, 10 Dec 2026 17:49:46 +0000
+Message-ID: <600400.r6285207033@nixpkgs.nixlore.dev>
+In-Reply-To: <600400@nixpkgs.nixlore.dev>
+References: <600400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600362
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600400#pullrequestreview-6285207033
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2c873f5e7a2658ff8d7979b91b92a3685c629f1.
+Can you use Nix if expressions, so that only the behavior needed for the current platform is used?
