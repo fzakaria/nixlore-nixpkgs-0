@@ -1,54 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tensordict: 0.15.6 -> 0.15.7
-Date: Thu, 10 Dec 2026 16:27:29 +0000
-Message-ID: <600403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tensordict: 0.15.6 -> 0.15.7
+Date: Thu, 10 Dec 2026 16:27:30 +0000
+Message-ID: <600403.patch.2f32ffd427e0@nixpkgs.nixlore.dev>
+In-Reply-To: <600403@nixpkgs.nixlore.dev>
+References: <600403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600403/commits/2f32ffd427e0554393ed8a10c7dd2c0df81d6752
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210162729.ILIACVFf5mf1OYjtD_bRCAipqW2tr1epdkJqgbsW9io@z>
-
 
 Diff: https://github.com/pytorch/tensordict/compare/v0.15.6...v0.15.7
+
 Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.15.7
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600403
-base-commit: d9b1482e4554e8976bda90b60831ed3441fac5ee
+ pkgs/development/python-modules/tensordict/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
+index 5711bcbc279c..dafaa5b91ea3 100644
+--- a/pkgs/development/python-modules/tensordict/default.nix
++++ b/pkgs/development/python-modules/tensordict/default.nix
+@@ -25,14 +25,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "tensordict";
+-  version = "0.15.6";
++  version = "0.15.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pytorch";
+     repo = "tensordict";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1Ss9O3gYBh++dw6SGDdQaunkxmIGlnQ1rW1Pmd+ajSs=";
++    hash = "sha256-btMoRcELxGwLCpYn1VFlSx1mitvQxUiOf5YFqlfsoyo=";
+   };
+ 
+   build-system = [
+@@ -85,6 +85,10 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     # RuntimeError: Failed to initialize cpuinfo!
++    "test_apply_none_buffer[half"
++    "test_apply_none_buffer_and_nested_other[half"
++    "test_apply_none_buffer_and_other[half"
++    "test_apply_none_parameter[half"
+     "test_cast_filter_class_default"
+     "test_cast_filter_inheritance"
+     "test_cast_to"
