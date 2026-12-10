@@ -1,23 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/znc: add maintainers, password tip
-Date: Wed, 09 Dec 2026 11:53:07 +0000
-Message-ID: <86226.rc4856036290@nixpkgs.nixlore.dev>
-In-Reply-To: <86226.patch.30b79a270be1@nixpkgs.nixlore.dev>
-References: <86226@nixpkgs.nixlore.dev> <86226.patch.30b79a270be1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mautrix: unify bridge modules
+Date: Thu, 10 Dec 2026 01:54:56 +0000
+Message-ID: <581772.c7572217255@nixpkgs.nixlore.dev>
+In-Reply-To: <581772@nixpkgs.nixlore.dev>
+References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86226#discussion_r4856036290
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7572217255
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210015456.xYVgNeTlWxp0aOw-Rsflb5IcnUeu9iZ98obrHAKGXAY@z>
 
-> diff --git a/nixos/modules/services/networking/znc/default.nix b/nixos/modules/services/networking/znc/default.nix
-> @@ -173,6 +177,8 @@ in
->                    "##linux" = { Disabled = true; };
->                  };
->                };
-> +              # generate password with
-> +              # nix-shell -p znc --run "znc --makepass"
-
-Although this is the main commit, the other two changes should be 2 separate commits IMO - 3 altogether.
+I've had  thought, given this is such a big rewrite, yuo should consider adding yourself as maintainer to all touched files
