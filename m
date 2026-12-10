@@ -11,5 +11,6 @@ X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210124143.gfIOTVbaNKSN_8tqH5zVDfWmV8ZoxfQyg0gLn5ThBCY@z>
 
-I'd like to have an option to queue a merge in N days unless someone cancels it in the meantime.  (and ping me after the N days if that fails for some reason or ideally also when a merge conflict appears in the meantime)
+I'd like to have an option to queue a merge in N days unless someone cancels it in the meantime, because I just want to get it off my TODO list fast in the typical cases.  (and ping me after the N days if that fails for some reason or ideally also when a merge conflict appears in the meantime)
