@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5-fortran: remove references to gcc-wrapper from runtime closure
-Date: Thu, 10 Dec 2026 17:47:40 +0000
-Message-ID: <600310.r6285168222@nixpkgs.nixlore.dev>
-In-Reply-To: <600310@nixpkgs.nixlore.dev>
-References: <600310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
+Date: Thu, 10 Dec 2026 17:47:45 +0000
+Message-ID: <584100.c7595107805@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600310#pullrequestreview-6285168222
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#issuecomment-7595107805
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+By the way, you could cherry-pick from the @shrb PR and that would preserve them as the author of that commit.
