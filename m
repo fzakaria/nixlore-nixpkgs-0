@@ -1,28 +1,47 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {llvmPackages.{compiler-rt,libcxx,libunwind},windows.mingw_w64}: enable ARM64X
-Date: Thu, 10 Dec 2026 11:49:21 +0000
-Message-ID: <599956.rc4871800891@nixpkgs.nixlore.dev>
-In-Reply-To: <599956.patch.071f2544c212@nixpkgs.nixlore.dev>
-References: <599956@nixpkgs.nixlore.dev> <599956.patch.071f2544c212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spacetimedb: 2.17.0 -> 2.18.0
+Date: Thu, 10 Dec 2026 16:47:34 +0000
+Message-ID: <600416.patch.f8d654f49879@nixpkgs.nixlore.dev>
+In-Reply-To: <600416@nixpkgs.nixlore.dev>
+References: <600416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956#discussion_r4871800891
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600416/commits/f8d654f498796a1a5040f987bb64e8a54edd48c7
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210114921.jIs-4vvk74eUN1LSA8o48l1a-E1PyybY2Q6-Ylfl7Z4@z>
+Message-ID: <20261210164734.lny97mUBA6Dfp_7tb-GVkri7x2WxvQvy5q7xBDqzJbY@z>
 
-> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-> @@ -234,9 +251,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
->      (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
->    ]
-> +  # Build ARM64EC as ARM64X to support applications that want to build for ARM64X.
-> +  ++ lib.optionals (stdenv.hostPlatform.isWindows && stdenv.hostPlatform.isEC) [
-> +    (lib.cmakeFeature "CMAKE_ASM_FLAGS_INIT" "-marm64x")
-> +    (lib.cmakeFeature "CMAKE_C_FLAGS_INIT" "-marm64x")
-> +    (lib.cmakeFeature "CMAKE_CXX_FLAGS_INIT" "-marm64x")
+---
+ pkgs/by-name/sp/spacetimedb/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Is a general case of these flags needed to be added to all programs or just specific programs? Because I am curious if these flags can just be added to the `setup-hook.sh` in cmake?
+diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
+index 42dbf9362b80..9f2df81c5a55 100644
+--- a/pkgs/by-name/sp/spacetimedb/package.nix
++++ b/pkgs/by-name/sp/spacetimedb/package.nix
+@@ -19,20 +19,20 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "spacetimedb";
+-  version = "2.17.0";
++  version = "2.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "clockworklabs";
+     repo = "spacetimedb";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4kX7XAH9HQJLCig0XdiPg6lCPBMsvA4dOwSjOuWW6XA=";
++    hash = "sha256-cSyozSA9G0gxccxlxyZHn8UqsUsPdKcn7GVWBXosJWY=";
+   };
+ 
+   cargoPatches = [
+     ./update-git2.patch
+   ];
+ 
+-  cargoHash = "sha256-meG584VYLvoVYdHdTqg1sP/jYOiXtylmC4koCjuc0i8=";
++  cargoHash = "sha256-OdJM47Eo09MN06ZLEVwzgmTXoT6p6n89i3T/kEebRtw=";
+ 
+   postPatch = ''
+     substituteInPlace crates/cli/src/schema_extract/tests.rs \
