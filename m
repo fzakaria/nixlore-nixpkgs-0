@@ -1,38 +1,51 @@
-From: "proitheus" <me@mail.proitheus.top>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ankiAddons.local-audio-yomichan: fix darwin db init
-Date: Thu, 10 Dec 2026 16:24:36 +0000
-Message-ID: <600400.patch.f8a12f198455@nixpkgs.nixlore.dev>
-In-Reply-To: <600400@nixpkgs.nixlore.dev>
-References: <600400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.linearmodels: 7.0 -> 7.1
+Date: Thu, 10 Dec 2026 16:25:06 +0000
+Message-ID: <600401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600400/commits/f8a12f198455c5ad49a3187eccd8400d19ce7353
-X-GitHub-Login: proItheus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600401
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This plugin will use `$HOME/Library/Application Support/local-audio-yomichan` on darwin as db path, also symlink userfiles there.
----
- pkgs/by-name/an/anki/addons/local-audio-yomichan/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Supersedes #579864 by updating to 7.1 and applying an upstream patch that fixes a regression in aarch64-darwin.
 
-diff --git a/pkgs/by-name/an/anki/addons/local-audio-yomichan/default.nix b/pkgs/by-name/an/anki/addons/local-audio-yomichan/default.nix
-index d2d0de074fad..6f12b794fbf2 100644
---- a/pkgs/by-name/an/anki/addons/local-audio-yomichan/default.nix
-+++ b/pkgs/by-name/an/anki/addons/local-audio-yomichan/default.nix
-@@ -23,9 +23,14 @@ anki-utils.buildAnkiAddon (finalAttrs: {
-     # Addoon expects `user_files` dir at `$XDG_DATA_HOME/local-audio-yomichan`
-     ln -s $PWD/user_files $temp/local-audio-yomichan
- 
-+    # And at `$HOME/Library/Application Support/local-audio-yomichan` on darwin
-+    mkdir -p "$temp/Library/Application Support"
-+    ln -s $PWD/user_files "$temp/Library/Application Support/local-audio-yomichan"
-+
-     PYTHONPATH=$temp \
-     WO_ANKI=1 \
-     XDG_DATA_HOME=$temp \
-+    HOME=$temp \
-     ${lib.getExe python3} -c \
-       "from plugin import db_utils; \
-        db_utils.init_db()"
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600401
+base-commit: 80d45ca4533a7e5c59d047ec28f493194e5dd20f
