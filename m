@@ -1,116 +1,57 @@
-From: "weriomat" <engel@weriomat.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ntfy-sh: tests: add test for postgresql
-Date: Thu, 10 Dec 2026 15:47:13 +0000
-Message-ID: <600385.patch.cff0ecb7af91@nixpkgs.nixlore.dev>
-In-Reply-To: <600385@nixpkgs.nixlore.dev>
-References: <600385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/ntfy-sh: add postgresql db backend
+Date: Thu, 10 Dec 2026 15:47:11 +0000
+Message-ID: <600385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600385/commits/cff0ecb7af91bd668de32ee56414db520a4f7779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600385
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210154711.ZovawrGciuE3QqNuI1MXcBuhUYfnSAvdtdD9SEBLJF4@z>
+
+In this PR, we add support for [PostgreSQL](https://docs.ntfy.sh/config/#postgresql) as the database for ntfy.
+Additionally, a new test is added.
+
+From 27.05 onward, the default installation will use PostgreSQL instead of SQLite.
+If the maintainers decide to keep SQLite as the default, I am happy to adapt this PR.
+Depending on this decision, maybe this should be added to the release notes.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- nixos/tests/all-tests.nix           |  1 +
- nixos/tests/ntfy-sh-postgres.nix    | 52 +++++++++++++++++++++++++++++
- nixos/tests/ntfy-sh.nix             |  1 +
- pkgs/by-name/nt/ntfy-sh/package.nix |  1 +
- 4 files changed, 55 insertions(+)
- create mode 100644 nixos/tests/ntfy-sh-postgres.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e4a285debfab..02e205f813b0 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1331,6 +1331,7 @@ in
-   nscd = runTest ./nscd.nix;
-   nsd = runTest ./nsd.nix;
-   ntfy-sh = runTest ./ntfy-sh.nix;
-+  ntfy-sh-postgres = runTest ./ntfy-sh-postgres.nix;
-   ntfy-sh-migration = handleTest ./ntfy-sh-migration.nix { };
-   ntpd = runTest ./ntpd.nix;
-   ntpd-rs = runTest ./ntpd-rs.nix;
-diff --git a/nixos/tests/ntfy-sh-postgres.nix b/nixos/tests/ntfy-sh-postgres.nix
-new file mode 100644
-index 000000000000..97d77a1fd17c
---- /dev/null
-+++ b/nixos/tests/ntfy-sh-postgres.nix
-@@ -0,0 +1,52 @@
-+{ pkgs, lib, ... }:
-+{
-+  name = "ntfy-sh-postgres";
-+  meta.maintainers = with lib.maintainers; [ weriomat ];
-+
-+  nodes.machine = _: {
-+    services.ntfy-sh.enable = true;
-+    services.ntfy-sh.settings.base-url = "http://localhost:2586";
-+    services.ntfy-sh.database.type = "postgresql";
-+    services.ntfy-sh.settings.auth-default-access = "deny-all";
-+
-+    # By default we write statistics at a 1 minute interval to the DB, this is the lowest this value can go
-+    services.ntfy-sh.settings.manager-interval = "5s";
-+
-+    # Create a user with user:123
-+    services.ntfy-sh.environmentFile = pkgs.writeText "ntfy.env" ''
-+      NTFY_AUTH_USERS='user:$2a$12$W2v7IQhkayvJOYRpg6YEruxj.jUO3R2xQOU7s1vC3HzLLB9gSKJ9.:user'
-+      NTFY_AUTH_ACCESS='user:test:rw'
-+    '';
-+  };
-+
-+  testScript = ''
-+    import json, time
-+
-+    msg = "Test notification"
-+
-+    machine.wait_for_unit("multi-user.target")
-+
-+    machine.wait_for_open_port(2586)
-+
-+    machine.succeed(f"curl -u user:1234 -d '{msg}' localhost:2586/test")
-+
-+    # If we have a user, receive a message
-+    notif = json.loads(machine.succeed("curl -u user:1234 -s localhost:2586/test/json?poll=1"))
-+    assert msg == notif["message"], "Wrong message"
-+
-+    # If we have no user, we should get forbidden, making sure the default access config works
-+    notif = json.loads(machine.succeed("curl -s localhost:2586/test/json?poll=1"))
-+    assert 403 == notif["http"], f"Should return 403, got {notif["http"]}"
-+
-+    # Ntfy takes some time to to increment the counter and write it back to the db
-+    time.sleep(10)
-+
-+    machine.succeed("sudo -u ntfy-sh psql -tAc 'select value from message_stats where value = 1;'")
-+
-+    # We should have logged 1 message
-+    machine.succeed("sudo -u ntfy-sh psql -tAc \"select value from message_stats where key='messages'\" | grep -qx 1")
-+
-+    # The user using the cli has to be able to connect to PostgreSQL
-+    machine.succeed("sudo -u ntfy-sh ntfy user list")
-+  '';
-+}
-diff --git a/nixos/tests/ntfy-sh.nix b/nixos/tests/ntfy-sh.nix
-index 0b5025823454..068341d48083 100644
---- a/nixos/tests/ntfy-sh.nix
-+++ b/nixos/tests/ntfy-sh.nix
-@@ -7,6 +7,7 @@
-     {
-       services.ntfy-sh.enable = true;
-       services.ntfy-sh.settings.base-url = "http://localhost:2586";
-+      services.ntfy-sh.database.type = "sqlite";
- 
-       # Create a user with user:123
-       services.ntfy-sh.environmentFile = pkgs.writeText "ntfy.env" ''
-diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
-index 388a57ad323a..c9b6dcb72e8c 100644
---- a/pkgs/by-name/nt/ntfy-sh/package.nix
-+++ b/pkgs/by-name/nt/ntfy-sh/package.nix
-@@ -88,6 +88,7 @@ buildGoModule (
-     passthru = {
-       updateScript = ./update.sh;
-       tests.ntfy-sh = nixosTests.ntfy-sh;
-+      tests.ntfy-sh-postgres = nixosTests.ntfy-sh-postgres;
-     };
- 
-     meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/600385
+base-commit: 6daa259a126b71eadb1ac9d1f6e14e2540c1b46d
