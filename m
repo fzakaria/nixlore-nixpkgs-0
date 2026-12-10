@@ -1,19 +1,30 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio6: 6.1.7 -> 6.1.10
-Date: Thu, 10 Dec 2026 07:35:33 +0000
-Message-ID: <596705.c7578812334@nixpkgs.nixlore.dev>
-In-Reply-To: <596705@nixpkgs.nixlore.dev>
-References: <596705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspa: 2.0.47 -> 2.0.51
+Date: Thu, 10 Dec 2026 07:35:49 +0000
+Message-ID: <599979.c7578819371@nixpkgs.nixlore.dev>
+In-Reply-To: <599979@nixpkgs.nixlore.dev>
+References: <599979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596705#issuecomment-7578812334
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599979#issuecomment-7578819371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Thanks for this! Please ensure you check all applicable boxes under the `Things done` section.
-> 
-> Is there still problems with this PR ? Thanks.
+@ShamrockLee wants to merge this PR.
 
-No problems. Committers are busy so sometimes it takes a moment. This is why we have `passthru.UpdateScript` for version bumps like this -- [`r-ryantm`](https://github.com/r-ryantm) opens a PR using [`nixpkgs-update`](https://github.com/NixOS/infra/blob/main/non-critical-infra/modules/nixpkgs-update/README.md) (which has a [queue](https://nixpkgs-update-logs.nixos.org/~supervisor/queue.html)) and it allows maintainers to merge the PRs for the packages they maintain using the merge bot upon successful testing. See #591328.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ShamrockLee is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ShamrockLee is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
