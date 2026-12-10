@@ -1,57 +1,52 @@
-From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.linearmodels: 7.0 -> 7.1
-Date: Thu, 10 Dec 2026 16:25:07 +0000
-Message-ID: <600401.patch.4d8e823d855a@nixpkgs.nixlore.dev>
-In-Reply-To: <600401@nixpkgs.nixlore.dev>
-References: <600401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.linearmodels: 7.0 -> 7.1
+Date: Thu, 10 Dec 2026 16:25:06 +0000
+Message-ID: <600401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600401/commits/4d8e823d855a30dd7b734b890b0a9066ad233ba3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600401
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210162506.VGemGiMi9S9PAgAlnzk9ruhrRLfbuEJNLrzYlK5JdCg@z>
+
+Supersedes #579864 by updating to 7.1 and applying an upstream patch that fixes a regression in aarch64-darwin.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/linearmodels/default.nix         | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/linearmodels/default.nix b/pkgs/development/python-modules/linearmodels/default.nix
-index 5e5bceb6daf8..532ca36e097f 100644
---- a/pkgs/development/python-modules/linearmodels/default.nix
-+++ b/pkgs/development/python-modules/linearmodels/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   cython,
-@@ -24,16 +25,24 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "linearmodels";
--  version = "7.0";
-+  version = "7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bashtage";
-     repo = "linearmodels";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/unFszNGaEPsoXDtaS3tsLnsX4A6e7Y88O8pDrf4nKc=";
-+    hash = "sha256-j+W1AHiIX8qTvtGoms8UPBkcniarlTLNACksnlIc7b8=";
-   };
- 
-+  patches = [
-+    # Fix: Fit random effects with two zero variance components
-+    (fetchpatch {
-+      url = "https://github.com/bashtage/linearmodels/commit/7e16f18d4fbcde4fbeca82fd093525a116802fe4.patch";
-+      hash = "sha256-Dj0rRlZFeUOlQSAlNYJAruIS+GvHzT6G/4lXZ8TltrY=";
-+    })
-+  ];
-+
-   # tries to execute linearmodels/_build/git_version.py at build time
-   # which would require keeping the .git tree
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
+GitHub: https://github.com/NixOS/nixpkgs/pull/600401
+base-commit: 80d45ca4533a7e5c59d047ec28f493194e5dd20f
