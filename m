@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxtune: fetch from GitHub
-Date: Thu, 10 Dec 2026 21:35:22 +0000
-Message-ID: <600488.merged.1796938522@nixpkgs.nixlore.dev>
-In-Reply-To: <600488@nixpkgs.nixlore.dev>
-References: <600488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onepassword-sdk: 0.4.0 -> 0.5.0
+Date: Thu, 10 Dec 2026 21:35:39 +0000
+Message-ID: <498584.merged.1796938539@nixpkgs.nixlore.dev>
+In-Reply-To: <498584@nixpkgs.nixlore.dev>
+References: <498584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600488
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498584
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a1c19f87d2af5d6d43b89729057d880ed0bf9ae.
+Merged into master as 427458adf4e81df9e026c31f0dac3e709f41d4fe.
