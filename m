@@ -1,17 +1,15 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: 2.35.0 -> 2.37.0
-Date: Tue, 08 Dec 2026 00:03:49 +0000
-Message-ID: <570843.r6231812959@nixpkgs.nixlore.dev>
-In-Reply-To: <570843@nixpkgs.nixlore.dev>
-References: <570843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
+Date: Thu, 10 Dec 2026 07:03:19 +0000
+Message-ID: <574920.c7578122746@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570843#pullrequestreview-6231812959
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7578122746
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yaaaarn <yaaaarn@users.noreply.github.com>
+Because Bulwark needs it to sign plugins. But I see that it might not always be necessary, e.g. when you have no plugins.
