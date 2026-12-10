@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Xu-jinhua" <Xu-jinhua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_27: 1.27.3 -> 1.27.4
-Date: Thu, 26 Nov 2026 09:45:01 +0000
-Message-ID: <586269.c7188418825@nixpkgs.nixlore.dev>
-In-Reply-To: <586269@nixpkgs.nixlore.dev>
-References: <586269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: fix rendering with non-C numeric locales
+Date: Thu, 10 Dec 2026 02:29:46 +0000
+Message-ID: <539457.c7572870616@nixpkgs.nixlore.dev>
+In-Reply-To: <539457@nixpkgs.nixlore.dev>
+References: <539457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586269#issuecomment-7188418825
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539457#issuecomment-7572870616
+X-GitHub-Login: Xu-jinhua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing special happened really.  It was part of that and thus it is in nixpkgs master for a couple days now.  But the aarch64-linux part of infra has been overloaded (relatively to other platforms), and channels wait for **all** relevant builds to finish, so `nixpkgs-unstable` and `nixos-unstable` may need a couple more days to reach these  changes.
+> ## ❌ `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+> 
+> Command: `nixpkgs-review pr 539457` Commit: [`304ccc71ef04304f9fce698501c25946bea699f5`](https://github.com/NixOS/nixpkgs/commit/304ccc71ef04304f9fce698501c25946bea699f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/304ccc71ef04304f9fce698501c25946bea699f5..pull/539457/head)) Merge: [`a49b501e3ecc56a1cb8cbe66972ade9b51c0b2cf`](https://github.com/NixOS/nixpkgs/commit/a49b501e3ecc56a1cb8cbe66972ade9b51c0b2cf)
+> 
+> Triggered by [@Xu-jinhua](https://github.com/Xu-jinhua) (28753193) Logs: https://github.com/Xu-jinhua/nixpkgs-review-gha/actions/runs/48454419911/attempts/1
+> ### `x86_64-linux`
+> ❌ 1 package failed to build:
+> 
+> 
+> ### `aarch64-linux`
+> ❌ 1 package failed to build:
+> 
+> 
+> ### `x86_64-darwin`
+> 
+> ✅ _No rebuilds_
+> ### `aarch64-darwin`
+> 
+> ✅ _No rebuilds_
+
+GHA failed due to a hash mismatch in the Wayback source.
