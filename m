@@ -1,41 +1,21 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] vte: 0.84.1 -> 0.84.3
-Date: Thu, 10 Dec 2026 21:53:24 +0000
-Message-ID: <600515.patch.9e6732bfab38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] gnome: 51.1 -> 51.2
+Date: Thu, 10 Dec 2026 21:59:45 +0000
+Message-ID: <600515.r6289064658@nixpkgs.nixlore.dev>
 In-Reply-To: <600515@nixpkgs.nixlore.dev>
 References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/9e6732bfab380e5caa9b11ade230ea0536b47f15
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#pullrequestreview-6289064658
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210215945.ql_eUWRWuG6FeyuMa0Go7Xdj1JQYyUEt8FCJXV83Js0@z>
 
-https://gitlab.gnome.org/GNOME/vte/-/compare/0.84.1...0.84.3
----
- pkgs/by-name/vt/vte/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index 83d610078ce5..df4c1c9f9c03 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -39,7 +39,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.84.1";
-+  version = "0.84.3";
- 
-   outputs = [
-     "out"
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
--    hash = "sha256-rKHKqEeK6827HWeJf7NRHrdgHeuuaBDhahW2+iXzGsg=";
-+    hash = "sha256-6zz8zxbTlJVqs/M5EVqiCwxzb/vSedr5gKZg3rcPmF0=";
-   };
- 
-   patches = [
+The PR's base branch is set to `master`, and this PR causes 890 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
