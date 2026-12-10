@@ -1,199 +1,127 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nixosTests.zoom-us: split into a directory of tests
-Date: Thu, 10 Dec 2026 17:36:52 +0000
-Message-ID: <600436.patch.4a96c42b1350@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] nixosTests.zoom-us: test Wayland under Sway
+Date: Thu, 10 Dec 2026 17:36:53 +0000
+Message-ID: <600436.patch.8f5240db43ed@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/4a96c42b135046390956a6e5f87ad725ffefab02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/8f5240db43ed920450c41ce6f622605130ef6aba
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix           |  2 +-
- nixos/tests/zoom-us.nix             | 47 -----------------------------
- nixos/tests/zoom-us/common.nix      |  8 +++++
- nixos/tests/zoom-us/default.nix     |  4 +++
- nixos/tests/zoom-us/helpers.py      | 34 +++++++++++++++++++++
- nixos/tests/zoom-us/x11.nix         | 21 +++++++++++++
- pkgs/by-name/zo/zoom-us/package.nix |  2 +-
- 7 files changed, 69 insertions(+), 49 deletions(-)
- delete mode 100644 nixos/tests/zoom-us.nix
- create mode 100644 nixos/tests/zoom-us/common.nix
- create mode 100644 nixos/tests/zoom-us/default.nix
- create mode 100644 nixos/tests/zoom-us/helpers.py
- create mode 100644 nixos/tests/zoom-us/x11.nix
+ nixos/tests/zoom-us/default.nix |  1 +
+ nixos/tests/zoom-us/helpers.py  |  6 +++
+ nixos/tests/zoom-us/sway.nix    | 76 +++++++++++++++++++++++++++++++++
+ 3 files changed, 83 insertions(+)
+ create mode 100644 nixos/tests/zoom-us/sway.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 87357699ca2c..20e00e396f2c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -2109,7 +2109,7 @@ in
-   zipline = runTest ./zipline.nix;
-   zoneminder = runTest ./zoneminder.nix;
-   zookeeper = runTest ./zookeeper.nix;
--  zoom-us = runTest ./zoom-us.nix;
-+  zoom-us = import ./zoom-us { inherit runTest; };
-   zram-generator = runTest ./zram-generator.nix;
-   zrepl = runTest ./zrepl.nix;
-   zwave-js = runTest ./zwave-js.nix;
-diff --git a/nixos/tests/zoom-us.nix b/nixos/tests/zoom-us.nix
-deleted file mode 100644
-index 5113453845eb..000000000000
---- a/nixos/tests/zoom-us.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{ pkgs, ... }:
--{
--  name = "zoom-us";
--  meta = { inherit (pkgs.zoom-us.meta) maintainers; };
--
--  nodes.machine = {
--    imports = [ ./common/x11.nix ];
--    programs.zoom-us.enable = true;
--  };
--
--  testScript = ''
--    import time
--    from datetime import timedelta
--
--    machine.succeed("which zoom")  # fail early if this is missing
--    machine.wait_for_x()
--    machine.execute("zoom > /tmp/zoom-us.log 2>&1 & echo $! > /tmp/zoom-us.pid")
--
--    def has_zoom_window():
--        return any("Zoom Workplace" in name for name in machine.get_window_names())
--
--    # Zoom should open its main window shortly after startup. Poll for it, but
--    # stop as soon as the launcher process exits (for example because of a
--    # missing shared library) instead of waiting for the whole window timeout.
--    deadline = time.time() + 120
--    while not has_zoom_window():
--        if machine.execute("kill -0 $(cat /tmp/zoom-us.pid)")[0] != 0:
--            raise Exception(
--                "zoom exited before opening its main window:\n"
--                + machine.execute("cat /tmp/zoom-us.log")[1]
--            )
--        if time.time() > deadline:
--            raise Exception(
--                "timed out waiting for the Zoom Workplace window:\n"
--                + machine.execute("cat /tmp/zoom-us.log")[1]
--            )
--        time.sleep(1)
--
--    # The window should stay open for a while instead of crashing on startup.
--    machine.sleep(duration=timedelta(seconds=20))
--    if not has_zoom_window():
--        raise Exception(
--            "the Zoom Workplace window disappeared shortly after startup:\n"
--            + machine.execute("cat /tmp/zoom-us.log")[1]
--        )
--  '';
--}
-diff --git a/nixos/tests/zoom-us/common.nix b/nixos/tests/zoom-us/common.nix
-new file mode 100644
-index 000000000000..4d2db7fff628
---- /dev/null
-+++ b/nixos/tests/zoom-us/common.nix
-@@ -0,0 +1,8 @@
-+{ lib, pkgs, ... }:
-+{
-+  meta = { inherit (pkgs.zoom-us.meta) maintainers; };
-+
-+  nodes.machine.programs.zoom-us.enable = true;
-+
-+  testScript = lib.mkBefore (lib.readFile ./helpers.py);
-+}
 diff --git a/nixos/tests/zoom-us/default.nix b/nixos/tests/zoom-us/default.nix
-new file mode 100644
-index 000000000000..c976e3aa8623
---- /dev/null
+index c976e3aa8623..2ca35df419ae 100644
+--- a/nixos/tests/zoom-us/default.nix
 +++ b/nixos/tests/zoom-us/default.nix
-@@ -0,0 +1,4 @@
-+{ runTest, ... }:
-+{
-+  x11 = runTest ./x11.nix;
-+}
+@@ -1,4 +1,5 @@
+ { runTest, ... }:
+ {
++  sway = runTest ./sway.nix;
+   x11 = runTest ./x11.nix;
+ }
 diff --git a/nixos/tests/zoom-us/helpers.py b/nixos/tests/zoom-us/helpers.py
-new file mode 100644
-index 000000000000..22512e542262
---- /dev/null
+index 22512e542262..a9451a83f9ce 100644
+--- a/nixos/tests/zoom-us/helpers.py
 +++ b/nixos/tests/zoom-us/helpers.py
-@@ -0,0 +1,34 @@
-+import time
-+from datetime import timedelta
-+
-+ZOOM_LOG = "/tmp/zoom-us.log"
-+ZOOM_PID = "/tmp/zoom-us.pid"
-+ZOOM_WINDOW = "Zoom Workplace"
-+ZOOM_COMMAND = f"zoom > {ZOOM_LOG} 2>&1 & echo $! > {ZOOM_PID}"
+@@ -32,3 +32,9 @@ def check_zoom_stays_up(find_window):
+     machine.sleep(duration=timedelta(seconds=20))
+     if find_window() is None:
+         raise zoom_failure(f"the {ZOOM_WINDOW} window disappeared shortly after startup")
 +
 +
-+def zoom_failure(message):
-+    return Exception(f"{message}:\n" + machine.execute(f"cat {ZOOM_LOG}")[1])
-+
-+
-+def zoom_running():
-+    return machine.execute(f"kill -0 $(cat {ZOOM_PID})")[0] == 0
-+
-+
-+def wait_for_zoom_window(find_window, timeout=120):
-+    deadline = time.monotonic() + timeout
-+    while (window := find_window()) is None:
-+        # Fail fast, e.g. on a missing library, instead of waiting out the timeout.
-+        if not zoom_running():
-+            raise zoom_failure("zoom exited before opening its main window")
-+        if time.monotonic() > deadline:
-+            raise zoom_failure(f"timed out waiting for the {ZOOM_WINDOW} window")
-+        time.sleep(1)
-+    return window
-+
-+
-+def check_zoom_stays_up(find_window):
-+    # Catch crashes shortly after startup.
-+    machine.sleep(duration=timedelta(seconds=20))
-+    if find_window() is None:
-+        raise zoom_failure(f"the {ZOOM_WINDOW} window disappeared shortly after startup")
-diff --git a/nixos/tests/zoom-us/x11.nix b/nixos/tests/zoom-us/x11.nix
++def stop_zoom():
++    # Anchored so that it doesn't match this shell.
++    machine.succeed("pkill -f '^/opt/zoom/' || true")
++    machine.wait_until_fails(f"kill -0 $(cat {ZOOM_PID})")
+diff --git a/nixos/tests/zoom-us/sway.nix b/nixos/tests/zoom-us/sway.nix
 new file mode 100644
-index 000000000000..a4358114383d
+index 000000000000..92cd1ca13126
 --- /dev/null
-+++ b/nixos/tests/zoom-us/x11.nix
-@@ -0,0 +1,21 @@
++++ b/nixos/tests/zoom-us/sway.nix
+@@ -0,0 +1,76 @@
 +{
-+  name = "zoom-us-x11";
++  name = "zoom-us-sway";
 +
 +  imports = [ ./common.nix ];
 +
 +  nodes.machine = {
-+    imports = [ ../common/x11.nix ];
++    imports = [ ../common/user-account.nix ];
++
++    services.getty.autologinUser = "alice";
++    # Zoom checks XDG_SESSION_TYPE, which a display manager would set.
++    programs.bash.loginShellInit = ''
++      if [ "$(tty)" = "/dev/tty1" ]; then
++        export XDG_SESSION_TYPE=wayland
++        exec sway
++      fi
++    '';
++
++    programs.sway.enable = true;
++    environment.variables = {
++      SWAYSOCK = "/tmp/sway-ipc.sock";
++      # The GLES2 renderer doesn't work inside the VM.
++      WLR_RENDERER = "pixman";
++    };
++
++    # Sway doesn't start with the default `-vga std`.
++    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
++    virtualisation.memorySize = 2048;
 +  };
 +
 +  testScript = ''
++    import json
++    import shlex
++
++    ZOOM_CONF = "~alice/.config/zoomus.conf"
++
++
++    def swaymsg(*args):
++        command = shlex.join(["swaymsg", *args])
++        return machine.succeed(f"su - alice -c {shlex.quote(command)}")
++
++
++    def walk(node):
++        yield node
++        for child in node.get("nodes", []) + node.get("floating_nodes", []):
++            yield from walk(child)
++
++
 +    def find_zoom_window():
-+        return next((n for n in machine.get_window_names() if ZOOM_WINDOW in n), None)
++        tree = json.loads(swaymsg("-t", "get_tree"))
++        return next((n for n in walk(tree) if ZOOM_WINDOW in (n.get("name") or "")), None)
 +
-+    machine.succeed("which zoom")  # fail early if this is missing
-+    machine.wait_for_x()
-+    machine.execute(ZOOM_COMMAND)
 +
-+    wait_for_zoom_window(find_zoom_window)
-+    check_zoom_stays_up(find_zoom_window)
++    def run_zoom(expected_shell):
++        swaymsg("exec", ZOOM_COMMAND)
++        wait_for_zoom_window(find_zoom_window)
++        check_zoom_stays_up(find_zoom_window)
++        shell = find_zoom_window()["shell"]
++        stop_zoom()
++        if shell != expected_shell:
++            raise Exception(f"expected the {ZOOM_WINDOW} window to use {expected_shell}, not {shell}")
++
++
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_file("/run/user/1000/wayland-1")
++    machine.wait_for_file("/tmp/sway-ipc.sock")
++
++    with subtest("Zoom runs under XWayland by default"):
++        run_zoom("xwayland")
++        machine.succeed(f"grep -qx xwayland=true {ZOOM_CONF}")
++
++    with subtest("Zoom runs natively on Wayland with xwayland=false"):
++        # Zoom ignores QT_QPA_PLATFORM=wayland.
++        machine.succeed(f"sed -i 's/^xwayland=true$/xwayland=false/' {ZOOM_CONF}")
++        run_zoom("xdg_shell")
 +  '';
 +}
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 624872e803ca..0fe22dba5061 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -130,7 +130,7 @@ let
-     dontPatchELF = true;
- 
-     passthru.updateScript = ./update.sh;
--    passthru.tests.nixos-module = nixosTests.zoom-us;
-+    passthru.tests = nixosTests.zoom-us;
- 
-     meta = {
-       homepage = "https://zoom.us/";
