@@ -1,55 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] phpPackages.psalm: 7.24.0 -> 7.32.0
-Date: Thu, 10 Dec 2026 17:36:25 +0000
-Message-ID: <600436.patch.3ff9fbeddcd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] labymod-launcher: 3.2.2 -> 3.2.4
+Date: Thu, 10 Dec 2026 17:36:26 +0000
+Message-ID: <600436.patch.a61cf39ca7d0@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/3ff9fbeddcd404eb6d4f7f7511d06059872245aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/a61cf39ca7d0292b3891a8466db367c6ad4f0c06
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/psalm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/la/labymod-launcher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
-index f893e4db4b0d..111d20cb6110 100644
---- a/pkgs/development/php-packages/psalm/default.nix
-+++ b/pkgs/development/php-packages/psalm/default.nix
-@@ -10,20 +10,20 @@
+diff --git a/pkgs/by-name/la/labymod-launcher/package.nix b/pkgs/by-name/la/labymod-launcher/package.nix
+index 975d031b8777..f4d03b178b41 100644
+--- a/pkgs/by-name/la/labymod-launcher/package.nix
++++ b/pkgs/by-name/la/labymod-launcher/package.nix
+@@ -6,11 +6,11 @@
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "psalm";
--  version = "7.24.0";
-+  version = "7.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "vimeo";
-     repo = "psalm";
-     tag = finalAttrs.version;
--    hash = "sha256-Vlxqdtd2t/SJ+znwIlImXZy9EMn3lsuyYgcvkGgCpEM=";
-+    hash = "sha256-1yq+Bg1oySTRQ3kVAAl4U8bqe2Qu7Zztseyf8r8NTzY=";
+ appimageTools.wrapType2 (finalAttrs: {
+   pname = "labymod-launcher";
+-  version = "3.2.2";
++  version = "3.2.4";
+   src = fetchurl {
+     name = "labymod-launcher";
+     url = "https://releases.r2.labymod.net/launcher/stable/linux/x64/LabyMod%20Launcher-${finalAttrs.version}-x86_64.AppImage";
+-    hash = "sha256-bwr6dNovZnsNpp4uZ15ofuxmvmUwo0LcBqV0ZFvamGI=";
++    hash = "sha256-u7OPjCiDx3VxhsauNvzWLXAb5oLrl2bRKWS4g2GJJ+U=";
    };
  
-   composerLock = runCommand "composer.lock" { } ''
-     ${lib.getExe php} -r '$phar = new Phar("${finalAttrs.passthru.psalm-phar}"); $phar->extractTo(".", "composer.lock");'
-     cp composer.lock $out
-   '';
--  vendorHash = "sha256-m63nzrasVexzAy8fHpzqV1CElRctJdurAxusgxrmsEI=";
-+  vendorHash = "sha256-eViyvIXkFCH3vZXDKSuWOqa6TKPcFoZfqockuTBw4Lg=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-@@ -32,7 +32,7 @@ php.buildComposerProject2 (finalAttrs: {
-     # The PHAR file is only required to get the `composer.lock` file
-     psalm-phar = fetchurl {
-       url = "https://github.com/vimeo/psalm/releases/download/${finalAttrs.version}/psalm.phar";
--      hash = "sha256-ME1Sv7kL630MC2muRfJI6w0ecLkPQvB/rbe6pE0EVNg=";
-+      hash = "sha256-mxC0KtSwD2vvxynzUVkkB6EHsfT3q12952V0W9Cc80c=";
-     };
-     updateScript = nix-update-script {
-       extraArgs = [
+   extraInstallCommands = ''
