@@ -1,23 +1,29 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright-chromium: init at 156.0.8078.4
-Date: Thu, 10 Dec 2026 10:40:33 +0000
-Message-ID: <572572.c7583257896@nixpkgs.nixlore.dev>
-In-Reply-To: <572572@nixpkgs.nixlore.dev>
-References: <572572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_12: fix CVE-2026-145650
+Date: Thu, 10 Dec 2026 10:40:45 +0000
+Message-ID: <600266.rc4871002680@nixpkgs.nixlore.dev>
+In-Reply-To: <600266.patch.e86c1af42511@nixpkgs.nixlore.dev>
+References: <600266@nixpkgs.nixlore.dev> <600266.patch.e86c1af42511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572#issuecomment-7583257896
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600266#discussion_r4871002680
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this! Before going further, I wanted to check what you actually need. I'm hesitant to add a top-level package that wraps playwright's internal browser layout. It makes the per-arch directory structure a public interface, and the version lags Chrome stable, which runs into the browser maintainership policy.
+> diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+> @@ -56,6 +57,18 @@ let
+>        version = "12.9.0";
+>        srcHash = "sha256-lcs9nh9GIKfy5QYabUCj/pIpePAjLeeKBlu4UKm8zgM=";
+>        cargoHash = "sha256-Kyow1HuClzc8qBh1GUUaboOB28ut321hUNVSzctyKEE=";
+> +      patches = [
+> +        (fetchpatch {
+> +          name = "CVE-2026-145650.patch";
+> +          url = "https://github.com/pnpm/pnpm/commit/6bfdae0fbb280b0774e1e8a2cf75932692e81cf8.patch";
 
-On Darwin, `google-chrome` is already packaged, and I've confirmed it works with chrome-devtools-mcp on aarch64-darwin:
+To avoid changes to the patch, we should add `full_index=1`
 
+```suggestion
+          url = "https://github.com/pnpm/pnpm/commit/6bfdae0fbb280b0774e1e8a2cf75932692e81cf8.patch?full_index=1";
 ```
-npx chrome-devtools-mcp@latest --executablePath "${google-chrome}/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-```
-
-Would that cover your use case? Or do you specifically need the Playwright-pinned Chrome (e.g. to match your Playwright tests)? If it's the latter, I'd rather expose the executable path as a passthru on `playwright-driver.components.chromium` than add a new package.
