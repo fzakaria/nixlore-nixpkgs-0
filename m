@@ -1,17 +1,50 @@
-From: "oynqr" <oynqr@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Thu, 10 Dec 2026 10:45:36 +0000
-Message-ID: <552103.c7583382784@nixpkgs.nixlore.dev>
-In-Reply-To: <552103@nixpkgs.nixlore.dev>
-References: <552103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/polkit: reload instead of restart on system path change
+Date: Thu, 10 Dec 2026 10:46:36 +0000
+Message-ID: <600279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7583382784
-X-GitHub-Login: oynqr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600279
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd just like to chime in that I successfully migrated my `0.15` setup to `1.x` (through `0.16`) using this module. I encountered some minor paper-cuts, but nothing caused by this module itself.
-The migration failed on the first attempt, because there was still leftover account data from declaratively configured accounts, which were since removed from the configuration. I had to manually delete them while still on `0.15` to go forward with the migration.
-Overall, I'm really happy with the new setup and post-quantum crypto nearly everywhere. Thank you for the module!
+This should make run0 a lot more user-friendly by not clearing all cached authentications whenever something in `/run/current-system/sw` changes. See #571880
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600279
+base-commit: 4ef383d62c58cd0ff1bdb8aafa1be7c930518173
