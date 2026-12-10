@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode: 1.149.0 -> 1.150.0
-Date: Thu, 10 Dec 2026 04:23:49 +0000
-Message-ID: <599805.merged.1796876629@nixpkgs.nixlore.dev>
-In-Reply-To: <599805@nixpkgs.nixlore.dev>
-References: <599805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] warpgate: 0.30.6 -> 0.32.0
+Date: Thu, 10 Dec 2026 04:24:01 +0000
+Message-ID: <600143.c7574955870@nixpkgs.nixlore.dev>
+In-Reply-To: <600143@nixpkgs.nixlore.dev>
+References: <600143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599805
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600143#issuecomment-7574955870
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 913fe120fd118f7529a75461e2d050a6ce7339a4.
+ref #599265
