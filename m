@@ -1,17 +1,15 @@
-From: "thomwiggers" <thomwiggers@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: 2025-final -> 2026.20261101
-Date: Thu, 10 Dec 2026 16:15:33 +0000
-Message-ID: <582441.rc4875453655@nixpkgs.nixlore.dev>
-In-Reply-To: <582441.patch.d84912bf2bcb@nixpkgs.nixlore.dev>
-References: <582441@nixpkgs.nixlore.dev> <582441.patch.d84912bf2bcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thrive: init at 1.6.0
+Date: Thu, 10 Dec 2026 16:16:33 +0000
+Message-ID: <521762.c7592510356@nixpkgs.nixlore.dev>
+In-Reply-To: <521762@nixpkgs.nixlore.dev>
+References: <521762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582441#discussion_r4875453655
-X-GitHub-Login: thomwiggers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#issuecomment-7592510356
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-
-this now comes from `core-big.dev`
+Hello. I'm on the thrive devteam and also use NixOS. While I've avoided packaging thrive myself due to the complexity of packaging anything with godot, I am willing to become an additional maintainer if you want.
