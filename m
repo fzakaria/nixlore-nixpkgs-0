@@ -1,15 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 02:57:16 +0000
-Message-ID: <600133.c7573371589@nixpkgs.nixlore.dev>
-In-Reply-To: <600133@nixpkgs.nixlore.dev>
-References: <600133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gecode: 6.6.1 -> 6.6.2
+Date: Thu, 10 Dec 2026 02:57:31 +0000
+Message-ID: <599907.merged.1796871451@nixpkgs.nixlore.dev>
+In-Reply-To: <599907@nixpkgs.nixlore.dev>
+References: <599907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#issuecomment-7573371589
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599907
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thetayloredman here's the combined helper :)
+Merged into master as 97f761cc29fc8eefa33fc5481b4e6e91e0fba6a0.
