@@ -1,39 +1,15 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/cosmic: add cosmic-theme-bundles
-Date: Thu, 10 Dec 2026 18:19:49 +0000
-Message-ID: <600449.patch.260a539d25f6@nixpkgs.nixlore.dev>
-In-Reply-To: <600449@nixpkgs.nixlore.dev>
-References: <600449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.mailparse: 3.2.1 -> 3.2.2
+Date: Thu, 10 Dec 2026 18:20:08 +0000
+Message-ID: <600227.merged.1796926808@nixpkgs.nixlore.dev>
+In-Reply-To: <600227@nixpkgs.nixlore.dev>
+References: <600227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600449/commits/260a539d25f6712447ded2b6808c1879bb633455
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600227
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also link /share/icons as cosmic-theme-bundles has some icons
----
- nixos/modules/services/desktop-managers/cosmic.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-index cab8cfb9fd4a..f5efb937646c 100644
---- a/nixos/modules/services/desktop-managers/cosmic.nix
-+++ b/nixos/modules/services/desktop-managers/cosmic.nix
-@@ -77,6 +77,7 @@ in
-       "/share/cosmic"
-       "/share/cosmic-layouts"
-       "/share/cosmic-themes"
-+      "/share/icons"
-     ];
-     environment.systemPackages = utils.removePackagesByName (
-       corePkgs
-@@ -94,6 +95,7 @@ in
-           cosmic-reader
-           cosmic-screenshot
-           cosmic-term
-+          cosmic-theme-bundles
-           cosmic-viewer
-           cosmic-wallpapers
-           cosmic-sound-theme
+Merged into master as bf961ac608e7b6ce349a8f291524bc8ce57ccc63.
