@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: 8.1.18 -> 8.1.20
-Date: Thu, 10 Dec 2026 06:24:01 +0000
-Message-ID: <600169.merged.1796883841@nixpkgs.nixlore.dev>
-In-Reply-To: <600169@nixpkgs.nixlore.dev>
-References: <600169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cliproxyapi: 8.1.18 -> 8.1.20
+Date: Thu, 10 Dec 2026 06:24:26 +0000
+Message-ID: <600181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600181
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52e3a195c67ece165a79d14733756e51896b50ed.
+Bot-based backport to `release-26.11`, triggered by a label in #600169.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600181
+base-commit: af84a6d07a0c84d83855e0bd1dd22e173a3b17b0
