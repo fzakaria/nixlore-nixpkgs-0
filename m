@@ -1,16 +1,54 @@
-From: "Bestest-Coder" <Bestest-Coder@users.noreply.github.com>
+From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blender: executable pointed to by bpy.app.binary_path cannot access numpy/requests/etc
-Date: Thu, 10 Dec 2026 00:54:08 +0000
-Message-ID: <421080.c7571048770@nixpkgs.nixlore.dev>
-In-Reply-To: <421080@nixpkgs.nixlore.dev>
-References: <421080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fiio-k7-udev-rules: init at `unstable-2026-12-10`
+Date: Thu, 10 Dec 2026 00:52:05 +0000
+Message-ID: <600111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421080#issuecomment-7571048770
-X-GitHub-Login: Bestest-Coder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111
+X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210005408.6Z6CCgdEWnl6lcxuZTfUH6SqLjZ47YfFnSL-ohEZqHU@z>
+Message-ID: <20261210005205.aYZJ40dhhp3nhq1YjuHfYO8K_u9ThkiTVvI1oBcPTKA@z>
 
-I can confirm this still exists on nixpkgs 26.11 (although I am on unstable) and blender 5.2.3, as this error happens with some addons. I am not very knowledgeable on how the wrappers work, so maybe there is a way to ensure the `PYTHONPATH` gets passed to subprocesses
+fixes some default linux handling incomaptibilities with the fiio-k7 dac.
+
+e.g. repeated unnecessary attempts at power cycling the device, audio failure on system suspend / wake-up
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600111
+base-commit: 284bfaf2e694632347750e9eda3266712d68de4e
