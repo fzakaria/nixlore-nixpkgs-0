@@ -1,10 +1,12 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beamPackages.expert: 0.2.4 -> 0.2.6
-Date: Thu, 10 Dec 2026 16:46:53 +0000
-Message-ID: <600415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beamPackages.expert: 0.2.4 -> 0.2.6
+Date: Thu, 10 Dec 2026 16:46:54 +0000
+Message-ID: <600415.patch.971b99b3dee7@nixpkgs.nixlore.dev>
+In-Reply-To: <600415@nixpkgs.nixlore.dev>
+References: <600415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600415/commits/971b99b3dee770f56956a5744810dd09ba2bf85c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/expert-lsp/expert/compare/v0.2.4...v0.2.6
 
 Changelog: https://github.com/expert-lsp/expert/blob/v0.2.6/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600415
-base-commit: 736f931797a4fc5a340979c80306c48dfe586743
+ pkgs/development/beam-modules/expert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/expert/default.nix b/pkgs/development/beam-modules/expert/default.nix
+index 39074d2adebe..8cf09d3df5d6 100644
+--- a/pkgs/development/beam-modules/expert/default.nix
++++ b/pkgs/development/beam-modules/expert/default.nix
+@@ -9,13 +9,13 @@
+ 
+ mixRelease (finalAttrs: {
+   pname = "expert";
+-  version = "0.2.4";
++  version = "0.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "expert-lsp";
+     repo = "expert";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AV1s6RhG54D4Juij7uRa/zeGgoa2t0MdaA73hrkL2QE=";
++    hash = "sha256-HyHixGRbaQOAKB+/gUTNl40Y3Zs2kyXI6fgP3KFLX4A=";
+   };
+ 
+   mixFodDeps = fetchMixDeps {
