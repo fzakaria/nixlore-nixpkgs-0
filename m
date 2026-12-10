@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eleinah" <eleinah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.colcon-ros-domain-id-coordinator: 0.2.4 -> 0.2.5
-Date: Thu, 10 Dec 2026 17:37:38 +0000
-Message-ID: <600436.patch.07edb2c34728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] bitwig-studio-beta: init at 6.2 Beta 1
+Date: Thu, 10 Dec 2026 21:19:59 +0000
+Message-ID: <600436.c7600796021@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/07edb2c34728854b9cd342c3d5134d6685c1805a
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#issuecomment-7600796021
+X-GitHub-Login: eleinah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210211959.BF_dN-o3UFGPt7YmPoPQoCujVwb_YjDU6YGOuEvtcXs@z>
 
----
- .../colcon-ros-domain-id-coordinator/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm a fan of this, thanks @bfortz! I've had this in my mind for some time and was using an overlay here and there to test out beta versions myself. I'll do a more thorough review when I get home and free up after some evening activities.
 
-diff --git a/pkgs/development/python-modules/colcon-ros-domain-id-coordinator/default.nix b/pkgs/development/python-modules/colcon-ros-domain-id-coordinator/default.nix
-index 7fd25130331d..732b659f04b0 100644
---- a/pkgs/development/python-modules/colcon-ros-domain-id-coordinator/default.nix
-+++ b/pkgs/development/python-modules/colcon-ros-domain-id-coordinator/default.nix
-@@ -13,14 +13,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "colcon-ros-domain-id-coordinator";
--  version = "0.2.4";
-+  version = "0.2.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "colcon";
-     repo = "colcon-ros-domain-id-coordinator";
-     tag = finalAttrs.version;
--    hash = "sha256-B7BBBng/fODqVtneVgjoPgU6Cyon66PQa2QcGuRLfFU=";
-+    hash = "sha256-7h2VPxUXN+r9aYgH1JHxPyDBkn4fBI2aGE+PHOROk1M=";
-   };
-   build-system = [ setuptools ];
- 
+I know we'll need to do some tweaking to `passthru.updateScript` since it doesn't list beta releases on https://bitwig.com/download which is how stable is scraping it.
