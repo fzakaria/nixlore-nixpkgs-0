@@ -1,17 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Fri, 04 Dec 2026 10:23:25 +0000
-Message-ID: <535735.c7408640454@nixpkgs.nixlore.dev>
-In-Reply-To: <535735@nixpkgs.nixlore.dev>
-References: <535735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zircolite: 4.9.0 -> 4.10.2
+Date: Thu, 10 Dec 2026 13:56:38 +0000
+Message-ID: <600324.r6281181666@nixpkgs.nixlore.dev>
+In-Reply-To: <600324@nixpkgs.nixlore.dev>
+References: <600324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-7408640454
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600324#pullrequestreview-6281181666
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://fzakaria.com/2026/12/03/stop-linking-by-symbol
+Approved.
 
-https://github.com/wild-linker/wild/issues/3134
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
