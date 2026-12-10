@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] adminer: 6.3.0 -> 6.3.1
-Date: Thu, 10 Dec 2026 00:25:36 +0000
-Message-ID: <600108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adminer: 6.3.0 -> 6.3.1
+Date: Thu, 10 Dec 2026 00:25:37 +0000
+Message-ID: <600108.patch.9f5e1c662b94@nixpkgs.nixlore.dev>
+In-Reply-To: <600108@nixpkgs.nixlore.dev>
+References: <600108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600108/commits/9f5e1c662b94ac0f8c1682a7bd6bb0c868f5ac80
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592479.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/vrana/adminer/compare/v6.3.0...v6.3.1
+(cherry picked from commit e53a6301197447de7f310524fccaf925881695d7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600108
-base-commit: 9993c90bd3c74288ff1634f68ad8209f13286001
+ pkgs/by-name/ad/adminer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adminer/package.nix b/pkgs/by-name/ad/adminer/package.nix
+index 38317a1463e5..ce20bc1b8221 100644
+--- a/pkgs/by-name/ad/adminer/package.nix
++++ b/pkgs/by-name/ad/adminer/package.nix
+@@ -9,12 +9,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "adminer";
+-  version = "6.3.0";
++  version = "6.3.1";
+ 
+   # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
+   src = fetchurl {
+     url = "https://github.com/vrana/adminer/releases/download/v${finalAttrs.version}/adminer-${finalAttrs.version}.zip";
+-    hash = "sha256-EebiRCrhqKsalcYy7/WCc65BKch72CJM4o3R7uAc3U8=";
++    hash = "sha256-QR/oifyH5JOmyZrs0O0OWkgr1yt87GFLQLZqBlz2OWo=";
+   };
+ 
+   nativeBuildInputs = [
