@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.90.1 -> 2.90.2
-Date: Thu, 10 Dec 2026 23:37:02 +0000
-Message-ID: <600553.r6290270770@nixpkgs.nixlore.dev>
-In-Reply-To: <600553@nixpkgs.nixlore.dev>
-References: <600553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: 0.64.7 -> 0.64.8
+Date: Thu, 10 Dec 2026 23:37:07 +0000
+Message-ID: <600507.merged.1796945827@nixpkgs.nixlore.dev>
+In-Reply-To: <600507@nixpkgs.nixlore.dev>
+References: <600507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600553#pullrequestreview-6290270770
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600507
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 24873 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 7ee00fc69c4966da91a456ed78553e962b6fe2ca.
