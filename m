@@ -1,22 +1,18 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cvc5: use mold instead of ld.gold
-Date: Thu, 10 Dec 2026 09:41:44 +0000
-Message-ID: <600258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddnet: use mold over ld.gold
+Date: Thu, 10 Dec 2026 09:50:07 +0000
+Message-ID: <600261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600261
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210094144.LL1nMhzbdoUgPPeMLNcO7f5LDwKBA2l1MtF09wSokIc@z>
+Message-ID: <20261210095007.1ndTbGo7GUC1oEtvRJfJmahuouRZaOr1FKD0fl0ne7U@z>
 
-cvc5 prefers the mold linker to ld.gold, and GNU gold is deprecated. Just making `mold` available is enough to get cvc5 to use it.
-
-> \# Use ld.mold if available, otherwise use ld.lld if available, otherwise
-> \# use ld.gold if available (unless ASan is enabled).
-
-https://github.com/cvc5/cvc5/blob/6f1703f134689f4ae1389d642883602fa7fd789e/CMakeLists.txt#L321
+The build tries mold, lld, then ld.gold. GNU gold is deprecated so provide mold.
+Logic is [here](https://github.com/ddnet/ddnet/blob/a5bc19b55ce06fb1192b537b14dfe9f3c9390982/CMakeLists.txt#L298)
 
 Part of #450815
 
@@ -55,5 +51,5 @@ Part of #450815
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600258
-base-commit: 402d2096a638424a08d8c7caa3a58b3b3f6dac9c
+GitHub: https://github.com/NixOS/nixpkgs/pull/600261
+base-commit: 4df7998525a6938cad688c49f34012ce45292a65
