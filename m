@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio6: 6.1.7 -> 6.1.10
-Date: Thu, 10 Dec 2026 19:58:14 +0000
-Message-ID: <596705.merged.1796932694@nixpkgs.nixlore.dev>
-In-Reply-To: <596705@nixpkgs.nixlore.dev>
-References: <596705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.12.4 -> 1.12.5
+Date: Thu, 10 Dec 2026 19:58:58 +0000
+Message-ID: <599830.c7598678106@nixpkgs.nixlore.dev>
+In-Reply-To: <599830@nixpkgs.nixlore.dev>
+References: <599830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596705
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599830#issuecomment-7598678106
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd0b0da11bce29ca63cfeb818d6967bb62c0dc81.
+Related to #598096
