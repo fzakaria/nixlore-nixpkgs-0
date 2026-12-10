@@ -1,36 +1,44 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mypaint: fix build
-Date: Thu, 10 Dec 2026 14:31:23 +0000
-Message-ID: <600361.patch.1a671df1ac3b@nixpkgs.nixlore.dev>
-In-Reply-To: <600361@nixpkgs.nixlore.dev>
-References: <600361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
+Date: Thu, 10 Dec 2026 14:32:24 +0000
+Message-ID: <587981.c7589369471@nixpkgs.nixlore.dev>
+In-Reply-To: <587981@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600361/commits/1a671df1ac3bd25f6357f9eb426370f0b92a15ed
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#issuecomment-7589369471
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix copied from
-https://github.com/NixOS/nixpkgs/pull/573723#issuecomment-7467249757,
-thanks UlyssesZh!
----
- pkgs/by-name/my/mypaint/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/my/mypaint/package.nix b/pkgs/by-name/my/mypaint/package.nix
-index 59aa45b1bf1d..f8821ac89258 100644
---- a/pkgs/by-name/my/mypaint/package.nix
-+++ b/pkgs/by-name/my/mypaint/package.nix
-@@ -106,6 +106,10 @@ buildPythonApplication (finalAttrs: {
-   postPatch = ''
-     substituteInPlace lib/glib.py gui/device.py gui/inputtestwindow.py \
-       --replace-fail .value_name .name
-+
-+    # SWIG 4.5 no longer provides Python 2 compatibility macros.
-+    substituteInPlace lib/tiledsurface.hpp \
-+      --replace-fail PyString_FromString PyUnicode_FromString
-   '';
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 587981`
+Commit: [`320875c76dee6e2e50e881000790f7df18dd98c5`](https://github.com/NixOS/nixpkgs/commit/320875c76dee6e2e50e881000790f7df18dd98c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/320875c76dee6e2e50e881000790f7df18dd98c5..pull/587981/head))
+Merge: [`7cd0357084fca3809369cc61d5b1fbb2de08f586`](https://github.com/NixOS/nixpkgs/commit/7cd0357084fca3809369cc61d5b1fbb2de08f586)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/48566837366/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- playit
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- playit
