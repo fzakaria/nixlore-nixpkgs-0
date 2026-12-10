@@ -1,18 +1,24 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "otakutyrant" <otakutyrant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bowel: init at 0.5.0
-Date: Sun, 06 Dec 2026 10:30:56 +0000
-Message-ID: <595896.r6210096362@nixpkgs.nixlore.dev>
-In-Reply-To: <595896@nixpkgs.nixlore.dev>
-References: <595896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayshot: install Nushell completion and add maintainer
+Date: Thu, 10 Dec 2026 11:31:11 +0000
+Message-ID: <600200.rc4871589936@nixpkgs.nixlore.dev>
+In-Reply-To: <600200.rc4871555017@nixpkgs.nixlore.dev>
+References: <600200@nixpkgs.nixlore.dev> <600200.rc4871555017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595896#pullrequestreview-6210096362
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600200#discussion_r4871589936
+X-GitHub-Login: otakutyrant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206103056.5A8MIGbUhqL-6w3CudtvUEpCqL0Aoa1jjJKa3wmRt_c@z>
 
-Approved.
+> diff --git a/pkgs/by-name/wa/wayshot/package.nix b/pkgs/by-name/wa/wayshot/package.nix
+> @@ -63,7 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      installShellCompletion --cmd wayshot \
+>        --bash <($out/bin/wayshot --completions bash) \
+>        --fish <($out/bin/wayshot --completions fish) \
+> -      --zsh <($out/bin/wayshot --completions zsh)
+> +      --zsh <($out/bin/wayshot --completions zsh) \
+> +      --nushell <($out/bin/wayshot --completions nushell)
 
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+Okay.
