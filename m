@@ -1,37 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaom: 3.15.2 -> 3.15.3
-Date: Thu, 10 Dec 2026 03:10:49 +0000
-Message-ID: <600135.patch.4a4802cf3ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <600135@nixpkgs.nixlore.dev>
-References: <600135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 3.15.2 -> 3.15.3
+Date: Thu, 10 Dec 2026 03:10:50 +0000
+Message-ID: <589197.c7573633598@nixpkgs.nixlore.dev>
+In-Reply-To: <589197@nixpkgs.nixlore.dev>
+References: <589197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600135/commits/4a4802cf3ef092b8cce00e3666e7d9331a2c4def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589197#issuecomment-7573633598
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3afe208b95135a3e30f33755db56003ccd35376e)
----
- pkgs/by-name/li/libaom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libaom/package.nix b/pkgs/by-name/li/libaom/package.nix
-index 15a5afaaa49f..9dc4871b18c3 100644
---- a/pkgs/by-name/li/libaom/package.nix
-+++ b/pkgs/by-name/li/libaom/package.nix
-@@ -23,11 +23,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libaom";
--  version = "3.15.2";
-+  version = "3.15.3";
- 
-   src = fetchzip {
-     url = "https://aomedia.googlesource.com/aom/+archive/v${finalAttrs.version}.tar.gz";
--    hash = "sha256-RjAg0vm4uPQPiM48pObD6A87HMhBiwyV9CZ3a3qeJCo=";
-+    hash = "sha256-W5QP/ZalLyiSOlu1KuQSLas3Xf3/3KF2mxvP+W0+xHI=";
-     stripRoot = false;
-   };
- 
+Successfully created backport PR for `staging-26.11`:
+- #600135
