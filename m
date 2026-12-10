@@ -1,19 +1,16 @@
-From: "kafu-densha" <kafu-densha@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
-Date: Thu, 10 Dec 2026 21:13:27 +0000
-Message-ID: <600500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyphen: 2.8.9 -> 2.8.10
+Date: Thu, 10 Dec 2026 21:38:17 +0000
+Message-ID: <600509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500
-X-GitHub-Login: kafu-densha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600509
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210211327.3Xe2W8uxfKHT5g6gii-orlHYpshPDJZNaHm04BgatYk@z>
 
-add a nixos test to check whether printing from firefox to a remote cups server works properly
-
-this notably fails when cups is built with openssl rather than gnutls (#599589),  so I think this would be a good test to add to catch issues with this use case in the future.
+Changes: https://github.com/hunspell/hyphen/releases/tag/v2.8.10
 
 ## Things done
 
@@ -50,5 +47,5 @@ this notably fails when cups is built with openssl rather than gnutls (#599589),
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600500
+GitHub: https://github.com/NixOS/nixpkgs/pull/600509
 base-commit: 7ff326664ed6d31263050e85d2acde9bc796a79a
