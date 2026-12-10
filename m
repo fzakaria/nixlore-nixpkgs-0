@@ -1,18 +1,23 @@
-From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gliver: init at 0.0.3
-Date: Tue, 08 Sep 2026 03:52:38 +0000
-Message-ID: <561133.rc3954158055@nixpkgs.nixlore.dev>
-In-Reply-To: <561133.r5137133334@nixpkgs.nixlore.dev>
-References: <561133@nixpkgs.nixlore.dev> <561133.r5137133334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.6.9 -> 2.6.11
+Date: Thu, 10 Dec 2026 20:47:03 +0000
+Message-ID: <597534.rc4878983348@nixpkgs.nixlore.dev>
+In-Reply-To: <597534.patch.58db6ea4c877@nixpkgs.nixlore.dev>
+References: <597534@nixpkgs.nixlore.dev> <597534.patch.58db6ea4c877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561133#discussion_r3954158055
-X-GitHub-Login: justanoobcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597534#discussion_r4878983348
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260908035238.Pw21eRRqUXxdIf4kfcIHzXiTu3hMCkrkfXpb-e10ZrQ@z>
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+> @@ -247,7 +247,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "--prefix=$out"
+>      "--xc-host=${lib.escapeShellArg bootstrapLisp'}"
+>    ]
+> -  ++ map (x: "--with-${x}") finalAttrs.enableFeatures
+> +  ++ map (x: "--with%-${x}") finalAttrs.enableFeatures
 
-This file must be in a separate commit and committed before the package init commit. Read [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for more details.
+what is this, just for my info? Looks like an accidental typo?
