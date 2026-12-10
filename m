@@ -1,15 +1,31 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-native: 0.17.7 -> 0.17.8
-Date: Thu, 10 Dec 2026 10:14:09 +0000
-Message-ID: <600269.patch.b63c7ca08e6f@nixpkgs.nixlore.dev>
-In-Reply-To: <600269@nixpkgs.nixlore.dev>
-References: <600269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmutils: enable strictDeps, structuredAttrs, modernize
+Date: Thu, 10 Dec 2026 10:00:33 +0000
+Message-ID: <600077.rc4870514965@nixpkgs.nixlore.dev>
+In-Reply-To: <600077.patch.4e3bf94f6612@nixpkgs.nixlore.dev>
+References: <600077@nixpkgs.nixlore.dev> <600077.patch.4e3bf94f6612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600269/commits/b63c7ca08e6f600c9034e88c68ee3553c123bc53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600077#discussion_r4870514965
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b63c7ca08e6f600c9034e88c68ee3553c123bc53 is not available, so this message has no patch.]
+> diff --git a/pkgs/by-name/pm/pmutils/package.nix b/pkgs/by-name/pm/pmutils/package.nix
+> @@ -36,20 +38,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    substituteInPlace pm/pm-functions.in --replace '/sbin:/usr/sbin:/bin:/usr/bin' '$PATH:${binPath}:${sbinPath}'
+> +    substituteInPlace pm/pm-functions.in --replace-fail '/sbin:/usr/sbin:/bin:/usr/bin' '$PATH:${binPath}:${sbinPath}'
+>  
+> -    substituteInPlace src/pm-action.in --replace 'tr ' '${coreutils}/bin/tr '
+> +    substituteInPlace src/pm-action.in --replace-fail 'tr ' '${coreutils}/bin/tr '
+>  
+> -    substituteInPlace pm/sleep.d/00logging --replace /bin/uname "$(type -P uname)"
+> +    substituteInPlace pm/sleep.d/00logging --replace-fail /bin/uname "$(type -P uname)"
+
+`type -P` can fail, and in such case it does it silently. Lets just use coreutils
+
+```suggestion
+    substituteInPlace pm/sleep.d/00logging --replace-fail /bin/uname "${lib.getExe' coreutils "uname"}"
+```
