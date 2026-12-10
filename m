@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parlay: 0.11.0 -> 0.11.1
-Date: Thu, 10 Dec 2026 12:15:44 +0000
-Message-ID: <600321.patch.330ab16a68d3@nixpkgs.nixlore.dev>
-In-Reply-To: <600321@nixpkgs.nixlore.dev>
-References: <600321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 8.8.4 -> 8.8.6
+Date: Thu, 10 Dec 2026 12:14:26 +0000
+Message-ID: <600320.patch.b81ee2fe46ad@nixpkgs.nixlore.dev>
+In-Reply-To: <600320@nixpkgs.nixlore.dev>
+References: <600320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600321/commits/330ab16a68d3b31adcee4f4ffe054c30fc17588b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600320/commits/b81ee2fe46ad8bf851ddc4b8e84b77b6a57823ce
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parlay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://github.com/redis/redis/releases/tag/8.8.6
 
-diff --git a/pkgs/by-name/pa/parlay/package.nix b/pkgs/by-name/pa/parlay/package.nix
-index 7f8b16f0c2a1..700987e48f24 100644
---- a/pkgs/by-name/pa/parlay/package.nix
-+++ b/pkgs/by-name/pa/parlay/package.nix
-@@ -7,16 +7,16 @@
+diff: https://github.com/redis/redis/compare/8.8.4...8.8.6
+---
+ pkgs/by-name/re/redis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
+index 7446d32a7839..4accc5cf9797 100644
+--- a/pkgs/by-name/re/redis/package.nix
++++ b/pkgs/by-name/re/redis/package.nix
+@@ -27,13 +27,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "parlay";
--  version = "0.11.0";
-+  version = "0.11.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "redis";
+-  version = "8.8.4";
++  version = "8.8.6";
  
    src = fetchFromGitHub {
-     owner = "snyk";
-     repo = "parlay";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bLukosGqyRnvQ4fwntE2lV7VbQNY5MDIfaX/WXBfTuA=";
-+    hash = "sha256-JWhOjY90/L/tPHXvf5wrL1RfI3tsVd5GrlDZZqXDknA=";
+     owner = "redis";
+     repo = "redis";
+     tag = finalAttrs.version;
+-    hash = "sha256-VKIBSFx5cwTQ+kiPih8FIbjqUjQjYEapnY+9wi+8wDE=";
++    hash = "sha256-24O5Prs/WV5OIrOoKSHAXYpMGj1usGpvT+Nn8was4x0=";
    };
  
--  vendorHash = "sha256-X/cgNdsUG0Ics/DCk1HOdzez9Ewwm1odFL1EiyFv1Sw=";
-+  vendorHash = "sha256-GRn4ZRbo1nRpZkFgu3vGbVXMnrvD1iF9fVheTGVLLBw=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+   patches = lib.optional useSystemJemalloc (fetchpatch2 {
