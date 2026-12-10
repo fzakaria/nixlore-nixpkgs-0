@@ -1,53 +1,59 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] copacetic: 0.14.2 -> 0.15.0
-Date: Thu, 10 Dec 2026 23:14:36 +0000
-Message-ID: <600549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] copacetic: 0.14.2 -> 0.15.0
+Date: Thu, 10 Dec 2026 23:14:37 +0000
+Message-ID: <600549.patch.8ce9b3e30789@nixpkgs.nixlore.dev>
+In-Reply-To: <600549@nixpkgs.nixlore.dev>
+References: <600549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600549/commits/8ce9b3e30789a0ff14a1837d0b72079523a2ec34
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build on aarch64-linux, where `TestLogPipe` failed intermittently due to a 10ms timeout; 0.15.0 makes that test deterministic. `TestReconcilePreservesSpecialModeBits`, new in this release, needs to set setuid/setgid bits, which the sandbox forbids.
+Fixes the build on aarch64-linux, where TestLogPipe failed
+intermittently due to a 10ms timeout; 0.15.0 makes that test
+deterministic. TestReconcilePreservesSpecialModeBits, new in this
+release, needs to set setuid/setgid bits, which the sandbox forbids.
 
 Changelog: https://github.com/project-copacetic/copacetic/releases/tag/v0.15.0
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600549
-base-commit: d6834f4eae95dfba3283a313cdd0060e75b35f8b
+ pkgs/by-name/co/copacetic/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/copacetic/package.nix b/pkgs/by-name/co/copacetic/package.nix
+index f1462d0ad0f8..d34621ff4a81 100644
+--- a/pkgs/by-name/co/copacetic/package.nix
++++ b/pkgs/by-name/co/copacetic/package.nix
+@@ -12,16 +12,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "copacetic";
+-  version = "0.14.2";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "project-copacetic";
+     repo = "copacetic";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MH3HSbJ+/5vjUrjFZQVf4Qv2+qAezOShxfkAoCJMnFU=";
++    hash = "sha256-iPaGc0X+e+NQqChyMID3QC5E3OnVaS6exzUZ5Cfa/pk=";
+   };
+ 
+-  vendorHash = "sha256-RKqaIwGDZj91lfbEJHcnG8RhIrixtR0VtieCfZD/rns=";
++  vendorHash = "sha256-s30nN8mTKJJ5UrqYGNxtqwyqy0joUq7iKQAZ/IUn0+8=";
+ 
+   excludedPackages = [
+     "integration/..."
+@@ -69,6 +69,8 @@ buildGoModule (finalAttrs: {
+         "TestGenerateToStdout"
+         "TestCustomBuildPatching"
+         "TestNodeJSPatching"
++        # Setting setuid/setgid bits is not permitted in the sandbox
++        "TestReconcilePreservesSpecialModeBits"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
