@@ -1,20 +1,56 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bifroest: init at 1.0.0, nixos/bifroest: init
-Date: Mon, 07 Dec 2026 15:54:20 +0000
-Message-ID: <585575.r6224595097@nixpkgs.nixlore.dev>
-In-Reply-To: <585575@nixpkgs.nixlore.dev>
-References: <585575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] send: 3.5.1 -> 3.5.2
+Date: Thu, 10 Dec 2026 06:59:24 +0000
+Message-ID: <600095.c7578044354@nixpkgs.nixlore.dev>
+In-Reply-To: <600095@nixpkgs.nixlore.dev>
+References: <600095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575#pullrequestreview-6224595097
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600095#issuecomment-7578044354
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207155420.eNkS4f-ZDpo8w8S_H2k0YYaA37MSPbdOpBs96gxfHrE@z>
 
-Changes requested.
+## :white_check_mark: `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR causes 14943 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600095 --tests`
+Commit: [`727ca5606a11041db6b49186be30ec42f6fa2d5d`](https://github.com/NixOS/nixpkgs/commit/727ca5606a11041db6b49186be30ec42f6fa2d5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/727ca5606a11041db6b49186be30ec42f6fa2d5d..pull/600095/head))
+Merge: [`f9a2d27c0011b52292189b91fdc0dc23029e3e21`](https://github.com/NixOS/nixpkgs/commit/f9a2d27c0011b52292189b91fdc0dc23029e3e21)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/48490720860/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- send.tests.send
+
+  :white_check_mark: 1 package built:
+
+- send
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- send
+
+  :grey_question: 1 package not supported on this runner:
+
+- send.tests.send
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- send
+
+  :grey_question: 1 package not supported on this runner:
+
+- send.tests.send
