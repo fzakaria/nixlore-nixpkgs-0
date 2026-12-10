@@ -1,15 +1,27 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icinga2: cmake -DICINGA2_UNITY_BUILD=OFF
-Date: Tue, 08 Dec 2026 09:09:10 +0000
-Message-ID: <395772.c7511894678@nixpkgs.nixlore.dev>
-In-Reply-To: <395772@nixpkgs.nixlore.dev>
-References: <395772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sis: init at 1.0.1
+Date: Thu, 10 Dec 2026 09:34:20 +0000
+Message-ID: <600240.rc4870195237@nixpkgs.nixlore.dev>
+In-Reply-To: <600240.rc4869897075@nixpkgs.nixlore.dev>
+References: <600240@nixpkgs.nixlore.dev> <600240.rc4869897075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395772#issuecomment-7511894678
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240#discussion_r4870195237
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Work smarter, not harder!
+> diff --git a/pkgs/by-name/si/sis/package.nix b/pkgs/by-name/si/sis/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  src = fetchCrate {
+> +    inherit (finalAttrs) pname version;
+> +    hash = "sha256-g8GKVXiYoTp7RUO54U20JloqbvSsCrBQmeYzBVeUqug=";
+> +  };
+> +
+> +  cargoHash = "sha256-zDLg9aEWn35ux9GZz9dSKQEjK/mvCfDEKjrL1LqCWng=";
+> +
+> +  __structuredAttrs = true;
+
+done
