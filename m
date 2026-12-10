@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cloudpickle: 3.1.2 -> 3.1.3
-Date: Thu, 10 Dec 2026 19:38:47 +0000
-Message-ID: <590487.merged.1796931527@nixpkgs.nixlore.dev>
-In-Reply-To: <590487@nixpkgs.nixlore.dev>
-References: <590487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctum: init at 5.6.0
+Date: Thu, 10 Dec 2026 19:39:31 +0000
+Message-ID: <592329.rc4878105072@nixpkgs.nixlore.dev>
+In-Reply-To: <592329.rc4877649589@nixpkgs.nixlore.dev>
+References: <592329@nixpkgs.nixlore.dev> <592329.rc4877649589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590487
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592329#discussion_r4878105072
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 404e0e155f38eb8e6b41729ca29d017ec5d50233.
+> diff --git a/pkgs/by-name/do/doctum/composer.lock b/pkgs/by-name/do/doctum/composer.lock
+
+Totally, I'll get this worked in later today.
