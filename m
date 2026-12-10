@@ -1,16 +1,35 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: add yarn to maintainers
-Date: Thu, 10 Dec 2026 09:42:00 +0000
-Message-ID: <600247.c7581778933@nixpkgs.nixlore.dev>
-In-Reply-To: <600247@nixpkgs.nixlore.dev>
-References: <600247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gitlab: 19.5.9 -> 19.5.10
+Date: Thu, 10 Dec 2026 09:43:37 +0000
+Message-ID: <600248.c7581819865@nixpkgs.nixlore.dev>
+In-Reply-To: <600248@nixpkgs.nixlore.dev>
+References: <600248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600247#issuecomment-7581778933
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600248#issuecomment-7581819865
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210094200.QaE-IrlwJH82u_LXe7VTsmsikIyXm-z_XhTDsaj75Ko@z>
 
-That’s not really how we do things in nixpkgs. Your pull request has nothing to do with actual contributing. You could add package declarations for your favorite packages, help out with the standard library, or contribute to this repository in some other way. Simply showing up and saying, "I want to be a maintainer so I can approve reviews," is a very poor justification.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600248 --additional-package nixosTests.gitlab.gitlab`
+Commit: `4abe19ca429c41d94480e80bc0043641223a408c`
+
+---
+### `x86_64-linux`
+
+  ❌ 3 packages failed to build:
+
+- gitlab
+- gitlab-ee
+- nixosTests.gitlab.gitlab
+
+  ✅ 3 packages built:
+
+- gitaly
+- gitlab-pages
+- gitlab-workhorse
