@@ -1,15 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblo: 0.35 -> 0.36
-Date: Wed, 09 Dec 2026 03:06:59 +0000
-Message-ID: <533478.closed.1796785619@nixpkgs.nixlore.dev>
-In-Reply-To: <533478@nixpkgs.nixlore.dev>
-References: <533478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nanosaur, nanosaur2: fix updateScript, update to latest, add maintainer
+Date: Thu, 10 Dec 2026 14:48:07 +0000
+Message-ID: <595057.r6282137634@nixpkgs.nixlore.dev>
+In-Reply-To: <595057@nixpkgs.nixlore.dev>
+References: <595057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533478
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595057#pullrequestreview-6282137634
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
