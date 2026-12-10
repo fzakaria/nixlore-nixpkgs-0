@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc_2: init at 2.5.0
-Date: Thu, 10 Dec 2026 12:36:39 +0000
-Message-ID: <411219.rc4872384005@nixpkgs.nixlore.dev>
-In-Reply-To: <411219.patch.f735a604b440@nixpkgs.nixlore.dev>
-References: <411219@nixpkgs.nixlore.dev> <411219.patch.f735a604b440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.circuitbreaker: 2.1.3 -> 2.2.0
+Date: Thu, 10 Dec 2026 12:36:47 +0000
+Message-ID: <600218.merged.1796906207@nixpkgs.nixlore.dev>
+In-Reply-To: <600218@nixpkgs.nixlore.dev>
+References: <600218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r4872384005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600218
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mongoc/generic.nix b/pkgs/by-name/mo/mongoc/generic.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    "-DENABLE_UNINSTALL=OFF"
-> +    "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF"
-> +    "-DCMAKE_INSTALL_LIBDIR=lib"
-> +  ];
-> +
-> +  # remove forbidden reference to $TMPDIR
-> +  preFixup = ''
-> +    rm -rf src/{libmongoc,libbson}
-
-```suggestion
-    rm -r src/{libmongoc,libbson}
-```
-we want to notice when they are done
+Merged into master as 9fe5270833a475461753c68a4468069634909ed4.
