@@ -1,19 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctum: init at 5.6.0
-Date: Thu, 10 Dec 2026 19:12:12 +0000
-Message-ID: <592329.r6286505888@nixpkgs.nixlore.dev>
-In-Reply-To: <592329@nixpkgs.nixlore.dev>
-References: <592329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thrive: init at 1.6.0
+Date: Thu, 10 Dec 2026 19:12:15 +0000
+Message-ID: <521762.c7597421985@nixpkgs.nixlore.dev>
+In-Reply-To: <521762@nixpkgs.nixlore.dev>
+References: <521762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592329#pullrequestreview-6286505888
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#issuecomment-7597421985
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+I can't really help with any specifics here because there are no logs or anything about the issue, but testing on Linux some of the menu buttons don't work. I can enter the game, but entering the editor displays a bunch of menu buttons that don't work, and the pause menu buttons don't work either. This is likely caused by something related to Godot. Sorry I can't be more helpful.
