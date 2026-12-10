@@ -1,28 +1,26 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awscli: 1.44.21 -> 1.46.3 (fixes build)
-Date: Sat, 21 Nov 2026 09:08:30 +0000
-Message-ID: <591215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.battery-state-card: 4.3.0 -> 4.4.0
+Date: Thu, 10 Dec 2026 17:23:20 +0000
+Message-ID: <600430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591215
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600430
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121090830.H7Ia1Bd37anNSGimxFDfuul5xqDjXdL9hFHsf4W7isQ@z>
-
-ZHF: #584347
+Message-ID: <20261210172320.im9zymI2ucsw2L-R27DSerwqy3xAHaolm8Ned2Zr6A0@z>
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +46,5 @@ ZHF: #584347
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591215
-base-commit: ccf8fdda47462397752fdec9c4341284124fe6b5
+GitHub: https://github.com/NixOS/nixpkgs/pull/600430
+base-commit: 93c59f76989a8c6d2f8018e02e81949a1e17826a
