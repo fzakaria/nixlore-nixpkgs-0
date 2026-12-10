@@ -1,21 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
-Date: Thu, 10 Dec 2026 01:41:30 +0000
-Message-ID: <595331.c7571964252@nixpkgs.nixlore.dev>
-In-Reply-To: <595331@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.70.0 -> 1.71.0
+Date: Thu, 10 Dec 2026 01:41:47 +0000
+Message-ID: <582298.merged.1796866907@nixpkgs.nixlore.dev>
+In-Reply-To: <582298@nixpkgs.nixlore.dev>
+References: <582298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7571964252
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582298
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `@WidgetBotApp` on the test server people say.
-
-https://github.com/user-attachments/assets/1119c0ac-45e2-4f81-9aae-8c9337132c8e
-
-Doesn't seem to work with the patch on macos, does work on linux though:
-
-https://github.com/user-attachments/assets/22db1f63-f2a0-4108-b597-fd94fe1f9795
+Merged into staging as ee30d62a48f1eafe2f37e59ae59348d86e1f7c5b.
