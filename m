@@ -1,23 +1,51 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "hello-smile6" <hello-smile6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmutils: enable strictDeps, structuredAttrs, modernize
-Date: Thu, 10 Dec 2026 10:14:44 +0000
-Message-ID: <600077.rc4870686591@nixpkgs.nixlore.dev>
-In-Reply-To: <600077.patch.4e3bf94f6612@nixpkgs.nixlore.dev>
-References: <600077@nixpkgs.nixlore.dev> <600077.patch.4e3bf94f6612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfpm: fix reproducibility
+Date: Thu, 10 Dec 2026 10:14:55 +0000
+Message-ID: <600270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600077#discussion_r4870686591
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600270
+X-GitHub-Login: hello-smile6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pm/pmutils/package.nix b/pkgs/by-name/pm/pmutils/package.nix
-> @@ -36,20 +38,26 @@ stdenv.mkDerivation (finalAttrs: {
->      sha256 = "02qc6zaf7ams6qcc470fwb6jvr4abv3lrlx16clqpn36501rkn4f";
+This PR patches [github:muesli/mango/mango.go#L216](https://github.com/muesli/mango/blob/50407234dce52e233c96b748504890cf11d2706d/mango.go#L216) to, rather than including the current time in generated manual page output, include the static timestamp 1970-01-01, chosen due to it being the Unix epoch. Closes #598068
 
-Since i did a review, this is free too
-```suggestion
-    hash = "sha256-jtiZAyhm2IspM6HTTMdeiuQtzeIOHMIYNrqq49Q3DAs=";
-```
-via `nix hash convert --hash-algo sha256 --to sri 02qc6zaf7ams6qcc470fwb6jvr4abv3lrlx16clqpn36501rkn4f`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600270
+base-commit: f273f8d11c9aa6419b3c3ed3300129e669307753
