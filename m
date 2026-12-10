@@ -1,15 +1,24 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [WIP] nix-prefetch-git: facilitate submodule tag discovery for update scripts
-Date: Thu, 10 Dec 2026 09:18:53 +0000
-Message-ID: <469678.c7581196086@nixpkgs.nixlore.dev>
-In-Reply-To: <469678@nixpkgs.nixlore.dev>
-References: <469678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gitlab: 19.5.9 -> 19.5.10
+Date: Thu, 10 Dec 2026 09:19:11 +0000
+Message-ID: <600248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469678#issuecomment-7581196086
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600248
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee it looks like this PR has stalled. Are you still planning on working on this? I'm just wondering if it's worth closing this at least until it's a slightly more active project…
+Bot-based backport to `release-26.05`, triggered by a label in #600236.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600248
+base-commit: 511d277ae7a7d2d72677212e431175bd7c62c20b
