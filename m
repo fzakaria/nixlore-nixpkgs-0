@@ -1,26 +1,19 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: add yarn to maintainers
-Date: Thu, 10 Dec 2026 09:46:34 +0000
-Message-ID: <600247.rc4870339420@nixpkgs.nixlore.dev>
-In-Reply-To: <600247.patch.5e91f264194c@nixpkgs.nixlore.dev>
-References: <600247@nixpkgs.nixlore.dev> <600247.patch.5e91f264194c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/56] R,rPackages: R 4.6.1 -> 4.6.2 and bump CRAN/BioC
+Date: Thu, 10 Dec 2026 09:46:38 +0000
+Message-ID: <598093.r6277356934@nixpkgs.nixlore.dev>
+In-Reply-To: <598093@nixpkgs.nixlore.dev>
+References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600247#discussion_r4870339420
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093#pullrequestreview-6277356934
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
-> @@ -35,6 +35,9 @@ buildNpmPackage rec {
->      changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${src.tag}";
->      license = lib.licenses.gpl3Only;
->      platforms = lib.platforms.all;
-> -    maintainers = with lib.maintainers; [ redxtech ];
-> +    maintainers = with lib.maintainers; [
-> +      redxtech
-> +      yarn
-> +    ];
+Approved.
 
-Okay, okay. You’re already a maintainer. I had overlooked that. Even so, all you’re doing here is adding your name somewhere. Why?
+It looks all rosy to me. ({gdscloud} fix merge pending)
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>
