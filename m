@@ -1,51 +1,71 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zxing-cpp: enable structuredAttrs, modernize
-Date: Thu, 10 Dec 2026 10:10:38 +0000
-Message-ID: <600267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zxing-cpp: enable structuredAttrs, modernize
+Date: Thu, 10 Dec 2026 10:10:39 +0000
+Message-ID: <600267.patch.a213edf2b283@nixpkgs.nixlore.dev>
+In-Reply-To: <600267@nixpkgs.nixlore.dev>
+References: <600267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600267/commits/a213edf2b28385872eb02babd7dace11093f60e1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master - this did not yet have split outputs or examples).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600267
-base-commit: 43575e09f6745f363be4170b690ae9ef1f49c49b
+ pkgs/by-name/zx/zxing-cpp/package.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
+index 7577c7613a16..b9b204dda08a 100644
+--- a/pkgs/by-name/zx/zxing-cpp/package.nix
++++ b/pkgs/by-name/zx/zxing-cpp/package.nix
+@@ -8,6 +8,7 @@
+   libzint,
+   pkg-config,
+   stb,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -41,20 +42,28 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DZXING_BLACKBOX_TESTS=OFF"
+-    "-DZXING_DEPENDENCIES=LOCAL"
+-    "-DZXING_EXAMPLES=ON"
+-    "-DZXING_USE_BUNDLED_ZINT=OFF"
++    (lib.cmakeBool "ZXING_BLACKBOX_TESTS" false)
++    (lib.cmakeFeature "ZXING_DEPENDENCIES" "LOCAL")
++    (lib.cmakeBool "ZXING_EXAMPLES" true)
++    (lib.cmakeBool "ZXING_USE_BUNDLED_ZINT" false)
+     (lib.cmakeFeature "ZXING_WRITERS" "BOTH")
+   ];
+ 
+   passthru = {
+     tests = {
+       inherit (python3.pkgs) zxing-cpp;
++      pkg-config = testers.hasPkgConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++      cmake-config = testers.hasCmakeConfigModules {
++        package = finalAttrs.finalPackage;
++      };
+     };
+     updateScript = nix-update-script { };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://github.com/zxing-cpp/zxing-cpp";
+     changelog = "https://github.com/zxing-cpp/zxing-cpp/releases/tag/${finalAttrs.src.rev}";
+@@ -74,5 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+       qweered
+     ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "zxing" ];
++    cmakeConfigModules = [ "ZXing" ];
+   };
+ })
