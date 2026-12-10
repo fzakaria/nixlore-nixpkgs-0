@@ -1,110 +1,101 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] mautrix-signal: use mkMautrixBridge
-Date: Thu, 10 Dec 2026 02:55:50 +0000
-Message-ID: <600133.patch.1377ff601eb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mautrix-slack: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:51 +0000
+Message-ID: <600133.patch.fe7f2b353553@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/1377ff601eb6e5d33ef74f7d3adb3730e9e8d10c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/fe7f2b3535531f77ca7512f1f5c59376b5b42fef
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The binary is now linked with -s -w like the other bridges, and the package gains an update script.
+Drop passthru.tests.version, which duplicated the existing versionCheckHook.
 ---
- pkgs/by-name/ma/mautrix-signal/package.nix | 48 ++++++----------------
- 1 file changed, 12 insertions(+), 36 deletions(-)
+ pkgs/by-name/ma/mautrix-slack/package.nix | 46 +++--------------------
+ 1 file changed, 6 insertions(+), 40 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
-index c7620fa88159..ff5b39ec66b9 100644
---- a/pkgs/by-name/ma/mautrix-signal/package.nix
-+++ b/pkgs/by-name/ma/mautrix-signal/package.nix
-@@ -1,12 +1,9 @@
+diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
+index 05655aed0ecc..603f70c66a45 100644
+--- a/pkgs/by-name/ma/mautrix-slack/package.nix
++++ b/pkgs/by-name/ma/mautrix-slack/package.nix
+@@ -1,12 +1,6 @@
  {
    lib,
-   stdenv,
 -  buildGoModule,
 -  fetchFromGitHub,
 -  olm,
-+  mkMautrixBridge,
-   libsignal-ffi,
-   zlib,
+-  nix-update-script,
 -  versionCheckHook,
+-  testers,
+-  mautrix-slack,
++  mkMautrixBridge,
    # This option enables the use of an experimental pure-Go implementation of
    # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
    # is not recommended by the mautrix developers, but they are interested in
-@@ -18,42 +15,26 @@
- let
-   cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
- in
+@@ -14,22 +8,15 @@
+   # any issues they run into.
+   withGoolm ? false,
+ }:
 -buildGoModule (finalAttrs: {
++
 +mkMautrixBridge {
-   pname = "mautrix-signal";
+   pname = "mautrix-slack";
    version = "26.11";
    tag = "v0.2611.0";
-+  hash = "sha256-/Jr2cRjccNPmIXQQdI2Mt1izeSxTLkSTldSW/5W/9yo=";
-+  vendorHash = "sha256-16OVFkboYzZM3RORAuskvCBRAA3lx1MFXNIddSqsuVY=";
- 
+-
 -  src = fetchFromGitHub {
 -    owner = "mautrix";
--    repo = "signal";
+-    repo = "slack";
 -    inherit (finalAttrs) tag;
--    hash = "sha256-/Jr2cRjccNPmIXQQdI2Mt1izeSxTLkSTldSW/5W/9yo=";
+-    hash = "sha256-g8Tx+dkK+OWqchw1laJC8lInhOQk0d17dr4hwZIAqVQ";
 -  };
+-
++  hash = "sha256-g8Tx+dkK+OWqchw1laJC8lInhOQk0d17dr4hwZIAqVQ";
+   vendorHash = "sha256-1B4e4Ka+IYO1/d0GpGhR85hth3tnPCN7LVuWzyk/x9s=";
+ 
+-  buildInputs = lib.optional (!withGoolm) olm;
+-  tags = lib.optional withGoolm "goolm";
 +  inherit withGoolm;
  
--  buildInputs =
--    (lib.optional (!withGoolm) olm)
--    ++ (lib.optional withGoolm stdenv.cc.cc.lib)
--    ++ [
--      # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
--      # see https://github.com/mautrix/signal/issues/401
--      libsignal-ffi
--      zlib
--    ];
--
--  tags = lib.optional withGoolm "goolm";
-+  buildInputs = (lib.optional withGoolm stdenv.cc.cc.lib) ++ [
-+    # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
-+    # see https://github.com/mautrix/signal/issues/401
-+    libsignal-ffi
-+    zlib
-+  ];
+   # These tests call slackBlocksToMatrix with a context that has no user login,
+   # but GetMentionedMessageURL unconditionally type-asserts it from the context.
+@@ -37,35 +24,14 @@ buildGoModule (finalAttrs: {
+   # https://github.com/mautrix/slack/blob/v0.2609.1/pkg/msgconv/blocks_test.go#L98
+   checkFlags = [ "-skip=TestSlackBlocksToMatrixMessageMention" ];
  
-   env = lib.optionalAttrs withGoolm {
-     CGO_LDFLAGS = toString [ cppStdLib ];
-   };
- 
--  vendorHash = "sha256-16OVFkboYzZM3RORAuskvCBRAA3lx1MFXNIddSqsuVY=";
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  doInstallCheck = true;
 -
 -  ldflags = [
+-    "-s"
+-    "-w"
 -    "-X"
 -    "main.Tag=${finalAttrs.tag}"
 -  ];
 -
--  doCheck = true;
-   preCheck = ''
-     # Needed by the tests to be able to find libstdc++
-     export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
-@@ -67,11 +48,7 @@ buildGoModule (finalAttrs: {
-     unset LD_LIBRARY_PATH
-   '';
- 
--  doInstallCheck = true;
--  nativeInstallCheckInputs = [ versionCheckHook ];
+-  passthru = {
+-    updateScript = nix-update-script { };
+-    tests.version = testers.testVersion {
+-      package = mautrix-slack;
+-      version = "v${finalAttrs.version}";
+-    };
+-  };
 -
+   __darwinAllowLocalNetworking = true;
+ 
    meta = {
--    homepage = "https://github.com/mautrix/signal";
-     description = "Matrix-Signal puppeting bridge";
-     license = lib.licenses.agpl3Plus;
+     description = "Matrix-Slack puppeting bridge";
+-    homepage = "https://github.com/mautrix/slack";
+-    changelog = "https://github.com/mautrix/slack/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
      maintainers = with lib.maintainers; [
-@@ -80,6 +57,5 @@ buildGoModule (finalAttrs: {
-       SchweGELBin
+       BonusPlay
        logn
      ];
--    mainProgram = "mautrix-signal";
+-    mainProgram = "mautrix-slack";
    };
 -})
 +}
