@@ -1,31 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cython: add sarahec as maintainer
-Date: Thu, 10 Dec 2026 20:08:58 +0000
-Message-ID: <600479.patch.05bd95901bab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cython: 3.3.1 -> 3.3.2-1
+Date: Thu, 10 Dec 2026 20:08:59 +0000
+Message-ID: <600479.patch.c952262e052c@nixpkgs.nixlore.dev>
 In-Reply-To: <600479@nixpkgs.nixlore.dev>
 References: <600479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600479/commits/05bd95901babca03dbd3d475fc9200985bcafa10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600479/commits/c952262e052c972aa70ce263b56ca34348ce9a00
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cython/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/cython/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index 41e5c0b8606e..d41aef6c60e6 100644
+index d41aef6c60e6..41032869e152 100644
 --- a/pkgs/development/python-modules/cython/default.nix
 +++ b/pkgs/development/python-modules/cython/default.nix
-@@ -122,7 +122,7 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://github.com/cython/cython/blob/${finalAttrs.src.tag}/CHANGES.rst";
-     license = lib.licenses.asl20;
-     mainProgram = "cython";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ sarahec ];
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "cython";
+-  version = "3.3.1";
++  version = "3.3.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cython";
+     repo = "cython";
+-    tag = finalAttrs.version;
+-    hash = "sha256-NuSEJSGfa287DLJZs5wxfe7oh/Pii5rMF1F1wWle0Ck=";
++    tag = "${finalAttrs.version}-1";
++    hash = "sha256-+27CYKdXCg8Jr3isyOV3AQxuiOu1L1/Su1Za5q6TcQw=";
    };
- })
- # TODO: investigate recursive loop when doCheck is true
+ 
+   build-system = [
