@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.awscrt: 0.38.1 -> 0.38.3
-Date: Thu, 10 Dec 2026 06:37:50 +0000
-Message-ID: <600186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.awscrt: 0.38.1 -> 0.38.3
+Date: Thu, 10 Dec 2026 06:37:51 +0000
+Message-ID: <600186.patch.3a28bf7fc915@nixpkgs.nixlore.dev>
+In-Reply-To: <600186@nixpkgs.nixlore.dev>
+References: <600186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600186/commits/3a28bf7fc9155084956aaf77d9b750d782a2c1d8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,45 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/awslabs/aws-crt-python/compare/v0.38.1...v0.38.3
 
 Changelog: https://github.com/awslabs/aws-crt-python/releases/tag/v0.38.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600186
-base-commit: 26bdd508d2f28e99f2230f1c50e1a0ec5170c0bb
+ .../development/python-modules/awscrt/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
+index 2f67adbb6f9a..fcf057fe3738 100644
+--- a/pkgs/development/python-modules/awscrt/default.nix
++++ b/pkgs/development/python-modules/awscrt/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   aws-c-auth,
+   aws-c-cal,
+@@ -19,15 +19,20 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "awscrt";
+-  version = "0.38.1";
++  version = "0.38.3";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
++  src = fetchFromGitHub {
++    owner = "awslabs";
++    repo = "aws-crt-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-FdVbYVs+fMLFo8y/MKnxoMaizCHUm8Tn1wku84NvGFE=";
+   };
+ 
+   postPatch = ''
++    substituteInPlace awscrt/__init__.py \
++      --replace-fail "__version__ = '1.0.0.dev0'" "__version__ = '${finalAttrs.version}'"
++
+     substituteInPlace setup.py \
+       --replace-fail "libname='crypto'" "libname='crypto-awslc'"
+   '';
