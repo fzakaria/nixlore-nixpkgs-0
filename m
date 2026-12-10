@@ -1,65 +1,24 @@
-From: "fadri14" <fadri14@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_goose-cli_1.60.2_=E2=86=92_1.63.0?=
-Date: Thu, 10 Dec 2026 20:10:14 +0000
-Message-ID: <600480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] firefox-devedition-unwrapped: 161.0b2 -> 163.0b1
+Date: Thu, 10 Dec 2026 20:10:58 +0000
+Message-ID: <600481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600480
-X-GitHub-Login: fadri14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600481
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-26.11`, triggered by a label in #599998.
 
-- Unstable (27.05)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### Package name
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-goose-cli
-
-### Upstream version
-
-1.63.0
-
-### Nixpkgs version
-
-1.60.2
-
-### Changelog
-
-https://github.com/aaif-goose/goose/releases/tag/v1.63.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@asiantuntija 
-@cloudripper 
-@brittonr 
-@MiniHarinn 
-@caniko 
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/600480
+GitHub: https://github.com/NixOS/nixpkgs/pull/600481
+base-commit: e6b46e14aa4d65800878fe78f1c62071ab5d812c
