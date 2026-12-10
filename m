@@ -1,24 +1,25 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-26.05] Firefox: 161.0.1 -> 162.0; nss_latest: 3.133 -> 3.134
-Date: Thu, 10 Dec 2026 00:07:43 +0000
-Message-ID: <599772.rc4865583090@nixpkgs.nixlore.dev>
-In-Reply-To: <599772.patch.5c016d313d55@nixpkgs.nixlore.dev>
-References: <599772@nixpkgs.nixlore.dev> <599772.patch.5c016d313d55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
+Date: Thu, 10 Dec 2026 01:58:27 +0000
+Message-ID: <595331.c7572283870@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599772#discussion_r4865583090
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7572283870
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210000743.Q1orjqiHQooeJwdOWibU2WGufbQNRO9DyW45OuJt05M@z>
 
-> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-> @@ -578,14 +612,7 @@ buildStdenv.mkDerivation {
->      zip
->    ]
->    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> -    (
-> -      if lib.versionAtLeast version "145" then
+> > > `@WidgetBotApp` on the test server people say.
+>
+> > Doesn't seem to work with the patch on macos, does work on linux though:
+>
+> Probably due to nixpkgs strip by default? testing.
 
-Oh this change also switched the sdk version for 140 esr build (26.11 doesn't have this old build so it's not a problem there). I'll revert this change back.
+Still not working:
+
+dyld[77949]: Library not loaded: /nix/store/n6r9h29fl1nl2yym40g9vbp0ad12jp3b-gettext-1.0/lib/libintl.8.dylib
+  Referenced from: <703F1ED0-5C2A-358D-BD14-DEFB5E7C96C0> /nix/store/lbdmakyhiyy6z7g3wnp6ynb8f4rrjlwa-telegram-desktop-7.5.1/Applications/Telegram.app/Contents/Helpers/TelegramWidgetHelper
+  Reason: tried: '/nix/store/n6r9h29fl1nl2yym40g9vbp0ad12jp3b-gettext-1.0/lib/libintl.8.dylib' (code signature in <5223730D-B572-3121-BF96-B707F4AD329C> '/nix/store/n6r9h29fl1nl2yym40g9vbp0ad12jp3b-gettext-1.0/lib/libintl.8.dylib' not valid for use in process: mapping process and mapped file (non-platform) have different Team IDs), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/n6r9h29fl1nl2yym40g9vbp0ad12jp3b-gettext-1.0/lib/libintl.8.dylib' (no such file), '/nix/store/n6r9h29fl1nl2yym40g9vbp0ad12jp3b-gettext-1.0/lib/libintl.8.dylib' (code signature in <5223730D-B572-3121-BF96-B707F4AD329C> '/nix/store/n6r9h29fl1nl2yym40g9vbp0ad12jp3b-gettext-1.0/lib/libintl.8.dylib' not valid for use in process: mapping process and mapped file (non-platform) have different Team IDs)
