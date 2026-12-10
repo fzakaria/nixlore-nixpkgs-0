@@ -1,15 +1,15 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: 0.91.0 -> 0.92.0
-Date: Thu, 10 Dec 2026 17:58:21 +0000
-Message-ID: <598038.c7595405361@nixpkgs.nixlore.dev>
-In-Reply-To: <598038@nixpkgs.nixlore.dev>
-References: <598038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erigon: 3.8.2 -> 3.8.3
+Date: Thu, 10 Dec 2026 17:59:16 +0000
+Message-ID: <600439.merged.1796925556@nixpkgs.nixlore.dev>
+In-Reply-To: <600439@nixpkgs.nixlore.dev>
+References: <600439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598038#issuecomment-7595405361
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600439
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b53dc4b58a571ca86764b149f66abc5b99b42de2.
