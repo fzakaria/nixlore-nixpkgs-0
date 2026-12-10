@@ -1,17 +1,27 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/virtualization: virtualisation.useEFIBoot and virtualisation.qemu do not exist
-Date: Thu, 26 Nov 2026 12:18:06 +0000
-Message-ID: <536051.c7191826070@nixpkgs.nixlore.dev>
-In-Reply-To: <536051@nixpkgs.nixlore.dev>
-References: <536051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] keeper-commander: init at 18.1.12
+Date: Thu, 10 Dec 2026 13:57:44 +0000
+Message-ID: <599253.rc4873425286@nixpkgs.nixlore.dev>
+In-Reply-To: <599253.rc4859233540@nixpkgs.nixlore.dev>
+References: <599253@nixpkgs.nixlore.dev> <599253.rc4859233540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536051#issuecomment-7191826070
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253#discussion_r4873425286
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey. FYI, I saw it but I cannot help here. I am maintaining the libvirt package by mostly simply keeping it up to date but not much more.
+> diff --git a/pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix b/pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "WebRTC-based secure tunneling for Keeper PAM";
+> +    homepage = "https://pypi.org/project/keeper-pam-webrtc-rs/";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ delafthi ];
+> +  };
+> +})
 
-Unfortunately I have a lot on my desk and don't have time to look into this in the next days or weeks.
+There is no github release. pypi is the only source.
