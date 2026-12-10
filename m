@@ -1,56 +1,27 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.secretspec: fix native library dependency
-Date: Thu, 10 Dec 2026 11:33:33 +0000
-Message-ID: <600298.patch.fd13182a7ec0@nixpkgs.nixlore.dev>
-In-Reply-To: <600298@nixpkgs.nixlore.dev>
-References: <600298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuplot: Add info output + add myself as maintainer
+Date: Thu, 10 Dec 2026 11:33:46 +0000
+Message-ID: <487343.rc4871621163@nixpkgs.nixlore.dev>
+In-Reply-To: <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
+References: <487343@nixpkgs.nixlore.dev> <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600298/commits/fd13182a7ec0a270e594f9969c23ff1f309325f5
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343#discussion_r4871621163
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/599783
+> diff --git a/pkgs/by-name/gn/gnuplot/package.nix b/pkgs/by-name/gn/gnuplot/package.nix
+> @@ -44,10 +45,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    "info"
+> +  ];
+> +
+>    nativeBuildInputs = [
+>      makeWrapper
+>      pkg-config
+>      texinfo
+> +    emacs
 
-Assisted-by: Codex (GPT-6)
----
- .../haskell-modules/configuration-nix.nix     | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index b606179c1604..4dcb5139f938 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -546,6 +546,30 @@ builtins.intersectAttrs super {
-     ];
-   }) super.esqueleto-postgis;
- 
-+  secretspec = overrideCabal (drv: {
-+    # cabal2nix selects the CLI for extra-libraries: secretspec.
-+    librarySystemDepends = [ ];
-+    libraryPkgconfigDepends = [ pkgs.libsecretspec ];
-+    configureFlags = (drv.configureFlags or [ ]) ++ [ "-fuse-pkg-config" ];
-+
-+    preCheck =
-+      let
-+        testSource = pkgs.fetchFromGitHub {
-+          owner = "cachix";
-+          repo = "secretspec";
-+          tag = "v${drv.version}";
-+          hash = "sha256-ECk5iqtTnXzitbf8XMMNKZQ7MnbvcSAGd1IZImojWPA=";
-+        };
-+      in
-+      (drv.preCheck or "")
-+      + ''
-+        # The Hackage tarball omits the conformance fixtures.
-+        export HOME="$TMPDIR"
-+        mkdir -p ../conformance
-+        ln -s ${testSource}/conformance/fixtures ../conformance/fixtures
-+      '';
-+  }) super.secretspec;
-+
-   shelly = overrideCabal (drv: {
-     # /usr/bin/env is unavailable in the sandbox
-     preCheck = drv.preCheck or "" + ''
+It is recommended to use `emacs-nox`, as the GUI-related dependencies are unnecessary; this project only utilizes the Emacs Lisp component.
