@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] uv: 0.13.10 -> 0.13.13
-Date: Thu, 10 Dec 2026 17:36:31 +0000
-Message-ID: <600436.patch.0ec1db546272@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] beamPackages.expert: 0.2.4 -> 0.2.6
+Date: Thu, 10 Dec 2026 17:36:32 +0000
+Message-ID: <600436.patch.4490943bf985@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/0ec1db546272af399e765348e26d02ec42047ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/4490943bf985c4aa94b72d1cc84c29b7b1ab7b80
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/expert-lsp/expert/compare/v0.2.4...v0.2.6
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index ddde281acba4..5c4b4355ea38 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -22,17 +22,17 @@
+Changelog: https://github.com/expert-lsp/expert/blob/v0.2.6/CHANGELOG.md
+---
+ pkgs/development/beam-modules/expert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/expert/default.nix b/pkgs/development/beam-modules/expert/default.nix
+index 39074d2adebe..8cf09d3df5d6 100644
+--- a/pkgs/development/beam-modules/expert/default.nix
++++ b/pkgs/development/beam-modules/expert/default.nix
+@@ -9,13 +9,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.13.10";
-+  version = "0.13.13";
-   __structuredAttrs = true;
+ mixRelease (finalAttrs: {
+   pname = "expert";
+-  version = "0.2.4";
++  version = "0.2.6";
  
    src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-PPYR8hJ2qu6Nx+v1sx+dWb0GjafgSzEHBqsZ60FgnC8=";
-+    hash = "sha256-wxyuVg9BnR1qBpZgWU+MPhLgElFRDcVXz+etXde6mP8=";
+     owner = "expert-lsp";
+     repo = "expert";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AV1s6RhG54D4Juij7uRa/zeGgoa2t0MdaA73hrkL2QE=";
++    hash = "sha256-HyHixGRbaQOAKB+/gUTNl40Y3Zs2kyXI6fgP3KFLX4A=";
    };
  
--  cargoHash = "sha256-gPfVo5e0UAHH9xPEdmHSmZOFfFPKQG3MNc/ZoPwuWEI=";
-+  cargoHash = "sha256-L69h9+Sb0mDMWPnTwE5C2+cT6hznmZr/z82g2Hu3RX0=";
- 
-   buildInputs = [
-     aws-lc
+   mixFodDeps = fetchMixDeps {
