@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] cubeb: 0-unstable-2026-11-25 -> 0-unstable-2026-12-03
-Date: Thu, 10 Dec 2026 17:37:03 +0000
-Message-ID: <600436.patch.072bc376eb13@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] isabelle.cvc5: fix build with cmake 4.5
+Date: Thu, 10 Dec 2026 17:37:04 +0000
+Message-ID: <600436.patch.120c2eef989f@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/072bc376eb13a451de7e65c038ac56ff5eef0ad4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/120c2eef989f6feae9778e7d5dba228021edee7c
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Eamon Caton <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 ---
- pkgs/by-name/cu/cubeb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/is/isabelle/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/cubeb/package.nix b/pkgs/by-name/cu/cubeb/package.nix
-index f087586f10df..243821947e3d 100644
---- a/pkgs/by-name/cu/cubeb/package.nix
-+++ b/pkgs/by-name/cu/cubeb/package.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+index 364d1613c35a..277fa5e14b7d 100644
+--- a/pkgs/by-name/is/isabelle/package.nix
++++ b/pkgs/by-name/is/isabelle/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   callPackage,
+   fetchurl,
++  fetchpatch,
+   fetchFromGitHub,
+   gcc14Stdenv,
+   coreutils,
+@@ -126,7 +127,7 @@ let
+         __intentionallyOverridingVersion = true;
+       };
+     }).overrideAttrs
+-      {
++      (old: {
+         version = "1.2.0";
+         src = fetchFromGitHub {
+           owner = "cvc5";
+@@ -134,7 +135,13 @@ let
+           tag = "cvc5-1.2.0";
+           hash = "sha256-Um1x+XgQ5yWSoqtx1ZWbVAnNET2C4GVasIbn0eNfico=";
+         };
+-      };
++        patches = (old.patches or [ ]) ++ [
++          (fetchpatch {
++            url = "https://github.com/cvc5/cvc5/commit/afabed488b81710676fa81df408989d550779988.patch";
++            hash = "sha256-uNq9sUD/46RtprCRby1UqRQwHXNJNR1wc0uTSiE5yDQ=";
++          })
++        ];
++      });
  
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "cubeb";
--  version = "0-unstable-2026-11-25";
-+  version = "0-unstable-2026-12-03";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "cubeb";
--    rev = "b98ab8959f8906e0facb717dc7eb55c9244075d8";
--    hash = "sha256-JNpB9a2mRdDJWndyRrErcYCgm3B1FX96yYmaZDFoP94=";
-+    rev = "0f20bf772686988f1504888b63e4ce8e9ce8c970";
-+    hash = "sha256-Jx+Xx4jlFCLVllUtaAWNuCITae5uFYhA6vhdF6rPH3w=";
-   };
- 
-   outputs = [
