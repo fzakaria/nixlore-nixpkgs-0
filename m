@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pwnwriter" <pwnwriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.1
-Date: Thu, 03 Dec 2026 01:25:25 +0000
-Message-ID: <584613.c7364325433@nixpkgs.nixlore.dev>
-In-Reply-To: <584613@nixpkgs.nixlore.dev>
-References: <584613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capy: init at 0.11.0
+Date: Thu, 10 Dec 2026 03:06:45 +0000
+Message-ID: <599057.c7573559070@nixpkgs.nixlore.dev>
+In-Reply-To: <599057@nixpkgs.nixlore.dev>
+References: <599057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#issuecomment-7364325433
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599057#issuecomment-7573559070
+X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > nit: can you fix the typo in the PR title?
-> 
-> Sorry can you point me to where the typo is?
-
-I could have sworn it sad "python3Pakages". Sorry. Time for new glasses.
+@GaetanLepage Can you pleaseeeee review this
