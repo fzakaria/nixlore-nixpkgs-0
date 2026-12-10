@@ -1,34 +1,35 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/33] python3Packages.lxst: remove myself from maintainership
-Date: Thu, 10 Dec 2026 06:41:53 +0000
-Message-ID: <600188.patch.037a7131729a@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/33] python3Packages.nomadnet: remove myself from maintainership
+Date: Thu, 10 Dec 2026 06:41:54 +0000
+Message-ID: <600188.patch.2eb5f9a71d85@nixpkgs.nixlore.dev>
 In-Reply-To: <600188@nixpkgs.nixlore.dev>
 References: <600188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/037a7131729a2f94f70d25a393da41624893767d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/2eb5f9a71d85506bbb74af763b53554e08ec3e29
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f29f23c4c12fb69ccc731e0bcaa5f87444f8c75d)
+(cherry picked from commit 59eaced4eb449f4f896127969072704de8f744d4)
 ---
- pkgs/development/python-modules/lxst/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/nomadnet/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxst/default.nix b/pkgs/development/python-modules/lxst/default.nix
-index 847fea6d2509..85da92de3f03 100644
---- a/pkgs/development/python-modules/lxst/default.nix
-+++ b/pkgs/development/python-modules/lxst/default.nix
-@@ -52,9 +52,7 @@ buildPythonPackage (finalAttrs: {
-     description = "Simple and flexible real-time streaming format and delivery protocol for Reticulum";
-     homepage = "https://github.com/markqvist/LXST";
-     license = lib.licenses.reticulum;
+diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
+index d76bce9e742d..07a8c6388506 100644
+--- a/pkgs/development/python-modules/nomadnet/default.nix
++++ b/pkgs/development/python-modules/nomadnet/default.nix
+@@ -39,10 +39,7 @@ buildPythonPackage (finalAttrs: {
+     description = "Off-grid, resilient mesh communication";
+     homepage = "https://github.com/markqvist/NomadNet";
+     license = lib.licenses.gpl3Only;
 -    maintainers = with lib.maintainers; [
 -      drupol
+-      fab
 -    ];
-+    maintainers = [ ];
-     mainProgram = "rnphone";
++    maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "nomadnet";
    };
  })
