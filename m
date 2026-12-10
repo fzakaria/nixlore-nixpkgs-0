@@ -1,15 +1,15 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: Vendored copies of libz in Rust crates
-Date: Thu, 10 Dec 2026 14:24:16 +0000
-Message-ID: <570946.c7589132534@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 14:24:17 +0000
+Message-ID: <570946.closed.1796912657@nixpkgs.nixlore.dev>
 In-Reply-To: <570946@nixpkgs.nixlore.dev>
 References: <570946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570946#issuecomment-7589132534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570946
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-going ahead and closing these issues now. the forced devendoring reached master a month or so ago, and the large majority of the failures have been fixed accordingly. there are likely a few failures still around, but those can simply be fixed as build failures; these tracking issues are no longer effectively doing the "tracking" for that.
+Closed.
