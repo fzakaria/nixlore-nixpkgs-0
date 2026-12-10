@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cython: add smoke test to passthru.tests
-Date: Thu, 10 Dec 2026 22:21:03 +0000
-Message-ID: <600512.c7602409545@nixpkgs.nixlore.dev>
-In-Reply-To: <600512@nixpkgs.nixlore.dev>
-References: <600512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbxplorer: 2.6.23 -> 2.6.25
+Date: Thu, 10 Dec 2026 22:21:14 +0000
+Message-ID: <600525.r6289366598@nixpkgs.nixlore.dev>
+In-Reply-To: <600525@nixpkgs.nixlore.dev>
+References: <600525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600512#issuecomment-7602409545
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600525#pullrequestreview-6289366598
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The  build failure above invokes a missing `redirects-nixpkgs`. Possibly a transient error with Github?
+Approved.
+
+Reviewed-by: seberm <seberm@users.noreply.github.com>
