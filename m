@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gcr-ssh-agent: fix env SSH_AUTH_SOCK
-Date: Wed, 25 Nov 2026 15:36:30 +0000
-Message-ID: <531473.rc4697260379@nixpkgs.nixlore.dev>
-In-Reply-To: <531473.patch.c7398fe94d02@nixpkgs.nixlore.dev>
-References: <531473@nixpkgs.nixlore.dev> <531473.patch.c7398fe94d02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etterna: 0.74.4 -> 0.75.1
+Date: Thu, 10 Dec 2026 14:56:59 +0000
+Message-ID: <590410.merged.1796914619@nixpkgs.nixlore.dev>
+In-Reply-To: <590410@nixpkgs.nixlore.dev>
+References: <590410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531473#discussion_r4697260379
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590410
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
-> @@ -45,5 +45,11 @@ in
->        user.services.gcr-ssh-agent.wantedBy = [ "default.target" ];
->        user.sockets.gcr-ssh-agent.wantedBy = [ "sockets.target" ];
->      };
-> +
-> +    environment.extraInit = ''
-
-Maybe add a comment here, saying something like "For non-systemd managed sessions"? (Because this is not needed when using GNOME.)
+Merged into master as 9191d4455f789bd4cfb54cf629f44ab75a88dd60.
