@@ -1,39 +1,43 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] onyx: copy desktop item to package
-Date: Thu, 10 Dec 2026 17:37:28 +0000
-Message-ID: <600436.patch.bf3084a6e96d@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.pypdf: 7.2.0 -> 7.3.1
+Date: Thu, 10 Dec 2026 17:37:29 +0000
+Message-ID: <600436.patch.0dfca50be264@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/bf3084a6e96d59d6f6c4b5fb1eddc06030a928c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/0dfca50be2646c3cd0afecfcc12aa86b768b2470
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onyx/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/py-pdf/pypdf/compare/7.2.0...7.3.1
 
-diff --git a/pkgs/by-name/on/onyx/package.nix b/pkgs/by-name/on/onyx/package.nix
-index 17ffc459d714..39a4abd30381 100644
---- a/pkgs/by-name/on/onyx/package.nix
-+++ b/pkgs/by-name/on/onyx/package.nix
-@@ -1,4 +1,5 @@
- {
-+  copyDesktopItems,
-   fetchFromGitHub,
-   flutter335,
-   lib,
-@@ -23,6 +24,10 @@ flutter335.buildFlutterApplication rec {
-     libsecret
-   ];
+Changelog: https://github.com/py-pdf/pypdf/blob/7.3.1/CHANGELOG.md
+---
+ pkgs/development/python-modules/pypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index fa51b877f01a..b940bcca2cc1 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -26,7 +26,7 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "pypdf";
+-  version = "7.2.0";
++  version = "7.3.1";
+   pyproject = true;
  
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+  ];
-+
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
+   src = fetchFromGitHub {
+@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+     tag = finalAttrs.version;
+     # fetch sample files used in tests
+     fetchSubmodules = true;
+-    hash = "sha256-chgdoLSpE2m7HXaX9Z3wkvZd639vgK7QA4PEQBnkyhM=";
++    hash = "sha256-vOxOAF+U5I0xUosaOom9nQxO4qqjVLy4uyzRH9trh08=";
+   };
  
-   gitHashes = {
+   outputs = [
