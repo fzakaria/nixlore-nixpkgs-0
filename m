@@ -1,12 +1,12 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] mautrix-gmessages: use mkMautrixBridge
-Date: Thu, 10 Dec 2026 02:55:48 +0000
-Message-ID: <600133.patch.b954939244ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] mautrix-meta: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:49 +0000
+Message-ID: <600133.patch.26ecc197209f@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/b954939244ea43c4cb7ddabf06d528f8967f26bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/26ecc197209f17ce18c9ad9bd7eddf60b7a3cfa1
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 The version is now checked with versionCheckHook instead of passthru.tests.version.
 ---
- pkgs/by-name/ma/mautrix-gmessages/package.nix | 43 +++----------------
- 1 file changed, 5 insertions(+), 38 deletions(-)
+ pkgs/by-name/ma/mautrix-meta/package.nix | 55 ++++++------------------
+ 1 file changed, 12 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mautrix-gmessages/package.nix b/pkgs/by-name/ma/mautrix-gmessages/package.nix
-index 3f71dc0886a3..d4bd0a59e35f 100644
---- a/pkgs/by-name/ma/mautrix-gmessages/package.nix
-+++ b/pkgs/by-name/ma/mautrix-gmessages/package.nix
-@@ -1,11 +1,6 @@
+diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
+index 024836a15010..0300ba3c5d21 100644
+--- a/pkgs/by-name/ma/mautrix-meta/package.nix
++++ b/pkgs/by-name/ma/mautrix-meta/package.nix
+@@ -1,12 +1,7 @@
  {
-   lib,
 -  buildGoModule,
 -  fetchFromGitHub,
--  olm,
 -  nix-update-script,
--  testers,
--  mautrix-gmessages,
+   lib,
 +  mkMautrixBridge,
+   nixosTests,
+-  olm,
+-  testers,
+-  mautrix-meta,
    # This option enables the use of an experimental pure-Go implementation of the
    # Olm protocol instead of libolm for end-to-end encryption. Using goolm is not
    # recommended by the mautrix developers, but they are interested in people
-@@ -14,49 +9,21 @@
+@@ -15,53 +10,28 @@
    withGoolm ? false,
  }:
  
 -buildGoModule (finalAttrs: {
 +mkMautrixBridge {
-   pname = "mautrix-gmessages";
+   pname = "mautrix-meta";
    version = "26.11";
    tag = "v0.2611.0";
--
++  hash = "sha256-cyA8zi+jrOC6SCRXSb2RNmqpZkpVzXShrHnCCoxPwJs=";
++  vendorHash = "sha256-sootqoQ0F6TjYnWYbXws2Nu6puCTA31oEtBN8F7lkQ8=";
++
++  inherit withGoolm;
+ 
+   subPackages = [
+     "cmd/mautrix-meta"
+     "cmd/mautrix-instagram"
+   ];
+ 
 -  src = fetchFromGitHub {
 -    owner = "mautrix";
--    repo = "gmessages";
+-    repo = "meta";
 -    inherit (finalAttrs) tag;
--    hash = "sha256-Z7Hv8OkQ1qbOLvQ11Vp9ssDXMT/V9Gva+S4eoDh7NgE=";
+-    hash = "sha256-cyA8zi+jrOC6SCRXSb2RNmqpZkpVzXShrHnCCoxPwJs=";
 -  };
 -
-+  hash = "sha256-Z7Hv8OkQ1qbOLvQ11Vp9ssDXMT/V9Gva+S4eoDh7NgE=";
-   vendorHash = "sha256-y2RHc948wDe+LTi8J+Nc7v43kIWsMO9mFVkDSOFKImU=";
- 
+-  buildInputs = lib.optional (!withGoolm) olm;
+-  tags = lib.optional withGoolm "goolm";
+-
+-  vendorHash = "sha256-sootqoQ0F6TjYnWYbXws2Nu6puCTA31oEtBN8F7lkQ8=";
+-
 -  ldflags = [
 -    "-s"
 -    "-w"
@@ -61,30 +73,37 @@ index 3f71dc0886a3..d4bd0a59e35f 100644
 -    "main.Tag=${finalAttrs.tag}"
 -  ];
 -
--  buildInputs = lib.optional (!withGoolm) olm;
--  tags = lib.optional withGoolm "goolm";
--
--  doCheck = true;
--
 -  passthru = {
--    updateScript = nix-update-script { };
--    tests.version = testers.testVersion {
--      package = mautrix-gmessages;
--      version = "v${finalAttrs.version}";
+-    tests = {
+-      inherit (nixosTests)
+-        mautrix-meta-postgres
+-        mautrix-meta-sqlite
+-        ;
+-
+-      version = testers.testVersion {
+-        package = mautrix-meta;
+-        version = "v${finalAttrs.version}";
+-      };
 -    };
--  };
-+  inherit withGoolm;
+-
+-    updateScript = nix-update-script { };
++  passthru.tests = {
++    inherit (nixosTests)
++      mautrix-meta-postgres
++      mautrix-meta-sqlite
++      ;
+   };
  
    meta = {
-     description = "Matrix-Google Messages puppeting bridge";
--    homepage = "https://github.com/mautrix/gmessages";
--    changelog = "https://github.com/mautrix/gmessages/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.agpl3Only;
+-    homepage = "https://github.com/mautrix/meta";
+     description = "Matrix-Meta puppeting bridge";
+     license = lib.licenses.agpl3Plus;
      maintainers = with lib.maintainers; [
+@@ -69,6 +39,5 @@ buildGoModule (finalAttrs: {
        sumnerevans
        logn
      ];
--    mainProgram = "mautrix-gmessages";
+-    mainProgram = "mautrix-meta";
    };
 -})
 +}
