@@ -1,28 +1,19 @@
-From: "SJ-Fang23" <SJ-Fang23@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wechat-uos: 4.1.1.7 -> 4.1.13.23
-Date: Mon, 07 Dec 2026 02:39:37 +0000
-Message-ID: <585494.rc4820321954@nixpkgs.nixlore.dev>
-In-Reply-To: <585494.rc4819317953@nixpkgs.nixlore.dev>
-References: <585494@nixpkgs.nixlore.dev> <585494.rc4819317953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 3.15.2 -> 3.15.3
+Date: Thu, 10 Dec 2026 03:01:19 +0000
+Message-ID: <589197.r6273034451@nixpkgs.nixlore.dev>
+In-Reply-To: <589197@nixpkgs.nixlore.dev>
+References: <589197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494#discussion_r4820321954
-X-GitHub-Login: SJ-Fang23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589197#pullrequestreview-6273034451
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wechat-uos/package.nix b/pkgs/by-name/we/wechat-uos/package.nix
-> @@ -182,6 +192,19 @@ let
->          runHook postInstall
->        '';
->  
-> +      postInstall = ''
-> +        appEx="$out/opt/apps/com.tencent.wechat/files/RadiumWMPF/runtime/WeChatAppEx"
-> +        if [ -e "$appEx" ]; then
+Approved.
 
-Thanks! I checked the 4.1.13.23 debs for every supported system (amd64, arm64 and loongarch64): `opt/apps/com.tencent.wechat/files/RadiumWMPF/runtime/WeChatAppEx` is present and executable in all of them. All supported systems are Linux and `src` already throws for anything else, so the runtime `[ -e ]` test was unnecessary. I removed it and wrap the file unconditionally; if upstream ever drops it, `wrapProgramShell` fails the build instead of silently skipping the wrapper. This also matches the existing `wechat` package, which handles `WeChatAppEx` unconditionally.
+diff is very small and looks safe. built `libaom` on all three major platforms and `libaom.tests` (after rebasing on staging-next/staging merge base) on x86_64-linux.
 
-Fixed in https://github.com/SJ-Fang23/nixpkgs/commit/368b9b42210cd7776d34f29ff030d672ccb33432.
-
-Assisted-by: omp deepseek/deepseek-flash
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
