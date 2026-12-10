@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/33] [Backport release-26.11] various: remove myself from maintainership
-Date: Thu, 10 Dec 2026 06:41:27 +0000
-Message-ID: <600188@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/33] leviculum: remove myself from maintainership
+Date: Thu, 10 Dec 2026 06:41:28 +0000
+Message-ID: <600188.patch.a977e407f616@nixpkgs.nixlore.dev>
+In-Reply-To: <600188@nixpkgs.nixlore.dev>
+References: <600188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/a977e407f616af475693af37b25c5d643e3c16b3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597230.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6ecaced2ee40dc2cf234ff59eab645fe3a65d2a2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600188
-base-commit: af84a6d07a0c84d83855e0bd1dd22e173a3b17b0
+ pkgs/by-name/le/leviculum/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/le/leviculum/package.nix b/pkgs/by-name/le/leviculum/package.nix
+index 879459ddbf22..59cff11db677 100644
+--- a/pkgs/by-name/le/leviculum/package.nix
++++ b/pkgs/by-name/le/leviculum/package.nix
+@@ -47,6 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://codeberg.org/Lew_Palm/leviculum";
+     changelog = "https://codeberg.org/Lew_Palm/leviculum/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ drupol ];
++    maintainers = [ ];
+   };
+ })
