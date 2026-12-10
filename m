@@ -1,32 +1,18 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "eleinah" <eleinah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update pkgs/by-name/bi/bitwig-studio-beta/package.nix
-Date: Thu, 10 Dec 2026 17:36:02 +0000
-Message-ID: <600436.patch.25b33a92b565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bitwig-studio-beta: init at 6.2 Beta 1
+Date: Thu, 10 Dec 2026 21:19:59 +0000
+Message-ID: <600436.c7600796021@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/25b33a92b565e31b7fb7d5015e79f0c18f6541fe
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#issuecomment-7600796021
+X-GitHub-Login: eleinah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210211959.mKrho61xpol-GyQlBXzVZyzvdDCAQTtX_-9telxJb1s@z>
 
-Co-authored-by: Eleina Mironia <ellie@eleina.dev>
----
- pkgs/by-name/bi/bitwig-studio-beta/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm a fan of this, thanks @bfortz! I've had this in my mind for some time and was using an overlay here and there to test out beta versions myself. I'll do a more thorough review when I get home and free up after some evening activities.
 
-diff --git a/pkgs/by-name/bi/bitwig-studio-beta/package.nix b/pkgs/by-name/bi/bitwig-studio-beta/package.nix
-index 2edc72a580bf..e6d534d4d4e9 100644
---- a/pkgs/by-name/bi/bitwig-studio-beta/package.nix
-+++ b/pkgs/by-name/bi/bitwig-studio-beta/package.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     name = "bitwig-studio-${finalAttrs.version}.deb";
--    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${finalAttrs.version}/installer_linux";
-+    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${builtins.replaceStrings [ "-beta" ] [ "%20Beta%20" ] finalAttrs.version}/installer_linux";
-     hash = "sha256-vwbQDVgh5+Lge2um2iLgli3CUok8sRA9ofmpeHkPl2E=";
-   };
- 
+I know we'll need to do some tweaking to `passthru.updateScript` since it doesn't list beta releases on https://bitwig.com/download which is how stable is scraping it.
