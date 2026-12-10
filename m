@@ -1,17 +1,31 @@
-From: "felixscheinost" <felixscheinost@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.4.0
-Date: Thu, 10 Dec 2026 08:44:25 +0000
-Message-ID: <580868.c7580362767@nixpkgs.nixlore.dev>
-In-Reply-To: <580868@nixpkgs.nixlore.dev>
-References: <580868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
+Date: Thu, 10 Dec 2026 13:53:28 +0000
+Message-ID: <587981.rc4873367107@nixpkgs.nixlore.dev>
+In-Reply-To: <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev> <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580868#issuecomment-7580362767
-X-GitHub-Login: felixscheinost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4873367107
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210084425.ZJEZfJbMxdL8fhuz6mwsXerVITJ_y7nDRIIZQiJf77c@z>
 
-I think this misses the new Rust runtime.
-I added `kata-runtime-rs` in this branch, might make a PR later https://github.com/felixscheinost/nixpkgs/tree/kata-runtime-rs
+> diff --git a/pkgs/by-name/pl/playit/package.nix b/pkgs/by-name/pl/playit/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +
+> +  cargoBuildFlags = [
+> +    "--workspace"
+> +    "--exclude"
+> +    "playitd-tray" # Only works on Windows and macOS
+> +  ];
+> +
+> +  strictDeps = true;
+
+```suggestion
+
+```
+
+`buildRustPackage` sets this by default
