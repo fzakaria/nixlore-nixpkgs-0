@@ -1,20 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zzt-rust: init at 1.0.1
-Date: Thu, 10 Dec 2026 03:40:15 +0000
-Message-ID: <600096.c7574166527@nixpkgs.nixlore.dev>
-In-Reply-To: <600096@nixpkgs.nixlore.dev>
-References: <600096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
+Date: Thu, 10 Dec 2026 03:41:01 +0000
+Message-ID: <597271.c7574179884@nixpkgs.nixlore.dev>
+In-Reply-To: <597271@nixpkgs.nixlore.dev>
+References: <597271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#issuecomment-7574166527
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#issuecomment-7574179884
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210034015.R7aYd5FjI4vlCbHtN25sUWYtjWBbwfR9gW3G2Yh8G3A@z>
 
-I see it's behind upstream. Please update that. Also squash your commits so it's only the maintainer add and init commits.
+> > This technically has some breaking stuff, so I do think that release notes are needed.
+> 
+> Ok, I added a release note. Out of curiosity though, what do you think is breaking?
 
-Overall it looks good to me. Playing fine for me. My only concerns are you need to use the desktop entry or launch argument, otherwise it loads a blank board, and the fact it is a fresh project.
+It's small stuff, like keyFile worked as a path literal before. It shouldn't affect anyone, but better to be safe than sorry.
 
-If someone can verify Darwin works, that'd be good.
+> Also, what's your opinion on backporting vs targeting https://github.com/NixOS/nixpkgs/pull/576264 at the stable branch?
+Especially since the old experimental matrix rtc API is going to be replaced by the now-accepted new API, I may have to backport the breaking package update to keep it working (hopefully within policy) and then the new module should likely follow.
+
+It's probably "more correct" to backport fixes, but it will be annoying enough I'm fine if you want to backport this one.
