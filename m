@@ -1,18 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Release_schedule?=
-Date: Thu, 10 Dec 2026 18:09:40 +0000
-Message-ID: <567567.c7595722878@nixpkgs.nixlore.dev>
-In-Reply-To: <567567@nixpkgs.nixlore.dev>
-References: <567567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isabelle.cvc5: fix build with cmake 4.5
+Date: Thu, 10 Dec 2026 18:09:46 +0000
+Message-ID: <598546.merged.1796926186@nixpkgs.nixlore.dev>
+In-Reply-To: <598546@nixpkgs.nixlore.dev>
+References: <598546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567567#issuecomment-7595722878
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598546
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Jitsi call for the release retro is here: https://meet.jit.si/nixos-26-11-release-retrospective
-
-
-The call is scheduled to take place for about one hour so feel free to join if you have the time! :D
+Merged into master as 996b13eabf2857ae5db45af4e14a45cc0c93dc8c.
