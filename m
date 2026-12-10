@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] warpinator: 2.0.8 -> 2.0.9
-Date: Thu, 10 Dec 2026 17:36:06 +0000
-Message-ID: <600436.patch.34c960247290@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] mint-l-theme: 2.0.11 -> 2.0.13
+Date: Thu, 10 Dec 2026 17:36:07 +0000
+Message-ID: <600436.patch.58daa408337f@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/34c960247290129d69e5a6f96262a120630e52e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/58daa408337f47d7c340467afdf52a595416ff81
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/warpinator/package.nix | 4 ++--
+ pkgs/by-name/mi/mint-l-theme/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warpinator/package.nix b/pkgs/by-name/wa/warpinator/package.nix
-index f247bb7d1bc8..ba299b665719 100644
---- a/pkgs/by-name/wa/warpinator/package.nix
-+++ b/pkgs/by-name/wa/warpinator/package.nix
-@@ -42,13 +42,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "warpinator";
--  version = "2.0.8";
-+  version = "2.0.9";
+diff --git a/pkgs/by-name/mi/mint-l-theme/package.nix b/pkgs/by-name/mi/mint-l-theme/package.nix
+index 418e9c5a00af..197d7d36a0d0 100644
+--- a/pkgs/by-name/mi/mint-l-theme/package.nix
++++ b/pkgs/by-name/mi/mint-l-theme/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "mint-l-theme";
+-  version = "2.0.11";
++  version = "2.0.13";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "warpinator";
-     rev = finalAttrs.version;
--    hash = "sha256-DnQ5BjvPjMAwe2Rp8OeOKRjOraUwn8YQ1KtX13yqNNg=";
-+    hash = "sha256-ImRacQ2DjUhNiCML88iHR25gyokcmvSGbpFYoxF3M+k=";
+     repo = "mint-l-theme";
+     tag = finalAttrs.version;
+-    hash = "sha256-fShC/lGQSaJtlecGLaYuCPDOLX5jOxBn4erC7DzKNOk=";
++    hash = "sha256-mT0dgxSRzL1kfTYNEIKVsI5XbYwAgh0/CtwSDTqgdbk=";
    };
  
    nativeBuildInputs = [
