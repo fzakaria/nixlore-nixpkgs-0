@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 02:56:26 +0000
-Message-ID: <600133.r6272996795@nixpkgs.nixlore.dev>
-In-Reply-To: <600133@nixpkgs.nixlore.dev>
-References: <600133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfox: 1.1.0 -> 1.1.1
+Date: Thu, 10 Dec 2026 02:56:36 +0000
+Message-ID: <599706.r6272998072@nixpkgs.nixlore.dev>
+In-Reply-To: <599706@nixpkgs.nixlore.dev>
+References: <599706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#pullrequestreview-6272996795
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599706#pullrequestreview-6272998072
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
