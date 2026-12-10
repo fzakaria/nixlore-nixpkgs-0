@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] planetblupi: init at 1.16.0-beta1
-Date: Wed, 09 Dec 2026 04:01:20 +0000
-Message-ID: <583741.r6253912113@nixpkgs.nixlore.dev>
-In-Reply-To: <583741@nixpkgs.nixlore.dev>
-References: <583741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libedit: 20260508-3.1 -> 20260512-3.1
+Date: Thu, 10 Dec 2026 01:57:01 +0000
+Message-ID: <543048.merged.1796867821@nixpkgs.nixlore.dev>
+In-Reply-To: <543048@nixpkgs.nixlore.dev>
+References: <543048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583741#pullrequestreview-6253912113
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543048
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM! Thanks
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Merged into staging as 471ca09ac863174418edcc3c0f84025f2436ab4f.
