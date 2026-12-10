@@ -1,65 +1,51 @@
-From: "untio11" <untio11@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 3.273.0 -> 3.279.0
-Date: Wed, 09 Dec 2026 18:03:43 +0000
-Message-ID: <592110.c7560921157@nixpkgs.nixlore.dev>
-In-Reply-To: <592110@nixpkgs.nixlore.dev>
-References: <592110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.circuitbreaker: 2.1.3 -> 2.2.0
+Date: Thu, 10 Dec 2026 08:00:44 +0000
+Message-ID: <600218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592110#issuecomment-7560921157
-X-GitHub-Login: untio11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600218
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209180343.nNomHbJu-OTfA159SIOmupm9-iedG3wktrsOrXMYubc@z>
 
-## `nixpkgs-review` result
+Diff: https://github.com/fabfuel/circuitbreaker/compare/2.1.3...2.2.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 592110`
-Commit: `4aef70f6bcd8144220624e63a3cc56c2c61f945f`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
----
-### `aarch64-darwin`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ❌ 1 package failed to build:
-
-- pulumi
-
-  ✅ 24 packages built:
-
-- pulumiPackages.pulumi-go
-- pulumiPackages.pulumi-nodejs
-- pulumiPackages.pulumi-bun
-- pulumiPackages.pulumi-python
-- python313Packages.pulumi
-- python313Packages.pulumi-kubernetes
-- python313Packages.pulumi-random
-- python313Packages.pulumiverse-talos
-- python313Packages.pulumi-linode
-- python313Packages.pulumi-command
-- python313Packages.pulumi-aws-native
-- python313Packages.pulumi-aws
-- python313Packages.pulumi-hcloud
-- python313Packages.pulumi-azure-native
-- python314Packages.pulumi
-- python314Packages.pulumi-aws-native
-- python314Packages.pulumi-random
-- python314Packages.pulumiverse-talos
-- python314Packages.pulumi-azure-native
-- python314Packages.pulumi-hcloud
-- python314Packages.pulumi-aws
-- python314Packages.pulumi-linode
-- python314Packages.pulumi-kubernetes
-- python314Packages.pulumi-command
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-I got the following error:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/s0hwf3jw3pyvkqsqk2b330mvw0ki7bv8-pulumi-3.279.0-go-modules.drv':
-         specified: sha256-IPyDFSQNSAOa5YKUt/RVobWzIiMRIo2fcc905YO2QUU=
-            got:    sha256-8DHMntnsI7LNJSQ45orN0BJdyCpj8evmrKrpWCCmPWw=
-error: 1 dependencies of derivation '/nix/store/8sa73jcmiy2hdnzf3ji49qrk74f0if56-pulumi-3.279.0.drv' failed to build
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/600218
+base-commit: 36e6e0a18ae68a58501bf4497b7f34f7e2ed4797
