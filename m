@@ -1,50 +1,42 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo: 0.20.2 -> 0.20.3
-Date: Thu, 10 Dec 2026 16:38:53 +0000
-Message-ID: <600412.patch.6383b7a24854@nixpkgs.nixlore.dev>
-In-Reply-To: <600412@nixpkgs.nixlore.dev>
-References: <600412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.mailparse: 3.2.1 -> 3.2.2
+Date: Thu, 10 Dec 2026 16:39:05 +0000
+Message-ID: <600227.c7593179407@nixpkgs.nixlore.dev>
+In-Reply-To: <600227@nixpkgs.nixlore.dev>
+References: <600227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600412/commits/6383b7a24854079fcfd406ac3c1f08a4c4e52459
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600227#issuecomment-7593179407
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getpaseo/paseo/compare/v0.20.2...v0.20.3
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.20.3/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600227`
+Commit: [`c3e9f3830522dc19a5d03f4635c0a83d2e5d07b3`](https://github.com/NixOS/nixpkgs/commit/c3e9f3830522dc19a5d03f4635c0a83d2e5d07b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3e9f3830522dc19a5d03f4635c0a83d2e5d07b3..pull/600227/head))
+Merge: [`1668cbf49313d7d9adc53a7abca94602e152ee7c`](https://github.com/NixOS/nixpkgs/commit/1668cbf49313d7d9adc53a7abca94602e152ee7c)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/48594941531/attempts/1
+
 ---
- pkgs/by-name/pa/paseo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
 
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index c3ae368e33ff..2d3d304089f9 100644
---- a/pkgs/by-name/pa/paseo/package.nix
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -14,7 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "paseo";
--  version = "0.20.2";
-+  version = "0.20.3";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
-     owner = "getpaseo";
-     repo = "paseo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7p+rjdaYCbFaKX9zjX0v2bADI3A0bHiCFmqcgbcUuwo=";
-+    hash = "sha256-4DkUx2/CtXIFj1meyvE6OOHlTHArQSOBmSFc9LkL4Lo=";
-   };
- 
-   nodejs = nodejs_26;
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-ZZEQ9x2dNnLB6rxI6Depx+kGYjVYNgzxnTUzb9R1Q7w=";
-+  npmDepsHash = "sha256-VYcDowURgEphAw+/eUW5dZvo+rWb8oR+cCdSLa4dPgQ=";
- 
-   npmRebuildFlags = [ "--ignore-scripts" ];
- 
+- phpExtensions.mailparse (php85Extensions.mailparse)
+- php86Extensions.mailparse
+- php84Extensions.mailparse
+- php83Extensions.mailparse
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- php83Extensions.mailparse
+- php86Extensions.mailparse
+- php84Extensions.mailparse
+- phpExtensions.mailparse (php85Extensions.mailparse)
