@@ -1,247 +1,54 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: =?utf-8?q?Fran=C3=A7ois_Chaix?= <fr.chaix+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hdf5: rename patch to better fit its function
+Subject: [PATCH 1/1] mypaint: fix startup with PyGObject >= 3.51
 Date: Thu, 10 Dec 2026 12:01:18 +0000
-Message-ID: <600310.patch.c67d5264ee61@nixpkgs.nixlore.dev>
-In-Reply-To: <600310@nixpkgs.nixlore.dev>
-References: <600310@nixpkgs.nixlore.dev>
+Message-ID: <600311.patch.fc2abc6ee545@nixpkgs.nixlore.dev>
+In-Reply-To: <600311@nixpkgs.nixlore.dev>
+References: <600311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600310/commits/c67d5264ee612fbc64e3da85dc37ca9b90f33a32
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600311/commits/fc2abc6ee5458254abada72069b7429069156191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hd/hdf5/clear-buildtime-info.patch        | 100 ++++++++++++++++++
- pkgs/by-name/hd/hdf5/package.nix              |   2 +-
- pkgs/by-name/hd/hdf5/reproducible-build.patch | 100 ------------------
- 3 files changed, 101 insertions(+), 101 deletions(-)
- create mode 100644 pkgs/by-name/hd/hdf5/clear-buildtime-info.patch
- delete mode 100644 pkgs/by-name/hd/hdf5/reproducible-build.patch
+PyGObject 3.51 turned enums without a registered GType into stdlib enums,
+which replaced the `value_name` attribute with `name`. mypaint 2.0.1 still
+uses the former, so it aborts on its way to the main window:
 
-diff --git a/pkgs/by-name/hd/hdf5/clear-buildtime-info.patch b/pkgs/by-name/hd/hdf5/clear-buildtime-info.patch
-new file mode 100644
-index 000000000000..bf925d3704fe
---- /dev/null
-+++ b/pkgs/by-name/hd/hdf5/clear-buildtime-info.patch
-@@ -0,0 +1,100 @@
-+diff --git a/src/H5build_settings.cmake.c.in b/src/H5build_settings.cmake.c.in
-+index 69f36b533c1..0bab5ee1979 100644
-+--- a/src/H5build_settings.cmake.c.in
-++++ b/src/H5build_settings.cmake.c.in
-+@@ -23,7 +23,7 @@ const char H5build_settings[]=
-+     "                   HDF5 Version: @HDF5_PACKAGE_VERSION_STRING@\n"
-+     "                  Configured on: @CONFIG_DATE@\n"
-+     "                  Configured by: @CMAKE_GENERATOR@\n"
-+-    "                    Host system: @CMAKE_HOST_SYSTEM@\n"
-++    "                    Host system: \n"
-+     "              Uname information: @CMAKE_SYSTEM_NAME@\n"
-+     "                       Byte sex: @BYTESEX@\n"
-+     "             Installation point: @CMAKE_INSTALL_PREFIX@\n"
-+@@ -44,14 +44,14 @@ const char H5build_settings[]=
-+     "                     H5_LDFLAGS: @H5_LDFLAGS@\n"
-+     "                     AM_LDFLAGS: @AM_LDFLAGS@\n"
-+     "                Extra libraries: @LINK_LIBS_SETTINGS@\n"
-+-    "                       Archiver: @CMAKE_AR@\n"
-++    "                       Archiver: \n"
-+     "                       AR_FLAGS: \n"
-+-    "                         Ranlib: @CMAKE_RANLIB@\n"
-++    "                         Ranlib: \n"
-+     "\n"
-+     "Languages:\n"
-+     "----------\n"
-+     "                              C: YES\n"
-+-    "                     C Compiler: @CMAKE_C_COMPILER@ @CMAKE_C_COMPILER_VERSION@\n"
-++    "                     C Compiler: \n"
-+     "                       CPPFLAGS: @CPPFLAGS@\n"
-+     "                    H5_CPPFLAGS: @H5_CPPFLAGS@\n"
-+     "                    AM_CPPFLAGS: @AM_CPPFLAGS@\n"
-+@@ -63,16 +63,16 @@ const char H5build_settings[]=
-+     "\n"
-+     "\n"
-+     "                        Fortran: @HDF5_BUILD_FORTRAN@\n"
-+-    "               Fortran Compiler: @H5_FORTRAN_COMPILER@\n"
-++    "               Fortran Compiler: \n"
-+     "                  Fortran Flags: @CMAKE_Fortran_FLAGS@ @HDF5_BUILD_MODE_Fortran_FLAGS@\n"
-+     "               H5 Fortran Flags: @HDF5_CMAKE_Fortran_FLAGS@\n"
-+     "               AM Fortran Flags: @AM_FCFLAGS@\n"
-+     "         Shared Fortran Library: @H5_FORTRAN_SHARED_LIB@\n"
-+     "         Static Fortran Library: @H5_FORTRAN_STATIC_LIB@\n"
-+-    "               Module Directory: @H5_FORTRAN_MODULE_DIR@\n"
-++    "               Module Directory: \n"
-+     "\n"
-+     "                            C++: @HDF5_BUILD_CPP_LIB@\n"
-+-    "                   C++ Compiler: @H5_CPP_COMPILER@\n"
-++    "                   C++ Compiler: \n"
-+     "                      C++ Flags: @CMAKE_CXX_FLAGS@ @HDF5_BUILD_MODE_CXX_FLAGS@\n"
-+     "                   H5 C++ Flags: @HDF5_CMAKE_CXX_FLAGS@\n"
-+     "                   AM C++ Flags: @AM_CXXFLAGS@\n"
-+diff --git a/src/libhdf5.settings.in b/src/libhdf5.settings.in
-+index 60aabcca8fb..3c0ee1549cd 100644
-+--- a/src/libhdf5.settings.in
-++++ b/src/libhdf5.settings.in
-+@@ -6,7 +6,7 @@ General Information:
-+                    HDF5 Version: @HDF5_PACKAGE_VERSION_STRING@
-+                   Configured on: @CONFIG_DATE@
-+                   Configured by: @CMAKE_GENERATOR@
-+-                    Host system: @CMAKE_HOST_SYSTEM@
-++                    Host system:
-+               Uname information: @CMAKE_SYSTEM_NAME@
-+                        Byte sex: @BYTESEX@
-+              Installation point: @CMAKE_INSTALL_PREFIX@
-+@@ -27,14 +27,14 @@ Linking Options:
-+                      H5_LDFLAGS: @H5_LDFLAGS@
-+                      AM_LDFLAGS: @AM_LDFLAGS@
-+                 Extra libraries: @LINK_LIBS_SETTINGS@
-+-                       Archiver: @CMAKE_AR@
-++                       Archiver:
-+                        AR_FLAGS:
-+-                         Ranlib: @CMAKE_RANLIB@
-++                         Ranlib:
-+ 
-+ Languages:
-+ ----------
-+                               C: YES
-+-                     C Compiler: @CMAKE_C_COMPILER@ @CMAKE_C_COMPILER_VERSION@
-++                     C Compiler:
-+                        CPPFLAGS: @CPPFLAGS@
-+                     H5_CPPFLAGS: @H5_CPPFLAGS@
-+                     AM_CPPFLAGS: @AM_CPPFLAGS@
-+@@ -45,7 +45,7 @@ Languages:
-+                Static C Library: @H5_ENABLE_STATIC_LIB@
-+ 
-+                         Fortran: @HDF5_BUILD_FORTRAN@
-+-               Fortran Compiler: @H5_FORTRAN_COMPILER@
-++               Fortran Compiler:
-+                   Fortran Flags: @CMAKE_Fortran_FLAGS@ @HDF5_BUILD_MODE_Fortran_FLAGS@
-+                H5 Fortran Flags: @HDF5_CMAKE_Fortran_FLAGS@
-+                AM Fortran Flags: @AM_FCFLAGS@
-+@@ -54,7 +54,7 @@ Languages:
-+                Module Directory: @H5_FORTRAN_MODULE_DIR@
-+ 
-+                             C++: @HDF5_BUILD_CPP_LIB@
-+-                   C++ Compiler: @H5_CPP_COMPILER@
-++                   C++ Compiler:
-+                       C++ Flags: @CMAKE_CXX_FLAGS@ @HDF5_BUILD_MODE_CXX_FLAGS@
-+                    H5 C++ Flags: @HDF5_CMAKE_CXX_FLAGS@
-+                    AM C++ Flags: @AM_CXXFLAGS@
-diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
-index 28fdaee5a486..5a24fc042f1b 100644
---- a/pkgs/by-name/hd/hdf5/package.nix
-+++ b/pkgs/by-name/hd/hdf5/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   patches = [
--    ./reproducible-build.patch
-+    ./clear-buildtime-info.patch
+    AttributeError: 'UserDirectory' object has no attribute 'value_name'
+
+The upstream commits fixing this (7e4ec24 and 1a7c622) are only present in
+the still-open backport PR mypaint/mypaint#1252, and cannot be applied to
+the 2.0.1 tarball, where the affected lines are formatted differently.
+
+Ref: https://github.com/NixOS/nixpkgs/issues/447234
+
+Assisted-by: pi 0.86.0, model deepseek-flash (DeepSeek V4.1 Flash)
+(cherry picked from commit 2a756cb3819618f46327ef3913eeb65d759cc9c1)
+---
+ pkgs/by-name/my/mypaint/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/my/mypaint/package.nix b/pkgs/by-name/my/mypaint/package.nix
+index c8694de75e96..59aa45b1bf1d 100644
+--- a/pkgs/by-name/my/mypaint/package.nix
++++ b/pkgs/by-name/my/mypaint/package.nix
+@@ -97,6 +97,17 @@ buildPythonApplication (finalAttrs: {
+     })
    ];
  
-   # https://github.com/HDFGroup/hdf5/issues/6791
-diff --git a/pkgs/by-name/hd/hdf5/reproducible-build.patch b/pkgs/by-name/hd/hdf5/reproducible-build.patch
-deleted file mode 100644
-index bf925d3704fe..000000000000
---- a/pkgs/by-name/hd/hdf5/reproducible-build.patch
-+++ /dev/null
-@@ -1,100 +0,0 @@
--diff --git a/src/H5build_settings.cmake.c.in b/src/H5build_settings.cmake.c.in
--index 69f36b533c1..0bab5ee1979 100644
----- a/src/H5build_settings.cmake.c.in
--+++ b/src/H5build_settings.cmake.c.in
--@@ -23,7 +23,7 @@ const char H5build_settings[]=
--     "                   HDF5 Version: @HDF5_PACKAGE_VERSION_STRING@\n"
--     "                  Configured on: @CONFIG_DATE@\n"
--     "                  Configured by: @CMAKE_GENERATOR@\n"
---    "                    Host system: @CMAKE_HOST_SYSTEM@\n"
--+    "                    Host system: \n"
--     "              Uname information: @CMAKE_SYSTEM_NAME@\n"
--     "                       Byte sex: @BYTESEX@\n"
--     "             Installation point: @CMAKE_INSTALL_PREFIX@\n"
--@@ -44,14 +44,14 @@ const char H5build_settings[]=
--     "                     H5_LDFLAGS: @H5_LDFLAGS@\n"
--     "                     AM_LDFLAGS: @AM_LDFLAGS@\n"
--     "                Extra libraries: @LINK_LIBS_SETTINGS@\n"
---    "                       Archiver: @CMAKE_AR@\n"
--+    "                       Archiver: \n"
--     "                       AR_FLAGS: \n"
---    "                         Ranlib: @CMAKE_RANLIB@\n"
--+    "                         Ranlib: \n"
--     "\n"
--     "Languages:\n"
--     "----------\n"
--     "                              C: YES\n"
---    "                     C Compiler: @CMAKE_C_COMPILER@ @CMAKE_C_COMPILER_VERSION@\n"
--+    "                     C Compiler: \n"
--     "                       CPPFLAGS: @CPPFLAGS@\n"
--     "                    H5_CPPFLAGS: @H5_CPPFLAGS@\n"
--     "                    AM_CPPFLAGS: @AM_CPPFLAGS@\n"
--@@ -63,16 +63,16 @@ const char H5build_settings[]=
--     "\n"
--     "\n"
--     "                        Fortran: @HDF5_BUILD_FORTRAN@\n"
---    "               Fortran Compiler: @H5_FORTRAN_COMPILER@\n"
--+    "               Fortran Compiler: \n"
--     "                  Fortran Flags: @CMAKE_Fortran_FLAGS@ @HDF5_BUILD_MODE_Fortran_FLAGS@\n"
--     "               H5 Fortran Flags: @HDF5_CMAKE_Fortran_FLAGS@\n"
--     "               AM Fortran Flags: @AM_FCFLAGS@\n"
--     "         Shared Fortran Library: @H5_FORTRAN_SHARED_LIB@\n"
--     "         Static Fortran Library: @H5_FORTRAN_STATIC_LIB@\n"
---    "               Module Directory: @H5_FORTRAN_MODULE_DIR@\n"
--+    "               Module Directory: \n"
--     "\n"
--     "                            C++: @HDF5_BUILD_CPP_LIB@\n"
---    "                   C++ Compiler: @H5_CPP_COMPILER@\n"
--+    "                   C++ Compiler: \n"
--     "                      C++ Flags: @CMAKE_CXX_FLAGS@ @HDF5_BUILD_MODE_CXX_FLAGS@\n"
--     "                   H5 C++ Flags: @HDF5_CMAKE_CXX_FLAGS@\n"
--     "                   AM C++ Flags: @AM_CXXFLAGS@\n"
--diff --git a/src/libhdf5.settings.in b/src/libhdf5.settings.in
--index 60aabcca8fb..3c0ee1549cd 100644
----- a/src/libhdf5.settings.in
--+++ b/src/libhdf5.settings.in
--@@ -6,7 +6,7 @@ General Information:
--                    HDF5 Version: @HDF5_PACKAGE_VERSION_STRING@
--                   Configured on: @CONFIG_DATE@
--                   Configured by: @CMAKE_GENERATOR@
---                    Host system: @CMAKE_HOST_SYSTEM@
--+                    Host system:
--               Uname information: @CMAKE_SYSTEM_NAME@
--                        Byte sex: @BYTESEX@
--              Installation point: @CMAKE_INSTALL_PREFIX@
--@@ -27,14 +27,14 @@ Linking Options:
--                      H5_LDFLAGS: @H5_LDFLAGS@
--                      AM_LDFLAGS: @AM_LDFLAGS@
--                 Extra libraries: @LINK_LIBS_SETTINGS@
---                       Archiver: @CMAKE_AR@
--+                       Archiver:
--                        AR_FLAGS:
---                         Ranlib: @CMAKE_RANLIB@
--+                         Ranlib:
-- 
-- Languages:
-- ----------
--                               C: YES
---                     C Compiler: @CMAKE_C_COMPILER@ @CMAKE_C_COMPILER_VERSION@
--+                     C Compiler:
--                        CPPFLAGS: @CPPFLAGS@
--                     H5_CPPFLAGS: @H5_CPPFLAGS@
--                     AM_CPPFLAGS: @AM_CPPFLAGS@
--@@ -45,7 +45,7 @@ Languages:
--                Static C Library: @H5_ENABLE_STATIC_LIB@
-- 
--                         Fortran: @HDF5_BUILD_FORTRAN@
---               Fortran Compiler: @H5_FORTRAN_COMPILER@
--+               Fortran Compiler:
--                   Fortran Flags: @CMAKE_Fortran_FLAGS@ @HDF5_BUILD_MODE_Fortran_FLAGS@
--                H5 Fortran Flags: @HDF5_CMAKE_Fortran_FLAGS@
--                AM Fortran Flags: @AM_FCFLAGS@
--@@ -54,7 +54,7 @@ Languages:
--                Module Directory: @H5_FORTRAN_MODULE_DIR@
-- 
--                             C++: @HDF5_BUILD_CPP_LIB@
---                   C++ Compiler: @H5_CPP_COMPILER@
--+                   C++ Compiler:
--                       C++ Flags: @CMAKE_CXX_FLAGS@ @HDF5_BUILD_MODE_CXX_FLAGS@
--                    H5 C++ Flags: @HDF5_CMAKE_CXX_FLAGS@
--                    AM C++ Flags: @AM_CXXFLAGS@
++  # PyGObject >= 3.51 turns enums without a registered GType into stdlib enums,
++  # which dropped the `value_name` attribute in favour of `name`.
++  # Upstream commits 7e4ec24 and 1a7c622 only live in the still-open backport
++  # PR mypaint/mypaint#1252, and do not apply to the 2.0.1 tarball, where the
++  # affected lines are formatted differently.
++  # https://github.com/NixOS/nixpkgs/issues/447234
++  postPatch = ''
++    substituteInPlace lib/glib.py gui/device.py gui/inputtestwindow.py \
++      --replace-fail .value_name .name
++  '';
++
+   nativeBuildInputs = [
+     gettext
+     pkg-config
