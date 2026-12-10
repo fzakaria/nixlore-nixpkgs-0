@@ -1,48 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kafu-densha" <kafu-densha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vega-cli: 6.4.0 -> 6.4.2
-Date: Thu, 10 Dec 2026 21:06:12 +0000
-Message-ID: <600498.patch.31185313064e@nixpkgs.nixlore.dev>
-In-Reply-To: <600498@nixpkgs.nixlore.dev>
-References: <600498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
+Date: Thu, 10 Dec 2026 21:13:27 +0000
+Message-ID: <600500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600498/commits/31185313064edad7c87151e65ed5835c27fbe9d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500
+X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210210612.ZkBAgI7nkyXiT7sBSoVXCQB7uwvHpw51RdTI5UWu_es@z>
+
+## Things done
+
+add a nixos test to check whether printing from firefox to a remote cups server works properly
+
+this notably fails when cups is built with openssl rather than gnutls (#599589),  so I think this would be a good test to add to catch issues with this use case in the future.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ve/vega-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ve/vega-cli/package.nix b/pkgs/by-name/ve/vega-cli/package.nix
-index e3d63e3a9d7d..c2a143395234 100644
---- a/pkgs/by-name/ve/vega-cli/package.nix
-+++ b/pkgs/by-name/ve/vega-cli/package.nix
-@@ -11,13 +11,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "vega-cli";
--  version = "6.4.0";
-+  version = "6.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "vega";
-     repo = "vega";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1mlVIKWor/omBMNxh862eUS/NOgPAjO1XtrWwCaZnus=";
-+    hash = "sha256-0UdLwwRGLcWXVAGP5U838D/aRZ/+yJ3+jl3CwsKupf8=";
-   };
- 
-   postPatch = ''
-@@ -31,7 +31,7 @@ buildNpmPackage (finalAttrs: {
-     mv lerna.json.tmp lerna.json
-   '';
- 
--  npmDepsHash = "sha256-GF+1ZCgcKDdcXVMR8neI8URzzrl7KewFbOnTvqcd95c=";
-+  npmDepsHash = "sha256-2r2KcX75hVeim9/7rywwJnNnpimB3ropmNRwWH9rF+g=";
- 
-   npmWorkspace = "vega-cli";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/600500
+base-commit: 7ff326664ed6d31263050e85d2acde9bc796a79a
