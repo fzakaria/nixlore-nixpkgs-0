@@ -1,19 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.71 -> 2.4.72
-Date: Thu, 10 Dec 2026 12:43:48 +0000
-Message-ID: <600193.r6280006329@nixpkgs.nixlore.dev>
-In-Reply-To: <600193@nixpkgs.nixlore.dev>
-References: <600193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Servarr additional systemd hardening
+Date: Thu, 10 Dec 2026 12:45:02 +0000
+Message-ID: <594773.c7586453292@nixpkgs.nixlore.dev>
+In-Reply-To: <594773@nixpkgs.nixlore.dev>
+References: <594773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600193#pullrequestreview-6280006329
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594773#issuecomment-7586453292
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Change is minimal, authored by the relevant maintainer and the package and the tests show no failures. So all seems good. Thanks :)
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8156
