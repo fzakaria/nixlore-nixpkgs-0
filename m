@@ -1,15 +1,15 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "kafu-densha" <kafu-densha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrefly: 1.4.1 -> 1.5.2
-Date: Thu, 10 Dec 2026 22:32:19 +0000
-Message-ID: <595980.c7602682474@nixpkgs.nixlore.dev>
-In-Reply-To: <595980@nixpkgs.nixlore.dev>
-References: <595980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport staging-nixos-26.11] cups: 2.4.20 -> 2.4.21
+Date: Thu, 10 Dec 2026 22:32:38 +0000
+Message-ID: <600532.c7602690381@nixpkgs.nixlore.dev>
+In-Reply-To: <600532@nixpkgs.nixlore.dev>
+References: <600532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595980#issuecomment-7602682474
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600532#issuecomment-7602690381
+X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guess not. Sorry I haven't gotten a chance to check it out yet. I'll be able to hopefully this weekend.
+should I backport @nick-linux8's commit along with this in one pr?
