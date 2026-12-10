@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.it87: install module through modules_install
-Date: Thu, 10 Dec 2026 13:24:27 +0000
-Message-ID: <576605.r6280657650@nixpkgs.nixlore.dev>
-In-Reply-To: <576605@nixpkgs.nixlore.dev>
-References: <576605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex-dlls: init at 2612
+Date: Thu, 10 Dec 2026 13:24:43 +0000
+Message-ID: <596488.rc4872986642@nixpkgs.nixlore.dev>
+In-Reply-To: <596488.rc4842470058@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev> <596488.rc4842470058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#pullrequestreview-6280657650
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r4872986642
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fe/fex-dlls/package.nix b/pkgs/by-name/fe/fex-dlls/package.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +      DLLEXPORT_FUNC(int, _isdigit_l, (int C, _locale_t)) {
+> +        return C >= '0' && C <= '9';
+> +      }
+> +
+> +      DLLEXPORT_FUNC(int, _isxdigit_l, (int C, _locale_t)) {
+> +        return (C >= '0' && C <= '9') || (C >= 'a' && C <= 'f') || (C >= 'A' && C <= 'F');
+> +      }
+> +      EOF
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+You also shouldn't modify ucrt as it's like modifying inside of libc, it is just a really bad practice in general.
