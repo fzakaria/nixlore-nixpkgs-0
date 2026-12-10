@@ -1,67 +1,205 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnutls: make libgnutls-dane optional
-Date: Thu, 10 Dec 2026 21:52:56 +0000
-Message-ID: <600514.patch.1c983ecb7ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unbound: drop bundled slim lib in favor of package variant
+Date: Thu, 10 Dec 2026 21:52:57 +0000
+Message-ID: <600514.patch.6c106adc63df@nixpkgs.nixlore.dev>
 In-Reply-To: <600514@nixpkgs.nixlore.dev>
 References: <600514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600514/commits/1c983ecb7ec65bad4a594dc1ea0367f3b71f87a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600514/commits/6c106adc63dfbae284e5293ffb66ed2bc417a6f8
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I doubt we have any consumers of libgnutls-dane in nixpkgs at the
-moment. The only prominent users I could find were getdns and wget2,
-both of which are built with openssl in nixpkgs.
+The parent commit removed unbound from the default gnutls build. For the
+gnutls use case unbound's library was built with nettle instead of
+openssl using the `withSlibLib` arg. This was quite hacky and wasn't
+really needed for other use cases.
+
+This change drops support for `withSlimLib` and replaces it with
+a `slimLibOnly` option that omits building the daemon or any of the
+tools.
+
+To make this special version of libunbound easy to consume, the
+attribute `unboundSlimLib` is added. When gnutls is now build with DANE
+support, it consumes `unboundSlimLib` instead of `unbound`.
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/gn/gnutls/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/gn/gnutls/package.nix         |  4 +-
+ pkgs/by-name/un/unbound/package.nix        | 64 +++++++++++-----------
+ pkgs/by-name/un/unboundSlimLib/package.nix |  5 ++
+ 3 files changed, 38 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/un/unboundSlimLib/package.nix
 
 diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index 826bb4348ffe..20b468db82db 100644
+index 20b468db82db..1b962f53c89a 100644
 --- a/pkgs/by-name/gn/gnutls/package.nix
 +++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -11,6 +11,7 @@
-   libidn2,
+@@ -12,7 +12,7 @@
    libiconv,
    texinfo,
-+  withDane ? false,
-   unbound,
+   withDane ? false,
+-  unbound,
++  unboundSlimLib,
    dns-root-data,
    gettext,
-@@ -118,12 +119,15 @@ stdenv.mkDerivation (finalAttrs: {
-       "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
-       "--with-default-trust-store-pkcs11=pkcs11:"
-     ]
-+    ++ lib.optionals withDane [
-+      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-+    ]
-     ++ [
-       "--disable-dependency-tracking"
-       "--enable-fast-install"
--      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-       (lib.withFeature withP11-kit "p11-kit")
-       (lib.enableFeature cxxBindings "cxx")
-+      (lib.enableFeature withDane "libdane")
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       "--enable-ktls"
-@@ -153,12 +157,12 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     gmp
-     libunistring
--    unbound
-     gettext
-     libiconv
+   util-linuxMinimal,
+@@ -162,7 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
    ]
    ++ lib.optional withP11-kit p11-kit
--  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers;
-+  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
-+  ++ lib.optionals withDane [ unbound ];
+   ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
+-  ++ lib.optionals withDane [ unbound ];
++  ++ lib.optionals withDane [ unboundSlimLib ];
  
    nativeBuildInputs = [
      perl
+diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
+index e0b0d1cadfd5..a52ee890452e 100644
+--- a/pkgs/by-name/un/unbound/package.nix
++++ b/pkgs/by-name/un/unbound/package.nix
+@@ -42,7 +42,7 @@
+   withRedis ? false,
+   # Avoid .lib depending on lib.getLib openssl
+   # The build gets a little hacky, so in some cases we disable this approach.
+-  withSlimLib ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl && !withDNSTAP && !withDoQ,
++  withSlimLib ? false,
+   # enable support for python plugins in unbound: note this is distinct from pyunbound
+   # see https://unbound.docs.nlnetlabs.nl/en/latest/developer/python-modules.html
+   withPythonModule ? false,
+@@ -50,6 +50,7 @@
+   withDynlibModule ? false,
+   withLto ? !stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isMinGW,
+   withMakeWrapper ? !stdenv.hostPlatform.isMinGW,
++  slimLibOnly ? false, # used by gnutls to avoid openssl
+   libnghttp2,
+   ngtcp2,
+ 
+@@ -63,6 +64,8 @@
+ assert lib.assertMsg (
+   !withDoQ || lib.versionAtLeast openssl.version "3.5.0"
+ ) "unbound: withDoQ requires OpenSSL with QUIC support (OpenSSL >= 3.5)";
++assert lib.assertMsg (!withSlimLib)
++  "unbound: withSlimLib is not supported anymore. Use slimLibOnly for a library-only build that doesn't pull in openssl";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unbound";
+   version = "1.26.3";
+@@ -104,12 +107,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+ 
+   buildInputs = [
+-    openssl
+-    nettle
+     expat
+     libevent
+     bashNonInteractive
+   ]
++  ++ lib.optionals (!slimLibOnly) [ openssl ]
++  ++ lib.optionals slimLibOnly [ nettle ]
+   ++ lib.optionals withSystemd [ systemdLibs ]
+   ++ lib.optionals withDNSTAP [ protobufc ]
+   ++ lib.optionals withDoH [ libnghttp2 ]
+@@ -121,7 +124,6 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
+ 
+   configureFlags = [
+-    "--with-ssl=${openssl.dev}"
+     "--with-libexpat=${expat.dev}"
+     "--with-libevent=${libevent.dev}"
+     "--localstatedir=/var"
+@@ -134,6 +136,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (!withLto) [
+     "--disable-flto"
+   ]
++  ++ lib.optionals (!slimLibOnly) [
++    "--with-ssl=${openssl.dev}"
++  ]
++  ++ lib.optionals slimLibOnly [
++    "--with-nettle=${nettle.dev}"
++    "--with-libunbound-only"
++  ]
+   ++ lib.optionals withSystemd [
+     "--enable-systemd"
+   ]
+@@ -187,7 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
+       sed -E '/CONFCMDLINE/ s;${storeDir}/[a-z0-9]{32}-;${storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-;g' -i config.h
+     '';
+ 
+-  doCheck = true;
++  doCheck = !slimLibOnly;
+ 
+   postPatch = lib.optionalString withPythonModule ''
+     substituteInPlace Makefile.in \
+@@ -196,35 +205,24 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
+ 
+-  postInstall = ''
+-    make unbound-event-install
+-  ''
+-  + lib.optionalString withMakeWrapper ''
+-    wrapProgram $out/bin/unbound-control-setup \
+-      --prefix PATH : ${lib.makeBinPath [ openssl ]}
+-  ''
+-  + lib.optionalString (withMakeWrapper && withPythonModule) ''
+-    wrapProgram $out/bin/unbound \
+-      --prefix PYTHONPATH : "$out/${python.sitePackages}" \
+-      --argv0 $out/bin/unbound
+-  '';
++  postInstall = lib.optionalString (!slimLibOnly) (
++    ''
++      make unbound-event-install
++    ''
++    + lib.optionalString withMakeWrapper ''
++      wrapProgram $out/bin/unbound-control-setup \
++        --prefix PATH : ${lib.makeBinPath [ openssl ]}
++    ''
++    + lib.optionalString (withMakeWrapper && withPythonModule) ''
++      wrapProgram $out/bin/unbound \
++        --prefix PYTHONPATH : "$out/${python.sitePackages}" \
++        --argv0 $out/bin/unbound
++    ''
++  );
+ 
++  # get rid of runtime dependencies on $dev outputs
+   preFixup =
+-    lib.optionalString withSlimLib
+-      # Build libunbound again, but only against nettle instead of openssl.
+-      # This avoids gnutls.out -> unbound.lib -> lib.getLib openssl.
+-      ''
+-        appendToVar configureFlags "--with-nettle=${nettle.dev}"
+-        appendToVar configureFlags "--with-libunbound-only"
+-        configurePhase
+-        buildPhase
+-        if [ -n "$doCheck" ]; then
+-            checkPhase
+-        fi
+-        installPhase
+-      ''
+-    # get rid of runtime dependencies on $dev outputs
+-    + ''substituteInPlace "$lib/lib/libunbound.la" ''
++    ''substituteInPlace "$lib/lib/libunbound.la" ''
+     + lib.concatMapStrings (
+       pkg:
+       lib.optionalString (
+@@ -236,7 +234,7 @@ stdenv.mkDerivation (finalAttrs: {
+     versionCheckHook
+   ];
+   versionCheckProgramArg = "-V";
+-  doInstallCheck = true;
++  doInstallCheck = !slimLibOnly;
+ 
+   passthru = {
+     updateScript = nix-update-script {
+diff --git a/pkgs/by-name/un/unboundSlimLib/package.nix b/pkgs/by-name/un/unboundSlimLib/package.nix
+new file mode 100644
+index 000000000000..f71581d9013d
+--- /dev/null
++++ b/pkgs/by-name/un/unboundSlimLib/package.nix
+@@ -0,0 +1,5 @@
++{ unbound, ... }@args:
++unbound.override {
++  slimLibOnly = true;
++}
++// removeAttrs args [ "unbound" ]
