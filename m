@@ -1,29 +1,22 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "kafu-densha" <kafu-densha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openiscsi: enable strictDeps, structuredAttrs, modernize
-Date: Wed, 09 Dec 2026 23:47:03 +0000
-Message-ID: <600100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-nixos-26.11] cups: 2.4.20 -> 2.4.21
+Date: Thu, 10 Dec 2026 22:29:55 +0000
+Message-ID: <600532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600100
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600532
+X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209234703.smr66Uil8tlkEasOWi7e1xLtzz_7e_UcQzy6kM9c5jU@z>
-
-Substitution is no longer needed:
-https://github.com/open-iscsi/open-iscsi/commit/f71c5cff9a96f709b67704f1f09177265174bff1
-
-The package is probably still not 100% reproducible because of InitiatorName.
-
-Changes in the output are paths / date (fixed from now on) / InitiatorName . If anyone knows what that represents and if we can fix it let me know.
+Message-ID: <20261210222955.SO7F2WsfYx9UBPlIyRH8b7ucCmL__3fUpz0_F5-t7Eg@z>
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -53,5 +46,5 @@ Changes in the output are paths / date (fixed from now on) / InitiatorName . If 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600100
-base-commit: e5b758a22dc73c69a743e432b94dc21c7440e171
+GitHub: https://github.com/NixOS/nixpkgs/pull/600532
+base-commit: 1c8a35ab4483a76df0c4c0aa7f3fbf01784563da
