@@ -1,63 +1,68 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] gnome: 51.1 -> 51.2
-Date: Thu, 10 Dec 2026 21:53:02 +0000
-Message-ID: <600515@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] nautilus: 51.1 -> 51.2
+Date: Thu, 10 Dec 2026 21:53:22 +0000
+Message-ID: <600515.patch.c976f6d32334@nixpkgs.nixlore.dev>
+In-Reply-To: <600515@nixpkgs.nixlore.dev>
+References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/c976f6d323344ea357e61b6aba698783cee35d3b
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210215302.hZcNaOGKn2cuGWuaIu31cdHw_782XVA2roIL_FdZMBk@z>
 
-- Announcement: https://discourse.gnome.org/t/gnome-51-2-is-released/40751
-- Changelog: https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.2.news
-
-Some of the necessary updates are already on `staging` and/or `master`.
-
-Package updates that are handled separately as they need to go through staging:
-
-- ...
-
-Previous GNOME update:
-
-- https://github.com/NixOS/nixpkgs/pull/584116
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/51.1...51.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600515
-base-commit: c1d3401c6c9d267d0787b4d2951ff1b6fb8768e9
+ pkgs/by-name/na/nautilus/package.nix | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index aee80e18b6e7..a4b448912d24 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   meson,
+   ninja,
+   pkg-config,
+@@ -46,7 +45,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nautilus";
+-  version = "51.1";
++  version = "51.2";
+ 
+   outputs = [
+     "out"
+@@ -56,26 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-pwO8FS0Y0WHZ2rlX4jkKNuYka7XCTeexXJYk/PovKBY=";
++    hash = "sha256-EeN4REHNWaRpa0ftRY3dqs9bG2FvcWhtZzj9uqSAnbE=";
+   };
+ 
+   patches = [
+     # Allow changing extension directory using environment variable.
+     ./extension_dir.patch
+-
+-    # Required for the next patch to apply
+-    (fetchpatch {
+-      name = "remove-unused-headers-in-nautilus-file-operations.patch";
+-      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/d50d83122c512a5b2bbe31f1ca23e1ef2d777182.patch";
+-      includes = [ "src/nautilus-file-operations.c" ];
+-      hash = "sha256-JFBAg3TQlt048GxatCYJGtd/AXKQBSOBswFW0aPZm+I=";
+-    })
+-    # https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/2179
+-    (fetchpatch {
+-      name = "CVE-2026-111802.patch";
+-      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/0aa4ddabb73287612c3effa3b84955e0afca2e14.patch";
+-      hash = "sha256-mWRAtldofAzIm/OVocFUC2VnlO3k19xhZeHKN/1pEZ4=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
