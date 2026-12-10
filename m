@@ -1,42 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.a2a-sdk: 1.4.0 -> 1.4.1
-Date: Thu, 10 Dec 2026 08:01:59 +0000
-Message-ID: <600223.patch.2cbfb57c2f25@nixpkgs.nixlore.dev>
-In-Reply-To: <600223@nixpkgs.nixlore.dev>
-References: <600223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyotp: 2.10.0 -> 2.12.4
+Date: Thu, 10 Dec 2026 08:02:53 +0000
+Message-ID: <600183.c7579406507@nixpkgs.nixlore.dev>
+In-Reply-To: <600183@nixpkgs.nixlore.dev>
+References: <600183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600223/commits/2cbfb57c2f25a5267848a4bb9cbd2bb107297145
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600183#issuecomment-7579406507
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/a2aproject/a2a-python/compare/v1.4.0...v1.4.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/a2aproject/a2a-python/blob/v1.4.1/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600183 --package python3Packages.pyotp --package python3Packages.pyotp.tests --package python3Packages.moto`
+Commit: `63511d726b5583296ecea2f51dc845bb05ea34de`
+
 ---
- pkgs/development/python-modules/a2a-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/a2a-sdk/default.nix b/pkgs/development/python-modules/a2a-sdk/default.nix
-index 6349ad7c99b1..ed669e9d0f17 100644
---- a/pkgs/development/python-modules/a2a-sdk/default.nix
-+++ b/pkgs/development/python-modules/a2a-sdk/default.nix
-@@ -38,14 +38,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "a2a-sdk";
--  version = "1.4.0";
-+  version = "1.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "a2aproject";
-     repo = "a2a-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iNjUbnjLPORoXTg/PwrjyC5oNrdrDU0AB0+u2jkY2dI=";
-+    hash = "sha256-Z2Q1QXdtq2jee9URrPNc1lk9aNCEsBIvhUdw3P3W6yY=";
-   };
- 
-   build-system = [
+  :white_check_mark: 3 packages built:
+
+- python3Packages.moto
+- python3Packages.pyotp
+- python3Packages.pyotp.tests.home-assistant
