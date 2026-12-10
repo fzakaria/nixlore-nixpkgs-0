@@ -1,55 +1,67 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unbound: drop bundled slim lib in favor of package variant
-Date: Thu, 10 Dec 2026 21:52:55 +0000
-Message-ID: <600514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnutls: make libgnutls-dane optional
+Date: Thu, 10 Dec 2026 21:52:56 +0000
+Message-ID: <600514.patch.1c983ecb7ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <600514@nixpkgs.nixlore.dev>
+References: <600514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600514/commits/1c983ecb7ec65bad4a594dc1ea0367f3b71f87a8
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The parent commit removed unbound from the default gnutls build. For the gnutls use case unbound's library was built with nettle instead of openssl using the `withSlibLib` arg. This was quite hacky and wasn't really needed for other use cases.
+I doubt we have any consumers of libgnutls-dane in nixpkgs at the
+moment. The only prominent users I could find were getdns and wget2,
+both of which are built with openssl in nixpkgs.
 
-This change drops support for `withSlimLib` and replaces it with a `slimLibOnly` option that omits building the daemon or any of the tools.
-
-To make this special version of libunbound easy to consume, the attribute `unboundSlimLib` is added. When gnutls is now build with DANE support, it consumes `unboundSlimLib` instead of `unbound`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600514
-base-commit: ad83fe9b498fa14421052380a041f72dfb0b7687
+ pkgs/by-name/gn/gnutls/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+index 826bb4348ffe..20b468db82db 100644
+--- a/pkgs/by-name/gn/gnutls/package.nix
++++ b/pkgs/by-name/gn/gnutls/package.nix
+@@ -11,6 +11,7 @@
+   libidn2,
+   libiconv,
+   texinfo,
++  withDane ? false,
+   unbound,
+   dns-root-data,
+   gettext,
+@@ -118,12 +119,15 @@ stdenv.mkDerivation (finalAttrs: {
+       "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
+       "--with-default-trust-store-pkcs11=pkcs11:"
+     ]
++    ++ lib.optionals withDane [
++      "--with-unbound-root-key-file=${dns-root-data}/root.key"
++    ]
+     ++ [
+       "--disable-dependency-tracking"
+       "--enable-fast-install"
+-      "--with-unbound-root-key-file=${dns-root-data}/root.key"
+       (lib.withFeature withP11-kit "p11-kit")
+       (lib.enableFeature cxxBindings "cxx")
++      (lib.enableFeature withDane "libdane")
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       "--enable-ktls"
+@@ -153,12 +157,12 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+     gmp
+     libunistring
+-    unbound
+     gettext
+     libiconv
+   ]
+   ++ lib.optional withP11-kit p11-kit
+-  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers;
++  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
++  ++ lib.optionals withDane [ unbound ];
+ 
+   nativeBuildInputs = [
+     perl
