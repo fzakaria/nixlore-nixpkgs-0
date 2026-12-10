@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] haguichi: 1.5.4 -> 1.5.5
-Date: Thu, 10 Dec 2026 17:36:45 +0000
-Message-ID: <600436.patch.e6db671bac70@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] nixos/zoom-us: take portals only from xdg.portal.extraPortals
+Date: Thu, 10 Dec 2026 17:36:46 +0000
+Message-ID: <600436.patch.774d69644ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/e6db671bac701e2acd45c8faab66efbfa2243f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/774d69644ef9450fd513f7e54a0dc5f87da3f594
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/haguichi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/programs/zoom-us.nix | 28 +---------------------------
+ 1 file changed, 1 insertion(+), 27 deletions(-)
 
-diff --git a/pkgs/by-name/ha/haguichi/package.nix b/pkgs/by-name/ha/haguichi/package.nix
-index 8b12b5f86afb..2f7ad465a28d 100644
---- a/pkgs/by-name/ha/haguichi/package.nix
-+++ b/pkgs/by-name/ha/haguichi/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/nixos/modules/programs/zoom-us.nix b/nixos/modules/programs/zoom-us.nix
+index 5398d1be4f20..a8674f3645bd 100644
+--- a/nixos/modules/programs/zoom-us.nix
++++ b/nixos/modules/programs/zoom-us.nix
+@@ -23,33 +23,7 @@
+             || (config.services.pipewire.enable && config.services.pipewire.pulse.enable)
+           );
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "haguichi";
--  version = "1.5.4";
-+  version = "1.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "ztefn";
-     repo = "haguichi";
-     tag = finalAttrs.version;
--    hash = "sha256-BKpHAlhxd8Zy/ZpPkLhXqlgZsil9JEZmVmHis1gte4Q=";
-+    hash = "sha256-BRCsVDkaiStcCz/FAxDA9P4fbpiOAeBbvkIBCJmgmbk=";
-   };
- 
-   strictDeps = true;
+-        # Support Plasma 6 desktop environment if it's enabled on the system.
+-        plasma6XdgDesktopPortalSupport =
+-          prev.plasma6XdgDesktopPortalSupport or config.services.desktopManager.plasma6.enable;
+-
+-        # Support LXQT desktop environment if it's enabled on the system.
+-        # There's also `config.services.xserver.desktopManager.lxqt.enable`
+-        lxqtXdgDesktopPortalSupport = prev.lxqtXdgDesktopPortalSupport or config.xdg.portal.lxqt.enable;
+-
+-        # Support GNOME desktop environment if it's enabled on the system.
+-        gnomeXdgDesktopPortalSupport =
+-          prev.gnomeXdgDesktopPortalSupport or config.services.desktopManager.gnome.enable;
+-
+-        # Support Hyprland desktop for Wayland if it's enabled on the system.
+-        hyprlandXdgDesktopPortalSupport =
+-          prev.hyprlandXdgDesktopPortalSupport or config.programs.hyprland.enable;
+-
+-        # Support `wlroots` XDG desktop portal support if it's enabled.
+-        wlrXdgDesktopPortalSupport = prev.wlrXdgDesktopPortalSupport or config.xdg.portal.wlr.enable;
+-
+-        # Support xapp XDG desktop portals if the Cinnamon desktop environment is enabled.
+-        # The site claims that it's also used for Xfce4 and MATE; consider adding those to the
+-        # default in the future.
+-        xappXdgDesktopPortalSupport =
+-          prev.xappXdgDesktopPortalSupport or config.services.desktopManager.cinnamon.enable;
+-
+-        # Finally, if the `xdg.portal.enable` option is set somehow, use the `targetPkgs` function
+-        # to add those relevant packages in.
++        # Unlike per-desktop flags, this honors overrides such as `programs.hyprland.portalPackage`.
+         targetPkgs =
+           prev.targetPkgs or (
+             pkgs:
