@@ -1,24 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 7.2.0 -> 7.3.1
-Date: Thu, 10 Dec 2026 19:32:00 +0000
-Message-ID: <599485.c7597945645@nixpkgs.nixlore.dev>
-In-Reply-To: <599485@nixpkgs.nixlore.dev>
-References: <599485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldilocks: 4.16.5 -> 4.16.6
+Date: Thu, 10 Dec 2026 19:32:10 +0000
+Message-ID: <600459.merged.1796931130@nixpkgs.nixlore.dev>
+In-Reply-To: <600459@nixpkgs.nixlore.dev>
+References: <600459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599485#issuecomment-7597945645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600459
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-599485-to-release-26.11 origin/release-26.11
-cd .worktree/backport-599485-to-release-26.11
-git switch --create backport-599485-to-release-26.11
-git cherry-pick -x 648c2be9b2e574147e6073adde14d57006f27f03
-```
+Merged into master as ede2043899bace5f1d460ae708162b2217462287.
