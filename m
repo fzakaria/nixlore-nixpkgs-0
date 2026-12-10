@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherry-studio: 2.2.6 -> 2.2.8
-Date: Thu, 10 Dec 2026 16:34:01 +0000
-Message-ID: <600406.patch.dc38f41889bd@nixpkgs.nixlore.dev>
-In-Reply-To: <600406@nixpkgs.nixlore.dev>
-References: <600406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {llvmPackages.{compiler-rt,libcxx,libunwind},windows.mingw_w64}: enable ARM64X
+Date: Thu, 10 Dec 2026 16:55:10 +0000
+Message-ID: <599956.c7593646787@nixpkgs.nixlore.dev>
+In-Reply-To: <599956@nixpkgs.nixlore.dev>
+References: <599956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600406/commits/dc38f41889bd9afe43d6faec5bb940863677240f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956#issuecomment-7593646787
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dc38f41889bd9afe43d6faec5bb940863677240f is not available, so this message has no patch.]
+I’m changing this to target staging because it requires LLVM 23, which is the default in staging after https://github.com/NixOS/nixpkgs/pull/562683 was merged. I’ve made the LLVM configuration conditional, but it seems preferable not to do this with MinGW-W64.
