@@ -1,24 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
-Date: Sat, 05 Dec 2026 23:06:47 +0000
-Message-ID: <595331.rc4813878147@nixpkgs.nixlore.dev>
-In-Reply-To: <595331.patch.b4fba7f6a92b@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev> <595331.patch.b4fba7f6a92b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] chromium,chromedriver: 158.0.8127.107 -> 159.0.8154.58
+Date: Thu, 10 Dec 2026 01:06:42 +0000
+Message-ID: <599647.merged.1796864802@nixpkgs.nixlore.dev>
+In-Reply-To: <599647@nixpkgs.nixlore.dev>
+References: <599647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#discussion_r4813878147
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599647
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205230647.zeNXU3rqFJkjDHn4QOoAW7DnIq4hRWFOcLZczYRK1WE@z>
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-> @@ -92,7 +94,9 @@ stdenv.mkDerivation {
->      apple-sdk_15
->    ];
->  
-> -  passthru.updateScript = unstableGitUpdater { };
-> +  passthru.updateScript = unstableGitUpdater {
-
-If there's an updater that could get a commit from a yaml file, getting it from tdesktop's snapcraft.yaml should provide better results, that's what flatpak package does.
+Merged into release-26.05 as 23729f8862239f807d0a3376e511e39ad9b95476.
