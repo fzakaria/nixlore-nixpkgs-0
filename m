@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.mqtt-vacuum-camera: 2026.11.0 -> 2026.12.0
-Date: Thu, 10 Dec 2026 13:26:30 +0000
-Message-ID: <599861.merged.1796909190@nixpkgs.nixlore.dev>
-In-Reply-To: <599861@nixpkgs.nixlore.dev>
-References: <599861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.28.7 -> 0.29.6
+Date: Thu, 10 Dec 2026 13:26:31 +0000
+Message-ID: <599067.merged.1796909191@nixpkgs.nixlore.dev>
+In-Reply-To: <599067@nixpkgs.nixlore.dev>
+References: <599067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599861
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c21d07a9e0f6870b17db66703a2c76d960f67ab3.
+Merged into master as fc0c85c0ea5b0e705b7f55ed605ef2640dc48ebf.
