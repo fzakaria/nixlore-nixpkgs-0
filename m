@@ -1,54 +1,59 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "kruziikrel13" <dev@michaelpetersen.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fiio-k7-udev-rules: init at `unstable-2026-12-10`
-Date: Thu, 10 Dec 2026 00:52:05 +0000
-Message-ID: <600111@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/hardware: add antec case temperature sensor support
+Date: Thu, 10 Dec 2026 00:52:07 +0000
+Message-ID: <600111.patch.6ea96270e018@nixpkgs.nixlore.dev>
+In-Reply-To: <600111@nixpkgs.nixlore.dev>
+References: <600111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111/commits/6ea96270e018994e71b2e398eb59aefa27f9222c
 X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210005205.y4lM5blncVZRUM3J280Hcsd68-OwB66b_DcxDmlblIw@z>
-
-fixes some default linux handling incompatibilities with the fiio-k7 dac.
-
-e.g. repeated unnecessary attempts at power cycling the device, audio failure on system suspend / wake-up
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600111
-base-commit: 4df7998525a6938cad688c49f34012ce45292a65
+ nixos/modules/hardware/fiio-k7.nix | 21 +++++++++++++++++++++
+ nixos/modules/module-list.nix      |  1 +
+ 2 files changed, 22 insertions(+)
+ create mode 100644 nixos/modules/hardware/fiio-k7.nix
+
+diff --git a/nixos/modules/hardware/fiio-k7.nix b/nixos/modules/hardware/fiio-k7.nix
+new file mode 100644
+index 000000000000..6c0f81695d1e
+--- /dev/null
++++ b/nixos/modules/hardware/fiio-k7.nix
+@@ -0,0 +1,21 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}: let
++  cfg = config.hardware.fiio-k7;
++
++  inherit (lib.options) mkEnableOption;
++  inherit (lib.modules) mkIf;
++in {
++  options.hardware.fiio-k7.enable = mkEnableOption "support for the fiio-k7 dac";
++  config = mkIf cfg.enable {
++    services.udev.packages = [pkgs.fiio-k7-udev-rules];
++    boot = {
++      initrd.services.udev.packages = [pkgs.fiio-k7-udev-rules];
++      kernelParams = ["usbcore.quirks=2972:0047:bg"];
++      kernelModules = ["snd_usb_audio"];
++    };
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8640bb985aac..0856d33f7100 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -70,6 +70,7 @@
+   ./hardware/device-tree.nix
+   ./hardware/digitalbitbox.nix
+   ./hardware/facter
++  ./hardware/fiio-k7.nix
+   ./hardware/flipperzero.nix
+   ./hardware/flirc.nix
+   ./hardware/fw-fanctrl.nix
