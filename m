@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pypdf: 7.2.0 -> 7.3.1
-Date: Thu, 10 Dec 2026 09:44:28 +0000
-Message-ID: <599485.c7581842333@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 18:12:56 +0000
+Message-ID: <599485.c7595817246@nixpkgs.nixlore.dev>
 In-Reply-To: <599485@nixpkgs.nixlore.dev>
 References: <599485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599485#issuecomment-7581842333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599485#issuecomment-7595817246
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,14 +22,13 @@ Commit: `648c2be9b2e574147e6073adde14d57006f27f03`
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :x: 3 packages failed to build:
 
 - froide
-- ocrmypdf
 - rayforge
 - scantpaper
 
-  :white_check_mark: 130 packages built:
+  :white_check_mark: 131 packages built:
 
 - cai
 - cewler
@@ -48,6 +47,7 @@ Commit: `648c2be9b2e574147e6073adde14d57006f27f03`
 - mdbook-pdf-outline
 - mealie
 - newelle
+- ocrmypdf
 - odoo18
 - open-terminal
 - open-webui
@@ -167,48 +167,26 @@ Commit: `648c2be9b2e574147e6073adde14d57006f27f03`
 Error logs: `x86_64-linux`
 
 froide
-<pre>ERROR froide/account/tests/test_mfa.py::test_go_with_mfa_login_optional - django.db.utils.OperationalError: out of shared memory
-ERROR froide/foirequest/tests/test_request.py::test_public_body_new_user_request - django.db.utils.OperationalError: out of shared memory
-ERROR froide/foirequest/tests/test_api_request.py::OAuthApiTest::test_filter_other_private_requests - django.db.utils.OperationalError: out of shared memory
-ERROR froide/publicbody/tests/test_web.py::PublicBodyTest::test_csv_command - django.db.utils.OperationalError: out of shared memory
-ERROR froide/foirequest/tests/test_auth.py::test_read_foirequest_queryset_user - django.db.utils.OperationalError: out of shared memory
-ERROR froide/foirequest/tests/test_mail.py::test_attachment_name_redaction - django.db.utils.OperationalError: out of shared memory
-ERROR froide/accesstoken/tests.py::test_get_token_by_user - django.db.utils.OperationalError: out of shared memory
-ERROR froide/foirequestfollower/tests.py::FoiRequestFollowerTest::test_updates - django.db.utils.OperationalError: out of shared memory
-=========== 79 passed, 457 warnings, 252 errors in 328.46s (0:05:28) ===========
+<pre>ERROR froide/publicbody/tests/test_proposals.py::test_new_publicbody_proposal_extra_contact - django.db.utils.OperationalError: out of shared memory
+ERROR froide/publicbody/tests/test_proposals.py::test_new_publicbody_proposal - django.db.utils.OperationalError: out of shared memory
+ERROR froide/helper/tests/test_misc.py::TestUniqueFilename::test_filename_naming_scheme_incrementing - django.db.utils.OperationalError: out of shared memory
+ERROR froide/foirequest/tests/test_admin.py::AdminActionTest::test_approve - django.db.utils.OperationalError: out of shared memory
+ERROR froide/team/tests.py::TeamTest::test_already_exists - django.db.utils.OperationalError: out of shared memory
+ERROR froide/bounce/tests.py::BounceTest::test_bounce_handling - django.db.utils.OperationalError: out of shared memory
+ERROR froide/publicbody/tests/test_web.py::PublicBodyTest::test_show_jurisdiction - django.db.utils.OperationalError: out of shared memory
+ERROR froide/foirequest/tests/test_api_request.py::test_redacted_description - django.db.utils.OperationalError: out of shared memory
+=========== 39 passed, 361 warnings, 292 errors in 151.71s (0:02:31) ===========
 stopping postgresql
-waiting for server to shut down....2026-12-10 09:14:36.290 UTC [4866] LOG:  received fast shutdown request
-2026-12-10 09:14:36.366 UTC [4866] LOG:  aborting any active transactions
-2026-12-10 09:14:36.369 UTC [4866] LOG:  background worker &quot;logical replication launcher&quot; (PID 4875) exited with exit code 1
-.......2026-12-10 09:14:43.683 UTC [4870] LOG:  checkpoint complete: wrote 5434 buffers (33.2%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 39 recycled; write=97.964 s, sync=2.202 s, total=105.289 s; sync files=38511, longest=0.006 s, average=0.001 s; distance=643127 kB, estimate=643127 kB; lsn=0/60986180, redo lsn=0/4983A780
-2026-12-10 09:14:43.688 UTC [4870] LOG:  shutting down
-2026-12-10 09:14:43.690 UTC [4870] LOG:  checkpoint starting: shutdown immediate
-2026-12-10 09:14:44.175 UTC [4870] LOG:  checkpoint complete: wrote 6524 buffers (39.8%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 23 recycled; write=0.167 s, sync=0.172 s, total=0.487 s; sync files=1970, longest=0.053 s, average=0.001 s; distance=378158 kB, estimate=616630 kB; lsn=0/609861F8, redo lsn=0/609861F8
-2026-12-10 09:14:44.278 UTC [4866] LOG:  database system is shut down
+waiting for server to shut down....2026-12-10 18:10:59.409 UTC [4866] LOG:  received fast shutdown request
+2026-12-10 18:10:59.410 UTC [4866] LOG:  aborting any active transactions
+2026-12-10 18:10:59.413 UTC [4866] LOG:  background worker &quot;logical replication launcher&quot; (PID 4875) exited with exit code 1
+..2026-12-10 18:11:01.715 UTC [4870] LOG:  checkpoint complete: wrote 647 buffers (3.9%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 33 recycled; write=116.142 s, sync=2.246 s, total=118.513 s; sync files=36882, longest=0.003 s, average=0.001 s; distance=533998 kB, estimate=533998 kB; lsn=0/35C24FD0, redo lsn=0/220F3C20
+2026-12-10 18:11:01.719 UTC [4870] LOG:  shutting down
+2026-12-10 18:11:01.720 UTC [4870] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 18:11:02.033 UTC [4870] LOG:  checkpoint complete: wrote 5754 buffers (35.1%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 19 recycled; write=0.116 s, sync=0.141 s, total=0.315 s; sync files=1701, longest=0.034 s, average=0.001 s; distance=322757 kB, estimate=512874 kB; lsn=0/35C25048, redo lsn=0/35C25048
+2026-12-10 18:11:02.101 UTC [4866] LOG:  database system is shut down
  done
 server stopped</pre>
-
-ocrmypdf
-<pre>
-        The imports are written out explicitly, rather than discovered by scanning
-        the package, so that freezing tools such as PyInstaller can find them and
-        so that a missing plugin is an ImportError rather than a silent omission.
-        &quot;&quot;&quot;
-&gt;       from ocrmypdf.builtin_plugins import (
-            concurrency,
-            default_filters,
-            ghostscript,
-            null_ocr,
-            optimize,
-            pypdfium,
-            tesseract_ocr,
-        )
-E       ImportError: cannot import name &#x27;default_filters&#x27; from &#x27;ocrmypdf.builtin_plugins&#x27; (/nix/store/1r0zx9b721lyhiphma7smbmhgggm05wf-python3.14-ocrmypdf-17.13.0/lib/python3.14/site-packages/ocrmypdf/builtin_plugins/__init__.py)
-
-/nix/store/1r0zx9b721lyhiphma7smbmhgggm05wf-python3.14-ocrmypdf-17.13.0/lib/python3.14/site-packages/ocrmypdf/_plugin_manager.py:56: ImportError
-=========================== short test summary info ============================
-FAILED tests/test_plugin_manager.py::test_builtins_registered_without_package_discovery - ImportError: cannot import name &#x27;default_filters&#x27; from &#x27;ocrmypdf.builtin_plugins&#x27; (/nix/store/1r0zx9b721lyhiphma7smbmhgggm05wf-python3.14-ocrmypdf-17.13.0/lib/python3.14/site-packages/ocrmypdf/builtin_plugins/__init__.py)
-====== 1 failed, 1956 passed, 235 skipped, 3 xfailed in 76.20s (0:01:16) =======</pre>
 
 rayforge
 <pre>        scan_state = ops.state(flipped_scan_idx)
@@ -230,7 +208,7 @@ rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_tra
 =========================== short test summary info ============================
 FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_unsplit_scanline - assert 10.0 == 0.0 ± 1.0e-12
 FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_overscan_and_flip_preserves_state - assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
-========== 2 failed, 6699 passed, 877 deselected in 412.84s (0:06:52) ==========</pre>
+========== 2 failed, 6699 passed, 877 deselected in 240.94s (0:04:00) ==========</pre>
 
 scantpaper
 <pre>
@@ -252,4 +230,4 @@ Required test coverage of 98% reached. Total coverage: 98.94%
 =========================== short test summary info ============================
 FAILED scantpaper/tests/test_211_tools.py::test_analyse_blank - IndexError: list index out of range
 FAILED scantpaper/tests/test_211_tools.py::test_analyse_dark - IndexError: list index out of range
-= 2 failed, 977 passed, 1 skipped, 5 xfailed, 846 warnings in 365.05s (0:06:05) =</pre>
+= 2 failed, 977 passed, 1 skipped, 5 xfailed, 845 warnings in 304.70s (0:05:04) =</pre>
