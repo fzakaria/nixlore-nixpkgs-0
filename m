@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] grpc: 1.85.1 -> 1.86.0
-Date: Thu, 10 Dec 2026 04:00:28 +0000
-Message-ID: <600140.r6273529166@nixpkgs.nixlore.dev>
-In-Reply-To: <600140@nixpkgs.nixlore.dev>
-References: <600140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] dropbear: 2026.94 -> 2026.95
+Date: Thu, 10 Dec 2026 04:28:34 +0000
+Message-ID: <600137.merged.1796876914@nixpkgs.nixlore.dev>
+In-Reply-To: <600137@nixpkgs.nixlore.dev>
+References: <600137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600140#pullrequestreview-6273529166
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210040028.U4yzdoH7jNk1xR5pjt5B6CPiNloIhAM4LBtN_dOiCDc@z>
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 4908 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into release-26.11 as d1ccfa64ace0e793093bbac806b75eb762ab2c13.
