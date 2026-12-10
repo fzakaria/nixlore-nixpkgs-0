@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lerc: 4.3.0 -> 4.3.1
-Date: Thu, 10 Dec 2026 04:04:08 +0000
-Message-ID: <600138.reopened.1796875448@nixpkgs.nixlore.dev>
-In-Reply-To: <600138@nixpkgs.nixlore.dev>
-References: <600138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpgate: 0.30.6 -> 0.32.0
+Date: Thu, 10 Dec 2026 04:05:32 +0000
+Message-ID: <599812.c7574626544@nixpkgs.nixlore.dev>
+In-Reply-To: <599812@nixpkgs.nixlore.dev>
+References: <599812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600138
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599812#issuecomment-7574626544
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+ref #599265
