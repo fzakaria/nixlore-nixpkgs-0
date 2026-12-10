@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: remove compilers from the runtime closure
-Date: Sun, 22 Nov 2026 21:07:40 +0000
-Message-ID: <583312.c7085807338@nixpkgs.nixlore.dev>
-In-Reply-To: <583312@nixpkgs.nixlore.dev>
-References: <583312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lerc: 4.3.0 -> 4.3.1
+Date: Thu, 10 Dec 2026 03:55:04 +0000
+Message-ID: <600138.r6273476599@nixpkgs.nixlore.dev>
+In-Reply-To: <600138@nixpkgs.nixlore.dev>
+References: <600138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583312#issuecomment-7085807338
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600138#pullrequestreview-6273476599
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #591852
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 23090 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
