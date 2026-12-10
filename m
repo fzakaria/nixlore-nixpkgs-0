@@ -1,83 +1,48 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irori-unwrapped: 1.5.0 -> 1.6.0
+Subject: [PATCH 1/1] cloudflare-warp: 2026.8.2115.0 -> 2026.9.3927.0
 Date: Thu, 10 Dec 2026 15:45:09 +0000
-Message-ID: <600382.patch.a20ba6f85723@nixpkgs.nixlore.dev>
-In-Reply-To: <600382@nixpkgs.nixlore.dev>
-References: <600382@nixpkgs.nixlore.dev>
+Message-ID: <600383.patch.f8ac0d03beaf@nixpkgs.nixlore.dev>
+In-Reply-To: <600383@nixpkgs.nixlore.dev>
+References: <600383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600382/commits/a20ba6f85723a6c8e6f9ff8ad584c8c69937b193
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600383/commits/f8ac0d03beaffd293288311425ba92012e8ae49b
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ir/irori-unwrapped/package.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/by-name/cl/cloudflare-warp/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
-index 11c7a9f48a8b..4616d51045ce 100644
---- a/pkgs/by-name/ir/irori-unwrapped/package.nix
-+++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
-@@ -5,6 +5,7 @@
-   aria2,
-   bubblewrap,
-   cabextract,
-+  cacert,
-   curl,
-   desktop-file-utils,
-   ffmpeg,
-@@ -49,7 +50,7 @@
+diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
+index d103ff4ff30f..0832d1337806 100644
+--- a/pkgs/by-name/cl/cloudflare-warp/package.nix
++++ b/pkgs/by-name/cl/cloudflare-warp/package.nix
+@@ -27,21 +27,21 @@
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "irori-unwrapped";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   __structuredAttrs = true;
- 
-@@ -57,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "irori-app";
-     repo = "irori";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qF/UEF8fWWn3VsfYwM1jvsCbq5WHvqXng6wT/loPmRo=";
-+    hash = "sha256-i2DNwg7CjmHlh1pfRBxrsRGw32Krsbl+dIM1CksWIx0=";
+ let
+-  version = "2026.8.2115.0";
++  version = "2026.9.3927.0";
+   sources = {
+     x86_64-linux = fetchurl {
+       name = "cloudflare-warp_${version}_amd64.deb";
+       url = "https://downloads.cloudflareclient.com/v1/download/noble-intel/version/${version}";
+-      hash = "sha256-AgkQeGDDxoUamrj9A2kBIaPeoxmbCE+Bl2IAcsZxzWg=";
++      hash = "sha256-G9Hb0wtbWboX3VEjQO5KJJ1Oo3BJHvsbIl2rQ7Ew/2M=";
+     };
+     aarch64-linux = fetchurl {
+       name = "cloudflare-warp_${version}_arm64.deb";
+       url = "https://downloads.cloudflareclient.com/v1/download/noble-arm/version/${version}";
+-      hash = "sha256-5UiONZYdZpieag9ZGnTUgTbCP0UNyn020tVCa2Op7uI=";
++      hash = "sha256-YIhZiFvLJ9kkuKJaxrCryExIH8GJzHHwxJL8BtmNzF0=";
+     };
+     aarch64-darwin = fetchurl {
+       url = "https://downloads.cloudflareclient.com/v1/download/macos/version/${version}";
+-      hash = "sha256-G4HFEumsH6KMY/KP8DHSJExqI/2MjVAPrhTziTj66l0=";
++      hash = "sha256-blo7AL5EfVz2TETKln/MUiY44HQF842GgUw56wBW4C0=";
+     };
    };
- 
-   nativeBuildInputs = [
-@@ -81,9 +82,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webkitgtk_4_1
-   ];
- 
--  cargoHash = "sha256-JyQsjijLPBiXzw81E6vO+CjjMrqayX/sGTf5ArBI2Gg=";
-+  cargoHash = "sha256-bO6hULHI1tu8QJAuFRqn/7ie0S0/5vYwhCSvV1byC3c=";
-+
-+  env = {
-+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
-+    CARGO_PROFILE_RELEASE_LTO = "thin";
-+  };
- 
-   nativeCheckInputs = [
-+    cacert
-     perl
-     procps
-     writableTmpDirAsHomeHook
-@@ -91,6 +98,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   checkFlags = [
-     "--skip=sync::tests::syncs_with_another_device_through_a_folder"
-+    "--skip=aurelia::tests::cli_wrapper_parses_all_json_commands_and_streams_progress"
-+    "--skip=aurelia::tests::steam_store_ops_and_automatic_vac_fallback_end_to_end"
-+    "--skip=workshop::tests::workshop_adapter_roundtrips_browse_status_subscribe_and_unsubscribe"
-   ];
- 
-   postInstall = ''
-@@ -149,6 +159,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoTestFlags = [ "--workspace" ] ++ lib.optionals (!withWebLogin) [ "--exclude=irori-sign-in" ];
- 
-   checkType = "ci";
-+  dontUseCargoParallelTests = true;
-   dontWrapGApps = true;
- 
-   passthru.updateScript = nix-update-script { };
+ in
