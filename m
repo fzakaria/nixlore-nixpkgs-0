@@ -1,17 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] keeper-commander: init at 18.1.12
-Date: Thu, 10 Dec 2026 14:07:20 +0000
-Message-ID: <599253.r6281365525@nixpkgs.nixlore.dev>
-In-Reply-To: <599253@nixpkgs.nixlore.dev>
-References: <599253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: fix Darwin build
+Date: Thu, 10 Dec 2026 14:07:33 +0000
+Message-ID: <578830.c7588650818@nixpkgs.nixlore.dev>
+In-Reply-To: <578830@nixpkgs.nixlore.dev>
+References: <578830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253#pullrequestreview-6281365525
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578830#issuecomment-7588650818
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+@Br1ght0ne Could you help test whether this LosslessCut build actually launch on macOS?
