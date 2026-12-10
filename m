@@ -1,17 +1,19 @@
-From: "xenicle" <xenicle@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio6: 6.1.7 -> 6.1.10
-Date: Thu, 10 Dec 2026 03:39:30 +0000
-Message-ID: <596705.c7574153750@nixpkgs.nixlore.dev>
-In-Reply-To: <596705@nixpkgs.nixlore.dev>
-References: <596705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zzt-rust: init at 1.0.1
+Date: Thu, 10 Dec 2026 03:40:15 +0000
+Message-ID: <600096.c7574166527@nixpkgs.nixlore.dev>
+In-Reply-To: <600096@nixpkgs.nixlore.dev>
+References: <600096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596705#issuecomment-7574153750
-X-GitHub-Login: xenicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#issuecomment-7574166527
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for this! Please ensure you check all applicable boxes under the `Things done` section.
+I see it's behind upstream. Please update that.
 
-Is there still problems with this PR ? Thanks.
+Overall it looks good to me. Playing fine for me. My only concerns are you need to use the desktop entry or launch argument, otherwise it loads a blank board, and the fact it is a fresh project.
+
+If someone can verify Darwin works, that'd be good.
