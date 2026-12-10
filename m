@@ -1,17 +1,17 @@
-From: "Bailey-Moir" <Bailey-Moir@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.dedalus: init at 3.0.5
-Date: Thu, 10 Dec 2026 20:13:09 +0000
-Message-ID: <600199.rc4878558223@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 20:48:53 +0000
+Message-ID: <600199.rc4879006669@nixpkgs.nixlore.dev>
 In-Reply-To: <600199.rc4874965175@nixpkgs.nixlore.dev>
 References: <600199@nixpkgs.nixlore.dev> <600199.rc4874965175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4878558223
-X-GitHub-Login: Bailey-Moir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4879006669
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210201309.hLZpvFLySPyxfvcdqjD0x1_MLju_XKRRISSKUqz3-Ag@z>
+Message-ID: <20261210204853.eN6gF8SWAju7Z4aqmlO3LgQtGUuCYwUPno7FFKioIGg@z>
 
 > diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
 > @@ -0,0 +1,113 @@
@@ -25,7 +25,21 @@ Message-ID: <20261210201309.hLZpvFLySPyxfvcdqjD0x1_MLju_XKRRISSKUqz3-Ag@z>
 > +    fftw'
 > +  ];
 
-Why, and would I still keep the originals in buildInputs? My understanding is that `buildInputs` is for non-python build-time deps and `dependencies` is specifically for python runtime deps.
+There is no such thing as `non-python-buildtime` `buildPythonPackage` and `buildPythonModule` are wrapper functions around `mkDerivation`, and the latter does not recognize `dependencies` or `build-system` fields. When the underlying `mkDerivation` is invoked, exactly this happens:
+```nix
+stdenv.mkDerivation {
+inherit
+pname
+meta
+passthru 
+pname
+buildPhase
+installPhase
+;
 
-https://ryantm.github.io/nixpkgs/languages-frameworks/python/#handling-dependencies
-This documentation has a bullet-point list to define the broad differences. In all three examples, specifically the last, it uses a very similar breakdown of buildInputs, dependencies, and build-system.
+buildinputs = buildinputs ++ dependencies;
+
+nativeBuildInputs = build-system ++ nativeBuildInputs;
+}
+```
+Why, then, do we still use the `dependencies` and `build-system` fields? Because that is the terminology used by the two functions `buildPythonPackage` and `buildPythonModule`, and because it allows for the execution of additional checks—such as type verification—before the data is passed on to the `mkDerivation` function. It serves as a safety layer, enabling us to interject custom program logic if necessary. By using `buildInputs` and `nativeBuildInputs` instead, you are actively undermining these capabilities. That is why you should avoid doing so.
