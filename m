@@ -1,34 +1,27 @@
-From: "LucasClarke" <125113849+lucasbclarke@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/editors/vim/plugins/overrides.nix
-Date: Thu, 10 Dec 2026 19:36:51 +0000
-Message-ID: <600468.patch.0f395a10cbd3@nixpkgs.nixlore.dev>
-In-Reply-To: <600468@nixpkgs.nixlore.dev>
-References: <600468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Date: Thu, 10 Dec 2026 20:05:39 +0000
+Message-ID: <600468.rc4878460015@nixpkgs.nixlore.dev>
+In-Reply-To: <600468.patch.0f395a10cbd3@nixpkgs.nixlore.dev>
+References: <600468@nixpkgs.nixlore.dev> <600468.patch.0f395a10cbd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468/commits/0f395a10cbd3fe1f010e9208838a20330269bea4
-X-GitHub-Login: lucasbclarke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#discussion_r4878460015
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210200539.M4DExRCWrpUE8Z2bA2q-fS8jug9k5L7uOsJbHQ0iwtA@z>
 
-Co-authored-by: Perchun Pak <github@perchun.it>
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3351,6 +3351,15 @@ assertNoAdditions {
+>      dependencies = [ self.nvim-dap ];
+>    };
+>  
+> +  nvim-dap-repl-highlights = super.nvim-dap-repl-highlights.overrideAttrs (old: {
+> +    buildPhase = ''
+> +      runHook preBuild
+> +      mkdir -p parser
+> +      $CC -shared -fPIC -O2 -I src src/parser.c -o parser/dap_repl.so
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index d4579c927eb1..e3879e22d6f8 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3348,6 +3348,10 @@ assertNoAdditions {
-   });
- 
-   nvim-dap-repl-highlights = super.nvim-dap-repl-highlights.overrideAttrs (old: {
-+    dependencies = with self; [
-+      nvim-dap
-+      nvim-treesitter
-+    ];
-     buildPhase = ''
-       runHook preBuild
-       mkdir -p parser
+This won't work because the plugin only works with the old version of nvim-treesitter. When I tested it, Neovim picked up the parser, but the plugin didn't see it
