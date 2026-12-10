@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.scaleway_scaleway: 2.93.0 -> 2.94.1
-Date: Thu, 10 Dec 2026 07:23:05 +0000
-Message-ID: <600197.patch.fac28e609e0d@nixpkgs.nixlore.dev>
-In-Reply-To: <600197@nixpkgs.nixlore.dev>
-References: <600197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] keeper-commander: init at 18.1.12
+Date: Thu, 10 Dec 2026 07:28:42 +0000
+Message-ID: <599253.c7578650936@nixpkgs.nixlore.dev>
+In-Reply-To: <599253@nixpkgs.nixlore.dev>
+References: <599253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600197/commits/fac28e609e0d9868cb828b0362e00e26ee8a3e91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599253#issuecomment-7578650936
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210072305.24TrAqX2ThcEcxhx4sFLZmUQMYg14xpOzBSzVjYvVj8@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599253`
+Commit: [`c69593776b34e4448c233e0eedc28aa1f1cc948a`](https://github.com/NixOS/nixpkgs/commit/c69593776b34e4448c233e0eedc28aa1f1cc948a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c69593776b34e4448c233e0eedc28aa1f1cc948a..pull/599253/head))
+Merge: [`ad37e09f0bd3ee2c36134c419227a22030bd5855`](https://github.com/NixOS/nixpkgs/commit/ad37e09f0bd3ee2c36134c419227a22030bd5855)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/48493418195/attempts/1
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 7 packages built:
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4f2651c54aa8..8e9f104915ce 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1174,13 +1174,13 @@
-     "vendorHash": "sha256-NDdyk2lwbHU5BhFg6G1Rk4xL+SiLsjGDUz1cCCm3omo="
-   },
-   "scaleway_scaleway": {
--    "hash": "sha256-YPTtw6uAoW9pac+FJJ5TqyrDMBZ3gfB8hmIKORgSIZA=",
-+    "hash": "sha256-O8T/ulMmTNaNDa+tUHGn2c5F32tnWRO4eJlfX3iFzmM=",
-     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
-     "owner": "scaleway",
-     "repo": "terraform-provider-scaleway",
--    "rev": "v2.93.0",
-+    "rev": "v2.94.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-VfTo2y2b5YI4OSS9d2SNPIPmHmD8DVHFtmI8rK2dGuo="
-+    "vendorHash": "sha256-52YTwOzwvfDvOmZDtTEXdg4J4PdCUCqGZjb1AAunOtI="
-   },
-   "scottwinkler_shell": {
-     "hash": "sha256-LTWEdXxi13sC09jh+EFZ6pOi1mzuvgBz5vceIkNE/JY=",
+- python313Packages.keeper-mlkem
+- python313Packages.keeper-pam-webrtc-rs
+- python314Packages.keeper-mlkem
+- python314Packages.keeper-pam-webrtc-rs
+- python313Packages.keeper-secrets-manager-core
+- python314Packages.keeper-secrets-manager-core
+- keeper-commander
+
+---
+### `aarch64-linux`
+:white_check_mark: 7 packages built:
+
+- python313Packages.keeper-mlkem
+- python313Packages.keeper-pam-webrtc-rs
+- python314Packages.keeper-mlkem
+- python314Packages.keeper-pam-webrtc-rs
+- python314Packages.keeper-secrets-manager-core
+- python313Packages.keeper-secrets-manager-core
+- keeper-commander
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- keeper-commander
+:white_check_mark: 8 packages built:
+
+- python313Packages.keeper-mlkem
+- python313Packages.keeper-pam-webrtc-rs
+- python313Packages.keeper-secrets-manager-core
+- python313Packages.pyobjc-framework-LocalAuthentication
+- python314Packages.keeper-mlkem
+- python314Packages.keeper-pam-webrtc-rs
+- python314Packages.keeper-secrets-manager-core
+- python314Packages.pyobjc-framework-LocalAuthentication
