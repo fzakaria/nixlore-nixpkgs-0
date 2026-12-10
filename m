@@ -1,43 +1,56 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xercesc: modernize
-Date: Thu, 10 Dec 2026 06:24:46 +0000
-Message-ID: <599667.c7577347253@nixpkgs.nixlore.dev>
-In-Reply-To: <599667@nixpkgs.nixlore.dev>
-References: <599667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cherry-studio: 2.2.6 -> 2.2.8
+Date: Thu, 10 Dec 2026 16:34:00 +0000
+Message-ID: <600406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599667#issuecomment-7577347253
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600406
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210163400.1MrnD-TuhG0OWSYlT7HpqIy6cUd80up9kbcUOktm_60@z>
 
-wdym by reverse dependencies.
 
-On Wed, Dec 9, 2026 at 9:11 PM Zitrone ***@***.***> wrote:
+Diff: https://github.com/CherryHQ/cherry-studio/compare/v2.2.6...v2.2.8
+Changelog: https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.8
 
-> ***@***.**** approved this pull request.
-> <https://github.com/NixOS/nixpkgs/pull/599667#pullrequestreview-6274153181>
->
-> i tried to run nixpkgs-review (non-gha) but some of the reverse
-> dependencies are just stupid.
-> i had to cancle after 4 of the builds were seemingly stalling for several
-> hours
->
-> changes lgtm otherwise
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/599667#pullrequestreview-6274153181>
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/A3QHV6M2YDRVTZHW34DC22355IV7PBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DENZUGE2TGMJYGGSHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRVG4ZDKMBSHA2TGOFEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGY4DQNJVGEYTAOBWUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNIG42DIOJRG4YTTJDOMFWWLKDBMN2G64S7NFSKO5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSKY43VMJVGKY3UL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXO>
-> .
-> You are receiving this email because you were mentioned.
->
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
-> .
->
->
+cc @xiaoxiangmoe
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600406
+base-commit: 28feef363ce7107e17674afff7262255435136df
