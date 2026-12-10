@@ -1,33 +1,44 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
-Date: Thu, 10 Dec 2026 17:42:07 +0000
-Message-ID: <597271.rc4876558398@nixpkgs.nixlore.dev>
-In-Reply-To: <597271.rc4874573966@nixpkgs.nixlore.dev>
-References: <597271@nixpkgs.nixlore.dev> <597271.rc4874573966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] beamPackages.expert: 0.2.4 -> 0.2.6
+Date: Thu, 10 Dec 2026 17:42:24 +0000
+Message-ID: <600428.c7594962832@nixpkgs.nixlore.dev>
+In-Reply-To: <600428@nixpkgs.nixlore.dev>
+References: <600428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4876558398
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600428#issuecomment-7594962832
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
-> @@ -6,38 +6,79 @@
-> [...]
-> -      type = lib.types.path;
-> +    credentials = lib.mkOption {
-> +      type = lib.types.submodule { freeformType = lib.types.attrsOf lib.types.str; };
-> +      default = { };
-> +      example = {
-> +        LIVEKIT_KEY_FILE = "lk-jwt-service.livekit-key";
-> +        LIVEKIT_AS_REGISTRATION_FILE = "/run/secrets/lk-jwt-service_as_registration";
-> +      };
+## `nixpkgs-review` result
 
-The logic in the let block is only necessary because I want to support encrypted credentials via `ImportCredential=`. Without that, these just map directly to `LoadCredential=${name}:${value}` and `Environment=${name}=%d/${name}`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The `ImportCredential=` is something I don't want to remove. It's annoying enough that most modules hard code `LoadCredential=` with `path` options (if using credentials at all, like this module did), as `LoadCredential=` supports more than paths and doesn't support encrypted credentials.
+Command: `nixpkgs-review pr 600428`
+Commit: `7f599e36640470de8d6236d487155421cb658e85`
 
-Also, explicit options with specific credential names is not really giving us anything. Options and credential names would just be named by their environment variable anyway, same as now.
+---
+### `x86_64-linux`
 
-Then there's the whole not hardcoding options part, see the other comment.
+  ✅ 6 packages built:
+
+- beam27Packages.expert
+- beamMinimal27Packages.expert
+- beamMinimal29Packages.expert
+- beam29Packages.expert
+- beamMinimal28Packages.expert
+- beam28Packages.expert
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- beamMinimal28Packages.expert
+- beamMinimal29Packages.expert
+- beamMinimal27Packages.expert
+- beam27Packages.expert
+- beam28Packages.expert
+- beam29Packages.expert
