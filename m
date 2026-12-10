@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] xfdesktop: 4.20.2 -> 4.20.3
-Date: Thu, 10 Dec 2026 17:36:00 +0000
-Message-ID: <600436.patch.9284d4694f89@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] innoextract: use mold over ld.gold
+Date: Thu, 10 Dec 2026 17:36:01 +0000
+Message-ID: <600436.patch.74737d06e946@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/9284d4694f899edfe9b29ac7bddca0008686a6cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/74737d06e946ba4480c05987befa5dd4134c9576
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xfdesktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The package's preference is mold > lld > ld.gold > ld.bfd. Gold is
+deprecated, so use the preferred linker instead (mold).
 
-diff --git a/pkgs/by-name/xf/xfdesktop/package.nix b/pkgs/by-name/xf/xfdesktop/package.nix
-index 562661952ccb..e6a460ef9933 100644
---- a/pkgs/by-name/xf/xfdesktop/package.nix
-+++ b/pkgs/by-name/xf/xfdesktop/package.nix
-@@ -22,14 +22,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xfdesktop";
--  version = "4.20.2";
-+  version = "4.20.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.xfce.org";
-     owner = "xfce";
-     repo = "xfdesktop";
-     tag = "xfdesktop-${finalAttrs.version}";
--    hash = "sha256-LOsfRB4QVb/r2+uHJf4KvRP9akihbhXq82uSp8I7zlI=";
-+    hash = "sha256-J2EU52ae8SnnNDvkHzNbENsB0xgFNoUVmqcZa35mJHo=";
-   };
- 
+Assisted-by: Claude Code (Claude Opus 5.5)
+---
+ pkgs/by-name/in/innoextract/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/in/innoextract/package.nix b/pkgs/by-name/in/innoextract/package.nix
+index 365a1745966a..e0dee4e21768 100644
+--- a/pkgs/by-name/in/innoextract/package.nix
++++ b/pkgs/by-name/in/innoextract/package.nix
+@@ -7,6 +7,7 @@
+   boost188,
+   xz,
+   libiconv,
++  mold,
+   withGog ? false,
+   unar ? null,
+   unstableGitUpdater,
+@@ -37,8 +38,11 @@ stdenv.mkDerivation {
    nativeBuildInputs = [
+     cmake
+     makeWrapper
++    mold
+   ];
+ 
++  cmakeFlags = [ (lib.cmakeFeature "USE_LD" "mold") ];
++
+   strictDeps = true;
+ 
+   # we need unar to for multi-archive extraction
