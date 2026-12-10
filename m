@@ -1,33 +1,44 @@
 From: "lucasbclarke" <lucasbaileyclarke@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] vimPlugins.nui-components-nvim: add nui-nvim dependency
-Date: Thu, 10 Dec 2026 19:36:54 +0000
-Message-ID: <600468.patch.ff73f41082d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] vimPlugins.nvim-dap-rego: add nvim-dap dependency
+Date: Thu, 10 Dec 2026 19:36:55 +0000
+Message-ID: <600468.patch.f4d979bee09f@nixpkgs.nixlore.dev>
 In-Reply-To: <600468@nixpkgs.nixlore.dev>
 References: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468/commits/ff73f41082d97bd560f1f66270d13645136fb345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468/commits/f4d979bee09f5306756302ed8405080b7ee70cc5
 X-GitHub-Login: lucasbclarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 8923d07de3f7..2942eed66c47 100644
+index 2942eed66c47..78371bd711d1 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3249,6 +3249,10 @@ assertNoAdditions {
-     dependencies = [ self.aniseed ];
-   };
+@@ -3358,6 +3358,10 @@ assertNoAdditions {
+     };
+   });
  
-+  nui-components-nvim = super.nui-components-nvim.overrideAttrs {
-+    dependencies = [ self.nui-nvim ];
++  nvim-dap-rego = super.nvim-dap-rego.overrideAttrs {
++    dependencies = [ self.nvim-dap ];
 +  };
 +
-   nvchad = super.nvchad.overrideAttrs {
-     # You've signed up for a distro, providing dependencies.
+   nvim-dap-repl-highlights = super.nvim-dap-repl-highlights.overrideAttrs {
      dependencies = with self; [
+       nvim-dap
+@@ -3369,10 +3373,6 @@ assertNoAdditions {
+       $CC -shared -fPIC -O2 -I src src/parser.c -o parser/dap_repl.so
+       runHook postBuild
+     '';
+-  });
+-
+-  nvim-dap-rego = super.nvim-dap-rego.overrideAttrs {
+-    dependencies = [ self.nvim-dap ];
+   };
+ 
+   nvim-dap-rr = super.nvim-dap-rr.overrideAttrs {
