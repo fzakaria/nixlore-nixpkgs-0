@@ -1,16 +1,28 @@
 From: "eleinah" <eleinah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwig-studio-beta: init at 6.2-beta1
-Date: Thu, 10 Dec 2026 22:08:24 +0000
-Message-ID: <600436.c7602096021@nixpkgs.nixlore.dev>
-In-Reply-To: <600436@nixpkgs.nixlore.dev>
-References: <600436@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 22:58:01 +0000
+Message-ID: <600436.rc4880537490@nixpkgs.nixlore.dev>
+In-Reply-To: <600436.rc4879620471@nixpkgs.nixlore.dev>
+References: <600436@nixpkgs.nixlore.dev> <600436.rc4879620471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#issuecomment-7602096021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#discussion_r4880537490
 X-GitHub-Login: eleinah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210220824.lPdSfNyEMvXE8skxHkxC0hRKg1-XlzFO-C79ncwblTU@z>
+Message-ID: <20261210225801.C_wDusoJ5EtlZrdPaCh6ORmLVTr5J5H0XeMJEI_yjp8@z>
 
-Rebasing on `master` should be feasible now that #600003 was merged, which will clean up the extra `xfdesktop` commit
+> diff --git a/pkgs/by-name/bi/bitwig-studio-beta/package.nix b/pkgs/by-name/bi/bitwig-studio-beta/package.nix
+> @@ -0,0 +1,206 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  __structuredAttrs = true;
+> +  pname = "bitwig-studio-beta";
+> +  version = "6.2%20Beta%201";
+> +
+> +  src = fetchurl {
+> +    name = "bitwig-studio-${finalAttrs.version}.deb";
+> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${finalAttrs.version}/installer_linux";
+
+Changing the PR title and rewording the commit to be `bitwig-studio-beta: init at 6.2-beta1` would fit better after implementing this.
