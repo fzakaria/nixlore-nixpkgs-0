@@ -1,31 +1,41 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] defold: init at 1.14.2
-Date: Thu, 10 Dec 2026 20:03:47 +0000
-Message-ID: <459070.rc4878437103@nixpkgs.nixlore.dev>
-In-Reply-To: <459070.patch.af7cd7ce1552@nixpkgs.nixlore.dev>
-References: <459070@nixpkgs.nixlore.dev> <459070.patch.af7cd7ce1552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: 2.2.6 -> 2.2.8
+Date: Thu, 10 Dec 2026 20:23:53 +0000
+Message-ID: <600406.c7599340404@nixpkgs.nixlore.dev>
+In-Reply-To: <600406@nixpkgs.nixlore.dev>
+References: <600406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459070#discussion_r4878437103
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600406#issuecomment-7599340404
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210200347.p1opmvBkfXbbSPM4lR7cGnO0QNKYy7xXZJelFQm9MDI@z>
 
-> diff --git a/pkgs/by-name/de/defold/package.nix b/pkgs/by-name/de/defold/package.nix
-> @@ -0,0 +1,189 @@
-> [...]
-> +  makeWrapper,
-> +  openal,
-> +  openjdk25,
-> +  pango,
-> +  stdenv,
-> +  vulkan-loader,
-> +  writeScript,
-> +  zlib,
+## `nixpkgs-review` result
 
-```suggestion
-  zlib,
-  versionCheckHook,
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600406`
+Commit: `28f4c0452625324f73925dcb278c31f0314d4794`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cherry-studio
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- cherry-studio
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- cherry-studio
