@@ -1,15 +1,16 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwig-studio-beta: init at 6.2 Beta 1
-Date: Thu, 10 Dec 2026 22:08:24 +0000
-Message-ID: <600436.c7602096021@nixpkgs.nixlore.dev>
-In-Reply-To: <600436@nixpkgs.nixlore.dev>
-References: <600436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongoc_2: init at 2.6.0
+Date: Thu, 10 Dec 2026 22:08:32 +0000
+Message-ID: <411219.c7602099230@nixpkgs.nixlore.dev>
+In-Reply-To: <411219@nixpkgs.nixlore.dev>
+References: <411219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#issuecomment-7602096021
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#issuecomment-7602099230
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebasing on `master` should be feasible now that #600003 was merged, which will clean up the extra `xfdesktop` commit
+Seems all green 😄
+I think we can go ahead this time
