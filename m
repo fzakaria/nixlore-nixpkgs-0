@@ -1,23 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] Firefox: 161.0.1 -> 162.0; nss_latest: 3.133 -> 3.134
-Date: Thu, 10 Dec 2026 00:07:43 +0000
-Message-ID: <599772.rc4865583090@nixpkgs.nixlore.dev>
-In-Reply-To: <599772.patch.3b2a1e7ee95a@nixpkgs.nixlore.dev>
-References: <599772@nixpkgs.nixlore.dev> <599772.patch.3b2a1e7ee95a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parted: enable strictDeps and structuredAttrs
+Date: Thu, 10 Dec 2026 00:08:05 +0000
+Message-ID: <597407.merged.1796861285@nixpkgs.nixlore.dev>
+In-Reply-To: <597407@nixpkgs.nixlore.dev>
+References: <597407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599772#discussion_r4865583090
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597407
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-> @@ -578,14 +612,7 @@ buildStdenv.mkDerivation {
->      zip
->    ]
->    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> -    (
-> -      if lib.versionAtLeast version "145" then
-
-Oh this change also switched the sdk version for 140 esr build (26.11 doesn't have this old build so it's not a problem there). I'll revert this change back.
+Merged into master as cd6f6c234ae589711c4f1b87572d0e5219ebf887.
