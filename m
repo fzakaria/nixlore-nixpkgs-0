@@ -1,27 +1,22 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backrest: 1.14.1 -> 1.15.0
-Date: Thu, 10 Dec 2026 10:13:50 +0000
-Message-ID: <600245.rc4870676409@nixpkgs.nixlore.dev>
-In-Reply-To: <600245.patch.74c3597bbdcd@nixpkgs.nixlore.dev>
-References: <600245@nixpkgs.nixlore.dev> <600245.patch.74c3597bbdcd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright-chromium: init at 156.0.8078.4
+Date: Thu, 10 Dec 2026 10:25:25 +0000
+Message-ID: <572572.c7582880288@nixpkgs.nixlore.dev>
+In-Reply-To: <572572@nixpkgs.nixlore.dev>
+References: <572572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600245#discussion_r4870676409
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572#issuecomment-7582880288
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210101350.XLII8YOC7OrsXieLmCercr4KuN_wyFZkEMRnNUAIKNg@z>
+Message-ID: <20261210102525.E56dBjR1JgzOPw9hgaqsehkLi9Rp5jiP1P0XCRwZKlY@z>
 
-> diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
-> @@ -98,15 +98,6 @@ buildGoModule (finalAttrs: {
->  
->    __structuredAttrs = true;
->  
-> -  patches = [
-> -    # https://github.com/garethgeorge/backrest/pull/1293
-> -    ./0001-fix-rm-deprecated-import-github.com-ncruces-go-sqlit.patch
-> -    # https://github.com/garethgeorge/backrest/pull/1294
-> -    ./0002-fix-exit-after-printing-version.patch
+> currently this has zero maintainers lol
 
-This leaves the three .patch files in the tree, unused. Why not delete them?
+Fair point. I've added myself as a necessity (although if someone wants to fully own the package outright i'll happily let them do so). 
+
+@kalekseev You are the maintainer of playwright-driver I believe based on what I saw in [driver.nix](https://github.com/NixOS/nixpkgs/blob/nixos-26.11/pkgs/development/web/playwright/driver.nix#L75). Would you be okay with being on the list?
+
+I've got `++ playwright-driver.meta.maintainers` on the maintainers list so you are already technically on there.
