@@ -1,27 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fex-dlls: init at 2612
-Date: Thu, 10 Dec 2026 13:27:11 +0000
-Message-ID: <596488.rc4873018046@nixpkgs.nixlore.dev>
-In-Reply-To: <596488.rc4842470058@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev> <596488.rc4842470058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-duo: 10.4.0 -> 10.9.0
+Date: Thu, 10 Dec 2026 13:27:59 +0000
+Message-ID: <600094.c7587582924@nixpkgs.nixlore.dev>
+In-Reply-To: <600094@nixpkgs.nixlore.dev>
+References: <600094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r4873018046
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600094#issuecomment-7587582924
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex-dlls/package.nix b/pkgs/by-name/fe/fex-dlls/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +      DLLEXPORT_FUNC(int, _isdigit_l, (int C, _locale_t)) {
-> +        return C >= '0' && C <= '9';
-> +      }
-> +
-> +      DLLEXPORT_FUNC(int, _isxdigit_l, (int C, _locale_t)) {
-> +        return (C >= '0' && C <= '9') || (C >= 'a' && C <= 'f') || (C >= 'A' && C <= 'F');
-> +      }
-> +      EOF
+## `nixpkgs-review` result
 
-You also shouldn't modify UCRT as it's like modifying inside of `glibc`/`musl` which is just a really bad practice in general.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600094`
+Commit: `aa24545597f194911de2c97d1d5517b4b68fb4b5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gitlab-duo
