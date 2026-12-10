@@ -1,42 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx-sh: 0.0.18 -> 0.0.20
-Date: Thu, 10 Dec 2026 06:42:02 +0000
-Message-ID: <600178.c7577693247@nixpkgs.nixlore.dev>
-In-Reply-To: <600178@nixpkgs.nixlore.dev>
-References: <600178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-cli: 1.2.0 -> 1.3.0
+Date: Thu, 10 Dec 2026 06:42:04 +0000
+Message-ID: <600182.c7577693808@nixpkgs.nixlore.dev>
+In-Reply-To: <600182@nixpkgs.nixlore.dev>
+References: <600182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600178#issuecomment-7577693247
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600182#issuecomment-7577693808
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 600178`
-Commit: [`9670fd2bc1f3823d7d5d9067824d3a44c4edf703`](https://github.com/NixOS/nixpkgs/commit/9670fd2bc1f3823d7d5d9067824d3a44c4edf703) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9670fd2bc1f3823d7d5d9067824d3a44c4edf703..pull/600178/head))
-Merge: [`26701cfbc61a73fac2e4c550dac8f3b17af1447d`](https://github.com/NixOS/nixpkgs/commit/26701cfbc61a73fac2e4c550dac8f3b17af1447d)
+Command: `nixpkgs-review pr 600182`
+Commit: [`ffbc9e604dd4415ee5e0676bf5156e54d481520e`](https://github.com/NixOS/nixpkgs/commit/ffbc9e604dd4415ee5e0676bf5156e54d481520e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffbc9e604dd4415ee5e0676bf5156e54d481520e..pull/600182/head))
+Merge: [`aaf252694499ab4fc1af0d71915776347e3d01a4`](https://github.com/NixOS/nixpkgs/commit/aaf252694499ab4fc1af0d71915776347e3d01a4)
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/48487157416/attempts/1
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/48488879180/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- fx-sh
+  :white_check_mark: 1 package built:
+
+- thunderbird-cli
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- fx-sh
+  :white_check_mark: 1 package built:
+
+- thunderbird-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- fx-sh
+  :white_check_mark: 1 package built:
+
+- thunderbird-cli
