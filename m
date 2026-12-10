@@ -1,17 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Thu, 10 Dec 2026 13:07:17 +0000
-Message-ID: <589077.c7587021580@nixpkgs.nixlore.dev>
-In-Reply-To: <589077@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-{sdk,runtime,aspnetcore}: 8 -> 10
+Date: Thu, 10 Dec 2026 13:07:34 +0000
+Message-ID: <599548.c7587028837@nixpkgs.nixlore.dev>
+In-Reply-To: <599548@nixpkgs.nixlore.dev>
+References: <599548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#issuecomment-7587021580
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599548#issuecomment-7587028837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to have an option to queue a merge in N days unless someone cancels it in the meantime, because I just want to get it off my TODO list fast in the typical cases. (and ping me after the N days if that fails for some reason or ideally also when a merge conflict appears in the meantime)
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
 
-Or at least re-request my review in N days if there is no activity! GitHub is very chaotic with notification rules (and with everything else, it lacks a real issue tracker etc.)
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-599548-to-release-26.11 origin/release-26.11
+cd .worktree/backport-599548-to-release-26.11
+git switch --create backport-599548-to-release-26.11
+git cherry-pick -x b8b5a6b9d676c3817343a657fc700d496a956d84
+```
