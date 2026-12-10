@@ -1,19 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.18 -> 0.0.19
-Date: Thu, 10 Dec 2026 22:10:52 +0000
-Message-ID: <600390.r6289210885@nixpkgs.nixlore.dev>
-In-Reply-To: <600390@nixpkgs.nixlore.dev>
-References: <600390@nixpkgs.nixlore.dev>
+Subject: Re: proton-caller: just doesn't work at all
+Date: Thu, 10 Dec 2026 22:11:03 +0000
+Message-ID: <197114.c7602161130@nixpkgs.nixlore.dev>
+In-Reply-To: <197114@nixpkgs.nixlore.dev>
+References: <197114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600390#pullrequestreview-6289210885
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197114#issuecomment-7602161130
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and works fine on my system. RTX 3070, 621.73.03
-
-Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>
+'proton-caller' has been removed from nixpkgs
