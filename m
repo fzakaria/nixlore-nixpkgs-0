@@ -1,26 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ppsspp: 1.20.4 -> 2.0
-Date: Thu, 10 Dec 2026 00:00:32 +0000
-Message-ID: <600103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-isns: enable strictDeps, structuredAttrs, modernize
+Date: Thu, 10 Dec 2026 00:03:14 +0000
+Message-ID: <600105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600103
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600105
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210000032.SKTBAuxJTuJNSwZ6masVyMQ-UgtQzccbfP-V1fKumN0@z>
+Message-ID: <20261210000314.putu_lB4RM0V9GPv-WjMylpIzT3yICabvFqTPRgs-90@z>
 
-https://www.ppsspp.org/news/release-2.0/
-
-I only tested MHFU so far, both with OpenGL and Vulkan.
-
-`useSystemFfmpeg` is currently broken, I haven't looked into it yet. ppsspp now vendor their own version of ffmpeg, so we might want to drop this flag for simplicity.
-
-- dropped the qt backend since it's been removed upstream
-- wayland is now supported and used by default if available
-- wayland and vk work well together, so I removed `vulkanWayland`
-- added aliases pointing to `ppsspp` for `ppsspp-{qt, sdl, sdl-wayland}` since they no longer have a reason to exist
+No change in CA hashes of the outputs.
 
 ## Things done
 
@@ -31,7 +22,7 @@ I only tested MHFU so far, both with OpenGL and Vulkan.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -57,5 +48,5 @@ I only tested MHFU so far, both with OpenGL and Vulkan.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600103
-base-commit: e5b758a22dc73c69a743e432b94dc21c7440e171
+GitHub: https://github.com/NixOS/nixpkgs/pull/600105
+base-commit: cd6f6c234ae589711c4f1b87572d0e5219ebf887
