@@ -1,17 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ser2net: 4.6.7 -> 4.6.10
-Date: Thu, 10 Dec 2026 09:41:55 +0000
-Message-ID: <600013.r6277286476@nixpkgs.nixlore.dev>
-In-Reply-To: <600013@nixpkgs.nixlore.dev>
-References: <600013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: add yarn to maintainers
+Date: Thu, 10 Dec 2026 09:42:00 +0000
+Message-ID: <600247.c7581778933@nixpkgs.nixlore.dev>
+In-Reply-To: <600247@nixpkgs.nixlore.dev>
+References: <600247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600013#pullrequestreview-6277286476
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600247#issuecomment-7581778933
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+That’s not really how we do things in nixpkgs. Your pull request has nothing to do with actual contributing. You could add package declarations for your favorite packages, help out with the standard library, or contribute to this repository in some other way. Simply showing up and saying, "I want to be a maintainer so I can approve reviews," is a very poor justification. Sorry.
