@@ -1,21 +1,52 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switchable-system: move switch inhibitors to Rust
-Date: Thu, 10 Dec 2026 09:20:37 +0000
-Message-ID: <599980.r6276968309@nixpkgs.nixlore.dev>
-In-Reply-To: <599980@nixpkgs.nixlore.dev>
-References: <599980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vuetorrent: add yarn to maintainers
+Date: Thu, 10 Dec 2026 09:17:41 +0000
+Message-ID: <600247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599980#pullrequestreview-6276968309
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600247
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210091741.Opyjo1MQRuHakmko0ct8UmEpGu_k_9Ok0UN_IqpDed4@z>
 
-Changes requested.
+Added myself as a maintainer for `vuetorrent`, so I can merge #570843.
 
-> This means that you are just hard-coding one of the pre-switch checks into stc, right? And if I'm reading the diff correctly, you're also turning any other pre-switch check into dead code, by no longer passing the generated pre-switch check script to stc. I'd expect our switch tests to fail on this branch.
-> 
-> I'm not sure that this is a net benefit, stc is already a lot longer than I would like, and I think it's actually nice that we have a simple interface to write pre-switch checks outside of it. Unless you turn pre-switch checks into individual rust files that are then loaded into stc, I don't see the appeal of adding just one of them into stc in an ad-hoc way.
+## Things done
 
-If you expect the tests to fail, you could try running `nixpkgs-review`. That said, you’re not entirely wrong—please go ahead and add a few tests. You should include some for the Rust code itself; these would likely go into a `/test` folder alongside your source code. As for whether we need additional tests on the Nix side... not really. A few Rust tests should suffice.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600247
+base-commit: e437e4953c6566ea343a39fda6e50a9304d04d95
