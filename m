@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] goawk: 1.32.0 -> 1.33.0
-Date: Thu, 10 Dec 2026 17:36:23 +0000
-Message-ID: <600436.patch.a9da695168ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] chuckya: 0-unstable-2026-12-07 -> 0-unstable-2026-12-08
+Date: Thu, 10 Dec 2026 17:36:24 +0000
+Message-ID: <600436.patch.c12fb2240e60@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/a9da695168ce36c103619978cf9dfc2711f0166b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/c12fb2240e600bcb9f4cc5e028ce1918d78cb9c0
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/goawk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/chuckya/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/goawk/package.nix b/pkgs/by-name/go/goawk/package.nix
-index a65a11088667..7f4f2af3e380 100644
---- a/pkgs/by-name/go/goawk/package.nix
-+++ b/pkgs/by-name/go/goawk/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goawk";
--  version = "1.32.0";
-+  version = "1.33.0";
- 
+diff --git a/pkgs/by-name/ch/chuckya/package.nix b/pkgs/by-name/ch/chuckya/package.nix
+index 7553fbe0bcff..25b84cc13872 100644
+--- a/pkgs/by-name/ch/chuckya/package.nix
++++ b/pkgs/by-name/ch/chuckya/package.nix
+@@ -14,14 +14,14 @@ let
    src = fetchFromGitHub {
-     owner = "benhoyt";
-     repo = "goawk";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-eYybVWqaN9iSoMe2HG0dOyzaYZOmYJsV8RN1Q2w2L6w=";
-+    hash = "sha256-3vBijQE2ZxJyUYnbmk0h/qn0NVN0+p5QUj9KreLrIq8=";
+     owner = "TheEssem";
+     repo = "mastodon";
+-    rev = "61828a5da22bddfeaab0f70612544323946a9c56";
+-    hash = "sha256-MjXD1DheYgeneh/XHCVlQ9ea0wjhe3+I/zvLePN4C3k=";
++    rev = "c13f19b9e197a8227fe8f323878af28073e0f353";
++    hash = "sha256-xBrSS1fruccud4ygFB/2Lel6w4aP4EE0YQMWuOLQmHs=";
    };
+ in
  
-   vendorHash = null;
+ (mastodon.override {
+   pname = "chuckya";
+-  version = "0-unstable-2026-12-07";
++  version = "0-unstable-2026-12-08";
+ 
+   srcOverride = applyPatches { inherit src patches; };
+ 
