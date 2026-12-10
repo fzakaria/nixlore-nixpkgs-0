@@ -9,6 +9,7 @@ X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210111157.IGszr1JvxlOZZsxm21iQFFQurjbTFsMQmaaiDJkkyWM@z>
 
 ### Nixpkgs version
 
@@ -17,6 +18,8 @@ Content-Transfer-Encoding: 8bit
 ### Describe the bug
 
 With Neovim 0.13.0 the Rust test bridge::session::tests::failed_restart_clears_exitreason_on_surviving_server hangs indefinitely. The test runs :restart on a buffer marked as modified and expects an E37 response. In Neovim 0.13 :restart now saves/restores the session, restarts the server and re-attaches UIs (:help :restart), so the expected response never arrives and the test never completes.
+
+https://github.com/NixOS/nixpkgs/pull/599971
 
 ### Steps to reproduce
 
