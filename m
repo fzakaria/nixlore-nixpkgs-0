@@ -1,57 +1,68 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cython: add smoke test to passthru.tests
-Date: Thu, 10 Dec 2026 21:45:40 +0000
-Message-ID: <600512.patch.0c6d25fe092b@nixpkgs.nixlore.dev>
-In-Reply-To: <600512@nixpkgs.nixlore.dev>
-References: <600512@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] gnome: 51.1 -> 51.2
+Date: Thu, 10 Dec 2026 21:53:02 +0000
+Message-ID: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600512/commits/0c6d25fe092b9c3cb035dc86bc43bf8006c09edc
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210215302.JAzhiDRs2iNzZCfTKvCPn2KSMBTSHmtm7VnB5N3fH7M@z>
+
+- Announcement: https://discourse.gnome.org/t/gnome-51-2-is-released/40751
+- Changelog: https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.2.news
+
+Some of the necessary updates are already on `staging` and/or `master`.
+
+Package updates that are handled separately as they need to go through staging:
+
+- https://github.com/NixOS/nixpkgs/pull/600536
+- https://github.com/NixOS/nixpkgs/pull/600538
+- https://github.com/NixOS/nixpkgs/pull/600553
+- https://github.com/NixOS/nixpkgs/pull/600556
+- https://github.com/NixOS/nixpkgs/pull/591847
+- https://github.com/NixOS/nixpkgs/pull/600561
+
+Previous GNOME update:
+
+- https://github.com/NixOS/nixpkgs/pull/584116
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/cython/default.nix          | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index 41e5c0b8606e..0b4dbfbefa55 100644
---- a/pkgs/development/python-modules/cython/default.nix
-+++ b/pkgs/development/python-modules/cython/default.nix
-@@ -6,11 +6,11 @@
-   ncurses,
-   numpy,
-   pkg-config,
--  pygame-ce,
-   python,
--  sage, # Reverse dependency
-+  runCommandLocal,
-   setuptools,
-   stdenv,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -83,7 +83,19 @@ buildPythonPackage (finalAttrs: {
-     # bulk updater uses wrong tag
-     skipBulkUpdate = true;
-     tests = {
--      inherit pygame-ce sage;
-+      # See https://github.com/cython/cython/blob/3.3.2/pyproject.toml#L15-L21
-+      smoke =
-+        runCommandLocal "cython-smoke-test"
-+          {
-+            nativeBuildInputs = [
-+              finalAttrs.finalPackage
-+              writableTmpDirAsHomeHook
-+            ];
-+          }
-+          ''
-+            set -eu -o pipefail
-+            cython ${finalAttrs.src}/Cython/Compiler/{Visitor.py,Scanning.py,Parsing.py} -o $out
-+          '';
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/600515
+base-commit: 1537a9aaf936817063268d22379484f985aef4f2
