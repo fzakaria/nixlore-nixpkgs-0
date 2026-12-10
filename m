@@ -1,16 +1,31 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zzt-rust: init at 1.0.1
-Date: Thu, 10 Dec 2026 00:45:11 +0000
-Message-ID: <600096.c7570872024@nixpkgs.nixlore.dev>
-In-Reply-To: <600096@nixpkgs.nixlore.dev>
-References: <600096@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 00:46:39 +0000
+Message-ID: <600096.rc4865901058@nixpkgs.nixlore.dev>
+In-Reply-To: <600096.patch.165ab7958be5@nixpkgs.nixlore.dev>
+References: <600096@nixpkgs.nixlore.dev> <600096.patch.165ab7958be5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#issuecomment-7570872024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#discussion_r4865901058
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210004511.s8j3s5lp75HPExYJJM__o7NcxwhloYOfI4gKKegOP0c@z>
+Message-ID: <20261210004639.yZpFE7Idwr8Nw6o4sE_BgQ_GnxbCEM3kgdlH1GI8rOY@z>
 
-And you need to add yourself to meta.maintainers.
+> diff --git a/pkgs/by-name/zz/zzt-rust/package.nix b/pkgs/by-name/zz/zzt-rust/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        libx11
+> +        libxcursor
+> +        libxi
+> +        libxrandr
+> +      ]
+> +    }" "$out/bin/zzt-rust"
+> +  '';
+> +
+
+```suggestion
+
+passthru.updateScript = nix-update-script { };
+```
