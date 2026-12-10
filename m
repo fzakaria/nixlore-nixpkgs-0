@@ -1,40 +1,150 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] nixosTests.zoom-us.x11: test without PulseAudio or portals
-Date: Thu, 10 Dec 2026 17:36:55 +0000
-Message-ID: <600436.patch.92ac6aa130d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] zoom-us: deprecate the XDG desktop portal arguments
+Date: Thu, 10 Dec 2026 17:36:56 +0000
+Message-ID: <600436.patch.38397147bded@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/92ac6aa130d4c77aae491698a7bcc7a8658e2c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/38397147bded7a1676dfc901d976a4ec3da00e10
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/zoom-us/x11.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ doc/release-notes/rl-2705.section.md |  2 +
+ pkgs/by-name/zo/zoom-us/package.nix  | 89 ++++++++++++++++------------
+ 2 files changed, 53 insertions(+), 38 deletions(-)
 
-diff --git a/nixos/tests/zoom-us/x11.nix b/nixos/tests/zoom-us/x11.nix
-index a4358114383d..b334db14ab1c 100644
---- a/nixos/tests/zoom-us/x11.nix
-+++ b/nixos/tests/zoom-us/x11.nix
-@@ -5,12 +5,17 @@
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 46ae6cd35fab..f3f279c07725 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -68,6 +68,8 @@
  
-   nodes.machine = {
-     imports = [ ../common/x11.nix ];
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- `zoom-us`'s `*XdgDesktopPortalSupport` arguments are deprecated in favor of `targetPkgs`.
 +
-+    # Zoom must also start without libpulse.
-+    services.pipewire.enable = false;
-   };
+ - `godot-mono` now supports using a dotnet version other than the one it was built with. To do so, override `useDotnetFromEnv` to `true` in the package and add your desired dotnet version (or versions using `dotnetCorePackages.combinePackages`) to your build time environment, e.g. in `stdenv.mkDerivation`'s `nativeBuildInputs`.
  
-   testScript = ''
-     def find_zoom_window():
-         return next((n for n in machine.get_window_names() if ZOOM_WINDOW in n), None)
+ ## Nixpkgs Library {#sec-nixpkgs-release-27.05-lib}
+diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+index 0fe22dba5061..eddef8341846 100644
+--- a/pkgs/by-name/zo/zoom-us/package.nix
++++ b/pkgs/by-name/zo/zoom-us/package.nix
+@@ -12,33 +12,14 @@
+   # Support pulseaudio by default
+   pulseaudioSupport ? true,
  
-+    check_fhsenv(absent=["usr/lib64/libpulse.so.0", "usr/share/xdg-desktop-portal"])
+-  # Whether to support XDG portals at all
+-  xdgDesktopPortalSupport ? (
+-    plasma6XdgDesktopPortalSupport
+-    || lxqtXdgDesktopPortalSupport
+-    || gnomeXdgDesktopPortalSupport
+-    || hyprlandXdgDesktopPortalSupport
+-    || wlrXdgDesktopPortalSupport
+-    || xappXdgDesktopPortalSupport
+-  ),
+-
+-  # This is Plasma 6 (KDE) XDG portal support
+-  plasma6XdgDesktopPortalSupport ? false,
+-
+-  # This is LXQT XDG portal support
+-  lxqtXdgDesktopPortalSupport ? false,
+-
+-  # This is GNOME XDG portal support
+-  gnomeXdgDesktopPortalSupport ? false,
+-
+-  # This is Hyprland XDG portal support
+-  hyprlandXdgDesktopPortalSupport ? false,
+-
+-  # This is `wlroots` XDG portal support
+-  wlrXdgDesktopPortalSupport ? false,
+-
+-  # This is Xapp XDG portal support, used for GTK and various Cinnamon/MATE/Xfce4 infrastructure.
+-  xappXdgDesktopPortalSupport ? false,
++  # Deprecated in favor of `targetPkgs`.
++  xdgDesktopPortalSupport ? null,
++  plasma6XdgDesktopPortalSupport ? null,
++  lxqtXdgDesktopPortalSupport ? null,
++  gnomeXdgDesktopPortalSupport ? null,
++  hyprlandXdgDesktopPortalSupport ? null,
++  wlrXdgDesktopPortalSupport ? null,
++  xappXdgDesktopPortalSupport ? null,
+ 
+   # This function can be overridden to add in extra packages
+   targetPkgs ? pkgs: [ ],
+@@ -46,11 +27,50 @@
+   # This list can be overridden to add in extra packages
+   # that are independent of the underlying package attrset
+   targetPkgsFixed ? [ ],
+-}:
++}@args:
+ 
+ let
+   inherit (stdenv.hostPlatform) system;
+ 
++  desktopPortals = {
++    gnomeXdgDesktopPortalSupport = [
++      "xdg-desktop-portal-gnome"
++      "xdg-desktop-portal-gtk"
++    ];
++    hyprlandXdgDesktopPortalSupport = [ "xdg-desktop-portal-hyprland" ];
++    lxqtXdgDesktopPortalSupport = [ "lxqt.xdg-desktop-portal-lxqt" ];
++    plasma6XdgDesktopPortalSupport = [ "kdePackages.xdg-desktop-portal-kde" ];
++    wlrXdgDesktopPortalSupport = [ "xdg-desktop-portal-wlr" ];
++    xappXdgDesktopPortalSupport = [ "xdg-desktop-portal-xapp" ];
++  };
 +
-     machine.succeed("which zoom")  # fail early if this is missing
-     machine.wait_for_x()
-     machine.execute(ZOOM_COMMAND)
++  usedPortalArgs = lib.intersectAttrs (desktopPortals // { xdgDesktopPortalSupport = null; }) args;
++
++  enabledPortalArgs = lib.filterAttrs (_: enabled: enabled == true) usedPortalArgs;
++
++  enabledDesktopPortals = lib.concatLists (
++    lib.attrValues (lib.intersectAttrs enabledPortalArgs desktopPortals)
++  );
++
++  # Keeps the old default of `xdgDesktopPortalSupport`.
++  enabledPortals =
++    lib.optional (
++      if xdgDesktopPortalSupport != null then xdgDesktopPortalSupport else enabledDesktopPortals != [ ]
++    ) "xdg-desktop-portal"
++    ++ enabledDesktopPortals;
++
++  warnAboutPortalArgs =
++    let
++      names = lib.concatStringsSep ", " (lib.attrNames usedPortalArgs);
++      portals = lib.concatMapStringsSep " " (portal: "pkgs.${portal}") enabledPortals;
++    in
++    lib.warnIf (usedPortalArgs != { }) (
++      if enabledPortals == [ ] then
++        "zoom-us: drop ${names}, which will be removed in 27.11"
++      else
++        "zoom-us: replace ${names}, which will be removed in 27.11, with targetPkgs = pkgs: [ ${portals} ];"
++    );
++
+   # Zoom versions are released at different times per platform and often with different versions.
+   # We write them on three lines like this (rather than using {}) so that the updater script can
+   # find where to edit them.
+@@ -208,16 +228,9 @@ let
+       pkgs.libpulseaudio
+       pkgs.pulseaudio
+     ]
+-    ++ lib.optional xdgDesktopPortalSupport pkgs.xdg-desktop-portal
+-    ++ lib.optional plasma6XdgDesktopPortalSupport pkgs.kdePackages.xdg-desktop-portal-kde
+-    ++ lib.optional lxqtXdgDesktopPortalSupport pkgs.lxqt.xdg-desktop-portal-lxqt
+-    ++ lib.optionals gnomeXdgDesktopPortalSupport [
+-      pkgs.xdg-desktop-portal-gnome
+-      pkgs.xdg-desktop-portal-gtk
+-    ]
+-    ++ lib.optional hyprlandXdgDesktopPortalSupport pkgs.xdg-desktop-portal-hyprland
+-    ++ lib.optional wlrXdgDesktopPortalSupport pkgs.xdg-desktop-portal-wlr
+-    ++ lib.optional xappXdgDesktopPortalSupport pkgs.xdg-desktop-portal-xapp
++    ++ warnAboutPortalArgs (
++      map (portal: lib.getAttrFromPath (lib.splitString "." portal) pkgs) enabledPortals
++    )
+     ++ targetPkgs pkgs
+     ++ targetPkgsFixed;
+ 
