@@ -1,26 +1,23 @@
-From: "AxerTheAxe" <AxerTheAxe@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cleanup: remove desk-exec and remove axertheaxe from maintainers
-Date: Thu, 10 Dec 2026 20:37:35 +0000
-Message-ID: <600489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: remove constants.EXECUTABLE
+Date: Thu, 10 Dec 2026 20:39:34 +0000
+Message-ID: <600490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600489
-X-GitHub-Login: AxerTheAxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600490
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210203735.8rzsbu3p2KOll8BnEjZDfTTOutNB_AjKHSej-OwMYC4@z>
+
+Not needed anymore since we don't have multiple different executable names.
 
 ## Things done
-
-Removes myself as a maintainer from zen-kernels.nix as I am no longer active here.
-
-Removes my `desk-exec` package as I no longer maintain it. https://github.com/AxerTheAxe/desk-exec
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -50,5 +47,5 @@ Removes my `desk-exec` package as I no longer maintain it. https://github.com/Ax
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600489
+GitHub: https://github.com/NixOS/nixpkgs/pull/600490
 base-commit: cc551f68cbf22f184d93c2896b9b3a42ff6b627e
