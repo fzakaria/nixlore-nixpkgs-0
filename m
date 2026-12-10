@@ -1,22 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numworks-udev-rules: unstable-2020-08-31 -> 0-unstable-2026-12-06
-Date: Thu, 10 Dec 2026 23:07:00 +0000
-Message-ID: <599502.rc4880626709@nixpkgs.nixlore.dev>
-In-Reply-To: <599502.rc4877694666@nixpkgs.nixlore.dev>
-References: <599502@nixpkgs.nixlore.dev> <599502.rc4877694666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lr2oraja-endlessdream: init at 0.3.0
+Date: Thu, 10 Dec 2026 23:07:39 +0000
+Message-ID: <454874.closed.1796944059@nixpkgs.nixlore.dev>
+In-Reply-To: <454874@nixpkgs.nixlore.dev>
+References: <454874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599502#discussion_r4880626709
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454874
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/numworks-udev-rules/update.sh b/pkgs/by-name/nu/numworks-udev-rules/update.sh
-> @@ -1,3 +1,3 @@
->  #!/bin/sh
->  
-> -wget -O 50-numworks-calculator.rules "https://workshop.numworks.com/files/drivers/linux/50-numworks-calculator.rules"
-> +wget -O 50-numworks-calculator.rules "https://cdn.numworks.com/7f1677ec/50-numworks-calculator.rules"
-
-perhaps trade it with documentation for humans on how to locate updated rules?
+Closed without merging.
