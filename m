@@ -1,41 +1,15 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "pgattic" <pgattic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.easy-floorplan: 3.3.0 -> 3.4.0
-Date: Thu, 10 Dec 2026 17:00:10 +0000
-Message-ID: <600420.patch.847bd65ba06c@nixpkgs.nixlore.dev>
-In-Reply-To: <600420@nixpkgs.nixlore.dev>
-References: <600420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] horizon: init at 0.2.87 & 2026-12-07
+Date: Thu, 10 Dec 2026 17:00:15 +0000
+Message-ID: <580999.c7593796973@nixpkgs.nixlore.dev>
+In-Reply-To: <580999@nixpkgs.nixlore.dev>
+References: <580999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600420/commits/847bd65ba06ca8193d8838104ba88ab987ee5124
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999#issuecomment-7593796973
+X-GitHub-Login: pgattic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nicosandller/easy-floorplan/compare/v3.3.0...v3.4.0
-
-Changelog: https://github.com/nicosandller/easy-floorplan/blob/v3.4.0/CHANGELOG.md
----
- .../custom-lovelace-modules/easy-floorplan/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
-index 80c965827ea6..97689707d78d 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "easy-floorplan";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "nicosandller";
-     repo = "easy-floorplan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MF4nOPuvT1SaLgtHg5xDIjgZ+cdunb75u5KaKxVGAM8=";
-+    hash = "sha256-Nvj0DcPXt5fJ3+jZS3TCBf4PRuvyP/Rbow808w8UZss=";
-   };
- 
-   npmDepsHash = "sha256-hY9YRAac/gr2iOQD5ionYKh1mCh4tgXGIpXjFPjcHeE=";
+Apparently it's back on [GitHub](https://github.com/horizon-rust/horizon) 😅
