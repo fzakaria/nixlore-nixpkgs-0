@@ -1,15 +1,24 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminer: 6.3.0 -> 6.3.1
-Date: Thu, 10 Dec 2026 00:25:06 +0000
-Message-ID: <592479.c7570468458@nixpkgs.nixlore.dev>
-In-Reply-To: <592479@nixpkgs.nixlore.dev>
-References: <592479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] adminer: 6.3.0 -> 6.3.1
+Date: Thu, 10 Dec 2026 00:25:36 +0000
+Message-ID: <600108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592479#issuecomment-7570468458
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/599263
+Bot-based backport to `release-26.11`, triggered by a label in #592479.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600108
+base-commit: 9993c90bd3c74288ff1634f68ad8209f13286001
