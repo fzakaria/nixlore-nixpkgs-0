@@ -1,59 +1,76 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lk-jwt-service: 0.10.0 -> 0.11.0
-Date: Thu, 10 Dec 2026 01:04:04 +0000
-Message-ID: <600114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lk-jwt-service: 0.10.1 -> 0.11.0
+Date: Thu, 10 Dec 2026 01:04:05 +0000
+Message-ID: <600114.patch.d69debb86f88@nixpkgs.nixlore.dev>
+In-Reply-To: <600114@nixpkgs.nixlore.dev>
+References: <600114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600114/commits/d69debb86f88ecf7da6b85ebfae28d7b35a463ca
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210010404.lI092e3BlyOrDt26tlTwJj1Lrf1sO2Zh9_IF5N3279A@z>
 
-I want to land https://github.com/NixOS/nixpkgs/pull/599899 and https://github.com/NixOS/nixpkgs/pull/597271 before this one. The former to backport to stable, the latter because the breaking changes in this release would require module changes otherwise.
-Also needs to wait for https://github.com/NixOS/nixpkgs/pull/599576.
-
-This will need a fix for the nixos test (waiting for the module PR).
-
-Diff: https://github.com/element-hq/lk-jwt-service/compare/v0.10.0...v0.11.0
+Diff: https://github.com/element-hq/lk-jwt-service/compare/v0.10.1...v0.11.0
 
 Changelog: https://github.com/element-hq/lk-jwt-service/releases/tag/v0.11.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600114
-base-commit: 89c583eee281ee9ad227aead2db2153d1cbbae51
+ doc/release-notes/rl-2705.section.md       |  3 +++
+ pkgs/by-name/lk/lk-jwt-service/package.nix | 13 ++++++++++---
+ 2 files changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index f3f279c07725..1a1ee5328084 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -46,6 +46,9 @@
+ - `buildDartApplication` and `buildFlutterApplication` now enable `strictDeps` and `structuredAttrs` by default.
+   The `extraWrapProgramArgs` argument now expects a list rather than a string.
+ 
++- `lk-jwt-service` has been updated to 0.11.0, which contains several breaking changes. Most importantly, appservice mode is no longer optional.
++  See the upstream [release notes](https://github.com/element-hq/lk-jwt-service/releases/tag/v0.11.0) and documentation for details.
++
+ - `hpx` has been updated from 1.11.0 to 2.0.0. C++20 is now required, `tag_invoke` customization has been removed, and HPX's senders/receivers implementation has been replaced by [stdexec](https://github.com/NVIDIA/stdexec). See the [upstream release notes](https://docs.hpx.dev/latest/html/releases/whats_new_2_0_0.html).
+ 
+ - `egglog` has been updated from 0.4.0 to 3.0.0, with breaking language changes. See the [upstream changelog](https://github.com/egraphs-good/egglog/blob/v3.0.0/CHANGELOG.md).
+diff --git a/pkgs/by-name/lk/lk-jwt-service/package.nix b/pkgs/by-name/lk/lk-jwt-service/package.nix
+index a84045842c8b..d7d884f03682 100644
+--- a/pkgs/by-name/lk/lk-jwt-service/package.nix
++++ b/pkgs/by-name/lk/lk-jwt-service/package.nix
+@@ -10,7 +10,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lk-jwt-service";
+-  version = "0.10.1";
++  version = "0.11.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "element-hq";
+     repo = "lk-jwt-service";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ne5NyRX5Vl66mxem9gaaAEYL+zZdbr6MGvB/8solfJk=";
++    hash = "sha256-04GjiGizpO/cbENwsl6y/JYgliSSWFYQVWNehJoLlHA=";
+   };
+ 
+-  cargoHash = "sha256-PzixNYycRNz1+3ET7KCyIlYXmVJaJDx/ihWqLAapa0A=";
++  cargoHash = "sha256-huSgbN7CsCZwWw8IuBZXkFR9Tc5Uesguunlrzfn5f1M=";
+ 
+   buildInputs = [
+     aws-lc
+@@ -38,6 +38,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cacert
+   ];
+ 
++  checkFlags = [
++    # these error out if they can't find /etc/resolv.conf
++    "--skip=helper::tests::test_exchange_openid_userinfo_success"
++    "--skip=helper::tests::test_federation_client_resolves_explicit_port"
++    "--skip=helper::tests::test_federation_client_resolves_ip_literals"
++  ];
++
+   passthru.tests = nixosTests.lk-jwt-service;
+ 
+   meta = {
