@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.vcfloat: support Rocq 9.0 to 9.2, add missing releases
-Date: Mon, 30 Nov 2026 07:55:02 +0000
-Message-ID: <583210.merged.1796025302@nixpkgs.nixlore.dev>
-In-Reply-To: <583210@nixpkgs.nixlore.dev>
-References: <583210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.05] Firefox: 161.0.1 -> 162.0; nss_latest: 3.133 -> 3.134
+Date: Thu, 10 Dec 2026 03:53:22 +0000
+Message-ID: <599772.c7574400834@nixpkgs.nixlore.dev>
+In-Reply-To: <599772@nixpkgs.nixlore.dev>
+References: <599772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583210
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599772#issuecomment-7574400834
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 911864ef7c03497c2148cde35227ce566270f6f7.
+Tested as `nixosTests.firefox` on x86_64-linux; built `firefox` and `firefox-esr` on aarch64-darwin; confirmed `firefox` runs and shows menu item icons as expected on Darwin; `firefox-esr-140` is pre-cached.
