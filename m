@@ -1,23 +1,29 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/polkit: reload instead of restart on system path change
-Date: Thu, 10 Dec 2026 19:49:11 +0000
-Message-ID: <600279.r6287100323@nixpkgs.nixlore.dev>
-In-Reply-To: <600279@nixpkgs.nixlore.dev>
-References: <600279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.126.1 -> 1.126.2
+Date: Thu, 10 Dec 2026 19:50:34 +0000
+Message-ID: <600371.c7598447992@nixpkgs.nixlore.dev>
+In-Reply-To: <600371@nixpkgs.nixlore.dev>
+References: <600371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600279#pullrequestreview-6287100323
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600371#issuecomment-7598447992
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-> reloading the following units: dbus-broker.service, polkit.service
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Amazing. No more entering password twice for `nh os switch` (once for switch, once for bootloader after persistent auth was eaten).
+Command: `nixpkgs-review pr 600371`
+Commit: `e6d80491953784abdce105ed1b56ea6444f803c4`
 
-Polkit seems to support reloading (https://github.com/polkit-org/polkit/pull/495), so this does make sense to me.
+---
+### `aarch64-darwin`
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+  ✅ 3 packages built:
+
+- koboldcpp
+- koboldcpp-metal
+- koboldcpp-vulkan
