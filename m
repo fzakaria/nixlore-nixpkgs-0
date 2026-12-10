@@ -1,34 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-vcache: set platform to linux
-Date: Thu, 10 Dec 2026 20:03:49 +0000
-Message-ID: <600471.c7598806417@nixpkgs.nixlore.dev>
-In-Reply-To: <600471@nixpkgs.nixlore.dev>
-References: <600471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muse-sounds-manager: 2.2.1.953 -> 2.3.0.984
+Date: Thu, 10 Dec 2026 20:03:50 +0000
+Message-ID: <600442.merged.1796933030@nixpkgs.nixlore.dev>
+In-Reply-To: <600442@nixpkgs.nixlore.dev>
+References: <600442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600471#issuecomment-7598806417
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600442
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 600471`
-Commit: [`e504633d86ae82fdb1c0457b10605fa3a708161b`](https://github.com/NixOS/nixpkgs/commit/e504633d86ae82fdb1c0457b10605fa3a708161b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e504633d86ae82fdb1c0457b10605fa3a708161b..pull/600471/head))
-Merge: [`74d561dbbbccebd96d9fce56e3541109357be297`](https://github.com/NixOS/nixpkgs/commit/74d561dbbbccebd96d9fce56e3541109357be297)
-
-Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/48634472533/attempts/1
-
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+Merged into master as 7dce6cc0c2c4acfbe5a6ac7a63bd8058b5b2dc4c.
