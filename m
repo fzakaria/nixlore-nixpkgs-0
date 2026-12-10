@@ -1,27 +1,35 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuplot: Add info output + add myself as maintainer
-Date: Thu, 10 Dec 2026 11:33:46 +0000
-Message-ID: <487343.rc4871621163@nixpkgs.nixlore.dev>
-In-Reply-To: <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
-References: <487343@nixpkgs.nixlore.dev> <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] lk-jwt-service: 0.10.0 -> 0.10.1
+Date: Thu, 10 Dec 2026 11:33:52 +0000
+Message-ID: <600289.c7584593531@nixpkgs.nixlore.dev>
+In-Reply-To: <600289@nixpkgs.nixlore.dev>
+References: <600289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343#discussion_r4871621163
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600289#issuecomment-7584593531
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnuplot/package.nix b/pkgs/by-name/gn/gnuplot/package.nix
-> @@ -44,10 +45,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    "info"
-> +  ];
-> +
->    nativeBuildInputs = [
->      makeWrapper
->      pkg-config
->      texinfo
-> +    emacs
+@rntpts wants to merge this PR.
 
-It is recommended to use `emacs-nox`, as the GUI-related dependencies are unnecessary; this project only utilizes the Emacs Lisp component.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rntpts is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rntpts is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
