@@ -1,73 +1,103 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "EvilBoi123" <muhammadalif3003@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: 8.1.18 -> 8.1.20
-Date: Thu, 10 Dec 2026 06:00:11 +0000
-Message-ID: <600169.c7576756082@nixpkgs.nixlore.dev>
-In-Reply-To: <600169@nixpkgs.nixlore.dev>
-References: <600169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jay: init modules and myself as maintainers list
+Date: Thu, 10 Dec 2026 05:23:39 +0000
+Message-ID: <600167.patch.3f007056d765@nixpkgs.nixlore.dev>
+In-Reply-To: <600167@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600169#issuecomment-7576756082
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167/commits/3f007056d7659dac9806a035a288b4d907b2f93c
+X-GitHub-Login: EvilBoi123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 600169`
-Commit: [`ec2ca148fd46bffc2fd70e817a4068a2cc505ea5`](https://github.com/NixOS/nixpkgs/commit/ec2ca148fd46bffc2fd70e817a4068a2cc505ea5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec2ca148fd46bffc2fd70e817a4068a2cc505ea5..pull/600169/head))
-Merge: [`2596117986adb754d4eebc44b82afce123feab46`](https://github.com/NixOS/nixpkgs/commit/2596117986adb754d4eebc44b82afce123feab46)
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/48482822886/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/qzfb8yns90inl27j4dfg230apf5q6y14-cliproxyapi-8.1.20
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/k349k1ym8gziszm9zziza1l4n5pwzx8s-cliproxyapi-8.1.20
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/8m46miqk8f0ga8m5nlsca4gvwrg28bzg-cliproxyapi-8.1.20
-```
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ maintainers/maintainer-list.nix        |  6 ++++
+ nixos/modules/module-list.nix          |  1 +
+ nixos/modules/programs/wayland/jay.nix | 47 ++++++++++++++++++++++++++
+ 3 files changed, 54 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/jay.nix
 
-- cliproxyapi
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- cliproxyapi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- cliproxyapi
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 99f8a922ea91..f233ad6fbf8f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9235,6 +9235,12 @@
+     githubId = 159288204;
+     name = "evey";
+   };
++  evilboi123 = {
++    name = "Alif Husaini";
++    github = "EvilBoi123";
++    githubId = 102599991;
++    email = "muhammadalif3003@gmail.com";
++  };
+   evilbulgarian = {
+     email = "vladi@aresgate.net";
+     github = "evilbulgarian";
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8640bb985aac..a5ba1158d4b2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -376,6 +376,7 @@
+   ./programs/wayland/hyprland.nix
+   ./programs/wayland/hyprlock.nix
+   ./programs/wayland/ironbar.nix
++  ./programs/wayland/jay.nix
+   ./programs/wayland/kanshi.nix
+   ./programs/wayland/labwc.nix
+   ./programs/wayland/mango.nix
+diff --git a/nixos/modules/programs/wayland/jay.nix b/nixos/modules/programs/wayland/jay.nix
+new file mode 100644
+index 000000000000..2b286cea3471
+--- /dev/null
++++ b/nixos/modules/programs/wayland/jay.nix
+@@ -0,0 +1,47 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.programs.jay;
++in
++{
++  options.programs.jay = {
++    enable = lib.mkEnableOption "Jay, a Wayland compositor";
++
++    package = lib.mkPackageOption pkgs "jay" { };
++  };
++
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [
++          cfg.package
++        ];
++
++        services.displayManager = {
++          sessionPackages = [ cfg.package ];
++          defaultSession = lib.mkDefault "jay";
++        };
++
++        xdg.portal = {
++          enable = lib.mkDefault true;
++          extraPortals = [ cfg.package ];
++          configPackages = [ cfg.package ];
++        };
++      }
++
++      (import ./wayland-session.nix {
++        inherit lib pkgs;
++        enableWlrPortal = false;
++        enableXWayland = true;
++      })
++    ]
++  );
++
++  meta.maintainers = with lib.maintainers; [
++    evilboi123
++  ];
++}
