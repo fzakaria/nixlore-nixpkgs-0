@@ -1,27 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yanone-kaffeesatz: build from source, use installFonts
-Date: Wed, 09 Dec 2026 00:26:19 +0000
-Message-ID: <531833.rc4849817398@nixpkgs.nixlore.dev>
-In-Reply-To: <531833.patch.9cf1d0c66e14@nixpkgs.nixlore.dev>
-References: <531833@nixpkgs.nixlore.dev> <531833.patch.9cf1d0c66e14@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nanosaur, nanosaur2: fix updateScript, update to latest, add maintainer
+Date: Thu, 10 Dec 2026 14:54:25 +0000
+Message-ID: <595057.merged.1796914465@nixpkgs.nixlore.dev>
+In-Reply-To: <595057@nixpkgs.nixlore.dev>
+References: <595057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531833#discussion_r4849817398
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595057
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yanone-kaffeesatz/package.nix b/pkgs/by-name/ya/yanone-kaffeesatz/package.nix
-> @@ -1,32 +1,73 @@
-> [...]
-> +  python3Packages,
-> +  installFonts,
->  }:
->  
->  stdenvNoCC.mkDerivation {
->    pname = "yanone-kaffeesatz";
-> -  version = "2004";
-> +  version = "2.003-unstable-2023-12-13";
-
-where this comes from? couldn't find version reference on the repo
+Merged into master as be5dfa449b06798aaad35617ef3468ff65b75d18.
