@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: 2.4.0 -> 2.5.0
-Date: Thu, 10 Dec 2026 21:27:57 +0000
-Message-ID: <589761.c7601033231@nixpkgs.nixlore.dev>
-In-Reply-To: <589761@nixpkgs.nixlore.dev>
-References: <589761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedpl: 2022.14.0 -> 2022.15.0
+Date: Thu, 10 Dec 2026 21:27:58 +0000
+Message-ID: <599721.c7601033854@nixpkgs.nixlore.dev>
+In-Reply-To: <599721@nixpkgs.nixlore.dev>
+References: <599721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589761#issuecomment-7601033231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599721#issuecomment-7601033854
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@supermarin wants to merge this PR.
+@arunoruto wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: supermarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: supermarin is a maintainer of all touched packages on the master branch.
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
