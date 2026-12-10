@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel_6: SIGSEGV on Darwin x86_64
-Date: Thu, 10 Dec 2026 22:10:40 +0000
-Message-ID: <273745.closed.1796940640@nixpkgs.nixlore.dev>
-In-Reply-To: <273745@nixpkgs.nixlore.dev>
-References: <273745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.18 -> 0.0.19
+Date: Thu, 10 Dec 2026 22:10:52 +0000
+Message-ID: <600390.r6289210885@nixpkgs.nixlore.dev>
+In-Reply-To: <600390@nixpkgs.nixlore.dev>
+References: <600390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273745
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600390#pullrequestreview-6289210885
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Tested and works fine on my system. RTX 3070, 621.73.03
+
+Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>
