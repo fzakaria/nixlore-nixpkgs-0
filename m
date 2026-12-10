@@ -1,19 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
-Date: Thu, 10 Dec 2026 01:43:59 +0000
-Message-ID: <595331.c7572014021@nixpkgs.nixlore.dev>
-In-Reply-To: <595331@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pairdrop: mark as vulnerable
+Date: Thu, 10 Dec 2026 01:44:30 +0000
+Message-ID: <600118.merged.1796867070@nixpkgs.nixlore.dev>
+In-Reply-To: <600118@nixpkgs.nixlore.dev>
+References: <600118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7572014021
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600118
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `@WidgetBotApp` on the test server people say.
-
-> Doesn't seem to work with the patch on macos, does work on linux though:
-
-Probably due to nixpkgs strip by default? testing.
+Merged into release-26.11 as 93d3aeb2d1c1cd2ff0f127f5a2c084551cfdf375.
