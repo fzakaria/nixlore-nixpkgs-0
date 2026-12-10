@@ -1,65 +1,52 @@
 From: "kruziikrel13" <dev@michaelpetersen.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fiio-k7-udev-rules: init at unstable-2026-12-10
-Date: Thu, 10 Dec 2026 00:52:06 +0000
-Message-ID: <600111.patch.2d53cbebdded@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/hardware: add fiio-k7 dac support
+Date: Thu, 10 Dec 2026 00:52:07 +0000
+Message-ID: <600111.patch.3e6dbee87fc3@nixpkgs.nixlore.dev>
 In-Reply-To: <600111@nixpkgs.nixlore.dev>
 References: <600111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111/commits/2d53cbebdded458172cb49d6ec3e0d165bac8f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111/commits/3e6dbee87fc360dfea5ac64a127730c2014ab407
 X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/fi/fiio-k7-udev-rules/package.nix | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/fi/fiio-k7-udev-rules/package.nix
+ nixos/modules/hardware/fiio-k7.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 nixos/modules/hardware/fiio-k7.nix
 
-diff --git a/pkgs/by-name/fi/fiio-k7-udev-rules/package.nix b/pkgs/by-name/fi/fiio-k7-udev-rules/package.nix
+diff --git a/nixos/modules/hardware/fiio-k7.nix b/nixos/modules/hardware/fiio-k7.nix
 new file mode 100644
-index 000000000000..568516049031
+index 000000000000..d76c14e4a62f
 --- /dev/null
-+++ b/pkgs/by-name/fi/fiio-k7-udev-rules/package.nix
-@@ -0,0 +1,40 @@
++++ b/nixos/modules/hardware/fiio-k7.nix
+@@ -0,0 +1,27 @@
 +{
++  config,
 +  lib,
-+  stdenvNoCC,
-+  udevCheckHook,
-+  writeTextFile,
++  pkgs,
++  ...
 +}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "fiio-k7-udev-rules";
-+  version = "0-unstable-2026-12-10";
++let
++  cfg = config.hardware.fiio-k7;
 +
-+  nativeBuildInputs = [ udevCheckHook ];
-+  src = writeTextFile {
-+    name = "69-fiio-k7.rules";
-+    text = ''
-+      ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="2972", ATTRS{idProduct}=="0047", TEST=="power/control", ATTR{power/control}="on"
-+    '';
-+  };
++  inherit (lib.options) mkEnableOption;
++  inherit (lib.modules) mkIf;
++in
++{
++  options.hardware.fiio-k7.enable = mkEnableOption ''
++    support for the fiio-k7 dac, ensuring the device is not spammed with power cycle requests and is properly enabled at all times.
 +
-+  dontConfigure = true;
-+  dontUnpack = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm644 $src $out/lib/udev/rules.d/69-fiio-k7.rules
-+    runHook postInstall
++    as without this hardware module the dac frequently fails to wake alongside a previously suspended machine, and must be entirely restarted in order to regain audio.
 +  '';
-+
-+  meta = {
-+    description = "Fiio K7 Dac Udev Rules, To fix power cycle spam during boot and during normal computer runtime.";
-+    longDescription = ''
-+      Fiio K7 Dac Udev Rules. These fix power cycling on the DAC's port.
-+      Without the rules, the systemd-journal is constantly spammed with attempts from Linux to power-cycle the externally powered device.
-+    '';
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ kruziikrel13 ];
++  config = mkIf cfg.enable {
++    services.udev.packages = [ pkgs.fiio-k7-udev-rules ];
++    boot = {
++      initrd.services.udev.packages = [ pkgs.fiio-k7-udev-rules ];
++      kernelParams = [ "usbcore.quirks=2972:0047:bg" ];
++      kernelModules = [ "snd_usb_audio" ];
++    };
 +  };
-+})
++}
