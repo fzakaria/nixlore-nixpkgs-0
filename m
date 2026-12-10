@@ -1,86 +1,55 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] go: add tests for static success and correct interpreter
-Date: Thu, 05 Nov 2026 18:48:11 +0000
-Message-ID: <583737.patch.dce670ab1f59@nixpkgs.nixlore.dev>
-In-Reply-To: <583737@nixpkgs.nixlore.dev>
-References: <583737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Date: Thu, 10 Dec 2026 20:45:03 +0000
+Message-ID: <600468.rc4878958366@nixpkgs.nixlore.dev>
+In-Reply-To: <600468.rc4878460015@nixpkgs.nixlore.dev>
+References: <600468@nixpkgs.nixlore.dev> <600468.rc4878460015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583737/commits/dce670ab1f5967cc8fb8c3e076d7ca5412ad7d70
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#discussion_r4878958366
+X-GitHub-Login: lucasbclarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-static-treefmt fails if the first commit is not included.
-cross-hello-interp fails if #588476 is not in the branch, CGO=0, and PIE is enabled.
-native-hello-interp fails if GO_LDSO is not set in the compiler derivation.
----
- pkgs/development/compilers/go/tests.nix | 36 +++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3351,6 +3351,15 @@ assertNoAdditions {
+>      dependencies = [ self.nvim-dap ];
+>    };
+>  
+> +  nvim-dap-repl-highlights = super.nvim-dap-repl-highlights.overrideAttrs (old: {
+> +    buildPhase = ''
+> +      runHook preBuild
+> +      mkdir -p parser
+> +      $CC -shared -fPIC -O2 -I src src/parser.c -o parser/dap_repl.so
 
-diff --git a/pkgs/development/compilers/go/tests.nix b/pkgs/development/compilers/go/tests.nix
-index 4f433a303f3a..63615a640e36 100644
---- a/pkgs/development/compilers/go/tests.nix
-+++ b/pkgs/development/compilers/go/tests.nix
-@@ -3,6 +3,9 @@
-   stdenv,
-   go,
-   buildGoModule,
-+  pkgsStatic,
-+  pkgsCross,
-+  file,
-   # A package that relies on CGO
-   skopeo,
-   testers,
-@@ -10,10 +13,16 @@
-   bintools,
-   # A package with CGO_ENABLED=0
-   uplosi,
-+  hello-go,
- }:
- let
-   skopeo' = skopeo.override { buildGoModule = buildGoModule; };
-   uplosi' = uplosi.override { buildGoModule = buildGoModule; };
-+  hello' = hello-go.override { inherit buildGoModule; };
-+  # For the packages which are cross, we can't override because the buildGoModule is configured for our native platform
-+  treefmt' = pkgsStatic.treefmt;
-+  helloCross =
-+    pkgsCross.${if stdenv.hostPlatform.isx86_64 then "aarch64-multiplatform" else "gnu64"}.hello-go;
-   expectedCgoEnabledType = "DYN";
-   expectedCgoDisabledType = "EXE";
- in
-@@ -25,6 +34,33 @@ in
-     version = "go${go.version}";
-   };
-   uplosi = testers.testVersion { package = uplosi'; };
-+
-+  static-treefmt = testers.testVersion {
-+    package = treefmt';
-+    version = "v${treefmt'.version}";
-+  };
-+
-+  cross-hello-interp = runCommand "cross-hello-interp" { nativeBuildInputs = [ file ]; } ''
-+    bin="${lib.getExe helloCross}"
-+
-+    if file $bin | grep -Eq "interpreter /lib(64)?/ld"; then
-+      echo "ERROR: $bin has a generic interpreter, instead of the expected /nix/store interpreter"
-+      exit 1
-+    fi
-+
-+    touch $out
-+  '';
-+
-+  native-hello-interp = runCommand "native-hello-interp" { nativeBuildInputs = [ file ]; } ''
-+    bin="${lib.getExe hello'}"
-+
-+    if file $bin | grep -Eq "interpreter /lib(64)?/ld"; then
-+      echo "ERROR: $bin has a generic interpreter, instead of the expected /nix/store interpreter"
-+      exit 1
-+    fi
-+
-+    touch $out
-+  '';
- }
- # bin type tests assume ELF file + linux-specific exe types
- // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+In that case would changing the nvim-treesitter dependency to nvim-treesitter-legacy fix this?
+
+I also found the following in lua/nvim-dap-repl-highlights/init.lua, which seems to discern between either the new or the old version of nvim-treesitter, if that is relevant.
+
+``` lua
+  -- Try to call the function that only exists in nvim-treesitter's master branch
+  local ok, parser_config = pcall(ts_parsers.get_parser_configs)
+  if ok then
+    parser_config[M.PARSER_NAME] = {
+      install_info = {
+        url = parser_path,
+        files = { "src/parser.c" },
+      },
+    }
+  else
+    -- `main` branch
+    vim.api.nvim_create_autocmd("User", {
+      group = vim.api.nvim_create_augroup("nvim_dap_repl_highlights", {}),
+      pattern = "TSUpdate",
+      callback = function()
+        -- This `require` statement must be inlined. Otherwise, the `parsers` table will be reset.
+        require("nvim-treesitter.parsers")[M.PARSER_NAME] = {
+          install_info = {
+            path = parser_path,
+          },
+        }
+      end,
+    })
+  end
+```
