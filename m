@@ -1,41 +1,53 @@
-From: "davidedellagiustina" <davidedellagiustina@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cups permissions failure on 26.11: `unable to change ownership of "/etc/cups"`
-Date: Thu, 10 Dec 2026 08:30:53 +0000
-Message-ID: <600232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray-domain-list-community: 20261205032744 -> 20261210040053
+Date: Thu, 10 Dec 2026 08:31:09 +0000
+Message-ID: <600233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600232
-X-GitHub-Login: davidedellagiustina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600233
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I updated to 26.11, these logs started appearing at every boot and wake from sleep:
-```shell
-$ sudo journalctl -u cups
-...
-Dec 09 09:54:06 castor cupsd[2930]: Unable to change ownership of "/etc/cups" - Bad file descriptor
-Dec 09 09:54:06 castor cupsd[2930]: Unable to change ownership of "/etc/cups/cupsd.conf" - Bad file descriptor
-Dec 09 09:54:06 castor cupsd[2930]: Unable to change ownership of "/etc/cups/cups-files.conf" - Bad file descriptor
-...
-```
+Diff: https://github.com/v2fly/domain-list-community/compare/20261205032744...20261210040053
 
-On my system, `/etc/cups` is a symlink to `/etc/static/cups`, which is itself a symlink to `/var/lib/cups`. These are the contents:
-```shell
-$ la /var/lib/cups
-total 36K
-lrwxrwxrwx 1 root root  75 Dec 10 08:57 client.conf -> /nix/store/mdx2rghqjada44zj8ki40ws5sbjzgs0w-cups-progs/etc/cups/client.conf
-lrwxrwxrwx 1 root root  74 Dec 10 08:57 cupsd.conf -> /nix/store/mdx2rghqjada44zj8ki40ws5sbjzgs0w-cups-progs/etc/cups/cupsd.conf
-lrwxrwxrwx 1 root root  79 Dec 10 08:57 cups-files.conf -> /nix/store/mdx2rghqjada44zj8ki40ws5sbjzgs0w-cups-progs/etc/cups/cups-files.conf
-lrwxrwxrwx 1 root root  54 Dec 10 08:57 path -> /nix/store/l4jji4hbijdyapy8zr3gjbkpbpr4nxk4-cups-progs
-drwxr-xr-x 1 root lp    68 Dec 10 08:57 ppd
--rw------- 1 root lp   539 Dec 10 08:58 printers.conf
--rw------- 1 root lp   539 Dec  9 23:40 printers.conf.O
-lrwxrwxrwx 1 root root  73 Dec 10 08:57 snmp.conf -> /nix/store/mdx2rghqjada44zj8ki40ws5sbjzgs0w-cups-progs/etc/cups/snmp.conf
-drwx------ 1 root lp     0 Dec  8 15:34 ssl
--rw-r----- 1 root lp   391 Dec 10 08:58 subscriptions.conf
--rw-r----- 1 root lp   391 Dec  9 23:40 subscriptions.conf.O
-```
+Checked ./result/share/v2ray/ was created 
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/600232
+GitHub: https://github.com/NixOS/nixpkgs/pull/600233
+base-commit: 61edfbc17ddeb6bf11cc8f64c6fb29fde7d4487f
