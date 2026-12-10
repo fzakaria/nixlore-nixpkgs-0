@@ -1,49 +1,36 @@
-From: "Efon845939" <Efon845939@users.noreply.github.com>
+From: =?utf-8?q?Efe_K=C3=BC=C3=A7=C3=BCkvardar?= <proturkgamerefe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] The island of linux init 1.1.1
-Date: Thu, 10 Dec 2026 09:15:30 +0000
-Message-ID: <600246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Efon845939
+Date: Thu, 10 Dec 2026 09:15:31 +0000
+Message-ID: <600246.patch.431f2902e650@nixpkgs.nixlore.dev>
+In-Reply-To: <600246@nixpkgs.nixlore.dev>
+References: <600246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246/commits/431f2902e65096c2a8129f65b7ad38b1c9b0f578
 X-GitHub-Login: Efon845939
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600246
-base-commit: e437e4953c6566ea343a39fda6e50a9304d04d95
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bf37b31cd487..3e6b8c05a00e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8445,6 +8445,12 @@
+     githubId = 8173116;
+     name = "Dean Eckert";
+   };
++  Efon845939 = {
++    email = "proturkgamerefe@gmail.com";
++    github = "Efon845939";
++    githubId = 190920931;
++    name = "Efe Küçükvardar";
++  };
+   ehegnes = {
+     email = "eric.hegnes@gmail.com";
+     github = "ehegnes";
