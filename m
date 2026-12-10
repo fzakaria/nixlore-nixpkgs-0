@@ -1,15 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PACKAGENAME: COSMIC Desktop 1.12.0 has issues after updating from 1.11.0
-Date: Thu, 10 Dec 2026 21:34:23 +0000
-Message-ID: <600424.c7601238212@nixpkgs.nixlore.dev>
-In-Reply-To: <600424@nixpkgs.nixlore.dev>
-References: <600424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] vimPlugins: update on 2026-12-10
+Date: Thu, 10 Dec 2026 21:34:28 +0000
+Message-ID: <600281.r6288704213@nixpkgs.nixlore.dev>
+In-Reply-To: <600281@nixpkgs.nixlore.dev>
+References: <600281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600424#issuecomment-7601238212
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600281#pullrequestreview-6288704213
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks for helping out with testing, as soon as I get an approval on the pull request it will get merged
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
