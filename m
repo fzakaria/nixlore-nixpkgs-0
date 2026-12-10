@@ -1,41 +1,17 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zap: add darwin support
-Date: Sat, 28 Nov 2026 23:42:16 +0000
-Message-ID: <581227.c7247607525@nixpkgs.nixlore.dev>
-In-Reply-To: <581227@nixpkgs.nixlore.dev>
-References: <581227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: enable structuredAttrs
+Date: Thu, 10 Dec 2026 05:06:00 +0000
+Message-ID: <600061.r6274095705@nixpkgs.nixlore.dev>
+In-Reply-To: <600061@nixpkgs.nixlore.dev>
+References: <600061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581227#issuecomment-7247607525
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600061#pullrequestreview-6274095705
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 581227`
-Commit: `6ff0d25fd658371efb2d7d88adfd80e005153cf6`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zap
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- zap
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- zap
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
