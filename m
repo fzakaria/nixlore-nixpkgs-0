@@ -1,58 +1,62 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] omp: 19.4.9 -> 19.4.11
-Date: Thu, 10 Dec 2026 17:36:35 +0000
-Message-ID: <600436.patch.33ede10d381f@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] nixos/moonshine: use SupplementaryGroups for input and uinput groups
+Date: Thu, 10 Dec 2026 17:36:36 +0000
+Message-ID: <600436.patch.6a4d779c8dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/33ede10d381f68b59566bbe6c546c0d77499b7ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/6a4d779c8dd01ea6586060aec084973571f16f28
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/can1357/oh-my-pi/compare/v19.4.9...v19.4.11
+Having the user in the input and uinput groups without their knowledge is a
+security risk.
+uinput access allows any software to emulate arbitrary input.
+input access allows any software to access all input devices.
 
-Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.4.11
+This should be restricted to moonshine only.
 ---
- pkgs/by-name/om/omp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../modules/services/networking/moonshine.nix | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index 0914910afecb..6bc0faa08204 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -31,7 +31,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "19.4.9";
-+  version = "19.4.11";
+diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
+index 0cd613631455..5426e0d33fae 100644
+--- a/nixos/modules/services/networking/moonshine.nix
++++ b/nixos/modules/services/networking/moonshine.nix
+@@ -167,22 +167,22 @@ in
+         wantedBy = [ "multi-user.target" ];
+         path = cfg.extraPackages;
+         environment = cfg.environment;
+-        serviceConfig.ExecStart = [
+-          ""
+-          "${lib.getExe' cfg.package "start-moonshine.sh"} ${configFile}"
+-        ];
++        serviceConfig = {
++          ExecStart = [
++            ""
++            "${lib.getExe' cfg.package "start-moonshine.sh"} ${configFile}"
++          ];
++          SupplementaryGroups = [
++            "input"
++            "uinput"
++          ];
++        };
+       };
+     };
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -40,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zJj/R+18UlEyg1BL8lw6mJgPfhJKfV9oLgw5KHss2ok=";
-+    hash = "sha256-DURWF6BTd60fxkcN963qKvMK4PL97qTgUAslVUo1dHs=";
+     users = {
+       groups.moonshine = { };
+-      users.${cfg.user} = {
+-        linger = true;
+-        extraGroups = [
+-          "input"
+-          "uinput"
+-        ];
+-      };
++      users.${cfg.user}.linger = true;
+     };
    };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-QPPXijrCVURQjUqXZBUVf6C/N+urgpjkhoU/pd89zHI=";
-+    hash = "sha256-xzZgw5xY92NKecE7rbLJ0XNearLzfEnLuPLbkP/Q+CI=";
-   };
- 
-   postPatch = ''
-@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Prevents breaking symlinks in node_modules
-     dontFixup = true;
- 
--    outputHash = "sha256-5UbgYhHncS16QrGnWEW8/9LL5sQsy7W+tMQD/HEvdoo=";
-+    outputHash = "sha256-aPUsOs+XL4T9HQLUL+XSbh1oh0l7/8YyCCYvZZdS1CU=";
-     outputHashMode = "recursive";
-   };
- 
+ }
