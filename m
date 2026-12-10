@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-cli: modernize
+Subject: Re: [PATCH 0/1] phpExtensions.swoole: 6.2.3 -> 6.3.1
 Date: Thu, 10 Dec 2026 21:01:43 +0000
-Message-ID: <597595.merged.1796936503@nixpkgs.nixlore.dev>
-In-Reply-To: <597595@nixpkgs.nixlore.dev>
-References: <597595@nixpkgs.nixlore.dev>
+Message-ID: <599796.merged.1796936503@nixpkgs.nixlore.dev>
+In-Reply-To: <599796@nixpkgs.nixlore.dev>
+References: <599796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597595
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599796
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d37952b22cd868176a54c4791b45dfcff121e766.
+Merged into master as a4236b6f2e652071ee1a8aebd0937ddecdaeeabf.
