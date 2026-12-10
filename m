@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcu: 1.1.128 -> 1.1.132
-Date: Thu, 10 Dec 2026 09:39:12 +0000
-Message-ID: <600257.patch.1bd312936c48@nixpkgs.nixlore.dev>
-In-Reply-To: <600257@nixpkgs.nixlore.dev>
-References: <600257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: add yarn to maintainers
+Date: Thu, 10 Dec 2026 09:46:34 +0000
+Message-ID: <600247.rc4870339420@nixpkgs.nixlore.dev>
+In-Reply-To: <600247.patch.5e91f264194c@nixpkgs.nixlore.dev>
+References: <600247@nixpkgs.nixlore.dev> <600247.patch.5e91f264194c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600257/commits/1bd312936c48598527b288fe55b404705be168d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600247#discussion_r4870339420
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210093912.AuSByovdqKA9zjOq7SV9W3Bt6SzhWRR-8Xaq23gPXr4@z>
 
----
- pkgs/by-name/bc/bcu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
+> @@ -35,6 +35,9 @@ buildNpmPackage rec {
+>      changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${src.tag}";
+>      license = lib.licenses.gpl3Only;
+>      platforms = lib.platforms.all;
+> -    maintainers = with lib.maintainers; [ redxtech ];
+> +    maintainers = with lib.maintainers; [
+> +      redxtech
+> +      yarn
+> +    ];
 
-diff --git a/pkgs/by-name/bc/bcu/package.nix b/pkgs/by-name/bc/bcu/package.nix
-index bab3a3d63232..a7eee2c149a5 100644
---- a/pkgs/by-name/bc/bcu/package.nix
-+++ b/pkgs/by-name/bc/bcu/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcu";
--  version = "1.1.128";
-+  version = "1.1.132";
- 
-   src = fetchFromGitHub {
-     owner = "nxp-imx";
-     repo = "bcu";
-     tag = "bcu_${finalAttrs.version}";
--    hash = "sha256-8q9xJYEZfyC8ETNi3q8YQOtBGMmI4EQLp7LKxPaU65Q=";
-+    hash = "sha256-p2bbh75VgFi2X2eCBlMbrcK9e9zMVloFCdHihXxyeI8=";
-   };
- 
-   patches = [ ./darwin-install.patch ];
+Okay, okay. You’re already a maintainer. I had overlooked that. Even so, all you’re doing here is adding your name somewhere. Why?
