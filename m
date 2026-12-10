@@ -1,40 +1,49 @@
-From: "Matteo Pacini" <m+github@matteopacini.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grub2: add patch for CVE-2026-92728
-Date: Thu, 10 Dec 2026 08:30:11 +0000
-Message-ID: <600231.patch.67b5efb23cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <600231@nixpkgs.nixlore.dev>
-References: <600231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa-onnx: 1.13.8 -> 2.0.4
+Date: Thu, 10 Dec 2026 08:30:41 +0000
+Message-ID: <594460.c7580043054@nixpkgs.nixlore.dev>
+In-Reply-To: <594460@nixpkgs.nixlore.dev>
+References: <594460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600231/commits/67b5efb23cf0282514f1f9509487621795eb8957
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594460#issuecomment-7580043054
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2026-92728
-https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/9ed762f4d7d9b184dca478f7a16fc0c0eed501d0
-Fixes #599405
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 594460`
+Commit: [`e0ce9285c1c1414e59338522c40823904e455bf0`](https://github.com/NixOS/nixpkgs/commit/e0ce9285c1c1414e59338522c40823904e455bf0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0ce9285c1c1414e59338522c40823904e455bf0..pull/594460/head))
+Merge: [`98fa7774f9a5ab188fe9019deabba8d62ac80fd0`](https://github.com/NixOS/nixpkgs/commit/98fa7774f9a5ab188fe9019deabba8d62ac80fd0)
+
+Triggered by @mtul0729 (52401682)
+Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/48500413815/attempts/1
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/qvx5akqrfswnjvb8fjmfkpj3mh3nz7yb-python3.14-sherpa-onnx-2.0.4 \
+  /nix/store/lyr0wd4dlbbyp7jpfr0s1mqirg13dyqn-sherpa-onnx-2.0.4-python \
+  /nix/store/07q7mab7996p8jrj36nbhqwknjhnrkwx-nixpkgs-manual-27.05 \
+  /nix/store/mnplzxjy1v7k037bnsyzxcw1drhkrgjw-sherpa-onnx-2.0.4 \
+  /nix/store/h4lws50wp7jag2s6dz70xz8mlk5q80zm-python3.13-sherpa-onnx-2.0.4
+```
 ---
- pkgs/by-name/gr/grub2/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
 
-diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-index b6843569ccfa..604583aa14d4 100644
---- a/pkgs/by-name/gr/grub2/package.nix
-+++ b/pkgs/by-name/gr/grub2/package.nix
-@@ -168,6 +168,12 @@ stdenv.mkDerivation rec {
-         url = grubPatch "9922ed133c2c754ec9f37198da2b3e3e8a4fd5ff";
-         hash = "sha256-V2vffDxL/qQ14YN5scc3CFPBFBWvkh57dc5/hWd/6F4=";
-       })
-+
-+      (fetchpatch {
-+        name = "CVE-2026-92728.patch";
-+        url = grubPatch "9ed762f4d7d9b184dca478f7a16fc0c0eed501d0";
-+        hash = "sha256-Afoc5ZILLnpvzWGR0SnprhP/ShfKL2hC25mWrcShaWc=";
-+      })
-     ];
- 
-   postPatch = ''
+- nixpkgs-manual
+- python313Packages.sherpa-onnx
+- python314Packages.sherpa-onnx
+- sherpa-onnx
