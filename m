@@ -1,42 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctum: init at 5.6.0
-Date: Thu, 10 Dec 2026 19:10:27 +0000
-Message-ID: <592329.c7597374617@nixpkgs.nixlore.dev>
-In-Reply-To: <592329@nixpkgs.nixlore.dev>
-References: <592329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: rename from nixos-rebuild-ng
+Date: Thu, 10 Dec 2026 19:10:38 +0000
+Message-ID: <599922.c7597379314@nixpkgs.nixlore.dev>
+In-Reply-To: <599922@nixpkgs.nixlore.dev>
+References: <599922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592329#issuecomment-7597374617
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599922#issuecomment-7597379314
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 592329`
-Commit: [`38c228a8333896cbb2f77d1a2114b472efb66ac1`](https://github.com/NixOS/nixpkgs/commit/38c228a8333896cbb2f77d1a2114b472efb66ac1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38c228a8333896cbb2f77d1a2114b472efb66ac1..pull/592329/head))
-Merge: [`6df2390e65409544428567e12051fb5a243c765a`](https://github.com/NixOS/nixpkgs/commit/6df2390e65409544428567e12051fb5a243c765a)
-
-Triggered by @jackrosenberg (56937175)
-Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/48623993017/attempts/1
+Command: `nixpkgs-review pr 599922`
+Commit: `57b521348575e93d9ecb2b11e8e2460735bd5692`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- doctum
+  ⏩ 6 packages present in ofBorg's evaluation, but not found in the checkout:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+- lixPackageSets.git.nixos-rebuild-ng
+- lixPackageSets.latest.nixos-rebuild-ng
+- lixPackageSets.lix_2_95.nixos-rebuild-ng
+- lixPackageSets.lix_2_96.nixos-rebuild-ng
+- lixPackageSets.stable.nixos-rebuild-ng
+- nixos-rebuild-ng
 
-- doctum
+  ⏩ 2 packages blacklisted:
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-- doctum
+  ✅ 8 packages built:
+
+- lixPackageSets.git.nixos-rebuild
+- lixPackageSets.lix_2_96.nixos-rebuild
+- lixPackageSets.stable.nixos-rebuild (lixPackageSets.latest.nixos-rebuild, lixPackageSets.lix_2_95.nixos-rebuild)
+- nixos-rebuild
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.testers.lycheeLinkCheck.network
+- tests.trivial-builders.references
