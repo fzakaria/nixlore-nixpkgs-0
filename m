@@ -1,29 +1,15 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwig-studio-beta: init at 6.2 Beta 1
-Date: Thu, 10 Dec 2026 21:37:23 +0000
-Message-ID: <600436.rc4879620471@nixpkgs.nixlore.dev>
-In-Reply-To: <600436.patch.83a0a2aca17d@nixpkgs.nixlore.dev>
-References: <600436@nixpkgs.nixlore.dev> <600436.patch.83a0a2aca17d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm: generate static library symbol manifests
+Date: Thu, 10 Dec 2026 22:04:51 +0000
+Message-ID: <600107.merged.1796940291@nixpkgs.nixlore.dev>
+In-Reply-To: <600107@nixpkgs.nixlore.dev>
+References: <600107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#discussion_r4879620471
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600107
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwig-studio-beta/package.nix b/pkgs/by-name/bi/bitwig-studio-beta/package.nix
-> @@ -0,0 +1,206 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  __structuredAttrs = true;
-> +  pname = "bitwig-studio-beta";
-> +  version = "6.2%20Beta%201";
-> +
-> +  src = fetchurl {
-> +    name = "bitwig-studio-${finalAttrs.version}.deb";
-> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${finalAttrs.version}/installer_linux";
-
-```suggestion
-    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${builtins.replaceStrings [ "-beta" ] [ "%20Beta%20" ] finalAttrs.version}/installer_linux";
-```
+Merged into master as f768e5940b49e4c680803c27d9c61159d308653c.
