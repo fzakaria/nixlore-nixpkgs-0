@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fjaraskupan: 2.3.4 -> 2.3.5
-Date: Thu, 10 Dec 2026 08:08:04 +0000
-Message-ID: <600215.c7579522945@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 08:08:47 +0000
+Message-ID: <600215.c7579539106@nixpkgs.nixlore.dev>
 In-Reply-To: <600215@nixpkgs.nixlore.dev>
 References: <600215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600215#issuecomment-7579522945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600215#issuecomment-7579539106
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Commit: `6fbf2c1a0be3fb8d22615a78285403d20196909d`
 
   ✅ 3 packages built:
 
-- python314Packages.fjaraskupan
 - python313Packages.fjaraskupan
+- python314Packages.fjaraskupan
 - tests.home-assistant-components.fjaraskupan
