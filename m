@@ -1,35 +1,15 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: store pinned metadata.json as plain text
-Date: Wed, 09 Dec 2026 16:23:24 +0000
-Message-ID: <599905.patch.b467fb970706@nixpkgs.nixlore.dev>
-In-Reply-To: <599905@nixpkgs.nixlore.dev>
-References: <599905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whichllm: 0.6.9 -> 0.6.10
+Date: Thu, 10 Dec 2026 07:07:04 +0000
+Message-ID: <599527.merged.1796886424@nixpkgs.nixlore.dev>
+In-Reply-To: <599527@nixpkgs.nixlore.dev>
+References: <599527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599905/commits/b467fb970706c92c3aa802d091344e583fd9c500
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, extensions.json stored the metadata.json contents
-base64-encoded. Base64 hides the redundancy between entries from the
-compressor, which bloats the nixpkgs tarball.
-
-Instead, store the metadata.json content as a plain JSON string and
-write it out using `printf` and `escapeShellArg`.
-
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- .../gnome/extensions/buildGnomeExtension.nix  |    4 +-
- .../desktops/gnome/extensions/extensions.json | 6740 ++++++++---------
- .../gnome/extensions/update-extensions.py     |   41 +-
- 3 files changed, 3390 insertions(+), 3395 deletions(-)
-
-[nixlore: this patch is 6501030 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b467fb970706c92c3aa802d091344e583fd9c500.patch
+Merged into master as 327e3198ff8ac44e8abdd483ece3cd71b2628362.
