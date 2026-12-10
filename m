@@ -1,15 +1,56 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "paymos-dev" <paymos-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/fastnetmon-advanced: fix license deletion
-Date: Thu, 10 Dec 2026 17:00:19 +0000
-Message-ID: <600391.merged.1796922019@nixpkgs.nixlore.dev>
-In-Reply-To: <600391@nixpkgs.nixlore.dev>
-References: <600391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paymos-mcp: init at 1.12.1
+Date: Thu, 10 Dec 2026 17:00:27 +0000
+Message-ID: <600421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600391
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600421
+X-GitHub-Login: paymos-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d18cf60050a099c2fc4ff7867d4682d5055c6fdd.
+Adds `paymos-mcp` (`@paymos/mcp` v1.12.1), the official MIT-licensed MCP server for Paymos stablecoin and gold-backed XAUT payment workflows, along with a maintainer entry for `paymos-dev` in a separate first commit.
+
+- Homepage: https://paymos.io/docs/mcp
+- Source repository: https://github.com/Paymos-labs/mcp
+- npm package: https://www.npmjs.com/package/@paymos/mcp (20 published releases, MIT license)
+- Note on automation/AI policy: packaging boilerplate and PR summary were drafted with AI assistance and personally reviewed, formatted with `nixfmt`, and built and smoke-tested on `x86_64-linux` by the maintainer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (Verified `paymos-mcp --help` and `paymos` binary wrapper from `./result/bin/`, plus `nixfmt --check`.)
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600421
+base-commit: afcc6a963697d1c6dfc34e40c3d1f63a76b23b39
