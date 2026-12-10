@@ -1,55 +1,18 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] redis: 8.8.4 -> 8.8.6
-Date: Thu, 10 Dec 2026 12:14:25 +0000
-Message-ID: <600320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdovi: 3.3.1 -> 3.4.0
+Date: Thu, 10 Dec 2026 17:18:04 +0000
+Message-ID: <599630.c7594187835@nixpkgs.nixlore.dev>
+In-Reply-To: <599630@nixpkgs.nixlore.dev>
+References: <599630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600320
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599630#issuecomment-7594187835
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210121425.9KTiDkMLAUojzDgPZBK7SJAFPoA5bA7y4tRsi9cScHk@z>
+Message-ID: <20261210171804.675MQMYvvXhNzyjVdt8lG9o7HLGURn8qReDiz6QK0Eg@z>
 
-changelog: https://github.com/redis/redis/releases/tag/8.8.6
-diff: https://github.com/redis/redis/compare/8.8.4...8.8.6
+> Perhaps worth two commits, one to remove the cargo lock, and another for the update
 
-Not a backport since master is on `8.12`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/600320
-base-commit: fd4a8c3bb6d657780032081c98a6b863ee7bc44c
+The previous version (3.3.1) doesn't have a lockfile, so the version update would need to come first. And that would mean regenerating a lockfile just to delete it in the following commit.
