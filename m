@@ -1,28 +1,24 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter-unattended-wayland: init at 1.5.0
-Date: Wed, 02 Dec 2026 11:10:48 +0000
-Message-ID: <561724.rc4768625228@nixpkgs.nixlore.dev>
-In-Reply-To: <561724.patch.2c61dedbfd0a@nixpkgs.nixlore.dev>
-References: <561724@nixpkgs.nixlore.dev> <561724.patch.2c61dedbfd0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mypaint: fix startup with PyGObject >= 3.51
+Date: Thu, 10 Dec 2026 12:01:06 +0000
+Message-ID: <600309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#discussion_r4768625228
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600309
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202111048.U9CIGWWYBeYJi8DkLoMCTLyV4fxcnAO8NSfA63QDuHg@z>
 
-> diff --git a/pkgs/by-name/li/libdrmtap/package.nix b/pkgs/by-name/li/libdrmtap/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  pname = "libdrmtap";
-> +  version = "0.5.8";
-> +
-> +  src = fetchFromGitHub {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}-source";
-> +    owner = "rustdesk-org";
-> +    repo = "libdrmtap";
-> +    # Keep in sync with LIBDRMTAP_SHA_PINNED in RustDesk's build.py.
+Bot-based backport to `release-26.05`, triggered by a label in #573723.
 
-Rather than leaving this message, would it be possible to expose the rev & hash in RustDesk via `passthru`, so that they are linked together explicitly? Not sure if that's how such things are handled normally. Another alternative would be to merge the two packages into the same Nix file, so that there's no duplicate `src`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600309
+base-commit: 791bf2bc211de85c3fc55c28c34cd98e8fe6d6de
