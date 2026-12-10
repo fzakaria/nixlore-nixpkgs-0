@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobuoy: 0.57.5 -> 0.57.6
-Date: Thu, 10 Dec 2026 06:43:24 +0000
-Message-ID: <600165.r6275082402@nixpkgs.nixlore.dev>
-In-Reply-To: <600165@nixpkgs.nixlore.dev>
-References: <600165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: 3.22.6 -> 4.0.2
+Date: Thu, 10 Dec 2026 06:43:33 +0000
+Message-ID: <599240.c7577723668@nixpkgs.nixlore.dev>
+In-Reply-To: <599240@nixpkgs.nixlore.dev>
+References: <599240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600165#pullrequestreview-6275082402
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599240#issuecomment-7577723668
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+@RoGreat That looks like it fixed it, tried logging in myself and it works now :)
