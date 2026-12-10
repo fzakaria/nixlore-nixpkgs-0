@@ -1,51 +1,79 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/image/repart: add extraArgs option
-Date: Thu, 10 Dec 2026 02:27:01 +0000
-Message-ID: <600128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/image/repart: add extraArgs option
+Date: Thu, 10 Dec 2026 02:27:02 +0000
+Message-ID: <600128.patch.64bc5a94ac86@nixpkgs.nixlore.dev>
+In-Reply-To: <600128@nixpkgs.nixlore.dev>
+References: <600128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600128/commits/64bc5a94ac865b60ef0f191ee7f9d165c0fa9d6b
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a `image.repart.extraArgs` option, matching the existing `boot.initrd.systemd.repart.extraArgs` one.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600128
-base-commit: 1791f831bb568a520f2503a1be406b5305eb7c30
+ nixos/modules/image/repart-image.nix |  6 ++++--
+ nixos/modules/image/repart.nix       | 11 +++++++++++
+ 2 files changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
+index b3458a414ba9..c82519c4658f 100644
+--- a/nixos/modules/image/repart-image.nix
++++ b/nixos/modules/image/repart-image.nix
+@@ -41,6 +41,7 @@
+   sectorSize,
+   mkfsEnv ? { },
+   createEmpty ? true,
++  extraArgs ? [ ],
+ }:
+ 
+ let
+@@ -184,7 +185,8 @@ stdenvNoCC.mkDerivation (
+     ]
+     ++ lib.optionals (sectorSize != null) [
+       "--sector-size=${toString sectorSize}"
+-    ];
++    ]
++    ++ extraArgs;
+ 
+     dontUnpack = true;
+     dontConfigure = true;
+@@ -205,7 +207,7 @@ stdenvNoCC.mkDerivation (
+ 
+       echo "Building image with systemd-repart..."
+       unshare --map-root-user fakeroot systemd-repart \
+-        ''${systemdRepartFlags[@]} \
++        "''${systemdRepartFlags[@]}" \
+         ${baseName}.raw \
+         | tee repart-output.json
+ 
+diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+index 98a79b384fbd..52914f594951 100644
+--- a/nixos/modules/image/repart.nix
++++ b/nixos/modules/image/repart.nix
+@@ -274,6 +274,16 @@ in
+       '';
+     };
+ 
++    extraArgs = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = [ ];
++      description = ''
++        Extra command-line arguments to pass to systemd-repart.
++
++        See {manpage}`systemd-repart(8)` for all available options.
++      '';
++    };
++
+     finalPartitions = lib.mkOption {
+       type = lib.types.attrs;
+       internal = true;
+@@ -401,6 +411,7 @@ in
+                 imageSize
+                 sectorSize
+                 finalPartitions
++                extraArgs
+                 ;
+               inherit fileSystems definitionsDirectory mkfsEnv;
+             };
