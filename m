@@ -1,37 +1,39 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] gnome-control-center: 51.1 -> 51.2.1
-Date: Thu, 10 Dec 2026 21:53:07 +0000
-Message-ID: <600515.patch.1ee2745e97a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] gnome-maps: 51.2 -> 51.3
+Date: Thu, 10 Dec 2026 21:53:08 +0000
+Message-ID: <600515.patch.9c347eacd80f@nixpkgs.nixlore.dev>
 In-Reply-To: <600515@nixpkgs.nixlore.dev>
 References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/1ee2745e97a402d04482178e9a89714d5a9e04ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/9c347eacd80f7cea1b60516eb74f3a0eddd7c20c
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/51.1...51.2.1
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/51.2...51.3
 ---
- pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-maps/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index 51dfb24785d1..e0793bf5835f 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -79,11 +79,11 @@
+diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+index 34feca17b896..ee7e65d9effa 100644
+--- a/pkgs/by-name/gn/gnome-maps/package.nix
++++ b/pkgs/by-name/gn/gnome-maps/package.nix
+@@ -32,13 +32,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "51.1";
-+  version = "51.2.1";
+   pname = "gnome-maps";
+-  version = "51.2";
++  version = "51.3";
+ 
+   strictDeps = true;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-EFSXbC8Zd/dwuhNLhy9UfInbcAXkQi8JqW1SE3nAg8s=";
-+    hash = "sha256-batn6rUOyEKuVceXsYC4U7io0/ApLPQyWggfu1t1/8E=";
+     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-gQOIgqBXcCutCZGrn6ouLw1iH777IvSQE3EEJf84/Vo=";
++    hash = "sha256-3FwgBCGYQpcuAbHcI7CGPIZd3LuV45bZMpSMVdb8cTY=";
    };
  
-   patches = [
+   doCheck = !stdenv.hostPlatform.isDarwin;
