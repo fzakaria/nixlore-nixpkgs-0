@@ -1,28 +1,72 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolprop: init at 8.1.0
-Date: Fri, 02 Oct 2026 19:47:49 +0000
-Message-ID: <563143.rc4169242598@nixpkgs.nixlore.dev>
-In-Reply-To: <563143.patch.e57f55fd698d@nixpkgs.nixlore.dev>
-References: <563143@nixpkgs.nixlore.dev> <563143.patch.e57f55fd698d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuplot: Add info output + add myself as maintainer
+Date: Thu, 10 Dec 2026 11:35:57 +0000
+Message-ID: <487343.rc4871645905@nixpkgs.nixlore.dev>
+In-Reply-To: <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
+References: <487343@nixpkgs.nixlore.dev> <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563143#discussion_r4169242598
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343#discussion_r4871645905
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261002194749.bJJ2pGpAxv8r3BqxpAUOlI1m7zILHejfILIk8njjrW8@z>
 
-> diff --git a/pkgs/by-name/co/coolprop/package.nix b/pkgs/by-name/co/coolprop/package.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +    "-DCPM_fmt_SOURCE=${fmt.dev}"
-> +    "-DCPM_boost_headers_SOURCE=${boost.dev}/include"
-> +    "-DCPM_IF97_SOURCE=${if97_src}"
-> +    "-DCPM_REFPROP_headers_SOURCE=${refprop_headers_src}"
-> +    "-DCPM_multicomplex_SOURCE=${multicomplex_src}"
-> +  ];
-> +
-> +  postInstall = ''
+> diff --git a/pkgs/by-name/gn/gnuplot/package.nix b/pkgs/by-name/gn/gnuplot/package.nix
+> @@ -121,12 +128,17 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    enableParallelBuilding = true;
+>  
+> +  installTargets = [
+> +    "install"
+> +    "install-info"
 
-what are you trying to do with the `postInstall`?
+
+When cross-compiling (`!stdenv.buildPlatform.canExecute stdenv.hostPlatform`), the package sets:
+
+```nix
+makeFlags = [ "-C src" ];
+```
+
+However, `stdenv`'s `installPhase` also passes `makeFlags` to `make`. As a result, the install command becomes:
+
+```sh
+make -C src install install-info
+```
+
+`src/Makefile` has an empty `install-info-am` target and never touches `$(infodir)` (`$info/share/info`), so `$info` is never created. Because Nix requires every path declared in `outputs` to exist at the end of the build, cross-compilation fails with an error like:
+
+```text
+error: builder for '...-gnuplot-6.0.6.drv' failed to produce output path for output 'info' at '...-gnuplot-6.0.6-info'
+```
+
+### Suggested fix
+
+Only build/install the info documentation (and pull in Emacs) when not cross-compiling:
+
+```nix
+nativeBuildInputs = [
+  makeWrapper
+  pkg-config
+  texinfo
+]
+++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+  emacs-nox
+]
+++ lib.optionals withQt [
+  qt5.qttools
+  qt5.wrapQtAppsHook
+];
+
+installTargets = [
+  "install"
+]
+++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+  "install-info"
+];
+
+# Ensure the declared `info` output directory exists when docs are skipped:
+preFixup = ''
+  mkdir -p "$info/share/info"
+'';
+```
