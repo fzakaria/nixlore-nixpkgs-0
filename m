@@ -1,15 +1,21 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-ide: fix agent startup on Linux
-Date: Sat, 05 Dec 2026 11:21:36 +0000
-Message-ID: <589441.c7437121256@nixpkgs.nixlore.dev>
-In-Reply-To: <589441@nixpkgs.nixlore.dev>
-References: <589441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/blocky: add `CacheDirectory` to service config
+Date: Thu, 10 Dec 2026 01:16:44 +0000
+Message-ID: <594897.r6272162129@nixpkgs.nixlore.dev>
+In-Reply-To: <594897@nixpkgs.nixlore.dev>
+References: <594897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589441#issuecomment-7437121256
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594897#pullrequestreview-6272162129
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zaczero what do you think about this now?
+Approved.
+
+lgtm. Didn't test it myself as my knowledge of systemd says such a change should either do nothing or be helpful. 
+
+Thanks!
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
