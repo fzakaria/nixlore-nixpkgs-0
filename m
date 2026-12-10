@@ -1,31 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.weasel: 1.0.1 -> 1.1.0
-Date: Wed, 09 Dec 2026 22:40:00 +0000
-Message-ID: <600064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vuetorrent: add yarn to maintainers
+Date: Thu, 10 Dec 2026 09:17:41 +0000
+Message-ID: <600247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600247
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209224000.Tw116su3-08wlpKBwP4xrTaHwdwknfxm65aDQ6aiLGk@z>
+Message-ID: <20261210091741.5r8oCoWq5dN9D7snDyGqRCmvzJmF0XgdqAr3uzo7bOY@z>
 
-
-Diff: https://github.com/explosion/weasel/compare/release-v1.0.1...release-v1.1.0
-Changelog: https://github.com/explosion/weasel/releases/tag/release-v1.1.0
+Added myself as a maintainer for `vuetorrent`, so I can merge #570843.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +48,5 @@ Changelog: https://github.com/explosion/weasel/releases/tag/release-v1.1.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600064
-base-commit: 52b1067721e4931f0cbaba44c1b6ee1150e4ae69
+GitHub: https://github.com/NixOS/nixpkgs/pull/600247
+base-commit: 402d2096a638424a08d8c7caa3a58b3b3f6dac9c
