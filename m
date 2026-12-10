@@ -1,56 +1,104 @@
-From: "shunueda" <shunueda@users.noreply.github.com>
+From: "Shun Ueda" <git@shunueda.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spork: init at 1.3.0
-Date: Thu, 10 Dec 2026 17:29:28 +0000
-Message-ID: <600433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spork: init at 1.3.0
+Date: Thu, 10 Dec 2026 17:29:29 +0000
+Message-ID: <600433.patch.e5cdc477ea9b@nixpkgs.nixlore.dev>
+In-Reply-To: <600433@nixpkgs.nixlore.dev>
+References: <600433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600433/commits/e5cdc477ea9b7d19b3ec777d4de00429f8256eef
 X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210172928.7oB0XsnHEiLlfuht789exL7Hm4uIg4pTM8TC4b5iGug@z>
-
-Init [spork](https://github.com/janet-lang/spork) at 1.3.0, a official contrib library of various Janet utility modules.
-
-Exposes three binaries: `janet-format`, `janet-netrepl` & `janet-pm`. Setting `mainProgram` to `janet-pm` (package manager) because it's the most commonly used command.
-
-Well maintained package with almost 200 stars. Listing myself as a maintainer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600433
-base-commit: b36248b5559682e134bd229b69e6af9832e450eb
+ pkgs/by-name/sp/spork/package.nix | 79 +++++++++++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spork/package.nix
+
+diff --git a/pkgs/by-name/sp/spork/package.nix b/pkgs/by-name/sp/spork/package.nix
+new file mode 100644
+index 000000000000..f6ad930246d4
+--- /dev/null
++++ b/pkgs/by-name/sp/spork/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  janet,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "spork";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "janet-lang";
++    repo = "spork";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-H6QdzMXesedPmyGzq83H9rDxyw61Efv8BOPP+2rmulg=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [ janet ];
++  buildInputs = [ janet ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    janet -l ./bundle -e '(build)'
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    export JANET_PATH=$out/lib/janet
++    mkdir -p $JANET_PATH $out/share
++
++    janet --install .
++
++    mv $JANET_PATH/bin $out/bin
++    mv $JANET_PATH/man $out/share/man
++
++    runHook postInstall
++  '';
++
++  # The test suite imports spork as an installed module
++  doInstallCheck = true;
++
++  # test/suite-pm.janet installs test-bundle, which builds a static executable
++  installCheckInputs = lib.optionals (stdenv.hostPlatform.libc == "glibc") [
++    stdenv.cc.libc.out
++    stdenv.cc.libc.static
++  ];
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    chmod +x test-project/bin/*
++    patchShebangs bin test-project/bin
++
++    janet -l ./bundle -e '(check)'
++
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Official contrib library of various Janet utility modules";
++    homepage = "https://github.com/janet-lang/spork";
++    changelog = "https://github.com/janet-lang/spork/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.shunueda ];
++    mainProgram = "janet-pm";
++    inherit (janet.meta) platforms;
++  };
++})
