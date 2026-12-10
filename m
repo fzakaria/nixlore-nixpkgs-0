@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend-cli: init at 1.19.0
-Date: Fri, 04 Dec 2026 08:37:16 +0000
-Message-ID: <552646.merged.1796373436@nixpkgs.nixlore.dev>
-In-Reply-To: <552646@nixpkgs.nixlore.dev>
-References: <552646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stacs: remove
+Date: Thu, 10 Dec 2026 10:50:29 +0000
+Message-ID: <600259.r6278327170@nixpkgs.nixlore.dev>
+In-Reply-To: <600259@nixpkgs.nixlore.dev>
+References: <600259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552646
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600259#pullrequestreview-6278327170
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f104b638f5c69e0a1fe5deefb714c841d9aaf1d5.
+Approved.
+
+Leaf package drop, authored by the relevant maintainer. Reason seems sound and throw is working as i would expect it too. Thanks for the cleanup :)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
