@@ -1,15 +1,17 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] actionlint: switch to maintained fork, 1.7.12 -> 1.17.0, add maintainer
-Date: Fri, 13 Nov 2026 04:57:40 +0000
-Message-ID: <580257.closed.1794545860@nixpkgs.nixlore.dev>
-In-Reply-To: <580257@nixpkgs.nixlore.dev>
-References: <580257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.11] cliproxyapi: 8.0.75 -> 8.1.12
+Date: Thu, 10 Dec 2026 05:42:25 +0000
+Message-ID: <596918.r6274441092@nixpkgs.nixlore.dev>
+In-Reply-To: <596918@nixpkgs.nixlore.dev>
+References: <596918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580257
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596918#pullrequestreview-6274441092
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
