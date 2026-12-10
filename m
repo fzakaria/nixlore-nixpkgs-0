@@ -1,40 +1,37 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] grpc: 1.85.1 -> 1.86.0
-Date: Thu, 10 Dec 2026 03:54:41 +0000
-Message-ID: <600140.patch.00bd9056fc44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.grpcio: 1.85.1 -> 1.86.0
+Date: Thu, 10 Dec 2026 03:54:42 +0000
+Message-ID: <600140.patch.75f4010a0932@nixpkgs.nixlore.dev>
 In-Reply-To: <600140@nixpkgs.nixlore.dev>
 References: <600140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600140/commits/00bd9056fc4454aadecfac0cb27b9b1825de0f50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600140/commits/75f4010a0932b5d022f2b1dee226ffc8f87b07c6
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grpc/package.nix | 4 ++--
+ pkgs/development/python-modules/grpcio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grpc/package.nix b/pkgs/by-name/gr/grpc/package.nix
-index a96e67bce6a9..368b07edd3b7 100644
---- a/pkgs/by-name/gr/grpc/package.nix
-+++ b/pkgs/by-name/gr/grpc/package.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index e4355f54626b..bf6df7aaf054 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -20,12 +20,12 @@
  # nixpkgs-update: no auto update
- stdenv.mkDerivation (finalAttrs: {
-   pname = "grpc";
--  version = "1.85.1"; # N.B: if you change this, please update:
-+  version = "1.86.0"; # N.B: if you change this, please update:
-   # pythonPackages.grpcio
-   # pythonPackages.grpcio-channelz
-   # pythonPackages.grpcio-health-checking
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "grpc";
-     repo = "grpc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V9X8gjgNkSKFRMybaQTqz4fPWYnvfukqY/Tj1FPZuiw=";
-+    hash = "sha256-DnixenFk88oFm5l8BfReP6tJh+2d1TRG2Hb8T6kILQU=";
-     fetchSubmodules = true;
+ buildPythonPackage rec {
+   pname = "grpcio";
+-  version = "1.85.1";
++  version = "1.86.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-X1MCh9XeX39mCJ6tgd5E9nhxYpRNqzki76Zd/f8Qih0=";
++    hash = "sha256-Kr/w2fxN3xi5zFrZxkZAZerdgWbb91LKgyH2mTIXOXU=";
    };
  
+   outputs = [
