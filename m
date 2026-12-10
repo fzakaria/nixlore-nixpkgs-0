@@ -1,10 +1,12 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "Alexander A. Klimov" <alexander.klimov@icinga.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icinga2: fix Livestatus
-Date: Thu, 10 Dec 2026 15:40:53 +0000
-Message-ID: <600380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icinga2: fix Livestatus
+Date: Thu, 10 Dec 2026 15:40:54 +0000
+Message-ID: <600380.patch.6d5fcf8e6862@nixpkgs.nixlore.dev>
+In-Reply-To: <600380@nixpkgs.nixlore.dev>
+References: <600380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600380/commits/6d5fcf8e6862ccc090a32eaacdbd7c7743b8fe0e
 X-GitHub-Login: Al2Klimov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Extend no-var-directories.patch to Livestatus,
 so that package builds with `withLivestatus = true;` now.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600380
-base-commit: 79aa5181c9c6bbf778fe1c13e4dfb880a4e6a1e1
+ pkgs/by-name/ic/icinga2/no-var-directories.patch | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/ic/icinga2/no-var-directories.patch b/pkgs/by-name/ic/icinga2/no-var-directories.patch
+index 108493a7f831..2c76bd9169af 100644
+--- a/pkgs/by-name/ic/icinga2/no-var-directories.patch
++++ b/pkgs/by-name/ic/icinga2/no-var-directories.patch
+@@ -68,3 +68,14 @@ index 1438626..d882ae2 100644
+ -install(CODE "file(MAKE_DIRECTORY \"\$ENV{DESTDIR}${ICINGA2_FULL_INITRUNDIR}/cmd\")")
+ -
+  set(CPACK_NSIS_EXTRA_INSTALL_COMMANDS "${CPACK_NSIS_EXTRA_INSTALL_COMMANDS}" PARENT_SCOPE)
++diff --git a/lib/livestatus/CMakeLists.txt b/lib/livestatus/CMakeLists.txt
++index 3d8e3b2..d5e3e53 100644
++--- a/lib/livestatus/CMakeLists.txt
+++++ b/lib/livestatus/CMakeLists.txt
++@@ -61,6 +61,4 @@ install_if_not_exists(
++   ${ICINGA2_CONFIGDIR}/features-available
++ )
++ 
++-install(CODE "file(MAKE_DIRECTORY \"\$ENV{DESTDIR}${ICINGA2_FULL_INITRUNDIR}/cmd\")")
++-
++ set(CPACK_NSIS_EXTRA_INSTALL_COMMANDS "${CPACK_NSIS_EXTRA_INSTALL_COMMANDS}" PARENT_SCOPE)
