@@ -1,53 +1,135 @@
-From: "kafu-densha" <kafu-densha@users.noreply.github.com>
+From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
-Date: Thu, 10 Dec 2026 21:13:27 +0000
-Message-ID: <600500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/printing-firefox-remote: init
+Date: Thu, 10 Dec 2026 21:13:28 +0000
+Message-ID: <600500.patch.cabd46f26e2b@nixpkgs.nixlore.dev>
+In-Reply-To: <600500@nixpkgs.nixlore.dev>
+References: <600500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500/commits/cabd46f26e2bfb829dd010107c3b5c9c766faa87
 X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-add a nixos test to check whether printing from firefox to a remote cups server works properly
-
-this notably fails when cups is built with openssl rather than gnutls (#599589),  so I think this would be a good test to add to catch issues with this use case in the future.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This test currently fails if cups is built with openssl instead of
+gnutls. See https://github.com/NixOS/nixpkgs/pull/599589.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600500
-base-commit: 7ff326664ed6d31263050e85d2acde9bc796a79a
+ nixos/tests/all-tests.nix               |  1 +
+ nixos/tests/printing-firefox-remote.nix | 82 +++++++++++++++++++++++++
+ pkgs/by-name/cu/cups/package.nix        |  1 +
+ 3 files changed, 84 insertions(+)
+ create mode 100644 nixos/tests/printing-firefox-remote.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5f1b960d3039..d1cd9a652d06 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1551,6 +1551,7 @@ in
+   prefect = runTest ./prefect.nix;
+   pretalx = runTest ./web-apps/pretalx.nix;
+   pretix = runTest ./web-apps/pretix.nix;
++  printing-firefox-remote = runTest ./printing-firefox-remote.nix;
+   printing-service = runTest {
+     imports = [ ./printing.nix ];
+     _module.args.testName = "printing-service";
+diff --git a/nixos/tests/printing-firefox-remote.nix b/nixos/tests/printing-firefox-remote.nix
+new file mode 100644
+index 000000000000..70086b5d0c66
+--- /dev/null
++++ b/nixos/tests/printing-firefox-remote.nix
+@@ -0,0 +1,82 @@
++{
++  pkgs,
++  lib,
++  ...
++}:
++
++{
++  name = "cups-firefox-print";
++
++  meta = {
++    maintainers = with lib.maintainers; [
++      kafu-densha
++    ];
++  };
++
++  nodes = {
++    server = { ... }: {
++      services.printing = {
++        enable = true;
++        stateless = true;
++        startWhenNeeded = false;
++        openFirewall = true;
++        defaultShared = true;
++        allowFrom = [ "all" ];
++        listenAddresses = [ "*:631" ];
++      };
++
++      hardware.printers = {
++        ensurePrinters = [
++          {
++            name = "test-printer";
++            model = "raw";
++            deviceUri = "file:/dev/null";
++          }
++        ];
++      };
++    };
++
++    client = { ... }: {
++      imports = [
++        ./common/x11.nix
++      ];
++
++      environment.etc = {
++        "cups/lpoptions".text = "Default test-printer";
++        "cups/client.conf".text = ''
++          ServerName server
++          Encryption Always
++        '';
++      };
++    };
++  };
++
++  enableOCR = true;
++
++  testScript =
++    let
++      testFile = pkgs.writeText "test.txt" ''
++        test print
++        test
++      '';
++    in
++    ''
++      start_all()
++
++      server.wait_for_unit("cups.service")
++      server.wait_for_open_port(631)
++
++      client.wait_for_x()
++      client.execute(
++        "xterm -e '${lib.getExe pkgs.firefox} ${testFile}' >&2 &"
++      )
++      client.wait_for_window("Firefox")
++
++      client.wait_for_text("test print")
++      client.send_key("ctrl-p")
++      client.wait_for_text("test-printer")
++      client.send_key("ret")
++
++      server.wait_until_succeeds('journalctl --grep "Job completed" -u cups', timeout=20)
++    '';
++}
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index eab3805595ce..adc4a005e3bc 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -178,6 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
+       printing-socket
+       printing-service-notcp
+       printing-socket-notcp
++      printing-firefox-remote
+       ;
+ 
+     pkg-config = testers.hasPkgConfigModules {
