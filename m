@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
-Date: Thu, 10 Dec 2026 13:22:02 +0000
-Message-ID: <600034.reopened.1796908922@nixpkgs.nixlore.dev>
-In-Reply-To: <600034@nixpkgs.nixlore.dev>
-References: <600034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: Fix Zsh completions and generate native completions for SDK 10+
+Date: Thu, 10 Dec 2026 13:22:15 +0000
+Message-ID: <596042.c7587426384@nixpkgs.nixlore.dev>
+In-Reply-To: <596042@nixpkgs.nixlore.dev>
+References: <596042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596042#issuecomment-7587426384
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I pulled these changes into #600349
