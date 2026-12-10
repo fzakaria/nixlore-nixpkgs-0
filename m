@@ -1,82 +1,40 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] nixosTests.zoom-us: check the FHS environment the module builds
-Date: Thu, 10 Dec 2026 17:36:54 +0000
-Message-ID: <600436.patch.1ad7390c09e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] nixosTests.zoom-us.x11: test without PulseAudio or portals
+Date: Thu, 10 Dec 2026 17:36:55 +0000
+Message-ID: <600436.patch.92ac6aa130d4@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/1ad7390c09e3192fdd5b55ca24fb19ae2e5beecb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/92ac6aa130d4c77aae491698a7bcc7a8658e2c2d
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/zoom-us/common.nix | 11 ++++++++++-
- nixos/tests/zoom-us/helpers.py |  8 ++++++++
- nixos/tests/zoom-us/sway.nix   |  8 ++++++++
- 3 files changed, 26 insertions(+), 1 deletion(-)
+ nixos/tests/zoom-us/x11.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/tests/zoom-us/common.nix b/nixos/tests/zoom-us/common.nix
-index 4d2db7fff628..87892cb9b770 100644
---- a/nixos/tests/zoom-us/common.nix
-+++ b/nixos/tests/zoom-us/common.nix
-@@ -4,5 +4,14 @@
+diff --git a/nixos/tests/zoom-us/x11.nix b/nixos/tests/zoom-us/x11.nix
+index a4358114383d..b334db14ab1c 100644
+--- a/nixos/tests/zoom-us/x11.nix
++++ b/nixos/tests/zoom-us/x11.nix
+@@ -5,12 +5,17 @@
  
-   nodes.machine.programs.zoom-us.enable = true;
- 
--  testScript = lib.mkBefore (lib.readFile ./helpers.py);
-+  testScript = lib.mkBefore (
-+    { nodes, ... }:
-+    let
-+      # Not pkgs.zoom-us, which lacks the module's overrides.
-+      zoom = lib.findFirst (
-+        p: lib.getName p == "zoom"
-+      ) (throw "zoom is not in environment.systemPackages") nodes.machine.environment.systemPackages;
-+    in
-+    lib.replaceStrings [ "@zoomFhsenv@" ] [ "${zoom.fhsenv}" ] (lib.readFile ./helpers.py)
-+  );
- }
-diff --git a/nixos/tests/zoom-us/helpers.py b/nixos/tests/zoom-us/helpers.py
-index a9451a83f9ce..3a831617feb9 100644
---- a/nixos/tests/zoom-us/helpers.py
-+++ b/nixos/tests/zoom-us/helpers.py
-@@ -5,6 +5,7 @@ ZOOM_LOG = "/tmp/zoom-us.log"
- ZOOM_PID = "/tmp/zoom-us.pid"
- ZOOM_WINDOW = "Zoom Workplace"
- ZOOM_COMMAND = f"zoom > {ZOOM_LOG} 2>&1 & echo $! > {ZOOM_PID}"
-+ZOOM_FHSENV = "@zoomFhsenv@"
- 
- 
- def zoom_failure(message):
-@@ -38,3 +39,10 @@ def stop_zoom():
-     # Anchored so that it doesn't match this shell.
-     machine.succeed("pkill -f '^/opt/zoom/' || true")
-     machine.wait_until_fails(f"kill -0 $(cat {ZOOM_PID})")
+   nodes.machine = {
+     imports = [ ../common/x11.nix ];
 +
-+
-+def check_fhsenv(present=(), absent=()):
-+    for path in present:
-+        machine.succeed(f"test -e {ZOOM_FHSENV}/{path}")
-+    for path in absent:
-+        machine.fail(f"test -e {ZOOM_FHSENV}/{path}")
-diff --git a/nixos/tests/zoom-us/sway.nix b/nixos/tests/zoom-us/sway.nix
-index 92cd1ca13126..e7b54d8651c2 100644
---- a/nixos/tests/zoom-us/sway.nix
-+++ b/nixos/tests/zoom-us/sway.nix
-@@ -60,6 +60,14 @@
-             raise Exception(f"expected the {ZOOM_WINDOW} window to use {expected_shell}, not {shell}")
++    # Zoom must also start without libpulse.
++    services.pipewire.enable = false;
+   };
  
+   testScript = ''
+     def find_zoom_window():
+         return next((n for n in machine.get_window_names() if ZOOM_WINDOW in n), None)
  
-+    check_fhsenv(
-+        present=[
-+            "usr/lib64/libpulse.so.0",
-+            "usr/share/xdg-desktop-portal/portals/gtk.portal",
-+            "usr/share/xdg-desktop-portal/portals/wlr.portal",
-+        ]
-+    )
++    check_fhsenv(absent=["usr/lib64/libpulse.so.0", "usr/share/xdg-desktop-portal"])
 +
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_file("/run/user/1000/wayland-1")
-     machine.wait_for_file("/tmp/sway-ipc.sock")
+     machine.succeed("which zoom")  # fail early if this is missing
+     machine.wait_for_x()
+     machine.execute(ZOOM_COMMAND)
