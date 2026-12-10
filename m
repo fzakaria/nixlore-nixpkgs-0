@@ -1,60 +1,61 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ta-lib: 0.7.1 -> 0.8.4
-Date: Mon, 26 Oct 2026 21:33:29 +0000
-Message-ID: <562758.c6427865112@nixpkgs.nixlore.dev>
-In-Reply-To: <562758@nixpkgs.nixlore.dev>
-References: <562758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zxtune: fetch from GitHub
+Date: Thu, 10 Dec 2026 20:31:23 +0000
+Message-ID: <600488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562758#issuecomment-6427865112
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600488
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261026213329.7tDy9veHMU8SAmJrn17EZOWobMS3YJz5-FaRgjZk0NM@z>
+Message-ID: <20261210203123.DZC7rmnRbleO6G8KZlaojNVgKBO6emXzGzr6z0PjGko@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Update bot log: https://nixpkgs-update-logs.nixos.org/zxtune/2026-12-10.log
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
+> remote: This workspace and its contents have been deactivated due to inactivity. Contact your workspace admin to reactivate it and avoid permanent deletion.
+> fatal: unable to access 'https://bitbucket.org/zxtune/zxtune/': The requested URL returned error: 403
 
-Command: `nixpkgs-review pr 562758`
-Commit: [`4a825f254cf87d224b602aa56115fc143648123a`](https://github.com/NixOS/nixpkgs/commit/4a825f254cf87d224b602aa56115fc143648123a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a825f254cf87d224b602aa56115fc143648123a..pull/562758/head))
-Merge: [`df500ddaddc12e7c7ff22aa31ba3bb38ef8582ee`](https://github.com/NixOS/nixpkgs/commit/df500ddaddc12e7c7ff22aa31ba3bb38ef8582ee)
+The bitbucket repository kicked the bucket, so let's use the GitHub mirror that is still active instead.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40404381757/attempts/1
+The discussion here https://github.com/vitamin-caig/zxtune/issues/2294 leads me to believe ustream silently moved to GitHub, the bitbucket repo might be restored but I still think using the GitHub mirror can be beneficial.
 
-Download packages from cache:
+Assisted-by: Claude Code (claude-opus-5-5)
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/liviybssr8z44rli6437ibaj86pf5nma-ta-lib-0.8.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/5w8zipyyr1h3kzrf9pr8wxlspbaxixly-ta-lib-0.8.3
-```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ta-lib
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ta-lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/600488
+base-commit: 97605853c4d9fc13ddd8609f8983c1f5d8df4393
