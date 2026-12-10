@@ -1,42 +1,43 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] aligator: fix cross, bonmin: fix cross, coal: fix cross, crocoddyl: fix cross, eiquadprog: fix cross, example-robot-data: fix cross, fatrop: fix cross, ipopt: fix cross, mim-solvers: fix cross, mumps: fix cross, ndcurves: fix cross, pinocchio: fix cross, proxsuite: fix cross, superscs: fix cross, tsid: fix cross
-Date: Thu, 10 Dec 2026 11:41:21 +0000
-Message-ID: <600304@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] openssl: 3.5 -> 4.1
+Date: Thu, 10 Dec 2026 21:05:56 +0000
+Message-ID: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600304
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210114121.-XVLlBVeO8-HrM2FqNR6LiE0gdcKaR1hSP2kT_f4MGE@z>
+Message-ID: <20261210210556.7lHnx089aGfDZhUzWjenurzuvr8GGXfIrkVe_85vtQo@z>
 
-Hi,
+overview: https://github.com/openssl/openssl/blob/openssl-4.1/NEWS.md
+changelog: https://github.com/openssl/openssl/blob/openssl-4.1/CHANGES.md
 
-This fix cross compilation on some packages, by
-- disabling ampl
-- disabling doc generation
-- fixing test configuration
-- adding `stdenv.cc.targetPrefix` where needed
+at time of opening, this is one big patch stack that we've used to test. combined with some of the prs listed below, we had the graphical iso building on a slightly older version of this stack, but we've since rebased onto a recent staging commit which may come with fresh new breakage. we have not built every change in this stack yet since rebasing.
 
-this can be tested with `nix build .#pkgsCross.aarch64-multiplatform.{aligator,bonmin,coal,crocoddyl,eiquadprog,example-robot-data,fatrop,ipopt,mim-solvers,mumps,ndcurves,pinocchio,proxsuite,superscs,tsid}`
+we do not intend to ship this pr as-is. many of these changes should be split out into their own prs, especially the package updates which can and should be independently reviewed and tested. it's just way easier for us to test this as one big stack than it is for us to megamerge a dozen different prs at this point.
+
+other prs that fix openssl 4 compatibility:
+- https://github.com/NixOS/nixpkgs/pull/586561
+- https://github.com/NixOS/nixpkgs/pull/571737
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking. (will add later on, since rebasing this to fix conflicts in relnotes constantly would be silly)
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -56,5 +57,5 @@ this can be tested with `nix build .#pkgsCross.aarch64-multiplatform.{aligator,b
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600304
-base-commit: d40dcc1da37b24bb0b279bf54c5772990aaa6973
+GitHub: https://github.com/NixOS/nixpkgs/pull/600497
+base-commit: 404e0e155f38eb8e6b41729ca29d017ec5d50233
