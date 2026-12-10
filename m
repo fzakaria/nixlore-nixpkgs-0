@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeys-audio: 13.50 -> 13.60
-Date: Thu, 10 Dec 2026 14:37:02 +0000
-Message-ID: <600362.patch.0f948ae5c5b1@nixpkgs.nixlore.dev>
-In-Reply-To: <600362@nixpkgs.nixlore.dev>
-References: <600362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypaint: 2.0.1 -> 2.0.1-unstable-2026-09-13
+Date: Thu, 10 Dec 2026 14:37:33 +0000
+Message-ID: <598533.c7589552621@nixpkgs.nixlore.dev>
+In-Reply-To: <598533@nixpkgs.nixlore.dev>
+References: <598533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600362/commits/0f948ae5c5b1e039626a2404d774b08a0ad44ccb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598533#issuecomment-7589552621
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0f948ae5c5b1e039626a2404d774b08a0ad44ccb is not available, so this message has no patch.]
+I made a hotfix for the current mypaint version, in https://github.com/NixOS/nixpkgs/pull/600361, thanks to @UlyssesZh's [comment](https://github.com/NixOS/nixpkgs/pull/573723#issuecomment-7467249757).
