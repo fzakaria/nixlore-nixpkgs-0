@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pairdrop: mark as vulnerable
-Date: Thu, 10 Dec 2026 01:29:49 +0000
-Message-ID: <600117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pairdrop: mark as vulnerable
+Date: Thu, 10 Dec 2026 01:29:50 +0000
+Message-ID: <600117.patch.d228ca689059@nixpkgs.nixlore.dev>
+In-Reply-To: <600117@nixpkgs.nixlore.dev>
+References: <600117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600117/commits/d228ca689059bda692332f7aac9be552fc1ae9d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #600086.
+Closes #572838
+Closes #599286
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4c2247830a33cd3dbd81edcb333209f336c61698)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600117
-base-commit: 23729f8862239f807d0a3376e511e39ad9b95476
+ pkgs/by-name/pa/pairdrop/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/pa/pairdrop/package.nix b/pkgs/by-name/pa/pairdrop/package.nix
+index 2a5e0150cfb0..113d65567367 100644
+--- a/pkgs/by-name/pa/pairdrop/package.nix
++++ b/pkgs/by-name/pa/pairdrop/package.nix
+@@ -51,6 +51,13 @@ buildNpmPackage rec {
+       Send images, documents or text via peer to peer connection to devices in the same local network/Wi-Fi or to paired devices.
+     '';
+     homepage = "https://github.com/schlagmichdoch/PairDrop";
++    knownVulnerabilities = [
++      "Upstream project is not very active and has not addressed reported and published security vulnerabilities"
++      "CVE-2026-108555: IP Spoofing via cf-connecting-ip Header"
++      "CVE-2026-142300: Prototype Pollution via __proto__ Public Room ID"
++      "CVE-2026-142304: Pairing Key Brute Force via Per-Connection Rate Limiting"
++      "Other vulnerabilities reported on the project's issue tracker"
++    ];
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       diogotcorreia
