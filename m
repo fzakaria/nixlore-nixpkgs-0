@@ -1,15 +1,192 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] planetblupi: init at 1.16.0-beta1
-Date: Thu, 10 Dec 2026 17:44:51 +0000
-Message-ID: <583741.merged.1796924691@nixpkgs.nixlore.dev>
-In-Reply-To: <583741@nixpkgs.nixlore.dev>
-References: <583741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: make libgnutls-dane optional
+Date: Thu, 10 Dec 2026 17:45:47 +0000
+Message-ID: <600029.c7595055539@nixpkgs.nixlore.dev>
+In-Reply-To: <600029@nixpkgs.nixlore.dev>
+References: <600029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583741
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600029#issuecomment-7595055539
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9922e198623d2e7da1c406851c7512b925fa689f.
+I ran our CI eval locally as follows:
+
+1. `nix-build ci -A eval.singleSystem -o result-before`
+2. Add a random attribute (I added `foo = "bar";`) to unbound to cause a rebuild / new store path
+3. `nix-build ci -A eval.singleSystem -o result-after`
+4. `nix-build ci -A eval.diff --arg beforeDir ./result-before --arg afterDir ./result-after --argstr evalSystem x86_64-linux`
+
+Output (formatted with jq):
+
+```json
+{
+  "added": [],
+  "changed": [
+    "appvm.x86_64-linux",
+    "atomic-swap.x86_64-linux",
+    "basicswap.x86_64-linux",
+    "collectd.x86_64-linux",
+    "diffoscope.x86_64-linux",
+    "eigenwallet.x86_64-linux",
+    "feather.x86_64-linux",
+    "field-monitor.x86_64-linux",
+    "getdns.x86_64-linux",
+    "gnome-boxes.x86_64-linux",
+    "hash-slinger.x86_64-linux",
+    "hsd.x86_64-linux",
+    "kdePackages.plasma-mobile.x86_64-linux",
+    "kdePackages.plasma-nm.x86_64-linux",
+    "kdePackages.plasma-setup.x86_64-linux",
+    "kraft.x86_64-linux",
+    "libguestfs.x86_64-linux",
+    "librenms.x86_64-linux",
+    "libreswan.x86_64-linux",
+    "libvirt-dbus.x86_64-linux",
+    "libvirt-glib.x86_64-linux",
+    "libvirt.x86_64-linux",
+    "libvmi.x86_64-linux",
+    "lua51Packages.luaunbound.x86_64-linux",
+    "lua52Packages.luaunbound.x86_64-linux",
+    "lua53Packages.luaunbound.x86_64-linux",
+    "lua54Packages.luaunbound.x86_64-linux",
+    "lua55Packages.luaunbound.x86_64-linux",
+    "luajitPackages.luaunbound.x86_64-linux",
+    "mgmt.x86_64-linux",
+    "minikube.x86_64-linux",
+    "monero-cli.x86_64-linux",
+    "monero-gui.x86_64-linux",
+    "networkmanager-l2tp.x86_64-linux",
+    "networkmanager-libreswan.x86_64-linux",
+    "networkmanager-strongswan.x86_64-linux",
+    "ocamlPackages.ocaml_libvirt.x86_64-linux",
+    "ocamlPackages.oxenstored.x86_64-linux",
+    "ocamlPackages_latest.ocaml_libvirt.x86_64-linux",
+    "ocamlPackages_latest.oxenstored.x86_64-linux",
+    "openvswitch-dpdk.x86_64-linux",
+    "openvswitch.x86_64-linux",
+    "ovn.x86_64-linux",
+    "perl5Packages.SysVirt.x86_64-linux",
+    "perlPackages.SysVirt.x86_64-linux",
+    "pipework.x86_64-linux",
+    "podman-bootc.x86_64-linux",
+    "prometheus-libvirt-exporter.x86_64-linux",
+    "prosody.x86_64-linux",
+    "python314Packages.guestfs.x86_64-linux",
+    "python314Packages.libvirt-python.x86_64-linux",
+    "python314Packages.xen.x86_64-linux",
+    "python315Packages.guestfs.x86_64-linux",
+    "python315Packages.libvirt-python.x86_64-linux",
+    "python315Packages.xen.x86_64-linux",
+    "qemu_xen.x86_64-linux",
+    "redwax-tool.x86_64-linux",
+    "release-checks",
+    "rubyPackages.ruby-libvirt.x86_64-linux",
+    "rubyPackages_3_4.ruby-libvirt.x86_64-linux",
+    "rubyPackages_4_0.ruby-libvirt.x86_64-linux",
+    "strongswan.x86_64-linux",
+    "strongswanNM.x86_64-linux",
+    "strongswanTNC.x86_64-linux",
+    "strongswanTPM.x86_64-linux",
+    "stubby.x86_64-linux",
+    "unbound-full.x86_64-linux",
+    "unbound-with-systemd.x86_64-linux",
+    "unbound.x86_64-linux",
+    "vagrant.x86_64-linux",
+    "virt-manager.x86_64-linux",
+    "virt-top.x86_64-linux",
+    "virt-v2v.x86_64-linux",
+    "virt-viewer.x86_64-linux",
+    "virtnbdbackup.x86_64-linux",
+    "wownero.x86_64-linux",
+    "xen-guest-agent.x86_64-linux",
+    "xen.x86_64-linux"
+  ],
+  "rebuilds": [
+    "appvm.x86_64-linux",
+    "atomic-swap.x86_64-linux",
+    "basicswap.x86_64-linux",
+    "collectd.x86_64-linux",
+    "diffoscope.x86_64-linux",
+    "eigenwallet.x86_64-linux",
+    "feather.x86_64-linux",
+    "field-monitor.x86_64-linux",
+    "getdns.x86_64-linux",
+    "gnome-boxes.x86_64-linux",
+    "hash-slinger.x86_64-linux",
+    "hsd.x86_64-linux",
+    "kdePackages.plasma-mobile.x86_64-linux",
+    "kdePackages.plasma-nm.x86_64-linux",
+    "kdePackages.plasma-setup.x86_64-linux",
+    "kraft.x86_64-linux",
+    "libguestfs.x86_64-linux",
+    "librenms.x86_64-linux",
+    "libreswan.x86_64-linux",
+    "libvirt-dbus.x86_64-linux",
+    "libvirt-glib.x86_64-linux",
+    "libvirt.x86_64-linux",
+    "libvmi.x86_64-linux",
+    "lua51Packages.luaunbound.x86_64-linux",
+    "lua52Packages.luaunbound.x86_64-linux",
+    "lua53Packages.luaunbound.x86_64-linux",
+    "lua54Packages.luaunbound.x86_64-linux",
+    "lua55Packages.luaunbound.x86_64-linux",
+    "luajitPackages.luaunbound.x86_64-linux",
+    "mgmt.x86_64-linux",
+    "minikube.x86_64-linux",
+    "monero-cli.x86_64-linux",
+    "monero-gui.x86_64-linux",
+    "networkmanager-l2tp.x86_64-linux",
+    "networkmanager-libreswan.x86_64-linux",
+    "networkmanager-strongswan.x86_64-linux",
+    "ocamlPackages.ocaml_libvirt.x86_64-linux",
+    "ocamlPackages.oxenstored.x86_64-linux",
+    "ocamlPackages_latest.ocaml_libvirt.x86_64-linux",
+    "ocamlPackages_latest.oxenstored.x86_64-linux",
+    "openvswitch-dpdk.x86_64-linux",
+    "openvswitch.x86_64-linux",
+    "ovn.x86_64-linux",
+    "perl5Packages.SysVirt.x86_64-linux",
+    "perlPackages.SysVirt.x86_64-linux",
+    "pipework.x86_64-linux",
+    "podman-bootc.x86_64-linux",
+    "prometheus-libvirt-exporter.x86_64-linux",
+    "prosody.x86_64-linux",
+    "python314Packages.guestfs.x86_64-linux",
+    "python314Packages.libvirt-python.x86_64-linux",
+    "python314Packages.xen.x86_64-linux",
+    "python315Packages.guestfs.x86_64-linux",
+    "python315Packages.libvirt-python.x86_64-linux",
+    "python315Packages.xen.x86_64-linux",
+    "qemu_xen.x86_64-linux",
+    "redwax-tool.x86_64-linux",
+    "release-checks",
+    "rubyPackages.ruby-libvirt.x86_64-linux",
+    "rubyPackages_3_4.ruby-libvirt.x86_64-linux",
+    "rubyPackages_4_0.ruby-libvirt.x86_64-linux",
+    "strongswan.x86_64-linux",
+    "strongswanNM.x86_64-linux",
+    "strongswanTNC.x86_64-linux",
+    "strongswanTPM.x86_64-linux",
+    "stubby.x86_64-linux",
+    "unbound-full.x86_64-linux",
+    "unbound-with-systemd.x86_64-linux",
+    "unbound.x86_64-linux",
+    "vagrant.x86_64-linux",
+    "virt-manager.x86_64-linux",
+    "virt-top.x86_64-linux",
+    "virt-v2v.x86_64-linux",
+    "virt-viewer.x86_64-linux",
+    "virtnbdbackup.x86_64-linux",
+    "wownero.x86_64-linux",
+    "xen-guest-agent.x86_64-linux",
+    "xen.x86_64-linux"
+  ],
+  "removed": []
+}
+
+```
+
+So this PR does exactly what we want! :tada:
