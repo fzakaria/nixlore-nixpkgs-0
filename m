@@ -1,23 +1,20 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
-Date: Thu, 10 Dec 2026 20:09:14 +0000
-Message-ID: <600468.rc4878504445@nixpkgs.nixlore.dev>
-In-Reply-To: <600468.patch.91a72fd9aa90@nixpkgs.nixlore.dev>
-References: <600468@nixpkgs.nixlore.dev> <600468.patch.91a72fd9aa90@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 20:09:44 +0000
+Message-ID: <600468.r6287368013@nixpkgs.nixlore.dev>
+In-Reply-To: <600468@nixpkgs.nixlore.dev>
+References: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#discussion_r4878504445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#pullrequestreview-6287368013
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210200914.7DsMocKgOP3xWYCUpC51m4x9xjwIMJP3DMFwJyKnkaE@z>
+Message-ID: <20261210200944.0tb2gFc15_uAexnIMbOnQ8F1OlVb4PYdgNiap9Sgyao@z>
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -12535,6 +12549,20 @@ final: prev: {
->      meta.hydraPlatforms = [ ];
->    };
->  
-> +  nui-components-nvim = buildVimPlugin {
+Changes requested.
 
-This plugin also depends on `nui-nvim`
+Please squash the commits instead of adding `nixpkgs:`
+
+Assisted-by: Claude Code <Claude Opus 5.5>
