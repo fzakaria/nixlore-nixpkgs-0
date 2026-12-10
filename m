@@ -1,44 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] ski: init at 0.7.9
-Date: Sun, 06 Dec 2026 21:05:06 +0000
-Message-ID: <581531.c7464922171@nixpkgs.nixlore.dev>
-In-Reply-To: <581531@nixpkgs.nixlore.dev>
-References: <581531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddx: 1.0.2 -> 1.1.0
+Date: Thu, 10 Dec 2026 05:17:31 +0000
+Message-ID: <600149.r6274209683@nixpkgs.nixlore.dev>
+In-Reply-To: <600149@nixpkgs.nixlore.dev>
+References: <600149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531#issuecomment-7464922171
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600149#pullrequestreview-6274209683
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 581531`
-Commit: [`1e22c45c28fc05c62dcb0bc03f5d58b39f54d08d`](https://github.com/NixOS/nixpkgs/commit/1e22c45c28fc05c62dcb0bc03f5d58b39f54d08d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e22c45c28fc05c62dcb0bc03f5d58b39f54d08d..pull/581531/head))
-Merge: [`09c3b609ce60410b73e3fbb799c2625b38103fe3`](https://github.com/NixOS/nixpkgs/commit/09c3b609ce60410b73e3fbb799c2625b38103fe3)
-
-Triggered by @gaelj (8884632)
-Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/47700045440/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ski
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ski
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
