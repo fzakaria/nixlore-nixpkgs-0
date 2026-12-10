@@ -1,15 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sklearn2pmml: 0.132.0 -> 0.133.1
-Date: Sat, 05 Dec 2026 06:56:16 +0000
-Message-ID: <554560.closed.1796453776@nixpkgs.nixlore.dev>
-In-Reply-To: <554560@nixpkgs.nixlore.dev>
-References: <554560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimagedenoise: modernize
+Date: Thu, 10 Dec 2026 10:06:12 +0000
+Message-ID: <594783.r6277658555@nixpkgs.nixlore.dev>
+In-Reply-To: <594783@nixpkgs.nixlore.dev>
+References: <594783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554560
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594783#pullrequestreview-6277658555
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
