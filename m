@@ -1,59 +1,45 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "alfarel" <alfarelcynthesis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tauon: 1.14.0 -> 1.15.1
-Date: Thu, 10 Dec 2026 17:48:11 +0000
-Message-ID: <600440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tauon: 1.14.0 -> 1.15.1
+Date: Thu, 10 Dec 2026 17:48:12 +0000
+Message-ID: <600440.patch.f234e1e1048f@nixpkgs.nixlore.dev>
+In-Reply-To: <600440@nixpkgs.nixlore.dev>
+References: <600440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440/commits/f234e1e1048f0f1a55e6808b16df8dc24285eec3
 X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commits: https://github.com/Taiko2k/Tauon/compare/v14.0.0...v15.1.1
-Includes v15, v15.1, and v15.1.1 releases:
-
-- https://github.com/Taiko2k/Tauon/releases/tag/v15.0.0
-- https://github.com/Taiko2k/Tauon/releases/tag/v15.1.0
-- https://github.com/Taiko2k/Tauon/releases/tag/v15.1.1
-
-Currently missing the new optional python dep janome, since it isn't yet packaged.
-I'd like to take a look at doing so, it seems to be just raw python (plus maybe a single extra sourceforge fetch), but I'm putting this up now to more easily test the base update.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600440
-base-commit: 9922e198623d2e7da1c406851c7512b925fa689f
+ pkgs/by-name/ta/tauon/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
+index c21f238c3416..c0cfe6e218c8 100644
+--- a/pkgs/by-name/ta/tauon/package.nix
++++ b/pkgs/by-name/ta/tauon/package.nix
+@@ -33,12 +33,12 @@
+   withDiscordRPC ? true,
+ }:
+ let
+-  version = "14.0.0";
++  version = "15.1.1";
+   src = fetchFromGitHub {
+     owner = "Taiko2k";
+     repo = "Tauon";
+     tag = "v${version}";
+-    hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
++    hash = "sha256-zBysTeFC/6m0PYu58P1OPt3cQkaLr+0BaWdUjqSUTKo=";
+   };
+ 
+   lrclib-solver = rustPlatform.buildRustPackage {
+@@ -135,6 +135,7 @@ python3Packages.buildPythonApplication {
+       setproctitle
+       tidalapi
+       unidecode
++      watchdog
+       zeroconf
+     ]
+     ++ lib.optional withDiscordRPC pypresence
