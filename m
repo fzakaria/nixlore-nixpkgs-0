@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pkgs: improve reproducibility
-Date: Thu, 10 Dec 2026 22:45:54 +0000
-Message-ID: <579573.closed.1796942754@nixpkgs.nixlore.dev>
-In-Reply-To: <579573@nixpkgs.nixlore.dev>
-References: <579573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.local-audio-yomichan: fix darwin db init
+Date: Thu, 10 Dec 2026 22:46:11 +0000
+Message-ID: <600400.r6289692193@nixpkgs.nixlore.dev>
+In-Reply-To: <600400@nixpkgs.nixlore.dev>
+References: <600400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579573
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600400#pullrequestreview-6289692193
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: JuneStepp <JuneStepp@users.noreply.github.com>
