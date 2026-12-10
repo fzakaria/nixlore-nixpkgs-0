@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose-cli: 1.60.2 -> 1.63.0
-Date: Thu, 10 Dec 2026 22:28:27 +0000
-Message-ID: <600531.patch.44200be485ac@nixpkgs.nixlore.dev>
-In-Reply-To: <600531@nixpkgs.nixlore.dev>
-References: <600531@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_envision_2.0.1_=E2=86=92_3.1.1?=
+Date: Thu, 10 Dec 2026 22:28:40 +0000
+Message-ID: <415720.c7602588813@nixpkgs.nixlore.dev>
+In-Reply-To: <415720@nixpkgs.nixlore.dev>
+References: <415720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600531/commits/44200be485ac8103122462eb6a66cd9dd31d2143
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415720#issuecomment-7602588813
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goose-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-index 1de65717fb1a..7fa7d86e8f5a 100644
---- a/pkgs/by-name/go/goose-cli/package.nix
-+++ b/pkgs/by-name/go/goose-cli/package.nix
-@@ -33,16 +33,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "goose-cli";
--  version = "1.60.2";
-+  version = "1.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "aaif-goose";
-     repo = "goose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gXk9tnTp9vfL1/9BEJ7TYBZdemAnoc039pMzabRqxhU=";
-+    hash = "sha256-MsE9ApV/svvyJSJBzdimLkjt4U7+9q5m9zOklir+gkM=";
-   };
- 
--  cargoHash = "sha256-vqKRl4qxlHDEqe652BPtfnWvsee/X0rwaFcuY9AoA7Q=";
-+  cargoHash = "sha256-ys0/vgbYbW9gc0SAZySfunDGYLRWZE36ZRGp9fI+MTg=";
- 
-   cargoBuildFlags = [
-     "--bin"
+'envision' has been removed as it has been broken on NixOS
