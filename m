@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nototools: don't check Python metadata
-Date: Thu, 10 Dec 2026 21:07:39 +0000
-Message-ID: <600469.merged.1796936859@nixpkgs.nixlore.dev>
-In-Reply-To: <600469@nixpkgs.nixlore.dev>
-References: <600469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arma3-unix-launcher: 420 -> 461, modernize
+Date: Thu, 10 Dec 2026 21:07:59 +0000
+Message-ID: <599093.r6288302169@nixpkgs.nixlore.dev>
+In-Reply-To: <599093@nixpkgs.nixlore.dev>
+References: <599093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600469
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599093#pullrequestreview-6288302169
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7ff326664ed6d31263050e85d2acde9bc796a79a.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
