@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go: build with 1.25 no longer static for aarch64-linux
-Date: Tue, 03 Nov 2026 19:10:43 +0000
-Message-ID: <465283.c6613065517@nixpkgs.nixlore.dev>
-In-Reply-To: <465283@nixpkgs.nixlore.dev>
-References: <465283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gensio: 3.0.2 -> 3.0.5
+Date: Thu, 10 Dec 2026 20:54:29 +0000
+Message-ID: <600472.c7600140901@nixpkgs.nixlore.dev>
+In-Reply-To: <600472@nixpkgs.nixlore.dev>
+References: <600472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465283#issuecomment-6613065517
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600472#issuecomment-7600140901
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, removing `GO_EXTLINK_ENABLED` fixes this for the `CGO_ENABLED=0` case. Presumably forcing Go to use the external linker when cross-compiling means that it always gets dynamically loaded, while the internal linker is smart enough to not do that. Doesn't change things for `CGO_ENABLED=1` though.
+@NixOS/nixpkgs-merge-bot merge
