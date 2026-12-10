@@ -1,15 +1,31 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuplot: Add info output + add myself as maintainer
-Date: Thu, 10 Dec 2026 20:17:32 +0000
-Message-ID: <487343.merged.1796933852@nixpkgs.nixlore.dev>
-In-Reply-To: <487343@nixpkgs.nixlore.dev>
-References: <487343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Date: Thu, 10 Dec 2026 19:36:48 +0000
+Message-ID: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468
+X-GitHub-Login: lucasbclarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210193648.BkEBlt9tKOGP3NWbMydx7-LDsDSf4TtSphrrKgoyGBA@z>
 
-Merged into master as 5d110ab7ab576c273879ff25f7a6c0980cd1f504.
+Add three new Neovim plugins:
+- [blender.nvim](https://github.com/b0o/blender.nvim)
+- [nui-components.nvim](https://github.com/grapp-dev/nui-components.nvim)
+- [nvim-dap-repl-highlights](https://github.com/LiadOz/nvim-dap-repl-highlights)
+
+`nvim-dap-repl-highlights` includes a custom `buildPhase` to compile the Tree-sitter parser.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- Built on platform:
+ - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600468
+base-commit: 61e691e41124018b15991002d8f6cb8ff5dbba53
