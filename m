@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-server-time: 2.6.0 -> 2.7.0
+Subject: Re: [PATCH 0/1] [release-26.05 backport] nodejs_22: fix flaky test
 Date: Thu, 10 Dec 2026 13:35:11 +0000
-Message-ID: <600350.patch.e2a06d8d1fdc@nixpkgs.nixlore.dev>
-In-Reply-To: <600350@nixpkgs.nixlore.dev>
-References: <600350@nixpkgs.nixlore.dev>
+Message-ID: <600288.r6280830283@nixpkgs.nixlore.dev>
+In-Reply-To: <600288@nixpkgs.nixlore.dev>
+References: <600288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600350/commits/e2a06d8d1fdc7f46ac03f302cf9f35ea6e2b0463
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600288#pullrequestreview-6280830283
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-server-time/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mc/mcp-server-time/package.nix b/pkgs/by-name/mc/mcp-server-time/package.nix
-index fe8fe6108fcc..be8fdd21f689 100644
---- a/pkgs/by-name/mc/mcp-server-time/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-time/package.nix
-@@ -6,7 +6,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-server-time";
--  version = "2.6.0";
-+  version = "2.7.0";
-   pyproject = true;
-   __darwinAllowLocalNetworking = true;
- 
-@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "modelcontextprotocol";
-     repo = "servers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fX12VKFA4fdEaUVCnLjgHtPlReTGIoIUZtxE4NNA5uc=";
-+    hash = "sha256-cqwLeXPUvDR/4HMYhJYJG0Ny4kpKKz8G7nJqIGUkPr4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/time/";
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
