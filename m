@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] turbo-unwrapped: 2.11.13 -> 2.11.14
-Date: Thu, 10 Dec 2026 17:50:01 +0000
-Message-ID: <600443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] turbo-unwrapped: 2.11.13 -> 2.11.14
+Date: Thu, 10 Dec 2026 17:50:02 +0000
+Message-ID: <600443.patch.4478a772fc48@nixpkgs.nixlore.dev>
+In-Reply-To: <600443@nixpkgs.nixlore.dev>
+References: <600443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600443/commits/4478a772fc483e513607714b73c44603f8b57444
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600346.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9e52a5c3d75b28a2c091c752c232a252f269149c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600443
-base-commit: 49c4c77aafe1b524ae7e70ec5f26fe6e72fab7fd
+ pkgs/by-name/tu/turbo-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
+index 1e048c1f0ab8..f0023f77b1dd 100644
+--- a/pkgs/by-name/tu/turbo-unwrapped/package.nix
++++ b/pkgs/by-name/tu/turbo-unwrapped/package.nix
+@@ -17,7 +17,7 @@
+ }:
+ let
+   pname = "turbo-unwrapped";
+-  version = "2.11.13";
++  version = "2.11.14";
+ 
+   ghostty-src = fetchFromGitHub {
+     owner = "ghostty-org";
+@@ -33,10 +33,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "vercel";
+     repo = "turborepo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OoQfMDSp1EE9J2M9Yel1FsXuQwxTLFqR02NQQ6PkYF4=";
++    hash = "sha256-RuDgSFgTS4Ahi4MRQX5802HWHDHaAlZajxyMlgvw+tw=";
+   };
+ 
+-  cargoHash = "sha256-SxMcMDWrIqwVFJWTXCFVYlKmtm8kQMtCq3BNpEI4wxE=";
++  cargoHash = "sha256-9chjITucKCVIY+WFDOwKKSbsaZFRyGvZ4EoYYvzX7xI=";
+ 
+   nativeBuildInputs = [
+     capnproto
