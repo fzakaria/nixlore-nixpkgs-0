@@ -1,19 +1,28 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deadalus: init at 3.0.5
-Date: Thu, 10 Dec 2026 21:15:29 +0000
-Message-ID: <600199.r6288079771@nixpkgs.nixlore.dev>
-In-Reply-To: <600199@nixpkgs.nixlore.dev>
-References: <600199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
+Date: Thu, 10 Dec 2026 21:16:00 +0000
+Message-ID: <600500.rc4879343370@nixpkgs.nixlore.dev>
+In-Reply-To: <600500.patch.cabd46f26e2b@nixpkgs.nixlore.dev>
+References: <600500@nixpkgs.nixlore.dev> <600500.patch.cabd46f26e2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#pullrequestreview-6288079771
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500#discussion_r4879343370
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/printing-firefox-remote.nix b/nixos/tests/printing-firefox-remote.nix
+> @@ -0,0 +1,82 @@
+> +{
+> +  pkgs,
+> +  lib,
+> +  ...
+> +}:
+> +
+> +{
+> +  name = "cups-firefox-print";
 
-Just open your editor, apply the specific changes I’ve marked for you, create a new commit, and then squash or fixup that commit into the original one. It’s not rocket science.
-
-For your information: everything I’m asking for is standard practice. I’m not trying to give you a hard time. I just want to ensure that the next developer who has to work with your package declaration isn’t left staring at a messy, confusing piece of code they can’t understand.
+```suggestion
+  name = "printing-firefox-remote";
+```
