@@ -1,26 +1,17 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: add yarn to maintainers
-Date: Thu, 10 Dec 2026 13:04:56 +0000
-Message-ID: <600247.rc4872734185@nixpkgs.nixlore.dev>
-In-Reply-To: <600247.rc4870339420@nixpkgs.nixlore.dev>
-References: <600247@nixpkgs.nixlore.dev> <600247.rc4870339420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
+Date: Thu, 10 Dec 2026 13:05:35 +0000
+Message-ID: <589077.c7586976932@nixpkgs.nixlore.dev>
+In-Reply-To: <589077@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600247#discussion_r4872734185
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#issuecomment-7586976932
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
-> @@ -35,6 +35,9 @@ buildNpmPackage rec {
->      changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${src.tag}";
->      license = lib.licenses.gpl3Only;
->      platforms = lib.platforms.all;
-> -    maintainers = with lib.maintainers; [ redxtech ];
-> +    maintainers = with lib.maintainers; [
-> +      redxtech
-> +      yarn
-> +    ];
+> My intuition is that I'm almost sure that forbidding quick self merge will lead to a massive decrease in comfort of contributing to nixpkgs because of the lack of hands all around.
 
-So I can merge #570843. I'm an active user of vuetorrent and I keep up with its updates. I also didn't want to duplicate the PR that the auto updater made as it would have a higher chance of getting merged anyways.
+I do quite a lot quick-ish self-merges (hours) on things that are clearly for self-merge, and sometimes there is a reason to rather leave it a couple of days for optics reasons, and I would say that cherry-picking a few branches is not much of a speedbump. More or less by definition, it is not a high-merge-conflict area anyway.
