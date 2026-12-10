@@ -1,17 +1,22 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Efon845939" <Efon845939@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-licenses: drop wrapper
-Date: Tue, 08 Dec 2026 13:12:57 +0000
-Message-ID: <599237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] the-island-of-linux: init at 1.1.2
+Date: Thu, 10 Dec 2026 09:15:30 +0000
+Message-ID: <600246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599237
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246
+X-GitHub-Login: Efon845939
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208131257.y6XWYnoLbxoukUs5Mv_Kg0OgtknjzyVe4mGTt65VL20@z>
+Message-ID: <20261210091530.hLuLVCUZmG4YcRunyJi_Wvc2o-NGlhwSHyfjcIw_VDQ@z>
 
-The wrapper causes issues with programs who need to inspect the original binary. (like #585575)
+Adds `the-island-of-linux` (`1.1.2`), a KDE Plasma 6 Wayland Dynamic Island plasmoid with a native Qt6/KF6 blur & input-mask C++ QML plugin (`libislandglass.so`), PipeWire/Bluetooth/Display controls, and the `island-resource-guard` background monitor.
+
+- Homepage: https://github.com/Efon845939/the-island-of-linux
+- Changelog (`v1.1.2`): https://github.com/Efon845939/the-island-of-linux/releases/tag/v1.1.2
+
+Also registers `Efon845939` in `maintainers/maintainer-list.nix`.
 
 ## Things done
 
@@ -48,5 +53,5 @@ The wrapper causes issues with programs who need to inspect the original binary.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599237
-base-commit: 78f7b0ce7615202564daf1f6c6944393f34fbda0
+GitHub: https://github.com/NixOS/nixpkgs/pull/600246
+base-commit: 402d2096a638424a08d8c7caa3a58b3b3f6dac9c
