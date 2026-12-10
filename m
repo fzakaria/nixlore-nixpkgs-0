@@ -1,15 +1,15 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: varnish (on -darwin)
-Date: Thu, 10 Dec 2026 22:31:44 +0000
-Message-ID: <495368.c7602668598@nixpkgs.nixlore.dev>
-In-Reply-To: <495368@nixpkgs.nixlore.dev>
-References: <495368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypaint: fix build
+Date: Thu, 10 Dec 2026 22:31:48 +0000
+Message-ID: <600361.c7602670248@nixpkgs.nixlore.dev>
+In-Reply-To: <600361@nixpkgs.nixlore.dev>
+References: <600361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495368#issuecomment-7602668598
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600361#issuecomment-7602670248
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure... but its successor, vinyl-cache, is just a new name for the package and still fails in the same way. There's no issue open for that.
+AFAICT, https://github.com/NixOS/nixpkgs/pull/598533 is not ready yet, and this is a small change to fix a build breakage. Merging.
