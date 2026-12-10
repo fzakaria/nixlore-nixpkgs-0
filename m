@@ -1,15 +1,15 @@
-From: "iskhakovt" <iskhakovt@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: add glslc to nativeBuildInputs for Vulkan components
-Date: Tue, 08 Dec 2026 21:46:16 +0000
-Message-ID: <569396.c7532256218@nixpkgs.nixlore.dev>
-In-Reply-To: <569396@nixpkgs.nixlore.dev>
-References: <569396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_7/10.aotriton: add filtered log build log output
+Date: Thu, 10 Dec 2026 07:48:15 +0000
+Message-ID: <598716.c7579099412@nixpkgs.nixlore.dev>
+In-Reply-To: <598716@nixpkgs.nixlore.dev>
+References: <598716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569396#issuecomment-7532256218
-X-GitHub-Login: iskhakovt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598716#issuecomment-7579099412
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1, would be nice to get this merged, as otherwise Vulkan support gets dropped silently
+https://hydra.nixos.org/build/356881366 build passes on hydra.
