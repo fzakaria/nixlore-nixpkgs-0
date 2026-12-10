@@ -1,48 +1,24 @@
-From: "SaltedFishes" <main@saltedfishes.com>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] clash-nyanpasu: make bundled cores optional
-Date: Sun, 29 Nov 2026 12:15:38 +0000
-Message-ID: <595008.patch.3aec72cab6dc@nixpkgs.nixlore.dev>
-In-Reply-To: <595008@nixpkgs.nixlore.dev>
-References: <595008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl9Packages.pgtcl: 3.3.1 -> 3.3.2
+Date: Thu, 10 Dec 2026 09:25:39 +0000
+Message-ID: <599192.r6277044769@nixpkgs.nixlore.dev>
+In-Reply-To: <599192@nixpkgs.nixlore.dev>
+References: <599192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595008/commits/3aec72cab6dc558f59d30162e81ef66cf980d72b
-X-GitHub-Login: SaltedFishesNG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599192#pullrequestreview-6277044769
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129121538.sWd4rgP0KFCsi9eVChHU9W0hpIjZnU5nIy6bbYbsU94@z>
 
----
- pkgs/by-name/cl/clash-nyanpasu/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/cl/clash-nyanpasu/package.nix b/pkgs/by-name/cl/clash-nyanpasu/package.nix
-index 10741fe86ce9..159dbccc8719 100644
---- a/pkgs/by-name/cl/clash-nyanpasu/package.nix
-+++ b/pkgs/by-name/cl/clash-nyanpasu/package.nix
-@@ -31,6 +31,9 @@
-   dbip-country-lite,
-   v2ray-geoip,
-   v2ray-domain-list-community,
-+
-+  withMihomo ? true,
-+  withClashRs ? true,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clash-nyanpasu";
-@@ -168,8 +171,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-     # Add the binary files required at runtime to replace the include binary files previously prohibited in preBuild
-     ln -s ${lib.getExe finalAttrs.passthru.nyanpasu-service} "$out/bin/nyanpasu-service"
-+  ''
-+  + lib.optionalString withMihomo ''
-     ln -s ${mihomo}/bin/mihomo $out/bin/mihomo
-+  ''
-+  + lib.optionalString withClashRs ''
-     ln -s ${clash-rs}/bin/clash-rs $out/bin/clash-rs
-+  ''
-+  + ''
-     mkdir -p $out/lib/Clash\ Nyanpasu/resources
-     ln -s ${dbip-country-lite.mmdb} $out/lib/Clash\ Nyanpasu/resources/Country.mmdb
-     ln -s ${v2ray-geoip}/share/v2ray/geoip.dat $out/lib/Clash\ Nyanpasu/resources/geoip.dat
+Approved
+
+Checked
+- [x] Upstream changes: no breaking changes
+- [x] Package builds successfully on x86_64 linux: `nix build github:r-ryantm/nixpkgs/bd7f1cfe8615e274a8d9c3214fb26bbed2e00413#python3Packages.renault-api`
+- [x] Diff is version and hashes only
+
+Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
