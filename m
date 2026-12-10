@@ -1,18 +1,37 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Thu, 10 Dec 2026 13:33:50 +0000
-Message-ID: <587981.rc4873107712@nixpkgs.nixlore.dev>
-In-Reply-To: <587981.rc4762578360@nixpkgs.nixlore.dev>
-References: <587981@nixpkgs.nixlore.dev> <587981.rc4762578360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ocamlPackages.superbol-studio-oss: 1.0.0 -> 1.1.0
+Date: Thu, 10 Dec 2026 13:34:18 +0000
+Message-ID: <600306.c7587749986@nixpkgs.nixlore.dev>
+In-Reply-To: <600306@nixpkgs.nixlore.dev>
+References: <600306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4873107712
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600306#issuecomment-7587749986
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/playit.nix b/nixos/tests/playit.nix
+```nix
+# flake.nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/backport-594848-to-release-26.11";
+  };
+  outputs = inputs: {
+    packages = builtins.mapAttrs (
+      system: pkgs: with pkgs; {
+        default = vscode-with-extensions.override {
+          vscode = vscodium;
+          vscodeExtensions = [
+            vscode-extensions.ocamlpro.superbol
+            vscode-extensions.jacqueslucke.gcov-viewer
+          ];
+        };
+      }
+    ) inputs.nixpkgs.legacyPackages;
+  };
+}
+```
 
-The mock tests that secrets can be read and that `certs` folder is writable. I think it's better than nothing, but it can also be viewed as us testing systemd and not worth the maintenance. 
-Let me know what you think.
+Autocompletions work in COBOL files.
