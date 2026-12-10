@@ -1,55 +1,43 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtools: install example config file
-Date: Thu, 10 Dec 2026 17:25:33 +0000
-Message-ID: <600431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtools: install example config file
+Date: Thu, 10 Dec 2026 17:25:34 +0000
+Message-ID: <600431.patch.9d48e9b30ff9@nixpkgs.nixlore.dev>
+In-Reply-To: <600431@nixpkgs.nixlore.dev>
+References: <600431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600431/commits/9d48e9b30ff94fa46e7d7e30ed355ba725ff1f4a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the issue brought up in https://github.com/NixOS/nixpkgs/pull/600061#pullrequestreview-6274604961
+fixes the issue brought up in
+https://github.com/NixOS/nixpkgs/pull/600061#pullrequestreview-6274604961
 
 Some man pages reference $out/etc/mtools.conf which didn't exist before this.
 
-i looked into the source code and concluded that the Makefile doesn't try to install the example config file at any point, so i did it manually in `postInstall`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+i looked into the source code and concluded that the Makefile doesn't try
+to install the example config file at any point, so i did it manually in
+`postInstall`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600431
-base-commit: 93c59f76989a8c6d2f8018e02e81949a1e17826a
+ pkgs/by-name/mt/mtools/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/mt/mtools/package.nix b/pkgs/by-name/mt/mtools/package.nix
+index 083aa524c362..2e0b74081f19 100644
+--- a/pkgs/by-name/mt/mtools/package.nix
++++ b/pkgs/by-name/mt/mtools/package.nix
+@@ -32,6 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  # install example config file
++  # mtools(1) and mtools(5) reference the file so it should exist
++  postInstall = ''
++    install -Dm444 mtools.conf -t $out/etc/
++  '';
++
+   passthru = {
+     updateScript = ./update.sh;
+   };
