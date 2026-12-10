@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speedify: 16.7.0-12928 -> 17.3.0-12956, add updateScript
-Date: Thu, 10 Dec 2026 21:24:36 +0000
-Message-ID: <599033.r6288526992@nixpkgs.nixlore.dev>
-In-Reply-To: <599033@nixpkgs.nixlore.dev>
-References: <599033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 2.4.0 -> 2.5.0
+Date: Thu, 10 Dec 2026 21:25:07 +0000
+Message-ID: <589761.r6288548470@nixpkgs.nixlore.dev>
+In-Reply-To: <589761@nixpkgs.nixlore.dev>
+References: <589761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599033#pullrequestreview-6288526992
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589761#pullrequestreview-6288548470
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for writing an update script, just one small tweak to use stable commands :)
+Approved.
+
+Reviewed-by: supermarin <supermarin@users.noreply.github.com>
