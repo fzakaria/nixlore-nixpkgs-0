@@ -1,30 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ser2net: 4.6.7 -> 4.6.10
-Date: Thu, 10 Dec 2026 09:46:58 +0000
-Message-ID: <600013.c7581905373@nixpkgs.nixlore.dev>
-In-Reply-To: <600013@nixpkgs.nixlore.dev>
-References: <600013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcu: 1.1.128 -> 1.1.132
+Date: Thu, 10 Dec 2026 09:39:12 +0000
+Message-ID: <600257.patch.1bd312936c48@nixpkgs.nixlore.dev>
+In-Reply-To: <600257@nixpkgs.nixlore.dev>
+References: <600257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600013#issuecomment-7581905373
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600257/commits/1bd312936c48598527b288fe55b404705be168d4
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210093912.AuSByovdqKA9zjOq7SV9W3Bt6SzhWRR-8Xaq23gPXr4@z>
 
-@Emantor wants to merge this PR.
+---
+ pkgs/by-name/bc/bcu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Emantor is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Emantor is a maintainer of all touched packages on the release-26.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+diff --git a/pkgs/by-name/bc/bcu/package.nix b/pkgs/by-name/bc/bcu/package.nix
+index bab3a3d63232..a7eee2c149a5 100644
+--- a/pkgs/by-name/bc/bcu/package.nix
++++ b/pkgs/by-name/bc/bcu/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bcu";
+-  version = "1.1.128";
++  version = "1.1.132";
+ 
+   src = fetchFromGitHub {
+     owner = "nxp-imx";
+     repo = "bcu";
+     tag = "bcu_${finalAttrs.version}";
+-    hash = "sha256-8q9xJYEZfyC8ETNi3q8YQOtBGMmI4EQLp7LKxPaU65Q=";
++    hash = "sha256-p2bbh75VgFi2X2eCBlMbrcK9e9zMVloFCdHihXxyeI8=";
+   };
+ 
+   patches = [ ./darwin-install.patch ];
