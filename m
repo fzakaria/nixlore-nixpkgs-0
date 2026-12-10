@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tusk: switch to finalAttrs, inline let bindings
-Date: Thu, 10 Dec 2026 19:13:50 +0000
-Message-ID: <589655.merged.1796930030@nixpkgs.nixlore.dev>
-In-Reply-To: <589655@nixpkgs.nixlore.dev>
-References: <589655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
+Date: Thu, 10 Dec 2026 19:14:11 +0000
+Message-ID: <540863.r6286536654@nixpkgs.nixlore.dev>
+In-Reply-To: <540863@nixpkgs.nixlore.dev>
+References: <540863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589655
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#pullrequestreview-6286536654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 891cc5694ed34f6a33661505fd6a8f08d96d28c5.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
