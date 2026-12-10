@@ -1,51 +1,50 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "David Morgan" <djm_uk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datadog-pup: 2.7.3 -> 3.2.0
-Date: Thu, 10 Dec 2026 17:40:15 +0000
-Message-ID: <600438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datadog-pup: 2.7.3 -> 3.2.0
+Date: Thu, 10 Dec 2026 17:40:16 +0000
+Message-ID: <600438.patch.1619278276f9@nixpkgs.nixlore.dev>
+In-Reply-To: <600438@nixpkgs.nixlore.dev>
+References: <600438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600438/commits/1619278276f99d4d3bd9c82d5eb0d77757ec7e58
 X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update datadog-pup to the latest version, and fix a newly failing test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600438
-base-commit: ef9be39c81eb7973d6f04b79f4e2ab9d0f72393b
+ pkgs/by-name/da/datadog-pup/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/da/datadog-pup/package.nix b/pkgs/by-name/da/datadog-pup/package.nix
+index c9e1ea723b5b..17f8ca82b4ce 100644
+--- a/pkgs/by-name/da/datadog-pup/package.nix
++++ b/pkgs/by-name/da/datadog-pup/package.nix
+@@ -15,7 +15,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "datadog-pup";
+-  version = "2.7.3";
++  version = "3.2.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -23,14 +23,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "DataDog";
+     repo = "pup";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZM3z9pWpbLewqrBdWCp4+myailrJf4NOo7QT4hGHH9Y=";
++    hash = "sha256-B2GdEYgqOFNG5BrBI8PDFB4IWFv9fSCqqKUYrjSjvFE=";
+   };
+ 
+-  cargoHash = "sha256-VYYkwZ4bOoSUWr7XFFpc/485VUuNg4ABtr1te5bWiNA=";
++  cargoHash = "sha256-zZV93LAnP6uuiLWWN0sFevth8ytIBuxJbzpc+9L+3Ug=";
+ 
+   postPatch = ''
+-    # Set SSL_CERT_FILE again after clearing the environment in this test, otherwise it fails
+-    substituteInPlace tests/governance_cli.rs \
++    # Set SSL_CERT_FILE again after clearing the environment in these test, otherwise they fail
++    substituteInPlace tests/governance_cli.rs tests/local_discovery_cli.rs \
+       --replace-fail '.env_clear()' '.env_clear().env("SSL_CERT_FILE", std::env::var("SSL_CERT_FILE").unwrap_or_default())'
+   '';
+ 
