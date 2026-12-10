@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] shairport-sync-airplay2: 5.6.3 -> 5.8.2
-Date: Thu, 10 Dec 2026 17:21:30 +0000
-Message-ID: <600429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shairport-sync-airplay2: 5.6.3 -> 5.8.1
+Date: Thu, 10 Dec 2026 17:21:31 +0000
+Message-ID: <600429.patch.8d4e6f7ba0e9@nixpkgs.nixlore.dev>
+In-Reply-To: <600429@nixpkgs.nixlore.dev>
+References: <600429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600429/commits/8d4e6f7ba0e9269510a2920dfcdc13daac853d3d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599974.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d2a257ce41f96cf0f9f2d1fa663dbef6f6fa69a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600429
-base-commit: 9ec401a35d7eded1ed9f749af22d121e6ea4540b
+ pkgs/by-name/sh/shairport-sync/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shairport-sync/package.nix b/pkgs/by-name/sh/shairport-sync/package.nix
+index 57a7f4a29ede..4bf9b35e326c 100644
+--- a/pkgs/by-name/sh/shairport-sync/package.nix
++++ b/pkgs/by-name/sh/shairport-sync/package.nix
+@@ -57,13 +57,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shairport-sync";
+-  version = "5.6.3";
++  version = "5.8.1";
+ 
+   src = fetchFromGitHub {
+     repo = "shairport-sync";
+     owner = "mikebrady";
+     tag = finalAttrs.version;
+-    hash = "sha256-HcBRsByJ1efl84AkVu3QIYYH8OF1dLYBZsJz2NSoPT4=";
++    hash = "sha256-7RtViY+WAGxI3esCP7fzQC3a5JR61e9+yV7yGXyCkiI=";
+   };
+ 
+   nativeBuildInputs = [
