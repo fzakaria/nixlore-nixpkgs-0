@@ -1,12 +1,12 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
-Date: Thu, 10 Dec 2026 20:06:15 +0000
-Message-ID: <600468.rc4878467181@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 20:07:05 +0000
+Message-ID: <600468.rc4878477101@nixpkgs.nixlore.dev>
 In-Reply-To: <600468.patch.91a72fd9aa90@nixpkgs.nixlore.dev>
 References: <600468@nixpkgs.nixlore.dev> <600468.patch.91a72fd9aa90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#discussion_r4878467181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#discussion_r4878477101
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,12 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  nvim-dap-repl-highlights = super.nvim-dap-repl-highlights.overrideAttrs (old: {
+> +    buildPhase = ''
 
 ```suggestion
-  nvim-dap-repl-highlights = super.nvim-dap-repl-highlights.overrideAttrs {
+    dependencies = with self; [
+      nvim-dap
+      nvim-treesitter
+    ];
+    buildPhase = ''
 ```
