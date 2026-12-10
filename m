@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shairport-sync-airplay2: 5.6.3 -> 5.8.2
-Date: Thu, 10 Dec 2026 17:21:34 +0000
-Message-ID: <599974.c7594312587@nixpkgs.nixlore.dev>
-In-Reply-To: <599974@nixpkgs.nixlore.dev>
-References: <599974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.4.9 -> 19.4.11
+Date: Thu, 10 Dec 2026 17:22:58 +0000
+Message-ID: <600411.r6284748444@nixpkgs.nixlore.dev>
+In-Reply-To: <600411@nixpkgs.nixlore.dev>
+References: <600411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599974#issuecomment-7594312587
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600411#pullrequestreview-6284748444
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #600429
+Approved.
+
+Reviewed-by: Malix-Labs <Malix-Labs@users.noreply.github.com>
