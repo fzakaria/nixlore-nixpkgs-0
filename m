@@ -1,35 +1,44 @@
 From: "rozodru" <rozodru@andmc.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add rozodru
-Date: Thu, 10 Dec 2026 15:26:53 +0000
-Message-ID: <600374.patch.df598220c2ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tetrio-desktop: 10 -> 11
+Date: Thu, 10 Dec 2026 15:26:54 +0000
+Message-ID: <600374.patch.781c422d4bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <600374@nixpkgs.nixlore.dev>
 References: <600374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600374/commits/df598220c2bae1e18fdc74aa713dff9b08d62f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600374/commits/781c422d4bc18fe8d3916d9268ba4a936a277df5
 X-GitHub-Login: rozoandmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://tetr.io/about/desktop/history/
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/te/tetrio-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3c40525263db..72c904ad54f8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -26163,6 +26163,12 @@
-     githubId = 1942810;
-     name = "Christian Ulrich";
+diff --git a/pkgs/by-name/te/tetrio-desktop/package.nix b/pkgs/by-name/te/tetrio-desktop/package.nix
+index df6ddd4381e4..ddb4235319b6 100644
+--- a/pkgs/by-name/te/tetrio-desktop/package.nix
++++ b/pkgs/by-name/te/tetrio-desktop/package.nix
+@@ -15,17 +15,17 @@
+ let
+   inherit (stdenv.hostPlatform) isDarwin system;
+ 
+-  version = "10";
++  version = "11";
+ 
+   srcs = {
+     x86_64-linux = fetchzip {
+       url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup.deb";
+-      hash = "sha256-2FtFCajNEj7O8DGangDecs2yeKbufYLx1aZb3ShnYvw=";
++      hash = "sha256-/PYQXtzcIdAdJGycrrRDSsNPmPHehOGdFY2YdVv02Lc=";
+       nativeBuildInputs = [ dpkg ];
+     };
+     aarch64-darwin = fetchurl {
+       url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup%20arm64.dmg";
+-      hash = "sha256-PbK9XEynpii35p6DQYiPbaRM4guPazWd5N4Dr2O4H24=";
++      hash = "sha256-muqL1GUM27XdPzeFpYfOjXvuD7V0i5RsIMcxb3nmwm8=";
+     };
    };
-+  rozodru = {
-+    email = "rozodru@andmc.ca";
-+    github = "rozoandmc";
-+    githubId = 223504707;
-+    name = "Andrew McManus";
-+  };
-   rpearce = {
-     email = "me@robertwpearce.com";
-     github = "rpearce";
+ in
