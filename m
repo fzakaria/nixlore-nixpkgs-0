@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obfs4: 0.10.0 -> 0.10.1
-Date: Thu, 10 Dec 2026 20:06:50 +0000
-Message-ID: <600462.merged.1796933210@nixpkgs.nixlore.dev>
-In-Reply-To: <600462@nixpkgs.nixlore.dev>
-References: <600462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] obfs4: 0.10.0 -> 0.10.1
+Date: Thu, 10 Dec 2026 20:07:13 +0000
+Message-ID: <600478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600462
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600478
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61e691e41124018b15991002d8f6cb8ff5dbba53.
+Bot-based backport to `release-26.11`, triggered by a label in #600462.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600478
+base-commit: 192c98752c042cecb5eddca0a708b8adb11b605f
