@@ -1,191 +1,179 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.meteorjson: init at 3.13.0
-Date: Thu, 10 Dec 2026 19:07:31 +0000
-Message-ID: <600461.patch.43a443d34190@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.orjson: turn into wrapper around meteorjson
+Date: Thu, 10 Dec 2026 19:07:32 +0000
+Message-ID: <600461.patch.44fb219dcc3e@nixpkgs.nixlore.dev>
 In-Reply-To: <600461@nixpkgs.nixlore.dev>
 References: <600461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461/commits/43a443d34190631f6e6b51f626db35812f1aeb96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461/commits/44fb219dcc3e0787f663e65b2752834babc7cddd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../meteorjson-orjson/default.nix             | 35 +++++++++
- .../meteorjson/cross-arch-compat.patch        | 26 +++++++
- .../python-modules/meteorjson/default.nix     | 73 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +
- 4 files changed, 138 insertions(+)
- create mode 100644 pkgs/development/python-modules/meteorjson-orjson/default.nix
- create mode 100644 pkgs/development/python-modules/meteorjson/cross-arch-compat.patch
- create mode 100644 pkgs/development/python-modules/meteorjson/default.nix
+ .../python-modules/meteorjson/default.nix     |  6 ++
+ .../orjson/cross-arch-compat.patch            | 26 -------
+ .../python-modules/orjson/default.nix         | 75 ++++---------------
+ 3 files changed, 19 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/orjson/cross-arch-compat.patch
 
-diff --git a/pkgs/development/python-modules/meteorjson-orjson/default.nix b/pkgs/development/python-modules/meteorjson-orjson/default.nix
-new file mode 100644
-index 000000000000..59a55720092f
---- /dev/null
-+++ b/pkgs/development/python-modules/meteorjson-orjson/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  buildPythonPackage,
-+  meteorjson,
-+  pyprojectVersionPatchHook,
-+  uv-build,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "meteorjson-orjson";
-+  inherit (meteorjson) version src;
-+  pyproject = true;
-+
-+  sourceRoot = "${finalAttrs.src.name}/orjson-compat";
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.13.13,<0.14' uv_build
-+  '';
-+
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
-+
-+  build-system = [ uv-build ];
-+
-+  dependencies = [ meteorjson ];
-+
-+  pythonImportsCheck = [ "_meteorjson_orjson" ];
-+
-+  meta = {
-+    description = "Opt-in orjson import compatibility for meteorjson";
-+    homepage = "https://github.com/trailofbits/meteorjson/tree/main/orjson-compat";
-+    inherit (meteorjson.meta) changelog license maintainers;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/meteorjson/cross-arch-compat.patch b/pkgs/development/python-modules/meteorjson/cross-arch-compat.patch
-new file mode 100644
-index 000000000000..a77ce8895e87
---- /dev/null
-+++ b/pkgs/development/python-modules/meteorjson/cross-arch-compat.patch
-@@ -0,0 +1,26 @@
-+diff --git a/src/ffi/pystrref/mod.rs b/src/ffi/pystrref/mod.rs
-+index 1f6f367..02c3277 100644
-+--- a/src/ffi/pystrref/mod.rs
-++++ b/src/ffi/pystrref/mod.rs
-+@@ -1,7 +1,7 @@
-+ // SPDX-License-Identifier: MPL-2.0
-+ // Copyright ijl (2026)
-+ 
-+-#[cfg(feature = "avx512")]
-++#[cfg(all(feature = "avx512", target_arch = "x86_64"))]
-+ #[cfg(CPython)]
-+ mod avx512;
-+ mod object;
-+diff --git a/src/ffi/pystrref/object.rs b/src/ffi/pystrref/object.rs
-+index 69069fa..a5056be 100644
-+--- a/src/ffi/pystrref/object.rs
-++++ b/src/ffi/pystrref/object.rs
-+@@ -32,7 +32,7 @@ static mut STR_CREATE_FN: StrDeserializer = super::scalar::str_impl_kind_scalar;
-+ 
-+ pub fn set_str_create_fn() {
-+     unsafe {
-+-        #[cfg(all(CPython, feature = "avx512"))]
-++        #[cfg(all(CPython, feature = "avx512", target_arch = "x86_64"))]
-+         if std::is_x86_feature_detected!("avx512vl") {
-+             STR_CREATE_FN = super::avx512::create_str_impl_avx512vl;
-+         }
 diff --git a/pkgs/development/python-modules/meteorjson/default.nix b/pkgs/development/python-modules/meteorjson/default.nix
-new file mode 100644
-index 000000000000..8ad10adb676e
---- /dev/null
+index 8ad10adb676e..6f78461e3dcb 100644
+--- a/pkgs/development/python-modules/meteorjson/default.nix
 +++ b/pkgs/development/python-modules/meteorjson/default.nix
-@@ -0,0 +1,73 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
+@@ -4,9 +4,11 @@
+   lib,
+   meteorjson-orjson,
+   numpy,
++  orjson,
+   pendulum,
+   psutil,
+   pytestCheckHook,
++  python,
+   python-dateutil,
+   pytz,
+   rustPlatform,
+@@ -55,6 +57,10 @@ buildPythonPackage (finalAttrs: {
+     pytz
+   ];
+ 
++  passthru = {
++    inherit (orjson.passthru) tests;
++  };
++
+   meta = {
+     changelog = "https://github.com/trailofbits/meteorjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Fast Python JSON library";
+diff --git a/pkgs/development/python-modules/orjson/cross-arch-compat.patch b/pkgs/development/python-modules/orjson/cross-arch-compat.patch
+deleted file mode 100644
+index a77ce8895e87..000000000000
+--- a/pkgs/development/python-modules/orjson/cross-arch-compat.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/src/ffi/pystrref/mod.rs b/src/ffi/pystrref/mod.rs
+-index 1f6f367..02c3277 100644
+---- a/src/ffi/pystrref/mod.rs
+-+++ b/src/ffi/pystrref/mod.rs
+-@@ -1,7 +1,7 @@
+- // SPDX-License-Identifier: MPL-2.0
+- // Copyright ijl (2026)
+- 
+--#[cfg(feature = "avx512")]
+-+#[cfg(all(feature = "avx512", target_arch = "x86_64"))]
+- #[cfg(CPython)]
+- mod avx512;
+- mod object;
+-diff --git a/src/ffi/pystrref/object.rs b/src/ffi/pystrref/object.rs
+-index 69069fa..a5056be 100644
+---- a/src/ffi/pystrref/object.rs
+-+++ b/src/ffi/pystrref/object.rs
+-@@ -32,7 +32,7 @@ static mut STR_CREATE_FN: StrDeserializer = super::scalar::str_impl_kind_scalar;
+- 
+- pub fn set_str_create_fn() {
+-     unsafe {
+--        #[cfg(all(CPython, feature = "avx512"))]
+-+        #[cfg(all(CPython, feature = "avx512", target_arch = "x86_64"))]
+-         if std::is_x86_feature_detected!("avx512vl") {
+-             STR_CREATE_FN = super::avx512::create_str_impl_avx512vl;
+-         }
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 52c6d9d67991..67cc84e850da 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -1,21 +1,7 @@
+ {
+   lib,
+-  stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-
+-  # build-system
+-  rustPlatform,
+-
+-  # native dependencies
+-  libiconv,
+-
+-  # tests
+-  numpy,
+-  psutil,
+-  pytestCheckHook,
+-  python-dateutil,
+-  pytz,
 +  meteorjson-orjson,
-+  numpy,
-+  pendulum,
-+  psutil,
-+  pytestCheckHook,
-+  python-dateutil,
-+  pytz,
-+  rustPlatform,
-+  stdenv,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "meteorjson";
-+  version = "3.13.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "trailofbits";
-+    repo = "meteorjson";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NqBn9pSzHWKkMtzb1Ck7KUdK+Ea/t4bvIbz2vuGrqnU=";
-+  };
-+
-+  patches = [
-+    # fix missing target_arch checks for avx512 feature
-+    ./cross-arch-compat.patch
-+  ];
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-UsBdRcU6YmRNJOQ9KPR182Xvf3cLsyNrt3Jnp6Y2JLQ=";
-+  };
-+
-+  nativeBuildInputs = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+  ];
-+
-+  optional-dependencies = {
-+    orjson = [ meteorjson-orjson ];
-+  };
-+
-+  pythonImportsCheck = [ "meteorjson" ];
-+
-+  nativeCheckInputs = [
-+    numpy
-+    pendulum
-+    psutil
-+    pytestCheckHook
-+    python-dateutil
-+    pytz
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/trailofbits/meteorjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    description = "Fast Python JSON library";
-+    homepage = "https://github.com/trailofbits/meteorjson";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        mpl20
-+        (OR [
-+          asl20
-+          mit
-+        ])
-+      ];
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9ca0ab1d53c..dff5ad5e879e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10886,6 +10886,10 @@ self: super: with self; {
++  mkPythonMetaPackage,
  
-   meteofrance-api = callPackage ../development/python-modules/meteofrance-api { };
+   # for passthru.tests
+   falcon,
+@@ -25,44 +11,11 @@
+   ufolib2,
+ }:
  
-+  meteorjson = callPackage ../development/python-modules/meteorjson { };
-+
-+  meteorjson-orjson = callPackage ../development/python-modules/meteorjson-orjson { };
-+
-   meteoswiss-async = callPackage ../development/python-modules/meteoswiss-async { };
+-buildPythonPackage (finalAttrs: {
++mkPythonMetaPackage {
+   pname = "orjson";
+-  version = "3.13.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "ijl";
+-    repo = "orjson";
+-    tag = finalAttrs.version;
+-    hash = "sha256-AFHhZWHDAmSH1TFm4YOnUCpXaAmTgbjPus3GnMTSqA4=";
+-  };
+-
+-  patches = [
+-    # fix missing target_arch checks for avx512 feature
+-    ./cross-arch-compat.patch
+-  ];
++  inherit (meteorjson-orjson) version;
  
-   methodtools = callPackage ../development/python-modules/methodtools { };
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) pname version src;
+-    hash = "sha256-2D+P3TyJkJuLexikbwJZ9Og9dIoQVEKTtIp3xPT2VYM=";
+-  };
+-
+-  nativeBuildInputs = with rustPlatform; [
+-    cargoSetupHook
+-    maturinBuildHook
+-  ];
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+-
+-  nativeCheckInputs = [
+-    numpy
+-    psutil
+-    pytestCheckHook
+-    python-dateutil
+-    pytz
+-  ];
+-
+-  pythonImportsCheck = [ "orjson" ];
++  dependencies = [ meteorjson-orjson ];
+ 
+   passthru.tests = {
+     inherit
+@@ -75,14 +28,12 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
+-    homepage = "https://github.com/ijl/orjson";
+-    changelog = "https://github.com/ijl/orjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    license = with lib.licenses; [
+-      asl20
+-      mit
+-    ];
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ misuzu ];
++    inherit (meteorjson-orjson.meta)
++      changelog
++      description
++      homepage
++      license
++      maintainers
++      ;
+   };
+-})
++}
