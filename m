@@ -1,52 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf: 36.2 -> 37.0
-Date: Thu, 10 Dec 2026 08:54:08 +0000
-Message-ID: <600238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf: 36.2 -> 37.0
+Date: Thu, 10 Dec 2026 08:54:09 +0000
+Message-ID: <600238.patch.e3a6c38c8c00@nixpkgs.nixlore.dev>
+In-Reply-To: <600238@nixpkgs.nixlore.dev>
+References: <600238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600238/commits/e3a6c38c8c0022f5918c5b75bcde13043d0f4bcb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/protocolbuffers/protobuf/compare/v36.2...v37.0
+
 Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v37.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600238
-base-commit: 43575e09f6745f363be4170b690ae9ef1f49c49b
+ pkgs/development/python-modules/protobuf/7.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/protobuf/7.nix b/pkgs/development/python-modules/protobuf/7.nix
+index 2d407bc45ce1..19cefbca9685 100644
+--- a/pkgs/development/python-modules/protobuf/7.nix
++++ b/pkgs/development/python-modules/protobuf/7.nix
+@@ -9,12 +9,12 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "protobuf";
+-  version = "7.36.2";
++  version = "7.37.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-SX0EY/8zFmgdpsC56NBstGXWGrzgC2E6tCImF1ZE0bs=";
++    hash = "sha256-DYBZDMTZp7DvllN/6eTctavJIZ7qEcjx21kVaUCo6mg=";
+   };
+ 
+   build-system = [ setuptools ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93e60fc846fa..e4072adac12c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5898,7 +5898,7 @@ with pkgs;
+ 
+   # this version should align with the static protobuf version linked into python3.pkgs.tensorflow
+   # $ nix-shell -I nixpkgs=$(git rev-parse --show-toplevel) -p python3.pkgs.tensorflow --run "python3 -c 'import google.protobuf; print(google.protobuf.__version__)'"
+-  protobuf = protobuf_36;
++  protobuf = protobuf_37;
+ 
+   inherit
+     ({
