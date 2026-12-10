@@ -1,20 +1,37 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: 1.27.1 -> 1.32.0
-Date: Tue, 01 Dec 2026 17:22:15 +0000
-Message-ID: <547208.r6136365927@nixpkgs.nixlore.dev>
-In-Reply-To: <547208@nixpkgs.nixlore.dev>
-References: <547208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.14.1 -> 1.15.0
+Date: Thu, 10 Dec 2026 10:44:12 +0000
+Message-ID: <600245.c7583348259@nixpkgs.nixlore.dev>
+In-Reply-To: <600245@nixpkgs.nixlore.dev>
+References: <600245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547208#pullrequestreview-6136365927
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600245#issuecomment-7583348259
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201172215.fIm7i0l4DipbDASU9w2aZDLcAwGjHJgGeJTmvevM0cI@z>
 
-Changes requested.
+## `nixpkgs-review` result
 
-Upstream repo 404s. Apparently this has been the case for the past ~2 weeks now: https://github.com/onnx/onnx/issues/8842. Blocking to avoid an accidental merge in case anyone has a cached version of the source.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
 
-https://github.com/microsoft/onnxruntime
+Command: `nixpkgs-review pr 600245`
+Commit: [`74c3597bbdcd2f43820a91c69f0a2286c67df419`](https://github.com/NixOS/nixpkgs/commit/74c3597bbdcd2f43820a91c69f0a2286c67df419) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74c3597bbdcd2f43820a91c69f0a2286c67df419..pull/600245/head))
+Merge: [`423b7353e9f51cd342c8a77a05241632c9260b97`](https://github.com/NixOS/nixpkgs/commit/423b7353e9f51cd342c8a77a05241632c9260b97)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/48526995209/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- backrest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- backrest
