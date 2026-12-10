@@ -1,32 +1,47 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mkGoDerivation: install PATENTS file
-Date: Tue, 08 Dec 2026 13:13:29 +0000
-Message-ID: <599238.patch.d90075fbe470@nixpkgs.nixlore.dev>
-In-Reply-To: <599238@nixpkgs.nixlore.dev>
-References: <599238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mistral-vibe: 3.1.5 -> 3.2.2
+Date: Thu, 10 Dec 2026 10:13:23 +0000
+Message-ID: <600018.c7582579145@nixpkgs.nixlore.dev>
+In-Reply-To: <600018@nixpkgs.nixlore.dev>
+References: <600018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599238/commits/d90075fbe470058bab9dd5a61c8dfadc246f03ab
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600018#issuecomment-7582579145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
----
- pkgs/development/compilers/go/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
-index f8774eeb5f52..7c6fe7811be3 100644
---- a/pkgs/development/compilers/go/generic.nix
-+++ b/pkgs/development/compilers/go/generic.nix
-@@ -167,7 +167,7 @@ lib.extendMkDerivation {
-       installPhase = ''
-         runHook preInstall
-         mkdir -p $out/share/go
--        cp -a bin pkg src lib misc api doc go.env VERSION LICENSE $out/share/go
-+        cp -a bin pkg src lib misc api doc go.env VERSION LICENSE PATENTS $out/share/go
-         mkdir -p $out/bin
-         ln -s $out/share/go/bin/* $out/bin
-         runHook postInstall
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600018`
+Commit: `5b5ed1e934e15c868b67fbcb9c5b41c6c54b6cfe`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.agent-client-protocol
+- python313Packages.agent-client-protocol
+- mistral-vibe
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.agent-client-protocol
+- python313Packages.agent-client-protocol
+- mistral-vibe
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- python313Packages.agent-client-protocol
+- python314Packages.agent-client-protocol
+- mistral-vibe
