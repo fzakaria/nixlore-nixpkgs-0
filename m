@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] onyx: copy desktop item to package
-Date: Thu, 10 Dec 2026 19:34:44 +0000
-Message-ID: <600467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onyx: copy desktop item to package
+Date: Thu, 10 Dec 2026 19:34:45 +0000
+Message-ID: <600467.patch.9c5285d7bbdc@nixpkgs.nixlore.dev>
+In-Reply-To: <600467@nixpkgs.nixlore.dev>
+References: <600467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600467/commits/9c5285d7bbdc69769f8ab544685b7c66a70a2b9d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599768.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0aed49ecf9c9afb81e59ba8d925e882a41845584)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600467
-base-commit: 192c98752c042cecb5eddca0a708b8adb11b605f
+ pkgs/by-name/on/onyx/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/on/onyx/package.nix b/pkgs/by-name/on/onyx/package.nix
+index 17ffc459d714..39a4abd30381 100644
+--- a/pkgs/by-name/on/onyx/package.nix
++++ b/pkgs/by-name/on/onyx/package.nix
+@@ -1,4 +1,5 @@
+ {
++  copyDesktopItems,
+   fetchFromGitHub,
+   flutter335,
+   lib,
+@@ -23,6 +24,10 @@ flutter335.buildFlutterApplication rec {
+     libsecret
+   ];
+ 
++  nativeBuildInputs = [
++    copyDesktopItems
++  ];
++
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+ 
+   gitHashes = {
