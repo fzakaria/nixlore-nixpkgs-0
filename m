@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-scene-as-transition: 1.1.1 -> 1.3.1; modernise
-Date: Thu, 10 Dec 2026 03:09:58 +0000
-Message-ID: <591724.r6273105766@nixpkgs.nixlore.dev>
-In-Reply-To: <591724@nixpkgs.nixlore.dev>
-References: <591724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 3.15.2 -> 3.15.3
+Date: Thu, 10 Dec 2026 03:10:24 +0000
+Message-ID: <589197.merged.1796872224@nixpkgs.nixlore.dev>
+In-Reply-To: <589197@nixpkgs.nixlore.dev>
+References: <589197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724#pullrequestreview-6273105766
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589197
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into staging as 0266e26b14a3c6cc231c22316a36e51182b3621e.
