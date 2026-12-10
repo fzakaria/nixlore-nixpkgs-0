@@ -1,29 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
-Date: Mon, 07 Dec 2026 02:00:03 +0000
-Message-ID: <598551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cvc5: use mold instead of ld.gold
+Date: Thu, 10 Dec 2026 09:41:44 +0000
+Message-ID: <600258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600258
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207020003.6gJtkTl5vYwuwRFKtwLTRNQ9_ZL11gNebVCViKB5XH4@z>
+Message-ID: <20261210094144.LL1nMhzbdoUgPPeMLNcO7f5LDwKBA2l1MtF09wSokIc@z>
 
-This PR transforms all `fetchgit`-constructed packages in Nixpkgs (package tests excluded) that set `fetchTags = true` or `deepClone = true` to achieve `leaveDitGit == false` and to run Git xommands inside `postCheckout`.
+cvc5 prefers the mold linker to ld.gold, and GNU gold is deprecated. Just making `mold` available is enough to get cvc5 to use it.
 
-`fetchTags` and `deepClone` are chosen because they change the implicit default of `leaveDotGit` to `true`.
+> \# Use ld.mold if available, otherwise use ld.lld if available, otherwise
+> \# use ld.gold if available (unless ASan is enabled).
 
-Such tree-wide transition helps enhance FOD stability and leaves room for `fetchgit` default behavoiur changes toward opting out `leaveDotGit`.
+https://github.com/cvc5/cvc5/blob/6f1703f134689f4ae1389d642883602fa7fd789e/CMakeLists.txt#L321
 
-Maintainer pings and approval status:
-- [x] openttd: @jcumming @fpletz @magicquark @iedame
-- [x] trailbase: @lucasew @eljamm @ethancedwards8 @phanirithvij @Prince213
-- [x] nvibrant: @mikaeladev
-- [x] eduke32: @qubitnano
-- [ ] gn: @marcin-serwin @emilylange
-- [ ] styluslabs-write: @lukts30 @Atemu
+Part of #450815
 
 ## Things done
 
@@ -31,8 +26,8 @@ Maintainer pings and approval status:
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -60,5 +55,5 @@ Maintainer pings and approval status:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598551
-base-commit: 4e1f442c880c5a1c286dbb77b7ce8f9ef0761918
+GitHub: https://github.com/NixOS/nixpkgs/pull/600258
+base-commit: 402d2096a638424a08d8c7caa3a58b3b3f6dac9c
