@@ -1,23 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cython: add smoke test to passthru.tests
-Date: Thu, 10 Dec 2026 22:59:18 +0000
-Message-ID: <600512.c7603383685@nixpkgs.nixlore.dev>
-In-Reply-To: <600512@nixpkgs.nixlore.dev>
-References: <600512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.tibber_local: 2026.12.1 -> 2026.12.5
+Date: Thu, 10 Dec 2026 23:00:07 +0000
+Message-ID: <599911.merged.1796943607@nixpkgs.nixlore.dev>
+In-Reply-To: <599911@nixpkgs.nixlore.dev>
+References: <599911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600512#issuecomment-7603383685
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599911
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not run this in `postCheck`? 
-
-`doCheck = false` so `postCheck` doesn't run.
-
-> Also, can you link to https://github.com/cython/cython/blob/3.3.2/pyproject.toml#L15-L21 in a comment?
-
-Done.
-
-Also rebased on `master` to pick up  #595844.
+Merged into master as 7e070b4392c6aec6062bbe567170a28058ba86da.
