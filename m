@@ -1,20 +1,30 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 1.12.0 -> 1.15.0
-Date: Thu, 10 Dec 2026 10:35:44 +0000
-Message-ID: <597896.c7583136812@nixpkgs.nixlore.dev>
-In-Reply-To: <597896@nixpkgs.nixlore.dev>
-References: <597896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.snes9x: 0-unstable-2026-12-04 -> 0-unstable-2026-12-07
+Date: Thu, 10 Dec 2026 10:39:09 +0000
+Message-ID: <599493.c7583221994@nixpkgs.nixlore.dev>
+In-Reply-To: <599493@nixpkgs.nixlore.dev>
+References: <599493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597896#issuecomment-7583136812
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599493#issuecomment-7583221994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210103544.HszwD9bfnf2rys4uk9lhauX5TOH4g6dOeoUFL5q62yE@z>
 
-The `meta.homepage` looks to be the correct one (https://www.librelp.com/), the link in the GitHub repo gives a 404.
+@iedame wants to merge this PR.
 
-The CVE was fixed in 1.14.0, see rsyslog/librelp#326
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
 
-License was changed in 1.15.0, see rsyslog/librelp#345
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
