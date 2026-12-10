@@ -1,17 +1,27 @@
-From: "Korny666" <Korny666@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mixing-station: fix download url change
-Date: Thu, 10 Dec 2026 08:04:45 +0000
-Message-ID: <599781.r6275974572@nixpkgs.nixlore.dev>
-In-Reply-To: <599781@nixpkgs.nixlore.dev>
-References: <599781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/oo7: module improvements
+Date: Thu, 10 Dec 2026 08:05:03 +0000
+Message-ID: <544377.rc4869245216@nixpkgs.nixlore.dev>
+In-Reply-To: <544377.rc4189406513@nixpkgs.nixlore.dev>
+References: <544377@nixpkgs.nixlore.dev> <544377.rc4189406513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599781#pullrequestreview-6275974572
-X-GitHub-Login: Korny666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544377#discussion_r4869245216
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/display-managers/lemurs.nix b/nixos/modules/services/display-managers/lemurs.nix
+> @@ -57,11 +58,42 @@ in
+> [...]
+> +          }
+> +        ];
+> +      };
+> +    };
+> +
+> +    security.pam.services.login = {
+>        # See https://github.com/coastalwhite/lemurs/issues/166
+>        setLoginUid = false;
 
-@eyduh Clear the required checks :)
+Done.
