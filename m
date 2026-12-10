@@ -1,205 +1,39 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] vimPlugins: update on 2026-12-10
+Subject: [PATCH 04/10] vimPlugins.nvim-dap-view: 1.3.0 -> 1.4.0
 Date: Thu, 10 Dec 2026 10:51:34 +0000
-Message-ID: <600281.c7583538241@nixpkgs.nixlore.dev>
+Message-ID: <600281.patch.6ac9b6f078cb@nixpkgs.nixlore.dev>
 In-Reply-To: <600281@nixpkgs.nixlore.dev>
 References: <600281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600281#issuecomment-7583538241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600281/commits/6ac9b6f078cb417fab18951cc6a9417941c0dd9c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `c85145cc59dfc76550b896b500e385b94aab4001`
-
+https://github.com/igorlfs/nvim-dap-view/releases/tag/v1.4.0
 ---
-### `x86_64-linux`
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  ✅ 56 packages built:
-
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.LazyVim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.astrocore
-- vimPlugins.astroui
-- vimPlugins.atlas-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.compiler-nvim
-- vimPlugins.conform-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.corePlugins
-- vimPlugins.dadbod-grip-nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.evergarden-nvim
-- vimPlugins.gitlab-vim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hardhat-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.leetcode-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogit
-- vimPlugins.neotest-golang
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.nvim-dap-view
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.go
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.overseer-nvim
-- vimPlugins.profile-nvim
-- vimPlugins.resession-nvim
-- vimPlugins.sidekick-nvim
-- vimPlugins.snacks-nvim
-- vimPlugins.todo-comments-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.trouble-nvim
-- vimPlugins.url-open
-- vimPlugins.vim-test
-- vimPlugins.vimade
-- vimPlugins.vimtex
-- vimPlugins.zig-vim
-- vimPlugins.zk-nvim
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-linux`
-
-  ✅ 55 packages built:
-
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.LazyVim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.astrocore
-- vimPlugins.astroui
-- vimPlugins.atlas-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.compiler-nvim
-- vimPlugins.conform-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.corePlugins
-- vimPlugins.dadbod-grip-nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.evergarden-nvim
-- vimPlugins.gitlab-vim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hardhat-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.leetcode-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogit
-- vimPlugins.neotest-golang
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.nvim-dap-view
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.go
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.overseer-nvim
-- vimPlugins.profile-nvim
-- vimPlugins.resession-nvim
-- vimPlugins.sidekick-nvim
-- vimPlugins.snacks-nvim
-- vimPlugins.todo-comments-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.trouble-nvim
-- vimPlugins.url-open
-- vimPlugins.vim-test
-- vimPlugins.vimade
-- vimPlugins.vimtex
-- vimPlugins.zig-vim
-- vimPlugins.zk-nvim
-
----
-### `aarch64-darwin`
-
-  ✅ 56 packages built:
-
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.astrocore
-- vimPlugins.astroui
-- vimPlugins.atlas-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.compiler-nvim
-- vimPlugins.conform-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.corePlugins
-- vimPlugins.dadbod-grip-nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.evergarden-nvim
-- vimPlugins.gitlab-vim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hardhat-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.leetcode-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogit
-- vimPlugins.neotest-golang
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.nvim-dap-view
-- vimPlugins.LazyVim
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.go
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.nvim-test
-- vimPlugins.profile-nvim
-- vimPlugins.resession-nvim
-- vimPlugins.sidekick-nvim
-- vimPlugins.snacks-nvim
-- vimPlugins.todo-comments-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.trouble-nvim
-- vimPlugins.url-open
-- vimPlugins.overseer-nvim
-- vimPlugins.vim-test
-- vimPlugins.vimade
-- vimPlugins.vimtex
-- vimPlugins.zig-vim
-- vimPlugins.zk-nvim
-- vimPlugins.vectorcode-nvim
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 54c2e8ae0d62..a2b8f3f9c323 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -12982,12 +12982,12 @@ final: prev: {
+ 
+   nvim-dap-view = buildVimPlugin {
+     pname = "nvim-dap-view";
+-    version = "1.3.0";
++    version = "1.4.0";
+     src = fetchFromGitHub {
+       owner = "igorlfs";
+       repo = "nvim-dap-view";
+-      tag = "v1.3.0";
+-      hash = "sha256-/VpjHaGswzPontYuPsik4NS+r/cMAp+madJJCk+lzn8=";
++      tag = "v1.4.0";
++      hash = "sha256-vgL6Jb+MZOst8Ur5qtsOGjFlGFOtGACfM8nxoTKYflM=";
+     };
+     meta.homepage = "https://github.com/igorlfs/nvim-dap-view/";
+     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
