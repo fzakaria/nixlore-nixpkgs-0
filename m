@@ -1,33 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
-Date: Fri, 04 Dec 2026 11:43:49 +0000
-Message-ID: <597473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
+Date: Thu, 10 Dec 2026 19:26:10 +0000
+Message-ID: <599954.rc4877925951@nixpkgs.nixlore.dev>
+In-Reply-To: <599954.rc4872949241@nixpkgs.nixlore.dev>
+References: <599954@nixpkgs.nixlore.dev> <599954.rc4872949241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#discussion_r4877925951
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204114349.hydTKbbbShUTtCybIpW1OtfAgIEHnzd_np24uvRkZ1Y@z>
 
-This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/597473
-base-commit: 11c5a450ed4f0cce54b2f6a0d719ea38b33ead11
+Oh by the way, this has been implicit, but probably worth stating that this branch of the conversation has little to nothing to do with LLMs: it's a relatively [established observation](https://en.wikipedia.org/wiki/Semiotics#Codes) by now, that both the feedback component and the interpretation uncertainty are inherent in communication. LLMs or not, we do run the encode-decode loop, and both the encoder and the decoder are inherently lossy, and when we manage to remove uncertainty it's usually through feedback. From this perspective, I'd maybe even double down that I want fewer encoders between me and the sender's original "thought", and the shorter feedback loop.
