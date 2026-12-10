@@ -1,27 +1,17 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neon-cli: init at 9.13.0
-Date: Fri, 04 Dec 2026 21:38:15 +0000
-Message-ID: <553137.c7424940279@nixpkgs.nixlore.dev>
-In-Reply-To: <553137@nixpkgs.nixlore.dev>
-References: <553137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biliup{,-unwrapped}: init at 1.4.3, drop biliup-rs and create alias
+Date: Thu, 10 Dec 2026 10:49:44 +0000
+Message-ID: <580073.r6278316056@nixpkgs.nixlore.dev>
+In-Reply-To: <580073@nixpkgs.nixlore.dev>
+References: <580073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137#issuecomment-7424940279
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580073#pullrequestreview-6278316056
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553137`
-Commit: `1fff8de48d3e0f5d3cd45af4661245bbc7047f45`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- neon-cli
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
