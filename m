@@ -1,16 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] t3code: provide Linux headless browser libraries
-Date: Mon, 07 Dec 2026 15:52:39 +0000
-Message-ID: <575675.c7487665071@nixpkgs.nixlore.dev>
-In-Reply-To: <575675@nixpkgs.nixlore.dev>
-References: <575675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: 0.17.3 -> 0.17.7
+Date: Thu, 10 Dec 2026 06:34:32 +0000
+Message-ID: <599708.merged.1796884472@nixpkgs.nixlore.dev>
+In-Reply-To: <599708@nixpkgs.nixlore.dev>
+References: <599708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575675#issuecomment-7487665071
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599708
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, though we may need to choose the approach, https://github.com/NixOS/nixpkgs/pull/582335 looks good, though i have not review it deeply to actually evaluate pros/cons. 
-I think is better to leave this open for now until we get a clear path forward
+Merged into master as 5a1254ba547768316470671998e63878bf3daef1.
