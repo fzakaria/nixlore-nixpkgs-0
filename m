@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: rename from nixos-rebuild-ng
-Date: Thu, 10 Dec 2026 00:59:02 +0000
-Message-ID: <599922.r6271995783@nixpkgs.nixlore.dev>
-In-Reply-To: <599922@nixpkgs.nixlore.dev>
-References: <599922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.1
+Date: Thu, 10 Dec 2026 00:59:18 +0000
+Message-ID: <595331.c7571147636@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599922#pullrequestreview-6271995783
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7571147636
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Yeah I could try, but per [tdlib/telegram-bot-api#947](https://github.com/tdlib/telegram-bot-api/issues/947) I can't even send myself a widget? Are there a demo bot?
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+They should work on the test server (Shift+Alt+Click on the add account button, ensure your keyboard layout hotkey doesn't intercept it). I will try to ask whether someone know a simpler way...
