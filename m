@@ -1,16 +1,31 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beets-filetote: 1.3.7 -> 1.4.0
-Date: Thu, 10 Dec 2026 19:27:43 +0000
-Message-ID: <600273.c7597828305@nixpkgs.nixlore.dev>
-In-Reply-To: <600273@nixpkgs.nixlore.dev>
-References: <600273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Date: Thu, 10 Dec 2026 19:36:48 +0000
+Message-ID: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600273#issuecomment-7597828305
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468
+X-GitHub-Login: lucasbclarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210192743.VuSc9zeAP4N-uddKeyjn6QoFmbiXgyhEf9YDRSeQu7Q@z>
+Message-ID: <20261210193648.Zn7OmOxa7237BXzf8MQpYf92jjzMYLEKYpUv-eym6GU@z>
 
-A 1.4.0 has been released, that provides compatibility with the latest beets.
+Add three new Neovim plugins:
+- [blender.nvim](https://github.com/b0o/blender.nvim)
+- [nui-components.nvim](https://github.com/grapp-dev/nui-components.nvim)
+- [nvim-dap-repl-highlights](https://github.com/LiadOz/nvim-dap-repl-highlights)
+
+`nvim-dap-repl-highlights` includes a custom `buildPhase` to compile the Tree-sitter parser.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- Built on platform:
+ - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600468
+base-commit: 9aa2c50f37e52743c662e0a6e09707ba5df09d6a
