@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] jsonschema-cli: 0.63.2 -> 0.65.0
-Date: Thu, 10 Dec 2026 17:37:30 +0000
-Message-ID: <600436.patch.7851ecc3c3d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] goldilocks: 4.16.5 -> 4.16.6
+Date: Thu, 10 Dec 2026 17:37:31 +0000
+Message-ID: <600436.patch.8e090d88eb4c@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/7851ecc3c3d722ca948038ad23ecf2e380fafb6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/8e090d88eb4c5feb84453f1d2ac0d38e7ad20417
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/js/jsonschema-cli/package.nix | 6 +++---
+ pkgs/by-name/go/goldilocks/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
-index 9cfa831a417e..8bc324ca8f1c 100644
---- a/pkgs/by-name/js/jsonschema-cli/package.nix
-+++ b/pkgs/by-name/js/jsonschema-cli/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/go/goldilocks/package.nix b/pkgs/by-name/go/goldilocks/package.nix
+index 84c895458fe8..682ce54ac1fb 100644
+--- a/pkgs/by-name/go/goldilocks/package.nix
++++ b/pkgs/by-name/go/goldilocks/package.nix
+@@ -7,16 +7,16 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jsonschema-cli";
--  version = "0.63.2";
-+  version = "0.65.0";
-   __structuredAttrs = true;
+ buildGoModule (finalAttrs: {
+   pname = "goldilocks";
+-  version = "4.16.5";
++  version = "4.16.6";
  
-   src = fetchCrate {
-     pname = "jsonschema-cli";
-     inherit (finalAttrs) version;
--    hash = "sha256-lOccdyNWh6tg3HFpXwDwchIyVlsZhyaIkIdCRBmD0ew=";
-+    hash = "sha256-mm4YQ73Jd9+gJG6AW6pkt6G+1hIZhJYHOdPpdIPQexo=";
+   src = fetchFromGitHub {
+     owner = "FairwindsOps";
+     repo = "goldilocks";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wroNpYdswAAH33qL4mHUyYGV82LvQ4O3TC15z764ocE=";
++    hash = "sha256-bRw9f5U52o9GtrUP094hyGOONb8l32q86dMQxjWMmsA=";
    };
  
--  cargoHash = "sha256-gbqcLCTQembkkIIkYPtOz0x9uDTKszTPOVGdPOJquCw=";
-+  cargoHash = "sha256-Auw3s8DQbcJWMjzeqovO+iSwElSuVecu9ywKgW4bX3Q=";
+-  vendorHash = "sha256-IC7iqWR8bJyHKTlffUCM/WCioudQdvMuiAB0Htg1qGU=";
++  vendorHash = "sha256-yNF2IsoXF+WG2qKVQrmOlA8wjbEvcEheLLhDcLk2hVU=";
  
-   nativeBuildInputs = [
-     pkg-config
+   __structuredAttrs = true;
+ 
