@@ -1,17 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/virtualisation/podman: fix account-utils edge-case
-Date: Thu, 10 Dec 2026 22:42:47 +0000
-Message-ID: <591360.r6289643664@nixpkgs.nixlore.dev>
-In-Reply-To: <591360@nixpkgs.nixlore.dev>
-References: <591360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] gnome: 51.1 -> 51.2
+Date: Thu, 10 Dec 2026 22:42:51 +0000
+Message-ID: <600515.c7602950109@nixpkgs.nixlore.dev>
+In-Reply-To: <600515@nixpkgs.nixlore.dev>
+References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591360#pullrequestreview-6289643664
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#issuecomment-7602950109
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The PR's base branch is set to `master`, and this PR causes 504 rebuilds. Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
 
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+We're just barely above 500 rebuilds here and AFAICT there is no single update causing this, so I'd say this is fine to go to `master`.
