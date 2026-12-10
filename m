@@ -1,15 +1,49 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trl: 0.24.0 -> 1.18.2
-Date: Sat, 28 Nov 2026 04:04:32 +0000
-Message-ID: <502510.merged.1795838672@nixpkgs.nixlore.dev>
-In-Reply-To: <502510@nixpkgs.nixlore.dev>
-References: <502510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] vimPlugins: update on 2026-12-10
+Date: Thu, 10 Dec 2026 20:46:13 +0000
+Message-ID: <600281.c7599932024@nixpkgs.nixlore.dev>
+In-Reply-To: <600281@nixpkgs.nixlore.dev>
+References: <600281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502510
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600281#issuecomment-7599932024
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e99fc8513abd8dcc6891b8c12127a897d3032a5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600281`
+Commit: `c85145cc59dfc76550b896b500e385b94aab4001`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- vimPlugins.corePlugins
+- vimPlugins.avante-nvim
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.vectorcode-nvim
