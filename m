@@ -1,26 +1,25 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nip4: init at 9.2.3
-Date: Fri, 04 Dec 2026 12:21:26 +0000
-Message-ID: <597477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub2: add patch for CVE-2026-92728
+Date: Thu, 10 Dec 2026 08:30:10 +0000
+Message-ID: <600231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597477
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600231
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204122126.PTwiaBDKXQEOga25T_7yhniII56P20txEi14liYeZkc@z>
 
-Waiting for https://github.com/NixOS/nixpkgs/pull/595694
+Fixes #599405.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +47,5 @@ Waiting for https://github.com/NixOS/nixpkgs/pull/595694
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597477
-base-commit: f645963435e32b2c066914b8174c463fe3011723
+GitHub: https://github.com/NixOS/nixpkgs/pull/600231
+base-commit: 3682eb12b30dad8fe53e8aee750ee2044b272ab1
