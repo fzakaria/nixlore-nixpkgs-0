@@ -1,37 +1,59 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 158.0.8127.107-1 -> 159.0.8154.58-1
-Date: Thu, 10 Dec 2026 16:19:44 +0000
-Message-ID: <600343.r6283801519@nixpkgs.nixlore.dev>
-In-Reply-To: <600343@nixpkgs.nixlore.dev>
-References: <600343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kagglesdk: 0.1.38 -> 0.1.39
+Date: Thu, 10 Dec 2026 16:19:45 +0000
+Message-ID: <600093.c7592605878@nixpkgs.nixlore.dev>
+In-Reply-To: <600093@nixpkgs.nixlore.dev>
+References: <600093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600343#pullrequestreview-6283801519
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600093#issuecomment-7592605878
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/v5blccjfjghr677q4dajn5mhgswvr3fc-vm-test-run-chromium-ungoogled
-~~~
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 600343`
-Commit: `d4ac5c66ee18ef53745fe73cc4d63f14f7a8c5b2`
+Command: `nixpkgs-review pr 600093`
+Commit: `7fcc60af0e7268f031420390ebff2df005b274e0`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 7 packages built:
 
-- ungoogled-chromium
-- vscode-extensions.yzane.markdown-pdf
+- kaggle
+- python313Packages.kaggle
+- python313Packages.kagglehub
+- python313Packages.kagglesdk
+- python314Packages.kaggle
+- python314Packages.kagglehub
+- python314Packages.kagglesdk
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  ✅ 7 packages built:
+
+- kaggle
+- python313Packages.kaggle
+- python313Packages.kagglehub
+- python313Packages.kagglesdk
+- python314Packages.kaggle
+- python314Packages.kagglehub
+- python314Packages.kagglesdk
+
+---
+### `aarch64-darwin`
+
+  ✅ 7 packages built:
+
+- kaggle
+- python313Packages.kaggle
+- python313Packages.kagglehub
+- python313Packages.kagglesdk
+- python314Packages.kaggle
+- python314Packages.kagglehub
+- python314Packages.kagglesdk
