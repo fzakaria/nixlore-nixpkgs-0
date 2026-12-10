@@ -1,35 +1,35 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/33] visual-paradigm-ce: remove myself from maintainership
-Date: Thu, 10 Dec 2026 06:41:50 +0000
-Message-ID: <600188.patch.166f9e9e0302@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/33] zeroclaw: remove myself from maintainership
+Date: Thu, 10 Dec 2026 06:41:51 +0000
+Message-ID: <600188.patch.b06f68069b60@nixpkgs.nixlore.dev>
 In-Reply-To: <600188@nixpkgs.nixlore.dev>
 References: <600188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/166f9e9e03028113799220938eedd7322cc246cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600188/commits/b06f68069b600259da23f78f90fd9cd1e2be31c9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e744c52cd95feab2d6c505ec5a8dfac476aad6e)
+(cherry picked from commit 2de82dc00a4eb026345912d9c9091a6c529c13bf)
 ---
- pkgs/by-name/vi/visual-paradigm-ce/package.nix | 5 +----
+ pkgs/by-name/ze/zeroclaw/package.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/vi/visual-paradigm-ce/package.nix b/pkgs/by-name/vi/visual-paradigm-ce/package.nix
-index be751fd48a4f..1071362e8b0f 100644
---- a/pkgs/by-name/vi/visual-paradigm-ce/package.nix
-+++ b/pkgs/by-name/vi/visual-paradigm-ce/package.nix
-@@ -84,10 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "All-in-one UML CASE tool for software development";
-     homepage = "https://www.visual-paradigm.com/";
-     license = lib.licenses.unfree;
+diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
+index 153f31ad7bc3..7472307d374c 100644
+--- a/pkgs/by-name/ze/zeroclaw/package.nix
++++ b/pkgs/by-name/ze/zeroclaw/package.nix
+@@ -130,10 +130,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/zeroclaw-labs/zeroclaw";
+     changelog = "https://github.com/zeroclaw-labs/zeroclaw/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [
 -      drupol
--      dvdznf
+-      nixosclaw
 -    ];
-+    maintainers = with lib.maintainers; [ dvdznf ];
-     platforms = lib.platforms.linux;
-     sourceProvenance = with lib.sourceTypes; [
-       binaryBytecode
++    maintainers = with lib.maintainers; [ nixosclaw ];
+     mainProgram = "zeroclaw";
+   };
+ })
