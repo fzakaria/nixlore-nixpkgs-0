@@ -1,36 +1,33 @@
 From: "lucasbclarke" <lucasbaileyclarke@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] vimPlugins.blender-nvim: add missing dependencies
-Date: Thu, 10 Dec 2026 19:36:53 +0000
-Message-ID: <600468.patch.99d3f144f960@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] vimPlugins.nui-components-nvim: add nui-nvim dependency
+Date: Thu, 10 Dec 2026 19:36:54 +0000
+Message-ID: <600468.patch.ff73f41082d9@nixpkgs.nixlore.dev>
 In-Reply-To: <600468@nixpkgs.nixlore.dev>
 References: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468/commits/99d3f144f96045df8ea8d1b25f35e9827e675167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468/commits/ff73f41082d97bd560f1f66270d13645136fb345
 X-GitHub-Login: lucasbclarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 37e9b6830d24..8923d07de3f7 100644
+index 8923d07de3f7..2942eed66c47 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -380,6 +380,13 @@ assertNoAdditions {
-     };
-   });
+@@ -3249,6 +3249,10 @@ assertNoAdditions {
+     dependencies = [ self.aniseed ];
+   };
  
-+  blender-nvim = super.blender-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      nui-nvim
-+      nui-components-nvim
-+    ];
++  nui-components-nvim = super.nui-components-nvim.overrideAttrs {
++    dependencies = [ self.nui-nvim ];
 +  };
 +
-   blink-calc = super.blink-calc.overrideAttrs {
-     dependencies = [ self.blink-cmp ];
-   };
+   nvchad = super.nvchad.overrideAttrs {
+     # You've signed up for a distro, providing dependencies.
+     dependencies = with self; [
