@@ -1,37 +1,24 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-scene-as-transition: 1.1.1 -> 1.3.1; modernise
-Date: Thu, 10 Dec 2026 02:58:41 +0000
-Message-ID: <591724.c7573396333@nixpkgs.nixlore.dev>
-In-Reply-To: <591724@nixpkgs.nixlore.dev>
-References: <591724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shtab: remove fish and zsh from closure
+Date: Thu, 10 Dec 2026 02:58:49 +0000
+Message-ID: <600131.r6273015308@nixpkgs.nixlore.dev>
+In-Reply-To: <600131@nixpkgs.nixlore.dev>
+References: <600131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724#issuecomment-7573396333
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600131#pullrequestreview-6273015308
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 591724`
-Commit: [`d56fe9f307bb21605c3cbaf6f349197f9e8f4c22`](https://github.com/NixOS/nixpkgs/commit/d56fe9f307bb21605c3cbaf6f349197f9e8f4c22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d56fe9f307bb21605c3cbaf6f349197f9e8f4c22..pull/591724/head))
-Merge: [`81ec7a47653c019231be9ee4a42403cf921c7ac0`](https://github.com/NixOS/nixpkgs/commit/81ec7a47653c019231be9ee4a42403cf921c7ac0)
-
-Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/48460465075/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- obs-studio-plugins.obs-scene-as-transition
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- obs-studio-plugins.obs-scene-as-transition
+The PR's base branch is set to `staging-next`, but 33 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto cd6f6c234ae589711c4f1b87572d0e5219ebf887 2f2331cb2b0553298694b6e65e8478709b6b663a
+  git push --force-with-lease
+  ```
