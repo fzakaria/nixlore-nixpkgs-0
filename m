@@ -1,32 +1,24 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright-chromium: init at 156.0.8078.4
-Date: Thu, 10 Dec 2026 18:27:53 +0000
-Message-ID: <572572.c7596227339@nixpkgs.nixlore.dev>
-In-Reply-To: <572572@nixpkgs.nixlore.dev>
-References: <572572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] haproxy: 3.4.9 -> 3.5.0
+Date: Thu, 10 Dec 2026 20:05:06 +0000
+Message-ID: <600476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572#issuecomment-7596227339
-X-GitHub-Login: PatrickShaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600476
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210182753.xX4GOm72cBBccsp11FjigOK59HK05EPVgp54DEYrD50@z>
 
-Hi @kalekseev, thanks so much for such a prompt reply!
+Bot-based backport to `release-26.11`, triggered by a label in #597962.
 
-> On Darwin, google-chrome is already packaged, and I've confirmed it works with chrome-devtools-mcp on aarch64-darwin. Would that cover your use case?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Unfortunately not _however_ I'll admit this is mostly going to be a me problem.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-google-chrome would work on most people's machines, agreed 👍. Unfortunately, Due to managed policies at work only the bundle ID `com.google.chrome.for.testing` has the ability to use the remote debugging feature on chrome which is required for the MCP to work.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-> Or do you specifically need the Playwright-pinned Chrome (e.g. to match your Playwright)
-
-Yep! This is a part of the usecase I wanted. We're already using Playwright and so I'd rather share a version of Chromium rather than introduce another variable to the mix when figuring out why a bug is reproducible in one place but not another.
-
-> I'd rather expose the executable path as a passthru on playwright-driver.components.chromium than add a new package.
-
-For context, having to think about keeping the executable path up to date with whatever's in `playwright-driver` was the piece that I didn't want to have to maintain on my own - Which is why I figured I'd make this PR.
-
-If you're suggesting something like `playwright-driver.components.chromium.executablePath` and that variable would switch between the different architecture paths like "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing", "chrome-linux-arm64/chrome" and "chrome-linux64/chrome" depending on the Nix system arch then I'd be happy with that option :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600476
+base-commit: 192c98752c042cecb5eddca0a708b8adb11b605f
