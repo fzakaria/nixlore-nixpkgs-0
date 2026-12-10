@@ -1,22 +1,18 @@
-From: "ignic" <ignic@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] linuxPackages.it87: install module through modules_install
-Date: Wed, 09 Dec 2026 17:55:01 +0000
-Message-ID: <576605.c7560687986@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 08:15:51 +0000
+Message-ID: <576605.c7579701606@nixpkgs.nixlore.dev>
 In-Reply-To: <576605@nixpkgs.nixlore.dev>
 References: <576605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#issuecomment-7560687986
-X-GitHub-Login: ignic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#issuecomment-7579701606
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209175501.cf0QJbLmFtIkSuDmZo1ASN4Khs39R85992KaX0dTbJE@z>
+Message-ID: <20261210081551.7LxZ87d5pUmCsGPqiNU-bNwsNfrko4qN8MZC1PNlp4w@z>
 
-Hi @JohnRTitor, I’m quoting you regarding PR [587980](https://github.com/NixOS/nixpkgs/pull/587980), which was recently merged.
+Hi, my apologies that you had to face this, I did not see your PR. I looked https://github.com/NixOS/nixpkgs/issues/575192 and found some PRs mentioned by @vpayno there and went ahead and merged them.
 
-I don’t mean to stir up any controversy, but since this was my first contribution, I’d like to understand what went wrong—why this PR was overlooked, even though it was created several weeks before [587980](https://github.com/NixOS/nixpkgs/pull/587980).
-
-Furthermore, I believe this PR is "better" than the one that was merged; it places the module in the `updates` directory, which takes higher priority during module loading. This prevents the in-tree kernel version of the module from being loaded instead of this fixed version—a point correctly identified by @luvvlyjude.
-
-Thank you!!!
+I agree that placing in `updates` directory is better, could you rebase this PR with that change and ping me? I will take a look after that.
