@@ -1,17 +1,30 @@
-From: "antono" <antono@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.39.6 -> 2.46.6
-Date: Mon, 30 Nov 2026 13:21:09 +0000
-Message-ID: <583675.r6112894478@nixpkgs.nixlore.dev>
-In-Reply-To: <583675@nixpkgs.nixlore.dev>
-References: <583675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zzt-rust: init at 1.0.1
+Date: Thu, 10 Dec 2026 03:36:12 +0000
+Message-ID: <600096.c7574094659@nixpkgs.nixlore.dev>
+In-Reply-To: <600096@nixpkgs.nixlore.dev>
+References: <600096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583675#pullrequestreview-6112894478
-X-GitHub-Login: antono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#issuecomment-7574094659
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Reviewed-by: antono <antono@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600096`
+Commit: [`6b99a8bd8fef64950639210ad48fd0b30c87d798`](https://github.com/NixOS/nixpkgs/commit/6b99a8bd8fef64950639210ad48fd0b30c87d798) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b99a8bd8fef64950639210ad48fd0b30c87d798..pull/600096/head))
+Merge: [`1057c32515575e40b41bd0602d702e5cdd3656d3`](https://github.com/NixOS/nixpkgs/commit/1057c32515575e40b41bd0602d702e5cdd3656d3)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/48464350574/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zzt-rust
