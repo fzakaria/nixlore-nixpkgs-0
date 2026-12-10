@@ -1,32 +1,18 @@
-From: "otakutyrant" <otakutyrant@gmail.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wayshot: guard completion installation by feature
-Date: Thu, 10 Dec 2026 07:30:02 +0000
-Message-ID: <600200.patch.a884ab3014e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wayshot: install Nushell completion and add maintainer
+Date: Thu, 10 Dec 2026 09:01:21 +0000
+Message-ID: <600200.r6276692845@nixpkgs.nixlore.dev>
 In-Reply-To: <600200@nixpkgs.nixlore.dev>
 References: <600200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600200/commits/a884ab3014e10e3781789982770e66e899d5c5a0
-X-GitHub-Login: otakutyrant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600200#pullrequestreview-6276692845
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210090121.WKQiWgl2Tg1HpBloIqIYGXMo9pCRa56E20BVtTnWWU0@z>
 
-Assisted-by: Codex (GPT-6)
----
- pkgs/by-name/wa/wayshot/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/wa/wayshot/package.nix b/pkgs/by-name/wa/wayshot/package.nix
-index 37c7a4833321..cba7bf6bac00 100644
---- a/pkgs/by-name/wa/wayshot/package.nix
-+++ b/pkgs/by-name/wa/wayshot/package.nix
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   postInstall = ''
-     installManPage docs/wayshot.1.gz docs/wayshot.5.gz docs/wayshot.7.gz
-   ''
--  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+  + lib.optionalString (completionsSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd wayshot \
-       --bash <($out/bin/wayshot --completions bash) \
-       --fish <($out/bin/wayshot --completions fish) \
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
