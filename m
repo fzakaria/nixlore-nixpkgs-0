@@ -1,59 +1,196 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] webdav: 5.18.0 -> 6.0.0
-Date: Thu, 10 Dec 2026 01:43:32 +0000
-Message-ID: <600119.patch.941515922231@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/webdav: init
+Date: Thu, 10 Dec 2026 01:43:33 +0000
+Message-ID: <600119.patch.ed37332a9f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <600119@nixpkgs.nixlore.dev>
 References: <600119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600119/commits/941515922231c797b83c20b1df1ab2f7d4a2aca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600119/commits/ed37332a9f5e695f321d3208eeebc4e62abd8032
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hacdias/webdav/compare/v5.18.0...v6.0.0
-
-Changelog: https://github.com/hacdias/webdav/releases/tag/v6.0.0
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- pkgs/by-name/we/webdav/package.nix                | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ nixos/tests/all-tests.nix          |   1 +
+ nixos/tests/webdav.nix             | 136 +++++++++++++++++++++++++++++
+ pkgs/by-name/we/webdav/package.nix |   3 +
+ 3 files changed, 140 insertions(+)
+ create mode 100644 nixos/tests/webdav.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f5dfe90c7fbb..fe9bf35ad46a 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -24,6 +24,8 @@
- 
- - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
- 
-+- `webdav` has updated to v6 with breaking configuration changes. Please view the [release notes](https://github.com/hacdias/webdav/releases/tag/v6.0.0).
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e4a285debfab..12c7b19f1521 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -2041,6 +2041,7 @@ in
+   wastebin = runTest ./wastebin.nix;
+   watchdogd = runTest ./watchdogd.nix;
+   watt = runTest ./watt.nix;
++  webdav = runTest ./webdav.nix;
+   webhook = runTest ./webhook.nix;
+   weblate = runTest ./web-apps/weblate.nix;
+   whisparr_2 = runTest {
+diff --git a/nixos/tests/webdav.nix b/nixos/tests/webdav.nix
+new file mode 100644
+index 000000000000..9117014bedfa
+--- /dev/null
++++ b/nixos/tests/webdav.nix
+@@ -0,0 +1,136 @@
++{ lib, pkgs, ... }:
 +
- - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
-   Newly created MUC rooms will no longer be publicly listed by default unless explicitly configured.
-   Set `roomDefaultPublic = true;` on your MUC component(s) to restore the previous behavior.
++let
++  snakeoil = import ./common/acme/server/snakeoil-certs.nix;
++  inherit (snakeoil) domain;
++in
++
++{
++  name = "webdav";
++
++  meta.maintainers = [ lib.maintainers.pbsds ];
++
++  containers.machine = { config, ... }: {
++
++    systemd.tmpfiles.settings."10-dataset" = {
++      "/data".d = {
++        mode = "0700";
++        user = "webdav";
++      };
++      "/data/pub".d = {
++        mode = "0700";
++        user = "webdav";
++      };
++      "/data/pub/foo".f = {
++        mode = "0600";
++        user = "webdav";
++        argument = "Hello World!";
++      };
++      "/data/priv".d = {
++        mode = "0700";
++        user = "webdav";
++      };
++      "/data/priv/bar".f = {
++        mode = "0600";
++        user = "webdav";
++        argument = "Goodbye World!";
++      };
++    };
++
++    services.webdav = {
++      enable = true;
++      settings = {
++        address = "127.0.0.1";
++        port = 8080;
++        behind_proxy = true;
++
++        debug = true;
++
++        prefix = "/";
++        directory = "/data/pub";
++        permissions = "R";
++
++        users = [
++          {
++            username = "user";
++            password = "{bcrypt}$2a$10$0JuzJnKhs48X0QsTslxlgOZc5iWEU1q1HNDTlJKWNndRqEv57Vn8e"; # hunter1
++          }
++          {
++            username = "admin";
++            password = "{bcrypt}$2a$10$vvqwCLF5Yx2VCaBg.xzF.OovLJfhhQKDyQttbRfmteD14W9Q8Ugr2"; # hunter2
++            directory = "/data";
++            permissions = "CRUD";
++          }
++        ];
++      };
++    };
++
++    services.nginx = {
++      enable = true;
++      # addSSL = true;
++      recommendedProxySettings = true;
++
++      virtualHosts."${domain}" = {
++        forceSSL = true;
++        sslCertificate = snakeoil.${domain}.cert;
++        sslCertificateKey = snakeoil.${domain}.key;
++        locations."/".proxyPass = "http://127.0.0.1:${toString config.services.webdav.settings.port}";
++
++        # https://github.com/hacdias/webdav#nginx-configuration-example
++        locations."/".extraConfig = ''
++          # Ensure COPY and MOVE commands work by rewriting the Destination header to
++          # contain only the path, e.g. /test.txt. Note that the captured group already
++          # includes the leading slash: adding another one would produce a Destination
++          # such as //test.txt, which is parsed as a host name and rejected.
++          set $dest $http_destination;
++          if ($http_destination ~ "^https?://[^/]+(?<path>/.*)$") {
++            set $dest $path;
++          }
++          proxy_set_header Destination $dest;
++        '';
++      };
++    };
++
++    security.pki.certificateFiles = [ snakeoil.ca.cert ];
++    networking.extraHosts = ''
++      ${config.networking.primaryIPAddress} ${domain}
++    '';
++
++    environment.systemPackages = [ pkgs.curl ];
++  };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("webdav.service")
++    machine.wait_for_unit("nginx.service")
++    machine.wait_for_open_port(443)
++
++    with subtest("Test auth negatives"):
++      assert machine.succeed("curl --silent               https://${domain}/") == "Not authorized\n"
++      assert machine.succeed("curl --silent --user lol:no https://${domain}/") == "Not authorized\n"
++
++    with subtest("Test user"):
++      assert machine.succeed("curl --silent --user user:hunter1 https://${domain}/foo") == "Hello World!"
++      machine.succeed(       "curl --silent --user user:hunter1 https://${domain}/foo -X DELETE")
++      assert machine.succeed("curl --silent --user user:hunter1 https://${domain}/foo") == "Hello World!"
++      machine.succeed(       "curl --silent --user user:hunter1 https://${domain}/foo -X MOVE  -H 'Destination: https://${domain}/foo2'")
++      assert machine.succeed("curl --silent --user user:hunter1 https://${domain}/foo") == "Hello World!"
++      assert machine.succeed("curl --silent --user user:hunter1 https://${domain}/foo2") == "Not Found"
++
++      assert machine.succeed("curl --silent --user user:hunter1 https://${domain}/bar") == "Not Found"
++      assert machine.succeed("curl --silent --user user:hunter1 https://${domain}/priv/bar") == "Not Found"
++      assert machine.succeed("curl --silent --user user:hunter1 https://${domain}/../priv/bar") == "Not Found"
++
++    with subtest("Test admin"):
++      assert machine.succeed("curl --silent --user admin:hunter2 https://${domain}/foo") == "Not Found"
++
++      assert machine.succeed("curl --silent --user admin:hunter2 https://${domain}/pub/foo") == "Hello World!"
++      machine.succeed(       "curl --silent --user admin:hunter2 https://${domain}/pub/foo -X DELETE")
++      assert machine.succeed("curl --silent --user admin:hunter2 https://${domain}/pub/foo") == "Not Found"
++
++      assert machine.succeed("curl --silent --user admin:hunter2 https://${domain}/priv/bar") == "Goodbye World!"
++      machine.succeed(       "curl --silent --user admin:hunter2 https://${domain}/priv/bar -X MOVE  -H 'Destination: https://${domain}/priv/baz'")
++      assert machine.succeed("curl --silent --user admin:hunter2 https://${domain}/priv/bar") == "Not Found"
++      assert machine.succeed("curl --silent --user admin:hunter2 https://${domain}/priv/baz") == "Goodbye World!"
++  '';
++}
 diff --git a/pkgs/by-name/we/webdav/package.nix b/pkgs/by-name/we/webdav/package.nix
-index e3751ab73117..ba3ea6f2a875 100644
+index ba3ea6f2a875..b9d4265067fb 100644
 --- a/pkgs/by-name/we/webdav/package.nix
 +++ b/pkgs/by-name/we/webdav/package.nix
-@@ -6,16 +6,16 @@
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildGoModule,
++  nixosTests,
+ }:
  
  buildGoModule (finalAttrs: {
-   pname = "webdav";
--  version = "5.18.0";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "hacdias";
-     repo = "webdav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sG3q81B9Nj6dcCDWUiHG1f0k35Of5jcnTyKPMIWBCJE=";
-+    hash = "sha256-uB2pTOTNKA1T+wmZCOtVOl+rSlTeeE+FK/rM2r1/BXQ=";
-   };
- 
--  vendorHash = "sha256-j6SnaYOloE7l684DI9KyqPASbOuvq7DJN8IYNmm9GNg=";
-+  vendorHash = "sha256-CBNyrCmE1gGzG+z9HvkLl9vbpQm85IO6hbA1BjHIKxg=";
+@@ -19,6 +20,8 @@ buildGoModule (finalAttrs: {
  
    __darwinAllowLocalNetworking = true;
  
++  passthru.tests.nixos = nixosTests.webdav;
++
+   meta = {
+     description = "Simple WebDAV server";
+     homepage = "https://github.com/hacdias/webdav";
