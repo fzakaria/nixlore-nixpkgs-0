@@ -1,19 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Bestest-Coder" <Bestest-Coder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odamex: 12.3.0 -> 12.4.0
-Date: Thu, 10 Dec 2026 00:53:39 +0000
-Message-ID: <599885.r6271946653@nixpkgs.nixlore.dev>
-In-Reply-To: <599885@nixpkgs.nixlore.dev>
-References: <599885@nixpkgs.nixlore.dev>
+Subject: Re: blender: executable pointed to by bpy.app.binary_path cannot access numpy/requests/etc
+Date: Thu, 10 Dec 2026 00:54:08 +0000
+Message-ID: <421080.c7571048770@nixpkgs.nixlore.dev>
+In-Reply-To: <421080@nixpkgs.nixlore.dev>
+References: <421080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599885#pullrequestreview-6271946653
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421080#issuecomment-7571048770
+X-GitHub-Login: Bestest-Coder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Working as expected on x86_64-linux
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+I can confirm this still exists on nixpkgs 26.11 (although I am on unstable) and blender 5.2.3, as this error happens with some addons
