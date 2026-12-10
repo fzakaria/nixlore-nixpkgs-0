@@ -1,22 +1,44 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] archivebox: init module and package (re-init?)
-Date: Wed, 02 Dec 2026 19:26:51 +0000
-Message-ID: <523852.rc4774781751@nixpkgs.nixlore.dev>
-In-Reply-To: <523852.rc4599034660@nixpkgs.nixlore.dev>
-References: <523852@nixpkgs.nixlore.dev> <523852.rc4599034660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.portion: 2.6.3 -> 2.6.4
+Date: Thu, 10 Dec 2026 16:11:26 +0000
+Message-ID: <600388.c7592356999@nixpkgs.nixlore.dev>
+In-Reply-To: <600388@nixpkgs.nixlore.dev>
+References: <600388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523852#discussion_r4774781751
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600388#issuecomment-7592356999
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
-> @@ -35,6 +35,8 @@ buildPythonPackage rec {
->      werkzeug
->    ];
->  
-> +  __darwinAllowLocalNetworking = true;
+## `nixpkgs-review` result
 
-You were right that it isn't needed for Hydra. The tests only fail under a sandboxed local darwin build (pytest-httpbin can't bind its local server), and since it's unrelated to archivebox and causes a pile of rebuilds, I've dropped the commit from this PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600388`
+Commit: `8ed9f8c8e9fd65ade6f8928cf663a1476947bb60`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.portion
+- python314Packages.portion
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.portion
+- python314Packages.portion
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python313Packages.portion
+- python314Packages.portion
