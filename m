@@ -1,23 +1,24 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: start nspawn in the supervisor subgroup
-Date: Sat, 28 Nov 2026 19:57:14 +0000
-Message-ID: <583993.r6099857573@nixpkgs.nixlore.dev>
-In-Reply-To: <583993@nixpkgs.nixlore.dev>
-References: <583993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] dropbear: 2026.94 -> 2026.95
+Date: Thu, 10 Dec 2026 03:45:19 +0000
+Message-ID: <600137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583993#pullrequestreview-6099857573
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #600132.
 
-For reference, because I had no clue what this was, here's the source of [`systemd-nspawn@.service`](https://github.com/systemd/systemd/blob/main/units/systemd-nspawn@.service.in).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Adding the forward-journal flag does take away all cgroup controllers from the payload subgroup(?) and add the socket's PID to the procs within the root group. This change puts them back and moves the socket PID into the supervisor subgroup, with the original container. So overall I believe this is correct, even if I don't see any particular documentation on what the `supervisor` subgroup actually implies.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I ran the test and it seems fine. So, LGTM.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600137
+base-commit: 4173b6345026df2c427faa4c9626c7c7ccc71c54
