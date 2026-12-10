@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mypaint: fix build
-Date: Thu, 10 Dec 2026 22:31:48 +0000
-Message-ID: <600361.c7602670248@nixpkgs.nixlore.dev>
-In-Reply-To: <600361@nixpkgs.nixlore.dev>
-References: <600361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyrefly: 1.4.1 -> 1.5.2
+Date: Thu, 10 Dec 2026 22:32:19 +0000
+Message-ID: <595980.c7602682474@nixpkgs.nixlore.dev>
+In-Reply-To: <595980@nixpkgs.nixlore.dev>
+References: <595980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600361#issuecomment-7602670248
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595980#issuecomment-7602682474
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT, https://github.com/NixOS/nixpkgs/pull/598533 is not ready yet, and this is a small change to fix a build breakage. Merging.
+Guess not. Sorry I haven't gotten a chance to check it out yet. I'll be able to hopefully this weekend.
