@@ -1,52 +1,44 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
-Date: Wed, 09 Dec 2026 21:40:27 +0000
-Message-ID: <600034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmongocrypt: 1.7.4 -> 1.20.4
+Date: Thu, 10 Dec 2026 13:20:48 +0000
+Message-ID: <559872.c7587387059@nixpkgs.nixlore.dev>
+In-Reply-To: <559872@nixpkgs.nixlore.dev>
+References: <559872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559872#issuecomment-7587387059
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209214027.7J7NMhIlnVyWpUbuOUQxopAOe6C0HElDVsrdD6b_w2U@z>
 
-This fixes 500 errors in mailman web while rendering some mailing lists, I think those with Summaries (info) were broken.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/600034
-base-commit: 57ea70958d48a5cb83f7693c631fad25b7afffe3
+```
+ libmongocrypt> -- The C compiler identification is GNU 16.2.0
+  libmongocrypt> -- Detecting C compiler ABI info
+  libmongocrypt> -- Detecting C compiler ABI info - done
+  libmongocrypt> -- Check for working C compiler: /nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc - skipped
+  libmongocrypt> -- Detecting C compile features
+  libmongocrypt> -- Detecting C compile features - done
+  libmongocrypt> -- The CXX compiler identification is GNU 16.2.0
+  libmongocrypt> -- Detecting CXX compiler ABI info
+  libmongocrypt> -- Detecting CXX compiler ABI info - done
+  libmongocrypt> -- Check for working CXX compiler: /nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/g++ - skipped
+  libmongocrypt> -- Detecting CXX compile features
+  libmongocrypt> -- Detecting CXX compile features - done
+  libmongocrypt> -- NOTE: Using system-wide libbson library. This is intended only for package maintainers.
+  libmongocrypt> CMake Error at cmake/ImportBSON.cmake:78 (find_package):
+  libmongocrypt>   Could not find a configuration file for package "bson" that is compatible
+  libmongocrypt>   with requested version "2.0".
+  libmongocrypt> 
+  libmongocrypt>   The following configuration files were considered but not accepted:
+  libmongocrypt> 
+  libmongocrypt>     /nix/store/9ic3r3bsmzks1av1mhd6jhj8kb7b0pdn-mongoc-1.30.9/lib/cmake/bson-1.30.9/bsonConfig.cmake, version: 1.30.9
+  libmongocrypt>       The version found is not compatible with the version requested.
+  libmongocrypt> 
+  libmongocrypt> Call Stack (most recent call first):
+  libmongocrypt>   cmake/ImportBSON.cmake:151 (_import_bson)
+  libmongocrypt>   CMakeLists.txt:29 (include)
+  libmongocrypt> 
+  libmongocrypt> 
+  libmongocrypt> -- Configuring incomplete, errors occurred!
+```
