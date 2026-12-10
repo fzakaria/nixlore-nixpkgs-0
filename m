@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.icalendar: 7.3.0 -> 7.3.2
-Date: Thu, 10 Dec 2026 20:03:56 +0000
-Message-ID: <597263.c7598809584@nixpkgs.nixlore.dev>
-In-Reply-To: <597263@nixpkgs.nixlore.dev>
-References: <597263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 3.4.9 -> 3.5.0
+Date: Thu, 10 Dec 2026 20:04:44 +0000
+Message-ID: <597962.merged.1796933084@nixpkgs.nixlore.dev>
+In-Reply-To: <597962@nixpkgs.nixlore.dev>
+References: <597962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597263#issuecomment-7598809584
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597962
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PyCalendar/icalendar/releases/tag/v7.3.3 is available.
+Merged into master as bd00476e0645261d316f162f1c100baba5f80f8a.
