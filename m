@@ -1,15 +1,22 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpsoauth: 2.0.0 -> 3.0.1
-Date: Sun, 29 Nov 2026 15:36:48 +0000
-Message-ID: <583881.merged.1795966608@nixpkgs.nixlore.dev>
-In-Reply-To: <583881@nixpkgs.nixlore.dev>
-References: <583881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkMautrixBridge: init
+Date: Thu, 10 Dec 2026 03:37:35 +0000
+Message-ID: <600133.rc4867121719@nixpkgs.nixlore.dev>
+In-Reply-To: <600133.patch.134b31159135@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev> <600133.patch.134b31159135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583881
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4867121719
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bfbdf2b1a595741c4a5fcee4a231e95368e99ac.
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -86,6 +86,7 @@
+>  # Nixpkgs build-support
+>  /pkgs/build-support/writers @lassulus
+>  /pkgs/build-support/proton @Mistyttm
+> +/pkgs/build-support/mautrix-bridge @Mistyttm
+
+Add me as well, please :)
