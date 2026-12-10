@@ -1,38 +1,18 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "thomwiggers" <thomwiggers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.7 -> 0.13.0
-Date: Thu, 10 Dec 2026 20:03:08 +0000
-Message-ID: <599971.c7598788418@nixpkgs.nixlore.dev>
-In-Reply-To: <599971@nixpkgs.nixlore.dev>
-References: <599971@nixpkgs.nixlore.dev>
+Subject: Re: Inventory of Crypto libraries
+Date: Thu, 10 Dec 2026 16:32:59 +0000
+Message-ID: <598096.c7592999894@nixpkgs.nixlore.dev>
+In-Reply-To: <598096@nixpkgs.nixlore.dev>
+References: <598096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971#issuecomment-7598788418
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7592999894
+X-GitHub-Login: thomwiggers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210163259.xJ467K8Dn7y9kdDYfyHFZXotYIvONySGK0cOb3s0CjA@z>
 
-Just apply this patch, and we can close https://github.com/NixOS/nixpkgs/issues/600285
+I mainly wanted to clarify that there is no grand conspiracy going on here.
 
-```patch
-diff --git a/pkgs/by-name/ne/neovide/package.nix b/pkgs/by-name/ne/neovide/package.nix
-index d977617f89c9..a381da975f88 100644
---- a/pkgs/by-name/ne/neovide/package.nix
-+++ b/pkgs/by-name/ne/neovide/package.nix
-@@ -87,6 +87,11 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
-     rustPlatform.bindgenHook
-   ];
- 
-+  checkFlags = [
-+    # https://github.com/NixOS/nixpkgs/issues/600285
-+    "--skip=failed_restart_clears_exitreason_on_surviving_server"
-+  ];
-+
-   postFixup =
-     let
-       libPath = lib.makeLibraryPath (
-```
-
-```sh
-$ git apply ./fix.patch
-```
+Even with MTCs we [don't have _any_ PQ authentication security until clients stop accepting classic certificates](https://datatracker.ietf.org/meeting/126/materials/slides-126-saag-post-quantum-authentication-beating-the-s-curve-00) because of downgrade attacks. Allowing PQ CAs in a hurry today and then breaking CT  does mean we'd be actively making the WebPKI security worse. We (as in the webpki and standards people) do need to develop these PQ-opt-out certificates ASAP.
