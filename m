@@ -1,68 +1,24 @@
-From: "Albert Bogusz" <albert@bogusz.co.uk>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dotnet: Generate native shell completions for SDK 10+
-Date: Thu, 10 Dec 2026 13:21:29 +0000
-Message-ID: <600349.patch.e0b3093f7cec@nixpkgs.nixlore.dev>
-In-Reply-To: <600349@nixpkgs.nixlore.dev>
-References: <600349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
+Date: Thu, 10 Dec 2026 13:21:48 +0000
+Message-ID: <599954.rc4872949241@nixpkgs.nixlore.dev>
+In-Reply-To: <599954.patch.575020dfd38f@nixpkgs.nixlore.dev>
+References: <599954@nixpkgs.nixlore.dev> <599954.patch.575020dfd38f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600349/commits/e0b3093f7ceca93b19adbb5db0689972890c8073
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#discussion_r4872949241
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dotnet/wrapper.nix | 39 +++++++++++++++----
- 1 file changed, 32 insertions(+), 7 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 
-diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
-index 718f44dd1a7b..7a0e5ddeb7fb 100644
---- a/pkgs/development/compilers/dotnet/wrapper.nix
-+++ b/pkgs/development/compilers/dotnet/wrapper.nix
-@@ -65,13 +65,38 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  postInstall = ''
--    # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete
--    installShellCompletion --cmd dotnet \
--      --bash ${./completions/dotnet.bash} \
--      --zsh ${./completions/dotnet.zsh} \
--      --fish ${./completions/dotnet.fish}
--  '';
-+  # completions are SDK-only
-+  postInstall = lib.optionalString (type == "sdk") (
-+    # `dotnet completions script <shell>` was added in .NET 10
-+    if
-+      lib.versionAtLeast unwrapped.version "10"
-+      && stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform
-+    then
-+      let
-+        completions = "$out/bin/dotnet completions script";
-+        # Nushell output was only fixed in .NET 11: https://github.com/dotnet/sdk/pull/54743
-+        withNu = lib.versionAtLeast unwrapped.version "11";
-+      in
-+      ''
-+        (
-+          source ${./dotnet-setup-hook.sh}
-+          installShellCompletion --cmd dotnet \
-+            --powershell <(${completions} pwsh) \
-+            --bash <(${completions} bash) \
-+            --zsh <(${completions} zsh) \
-+            --fish <(${completions} fish) \
-+            ${lib.optionalString withNu "--nushell <(${completions} nushell)"}
-+        )
-+      ''
-+    else
-+      ''
-+        # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete#dynamic-completion-scripts-all-versions
-+        installShellCompletion --cmd dotnet \
-+          --bash ${./completions/dotnet.bash} \
-+          --zsh ${./completions/dotnet.zsh} \
-+          --fish ${./completions/dotnet.fish}
-+      ''
-+  );
- 
-   doInstallCheck = true;
- 
+> Let's allow only published-weight LLMs for translations then. [...]
+
+This throws us back to the "learning and relationship-building" discussion
+
+
+> But if we do allow code from non-published-weights LLMs, market-share wise translations are moot.
+
+Indeed, but that needs to be a separate discussion because it'll obviously face more pushback.
