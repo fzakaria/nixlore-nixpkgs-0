@@ -1,41 +1,52 @@
-From: "nirvdrum" <nirvdrum@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvmPackages.truffleruby: 34.0.1 -> 40.1.1
-Date: Thu, 10 Dec 2026 08:11:53 +0000
-Message-ID: <565089.c7579609285@nixpkgs.nixlore.dev>
-In-Reply-To: <565089@nixpkgs.nixlore.dev>
-References: <565089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ser2net: 4.6.10 -> 4.6.11
+Date: Thu, 10 Dec 2026 09:50:05 +0000
+Message-ID: <600260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565089#issuecomment-7579609285
-X-GitHub-Login: nirvdrum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600260
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210081153.scXUlxmThC8ZK3Eows5S-kojy0McUuhViLqB7E8wMrI@z>
 
-## `nixpkgs-review` result
+## Things done
+While doing the upgrade, add pam for authentication and switch over to meson since the meson version has been fixed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/cminyard/ser2net/releases/tag/v4.6.11
 
-Command: `nixpkgs-review pr 565089 --checkout commit`
-Commit: `15af8d5af117a9a83a893ae052aa7cf517a714f8`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- graalvmPackages.truffleruby
-
-### Reviewed Points
-
-- [x] package version fits guidelines (34.0.1 -> 40.1.1, from the upstream `graal-40.1.1` release)
-- [x] package builds on aarch64-darwin and x86_64-linux
-- [x] executables tested on aarch64-darwin: `ruby --version` reports TruffleRuby 40.1.1, `require "openssl"`, `"psych"` and `"zlib"` load (OpenSSL 3.5.9, libyaml 0.2.5), `irb` evaluates `1 + 1`
-- [x] executables tested on x86_64-linux: same checks
-- [x] no change of upstream; assets still come from truffleruby/truffleruby releases
-- [x] all depending packages build (only `graalvmPackages.truffleruby` is rebuilt)
-
-### Comments
-
-The hashes match an independent run of `update.sh truffleruby` for 40.1.1.
+GitHub: https://github.com/NixOS/nixpkgs/pull/600260
+base-commit: 4df7998525a6938cad688c49f34012ce45292a65
