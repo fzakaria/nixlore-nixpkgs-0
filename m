@@ -1,39 +1,38 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] orca: 51.1 -> 51.2
-Date: Thu, 10 Dec 2026 21:53:22 +0000
-Message-ID: <600515.patch.44dccbc4d3dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] showtime: 50.0 -> 50.1.1
+Date: Thu, 10 Dec 2026 21:53:23 +0000
+Message-ID: <600515.patch.319a84b2f539@nixpkgs.nixlore.dev>
 In-Reply-To: <600515@nixpkgs.nixlore.dev>
 References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/44dccbc4d3dd9d1caabb247f11ec5b530e7c32e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/319a84b2f539ce47b2a79591e005b65f6bebb6f4
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/orca/-/compare/51.1...51.2
+https://gitlab.gnome.org/GNOME/showtime/-/compare/50.0...50.1.1
 ---
- pkgs/by-name/or/orca/package.nix | 4 ++--
+ pkgs/by-name/sh/showtime/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
-index 007a9676d271..a41bfef20e43 100644
---- a/pkgs/by-name/or/orca/package.nix
-+++ b/pkgs/by-name/or/orca/package.nix
-@@ -34,13 +34,13 @@
+diff --git a/pkgs/by-name/sh/showtime/package.nix b/pkgs/by-name/sh/showtime/package.nix
+index 7854618c8437..f8e9f316b40a 100644
+--- a/pkgs/by-name/sh/showtime/package.nix
++++ b/pkgs/by-name/sh/showtime/package.nix
+@@ -19,12 +19,12 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "orca";
--  version = "51.1";
-+  version = "51.2";
- 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "showtime";
+-  version = "50.0";
++  version = "50.1.1";
    pyproject = false;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/orca/${lib.versions.major finalAttrs.version}/orca-${finalAttrs.version}.tar.xz";
--    hash = "sha256-IoKTlEdOn95/3UawOpjJqY61lRBrIftxr9vi+CQ2B3s=";
-+    hash = "sha256-UFHISiiS2A3th2QE27cSt9v3uSdu5W/t/99m30Dw4tI=";
+     url = "mirror://gnome/sources/showtime/${lib.versions.major finalAttrs.version}/showtime-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Q5nJ+n9h5ZhCQuJ5rNFRm+7CRrmKZ21EpLKrlOnuywE=";
++    hash = "sha256-aRgiLvLoI+4GuLY0k+nBYxfwG4+1IUjfquveFEQ7Tr4=";
    };
  
-   patches = [
+   depsBuildBuild = [
