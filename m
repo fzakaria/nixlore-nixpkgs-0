@@ -1,31 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc_2: init at 2.6.0
-Date: Thu, 10 Dec 2026 12:36:39 +0000
-Message-ID: <411219.rc4872384005@nixpkgs.nixlore.dev>
-In-Reply-To: <411219.patch.b68154dfecec@nixpkgs.nixlore.dev>
-References: <411219@nixpkgs.nixlore.dev> <411219.patch.b68154dfecec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.libnvshmem: 3.8.0-0 -> 3.9.1-0
+Date: Thu, 10 Dec 2026 21:57:25 +0000
+Message-ID: <599174.r6289032536@nixpkgs.nixlore.dev>
+In-Reply-To: <599174@nixpkgs.nixlore.dev>
+References: <599174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r4872384005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599174#pullrequestreview-6289032536
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210123639.rvOq3DfC_JRtsb2PrUfO54V5mPCYpEwfFYanoyhUtbc@z>
 
-> diff --git a/pkgs/by-name/mo/mongoc/generic.nix b/pkgs/by-name/mo/mongoc/generic.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    "-DENABLE_UNINSTALL=OFF"
-> +    "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF"
-> +    "-DCMAKE_INSTALL_LIBDIR=lib"
-> +  ];
-> +
-> +  # remove forbidden reference to $TMPDIR
-> +  preFixup = ''
-> +    rm -rf src/{libmongoc,libbson}
+Approved.
 
-```suggestion
-    rm -r src/{libmongoc,libbson}
-```
-we want to notice when they are done
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
