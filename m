@@ -1,32 +1,55 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright-chromium: init at 156.0.8078.4
-Date: Thu, 10 Dec 2026 18:27:53 +0000
-Message-ID: <572572.c7596227339@nixpkgs.nixlore.dev>
-In-Reply-To: <572572@nixpkgs.nixlore.dev>
-References: <572572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proton-lumo-code: init at 0.6.4
+Date: Thu, 10 Dec 2026 18:31:57 +0000
+Message-ID: <600453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572#issuecomment-7596227339
-X-GitHub-Login: PatrickShaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600453
+X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210182753.jrZ9U3a_yLS5FtUaQqstbpEWsoTaolZjEA_XzqAo-WM@z>
 
-Hi @kalekseev, thanks so much for such a prompt reply!
+Adds [Lumo Code](https://proton.me/lumo/code) ([source](https://github.com/ProtonLumo/lumo-code)). It uses Proton's release binaries because its source needs crates from Proton's internal registry and can't be built outside Proton yet ([upstream note](https://github.com/ProtonLumo/lumo-code#building-from-source)). I plan to build everything from source once that is available.
+  
+The update check is turned off with upstream's `LUMO_NO_UPDATE_CHECK`. `update.sh` verifies the signed release manifest before it updates any hashes. The name follows `proton-lumo` (#589916).
 
-> On Darwin, google-chrome is already packaged, and I've confirmed it works with chrome-devtools-mcp on aarch64-darwin. Would that cover your use case?
+The package was written with AI assistance (Claude Code with Opus 5.5)
 
-Unfortunately not _however_ I'll admit this is mostly going to be a me problem.
+## Things done
 
-google-chrome would work on most people's machines, agreed 👍. Unfortunately, Due to managed policies at work only `com.google.chrome.for.testing` has the ability to use the remote debugging feature on chrome which is required for the MCP to work.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-> Or do you specifically need the Playwright-pinned Chrome (e.g. to match your Playwright)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Yep! This is a part of the usecase I wanted. We're already using Playwright and so I'd rather share a version of Chromium rather than introduce another variable to the mix when figuring out why a bug is reproducible in one place but not another.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-> I'd rather expose the executable path as a passthru on playwright-driver.components.chromium than add a new package.
-
-For context, having to think about keeping the executable path up to date with whatever's in `playwright-driver` was the piece that I didn't want to have to maintain on my own - Which is why I figured I'd make this PR.
-
-If you're suggesting something like `playwright-driver.components.chromium.executablePath` and that variable would switch between the different architecture paths like "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing", "chrome-linux-arm64/chrome" and "chrome-linux64/chrome" depending on the Nix system arch then I'd be happy with that option :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600453
+base-commit: bf961ac608e7b6ce349a8f291524bc8ce57ccc63
