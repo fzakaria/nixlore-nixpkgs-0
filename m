@@ -1,22 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkGoDerivation: install LICENSE and PATENTS file
-Date: Wed, 09 Dec 2026 00:34:14 +0000
-Message-ID: <599238.r6252076813@nixpkgs.nixlore.dev>
-In-Reply-To: <599238@nixpkgs.nixlore.dev>
-References: <599238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: remove unused/explicit nettle dependency
+Date: Thu, 10 Dec 2026 06:23:51 +0000
+Message-ID: <599239.merged.1796883831@nixpkgs.nixlore.dev>
+In-Reply-To: <599239@nixpkgs.nixlore.dev>
+References: <599239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599238#pullrequestreview-6252076813
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599239
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209003414.i1fTqMQTBeQDiilz5dmkcV5YPWjop5gz8op8kWpPndU@z>
 
-Approved.
-
-Makes sense to me. While you're at it, maybe add `PATENTS` too?
-
-In the future I'm hoping to rip out this mechanism and replace it with distpack, but unfortunately that has issues with cross-compiling at the moment.
-
-Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
+Merged into staging as 26bdd508d2f28e99f2230f1c50e1a0ec5170c0bb.
