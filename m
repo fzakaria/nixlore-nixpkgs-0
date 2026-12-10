@@ -1,49 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gitlab-ci-verify: 2.12.0 -> 3.0.0
-Date: Thu, 10 Dec 2026 17:36:27 +0000
-Message-ID: <600436.patch.a49e7682ece1@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] paseo: 0.20.2 -> 0.20.3
+Date: Thu, 10 Dec 2026 17:36:28 +0000
+Message-ID: <600436.patch.ee9b65e3462a@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/a49e7682ece1e7d0bf887bff563e49e3cf4f128c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/ee9b65e3462a5d2eb6e364834487e2e56460e682
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/getpaseo/paseo/compare/v0.20.2...v0.20.3
+
+Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.20.3/CHANGELOG.md
 ---
- pkgs/by-name/gi/gitlab-ci-verify/package.nix | 6 +++---
+ pkgs/by-name/pa/paseo/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlab-ci-verify/package.nix b/pkgs/by-name/gi/gitlab-ci-verify/package.nix
-index 14a337d07f32..c33740d6dba5 100644
---- a/pkgs/by-name/gi/gitlab-ci-verify/package.nix
-+++ b/pkgs/by-name/gi/gitlab-ci-verify/package.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
+index c3ae368e33ff..2d3d304089f9 100644
+--- a/pkgs/by-name/pa/paseo/package.nix
++++ b/pkgs/by-name/pa/paseo/package.nix
+@@ -14,7 +14,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "gitlab-ci-verify";
--  version = "2.12.0";
-+  version = "3.0.0";
+ buildNpmPackage (finalAttrs: {
+   pname = "paseo";
+-  version = "0.20.2";
++  version = "0.20.3";
+ 
    __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
- 
-@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
-     owner = "timo-reymann";
-     repo = "gitlab-ci-verify";
+   strictDeps = true;
+@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
+     owner = "getpaseo";
+     repo = "paseo";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-0qizXhmKAn2G6DQogfJXjmnpqJaVHT/t875/ATT01ho=";
-+    hash = "sha256-7Q0yO3/MOjz/aA/fAL4B9K+2Cw5xAxuldDjarlDEhOI=";
-     fetchSubmodules = true;
-     leaveDotGit = true;
-     postFetch = ''
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     '';
+-    hash = "sha256-7p+rjdaYCbFaKX9zjX0v2bADI3A0bHiCFmqcgbcUuwo=";
++    hash = "sha256-4DkUx2/CtXIFj1meyvE6OOHlTHArQSOBmSFc9LkL4Lo=";
    };
  
--  vendorHash = "sha256-RVliyRO9r1qz8y8a8hNIKW546ntw6wg3uRfskIzHmCU=";
-+  vendorHash = "sha256-Ie/IgbFlz838KfBi7Teqy6V0Mpl8b6PnBL8GzM9juHI=";
+   nodejs = nodejs_26;
  
-   ldflags = [
-     "-s"
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-ZZEQ9x2dNnLB6rxI6Depx+kGYjVYNgzxnTUzb9R1Q7w=";
++  npmDepsHash = "sha256-VYcDowURgEphAw+/eUW5dZvo+rWb8oR+cCdSLa4dPgQ=";
+ 
+   npmRebuildFlags = [ "--ignore-scripts" ];
+ 
