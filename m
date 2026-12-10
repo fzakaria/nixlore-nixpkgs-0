@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nzbhydra2: 9.3.4 -> 9.4.0
-Date: Thu, 10 Dec 2026 15:59:52 +0000
-Message-ID: <600393.patch.ad8877b25c75@nixpkgs.nixlore.dev>
-In-Reply-To: <600393@nixpkgs.nixlore.dev>
-References: <600393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: 2.35.0 -> 2.37.0
+Date: Thu, 10 Dec 2026 16:04:09 +0000
+Message-ID: <570843.c7592135818@nixpkgs.nixlore.dev>
+In-Reply-To: <570843@nixpkgs.nixlore.dev>
+References: <570843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600393/commits/ad8877b25c750e25da045975ef9ad691dfef2b89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570843#issuecomment-7592135818
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210155952.cXuUryLTiniLSFBJ6SHAYyllPmhbNYBcoiXLYAigN3o@z>
 
----
- pkgs/by-name/nz/nzbhydra2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@yaaaarn wants to merge this PR.
 
-diff --git a/pkgs/by-name/nz/nzbhydra2/package.nix b/pkgs/by-name/nz/nzbhydra2/package.nix
-index b7b2c80f4dca..6f06fb7f68c8 100644
---- a/pkgs/by-name/nz/nzbhydra2/package.nix
-+++ b/pkgs/by-name/nz/nzbhydra2/package.nix
-@@ -13,13 +13,13 @@
- }:
- 
- let
--  version = "9.3.4";
-+  version = "9.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "theotherp";
-     repo = "nzbhydra2";
-     tag = "v${version}";
--    hash = "sha256-nI0EEp67fpxDfCWksS4bAmhcwaFJLR9RAREvg6iosmU=";
-+    hash = "sha256-Hl6WmvE0KgaxmuybOqmvaZ2i1nS6eJUyw2kYMyMiwnA=";
-   };
- 
-   # Skip some plugins not required for NixOS packaging to reduce required dependencies.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yaaaarn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: yaaaarn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
