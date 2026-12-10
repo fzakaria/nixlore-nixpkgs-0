@@ -1,15 +1,30 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hatoba: init at 0.8.6
-Date: Tue, 08 Dec 2026 10:11:46 +0000
-Message-ID: <590274.closed.1796724706@nixpkgs.nixlore.dev>
-In-Reply-To: <590274@nixpkgs.nixlore.dev>
-References: <590274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zzt-rust: init at 1.0.1
+Date: Thu, 10 Dec 2026 00:46:39 +0000
+Message-ID: <600096.rc4865901058@nixpkgs.nixlore.dev>
+In-Reply-To: <600096.patch.70703a27cbbe@nixpkgs.nixlore.dev>
+References: <600096@nixpkgs.nixlore.dev> <600096.patch.70703a27cbbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590274
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#discussion_r4865901058
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/zz/zzt-rust/package.nix b/pkgs/by-name/zz/zzt-rust/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        libx11
+> +        libxcursor
+> +        libxi
+> +        libxrandr
+> +      ]
+> +    }" "$out/bin/zzt-rust"
+> +  '';
+> +
+
+```suggestion
+
+passthru.updateScript = nix-update-script { };
+```
