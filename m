@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut: fix Darwin build
-Date: Thu, 10 Dec 2026 14:07:33 +0000
-Message-ID: <578830.c7588650818@nixpkgs.nixlore.dev>
-In-Reply-To: <578830@nixpkgs.nixlore.dev>
-References: <578830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grist-core: 1.7.22 -> 1.7.23
+Date: Thu, 10 Dec 2026 14:07:49 +0000
+Message-ID: <599321.c7588658368@nixpkgs.nixlore.dev>
+In-Reply-To: <599321@nixpkgs.nixlore.dev>
+References: <599321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578830#issuecomment-7588650818
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599321#issuecomment-7588658368
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Br1ght0ne Could you help test whether this LosslessCut build actually launch on macOS?
+You definitly need https://github.com/NixOS/nixpkgs/pull/597243 (btw @maurice-debray and me are the same person). That what I said to you. But as it is a gvisor related problem I was ok to merge this
