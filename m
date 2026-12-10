@@ -1,17 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-desktop: 1.7.27 -> 1.7.29
-Date: Thu, 10 Dec 2026 17:52:30 +0000
-Message-ID: <569544.c7595236004@nixpkgs.nixlore.dev>
-In-Reply-To: <569544@nixpkgs.nixlore.dev>
-References: <569544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ppsspp: 1.20.4 -> 2.0
+Date: Thu, 10 Dec 2026 17:52:48 +0000
+Message-ID: <600103.c7595244732@nixpkgs.nixlore.dev>
+In-Reply-To: <600103@nixpkgs.nixlore.dev>
+References: <600103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569544#issuecomment-7595236004
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600103#issuecomment-7595244732
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm happy for this pull request to proceed as soon as the required version of `onnxruntime` in introduced into nixpkgs
+Dropped useSystemFfmpeg and added curl.
 
-so, this depends on https://github.com/NixOS/nixpkgs/pull/547208 right?
+I don't have a retro achievements account to test, but if I try with a dummy account the logs no longer complain about http, so we should be good.
