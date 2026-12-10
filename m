@@ -1,64 +1,125 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/weechat: Allow different terminal multiplexers
-Date: Thu, 10 Dec 2026 21:17:49 +0000
-Message-ID: <600502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/weechat: Allow different terminal multiplexers
+Date: Thu, 10 Dec 2026 21:17:50 +0000
+Message-ID: <600502.patch.4c5b25536b05@nixpkgs.nixlore.dev>
+In-Reply-To: <600502@nixpkgs.nixlore.dev>
+References: <600502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600502/commits/4c5b25536b05fbe9cdfef4b1d144bba07c72c4f0
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210211749.Hx6_kqtKZTZC8aGk8H_AYwNfNhrwv-cHyt1JI85pG6c@z>
 
-screen was the default terminal multiplexer for this WeeChat module, and stil is. But attaching to a screen session in a tmux session may bring up encoding problems probably due to different TERM variables.
+screen was the default terminal multiplexer for this WeeChat module, and
+stil is. But attaching to a screen session in a tmux session may bring
+up encoding problems probably due to different TERM variables.
 
-This commit adds support for different terminal multiplexer and leaving the descision to use screen or tmux to the user. Other terminal multiplexer may be added as well.
+This commit adds support for different terminal multiplexer and leaving
+the descision to use screen or tmux to the user. Other terminal
+multiplexer may be added as well.
 
-This changes the default screen session name from `weechat-screen` to just `weechat`. Also adds and changes documentation.
+This changes the default screen session name from `weechat-screen` to
+just `weechat`. Also adds and changes documentation.
 
 tmux does not need root and thus no setuid wrapper.
-
-I tested the new option on my WeeChat VPS, works.
-
-Would not consider this module change to be significant enough for a Release Notes entry yes?
-
-We should streamline all mentions of "weechat" to "WeeChat" at some point.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600502
-base-commit: d1752f5a36377292b9f760d3497e117a65e49fa6
+ nixos/modules/services/misc/weechat.md  | 25 +++++++++++++++++++++-
+ nixos/modules/services/misc/weechat.nix | 28 +++++++++++++++++++------
+ 2 files changed, 46 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/misc/weechat.md b/nixos/modules/services/misc/weechat.md
+index fb20ebe1e4db..8e9dc1195817 100644
+--- a/nixos/modules/services/misc/weechat.md
++++ b/nixos/modules/services/misc/weechat.md
+@@ -25,6 +25,20 @@ in the state directory `/var/lib/weechat`.
+ 
+ ## Re-attaching to WeeChat {#module-services-weechat-reattach}
+ 
++You may configure in which terminal multiplexer WeeChat runs in.
++```nix
++{ ... }:
++
++{
++  # either screen, which is the default
++  services.weechat.terminal = "screen";
++  # or tmux
++  services.weechat.terminal = "tmux";
++}
++```
++
++### Using screen
++
+ WeeChat runs in a screen session owned by a dedicated user. To explicitly
+ allow your another user to attach to this session, the
+ `screenrc` needs to be tweaked by adding
+@@ -40,7 +54,16 @@ support:
+ ```
+ Now, the session can be re-attached like this:
+ ```
+-screen -x weechat/weechat-screen
++$ screen -x weechat/weechat
+ ```
+ 
+ *The session name can be changed using [services.weechat.sessionName.](options.html#opt-services.weechat.sessionName)*
++
++### Using tmux
++
++The tmux session can be re-attached like this:
++```
++$ sudo -u weechat tmux attach
++```
++
++Please note, that you will not get a login shell for the WeeChat user in this tmux session, and that tmux needs to be installed.
+diff --git a/nixos/modules/services/misc/weechat.nix b/nixos/modules/services/misc/weechat.nix
+index f4607cf3fa8c..28f3fa29d143 100644
+--- a/nixos/modules/services/misc/weechat.nix
++++ b/nixos/modules/services/misc/weechat.nix
+@@ -20,9 +20,18 @@ in
+       default = "/var/lib/weechat";
+     };
+ 
++    terminal = lib.mkOption {
++      description = "Which terminal multiplexer to use for weechat.";
++      default = "screen";
++      type = lib.types.enum [
++        "screen"
++        "tmux"
++      ];
++    };
++
+     sessionName = lib.mkOption {
+-      description = "Name of the `screen` session for weechat.";
+-      default = "weechat-screen";
++      description = "Name of the `screen` or `tmux` session for weechat.";
++      default = "weechat";
+       type = lib.types.str;
+     };
+ 
+@@ -75,14 +84,21 @@ in
+         StateDirectoryMode = 750;
+         RemainAfterExit = "yes";
+       };
+-      script =
+-        lib.mkIf (!cfg.headless)
+-          "exec ${config.security.wrapperDir}/screen -Dm -S ${cfg.sessionName} ${cfg.binary} --dir ${cfg.root}";
++      script = lib.mkIf (!cfg.headless) (
++        lib.mkMerge [
++          (lib.mkIf (cfg.terminal == "screen")
++            "exec ${config.security.wrapperDir}/screen -Dm -S ${cfg.sessionName} ${cfg.binary} --dir ${cfg.root}"
++          )
++          (lib.mkIf (cfg.terminal == "tmux")
++            "exec ${lib.getExe pkgs.tmux} new-session -d -s ${cfg.sessionName} ${cfg.binary} --dir ${cfg.root}"
++          )
++        ]
++      );
+       wantedBy = [ "multi-user.target" ];
+       wants = [ "network.target" ];
+     };
+ 
+-    security.wrappers.screen = lib.mkIf (!cfg.headless) {
++    security.wrappers.screen = lib.mkIf (!cfg.headless || cfg.terminal == "screen") {
+       setuid = true;
+       owner = "root";
+       group = "root";
