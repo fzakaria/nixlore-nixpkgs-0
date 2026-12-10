@@ -1,31 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "kafu-densha" <kafu-densha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flake-checker: 0.2.15 -> 0.2.16
-Date: Thu, 10 Dec 2026 22:27:02 +0000
-Message-ID: <600530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.11] cups: 2.4.20 -> 2.4.21
+Date: Thu, 10 Dec 2026 22:29:55 +0000
+Message-ID: <600532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600530
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600532
+X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210222702.PnULOVcxLDXHCTzZtsqN71ndwprUHEz7MeQJ-4Yo5TQ@z>
+Message-ID: <20261210222955.CEkVd4ndaBC1c__TfTDjH7AlboR0-UIscjtVgJRtHxE@z>
 
-Diff: https://github.com/DeterminateSystems/flake-checker/compare/v0.2.15...v0.2.16
-
-Changelog: https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.16
+manual backport of https://github.com/NixOS/nixpkgs/pull/599600
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +48,5 @@ Changelog: https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600530
-base-commit: 1537a9aaf936817063268d22379484f985aef4f2
+GitHub: https://github.com/NixOS/nixpkgs/pull/600532
+base-commit: 578f3076efa7212b2d3c7eea67947710078cb4d8
