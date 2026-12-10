@@ -1,66 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgudev: enable structuredAttrs, modernize
-Date: Thu, 10 Dec 2026 11:49:07 +0000
-Message-ID: <600307.patch.492aae77b579@nixpkgs.nixlore.dev>
-In-Reply-To: <600307@nixpkgs.nixlore.dev>
-References: <600307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {llvmPackages.{compiler-rt,libcxx,libunwind},windows.mingw_w64}: enable ARM64X
+Date: Thu, 10 Dec 2026 11:49:21 +0000
+Message-ID: <599956.rc4871800891@nixpkgs.nixlore.dev>
+In-Reply-To: <599956.patch.19f89ebea99a@nixpkgs.nixlore.dev>
+References: <599956@nixpkgs.nixlore.dev> <599956.patch.19f89ebea99a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600307/commits/492aae77b57920bc029a0c2d53112d060477e0d0
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956#discussion_r4871800891
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgudev/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -234,9 +251,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
+>      (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
+>    ]
+> +  # Build ARM64EC as ARM64X to support applications that want to build for ARM64X.
+> +  ++ lib.optionals (stdenv.hostPlatform.isWindows && stdenv.hostPlatform.isEC) [
+> +    (lib.cmakeFeature "CMAKE_ASM_FLAGS_INIT" "-marm64x")
+> +    (lib.cmakeFeature "CMAKE_C_FLAGS_INIT" "-marm64x")
+> +    (lib.cmakeFeature "CMAKE_CXX_FLAGS_INIT" "-marm64x")
 
-diff --git a/pkgs/by-name/li/libgudev/package.nix b/pkgs/by-name/li/libgudev/package.nix
-index 90c29d39fb0e..c4852768dbad 100644
---- a/pkgs/by-name/li/libgudev/package.nix
-+++ b/pkgs/by-name/li/libgudev/package.nix
-@@ -16,6 +16,7 @@
-   withIntrospection ?
-     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-     && stdenv.hostPlatform.emulatorAvailable buildPackages,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -41,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = lib.optionalString finalAttrs.finalPackage.doCheck ''
-     # The relative location of LD_PRELOAD works for Glibc but not for other loaders (e.g. pkgsMusl)
-     substituteInPlace tests/meson.build \
--      --replace "LD_PRELOAD=libumockdev-preload.so.0" "LD_PRELOAD=${lib.getLib umockdev}/lib/libumockdev-preload.so.0"
-+      --replace-fail "LD_PRELOAD=libumockdev-preload.so.0" "LD_PRELOAD=${lib.getLib umockdev}/lib/libumockdev-preload.so.0"
-   '';
- 
-   strictDeps = true;
-@@ -76,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # https://gitlab.gnome.org/GNOME/libgudev/-/issues/10
-   preCheck = ''
--    mesonCheckFlagsArray=( $(meson test --list | grep -v libgudev:test-gudevdevice) )
-+    mesonCheckFlags=( $(meson test --list | grep -v libgudev:test-gudevdevice) )
-   '';
- 
-   passthru = {
-@@ -84,13 +85,17 @@ stdenv.mkDerivation (finalAttrs: {
-       packageName = "libgudev";
-       versionPolicy = "none";
-     };
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Library that provides GObject bindings for libudev";
-     homepage = "https://gitlab.gnome.org/GNOME/libgudev";
-     teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.linux;
-     license = lib.licenses.lgpl2Plus;
-+    pkgConfigModules = [ "gudev-1.0" ];
-   };
- })
+Is a general case of these flags needed to be added to all programs or just specific programs? Because I am curious if these flags can just be added to the `setup-hook.sh` in cmake?
