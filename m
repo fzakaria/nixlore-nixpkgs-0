@@ -1,28 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/activation: use nixos-init during activation to deduplicate logic
-Date: Thu, 25 Jun 2026 02:56:29 +0000
-Message-ID: <527922.rc3471581309@nixpkgs.nixlore.dev>
-In-Reply-To: <527922.patch.24675ae72b5b@nixpkgs.nixlore.dev>
-References: <527922@nixpkgs.nixlore.dev> <527922.patch.24675ae72b5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: add yarn to maintainers
+Date: Thu, 10 Dec 2026 15:16:57 +0000
+Message-ID: <600247.merged.1796915817@nixpkgs.nixlore.dev>
+In-Reply-To: <600247@nixpkgs.nixlore.dev>
+References: <600247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922#discussion_r3471581309
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600247
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260625025629.dnHD7k4aQoRUc3vAp-ctjvKrD1m2izXGgafnBxqenOE@z>
 
-> diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
-> @@ -1,11 +1,68 @@
-> [...]
-> +                m.fstype.as_str(),
-> +                flags,
-> +                data.as_c_str(),
-> +            )
-> +            .with_context(|| format!("Failed to mount {}", m.mountpoint))?;
-> +        }
-> +    }
-> +    Ok(())
-
-I've wanted to get rid of this whole idea of "special file systems" for a long time now, and this is probably the right time to do it. They're handled by `systemd` and it haven't really made sense for a long time; see https://github.com/NixOS/nixpkgs/blob/66271738346fb9a3ffaa6d9594b002da8204ae43/nixos/modules/tasks/filesystems.nix#L543 and how we're supposed to keep it in sync with upstream but don't
+Merged into master as 8bd527695742d446fd267317c7a9da335648c5c9.
