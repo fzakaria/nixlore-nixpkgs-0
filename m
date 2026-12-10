@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli: 2.93.0 -> 2.94.1
-Date: Thu, 10 Dec 2026 22:06:10 +0000
-Message-ID: <600520.patch.4154b57fda74@nixpkgs.nixlore.dev>
-In-Reply-To: <600520@nixpkgs.nixlore.dev>
-References: <600520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-firestore: 2.34.1 -> 2.34.2
+Date: Thu, 10 Dec 2026 22:06:27 +0000
+Message-ID: <599572.c7602048313@nixpkgs.nixlore.dev>
+In-Reply-To: <599572@nixpkgs.nixlore.dev>
+References: <599572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600520/commits/4154b57fda7403a57b3d35522bec8c36e016e50c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599572#issuecomment-7602048313
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Failing on hydra
 
-diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
-index afb1c2ac88ce..f0b6c89b32b0 100644
---- a/pkgs/by-name/az/azure-cli/package.nix
-+++ b/pkgs/by-name/az/azure-cli/package.nix
-@@ -26,14 +26,14 @@
- }:
- 
- let
--  version = "2.93.0";
-+  version = "2.94.1";
- 
-   src = fetchFromGitHub {
-     name = "azure-cli-${version}-src";
-     owner = "Azure";
-     repo = "azure-cli";
-     tag = "azure-cli-${version}";
--    hash = "sha256-5pPhppFk3SCGOxcAATH5p23rLuH5j83x/nbHh/Gbr8g=";
-+    hash = "sha256-y4oFglykuQruiJGxqZyiQ+q6WO+WQrlCpsR8ZSQ9YFs=";
-   };
- 
-   # put packages that needs to be overridden in the py package scope
+@RossSmyth Not every run of Hydra succeeds and that doesn't mean specific packages are broken. The builds in a run  can be marked as failed for any number of reasons including OOM, restarted due to updates coming in, a wedged build machine and/or timeouts (usually due to extremely high load averages), etc.
+
+I checked the Darwin list: 
+`jupysql`: [fine](https://hydra.nixos.org/build/356919691), `zensical`: newly broken in the metadata check phase, but can't repro locally, possibly a transient error; [posthog]: same issue as `zensical`; `jupysql` [builds](https://hydra.nixos.org/build/356919691)
