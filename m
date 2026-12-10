@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: varnish (on -darwin)
-Date: Thu, 10 Dec 2026 21:08:40 +0000
-Message-ID: <495368.closed.1796936920@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 21:08:47 +0000
+Message-ID: <495368.closed.1796936927@nixpkgs.nixlore.dev>
 In-Reply-To: <495368@nixpkgs.nixlore.dev>
 References: <495368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
