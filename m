@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] {llvmPackages.{compiler-rt,libcxx,libunwind},windows.mingw_w64}: enable ARM64X
-Date: Thu, 10 Dec 2026 16:52:28 +0000
-Message-ID: <599956.closed.1796921548@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 16:52:30 +0000
+Message-ID: <599956.reopened.1796921550@nixpkgs.nixlore.dev>
 In-Reply-To: <599956@nixpkgs.nixlore.dev>
 References: <599956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
