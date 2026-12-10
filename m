@@ -1,110 +1,52 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-resty-openssl: 1.10.0-1 -> 1.10.1-1
-Date: Thu, 10 Dec 2026 10:07:33 +0000
-Message-ID: <600264.c7582428479@nixpkgs.nixlore.dev>
-In-Reply-To: <600264@nixpkgs.nixlore.dev>
-References: <600264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] c200-studio: Init at 0.2.0-unstable-2026-10-16
+Date: Thu, 10 Dec 2026 10:07:46 +0000
+Message-ID: <600265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600264#issuecomment-7582428479
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600265
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Add [c200-studio](https://github.com/FilipeJrd/c200-studio) -- an UI for Anker C200 ProConf webcam.
 
-Command: `nixpkgs-review`
-Commit: `d46fd8461278ca5583ecd151066d83e71c1c86d7`
+## Things done
 
----
-### `x86_64-linux`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-  ✅ 24 packages built:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- lua51Packages.lua-resty-jwt
-- lua51Packages.lua-resty-openssl
-- lua51Packages.lua-resty-session
-- lua52Packages.lua-resty-jwt
-- lua52Packages.lua-resty-openidc
-- lua52Packages.lua-resty-openssl
-- lua52Packages.lua-resty-session
-- lua53Packages.lua-resty-jwt
-- lua53Packages.lua-resty-openidc
-- lua53Packages.lua-resty-openssl
-- lua53Packages.lua-resty-session
-- lua54Packages.lua-resty-jwt
-- lua54Packages.lua-resty-openidc
-- lua54Packages.lua-resty-openssl
-- lua54Packages.lua-resty-session
-- lua55Packages.lua-resty-jwt
-- lua55Packages.lua-resty-openidc
-- lua55Packages.lua-resty-openssl
-- lua55Packages.lua-resty-session
-- luajitPackages.lua-resty-jwt
-- lua51Packages.lua-resty-openidc
-- luajitPackages.lua-resty-openidc
-- luajitPackages.lua-resty-session
-- luajitPackages.lua-resty-openssl
-
----
-### `aarch64-linux`
-
-  ✅ 24 packages built:
-
-- lua51Packages.lua-resty-jwt
-- lua51Packages.lua-resty-openssl
-- lua51Packages.lua-resty-session
-- lua52Packages.lua-resty-jwt
-- lua52Packages.lua-resty-openidc
-- lua52Packages.lua-resty-openssl
-- lua52Packages.lua-resty-session
-- lua53Packages.lua-resty-jwt
-- lua53Packages.lua-resty-openidc
-- lua53Packages.lua-resty-openssl
-- lua53Packages.lua-resty-session
-- lua54Packages.lua-resty-jwt
-- lua54Packages.lua-resty-openidc
-- lua54Packages.lua-resty-openssl
-- lua54Packages.lua-resty-session
-- lua55Packages.lua-resty-jwt
-- lua55Packages.lua-resty-openidc
-- lua55Packages.lua-resty-openssl
-- lua55Packages.lua-resty-session
-- luajitPackages.lua-resty-jwt
-- luajitPackages.lua-resty-openidc
-- luajitPackages.lua-resty-openssl
-- luajitPackages.lua-resty-session
-- lua51Packages.lua-resty-openidc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ✅ 24 packages built:
-
-- lua51Packages.lua-resty-jwt
-- lua51Packages.lua-resty-openssl
-- lua51Packages.lua-resty-session
-- lua52Packages.lua-resty-jwt
-- lua52Packages.lua-resty-openidc
-- lua52Packages.lua-resty-openssl
-- lua52Packages.lua-resty-session
-- lua53Packages.lua-resty-jwt
-- lua53Packages.lua-resty-openidc
-- lua53Packages.lua-resty-openssl
-- lua53Packages.lua-resty-session
-- lua54Packages.lua-resty-jwt
-- lua54Packages.lua-resty-openidc
-- lua54Packages.lua-resty-openssl
-- lua54Packages.lua-resty-session
-- lua55Packages.lua-resty-jwt
-- lua55Packages.lua-resty-openidc
-- lua55Packages.lua-resty-openssl
-- lua55Packages.lua-resty-session
-- luajitPackages.lua-resty-jwt
-- luajitPackages.lua-resty-openidc
-- luajitPackages.lua-resty-openssl
-- luajitPackages.lua-resty-session
-- lua51Packages.lua-resty-openidc
+GitHub: https://github.com/NixOS/nixpkgs/pull/600265
+base-commit: d1d94eaa686bfdeb94b3935449f02322355efec7
