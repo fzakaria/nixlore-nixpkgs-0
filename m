@@ -1,17 +1,17 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 2609a -> 2609
-Date: Tue, 17 Nov 2026 14:06:41 +0000
-Message-ID: <503704.c6950361410@nixpkgs.nixlore.dev>
-In-Reply-To: <503704@nixpkgs.nixlore.dev>
-References: <503704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.7 -> 0.13.0
+Date: Thu, 10 Dec 2026 16:59:51 +0000
+Message-ID: <599971.c7593784264@nixpkgs.nixlore.dev>
+In-Reply-To: <599971@nixpkgs.nixlore.dev>
+References: <599971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503704#issuecomment-6950361410
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971#issuecomment-7593784264
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the bot will shortly open a new PR with the same problem, it's better to leave it in draft. :)
+> I opened issue on neovide and nixpkgs, now I'm running nixpkds-review with --skip-package neovide.
 
-Noted sorry I was in a streak and mis-read this, my bad
+This will still take forever to build all the dependents of neovim.
