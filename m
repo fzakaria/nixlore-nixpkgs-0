@@ -1,53 +1,73 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nbconvert: 7.17.1 -> 7.18.0
-Date: Thu, 10 Dec 2026 17:00:48 +0000
-Message-ID: <600422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nbconvert: 7.17.1 -> 7.18.0
+Date: Thu, 10 Dec 2026 17:00:49 +0000
+Message-ID: <600422.patch.e9f445b0c114@nixpkgs.nixlore.dev>
+In-Reply-To: <600422@nixpkgs.nixlore.dev>
+References: <600422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600422/commits/e9f445b0c11453a1dd153a1f037f5fb993694f3f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/jupyter/nbconvert/blob/v7.18.0/CHANGELOG.md
-
-Due to https://github.com/NixOS/nixpkgs/issues/599355
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600422
-base-commit: afcc6a963697d1c6dfc34e40c3d1f63a76b23b39
+ pkgs/development/python-modules/nbconvert/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+index 529fc3193fcd..18ebe02b35be 100644
+--- a/pkgs/development/python-modules/nbconvert/default.nix
++++ b/pkgs/development/python-modules/nbconvert/default.nix
+@@ -4,7 +4,6 @@
+   fetchPypi,
+   hatchling,
+   beautifulsoup4,
+-  bleach,
+   defusedxml,
+   jinja2,
+   jupyter-core,
+@@ -16,6 +15,7 @@
+   pandocfilters,
+   pygments,
+   traitlets,
++  turbohtml,
+   flaky,
+   ipykernel,
+   ipywidgets,
+@@ -24,12 +24,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "nbconvert";
+-  version = "7.17.1";
++  version = "7.18.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-NNDQp+c848urbFquj09Gh5coCwH9i9LKdG2oVp7d19I=";
++    hash = "sha256-90fcrKvpanPF7RGVF7s5P2a8UFV0yM0Q17vgPbGgz04=";
+   };
+ 
+   # Add $out/share/jupyter to the list of paths that are used to search for
+@@ -44,7 +44,6 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     beautifulsoup4
+-    bleach
+     defusedxml
+     jinja2
+     jupyter-core
+@@ -56,8 +55,8 @@ buildPythonPackage rec {
+     pandocfilters
+     pygments
+     traitlets
+-  ]
+-  ++ bleach.optional-dependencies.css;
++    turbohtml
++  ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
