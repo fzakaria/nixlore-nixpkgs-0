@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ReStranger" <ReStranger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit: move attribute assertions to `meta.problems`
-Date: Thu, 10 Dec 2026 21:52:30 +0000
-Message-ID: <599529.c7601705796@nixpkgs.nixlore.dev>
-In-Reply-To: <599529@nixpkgs.nixlore.dev>
-References: <599529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101056
+Date: Thu, 10 Dec 2026 21:52:34 +0000
+Message-ID: <599792.c7601707422@nixpkgs.nixlore.dev>
+In-Reply-To: <599792@nixpkgs.nixlore.dev>
+References: <599792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599529#issuecomment-7601705796
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599792#issuecomment-7601707422
+X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `tests.fetchFromBitbucket.withEncodedWhitespaceGit` build failure is not a regression.
-See issue #600272
-- Issue #600272
+If I were you, I would propose an update to the discord and mark it as draft.  Until it becomes public
