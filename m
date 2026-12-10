@@ -1,42 +1,57 @@
-From: "nirvdrum" <nirvdrum@users.noreply.github.com>
+From: "Efon845939" <Efon845939@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvmPackages.truffleruby: 34.0.1 -> 40.1.1
-Date: Thu, 10 Dec 2026 08:11:53 +0000
-Message-ID: <565089.c7579609285@nixpkgs.nixlore.dev>
-In-Reply-To: <565089@nixpkgs.nixlore.dev>
-References: <565089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] the-island-of-linux: init at 1.1.3
+Date: Thu, 10 Dec 2026 09:15:30 +0000
+Message-ID: <600246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565089#issuecomment-7579609285
-X-GitHub-Login: nirvdrum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246
+X-GitHub-Login: Efon845939
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210081153.YmLlfhyJyVdicBrUzz71cZqyHbs8cwqIwXv8gxvhm74@z>
+Message-ID: <20261210091530.Ueev80WZt1Zd3QfNv0GzHknkL852lNVEmahKTN2RZgY@z>
 
-## `nixpkgs-review` result
+Adds `the-island-of-linux` (`1.1.3`), a KDE Plasma 6 Wayland Dynamic Island plasmoid with a native Qt6/KF6 blur & input-mask C++ QML plugin (`libislandglass.so`), PipeWire/Bluetooth/Display controls, and the `island-resource-guard` background monitor.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Homepage: https://github.com/Efon845939/the-island-of-linux
+- Changelog (`v1.1.3`): https://github.com/Efon845939/the-island-of-linux/releases/tag/v1.1.3
 
-Command: `nixpkgs-review pr 565089 --checkout commit`
-Commit: `15af8d5af117a9a83a893ae052aa7cf517a714f8`
+Also registers `Efon845939` in `maintainers/maintainer-list.nix`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- graalvmPackages.truffleruby
-
-### Reviewed Points
-
-- [x] package version fits guidelines (34.0.1 -> 40.1.1, from the upstream `graal-40.1.1` release)
-- [x] package builds on aarch64-darwin and x86_64-linux
-- [x] executables tested on aarch64-darwin: `ruby --version` reports TruffleRuby 40.1.1, `require "openssl"`, `"psych"` and
-`"zlib"` load (OpenSSL 3.5.9, libyaml 0.2.5), `irb` evaluates `1 + 1`
-- [x] executables tested on x86_64-linux: same checks
-- [x] no change of upstream; assets still come from truffleruby/truffleruby releases
-- [x] all depending packages build (only `graalvmPackages.truffleruby` is rebuilt)
-
-### Comments
-
-The hashes match an independent run of `update.sh truffleruby` for 40.1.1.
+GitHub: https://github.com/NixOS/nixpkgs/pull/600246
+base-commit: 4df7998525a6938cad688c49f34012ce45292a65
