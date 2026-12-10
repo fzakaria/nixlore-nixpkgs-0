@@ -1,15 +1,27 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gensio: 3.0.2 -> 3.0.5
-Date: Thu, 10 Dec 2026 20:54:29 +0000
-Message-ID: <600472.c7600140901@nixpkgs.nixlore.dev>
-In-Reply-To: <600472@nixpkgs.nixlore.dev>
-References: <600472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli: modernize
+Date: Thu, 10 Dec 2026 20:54:32 +0000
+Message-ID: <597595.c7600142027@nixpkgs.nixlore.dev>
+In-Reply-To: <597595@nixpkgs.nixlore.dev>
+References: <597595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600472#issuecomment-7600140901
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597595#issuecomment-7600142027
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597595`
+Commit: `45acfa89f44630f10a0625c960a6864df9734006`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- diesel-cli
