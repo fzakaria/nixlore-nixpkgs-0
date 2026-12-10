@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallutils: 5.14.5 -> 5.14.6
-Date: Thu, 10 Dec 2026 09:54:24 +0000
-Message-ID: <600150.merged.1796896464@nixpkgs.nixlore.dev>
-In-Reply-To: <600150@nixpkgs.nixlore.dev>
-References: <600150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-saturn: 0-unstable-2026-11-17 -> 0-unstable-2026-12-08
+Date: Thu, 10 Dec 2026 09:54:40 +0000
+Message-ID: <600170.r6277488856@nixpkgs.nixlore.dev>
+In-Reply-To: <600170@nixpkgs.nixlore.dev>
+References: <600170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600150
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600170#pullrequestreview-6277488856
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e1f442c880c5a1c286dbb77b7ce8f9ef0761918.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
