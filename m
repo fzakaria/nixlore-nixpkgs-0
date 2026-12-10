@@ -1,27 +1,26 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speedify: 16.7.0-12928 -> 17.3.0-12956, add updateScript
-Date: Thu, 10 Dec 2026 21:18:18 +0000
-Message-ID: <599033.c7600753620@nixpkgs.nixlore.dev>
-In-Reply-To: <599033@nixpkgs.nixlore.dev>
-References: <599033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/weechat: Allow different terminal multiplexers
+Date: Thu, 10 Dec 2026 21:19:17 +0000
+Message-ID: <600502.r6288463361@nixpkgs.nixlore.dev>
+In-Reply-To: <600502@nixpkgs.nixlore.dev>
+References: <600502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599033#issuecomment-7600753620
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600502#pullrequestreview-6288463361
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 599033`
-Commit: `32984aeb0c73bc74b60123d5f77e698176a0c2d3`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- speedify
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
