@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hhc: 0.5.0 -> 0.6.0
-Date: Thu, 10 Dec 2026 13:49:40 +0000
-Message-ID: <600355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hhc: 0.5.0 -> 0.6.0
+Date: Thu, 10 Dec 2026 13:49:41 +0000
+Message-ID: <600355.patch.9bf6a845077f@nixpkgs.nixlore.dev>
+In-Reply-To: <600355@nixpkgs.nixlore.dev>
+References: <600355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600355/commits/9bf6a845077f75365d19b39811f2dd9fb18de552
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/inradii/hhc/compare/0.5.0...0.6.0
 
 Changelog: https://github.com/inradii/hhc/releases/tag/0.6.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600355
-base-commit: 25ee4a4ee14aed491656d4e12d841d7263eb2bb6
+ pkgs/by-name/hh/hhc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/hh/hhc/package.nix b/pkgs/by-name/hh/hhc/package.nix
+index 091ab37d9b79..23ccd35f3b1b 100644
+--- a/pkgs/by-name/hh/hhc/package.nix
++++ b/pkgs/by-name/hh/hhc/package.nix
+@@ -10,7 +10,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hhc";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "inradii";
+     repo = "hhc";
+     tag = finalAttrs.version;
+-    hash = "sha256-ted56hXBCB8H5Plp3yr1/k/PnPYdv7lwor5M+QcTnpo=";
++    hash = "sha256-EbH4rW87KYPi20dr5vnwlUl0WNBF3qGs77eTpyhxhhg=";
+   };
+ 
+-  cargoHash = "sha256-aOk0n2VqiQObF7VOgBhA56lXpIa/tUaHWTYmXXO4xto=";
++  cargoHash = "sha256-/4DQeVUaXw15kSmgCgF2aej8z1pz60ruMHuE/efcEtg=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
