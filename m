@@ -1,57 +1,149 @@
-From: "Efon845939" <Efon845939@users.noreply.github.com>
+From: =?utf-8?q?Efe_K=C3=BC=C3=A7=C3=BCkvardar?= <proturkgamerefe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] the-island-of-linux: init at 1.1.2
-Date: Thu, 10 Dec 2026 09:15:30 +0000
-Message-ID: <600246@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] the-island-of-linux: init at 1.1.2
+Date: Thu, 10 Dec 2026 09:15:32 +0000
+Message-ID: <600246.patch.9aa536668735@nixpkgs.nixlore.dev>
+In-Reply-To: <600246@nixpkgs.nixlore.dev>
+References: <600246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246/commits/9aa5366687358f59eab39b4d0b7e7c482be748f0
 X-GitHub-Login: Efon845939
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210091530.hLuLVCUZmG4YcRunyJi_Wvc2o-NGlhwSHyfjcIw_VDQ@z>
 
-Adds `the-island-of-linux` (`1.1.2`), a KDE Plasma 6 Wayland Dynamic Island plasmoid with a native Qt6/KF6 blur & input-mask C++ QML plugin (`libislandglass.so`), PipeWire/Bluetooth/Display controls, and the `island-resource-guard` background monitor.
-
-- Homepage: https://github.com/Efon845939/the-island-of-linux
-- Changelog (`v1.1.2`): https://github.com/Efon845939/the-island-of-linux/releases/tag/v1.1.2
-
-Also registers `Efon845939` in `maintainers/maintainer-list.nix`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600246
-base-commit: 402d2096a638424a08d8c7caa3a58b3b3f6dac9c
+ .../th/the-island-of-linux/package.nix        | 123 ++++++++++++++++++
+ 1 file changed, 123 insertions(+)
+ create mode 100644 pkgs/by-name/th/the-island-of-linux/package.nix
+
+diff --git a/pkgs/by-name/th/the-island-of-linux/package.nix b/pkgs/by-name/th/the-island-of-linux/package.nix
+new file mode 100644
+index 000000000000..0467bffa836f
+--- /dev/null
++++ b/pkgs/by-name/th/the-island-of-linux/package.nix
+@@ -0,0 +1,123 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  makeWrapper,
++  python3,
++  qt6,
++  kdePackages,
++  pipewire,
++  nix-update-script,
++}:
++
++let
++  pythonEnv = python3.withPackages (ps: [
++    ps.psutil
++    ps.pyside6
++  ]);
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "the-island-of-linux";
++  version = "1.1.2";
++
++  src = fetchFromGitHub {
++    owner = "Efon845939";
++    repo = "the-island-of-linux";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-00gV1na2b1AXhhlhTQsNR6qgQt8RfptE7j2PZjQqpTw=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++    qt6.qtbase
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtdeclarative
++    qt6.qtmultimedia
++    kdePackages.kwindowsystem
++    kdePackages.libkscreen
++    kdePackages.kcmutils
++    pipewire
++    pythonEnv
++  ];
++
++  dontWrapQtApps = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    NATIVE_DIR="com.arvin.dynamicisland/contents/ui/native"
++    MOC_BIN="$(command -v moc || true)"
++    for cand in \
++      "${lib.getDev qt6.qtbase}/libexec/moc" \
++      "${qt6.qtbase}/libexec/moc" \
++      "${lib.getLib qt6.qtbase}/libexec/moc"
++    do
++      if [ -z "$MOC_BIN" ] && [ -x "$cand" ]; then
++        MOC_BIN="$cand"
++      fi
++    done
++    if [ -z "$MOC_BIN" ]; then
++      echo "Could not locate Qt6 moc executable" >&2
++      exit 1
++    fi
++
++    QT_CFLAGS="$(pkg-config --cflags Qt6Core Qt6Gui Qt6Qml Qt6Network Qt6Widgets Qt6DBus)"
++    KF_CFLAGS="-I${lib.getDev kdePackages.kwindowsystem}/include/KF6/KWindowSystem -I${lib.getDev kdePackages.libkscreen}/include/KF6/KScreen"
++    INC_FLAGS="$QT_CFLAGS $KF_CFLAGS"
++    LIB_FLAGS="-lstdc++ $(pkg-config --libs Qt6Qml Qt6Gui Qt6Core Qt6DBus) -lKF6WindowSystem -lKF6ScreenDpms"
++
++    "$MOC_BIN" $INC_FLAGS "$NATIVE_DIR/plugin.cpp" -o "$NATIVE_DIR/plugin.moc"
++    for hdr in archive power indicators launcher tools webpreview; do
++      "$MOC_BIN" $INC_FLAGS "$NATIVE_DIR/$hdr.h" -o "$NATIVE_DIR/$hdr.moc"
++    done
++
++    $CXX -x c++ -std=c++20 -fPIC -shared -O2 -Wall -Wextra -Werror=return-type \
++      -DISLAND_PYTHON_BIN='"${pythonEnv}/bin/python3"' \
++      $INC_FLAGS \
++      "$NATIVE_DIR/plugin.cpp" -o "$NATIVE_DIR/libislandglass.so" \
++      $LIB_FLAGS -Wl,-z,relro,-z,now
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/share/plasma/plasmoids/com.arvin.dynamicisland"
++    cp -r com.arvin.dynamicisland/* "$out/share/plasma/plasmoids/com.arvin.dynamicisland/"
++    rm -f "$out/share/plasma/plasmoids/com.arvin.dynamicisland/contents/ui/native/"*.moc
++    find "$out/share/plasma/plasmoids/com.arvin.dynamicisland" -name "__pycache__" -prune -exec rm -rf {} +
++    chmod 755 "$out/share/plasma/plasmoids/com.arvin.dynamicisland/contents/ui/native/libislandglass.so"
++
++    mkdir -p "$out/bin" "$out/lib/systemd/user"
++    makeWrapper "${pythonEnv}/bin/python3" "$out/bin/island-resource-guard" \
++      --add-flags "$out/share/plasma/plasmoids/com.arvin.dynamicisland/contents/code/resource_guard.py"
++
++    substitute systemd/island-resource-guard.service.in \
++      "$out/lib/systemd/user/island-resource-guard.service" \
++      --replace-fail "@RESOURCE_GUARD_PY@" "$out/share/plasma/plasmoids/com.arvin.dynamicisland/contents/code/resource_guard.py" \
++      --replace-fail "/usr/bin/python3" "${pythonEnv}/bin/python3"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Dynamic Island plasmoid, system safelock, and Wayland glass bridge for KDE Plasma 6";
++    homepage = "https://github.com/Efon845939/the-island-of-linux";
++    changelog = "https://github.com/Efon845939/the-island-of-linux/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ Efon845939 ];
++    mainProgram = "island-resource-guard";
++    platforms = lib.platforms.linux;
++  };
++})
