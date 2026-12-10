@@ -1,56 +1,37 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cython: add smoke test to passthru.tests
-Date: Thu, 10 Dec 2026 21:45:40 +0000
-Message-ID: <600512.patch.2d4a124abbda@nixpkgs.nixlore.dev>
-In-Reply-To: <600512@nixpkgs.nixlore.dev>
-References: <600512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irori-unwrapped: 1.5.0 -> 1.6.0
+Date: Thu, 10 Dec 2026 21:47:01 +0000
+Message-ID: <600382.c7601568457@nixpkgs.nixlore.dev>
+In-Reply-To: <600382@nixpkgs.nixlore.dev>
+References: <600382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600512/commits/2d4a124abbda294d89304cd71c8145278e8c2e8a
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600382#issuecomment-7601568457
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cython/default.nix           | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index 500450135316..e23ffc2db0bb 100644
---- a/pkgs/development/python-modules/cython/default.nix
-+++ b/pkgs/development/python-modules/cython/default.nix
-@@ -6,11 +6,11 @@
-   ncurses,
-   numpy,
-   pkg-config,
--  pygame-ce,
-   python,
--  sage, # Reverse dependency
-+  runCommandLocal,
-   setuptools,
-   stdenv,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -83,7 +83,18 @@ buildPythonPackage (finalAttrs: {
-     # bulk updater uses wrong tag
-     skipBulkUpdate = true;
-     tests = {
--      inherit pygame-ce sage;
-+      smoke =
-+        runCommandLocal "cython-smoke-test"
-+          {
-+            nativeBuildInputs = [
-+              finalAttrs.finalPackage
-+              writableTmpDirAsHomeHook
-+            ];
-+          }
-+          ''
-+            set -eu -o pipefail
-+            cython ${finalAttrs.src}/Cython/Compiler/{Visitor.py,Scanning.py,Parsing.py} -o $out
-+          '';
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600382`
+Commit: [`84347de11045af7678b82d5d498f7669a3c8e36e`](https://github.com/NixOS/nixpkgs/commit/84347de11045af7678b82d5d498f7669a3c8e36e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84347de11045af7678b82d5d498f7669a3c8e36e..pull/600382/head))
+Merge: [`9c418788f8db0468caefab0f70a358cf2d84a015`](https://github.com/NixOS/nixpkgs/commit/9c418788f8db0468caefab0f70a358cf2d84a015)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/48646196764/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- irori-unwrapped
+- irori
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- irori-unwrapped
