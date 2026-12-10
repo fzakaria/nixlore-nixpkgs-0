@@ -1,53 +1,89 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apko: 1.2.37 -> 1.5.13
-Date: Thu, 10 Dec 2026 20:56:53 +0000
-Message-ID: <600493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apko: 1.2.37 -> 1.5.13 (#570882, #599415)
+Date: Thu, 10 Dec 2026 20:56:54 +0000
+Message-ID: <600493.patch.215f37d29874@nixpkgs.nixlore.dev>
+In-Reply-To: <600493@nixpkgs.nixlore.dev>
+References: <600493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600493/commits/215f37d298742b65d2b9a90135f577d57c330380
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mitigates vulnerabilities reported in #570882 and #599415. Also enables automatic upgrades through the bot.
-
-Made with the help of an LLM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600493
-base-commit: e1da7586ccfdf6681b13dba269a4af2e46716695
+ pkgs/by-name/ap/apko/package.nix | 40 +++++++++++++++++++++++++-------
+ 1 file changed, 32 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
+index c26e911d855f..39dea30d824f 100644
+--- a/pkgs/by-name/ap/apko/package.nix
++++ b/pkgs/by-name/ap/apko/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "apko";
+-  version = "1.2.37";
++  version = "1.5.13";
+ 
+   src = fetchFromGitHub {
+     owner = "chainguard-dev";
+     repo = "apko";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sdupa5t+YrTiPsqb1fLz/OuaNVGZ2+gSHobcV8YhVbk=";
++    hash = "sha256-9Yu+gjuVAJ+NoUKBrJ3nJDpS//VL9PEqd35YdCn8rqo=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorHash = "sha256-l0vecLj11UA2WLiZ2hbNOFDOu3StjMCBND/fEk5ewSI=";
++  vendorHash = "sha256-tl/tRpqeYU3oMFJOnaubLqYLAbv44ioYPDnhJ52TFlQ=";
+ 
+   excludedPackages = [
+     "internal/gen-jsonschema"
+@@ -63,11 +63,35 @@ buildGoModule (finalAttrs: {
+     unset ldflags
+   '';
+ 
+-  checkFlags = [
+-    # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
+-    # TestSpecialModeBits fails because of sandbox setuid/setgid restrictions
+-    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage|TestLock/apko-discover|TestSpecialModeBits"
+-  ];
++  checkFlags =
++    let
++      skippedTests = [
++        # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
++        "TestInitDB_ChainguardDiscovery"
++        "TestFetchPackage"
++        "TestLock/apko-discover"
++        # sandbox setuid/setgid restrictions
++        "TestSpecialModeBits"
++        "TestSeedOverride_SpecialModeBits"
++        # chown to root fails with EINVAL in the sandbox, where uid 0 is unmapped
++        "TestBuildCPIOCmd"
++        "TestInstallRejectsControlCharactersInEntryName"
++        "TestInstallRejectsControlCharactersByEntryType"
++        "TestInstallAcceptsLegitimateEntryNames"
++        "TestInstallFailureMakesTheInstanceRefuseFurtherInstalls"
++        "TestSuccessfulInstallsDoNotPoisonTheInstance"
++        "TestInstallAPKFilesModesOnDisk"
++        "TestInstallSetuidBinary"
++        "TestInstallPathRejectsUnrepresentableRootPermissions"
++        "TestLchownDoesNotFollowSymlink"
++        "TestLchownTrailingSlash"
++        "TestMutatePermissionsRecursiveDoesNotFollowSymlinks"
++        "TestMutatePermissionsRecursiveDanglingSymlink"
++        "TestMutatePermissionsNonRecursiveFollowsSymlink"
++        "TestMutatePermissionsRecursiveSymlinkPathIsFollowed"
++      ];
++    in
++    [ "-skip=${lib.concatStringsSep "|" skippedTests}" ];
+ 
+   postInstall =
+     let
