@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] dropbear: 2026.94 -> 2026.95
-Date: Thu, 10 Dec 2026 03:45:19 +0000
-Message-ID: <600137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dropbear: 2026.94 -> 2026.95
+Date: Thu, 10 Dec 2026 03:45:20 +0000
+Message-ID: <600137.patch.7752de4a6c00@nixpkgs.nixlore.dev>
+In-Reply-To: <600137@nixpkgs.nixlore.dev>
+References: <600137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600137/commits/7752de4a6c00496e5b1b01a5e42787c2d1657d77
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600132.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 018ed4ebc772429d4e7e7a2fac6b7f22707105a2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600137
-base-commit: 4173b6345026df2c427faa4c9626c7c7ccc71c54
+ pkgs/by-name/dr/dropbear/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dr/dropbear/package.nix b/pkgs/by-name/dr/dropbear/package.nix
+index 6d29aff6499e..b076bd90d8f9 100644
+--- a/pkgs/by-name/dr/dropbear/package.nix
++++ b/pkgs/by-name/dr/dropbear/package.nix
+@@ -18,13 +18,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dropbear";
+-  version = "2026.94";
++  version = "2026.95";
+ 
+   src = fetchFromGitHub {
+     owner = "mkj";
+     repo = "dropbear";
+     tag = "DROPBEAR_${finalAttrs.version}";
+-    hash = "sha256-AJ6JvTPhd+Y4xnIIVqbJiU1rkmRmojoZX3pwKV0qrxA=";
++    hash = "sha256-1ZzIZedRlah6WaTBCy7nLAtkwS9gtuUvIKL1OGZX9mg=";
+   };
+ 
+   patches = [
