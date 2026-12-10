@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kivikakk" <kivikakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mypaint: fix startup with PyGObject >= 3.51
-Date: Thu, 10 Dec 2026 12:04:36 +0000
-Message-ID: <573723.c7585338563@nixpkgs.nixlore.dev>
-In-Reply-To: <573723@nixpkgs.nixlore.dev>
-References: <573723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 1.3.0 -> 1.4.0
+Date: Thu, 10 Dec 2026 12:04:43 +0000
+Message-ID: <599745.c7585341318@nixpkgs.nixlore.dev>
+In-Reply-To: <599745@nixpkgs.nixlore.dev>
+References: <599745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573723#issuecomment-7585338563
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599745#issuecomment-7585341318
+X-GitHub-Login: kivikakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh: Do you want to create a PR based on https://github.com/NixOS/nixpkgs/pull/573723#issuecomment-7467249757 (and get the credit for it)?
+@NixOS/nixpkgs-merge-bot merge
