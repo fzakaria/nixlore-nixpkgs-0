@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeshark: 53.2.3 -> 53.3.0
-Date: Mon, 30 Nov 2026 14:07:40 +0000
-Message-ID: <517745.c7280876968@nixpkgs.nixlore.dev>
-In-Reply-To: <517745@nixpkgs.nixlore.dev>
-References: <517745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5-fortran: remove references to gcc-wrapper from runtime closure
+Date: Thu, 10 Dec 2026 17:47:12 +0000
+Message-ID: <600310.rc4876627461@nixpkgs.nixlore.dev>
+In-Reply-To: <600310.patch.c67d5264ee61@nixpkgs.nixlore.dev>
+References: <600310@nixpkgs.nixlore.dev> <600310.patch.c67d5264ee61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517745#issuecomment-7280876968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600310#discussion_r4876627461
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #595577
+> diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
+> @@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    strictDeps = true;
+>  
+>    patches = [
+> -    ./reproducible-build.patch
+> +    ./clear-buildtime-info.patch
+
+Nit: I'd put that as part of the 1st & only commit.
