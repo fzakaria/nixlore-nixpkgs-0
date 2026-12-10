@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm_*: various updates
-Date: Tue, 08 Dec 2026 22:09:05 +0000
-Message-ID: <569968.c7532816667@nixpkgs.nixlore.dev>
-In-Reply-To: <569968@nixpkgs.nixlore.dev>
-References: <569968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixinsight: 1.9.6-20261119 -> 1.9.6-20261207
+Date: Thu, 10 Dec 2026 07:46:07 +0000
+Message-ID: <600196.r6275765027@nixpkgs.nixlore.dev>
+In-Reply-To: <600196@nixpkgs.nixlore.dev>
+References: <600196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-7532816667
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600196#pullrequestreview-6275765027
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/599586
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
