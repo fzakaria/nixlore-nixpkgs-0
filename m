@@ -1,17 +1,15 @@
-From: "0rgl" <0rgl@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nordend: init at 0.16.0
-Date: Thu, 10 Dec 2026 19:46:19 +0000
-Message-ID: <597060.c7598334157@nixpkgs.nixlore.dev>
-In-Reply-To: <597060@nixpkgs.nixlore.dev>
-References: <597060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libc7zip: 1.10.0 -> 1.11.0
+Date: Thu, 10 Dec 2026 19:51:51 +0000
+Message-ID: <599914.merged.1796932311@nixpkgs.nixlore.dev>
+In-Reply-To: <599914@nixpkgs.nixlore.dev>
+References: <599914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060#issuecomment-7598334157
-X-GitHub-Login: 0rgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599914
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210194619.5nRB_84iYbqrzdI1ye1zlodyzLRrhyqYuXuYfmJucPE@z>
 
-@FliegendeWurst Thank you.
-I added myself as a maintainer. I also corrected the template and bumped to the newest 0.16.0. The build inputs are the same.
+Merged into master as 965d3d5ed6997660c058b69723479973b3376b3c.
