@@ -1,25 +1,39 @@
-From: "spotdemo4" <spotdemo4@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swiftPackages.sourcekit-lsp: can't expand macros
-Date: Thu, 10 Dec 2026 21:39:52 +0000
-Message-ID: <598930.c7601388367@nixpkgs.nixlore.dev>
-In-Reply-To: <598930@nixpkgs.nixlore.dev>
-References: <598930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ziggity: 0.70.0 -> 0.75.0
+Date: Thu, 10 Dec 2026 21:39:00 +0000
+Message-ID: <600510.patch.5bbf178ebb38@nixpkgs.nixlore.dev>
+In-Reply-To: <600510@nixpkgs.nixlore.dev>
+References: <600510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598930#issuecomment-7601388367
-X-GitHub-Login: spotdemo4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600510/commits/5bbf178ebb3881e991945bd7c489fd8ba1f88b80
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210213900.cdCbI4z4c4EMv_rpnvvmukV0f-dJ-PHKk45gA71FZ5o@z>
 
-> Does [#593408](https://github.com/NixOS/nixpkgs/pull/593408) resolve your issue?
+---
+ pkgs/by-name/zi/ziggity/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Unfortunately no, even with that applied I'm still running into the same error. If it's helpful:
-
-Opus 5.5 Diagnosis
-Cause (found with LD_DEBUG): two different libSwiftSyntax.so files share one soname.
-The sourcekit-lsp binary is dynamically linked to swiftPackages.swift-syntax's libSwiftSyntax.so. That library has only plain SwiftSyntax symbols, and it loads when sourcekit-lsp starts.
-Later, sourcekitd loads swiftc's [lib/swift/host/libSwiftInProcPluginServer.so](https://github.com/NixOS/nixpkgs/issues/lib/swift/host/libSwiftInProcPluginServer.so). Its libSwiftIfConfig.so needs libSwiftSyntax.so, and the loader reuses the copy that's already loaded.
-swiftc's own [host/libSwiftSyntax.so](https://github.com/NixOS/nixpkgs/issues/host/libSwiftSyntax.so) has only CompilerSwiftSyntax-mangled symbols (33,881 of them, and no plain ones), so the lookup fails.
-
-swift build and swiftc never load the swift-syntax package's library, which is why they work. A fix would need to stop the two libraries colliding: for example, link swift-syntax statically into sourcekit-lsp (as upstream toolchains do), or give swiftc's host libraries their own names.
+diff --git a/pkgs/by-name/zi/ziggity/package.nix b/pkgs/by-name/zi/ziggity/package.nix
+index cee43eebe9b3..51196ecba1d8 100644
+--- a/pkgs/by-name/zi/ziggity/package.nix
++++ b/pkgs/by-name/zi/ziggity/package.nix
+@@ -17,13 +17,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ziggity";
+-  version = "0.70.0";
++  version = "0.75.0";
+ 
+   src = fetchFromGitHub {
+     owner = "simoarpe";
+     repo = "ziggity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Jiz9VfY/Zaa8P4vuK525AQNkh2rxmkNuN19ISEVfaWM=";
++    hash = "sha256-ewMPaTDf81TpLD/vRRZ1/hoUcXXsWiKCLDYy2mTNffU=";
+   };
+ 
+   zigDeps = zig.fetchDeps {
