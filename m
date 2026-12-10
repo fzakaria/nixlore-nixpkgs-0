@@ -1,43 +1,16 @@
-From: "kruziikrel13" <dev@michaelpetersen.io>
+From: "Bestest-Coder" <Bestest-Coder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/hardware: add fiio-k7 dac support
-Date: Thu, 10 Dec 2026 00:52:07 +0000
-Message-ID: <600111.patch.94433947360a@nixpkgs.nixlore.dev>
-In-Reply-To: <600111@nixpkgs.nixlore.dev>
-References: <600111@nixpkgs.nixlore.dev>
+Subject: Re: blender: executable pointed to by bpy.app.binary_path cannot access numpy/requests/etc
+Date: Thu, 10 Dec 2026 00:54:08 +0000
+Message-ID: <421080.c7571048770@nixpkgs.nixlore.dev>
+In-Reply-To: <421080@nixpkgs.nixlore.dev>
+References: <421080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111/commits/94433947360aca3e86ad157672a0b669761a115c
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421080#issuecomment-7571048770
+X-GitHub-Login: Bestest-Coder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210005408.6Z6CCgdEWnl6lcxuZTfUH6SqLjZ47YfFnSL-ohEZqHU@z>
 
----
- nixos/modules/hardware/fiio-k7.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
- create mode 100644 nixos/modules/hardware/fiio-k7.nix
-
-diff --git a/nixos/modules/hardware/fiio-k7.nix b/nixos/modules/hardware/fiio-k7.nix
-new file mode 100644
-index 000000000000..27a774ab2846
---- /dev/null
-+++ b/nixos/modules/hardware/fiio-k7.nix
-@@ -0,0 +1,18 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}: let
-+    cfg = config.hardware.fiio-k7;
-+
-+    inherit (lib.options) mkEnableOption;
-+    inherit (lib.modules) mkIf;
-+in {
-+  options.hardware.fiio-k7.enable = mkEnableOption "udev rules for fiio-k7 dac to fix power cycle spam during boot, and ensure headphones remain enabled on computer wake-up.";
-+  config = mkIf cfg.enable {
-+    services.udev.packages = [pkgs.fiio-k7-udev-rules];
-+    boot.initrd.services.udev.packages = [pkgs.fiio-k7-udev-rules];
-+    kernelParams = ["usbcore.quirks=2972:0047:bg"];
-+  };
-+}
+I can confirm this still exists on nixpkgs 26.11 (although I am on unstable) and blender 5.2.3, as this error happens with some addons. I am not very knowledgeable on how the wrappers work, so maybe there is a way to ensure the `PYTHONPATH` gets passed to subprocesses
