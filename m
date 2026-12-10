@@ -1,15 +1,15 @@
-From: "myNicole98" <myNicole98@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anycubic-slicer-next: init at 1.3.7171
-Date: Thu, 29 Oct 2026 14:36:55 +0000
-Message-ID: <494066.closed.1793284615@nixpkgs.nixlore.dev>
-In-Reply-To: <494066@nixpkgs.nixlore.dev>
-References: <494066@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: popcorntime
+Date: Thu, 10 Dec 2026 21:58:33 +0000
+Message-ID: <473084.c7601854434@nixpkgs.nixlore.dev>
+In-Reply-To: <473084@nixpkgs.nixlore.dev>
+References: <473084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494066
-X-GitHub-Login: myNicole98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473084#issuecomment-7601854434
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+'popcorntime' has been removed since the upstream project has been forked
