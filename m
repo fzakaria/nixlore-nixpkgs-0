@@ -1,26 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lk-jwt-service: 0.10.0 -> 0.11.0
-Date: Thu, 10 Dec 2026 01:04:50 +0000
-Message-ID: <600114.r6272050330@nixpkgs.nixlore.dev>
-In-Reply-To: <600114@nixpkgs.nixlore.dev>
-References: <600114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zzt-rust: init at 1.0.1
+Date: Thu, 10 Dec 2026 01:05:19 +0000
+Message-ID: <600096.rc4866047230@nixpkgs.nixlore.dev>
+In-Reply-To: <600096.patch.165ab7958be5@nixpkgs.nixlore.dev>
+References: <600096@nixpkgs.nixlore.dev> <600096.patch.165ab7958be5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600114#pullrequestreview-6272050330
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600096#discussion_r4866047230
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/zz/zzt-rust/package.nix b/pkgs/by-name/zz/zzt-rust/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Cross-platform Rust port of Tim Sweeney's 1991 DOS game ZZT 3.2";
+> +    homepage = "https://github.com/duhubz/zzt-rust";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ duhubz ];
+> +    mainProgram = "zzt-rust";
+> +    platforms = lib.platforms.linux;
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+```suggestion
+    platforms = lib.platforms.unix;
+```
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+This will allow it to build on macOS.
