@@ -1,50 +1,42 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.easy-floorplan: 3.3.0 -> 3.4.0
-Date: Thu, 10 Dec 2026 17:00:09 +0000
-Message-ID: <600420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.easy-floorplan: 3.3.0 -> 3.4.0
+Date: Thu, 10 Dec 2026 17:00:10 +0000
+Message-ID: <600420.patch.e63a1dd110a9@nixpkgs.nixlore.dev>
+In-Reply-To: <600420@nixpkgs.nixlore.dev>
+References: <600420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600420/commits/e63a1dd110a9bf89f5c74b4a02510b7048e494fd
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210170009.GNBI1IZcrlNSFaISEeoNWozz4IlNFzYGLG_ONb1GMyk@z>
+Message-ID: <20261210170010.JP0cXBuPRxQkcalV5AHHzE--MejpgKPvFDgnf9rqTXA@z>
 
-## Things done
+Diff: https://github.com/nicosandller/easy-floorplan/compare/v3.3.0...v3.4.0
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/nicosandller/easy-floorplan/blob/v3.4.0/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600420
-base-commit: 93c59f76989a8c6d2f8018e02e81949a1e17826a
+ .../custom-lovelace-modules/easy-floorplan/package.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
+index 80c965827ea6..97689707d78d 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/easy-floorplan/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "easy-floorplan";
+-  version = "3.3.0";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nicosandller";
+     repo = "easy-floorplan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MF4nOPuvT1SaLgtHg5xDIjgZ+cdunb75u5KaKxVGAM8=";
++    hash = "sha256-Nvj0DcPXt5fJ3+jZS3TCBf4PRuvyP/Rbow808w8UZss=";
+   };
+ 
+   npmDepsHash = "sha256-hY9YRAac/gr2iOQD5ionYKh1mCh4tgXGIpXjFPjcHeE=";
