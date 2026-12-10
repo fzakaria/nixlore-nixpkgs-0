@@ -1,39 +1,20 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.grpcio-status: 1.85.1 -> 1.86.0
-Date: Thu, 10 Dec 2026 03:54:48 +0000
-Message-ID: <600140.patch.b6e645f1e0c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.85.1 -> 1.86.0
+Date: Thu, 10 Dec 2026 04:00:28 +0000
+Message-ID: <600140.r6273529166@nixpkgs.nixlore.dev>
 In-Reply-To: <600140@nixpkgs.nixlore.dev>
 References: <600140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600140/commits/b6e645f1e0c9dafe9032563e86cc0914148d8edb
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600140#pullrequestreview-6273529166
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210035448.9VO3PqEXMMr475KiA_Fd166gHHTzm9b-UpO_ADHxu2w@z>
+Message-ID: <20261210040028.U4yzdoH7jNk1xR5pjt5B6CPiNloIhAM4LBtN_dOiCDc@z>
 
----
- pkgs/development/python-modules/grpcio-status/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
-index e777c14cbf9a..5c0286153c64 100644
---- a/pkgs/development/python-modules/grpcio-status/default.nix
-+++ b/pkgs/development/python-modules/grpcio-status/default.nix
-@@ -12,13 +12,13 @@
- # nixpkgs-update: no auto update
- buildPythonPackage rec {
-   pname = "grpcio-status";
--  version = "1.85.1";
-+  version = "1.86.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "grpcio_status";
-     inherit version;
--    hash = "sha256-P2umCQ15S3FIsj8DNVrd1WvuK3gXShJ4TE2bTijIko4=";
-+    hash = "sha256-p9Jhu0ksmie6a54urKreAZ50ILFsS/i/Jq0SNeeGvGA=";
-   };
- 
-   postPatch = ''
+The PR's base branch is set to `master`, but this PR causes 4908 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
