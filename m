@@ -1,17 +1,15 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.local-audio-yomichan: fix darwin db init
-Date: Thu, 10 Dec 2026 22:46:11 +0000
-Message-ID: <600400.r6289692193@nixpkgs.nixlore.dev>
-In-Reply-To: <600400@nixpkgs.nixlore.dev>
-References: <600400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.quackosm: init at 0.8.2; python312Packages.{pyarrow-ops,parametrization,geohash}, geoarrow-c: init
+Date: Thu, 10 Dec 2026 22:46:21 +0000
+Message-ID: <328819.closed.1796942781@nixpkgs.nixlore.dev>
+In-Reply-To: <328819@nixpkgs.nixlore.dev>
+References: <328819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600400#pullrequestreview-6289692193
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328819
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JuneStepp <JuneStepp@users.noreply.github.com>
+Closed without merging.
