@@ -1,15 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kafu-densha" <kafu-densha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: popcorntime
-Date: Thu, 10 Dec 2026 21:58:33 +0000
-Message-ID: <473084.closed.1796939913@nixpkgs.nixlore.dev>
-In-Reply-To: <473084@nixpkgs.nixlore.dev>
-References: <473084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
+Date: Thu, 10 Dec 2026 21:58:40 +0000
+Message-ID: <600500.c7601857176@nixpkgs.nixlore.dev>
+In-Reply-To: <600500@nixpkgs.nixlore.dev>
+References: <600500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473084
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500#issuecomment-7601857176
+X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600500 --checkout commit`
+Commit: `9208cba9ad5432ae13f4adffb9de9173d8a9c60d`
+
+---
+### `x86_64-linux`
