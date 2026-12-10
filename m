@@ -1,38 +1,53 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: 10.08.0 -> 10.08.1
-Date: Thu, 10 Dec 2026 09:19:55 +0000
-Message-ID: <600250.patch.be62b5b44076@nixpkgs.nixlore.dev>
-In-Reply-To: <600250@nixpkgs.nixlore.dev>
-References: <600250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.vllm: fix CUDA build
+Date: Thu, 10 Dec 2026 09:20:15 +0000
+Message-ID: <599214.c7581228845@nixpkgs.nixlore.dev>
+In-Reply-To: <599214@nixpkgs.nixlore.dev>
+References: <599214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600250/commits/be62b5b4407655c14a9bcb4b30b98012b93ac505
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599214#issuecomment-7581228845
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
-index f879a04b18ef..d2aa38476ec9 100644
---- a/pkgs/by-name/gh/ghostscript/package.nix
-+++ b/pkgs/by-name/gh/ghostscript/package.nix
-@@ -67,13 +67,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
--  version = "10.08.0";
-+  version = "10.08.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
-       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
-     }/ghostscript-${finalAttrs.version}.tar.xz";
--    hash = "sha256-wgSSvI67lsh/ouUqCSbhzajN6V1mFF4BiscT/tXaOM8=";
-+    hash = "sha256-0P0AWxxL3v3H9IEMlEhUR1V5zQ1k39tKykUgPYdE7Kg=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599214 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "12.1a" ]; }'`
+Commit: `19600d0d3e008593a35cb6a0905d48f6390b858c`
+
+---
+### `aarch64-linux`
+
+  ✅ 27 packages built:
+
+- python313Packages.nccl4py
+- python314Packages.nvidia-cutlass-dsl
+- python314Packages.nccl4py
+- python313Packages.nvidia-cutlass-dsl
+- python314Packages.nvidia-cudnn-frontend
+- python313Packages.nvidia-cudnn-frontend
+- python314Packages.quack-kernels
+- python314Packages.tokenspeed-mla
+- python314Packages.flash-attn-4
+- python313Packages.tokenspeed-mla
+- python314Packages.flashinfer-python
+- python314Packages.flashinfer-jit-cache
+- python313Packages.quack-kernels
+- python314Packages.tokenspeed-mla-bin
+- python313Packages.flashinfer-python
+- python313Packages.flashinfer-jit-cache
+- python313Packages.flash-attn-4
+- python314Packages.nvidia-cutlass-operators
+- vllm
+- python313Packages.tokenspeed-mla-bin
+- python313Packages.vllm
+- python313Packages.nvidia-cutlass-operators
+- python314Packages.vllm
+- python314Packages.transformer-engine-pytorch
+- python313Packages.kserve
+- python313Packages.transformer-engine-pytorch
+- python314Packages.kserve
