@@ -1,15 +1,99 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: make libgnutls-dane optional
+Subject: [PATCH 1/1] dokieli: simpilfy update script
 Date: Thu, 10 Dec 2026 07:46:13 +0000
-Message-ID: <600029.c7579057082@nixpkgs.nixlore.dev>
-In-Reply-To: <600029@nixpkgs.nixlore.dev>
-References: <600029@nixpkgs.nixlore.dev>
+Message-ID: <600212.patch.c258e1b3d276@nixpkgs.nixlore.dev>
+In-Reply-To: <600212@nixpkgs.nixlore.dev>
+References: <600212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600029#issuecomment-7579057082
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600212/commits/c258e1b3d2763174f9f1fc9c6e15ce542e20697f
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be interesting to know how bug a rebuild `unbound` is after this change, but I don't immediately see a trivial way of finding out.  (after this merges to `staging`, we can open a test PR to get an estimate from CI)
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+---
+ pkgs/by-name/do/dokieli/package.nix   | 21 ++------------------
+ pkgs/by-name/do/dokieli/updateDeps.sh | 28 ---------------------------
+ 2 files changed, 2 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/by-name/do/dokieli/updateDeps.sh
+
+diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+index 18ef235e15d8..be79d5c5be05 100644
+--- a/pkgs/by-name/do/dokieli/package.nix
++++ b/pkgs/by-name/do/dokieli/package.nix
+@@ -1,15 +1,12 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  unstableGitUpdater,
+   makeWrapper,
+-  writeShellApplication,
+-  _experimental-update-script-combinators,
+-  nix,
+   serve,
+   stdenv,
+   xsel,
+   yarn-berry_4,
++  nix-update-script,
+ }:
+ let
+   yarn-berry = yarn-berry_4;
+@@ -71,21 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --chdir $out
+   '';
+ 
+-  passthru = {
+-    updateScriptSrc = unstableGitUpdater { };
+-    updateScriptDeps = writeShellApplication {
+-      name = "update-dokieli-berry-deps";
+-      runtimeInputs = [
+-        nix
+-        yarn-berry.yarn-berry-fetcher
+-      ];
+-      text = lib.strings.readFile ./updateDeps.sh;
+-    };
+-    updateScript = _experimental-update-script-combinators.sequence [
+-      finalAttrs.passthru.updateScriptSrc
+-      (lib.getExe finalAttrs.passthru.updateScriptDeps)
+-    ];
+-  };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 
+   meta = {
+     description = "Clientside editor for decentralised article publishing, annotations and social interactions";
+diff --git a/pkgs/by-name/do/dokieli/updateDeps.sh b/pkgs/by-name/do/dokieli/updateDeps.sh
+deleted file mode 100644
+index a62459a058ff..000000000000
+--- a/pkgs/by-name/do/dokieli/updateDeps.sh
++++ /dev/null
+@@ -1,28 +0,0 @@
+-#!usr/bin/env bash
+-
+-export UPDATE_NIX_ATTR_PATH="${UPDATE_NIX_ATTR_PATH:-dokieli}"
+-
+-oldversion="${UPDATE_NIX_OLD_VERSION-}"
+-newversion="$(nix-instantiate . --eval --strict -A "$UPDATE_NIX_ATTR_PATH.version" | cut -d'"' -f2)"
+-
+-if [ "$oldversion" == "$newversion" ]; then
+-  echo "No new version."
+-  exit 0
+-fi
+-
+-workdir="$(mktemp -d)"
+-
+-# File to replace stuff in
+-fname="$(nix-instantiate --eval -E "with import ./. {}; (builtins.unsafeGetAttrPos \"version\" $UPDATE_NIX_ATTR_PATH).file" | cut -d'"' -f2)"
+-
+-oldhash="$(nix-instantiate . --eval --strict -A "$UPDATE_NIX_ATTR_PATH.offlineCache.outputHash" | cut -d'"' -f2)"
+-
+-newsource="$(nix-build -A "$UPDATE_NIX_ATTR_PATH".src)"
+-
+-yarn-berry-fetcher missing-hashes "$newsource"/yarn.lock > "$workdir"/missing-hashes.json
+-newhash="$(yarn-berry-fetcher prefetch "$newsource"/yarn.lock "$workdir"/missing-hashes.json)"
+-
+-sed -i "$fname" \
+-  -e "s|$oldhash|$newhash|g"
+-
+-mv "$workdir"/missing-hashes.json "$(dirname "$fname")"/missing-hashes.json
