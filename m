@@ -1,51 +1,78 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffado: enable structuredAttrs, modernize
-Date: Thu, 10 Dec 2026 11:43:47 +0000
-Message-ID: <600305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffado: enable structuredAttrs, modernize
+Date: Thu, 10 Dec 2026 11:43:48 +0000
+Message-ID: <600305.patch.d2145fdf0880@nixpkgs.nixlore.dev>
+In-Reply-To: <600305@nixpkgs.nixlore.dev>
+References: <600305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600305/commits/d2145fdf08806b3840e3c16842be3492431f64cf
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes of the outputs (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600305
-base-commit: aef211d9db14aa7edb6a06a55c61148967d78280
+ pkgs/by-name/ff/ffado/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ff/ffado/package.nix b/pkgs/by-name/ff/ffado/package.nix
+index 3f2c8adfb0ca..5510ce51ad94 100644
+--- a/pkgs/by-name/ff/ffado/package.nix
++++ b/pkgs/by-name/ff/ffado/package.nix
+@@ -17,6 +17,7 @@
+   withMixer ? false,
+   qt5,
+   udevCheckHook,
++  testers,
+ }:
+ 
+ let
+@@ -34,7 +35,7 @@ let
+     )
+   );
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ffado";
+   version = "2.5.0";
+ 
+@@ -45,13 +46,13 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   src = fetchurl {
+-    url = "https://www.ffado.org/files/libffado-${version}.tgz";
++    url = "https://www.ffado.org/files/libffado-${finalAttrs.version}.tgz";
+     hash = "sha256-JcEtk9U5iPPK+ZZSNu03nxZ6vePqTMYzsTTuYlTYfKE=";
+   };
+ 
+   prePatch = ''
+     substituteInPlace ./support/tools/ffado-diag.in \
+-      --replace /lib/modules/ "/run/booted-system/kernel-modules/lib/modules/"
++      --replace-fail /lib/modules/ "/run/booted-system/kernel-modules/lib/modules/"
+ 
+     # prevent build tools from leaking into closure
+     substituteInPlace support/tools/SConscript --replace-fail \
+@@ -117,11 +118,14 @@ stdenv.mkDerivation rec {
+   dontWrapQtApps = true;
+   strictDeps = true;
+   doInstallCheck = true;
++  __structuredAttrs = true;
+ 
+   preFixup = lib.optionalString withMixer ''
+     wrapQtApp "$bin/bin/ffado-mixer"
+   '';
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = {
+     homepage = "http://www.ffado.org";
+     description = "FireWire audio drivers";
+@@ -130,5 +134,6 @@ stdenv.mkDerivation rec {
+       michojel
+     ];
+     platforms = lib.platforms.linux;
++    pkgConfigModules = [ "libffado" ];
+   };
+-}
++})
