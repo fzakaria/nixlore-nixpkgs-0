@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] vimPlugins.LazyVim: 16.0.2 -> 16.0.3
-Date: Thu, 10 Dec 2026 10:51:31 +0000
-Message-ID: <600281.patch.a247d08e6549@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] vimPlugins.astrocore: 4.0.0 -> 4.0.1
+Date: Thu, 10 Dec 2026 10:51:32 +0000
+Message-ID: <600281.patch.41758f43e6cb@nixpkgs.nixlore.dev>
 In-Reply-To: <600281@nixpkgs.nixlore.dev>
 References: <600281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600281/commits/a247d08e6549bc534a13c916127305e9b1736efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600281/commits/41758f43e6cbdbce152b1a66a12163d4b9831bd4
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/LazyVim/LazyVim/releases/tag/v16.0.3
+https://github.com/AstroNvim/astrocore/releases/tag/v4.0.1
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index ecc13e4ebf55..66af9b85e3f0 100644
+index 66af9b85e3f0..0305b8df296c 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -222,12 +222,12 @@ final: prev: {
+@@ -1079,12 +1079,12 @@ final: prev: {
  
-   LazyVim = buildVimPlugin {
-     pname = "LazyVim";
--    version = "16.0.2";
-+    version = "16.0.3";
+   astrocore = buildVimPlugin {
+     pname = "astrocore";
+-    version = "4.0.0";
++    version = "4.0.1";
      src = fetchFromGitHub {
-       owner = "LazyVim";
-       repo = "LazyVim";
--      tag = "v16.0.2";
--      hash = "sha256-flV94qch1QSJ/Y3wlQgJn1IK+qNjoK8B1AttYK1Ds+Y=";
-+      tag = "v16.0.3";
-+      hash = "sha256-BjvLQfbcv3Pjxa0n+/vcKqus7b6c/dHpbZqKLFxIF0s=";
+       owner = "AstroNvim";
+       repo = "astrocore";
+-      tag = "v4.0.0";
+-      hash = "sha256-yAN6+gB4xwKnzqRZ6dsyXYM+wiiReOtyxgQ45T9AYw0=";
++      tag = "v4.0.1";
++      hash = "sha256-p62VQeReyPM2nqZ78yuCPVdDGcS2N4a3tUDyOdC3xb4=";
      };
-     meta.homepage = "https://github.com/LazyVim/LazyVim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
+     meta.homepage = "https://github.com/AstroNvim/astrocore/";
+     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
