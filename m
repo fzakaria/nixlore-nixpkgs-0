@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glib: 2.90.1 -> 2.90.2
-Date: Thu, 10 Dec 2026 23:38:55 +0000
-Message-ID: <600553.closed.1796945935@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 23:38:57 +0000
+Message-ID: <600553.reopened.1796945937@nixpkgs.nixlore.dev>
 In-Reply-To: <600553@nixpkgs.nixlore.dev>
 References: <600553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
