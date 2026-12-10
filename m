@@ -1,31 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ReStranger" <ReStranger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc_2: init at 2.6.0
-Date: Thu, 10 Dec 2026 12:36:39 +0000
-Message-ID: <411219.rc4872384005@nixpkgs.nixlore.dev>
-In-Reply-To: <411219.patch.6b44af083372@nixpkgs.nixlore.dev>
-References: <411219@nixpkgs.nixlore.dev> <411219.patch.6b44af083372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101056
+Date: Thu, 10 Dec 2026 21:54:16 +0000
+Message-ID: <599792.c7601749258@nixpkgs.nixlore.dev>
+In-Reply-To: <599792@nixpkgs.nixlore.dev>
+References: <599792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r4872384005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599792#issuecomment-7601749258
+X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210123639.qoefOjBUb-QxlNUp4-yFu6Qq5NnzG2UwisTOEj9idv8@z>
+Message-ID: <20261210215416.fE6-9kUs8wPwzvZJ2P6YtCCinu1V6ad4IiES4uHig8c@z>
 
-> diff --git a/pkgs/by-name/mo/mongoc/generic.nix b/pkgs/by-name/mo/mongoc/generic.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    "-DENABLE_UNINSTALL=OFF"
-> +    "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF"
-> +    "-DCMAKE_INSTALL_LIBDIR=lib"
-> +  ];
-> +
-> +  # remove forbidden reference to $TMPDIR
-> +  preFixup = ''
-> +    rm -rf src/{libmongoc,libbson}
-
-```suggestion
-    rm -r src/{libmongoc,libbson}
-```
-we want to notice when they are done
+I would even suggest converting this pr into pr with an update and would remove the mention of the patcher
