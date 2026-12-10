@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: add boot and login utilities
-Date: Tue, 08 Dec 2026 12:41:10 +0000
-Message-ID: <577039.merged.1796733670@nixpkgs.nixlore.dev>
-In-Reply-To: <577039@nixpkgs.nixlore.dev>
-References: <577039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkMautrixBridge: init
+Date: Thu, 10 Dec 2026 06:30:30 +0000
+Message-ID: <600133.rc4868419274@nixpkgs.nixlore.dev>
+In-Reply-To: <600133.rc4867121719@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev> <600133.rc4867121719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577039
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4868419274
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20f9e084b7cb092533a21e43b7c8657ff3cd5378.
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -86,6 +86,7 @@
+>  # Nixpkgs build-support
+>  /pkgs/build-support/writers @lassulus
+>  /pkgs/build-support/proton @Mistyttm
+> +/pkgs/build-support/mautrix-bridge @Mistyttm
+
+can do
