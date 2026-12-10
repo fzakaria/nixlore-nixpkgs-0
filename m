@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kayque Pereira" <114672278+kaypes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] vuetorrent: 2.35.0 -> 2.37.0
-Date: Thu, 10 Dec 2026 17:36:13 +0000
-Message-ID: <600436.patch.774fc992900a@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] mysql-workbench: 8.0.46 -> 8.0.47
+Date: Thu, 10 Dec 2026 17:36:14 +0000
+Message-ID: <600436.patch.4905310efe0f@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/774fc992900a201cfbbfd8aab94dfb108279e9b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436/commits/4905310efe0fdefe2e5cde4b13ab5cb8bc01de92
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://dev.mysql.com/doc/relnotes/workbench/en/news-8-0-47.html
 ---
- pkgs/by-name/vu/vuetorrent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/my/mysql-workbench/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
-index c8618656bdf2..8789c23f8c50 100644
---- a/pkgs/by-name/vu/vuetorrent/package.nix
-+++ b/pkgs/by-name/vu/vuetorrent/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/my/mysql-workbench/package.nix b/pkgs/by-name/my/mysql-workbench/package.nix
+index 93a27f11efe9..82de31a97c50 100644
+--- a/pkgs/by-name/my/mysql-workbench/package.nix
++++ b/pkgs/by-name/my/mysql-workbench/package.nix
+@@ -57,11 +57,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mysql-workbench";
+-  version = "8.0.46";
++  version = "8.0.47";
  
- buildNpmPackage rec {
-   pname = "vuetorrent";
--  version = "2.35.0";
-+  version = "2.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "VueTorrent";
-     repo = "VueTorrent";
-     tag = "v${version}";
--    hash = "sha256-tbsn+MWlq2cghArB7UIr9zthzQud81p7UqSc9c8VrmQ=";
-+    hash = "sha256-Z34k5GrNF5ybhWSngWzJ8zAT/3v/wj2KmDa3FqyqmxM=";
+   src = fetchurl {
+     url = "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community-${finalAttrs.version}-src.tar.gz";
+-    hash = "sha256-sP7GYSagPpcBhmdCynvQsxJexe54Bgu6RI7apCSb9TE=";
++    hash = "sha256-xOlinW0pNV7vdUZ+Gv3Ei9cobLQyIl+K+Xgz60truJY=";
    };
  
--  npmDepsHash = "sha256-szloFJfkV8W/bl0Bi0NqvD0g1SBN55t1xvgMHM/71o4=";
-+  npmDepsHash = "sha256-kOq1ocM9OwjDTs38WjrGIpfl5o9REWyChwfBcKJZ/40=";
- 
-   installPhase = ''
-     runHook preInstall
+   patches = [
