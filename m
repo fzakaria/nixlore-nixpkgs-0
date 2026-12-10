@@ -1,51 +1,76 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pnpm_12: fix CVE-2026-145650
-Date: Thu, 10 Dec 2026 10:10:34 +0000
-Message-ID: <600266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm_12: fix CVE-2026-145650
+Date: Thu, 10 Dec 2026 10:10:35 +0000
+Message-ID: <600266.patch.e86c1af42511@nixpkgs.nixlore.dev>
+In-Reply-To: <600266@nixpkgs.nixlore.dev>
+References: <600266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600266/commits/e86c1af42511867591b6fd21b70d4bc79f4f2eb2
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #599586
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600266
-base-commit: d1d94eaa686bfdeb94b3935449f02322355efec7
+ pkgs/development/tools/pnpm/default.nix      | 13 +++++++++++++
+ pkgs/development/tools/pnpm/generic-rust.nix |  8 +++++++-
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 5333cbe69310..a293d5a2444a 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   callPackage,
++  fetchpatch,
+ }:
+ let
+   inherit (lib) mapAttrs' nameValuePair;
+@@ -56,6 +57,18 @@ let
+       version = "12.9.0";
+       srcHash = "sha256-lcs9nh9GIKfy5QYabUCj/pIpePAjLeeKBlu4UKm8zgM=";
+       cargoHash = "sha256-Kyow1HuClzc8qBh1GUUaboOB28ut321hUNVSzctyKEE=";
++      patches = [
++        (fetchpatch {
++          name = "CVE-2026-145650.patch";
++          url = "https://github.com/pnpm/pnpm/commit/6bfdae0fbb280b0774e1e8a2cf75932692e81cf8.patch";
++          excludes = [
++            ".changeset/*"
++            "*/tests/*"
++            "*/tests.rs"
++          ];
++          hash = "sha256-1drm6HKIeC83aNS9dJyBTlZA4q3M1zeIGWsJgV2TD0M=";
++        })
++      ];
+       # webpki-root-certs 1.0.10 removes emSign ECC Root CA - G3.
+       # rustls-webpki 0.103.16 blocks the revoked eMudhra intermediates.
+       cargoPatches = [ ./12-bump-webpki.patch ];
+diff --git a/pkgs/development/tools/pnpm/generic-rust.nix b/pkgs/development/tools/pnpm/generic-rust.nix
+index ce0df00121f0..61a702bd9459 100644
+--- a/pkgs/development/tools/pnpm/generic-rust.nix
++++ b/pkgs/development/tools/pnpm/generic-rust.nix
+@@ -16,6 +16,7 @@
+   version,
+   srcHash,
+   cargoHash,
++  patches ? [ ],
+   cargoPatches ? [ ],
+   knownVulnerabilities ? [ ],
+ }:
+@@ -24,7 +25,12 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pnpm";
+-  inherit version cargoHash cargoPatches;
++  inherit
++    version
++    cargoHash
++    cargoPatches
++    patches
++    ;
+ 
+   src = fetchFromGitHub {
+     owner = "pnpm";
