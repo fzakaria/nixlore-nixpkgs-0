@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eleinah" <eleinah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stremio: not available on the darwin platform
-Date: Thu, 10 Dec 2026 22:05:05 +0000
-Message-ID: <429737.closed.1796940305@nixpkgs.nixlore.dev>
-In-Reply-To: <429737@nixpkgs.nixlore.dev>
-References: <429737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwig-studio-beta: init at 6.2 Beta 1
+Date: Thu, 10 Dec 2026 22:05:15 +0000
+Message-ID: <600436.r6288660631@nixpkgs.nixlore.dev>
+In-Reply-To: <600436@nixpkgs.nixlore.dev>
+References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429737
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#pullrequestreview-6288660631
+X-GitHub-Login: eleinah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Changes requested.
+
+Normalizes `version` to follow naming conventions (no uppercase letters or URL-encoded characters)
