@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fx-sh: 0.0.18 -> 0.0.20
-Date: Thu, 10 Dec 2026 06:10:54 +0000
-Message-ID: <600178.patch.9670fd2bc1f3@nixpkgs.nixlore.dev>
-In-Reply-To: <600178@nixpkgs.nixlore.dev>
-References: <600178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] aws-c-*: 1.0.0 -> ...
+Date: Thu, 10 Dec 2026 06:11:08 +0000
+Message-ID: <600168.c7576995029@nixpkgs.nixlore.dev>
+In-Reply-To: <600168@nixpkgs.nixlore.dev>
+References: <600168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600178/commits/9670fd2bc1f3823d7d5d9067824d3a44c4edf703
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600168#issuecomment-7576995029
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fx/fx-sh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fx/fx-sh/package.nix b/pkgs/by-name/fx/fx-sh/package.nix
-index 42081faa73e7..e23edf2b2ab5 100644
---- a/pkgs/by-name/fx/fx-sh/package.nix
-+++ b/pkgs/by-name/fx/fx-sh/package.nix
-@@ -11,13 +11,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fx-sh";
--  version = "0.0.18";
-+  version = "0.0.20";
- 
-   src = fetchFromGitHub {
-     owner = "vercel-labs";
-     repo = "fx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4fO/tDl1BwP1ZMFx2s9GK/vBd74dGe8KDdN6B5/+A2E=";
-+    hash = "sha256-zZLMPM8X0vvn7I+EpsQ0wkH0IvB0QYGuAXsxk1qyAWs=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600168 --package aws-c-http --package aws-c-cal.tests --package aws-c-io --package aws-crt-cpp --package s2n-tls.tests --package hdf5 --package aws-c-cal --package aws-c-mqtt --package aws-c-auth --package aws-c-event-stream --package python3Packages.awsiotsdk --package aws-c-s3 --package python3Packages.awscrt --package slurm --package python3Packages.boto3 --package s2n-tls`
+Commit: `9dedbba16bcef5d26cb42d8794e291b69049ee77`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- aws-c-auth
+- aws-c-cal
+- aws-c-event-stream
+- aws-c-http
+- aws-c-io
+- aws-c-mqtt
+- aws-c-s3
+- aws-crt-cpp
+- hdf5
+- python3Packages.awscrt
+- python3Packages.awsiotsdk
+- python3Packages.boto3
+- s2n-tls
+- s2n-tls.tests.nix
+- slurm
