@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput: 1.31.3 -> 1.32.0
-Date: Thu, 17 Sep 2026 10:53:41 +0000
-Message-ID: <564171.patch.f08550e199fc@nixpkgs.nixlore.dev>
-In-Reply-To: <564171@nixpkgs.nixlore.dev>
-References: <564171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.10.5 -> 26.10.7
+Date: Thu, 10 Dec 2026 19:37:23 +0000
+Message-ID: <599678.c7598088074@nixpkgs.nixlore.dev>
+In-Reply-To: <599678@nixpkgs.nixlore.dev>
+References: <599678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564171/commits/f08550e199fc735717bd4732d1c175447570d0f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599678#issuecomment-7598088074
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libinput/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libinput/package.nix b/pkgs/by-name/li/libinput/package.nix
-index 4df4df9a261d..ebfcd092c0a5 100644
---- a/pkgs/by-name/li/libinput/package.nix
-+++ b/pkgs/by-name/li/libinput/package.nix
-@@ -53,7 +53,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libinput";
--  version = "1.31.3";
-+  version = "1.32.0";
- 
-   outputs = [
-     "bin"
-@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libinput";
-     repo = "libinput";
-     tag = finalAttrs.version;
--    hash = "sha256-2l+YGD1AFTwJRouMg0d3nQX+2me6A4yOB4g2WE2H//g=";
-+    hash = "sha256-nPvnFqb/t+1IKbdDzmr5ht/BG2OAl1AJm1c24lBULoM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599678 --tests`
+Commit: `a3acc97f700e09a6e157b186202ecef23bfb06cd`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- nextflow.tests.version
+- nf-test.tests.version
+- nextflow.tests.default
+
+  ✅ 2 packages built:
+
+- nextflow
+- nf-test
