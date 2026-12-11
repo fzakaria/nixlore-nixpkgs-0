@@ -1,27 +1,28 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] benchmark: init at 1.10.0
-Date: Sat, 28 Nov 2026 12:06:06 +0000
-Message-ID: <440766.rc4726908292@nixpkgs.nixlore.dev>
-In-Reply-To: <440766.rc4230455987@nixpkgs.nixlore.dev>
-References: <440766@nixpkgs.nixlore.dev> <440766.rc4230455987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
+Date: Fri, 11 Dec 2026 08:49:20 +0000
+Message-ID: <600199.rc4885354848@nixpkgs.nixlore.dev>
+In-Reply-To: <600199.patch.1ada54d9a732@nixpkgs.nixlore.dev>
+References: <600199@nixpkgs.nixlore.dev> <600199.patch.1ada54d9a732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440766#discussion_r4726908292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4885354848
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/benchmark/package.nix b/pkgs/by-name/be/benchmark/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "benchmark";
-> +  version = "1.9.5";
+> +    OMP_NUM_THREADS = 1;
+> +    NUMEXPR_MAX_THREADS = 1;
+> +  };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "google";
-> +    repo = "benchmark";
-> +    rev = "v${finalAttrs.version}";
+> +  buildInputs = [
+> +    openmpi
+> +    fftw'
+> +  ];
 
-done
+```suggestion
+```
