@@ -1,43 +1,48 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] vimer: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:26:58 +0000
-Message-ID: <600701.patch.fc474db9b7f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] yaft: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:26:59 +0000
+Message-ID: <600701.patch.067b0163c8e2@nixpkgs.nixlore.dev>
 In-Reply-To: <600701@nixpkgs.nixlore.dev>
 References: <600701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600701/commits/fc474db9b7f3f660e6dad8de5a268ed322abb74d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600701/commits/067b0163c8e2dec54c5916c1cd4c115c20479e7e
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vimer/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ya/yaft/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/vi/vimer/package.nix b/pkgs/by-name/vi/vimer/package.nix
-index 7871a75c7ff9..001dc4d70444 100644
---- a/pkgs/by-name/vi/vimer/package.nix
-+++ b/pkgs/by-name/vi/vimer/package.nix
+diff --git a/pkgs/by-name/ya/yaft/package.nix b/pkgs/by-name/ya/yaft/package.nix
+index e697aa1f3d84..deba47779ef7 100644
+--- a/pkgs/by-name/ya/yaft/package.nix
++++ b/pkgs/by-name/ya/yaft/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchFromGitHub,
 +  bashNonInteractive,
+   ncurses,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -15,6 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "01qhr3i7wasbaxvms39c81infpry2vk0nzh7r5m5b9p713p0phsi";
+@@ -21,7 +22,16 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0l1ig8wm545kpn4l7186rymny83jkahnjim290wsl7hsszfq1ckd";
    };
  
+-  buildInputs = [ ncurses ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  # Shebang of bin/vimer
-+  buildInputs = [ bashNonInteractive ];
++  nativeBuildInputs = [
++    ncurses # tic
++  ];
 +
-   installPhase = ''
-     mkdir $out/bin/ -p
-     cp vimer $out/bin/
++  buildInputs = [
++    bashNonInteractive # Shebang of bin/yaft_wall
++  ];
+ 
+   installFlags = [
+     "PREFIX=$(out)"
