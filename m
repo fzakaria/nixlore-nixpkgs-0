@@ -1,15 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/xen: guests cannot reboot
-Date: Fri, 11 Dec 2026 09:18:24 +0000
-Message-ID: <600314.closed.1796980704@nixpkgs.nixlore.dev>
-In-Reply-To: <600314@nixpkgs.nixlore.dev>
-References: <600314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ocamlPackages.oxenstored: 25.3.0 -> 26.1.0
+Date: Fri, 11 Dec 2026 09:18:45 +0000
+Message-ID: <600696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600314
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.11`, triggered by a label in #600316.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600696
+base-commit: 39b3713de761048aa04293468d715f980c03caf1
