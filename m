@@ -1,19 +1,19 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ly: fix tty selection
-Date: Fri, 11 Dec 2026 03:26:59 +0000
-Message-ID: <600496.r6292393893@nixpkgs.nixlore.dev>
-In-Reply-To: <600496@nixpkgs.nixlore.dev>
-References: <600496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-linguist: fix reproducibility
+Date: Fri, 11 Dec 2026 03:27:37 +0000
+Message-ID: <600577.r6292399423@nixpkgs.nixlore.dev>
+In-Reply-To: <600577@nixpkgs.nixlore.dev>
+References: <600577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600496#pullrequestreview-6292393893
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600577#pullrequestreview-6292399423
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Lgtm
+LGTM, may try to upstream it?
 
-Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
