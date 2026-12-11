@@ -1,46 +1,51 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mergerfs-tools: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:44:46 +0000
-Message-ID: <600711.patch.a7e5c102e933@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] wol: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:44:47 +0000
+Message-ID: <600711.patch.cd1a0d45beab@nixpkgs.nixlore.dev>
 In-Reply-To: <600711@nixpkgs.nixlore.dev>
 References: <600711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600711/commits/a7e5c102e933b1b7a9c38bf0ba12a794ec6b7fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600711/commits/cd1a0d45beabccc0394e8af8f5f3b41b17ad0cf1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mergerfs-tools/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/wo/wol/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/me/mergerfs-tools/package.nix b/pkgs/by-name/me/mergerfs-tools/package.nix
-index a466c79f6264..7abe74238e70 100644
---- a/pkgs/by-name/me/mergerfs-tools/package.nix
-+++ b/pkgs/by-name/me/mergerfs-tools/package.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/by-name/wo/wol/package.nix b/pkgs/by-name/wo/wol/package.nix
+index ba903ed75cdf..dd4fe30b669d 100644
+--- a/pkgs/by-name/wo/wol/package.nix
++++ b/pkgs/by-name/wo/wol/package.nix
+@@ -3,6 +3,8 @@
    stdenv,
-   fetchFromGitHub,
+   fetchurl,
+   autoreconfHook,
 +  bashNonInteractive,
-   coreutils,
-   makeWrapper,
-   rsync,
-@@ -19,8 +20,14 @@ stdenv.mkDerivation {
-     hash = "sha256-9sn2ziIjes2squSGbjjXVch2zDFjQruWB4282p4jWcY=";
++  libintl,
+   perl,
+ }:
+ 
+@@ -26,11 +28,19 @@ stdenv.mkDerivation (finalAttrs: {
+     NIX_CFLAGS_COMPILE = "-std=gnu17";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ python3 ];
-+  buildInputs = [
-+    bashNonInteractive # Shebang of mergerfs.mktrash
-+    python3
-+  ];
+   nativeBuildInputs = [
+     perl # for pod2man in order to get a manpage
+     autoreconfHook # for the patch
+   ];
  
-   makeFlags = [
-     "INSTALL=${coreutils}/bin/install"
++  buildInputs = [
++    bashNonInteractive # Shebangs of wol-bootptab and wol-dhcpdconf
++    libintl # NLS where libc has no gettext
++  ];
++
+   enableParallelBuilding = true;
+ 
+   meta = {
