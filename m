@@ -1,40 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] ngrep: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:23:48 +0000
-Message-ID: <600699.patch.e1d7ade3c3f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] opkg-utils: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:23:49 +0000
+Message-ID: <600699.patch.1f1b9768962b@nixpkgs.nixlore.dev>
 In-Reply-To: <600699@nixpkgs.nixlore.dev>
 References: <600699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600699/commits/e1d7ade3c3f2d131fa11061ca44207e4910ed3bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600699/commits/1f1b9768962bb268a2267adeb2513e665ce96fc5
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ng/ngrep/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/op/opkg-utils/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ng/ngrep/package.nix b/pkgs/by-name/ng/ngrep/package.nix
-index 0ea285cab87b..d741a5538743 100644
---- a/pkgs/by-name/ng/ngrep/package.nix
-+++ b/pkgs/by-name/ng/ngrep/package.nix
-@@ -18,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-qlzxtIsim7ABRwZ4lVQosH+EXkiIK3pb2Ug0OdMZrHs=";
+diff --git a/pkgs/by-name/op/opkg-utils/package.nix b/pkgs/by-name/op/opkg-utils/package.nix
+index dcc649aa75bf..b13e4ec73ca5 100644
+--- a/pkgs/by-name/op/opkg-utils/package.nix
++++ b/pkgs/by-name/op/opkg-utils/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  bashNonInteractive,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -15,6 +16,12 @@ stdenv.mkDerivation {
+     sha256 = "09jfkq2p5wv0ifxkw62f4m7pkvpaalh74j2skymi8lh4268krfwz";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [
-     libpcap
-@@ -29,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-pcre2"
-     "--disable-pcap-restart"
-     "--with-pcap-includes=${libpcap}/include"
-+    "NGREP_PCRE2_CONFIG_SCRIPT=${lib.getExe' (lib.getDev pcre2) "pcre2-config"}"
-   ];
- 
-   preConfigure = ''
++  # Shebangs of the shell scripts in bin, such as opkg-build
++  buildInputs = [ bashNonInteractive ];
++
+   preBuild = ''
+     makeFlagsArray+=(PREFIX="$out")
+   '';
