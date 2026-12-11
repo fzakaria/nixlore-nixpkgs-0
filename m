@@ -1,17 +1,17 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "roman-16" <roman-16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] frankenphp: 1.14.0 -> 1.14.1
-Date: Fri, 11 Dec 2026 09:56:05 +0000
-Message-ID: <600712.r6296576068@nixpkgs.nixlore.dev>
-In-Reply-To: <600712@nixpkgs.nixlore.dev>
-References: <600712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-cli: 5.5.0 -> 5.8.0
+Date: Fri, 11 Dec 2026 09:56:16 +0000
+Message-ID: <595834.r6296578641@nixpkgs.nixlore.dev>
+In-Reply-To: <595834@nixpkgs.nixlore.dev>
+References: <595834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600712#pullrequestreview-6296576068
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595834#pullrequestreview-6296578641
+X-GitHub-Login: roman-16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Reviewed-by: roman-16 <roman-16@users.noreply.github.com>
