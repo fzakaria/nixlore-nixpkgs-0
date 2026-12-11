@@ -1,54 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lxqt-clip: init at 2.5.0
-Date: Wed, 09 Dec 2026 18:05:19 +0000
-Message-ID: <599953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
+Date: Fri, 11 Dec 2026 11:33:07 +0000
+Message-ID: <600487.rc4887075499@nixpkgs.nixlore.dev>
+In-Reply-To: <600487.rc4885752553@nixpkgs.nixlore.dev>
+References: <600487@nixpkgs.nixlore.dev> <600487.rc4885752553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599953
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r4887075499
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209180519.Io6z_esM5YAlRmHmqevhud1QIRZx4k4jiG4sDerMtuo@z>
 
-https://github.com/lxqt/lxqt-clip
+> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
+> @@ -96,17 +152,17 @@ in
+>                If set to `null`, tuwunel will listen on IPv4 and IPv6 localhost.
+>              '';
+>            };
+> -          global.port = lib.mkOption {
+> -            type = lib.types.listOf lib.types.port;
+> -            default = [ 6167 ];
+> +          global.http.listen.port = lib.mkOption {
 
-> Lightweight clipboard history applet by LXQt for X11 and Wayland.
+Ugh, I don't know why the default is different.  Let's not change it now.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/599953
-base-commit: a349d4b3ce421fa2a68b233bf13609665ebf0884
+I'd personally leave it just a list.  I don't think there's much value in making it either a port or a list at this point.  As in, the tuwunel config format is weird in a few ways, but we don't need to make an effort to support them all.
