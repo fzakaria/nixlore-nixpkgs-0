@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glow: 3.0.0 -> 3.1.0
-Date: Fri, 11 Dec 2026 09:04:07 +0000
-Message-ID: <600001.c7615493548@nixpkgs.nixlore.dev>
-In-Reply-To: <600001@nixpkgs.nixlore.dev>
-References: <600001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-pup: 3.2.0 -> 3.2.1
+Date: Fri, 11 Dec 2026 09:04:08 +0000
+Message-ID: <600649.c7615493940@nixpkgs.nixlore.dev>
+In-Reply-To: <600649@nixpkgs.nixlore.dev>
+References: <600649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600001#issuecomment-7615493548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600649#issuecomment-7615493940
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HigherOrderLogic wants to merge this PR.
+@deejayem wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: HigherOrderLogic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: HigherOrderLogic is a maintainer of all touched packages on the master branch.
+- :white_check_mark: deejayem is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: deejayem is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
