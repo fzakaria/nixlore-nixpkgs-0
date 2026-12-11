@@ -1,39 +1,50 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mathmod: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:50:49 +0000
-Message-ID: <600716.patch.e2b619db815e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] projectlibre: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:50:50 +0000
+Message-ID: <600716.patch.5f66c064769a@nixpkgs.nixlore.dev>
 In-Reply-To: <600716@nixpkgs.nixlore.dev>
 References: <600716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600716/commits/e2b619db815ef52747cde119e9a3bb208478ce66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600716/commits/5f66c064769a4c12ae73961279a642e9808453fa
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mathmod/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pr/projectlibre/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ma/mathmod/package.nix b/pkgs/by-name/ma/mathmod/package.nix
-index c510af6eb67b..5ac0706b61d9 100644
---- a/pkgs/by-name/ma/mathmod/package.nix
-+++ b/pkgs/by-name/ma/mathmod/package.nix
-@@ -39,11 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "@out@" "$out"
-   '';
+diff --git a/pkgs/by-name/pr/projectlibre/package.nix b/pkgs/by-name/pr/projectlibre/package.nix
+index 607e27248e85..4ef382aaaaff 100644
+--- a/pkgs/by-name/pr/projectlibre/package.nix
++++ b/pkgs/by-name/pr/projectlibre/package.nix
+@@ -8,6 +8,7 @@
+   makeWrapper,
+   stripJavaArchivesHook,
+ 
++  bashNonInteractive,
+   coreutils,
+   jre,
+   which,
+@@ -23,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-eGoPtHy1XfPLnJXNDOMcek4spNKkNyZdby0IsZFZfME=";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = with libsForQt5; [
-     qmake
-     wrapQtAppsHook
+   nativeBuildInputs = [
+     ant
+     jdk
+@@ -30,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
+     stripJavaArchivesHook
    ];
  
-+  buildInputs = [ libsForQt5.qtbase ];
++  # Shebang of projectlibre
++  buildInputs = [ bashNonInteractive ];
 +
-   meta = {
-     changelog = "https://github.com/parisolab/mathmod/releases/tag/${finalAttrs.version}";
-     description = "Mathematical modelling software";
+   runtimeDeps = [
+     jre
+     coreutils
