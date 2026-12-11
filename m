@@ -1,30 +1,15 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwig-studio-beta: init at 6.2 Beta 1
-Date: Thu, 10 Dec 2026 21:37:23 +0000
-Message-ID: <600436.rc4879620471@nixpkgs.nixlore.dev>
-In-Reply-To: <600436.patch.8a6aa8537b12@nixpkgs.nixlore.dev>
-References: <600436@nixpkgs.nixlore.dev> <600436.patch.8a6aa8537b12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.14.1 -> 1.15.0
+Date: Fri, 11 Dec 2026 06:05:37 +0000
+Message-ID: <600245.c7611733537@nixpkgs.nixlore.dev>
+In-Reply-To: <600245@nixpkgs.nixlore.dev>
+References: <600245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#discussion_r4879620471
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600245#issuecomment-7611733537
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210213723.7T9TOaFjtnc768DKnC4z3U7YTXgMfFFW9jxWjYYio2M@z>
 
-> diff --git a/pkgs/by-name/bi/bitwig-studio-beta/package.nix b/pkgs/by-name/bi/bitwig-studio-beta/package.nix
-> @@ -0,0 +1,206 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  __structuredAttrs = true;
-> +  pname = "bitwig-studio-beta";
-> +  version = "6.2%20Beta%201";
-> +
-> +  src = fetchurl {
-> +    name = "bitwig-studio-${finalAttrs.version}.deb";
-> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${finalAttrs.version}/installer_linux";
-
-```suggestion
-    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${builtins.replaceStrings [ "-beta" ] [ "%20Beta%20" ] finalAttrs.version}/installer_linux";
-```
+Restic version on nixos-26.11 is 0.20.0 as well, so I think this needs to be backported to stable.
