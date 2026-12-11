@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.8.71 -> 1.8.72
-Date: Fri, 11 Dec 2026 01:03:18 +0000
-Message-ID: <600504.c7606018583@nixpkgs.nixlore.dev>
-In-Reply-To: <600504@nixpkgs.nixlore.dev>
-References: <600504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: use nixpkgs Chromium for browser previews
+Date: Fri, 11 Dec 2026 01:07:01 +0000
+Message-ID: <582335.c7606092790@nixpkgs.nixlore.dev>
+In-Reply-To: <582335@nixpkgs.nixlore.dev>
+References: <582335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600504#issuecomment-7606018583
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582335#issuecomment-7606092790
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vonfry wants to merge this PR.
+@repparw thanks for the detailed suggestions. They are applied in 10a220c9d86e, rebased on master and squashed:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Vonfry is a maintainer of all touched packages on the master branch.
+- `t3code-unwrapped` reads `T3CODE_BROWSER_PATH` and `T3CODE_BROWSER_APPARMOR_PATH` at runtime and keeps the upstream lookup when they are not set.
+- `package.nix` sets them through `enableBrowser` and `browser ? chromium`, so a different browser, or none, does not rebuild `unwrapped`.
+- `passthru.browser` and `passthru.tests.browser` are on the wrapped package, and the VM test runs against it.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I also put this on top of #555814 locally. It applies with one trivial conflict, and `t3code-desktop` only needs to forward `enableBrowser` and `browser` to `t3code-cli`. Then both of its wrappers get the variables.
+
+@merrkry @repparw @RossSmyth about `chromium-headless-shell`, I would like your opinion before this goes further. T3 also uses this browser as the server-side in-app browser. It streams the page to web and remote clients and sends their input back, so it processes arbitrary pages interactively. For this reason, I prefer to keep the source-built `chromium` as the default: it follows Chromium security releases, as the browser policy above requires. Playwright's headless shell is a prebuilt binary that only changes with Playwright updates.
+
+With the `browser` argument, `t3code-cli` can still use the headless shell without a rebuild of `unwrapped`. But the package has no `bin/` and no `meta.mainProgram` now, so `lib.getExe` fails on it. That change belongs to the playwright package, in a separate PR.
+
+Do you agree with `chromium` as the default, or do you prefer the headless shell, for example for `t3code-cli` only? @RossSmyth, does this approach address your concern about the browser security rules?
