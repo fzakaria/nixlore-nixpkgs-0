@@ -1,32 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgraph: add known vulnerability CVE-2026-142181
-Date: Thu, 10 Dec 2026 22:49:17 +0000
-Message-ID: <600027.rc4880447925@nixpkgs.nixlore.dev>
-In-Reply-To: <600027.patch.30de79ff4e4a@nixpkgs.nixlore.dev>
-References: <600027@nixpkgs.nixlore.dev> <600027.patch.30de79ff4e4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spork: init at 1.3.0
+Date: Fri, 11 Dec 2026 03:32:30 +0000
+Message-ID: <600433.r6292442946@nixpkgs.nixlore.dev>
+In-Reply-To: <600433@nixpkgs.nixlore.dev>
+References: <600433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600027#discussion_r4880447925
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600433#pullrequestreview-6292442946
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210224917.cF8YSupEiB22Vvxhc7F7HrZe7HbVGjHUWP2rwjp_Hro@z>
 
-> diff --git a/pkgs/by-name/dg/dgraph/package.nix b/pkgs/by-name/dg/dgraph/package.nix
-> @@ -58,5 +58,10 @@ buildGoModule (finalAttrs: {
->      # Apache 2.0 because we use only build "oss"
->      license = lib.licenses.asl20;
->      mainProgram = "dgraph";
-> +
-> +    # https://github.com/nixos/nixpkgs/issues/599312
-> +    knownVulnerabilities = [
-> +      "CVE-2026-142181"
+Approved.
 
-```suggestion
-    knownVulnerabilities = [
-      # https://github.com/nixos/nixpkgs/issues/599312
-      "CVE-2026-142181"
-```
+This looks good
 
-Turbo nit
+A future pr could create a build hook for Janet to make some of this stuff easier…
+
+Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
