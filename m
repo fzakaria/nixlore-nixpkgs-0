@@ -1,17 +1,15 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tsidp: add advertiseTags/loginServer options
-Date: Fri, 11 Dec 2026 07:18:00 +0000
-Message-ID: <596336.r6294589241@nixpkgs.nixlore.dev>
-In-Reply-To: <596336@nixpkgs.nixlore.dev>
-References: <596336@nixpkgs.nixlore.dev>
+Subject: Re: sysdig: fails to build on nixos-26.11 / linux 6.18.66
+Date: Fri, 11 Dec 2026 07:18:34 +0000
+Message-ID: <598653.c7613146063@nixpkgs.nixlore.dev>
+In-Reply-To: <598653@nixpkgs.nixlore.dev>
+References: <598653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596336#pullrequestreview-6294589241
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598653#issuecomment-7613146063
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Yethal <Yethal@users.noreply.github.com>
+Root cause: https://github.com/NixOS/nixpkgs/issues/575192. Possible fix: https://github.com/NixOS/nixpkgs/pull/580470.
