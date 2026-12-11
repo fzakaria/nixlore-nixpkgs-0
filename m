@@ -1,23 +1,50 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sis: init at 1.0.1
-Date: Fri, 11 Dec 2026 10:05:29 +0000
-Message-ID: <600240.c7616893996@nixpkgs.nixlore.dev>
-In-Reply-To: <600240@nixpkgs.nixlore.dev>
-References: <600240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] silverfort-client: fix envfile patch
+Date: Fri, 11 Dec 2026 10:11:21 +0000
+Message-ID: <600722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240#issuecomment-7616893996
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600722
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211100529.VVFi53Mly35xvpCgHjldKCVKkHEyoAg--mfio89qcj8@z>
 
-> > > This package has a dependency on systemd. However, in its current form, it will build in a systemd-free environment—only to end up being non-functional. That is not acceptable.
-> > 
-> > 
-> > you do realize that in the exact cases where it would not work (that is: systems with no systemd), adding systemd as a runtime dependency will not make it functional? and it's not anything the package can fix?
-> 
-> Honestly, I get the impression that you don’t want to understand. Here’s a suggestion: add a check to the `checkphase` to verify whether `systemd` is present in the environment. If this check fails, the build process should abort at that point. This solves the problem, and it also means you won’t need `systemd` as a runtime dependency. Incidentally, I’ve already made this suggestion to you before.
+Biome has been updated recently causing the envfile patch to no longer apply.
 
-Nix builds are sandboxed thus checking for systemd in the sandbox does not tell you whether or not the system has systemd. Packages are often not even built on the system they will run on.
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600722
+base-commit: b73c48099754285d39f1e5ba73ac76c7dc9974ce
