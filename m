@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pimsync: 0.7.0 -> 0.7.2
-Date: Fri, 11 Dec 2026 05:14:10 +0000
-Message-ID: <600628.patch.7a2341484f13@nixpkgs.nixlore.dev>
-In-Reply-To: <600628@nixpkgs.nixlore.dev>
-References: <600628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.7.0
+Date: Fri, 11 Dec 2026 05:14:11 +0000
+Message-ID: <595970.c7610738667@nixpkgs.nixlore.dev>
+In-Reply-To: <595970@nixpkgs.nixlore.dev>
+References: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600628/commits/7a2341484f133f6361b8dac9aad4cc0be779f4e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7610738667
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pimsync/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
-index 21df13c954b1..3a7fb81fccd0 100644
---- a/pkgs/by-name/pi/pimsync/package.nix
-+++ b/pkgs/by-name/pi/pimsync/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pimsync";
--  version = "0.7.0";
-+  version = "0.7.2";
- 
-   src = fetchFromSourcehut {
-     owner = "~whynothugo";
-     repo = "pimsync";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-7/GxRkB714l/pIWlw0l0DHd2kokGa8WR6cLI+7wORMY=";
-+    hash = "sha256-ML+AL2C5c11Iv7Z0VwmD8zavj9zg9B+WBI4ygmXvBS4=";
-   };
- 
--  cargoHash = "sha256-iSg+iBlgi2GC/KWlau3lhGaEyJ1ovAxG2B1ALm8d2wE=";
-+  cargoHash = "sha256-t0wUyuUWhzT5ZelFe069mXTOKf+XtUbqHQYb+CrURWY=";
- 
-   env.PIMSYNC_VERSION = finalAttrs.version;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 595970`
+Commit: [`7f7e5cc5c35bad61d9cf98fc91ea3d4e7c4c62eb`](https://github.com/NixOS/nixpkgs/commit/7f7e5cc5c35bad61d9cf98fc91ea3d4e7c4c62eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f7e5cc5c35bad61d9cf98fc91ea3d4e7c4c62eb..pull/595970/head))
+Merge: [`890b25e55d53b41395fc0364f3c9940f14cdf836`](https://github.com/NixOS/nixpkgs/commit/890b25e55d53b41395fc0364f3c9940f14cdf836)
+
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/48714586732/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- anomaly-hex
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- anomaly-hex
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- anomaly-hex
