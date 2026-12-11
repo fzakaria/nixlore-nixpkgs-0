@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.14.0 -> 1.14.1
-Date: Fri, 11 Dec 2026 09:45:02 +0000
-Message-ID: <600540.c7616429474@nixpkgs.nixlore.dev>
-In-Reply-To: <600540@nixpkgs.nixlore.dev>
-References: <600540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kdenlive: backport fix for startup crash
+Date: Fri, 11 Dec 2026 09:47:29 +0000
+Message-ID: <600703.merged.1796982449@nixpkgs.nixlore.dev>
+In-Reply-To: <600703@nixpkgs.nixlore.dev>
+References: <600703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600540#issuecomment-7616429474
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600703
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #600712
+Merged into master as ef378ac9552d9a68d4e82e1d8c1ec2a8ccf3daeb.
