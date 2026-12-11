@@ -1,15 +1,24 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-conduit: default database backend to rocksdb on 27.05 or later
-Date: Thu, 19 Nov 2026 23:50:41 +0000
-Message-ID: <475068.c7025545238@nixpkgs.nixlore.dev>
-In-Reply-To: <475068@nixpkgs.nixlore.dev>
-References: <475068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cyberia: 0.2.8 -> 0.3.0
+Date: Fri, 11 Dec 2026 02:00:54 +0000
+Message-ID: <600586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475068#issuecomment-7025545238
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600586
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Done. Thanks for taking another look!
+Bot-based backport to `release-26.11`, triggered by a label in #599117.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600586
+base-commit: faee6c89ce65a626b492dd85384815be18c70a7a
