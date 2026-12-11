@@ -1,47 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemmy-server: 0.19.21 -> 0.19.22
-Date: Fri, 11 Dec 2026 10:14:54 +0000
-Message-ID: <600725.patch.a003dadbf37e@nixpkgs.nixlore.dev>
-In-Reply-To: <600725@nixpkgs.nixlore.dev>
-References: <600725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mycli: Fix build
+Date: Fri, 11 Dec 2026 10:13:11 +0000
+Message-ID: <600724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600725/commits/a003dadbf37ef6a532eb00287c70738118376c4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600724
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211101311.4dqXSemFu6KmLEWKjEFl6CEfjbSTO2IR55C1ZYZldQU@z>
+
+Fixes #600465.
+
+Add `pycryptodomex` to the relax dependency list.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/le/lemmy-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/le/lemmy-server/package.nix b/pkgs/by-name/le/lemmy-server/package.nix
-index 9b4b2a2f7413..70535b716278 100644
---- a/pkgs/by-name/le/lemmy-server/package.nix
-+++ b/pkgs/by-name/le/lemmy-server/package.nix
-@@ -17,13 +17,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lemmy-server";
--  version = "0.19.21";
-+  version = "0.19.22";
- 
-   src = fetchFromGitHub {
-     owner = "LemmyNet";
-     repo = "lemmy";
-     tag = finalAttrs.version;
--    hash = "sha256-8PB3/XoDqzaptwwzqZSZjPYIcEHoasXsKPn1wwIUsEw=";
-+    hash = "sha256-2e7H3+Zs2x3iVFzj1Xaj1DLQ1ZEbEm4KpO1NJtdR1r4=";
-     fetchSubmodules = true;
-   };
- 
-@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     echo 'pub const VERSION: &str = "${finalAttrs.version}";' > crates/utils/src/version.rs
-   '';
- 
--  cargoHash = "sha256-GjuP5ci1f6xGGrDkS8KyfP15Owj42YNITfK3T4MuHp0=";
-+  cargoHash = "sha256-7PbCiP3smT2ncdb/l0kc0hb8P0xosDsCWkKPtHBGNpg=";
- 
-   buildInputs = [
-     aws-lc
+GitHub: https://github.com/NixOS/nixpkgs/pull/600724
+base-commit: b73c48099754285d39f1e5ba73ac76c7dc9974ce
