@@ -1,15 +1,27 @@
-From: "alliumm" <alliumm@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: wrap with runtime dependencies
-Date: Thu, 12 Feb 2026 17:31:47 +0000
-Message-ID: <448593.closed.1770917507@nixpkgs.nixlore.dev>
-In-Reply-To: <448593@nixpkgs.nixlore.dev>
-References: <448593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slippi-launcher: init at 2.15.2
+Date: Fri, 11 Dec 2026 06:59:32 +0000
+Message-ID: <600345.rc4884286524@nixpkgs.nixlore.dev>
+In-Reply-To: <600345.rc4883344188@nixpkgs.nixlore.dev>
+References: <600345@nixpkgs.nixlore.dev> <600345.rc4883344188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448593
-X-GitHub-Login: alliumm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600345#discussion_r4884286524
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/sl/slippi-launcher/package.nix b/pkgs/by-name/sl/slippi-launcher/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    longDescription = "The Slippi Launcher acts as a one stop shop for everything Slippi related. It handles updating Slippi Dolphin, playing Slippi Online, launching and analyzing replays, and more";
+> +    homepage = "https://slippi.gg";
+> +    downloadPage = "https://github.com/project-slippi/slippi-launcher";
+> +    changelog = "https://github.com/project-slippi/slippi-launcher/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ andrewfield ];
+> +    mainProgram = "slippi-launcher";
+> +    platforms = [ "x86_64-linux" ];
+
+I guess
