@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_awscc: 1.111.0 -> 1.112.0
-Date: Fri, 11 Dec 2026 05:20:04 +0000
-Message-ID: <600630.patch.c6e2eececb2a@nixpkgs.nixlore.dev>
-In-Reply-To: <600630@nixpkgs.nixlore.dev>
-References: <600630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.24 -> 3.3.25
+Date: Fri, 11 Dec 2026 05:20:42 +0000
+Message-ID: <600615.c7610861904@nixpkgs.nixlore.dev>
+In-Reply-To: <600615@nixpkgs.nixlore.dev>
+References: <600615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600630/commits/c6e2eececb2a6656d89b16588f1f2f434e12f2c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600615#issuecomment-7610861904
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4f2651c54aa8..8953bd198772 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -507,11 +507,11 @@
-     "vendorHash": "sha256-iYTTeHpAtr4OIpeyFpJ+n8Wi9RdIXx20ZlGjHduS/7Q="
-   },
-   "hashicorp_awscc": {
--    "hash": "sha256-pdPz6LvcgJwOudMlOP8eQaEH7SCVYWQ/UTHE8AlVl6Q=",
-+    "hash": "sha256-2ifHrxiB28WFCvEadOPV4isNfWi1mtUeO7GWw2kdZaA=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/awscc",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-awscc",
--    "rev": "v1.111.0",
-+    "rev": "v1.112.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-L9N0Fb5CAFeP5tNPYbhe0ZFbWZrhU1o2b1ePLg9KtE0="
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+
+Command: `nixpkgs-review pr 600615`
+Commit: [`6516df52500f710ded8207b8d8079813a68f695f`](https://github.com/NixOS/nixpkgs/commit/6516df52500f710ded8207b8d8079813a68f695f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6516df52500f710ded8207b8d8079813a68f695f..pull/600615/head))
+Merge: [`a11c9707730aa2120eb1938e194e4d2656daaafb`](https://github.com/NixOS/nixpkgs/commit/a11c9707730aa2120eb1938e194e4d2656daaafb)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48718859748/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- etherpad-lite
