@@ -1,41 +1,53 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: unstable-2026-11-29 -> unstable-2026-12-10
+Subject: [PATCH 0/1] python3Packages.async-lru: 2.4.0 -> 2.5.0
 Date: Fri, 11 Dec 2026 00:04:28 +0000
-Message-ID: <600529.c7604826224@nixpkgs.nixlore.dev>
-In-Reply-To: <600529@nixpkgs.nixlore.dev>
-References: <600529@nixpkgs.nixlore.dev>
+Message-ID: <600563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600529#issuecomment-7604826224
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600563
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/aio-libs/async-lru/compare/v2.4.0...v2.5.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Changelog: https://github.com/aio-libs/async-lru/releases/tag/v2.5.0
 
-Command: `nixpkgs-review pr 600529`
-Commit: [`40c3d6cc18bad79a3c66a4e102087e76c9979c3c`](https://github.com/NixOS/nixpkgs/commit/40c3d6cc18bad79a3c66a4e102087e76c9979c3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40c3d6cc18bad79a3c66a4e102087e76c9979c3c..pull/600529/head))
-Merge: [`b10406a6d4495dae2de9abc7c454c6453db4d826`](https://github.com/NixOS/nixpkgs/commit/b10406a6d4495dae2de9abc7c454c6453db4d826)
+## Things done
 
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/48675174482/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/600563
+base-commit: 27e173a3184c8b6cb403b7d19b2a6b2fb0137936
