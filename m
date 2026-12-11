@@ -1,17 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.orjson: turn into wrapper around meteorjson
-Date: Fri, 11 Dec 2026 01:34:08 +0000
-Message-ID: <600461.c7606623517@nixpkgs.nixlore.dev>
-In-Reply-To: <600461@nixpkgs.nixlore.dev>
-References: <600461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyrefly: 1.4.1 -> 1.5.2
+Date: Fri, 11 Dec 2026 01:37:18 +0000
+Message-ID: <595980.c7606688990@nixpkgs.nixlore.dev>
+In-Reply-To: <595980@nixpkgs.nixlore.dev>
+References: <595980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461#issuecomment-7606623517
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595980#issuecomment-7606688990
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Because this is a temporary fork (only maintained for 6 months), why not just override the orjson `src`? Otherwise we're introducing a package into nixpkgs which won't survive into 27.05.
-
-I agree, we might even just manually fetch patch it into upstream.
+np
