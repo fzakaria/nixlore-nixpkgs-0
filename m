@@ -1,30 +1,51 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfspeedtest: 2.3.0 -> 2.3.1
-Date: Fri, 11 Dec 2026 00:07:47 +0000
-Message-ID: <600024.c7604908974@nixpkgs.nixlore.dev>
-In-Reply-To: <600024@nixpkgs.nixlore.dev>
-References: <600024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsoft-edge: 158.0.4370.61 -> 159.0.4402.55
+Date: Fri, 11 Dec 2026 00:07:50 +0000
+Message-ID: <600564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600024#issuecomment-7604908974
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600564
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Release: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+## Things done
 
-Command: `nixpkgs-review pr 600024`
-Commit: [`1b487f79bf8711771e287f94b0f17d20e0d3b2ac`](https://github.com/NixOS/nixpkgs/commit/1b487f79bf8711771e287f94b0f17d20e0d3b2ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b487f79bf8711771e287f94b0f17d20e0d3b2ac..pull/600024/head))
-Merge: [`8494ce128e9b8b113331b66b9a50455c5db0aa9a`](https://github.com/NixOS/nixpkgs/commit/8494ce128e9b8b113331b66b9a50455c5db0aa9a)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48673528111/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- cfspeedtest
+GitHub: https://github.com/NixOS/nixpkgs/pull/600564
+base-commit: e7980d3e03652291a716ffc9f987ab3865d978ab
