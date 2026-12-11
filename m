@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-sat: 1.9.dev15 -> 1.9.dev27
-Date: Fri, 11 Dec 2026 08:28:17 +0000
-Message-ID: <600677.patch.dd36094d9fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <600677@nixpkgs.nixlore.dev>
-References: <600677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.337 -> 2.1.345
+Date: Fri, 11 Dec 2026 08:28:35 +0000
+Message-ID: <600637.r6295410578@nixpkgs.nixlore.dev>
+In-Reply-To: <600637@nixpkgs.nixlore.dev>
+References: <600637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600677/commits/dd36094d9fb486b40f28d397db5ae2cce6935561
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600637#pullrequestreview-6295410578
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-sat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-sat/default.nix b/pkgs/development/python-modules/python-sat/default.nix
-index f1aeef43c62c..23f4d285bdc1 100644
---- a/pkgs/development/python-modules/python-sat/default.nix
-+++ b/pkgs/development/python-modules/python-sat/default.nix
-@@ -20,7 +20,7 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "python-sat";
--  version = "1.9.dev15";
-+  version = "1.9.dev27";
-   pyproject = true;
- 
-   build-system = [ setuptools ];
-@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "python_sat";
--    hash = "sha256-WipYAiJIziz5OVtWBoUYXkdzxFKinrCuhmLWdhEzbNM=";
-+    hash = "sha256-1iECb5/tCP8cF1gXLTxMAb+9R9tbm58fcnOXZani/ko=";
-   };
- 
-   # The kissat source archive is not included in the repo and pysat attempts to
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
