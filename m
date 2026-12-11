@@ -1,27 +1,27 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] tela-circle-icon-theme: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:35:41 +0000
-Message-ID: <600704.patch.d9eb7ee080ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] vimix-icon-theme: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:35:42 +0000
+Message-ID: <600704.patch.807d935b391e@nixpkgs.nixlore.dev>
 In-Reply-To: <600704@nixpkgs.nixlore.dev>
 References: <600704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600704/commits/d9eb7ee080aded8806c212e612b9ca68b7ebbaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600704/commits/807d935b391ec7c6f0c7ec36a6b9418a53b97a95
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tela-circle-icon-theme/package.nix | 4 ++++
+ pkgs/by-name/vi/vimix-icon-theme/package.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/te/tela-circle-icon-theme/package.nix b/pkgs/by-name/te/tela-circle-icon-theme/package.nix
-index b3e52468d60d..09c60232ed37 100644
---- a/pkgs/by-name/te/tela-circle-icon-theme/package.nix
-+++ b/pkgs/by-name/te/tela-circle-icon-theme/package.nix
-@@ -45,9 +45,13 @@ lib.checkListOfEnum "tela-circle-icon-theme: color variants"
-       hash = "sha256-0P4KLwrBPsLMaSdaq06dUe8E1qFoGLlMbWxZ89GebKE=";
+diff --git a/pkgs/by-name/vi/vimix-icon-theme/package.nix b/pkgs/by-name/vi/vimix-icon-theme/package.nix
+index 73ec17473eae..2cca27ed6849 100644
+--- a/pkgs/by-name/vi/vimix-icon-theme/package.nix
++++ b/pkgs/by-name/vi/vimix-icon-theme/package.nix
+@@ -34,9 +34,13 @@ lib.checkListOfEnum "vimix-icon-theme: color variants"
+       hash = "sha256-HNwEqp6G9nZDIJo9b6FD4d5NSXUx523enENM0NVwviA=";
      };
  
 +    strictDeps = true;
