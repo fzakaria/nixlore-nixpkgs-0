@@ -1,47 +1,41 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] davmail: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:20:40 +0000
-Message-ID: <600698.patch.1e9d2ff52e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] dupd: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:20:41 +0000
+Message-ID: <600698.patch.2533e3bbb0f9@nixpkgs.nixlore.dev>
 In-Reply-To: <600698@nixpkgs.nixlore.dev>
 References: <600698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698/commits/1e9d2ff52e6cf418367c2b63979592633df75905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698/commits/2533e3bbb0f9467f3b98facb5bd38af5396a7b17
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/davmail/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/du/dupd/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
-index 93644598af2b..2d2f16c6edc9 100644
---- a/pkgs/by-name/da/davmail/package.nix
-+++ b/pkgs/by-name/da/davmail/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   lib,
-   nix-update-script,
-   makeWrapper,
-@@ -38,12 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postBuild
-   '';
+diff --git a/pkgs/by-name/du/dupd/package.nix b/pkgs/by-name/du/dupd/package.nix
+index f70593f8ea51..60049dd66e5f 100644
+--- a/pkgs/by-name/du/dupd/package.nix
++++ b/pkgs/by-name/du/dupd/package.nix
+@@ -40,11 +40,18 @@ stdenv.mkDerivation (finalAttrs: {
+     sqlite
+   ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     makeWrapper
-     ant
+     perl
+     which
    ];
  
-   buildInputs = [
-+    bashNonInteractive # Shebang of share/davmail/davmail
-     jre'
++  nativeCheckInputs = [
++    sqlite # sqlite3 in tests/test.56
++  ];
++
+   makeFlags = [
+     "INSTALL_PREFIX=$(out)"
    ];
- 
