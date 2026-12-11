@@ -1,28 +1,28 @@
-From: "preiter93" <preiter93@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wireman: init at 0.6.0
-Date: Sun, 06 Dec 2026 16:43:06 +0000
-Message-ID: <598363.c7460969957@nixpkgs.nixlore.dev>
-In-Reply-To: <598363@nixpkgs.nixlore.dev>
-References: <598363@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 02:55:13 +0000
+Message-ID: <598363.rc4882456195@nixpkgs.nixlore.dev>
+In-Reply-To: <598363.patch.36de48982387@nixpkgs.nixlore.dev>
+References: <598363@nixpkgs.nixlore.dev> <598363.patch.36de48982387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598363#issuecomment-7460969957
-X-GitHub-Login: preiter93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598363#discussion_r4882456195
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206164306.vt1NVaerejNNEDO-PYckk6z9vu3h1JG9l2_jO1o4WmA@z>
+Message-ID: <20261211025513.EJ1xdX8DTQthGE3YqMKEyN_fSEC5uLxQpBb4JesR30Y@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wi/wireman/package.nix b/pkgs/by-name/wi/wireman/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "wireman";
+> +  version = "0.6.0";
+> +
+> +  __structuredAttrs = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598363`
-Commit: `b4b7a6af57f0648b70b47b56aa69268e6d6a454c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wireman
+Add strict deps = true
