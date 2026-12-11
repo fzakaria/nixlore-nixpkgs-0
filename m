@@ -1,18 +1,27 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwig-studio-beta: init at 6.2-beta1
-Date: Thu, 10 Dec 2026 23:16:10 +0000
-Message-ID: <600436.c7603755577@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 06:10:59 +0000
+Message-ID: <600436.r6293917912@nixpkgs.nixlore.dev>
 In-Reply-To: <600436@nixpkgs.nixlore.dev>
 References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#issuecomment-7603755577
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#pullrequestreview-6293917912
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210231610.Ih-i6j6LigeREW-vqeRy87mL4jiKRR3EYoj3X7EPErA@z>
+Message-ID: <20261211061059.Qq0ClJ4aaHeNIYXOl3z30J0oFrvYtGIzkbCn10DxlPY@z>
 
-Everything else looks good to me with the exception of `passthru.updateScript` -- I'm still brainstorming the best way to go about that before opting to remove it and have us stick with manual version bumps. The challenge is having it detect that there is a new version in the first place since we can't reuse the script from stable. I'm thinking we might be able to make something using https://www.bitwig.com/whats-new/
+Thanks for contributing to the documentation.
 
-The `What's New` page seems to say when a version is in beta and the `Availability` section links to the changelog (e.g. `https://downloads.bitwig.com/6.2%20Beta%201/Release-Notes-6.2-Beta-1.html`) which we could use to scrape what beta iteration is the latest (Beta 1, Beta 2, etc.)
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
