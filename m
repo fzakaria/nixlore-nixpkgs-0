@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remnote: 1.30.9 -> 1.30.15
-Date: Fri, 11 Dec 2026 09:36:09 +0000
-Message-ID: <600705.patch.a3ab177c2230@nixpkgs.nixlore.dev>
-In-Reply-To: <600705@nixpkgs.nixlore.dev>
-References: <600705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] dcw-gmt, geographiclib, geoserver, mapserver and 5 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:38:36 +0000
+Message-ID: <600706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600705/commits/a3ab177c223021158d960dc4a0b97f047028b22f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600706
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211093609.RhRYtHe6TCnBllnD6Ba0fmAdCK9o-poPv3DUVKimHDE@z>
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/re/remnote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
-index 0716a073b287..637936e782d8 100644
---- a/pkgs/by-name/re/remnote/package.nix
-+++ b/pkgs/by-name/re/remnote/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "remnote";
--  version = "1.30.9";
-+  version = "1.30.15";
- 
-   src = fetchurl {
-     url = "https://download2.remnote.io/remnote-desktop2/RemNote-${finalAttrs.version}.AppImage";
--    hash = "sha256-a3M2V9PZUEJcc5lmjeb1omtOHUb0fnD8l39rfQbXxE4=";
-+    hash = "sha256-1GicmsFG3Wc+4fV5cuaqE2aoDfYFYrngcvo5BOwMsqc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/600706
+base-commit: a40e2d5e793645d029fbc4757dd23f1337fc2ada
