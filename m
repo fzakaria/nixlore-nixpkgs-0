@@ -1,46 +1,58 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] core: init at 0-unstable-2026-10-16
-Date: Sat, 24 Oct 2026 04:01:34 +0000
-Message-ID: <431137.c6379604797@nixpkgs.nixlore.dev>
-In-Reply-To: <431137@nixpkgs.nixlore.dev>
-References: <431137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.orjson: add knownVulnerabilities
+Date: Fri, 11 Dec 2026 09:59:32 +0000
+Message-ID: <600719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431137#issuecomment-6379604797
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600719
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211095932.CX3rGfxbUMXcB13P6Ib9ZZl6Z2wTTUFTIfxaR7T7AlM@z>
 
-## :white_check_mark: `nixpkgs-review` result
+https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+https://www.cve.org/CVERecord?id=CVE-2026-111182
+https://www.cve.org/CVERecord?id=CVE-2026-111186
+https://www.cve.org/CVERecord?id=CVE-2026-111189
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
+We have a draft PR to fix these https://github.com/NixOS/nixpkgs/pull/600461
+However that PR is both marked as draft and is targeting staging, so it will be a while before users see the fix.
 
-Command: `nixpkgs-review pr 431137`
-Commit: [`61a913c48f4fe4c5db1408e75ad3bf4c8fe5644d`](https://github.com/NixOS/nixpkgs/commit/61a913c48f4fe4c5db1408e75ad3bf4c8fe5644d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61a913c48f4fe4c5db1408e75ad3bf4c8fe5644d..pull/431137/head))
-Merge: [`7ea8ae181a395c564f1658559f1354a4d1e4b1dd`](https://github.com/NixOS/nixpkgs/commit/7ea8ae181a395c564f1658559f1354a4d1e4b1dd)
+## Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40060456591/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/v3rlhyjmdkxhckw27z2sxhizi70f5xy6-core-0-unstable-2026-10-16
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- core
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/600719
+base-commit: b73c48099754285d39f1e5ba73ac76c7dc9974ce
