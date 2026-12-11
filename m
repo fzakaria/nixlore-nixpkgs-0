@@ -1,45 +1,30 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] pulseaudio-ctl: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:20:50 +0000
-Message-ID: <600698.patch.e187e8ad5712@nixpkgs.nixlore.dev>
-In-Reply-To: <600698@nixpkgs.nixlore.dev>
-References: <600698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z: init at 1.12
+Date: Fri, 11 Dec 2026 09:20:55 +0000
+Message-ID: <597161.rc4885697252@nixpkgs.nixlore.dev>
+In-Reply-To: <597161.patch.985d8193b45d@nixpkgs.nixlore.dev>
+References: <597161@nixpkgs.nixlore.dev> <597161.patch.985d8193b45d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698/commits/e187e8ad57125b919c5fb29cb1bae38ce1797d5d
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597161#discussion_r4885697252
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulseaudio-ctl/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/by-name/z/z/package.nix b/pkgs/by-name/z/z/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Jump to frequently and recently used directories";
+> +    longDescription = ''
+> +      z tracks the directories you use the most and lets you jum to them
 
-diff --git a/pkgs/by-name/pu/pulseaudio-ctl/package.nix b/pkgs/by-name/pu/pulseaudio-ctl/package.nix
-index 562f623f0080..a632dc8d4f5e 100644
---- a/pkgs/by-name/pu/pulseaudio-ctl/package.nix
-+++ b/pkgs/by-name/pu/pulseaudio-ctl/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   makeWrapper,
-+  bashNonInteractive,
-   bc,
-   dbus,
-   gawk,
-@@ -41,8 +42,14 @@ stdenv.mkDerivation {
-       --replace '$0' ${pname}
-   '';
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  # Shebang of the wrapped pulseaudio-ctl
-+  buildInputs = [ bashNonInteractive ];
-+
-   postFixup = ''
-     wrapProgram $out/bin/${pname} \
-       --prefix PATH : ${path}
+nit: 
+```suggestion
+      z tracks the directories you use the most and lets you jump to them
+```
