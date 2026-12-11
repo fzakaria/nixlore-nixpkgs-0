@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Sun, 06 Dec 2026 21:27:56 +0000
-Message-ID: <432725.merged.1796592476@nixpkgs.nixlore.dev>
-In-Reply-To: <432725@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev>
+Subject: Re: gitlab: broken and painful upgrades, gitlab has to be made available as multiple versioned packages?
+Date: Fri, 11 Dec 2026 10:01:50 +0000
+Message-ID: <599697.c7616810264@nixpkgs.nixlore.dev>
+In-Reply-To: <599697@nixpkgs.nixlore.dev>
+References: <599697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599697#issuecomment-7616810264
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14f6752c538ff7cddf0fe73f687823c967a4e03a.
+Fully agree with Leona here. Adding versioned attributes each month and maintaining them essentially triples the amount of work maintainers need to do on up to three release branches each (unstable, release and - during the transition period - previous release).
+
+I know this is not the desired outcome for you, but it is not something the maintainers have time for. I'm doing that with Electron already and it's not fun.
