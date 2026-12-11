@@ -1,44 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebase-tools: 15.37.0 -> 15.39.0
-Date: Fri, 11 Dec 2026 08:15:24 +0000
-Message-ID: <600675.patch.de557943ba37@nixpkgs.nixlore.dev>
-In-Reply-To: <600675@nixpkgs.nixlore.dev>
-References: <600675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.14.1 -> 1.15.1
+Date: Fri, 11 Dec 2026 08:16:05 +0000
+Message-ID: <600245.c7614353994@nixpkgs.nixlore.dev>
+In-Reply-To: <600245@nixpkgs.nixlore.dev>
+References: <600245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600675/commits/de557943ba37c7e68cdecd8131295635e0639f15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600245#issuecomment-7614353994
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firebase-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
-index 0a254912e824..5cbaafbb4933 100644
---- a/pkgs/by-name/fi/firebase-tools/package.nix
-+++ b/pkgs/by-name/fi/firebase-tools/package.nix
-@@ -10,18 +10,18 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "firebase-tools";
--  version = "15.37.0";
-+  version = "15.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xwRCIqYyFEUZXCSfH4MKEKPJK5Xsulnk/REe81yz830=";
-+    hash = "sha256-bk6dlDR3ggl6OZO1qfUU4RtX+DJzLegNV3mHiCB4Fz4=";
-   };
- 
-   npmDepsFetcherVersion = 2;
- 
--  npmDepsHash = "sha256-uakZxFK2KAdGqpz9e8tJDY0yEHcN6maegVLBvEtpdBQ=";
-+  npmDepsHash = "sha256-mKoJyOTllsCKwcm/UzZ73HT9pLFGurGvoMy2x6veZ/0=";
- 
-   # No more package-lock.json in upstream src
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+
+Command: `nixpkgs-review pr 600245`
+Commit: [`d384dbb97ca77da9b5c0e0a93376d5d09f5d829c`](https://github.com/NixOS/nixpkgs/commit/d384dbb97ca77da9b5c0e0a93376d5d09f5d829c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d384dbb97ca77da9b5c0e0a93376d5d09f5d829c..pull/600245/head))
+Merge: [`bd282e45e4330c2aebf7916e96482b0d8e083d1b`](https://github.com/NixOS/nixpkgs/commit/bd282e45e4330c2aebf7916e96482b0d8e083d1b)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/48741601055/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- backrest
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- backrest
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- backrest
