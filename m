@@ -1,19 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: ask for nix-build reproducer instead of flake.nix
-Date: Fri, 11 Dec 2026 08:45:01 +0000
-Message-ID: <600679.r6295637001@nixpkgs.nixlore.dev>
-In-Reply-To: <600679@nixpkgs.nixlore.dev>
-References: <600679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: automatically add testVersion where possible
+Date: Fri, 11 Dec 2026 08:45:09 +0000
+Message-ID: <144503.c7615054786@nixpkgs.nixlore.dev>
+In-Reply-To: <144503@nixpkgs.nixlore.dev>
+References: <144503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600679#pullrequestreview-6295637001
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144503#issuecomment-7615054786
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yes, this is better and probably faster for everyone involved.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Can we close this?
