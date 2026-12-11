@@ -1,44 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circleci-cli: 1.20.0 -> 1.23.0
-Date: Fri, 11 Dec 2026 09:14:31 +0000
-Message-ID: <600693.patch.d9bab067b974@nixpkgs.nixlore.dev>
-In-Reply-To: <600693@nixpkgs.nixlore.dev>
-References: <600693@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] blogc, cadzinho, ffcast, gpxlab and 7 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:14:32 +0000
+Message-ID: <600694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600693/commits/d9bab067b974597810ec58b3a343fa311be15590
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600694
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/circleci-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/circleci-cli/package.nix b/pkgs/by-name/ci/circleci-cli/package.nix
-index e242b7dc3647..1df9bc4e5c8b 100644
---- a/pkgs/by-name/ci/circleci-cli/package.nix
-+++ b/pkgs/by-name/ci/circleci-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "circleci-cli";
--  version = "1.20.0";
-+  version = "1.23.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGo127Module (finalAttrs: {
-     owner = "CircleCI-Public";
-     repo = "circleci-cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-l1RJ9pB5BRSBzhuAV/Fe6Z7Of4SygsEKDeaydcivSY0=";
-+    sha256 = "sha256-vyT0JDbyXsT5uFGHd5WGDa3hJYuZlgtWg2XKCGh1fTY=";
-   };
- 
--  vendorHash = "sha256-cABsIdsrAYbP7YZtDIMHFaofNgxRerx0dBg7wX9W6cs=";
-+  vendorHash = "sha256-2KTK8Xp2ZBRGJImko0j/HG9S21g6t6Q9RNarQiSMBjw=";
- 
-   subPackages = [ "cmd/circleci" ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600694
+base-commit: 8e52131cc1b5a996ac1d99a0cdaaa19aab8b82c6
