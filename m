@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] picgo: 3.0.3 -> 3.0.5
-Date: Fri, 11 Dec 2026 03:26:39 +0000
-Message-ID: <600600.merged.1796959599@nixpkgs.nixlore.dev>
-In-Reply-To: <600600@nixpkgs.nixlore.dev>
-References: <600600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ly: fix tty selection
+Date: Fri, 11 Dec 2026 03:26:59 +0000
+Message-ID: <600496.r6292393893@nixpkgs.nixlore.dev>
+In-Reply-To: <600496@nixpkgs.nixlore.dev>
+References: <600496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600600
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600496#pullrequestreview-6292393893
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ad2084c91705f446f9d2ce4f534775e4f198fbea.
+Approved.
+
+Lgtm
+
+Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
