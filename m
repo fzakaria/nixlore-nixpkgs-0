@@ -1,50 +1,47 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] davmail, dupd, dynamic-colors, jpm and 7 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:20:39 +0000
-Message-ID: <600698@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] davmail: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:20:40 +0000
+Message-ID: <600698.patch.1e9d2ff52e6c@nixpkgs.nixlore.dev>
+In-Reply-To: <600698@nixpkgs.nixlore.dev>
+References: <600698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698/commits/1e9d2ff52e6cf418367c2b63979592633df75905
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600698
-base-commit: 47af990f8e0538fb1fd2bd0185d31c1048109ff3
+ pkgs/by-name/da/davmail/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
+index 93644598af2b..2d2f16c6edc9 100644
+--- a/pkgs/by-name/da/davmail/package.nix
++++ b/pkgs/by-name/da/davmail/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   fetchFromGitHub,
++  bashNonInteractive,
+   lib,
+   nix-update-script,
+   makeWrapper,
+@@ -38,12 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     makeWrapper
+     ant
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of share/davmail/davmail
+     jre'
+   ];
+ 
