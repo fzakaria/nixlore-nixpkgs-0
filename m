@@ -1,50 +1,64 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
-Date: Fri, 11 Dec 2026 01:24:53 +0000
-Message-ID: <600034.c7606443122@nixpkgs.nixlore.dev>
-In-Reply-To: <600034@nixpkgs.nixlore.dev>
-References: <600034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: 0.26.0 -> 0.27.2
+Date: Fri, 11 Dec 2026 01:27:04 +0000
+Message-ID: <600485.c7606486076@nixpkgs.nixlore.dev>
+In-Reply-To: <600485@nixpkgs.nixlore.dev>
+References: <600485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034#issuecomment-7606443122
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600485#issuecomment-7606486076
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 600034 --package mailman-web.tests`
-Commit: `1100eda2efac4d81a56fcf43ee91dda2ddff858e`
+Command: `nixpkgs-review pr 600485`
+Commit: [`85ef2a36d6b1207a77713c8637cc56dfa372bed3`](https://github.com/NixOS/nixpkgs/commit/85ef2a36d6b1207a77713c8637cc56dfa372bed3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85ef2a36d6b1207a77713c8637cc56dfa372bed3..pull/600485/head))
+Merge: [`d0ea6810586df85b1b8563090aafb393ddb26c9a`](https://github.com/NixOS/nixpkgs/commit/d0ea6810586df85b1b8563090aafb393ddb26c9a)
 
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/48686378639/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/dfm12ysf8zq4z318m5yjh63hch8s13rj-ttl-0.27.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/df4r66k19vb99fcd37g7wfi6vjp4716w-ttl-0.27.2
+```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :x: 1 package failed to build:
-
-- mailman-web.tests.mailman
+- ttl
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-mailman-web.tests.mailman
-<pre>Referrer-Policy: same-origin
-Cross-Origin-Opener-Policy: same-origin
-X-Frame-Options: DENY
-Vary: Accept-Language, Cookie
-Content-Language: en
+- ttl
 
-[169.61s] !!! Test &quot;Postorius&quot; failed with error: &quot;command `curl --fail-with-body -sILS http://localhost/` failed (exit code 22)&quot;
-[169.61s] !!! Traceback (most recent call last):
-[169.61s] !!!   File &quot;&lt;string&gt;&quot;, line 27, in &lt;module&gt;
-[169.61s] !!!     machine.succeed(&quot;curl --fail-with-body -sILS http://localhost/&quot;)
-[169.61s] !!!
-[169.61s] !!! RequestedAssertionFailed: command `curl --fail-with-body -sILS http://localhost/` failed (exit code 22)
-[169.61s] cleanup
-[169.61s] kill QemuMachine (pid 45)
-machine # qemu-system-x86_64: terminating on signal 15 from pid 45 (/nix/store/640w04dkwzx66lfzffjiz8h5a4kcgwvf-python3-3.14.11/bin/python3.14)
-machine # [2026-12-11T01:24:50Z INFO  virtiofsd] Client disconnected, shutting down
-machine # [2026-12-11T01:24:50Z INFO  virtiofsd] Client disconnected, shutting down
-machine # [2026-12-11T01:24:50Z INFO  virtiofsd] Client disconnected, shutting down
-[170.35s] (finished: cleanup, in 0.75 seconds)</pre>
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- ttl
