@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvc5: use mold instead of ld.gold
-Date: Fri, 11 Dec 2026 05:43:05 +0000
-Message-ID: <600258.merged.1796967785@nixpkgs.nixlore.dev>
-In-Reply-To: <600258@nixpkgs.nixlore.dev>
-References: <600258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
+Date: Fri, 11 Dec 2026 05:44:02 +0000
+Message-ID: <597441.c7611300953@nixpkgs.nixlore.dev>
+In-Reply-To: <597441@nixpkgs.nixlore.dev>
+References: <597441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600258
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#issuecomment-7611300953
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acd34017fc625ec1f09091cd56beff67e8b0d9d7.
+Reposting a reliable source:
+> Gmail does not yet support P384 certs when doing STARTTLS with remote servers... The relevant contacts have been notified, but a few brave souls have already switched to P384 email certs, and run into trouble...
+
+(I don't run mailservers myself; this is just FYI.)
