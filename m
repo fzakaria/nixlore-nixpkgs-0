@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.pure: 4.19.0 -> 4.19.4
-Date: Fri, 11 Dec 2026 00:06:45 +0000
-Message-ID: <572298.merged.1796947605@nixpkgs.nixlore.dev>
-In-Reply-To: <572298@nixpkgs.nixlore.dev>
-References: <572298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nezha: 2.8.4 -> 2.11.2; nezha-theme-admin: 2.7.1 -> 2.9.1
+Date: Fri, 11 Dec 2026 00:06:49 +0000
+Message-ID: <598215.r6290573468@nixpkgs.nixlore.dev>
+In-Reply-To: <598215@nixpkgs.nixlore.dev>
+References: <598215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572298
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215#pullrequestreview-6290573468
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7980d3e03652291a716ffc9f987ab3865d978ab.
+Changes requested.
