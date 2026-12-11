@@ -1,49 +1,53 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spork: init at 1.3.0
-Date: Fri, 11 Dec 2026 03:41:06 +0000
-Message-ID: <600433.c7608977810@nixpkgs.nixlore.dev>
-In-Reply-To: <600433@nixpkgs.nixlore.dev>
-References: <600433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insulator2: 2.14.0 -> 2.14.1
+Date: Fri, 11 Dec 2026 03:41:12 +0000
+Message-ID: <600609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600433#issuecomment-7608977810
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600609
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I could merge I’d merge this one lol.
+also fixes the hydra failure by adding sqlite to deps
 
-If only because the linked one has an incorrect title.
+GUI runs, seems to be working overall
 
-On Thu, Dec 10, 2026 at 7:38 PM Shun Ueda ***@***.***> wrote:
+## Things done
 
-> *shunueda* left a comment (NixOS/nixpkgs#600433)
-> <https://github.com/NixOS/nixpkgs/pull/600433#issuecomment-7608919518>
->
-> This looks good
->
-> A future pr could create a build hook for Janet to make some of this stuff
-> easier…
->
-> Thank you for the review. Re build hook: I just realized there *is* a PR
-> for this #600092 <https://github.com/NixOS/nixpkgs/pull/600092> but this
-> looks like it needs more polishing. I'll leave it to the discretion of the
-> comitter to merge this or not -- I'm 100% open to this being repacked with
-> Janet builder from the PR.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/600433#issuecomment-7608919518> or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/A3QHV6KABEPUTVEHW45RLTD55NTZ3BFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DSMRWGM2TMOJSHGSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGU3TKOJVHE4DIOJSUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK443QKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWUDMMRRHAZDMNRYURXGC3LFVBQWG5DPOJPWSZECUV3GC3DVMWUTEOJQGEZDENZTGSSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKJXGMYTOMZTHEZDHJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVE3TGMJXGM2TEMRSURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2UMJZGU2TANJYGA2TDJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVIYTSNJVGA2TQMBVGSSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKRUGAZDENZZGI4DSMFENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWVTCMRSHAZDANRZHA3DPJDOMFWWLKLIMFZV63DBMJSWZLDTOVRGUZLDORPXI6LQMWWES43TOVSUG33NNVSW45FHORZGSZ3HMVZKMY3SMVQXIZI>
-> .
-> You are receiving this email because you were mentioned.
->
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
-> .
->
->
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600609
+base-commit: 5e3b8459941f6ca517a215c0e8d8a9e1bf7a4bd6
