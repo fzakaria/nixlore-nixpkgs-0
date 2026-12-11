@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adpathfinder: 1.2.1 -> 1.2.2
-Date: Fri, 11 Dec 2026 04:22:13 +0000
-Message-ID: <600619.patch.c3d6e5491da1@nixpkgs.nixlore.dev>
-In-Reply-To: <600619@nixpkgs.nixlore.dev>
-References: <600619@nixpkgs.nixlore.dev>
+Subject: Re: rustup: installed/patched binaries do not run on musl host
+Date: Fri, 11 Dec 2026 04:24:02 +0000
+Message-ID: <600611.c7609773261@nixpkgs.nixlore.dev>
+In-Reply-To: <600611@nixpkgs.nixlore.dev>
+References: <600611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600619/commits/c3d6e5491da1b9c29255712002baec3a873373bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600611#issuecomment-7609773261
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adpathfinder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ad/adpathfinder/package.nix b/pkgs/by-name/ad/adpathfinder/package.nix
-index 0053ac795eca..7776d261858d 100644
---- a/pkgs/by-name/ad/adpathfinder/package.nix
-+++ b/pkgs/by-name/ad/adpathfinder/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "adpathfinder";
--  version = "1.2.1";
-+  version = "1.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "NetSPI";
-     repo = "AD-PathFinder";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n0lxt3KGgrUXiP/wWLou5HxuLCx+m51gECtqOy43Ssg=";
-+    hash = "sha256-Xu7CV3xOXsPn2Lmcu4EUM1j6vu4WL3zQV9a9CwI1vm0=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+likely related to #593462, cc @andersk @Mic92
