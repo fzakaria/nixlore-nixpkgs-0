@@ -1,57 +1,15 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anubis: 1.28.2 -> 1.29.0
-Date: Fri, 11 Dec 2026 08:49:49 +0000
-Message-ID: <600683.patch.46d3b03a9530@nixpkgs.nixlore.dev>
-In-Reply-To: <600683@nixpkgs.nixlore.dev>
-References: <600683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyparty: 1.20.28 -> 1.20.29
+Date: Fri, 11 Dec 2026 08:50:12 +0000
+Message-ID: <600674.c7615163048@nixpkgs.nixlore.dev>
+In-Reply-To: <600674@nixpkgs.nixlore.dev>
+References: <600674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600683/commits/46d3b03a95306349d263d2d1e1030da0eed4ca08
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600674#issuecomment-7615163048
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TecharoHQ/anubis/compare/v1.28.2...v1.29.0
-
-Changelog: https://github.com/TecharoHQ/anubis/releases/tag/v1.29.0
----
- pkgs/by-name/an/anubis/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index b2e54d5baab3..797fe58c20aa 100644
---- a/pkgs/by-name/an/anubis/package.nix
-+++ b/pkgs/by-name/an/anubis/package.nix
-@@ -19,26 +19,26 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "anubis";
--  version = "1.28.2";
-+  version = "1.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "TecharoHQ";
-     repo = "anubis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gDbAbOsOPEaMhYFUnMmfKn1ZbiCzVfcUxTJhwd4le6k=";
-+    hash = "sha256-3a9KoaYOHsZvj+j5AsHt81g+3oz2UabJnyCzHWdHgNc=";
-   };
- 
--  vendorHash = "sha256-Jr+VUUU7FF0IksS8xPYzLgpFSj4BW0TVYEFiY5Fr1WI=";
-+  vendorHash = "sha256-6zQRU3/xIRVzMGBeisQ035NzVPWQBFK+jW09t6KOfTY=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "anubis-npm-deps";
-     inherit (finalAttrs) src;
--    hash = "sha256-3PV9tbqbOJCCOUa5YC74Dv418ViUvigAKPa6NkBhKZc=";
-+    hash = "sha256-N0R2wLcAiWKDiShS6yeRG2F/TrgPROnq4CxarwqFDWM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-T0lZQyAJLFKrR2kQ2i/WHN15APlEwQ3jBP1w/GUYmuA=";
-+    hash = "sha256-UkIOcsGIZgvBc9Idt3C+ysKXNBQztlNo9vEao6EvJGY=";
-   };
- 
-   nativeBuildInputs = [
+@NixOS/nixpkgs-merge-bot merge
