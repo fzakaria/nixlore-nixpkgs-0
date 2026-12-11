@@ -1,17 +1,24 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/mautrix: unify bridge modules
-Date: Fri, 11 Dec 2026 10:56:47 +0000
-Message-ID: <581772.c7618190212@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] rundeck: 6.3.0 -> 6.4.0
+Date: Fri, 11 Dec 2026 10:57:02 +0000
+Message-ID: <600728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7618190212
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to say, I appreciate the large amount of upgrades, but the scope of this PR is geting much larger than just unifying the modules. A lot of this could be better served split into seperate PRs.
+Bot-based backport to `release-26.11`, triggered by a label in #600681.
 
-This PR should really stick to *just* the unification
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600728
+base-commit: b5bbde8e638d78b44f56ef365caccf3930e6daab
