@@ -1,42 +1,19 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] ucto: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:47:49 +0000
-Message-ID: <600713.patch.a8107a2c30ae@nixpkgs.nixlore.dev>
-In-Reply-To: <600713@nixpkgs.nixlore.dev>
-References: <600713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] bash-supergenpass, cht-sh, domination, hivelytracker and 6 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:48:19 +0000
+Message-ID: <600691.r6296475046@nixpkgs.nixlore.dev>
+In-Reply-To: <600691@nixpkgs.nixlore.dev>
+References: <600691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600713/commits/a8107a2c30ae1e806ee90d87bbde49fe60ff0f4d
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600691#pullrequestreview-6296475046
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uc/ucto/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/uc/ucto/package.nix b/pkgs/by-name/uc/ucto/package.nix
-index f095ca1ca7ff..bd029cdd92de 100644
---- a/pkgs/by-name/uc/ucto/package.nix
-+++ b/pkgs/by-name/uc/ucto/package.nix
-@@ -29,14 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-KIhZdSPmgRmyo4Lze51qR2sBF9NQzQ8zZrx7HwX/T00=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     pkg-config
-     autoreconfHook
-+    libtool
-+    autoconf-archive
-   ];
-   buildInputs = [
-     bzip2
--    libtool
--    autoconf-archive
-     icu
-     libtar
-     libxml2
+LGTM for Ladybird
+
+Reviewed-by: schembriaiden <schembriaiden@users.noreply.github.com>
