@@ -1,64 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttl: 0.26.0 -> 0.27.2
-Date: Fri, 11 Dec 2026 01:27:04 +0000
-Message-ID: <600485.c7606486076@nixpkgs.nixlore.dev>
-In-Reply-To: <600485@nixpkgs.nixlore.dev>
-References: <600485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calamares-nixos-extensions: delete deepin screenshot
+Date: Fri, 11 Dec 2026 01:30:11 +0000
+Message-ID: <600579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600485#issuecomment-7606486076
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600579
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+deepin was removed from nixpkgs, and is not an option in calamares-nixos-extensions.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+## Things done
 
-Command: `nixpkgs-review pr 600485`
-Commit: [`85ef2a36d6b1207a77713c8637cc56dfa372bed3`](https://github.com/NixOS/nixpkgs/commit/85ef2a36d6b1207a77713c8637cc56dfa372bed3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85ef2a36d6b1207a77713c8637cc56dfa372bed3..pull/600485/head))
-Merge: [`d0ea6810586df85b1b8563090aafb393ddb26c9a`](https://github.com/NixOS/nixpkgs/commit/d0ea6810586df85b1b8563090aafb393ddb26c9a)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @herbetom (15121114)
-Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/48686378639/attempts/2
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
-  ' \
-  /nix/store/dfm12ysf8zq4z318m5yjh63hch8s13rj-ttl-0.27.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
-  ' \
-  /nix/store/df4r66k19vb99fcd37g7wfi6vjp4716w-ttl-0.27.2
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ttl
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ttl
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- ttl
+GitHub: https://github.com/NixOS/nixpkgs/pull/600579
+base-commit: cb8c685a3fb996c5dbe6617188db196dd5889af9
