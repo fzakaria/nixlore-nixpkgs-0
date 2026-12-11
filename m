@@ -1,15 +1,24 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgpool: 4.7.3 -> 4.7.4
-Date: Fri, 11 Dec 2026 04:26:21 +0000
-Message-ID: <600574.merged.1796963181@nixpkgs.nixlore.dev>
-In-Reply-To: <600574@nixpkgs.nixlore.dev>
-References: <600574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] pgpool: 4.7.3 -> 4.7.4
+Date: Fri, 11 Dec 2026 04:26:43 +0000
+Message-ID: <600622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600574
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bddd6ef3c226d7d4047216b2a0c4261f97d2ac71.
+Bot-based backport to `release-26.11`, triggered by a label in #600574.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600622
+base-commit: 837fcb715a00e1d22eaaa770430e3a2a6b067d6e
