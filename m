@@ -1,45 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "VincentRavera" <VincentRavera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] ski: init at 0.7.11
-Date: Sun, 06 Dec 2026 21:05:06 +0000
-Message-ID: <581531.c7464922171@nixpkgs.nixlore.dev>
-In-Reply-To: <581531@nixpkgs.nixlore.dev>
-References: <581531@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 26.11 Upgrade destroyed my system (GRUB error: symbol grub_memcpy not found)
+Date: Fri, 11 Dec 2026 08:02:05 +0000
+Message-ID: <597629.c7614054149@nixpkgs.nixlore.dev>
+In-Reply-To: <597629@nixpkgs.nixlore.dev>
+References: <597629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531#issuecomment-7464922171
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597629#issuecomment-7614054149
+X-GitHub-Login: VincentRavera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206210506.vTkSG5X12CwM07rqc9TKVAfHA2_dPPaK_FmqUr2PiS8@z>
 
-## :white_check_mark: `nixpkgs-review` result
+#
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+> > Wonder what can cause this, and why it not a issue every body has.
+> 
+> Since [#507588](https://github.com/NixOS/nixpkgs/pull/507588) all user services with changed configuration get restarted including the desktop session. This is a fatal flaw. I don't understand why no one catched it in unstable or beta. They might just be used to having an unstable system. It needs to be fixed per desktor or window manager and we have like 40 and there is no coordinated effort to bring them to the same quality standard, so most don't work well. I have tested many desktops and created issues and some issues i created in 2017 are still open, ever security related ones.
+> 
+> [@VincentRavera](https://github.com/VincentRavera) which desktop do you use?
 
-Command: `nixpkgs-review pr 581531`
-Commit: [`1e22c45c28fc05c62dcb0bc03f5d58b39f54d08d`](https://github.com/NixOS/nixpkgs/commit/1e22c45c28fc05c62dcb0bc03f5d58b39f54d08d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e22c45c28fc05c62dcb0bc03f5d58b39f54d08d..pull/581531/head))
-Merge: [`09c3b609ce60410b73e3fbb799c2625b38103fe3`](https://github.com/NixOS/nixpkgs/commit/09c3b609ce60410b73e3fbb799c2625b38103fe3)
+I was using GNOME.
 
-Triggered by @gaelj (8884632)
-Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/47700045440/attempts/1
+(still I don't get how `restarting a systemd service (desktop)` and `/boot beeing borked so much that grub cannot launch` are linked but if we are the only 2 souls to have the issue i can live with that)
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ski
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ski
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+In my case I did not have any services failed during upgrade, just a borked /boot.
+Maybe we had 2 different issues with same consequence/fix ?
