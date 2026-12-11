@@ -1,18 +1,16 @@
 From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
-Date: Fri, 11 Dec 2026 09:30:28 +0000
-Message-ID: <600487.rc4885800002@nixpkgs.nixlore.dev>
-In-Reply-To: <600487.patch.b1178dd9164e@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev> <600487.patch.b1178dd9164e@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 09:31:54 +0000
+Message-ID: <600487.r6296186079@nixpkgs.nixlore.dev>
+In-Reply-To: <600487@nixpkgs.nixlore.dev>
+References: <600487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r4885800002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#pullrequestreview-6296186079
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211093028.-a97_rsS9JSHcq2RIcxZAM3wV2bXkaMOGdmZP9Q6lA4@z>
+Message-ID: <20261211093154.k6sv3krQYosQ6CwfQVpb99w_ZeVILC2rwcLvibJ0Hbk@z>
 
-> diff --git a/nixos/tests/matrix/tuwunel.nix b/nixos/tests/matrix/tuwunel.nix
-
-This should be `host2` (same one line below).  I must've typo'd this when I wrote the test and only now noticed.  Let's fix this since we're actually using the tests here.
+Changes requested.
