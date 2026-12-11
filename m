@@ -1,40 +1,47 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] pngnq: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:08:41 +0000
-Message-ID: <600690.patch.144695e60abb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] spin: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:08:42 +0000
+Message-ID: <600690.patch.bc733a23443a@nixpkgs.nixlore.dev>
 In-Reply-To: <600690@nixpkgs.nixlore.dev>
 References: <600690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600690/commits/144695e60abb5497e11dad0c21e9d5cc1b9997c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600690/commits/bc733a23443a122d2fcd020a7dc9c74e097e8fc5
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pn/pngnq/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/sp/spin/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pn/pngnq/package.nix b/pkgs/by-name/pn/pngnq/package.nix
-index 31f84b116df1..a9f6d5801af9 100644
---- a/pkgs/by-name/pn/pngnq/package.nix
-+++ b/pkgs/by-name/pn/pngnq/package.nix
-@@ -20,10 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
-     ./missing-includes.patch
-   ];
+diff --git a/pkgs/by-name/sp/spin/package.nix b/pkgs/by-name/sp/spin/package.nix
+index f9e2a320c67f..eb528c3401b9 100644
+--- a/pkgs/by-name/sp/spin/package.nix
++++ b/pkgs/by-name/sp/spin/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  bashNonInteractive,
+   makeWrapper,
+   bison,
+   gcc,
+@@ -30,8 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-drvQXfDZCZRycBZt/VNngy8zs4XVJg+d1b4dQXVcyFU=";
+   };
  
-+  postPatch = ''
-+    substituteInPlace src/Makefile.in \
-+      --replace-fail "libpng-config" "${lib.getExe' (lib.getDev libpng) "libpng-config"}"
-+  '';
-+
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=incompatible-pointer-types"
-   ];
- 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ bison ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     libpng
++
++  nativeBuildInputs = [
++    makeWrapper
++    bison
++  ];
++  buildInputs = [ bashNonInteractive ]; # Shebang of ispin.tcl
+ 
+   sourceRoot = "${finalAttrs.src.name}/Src";
+ 
