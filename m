@@ -1,15 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi: 0.85.0 -> 0.86.0
-Date: Fri, 11 Dec 2026 08:36:00 +0000
-Message-ID: <600560.merged.1796978160@nixpkgs.nixlore.dev>
-In-Reply-To: <600560@nixpkgs.nixlore.dev>
-References: <600560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-compute-runtime{,-legacy1}: don't link with ld.gold
+Date: Fri, 11 Dec 2026 08:36:55 +0000
+Message-ID: <600578.c7614823235@nixpkgs.nixlore.dev>
+In-Reply-To: <600578@nixpkgs.nixlore.dev>
+References: <600578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600560
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600578#issuecomment-7614823235
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f0ae063158410b86711e63bc03c576cb3bd424e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600578`
+Commit: `4dfdb1df93c4cc714060bf2ac162d52569a81432`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- intel-compute-runtime
+- intel-compute-runtime-legacy1
+- intel-llvm
+- generic-sycl-components
+- oneMath
+- intelLlvmStdenv
+- onedpl
+- blender-oneapi
