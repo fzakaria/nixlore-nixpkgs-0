@@ -1,15 +1,15 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio-beta: init at 6.2 Beta 1
-Date: Fri, 11 Dec 2026 06:24:01 +0000
-Message-ID: <600436.c7612085215@nixpkgs.nixlore.dev>
-In-Reply-To: <600436@nixpkgs.nixlore.dev>
-References: <600436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slippi-launcher: init at 2.15.2
+Date: Fri, 11 Dec 2026 06:27:40 +0000
+Message-ID: <600345.c7612154270@nixpkgs.nixlore.dev>
+In-Reply-To: <600345@nixpkgs.nixlore.dev>
+References: <600345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#issuecomment-7612085215
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600345#issuecomment-7612154270
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eleinah Cleaned up and rebased (after completely messing up with the rebase history :rofl: ). I would not put too much effort in auto-updates, not sure it is worth it for beta versions. BTW, I also sent an upstream email to report the LC_NUMERIC issue.
+I've been looking into building this from source and it is very invloved, I think they can definitely live side by side with this version
