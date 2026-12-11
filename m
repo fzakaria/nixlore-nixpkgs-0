@@ -1,19 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sis: init at 1.0.1
-Date: Fri, 11 Dec 2026 09:31:14 +0000
-Message-ID: <600240.c7616115517@nixpkgs.nixlore.dev>
-In-Reply-To: <600240@nixpkgs.nixlore.dev>
-References: <600240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ocamlPackages.oxenstored: 25.3.0 -> 26.1.0
+Date: Fri, 11 Dec 2026 09:31:35 +0000
+Message-ID: <600696.merged.1796981495@nixpkgs.nixlore.dev>
+In-Reply-To: <600696@nixpkgs.nixlore.dev>
+References: <600696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240#issuecomment-7616115517
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600696
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This package has a dependency on systemd. However, in its current form, it will build in a systemd-free environment—only to end up being non-functional. That is not acceptable.
-> 
-> you do realize that in the exact cases where it would not work (that is: systems with no systemd), adding systemd as a runtime dependency will not make it functional? and it's not anything the package can fix?
-
-Honestly, I get the impression that you don’t want to understand. Here’s a suggestion: add a check to the `checkphase` to verify whether `systemd` is present in the environment. If this check fails, the build process should abort at that point. This solves the problem, and it also means you won’t need `systemd` as a runtime dependency. Incidentally, I’ve already made this suggestion to you before.
+Merged into release-26.11 as 6d4668d6b742f71c55adb9123fa81e3394f05af2.
