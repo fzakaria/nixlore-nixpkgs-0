@@ -1,51 +1,24 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] wol: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:44:47 +0000
-Message-ID: <600711.patch.cd1a0d45beab@nixpkgs.nixlore.dev>
-In-Reply-To: <600711@nixpkgs.nixlore.dev>
-References: <600711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] frankenphp: 1.14.0 -> 1.14.1
+Date: Fri, 11 Dec 2026 09:44:58 +0000
+Message-ID: <600712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600711/commits/cd1a0d45beabccc0394e8af8f5f3b41b17ad0cf1
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wol/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #600540.
 
-diff --git a/pkgs/by-name/wo/wol/package.nix b/pkgs/by-name/wo/wol/package.nix
-index ba903ed75cdf..dd4fe30b669d 100644
---- a/pkgs/by-name/wo/wol/package.nix
-+++ b/pkgs/by-name/wo/wol/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   fetchurl,
-   autoreconfHook,
-+  bashNonInteractive,
-+  libintl,
-   perl,
- }:
- 
-@@ -26,11 +28,19 @@ stdenv.mkDerivation (finalAttrs: {
-     NIX_CFLAGS_COMPILE = "-std=gnu17";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     perl # for pod2man in order to get a manpage
-     autoreconfHook # for the patch
-   ];
- 
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of wol-bootptab and wol-dhcpdconf
-+    libintl # NLS where libc has no gettext
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600712
+base-commit: 66a9b95664b79be8f06aa6db4d58e4d61224d2fe
