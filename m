@@ -1,15 +1,28 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 2.6.3 -> 2.6.4
-Date: Fri, 11 Dec 2026 01:43:31 +0000
-Message-ID: <600376.merged.1796953411@nixpkgs.nixlore.dev>
-In-Reply-To: <600376@nixpkgs.nixlore.dev>
-References: <600376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares-nixos-extensions: delete deepin screenshot
+Date: Fri, 11 Dec 2026 01:43:35 +0000
+Message-ID: <600579.c7606819230@nixpkgs.nixlore.dev>
+In-Reply-To: <600579@nixpkgs.nixlore.dev>
+References: <600579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600376
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600579#issuecomment-7606819230
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3351dc2c7c5ce3a60d951cf43d091ecaebdb971.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600579`
+Commit: `4a48659038fd270bd3286346d4b7220ce5120ed9`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- calamares-nixos
+- calamares-nixos-extensions
