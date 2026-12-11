@@ -1,15 +1,27 @@
-From: "qrzbing" <qrzbing@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picgo: 3.0.3 -> 3.0.4
-Date: Fri, 11 Dec 2026 02:55:12 +0000
-Message-ID: <592418.closed.1796957712@nixpkgs.nixlore.dev>
-In-Reply-To: <592418@nixpkgs.nixlore.dev>
-References: <592418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireman: init at 0.6.0
+Date: Fri, 11 Dec 2026 02:55:13 +0000
+Message-ID: <598363.rc4882456195@nixpkgs.nixlore.dev>
+In-Reply-To: <598363.patch.ea64eb946257@nixpkgs.nixlore.dev>
+References: <598363@nixpkgs.nixlore.dev> <598363.patch.ea64eb946257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592418
-X-GitHub-Login: qrzbing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598363#discussion_r4882456195
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/wi/wireman/package.nix b/pkgs/by-name/wi/wireman/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "wireman";
+> +  version = "0.6.0";
+> +
+> +  __structuredAttrs = true;
+
+Add strict deps = true
