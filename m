@@ -1,29 +1,24 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/doc/rl-2705: mention boot.loader.limine.installDeviceTree
-Date: Thu, 03 Dec 2026 09:45:25 +0000
-Message-ID: <597007.patch.6d2010a0735e@nixpkgs.nixlore.dev>
-In-Reply-To: <597007@nixpkgs.nixlore.dev>
-References: <597007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] modrinth-app-unwrapped: 0.21.6 -> 0.24.0
+Date: Fri, 11 Dec 2026 08:30:43 +0000
+Message-ID: <600678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597007/commits/6d2010a0735e1db0a6c324c5ba632268ec12e324
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Opus 5.5
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #590449.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 9c2436bae5df..9caede9a8a69 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -49,3 +49,5 @@
- - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
- 
- - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
-+
-+- The new option {option}`boot.loader.limine.installDeviceTree` passes the devicetree blob set by {option}`hardware.deviceTree.name` to Linux, like {option}`boot.loader.systemd-boot.installDeviceTree`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600678
+base-commit: 39b3713de761048aa04293468d715f980c03caf1
