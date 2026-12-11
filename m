@@ -1,36 +1,36 @@
-From: "kafu-densha" <kafu-densha@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
-Date: Fri, 11 Dec 2026 04:57:43 +0000
-Message-ID: <600500.c7610377867@nixpkgs.nixlore.dev>
-In-Reply-To: <600500@nixpkgs.nixlore.dev>
-References: <600500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 18.57950.2
+Date: Fri, 11 Dec 2026 04:58:08 +0000
+Message-ID: <587988.c7610386965@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500#issuecomment-7610377867
-X-GitHub-Login: kafu-densha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7610386965
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 600500 --checkout commit --additional-package cups.tests`
-Commit: `9208cba9ad5432ae13f4adffb9de9173d8a9c60d`
+Command: `nixpkgs-review pr 587988`
+Commit: [`0ed4a772053bc38870653877bd6a17036e016250`](https://github.com/NixOS/nixpkgs/commit/0ed4a772053bc38870653877bd6a17036e016250) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ed4a772053bc38870653877bd6a17036e016250..pull/587988/head))
+Merge: [`d71c591fdc725f91affd9dbc29beee0c37d81ff0`](https://github.com/NixOS/nixpkgs/commit/d71c591fdc725f91affd9dbc29beee0c37d81ff0)
+
+Triggered by @brudel (31035681)
+Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/48716511308/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ❌ 1 package failed to build:
+- claude-desktop
 
-- cups.tests.cups-pdf
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 6 tests built:
-
-- cups.tests.pkg-config
-- cups.tests.printing-service-notcp
-- cups.tests.printing-socket
-- cups.tests.printing-service
-- cups.tests.printing-socket-notcp
-- cups.tests.printing-firefox-remote
+- claude-desktop
