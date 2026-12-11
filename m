@@ -1,21 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
-Date: Fri, 11 Dec 2026 10:17:41 +0000
-Message-ID: <540863.c7617180937@nixpkgs.nixlore.dev>
-In-Reply-To: <540863@nixpkgs.nixlore.dev>
-References: <540863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverfort-client: fix envfile patch
+Date: Fri, 11 Dec 2026 10:18:14 +0000
+Message-ID: <600722.c7617193468@nixpkgs.nixlore.dev>
+In-Reply-To: <600722@nixpkgs.nixlore.dev>
+References: <600722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-7617180937
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600722#issuecomment-7617193468
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@eveeifyeve](https://github.com/eveeifyeve):
-> 
-> > The issues I see with this pr is context switching and sync issues across the ecosystems. Because lets say a modular service was created in a pr and wants let's say set's an option for systemd and finit, how would you do that without upstream that section first? I have to now I have create a pr in finix, merge it first then merge the upstream pr.
-> 
-> there may be legitimate environment-specific configuration options, but i think the likes of [#577887](https://github.com/NixOS/nixpkgs/pull/577887) / [#583340](https://github.com/NixOS/nixpkgs/pull/583340) may go some way toward tackling this.
+## `nixpkgs-review` result
 
-With [modular configurations](https://github.com/DigitalBrewStudios/nixpkgs/tree/modular-configurations) I plan to create a way where `systemd`, `openrc`, etc can be just process modules to configure such services, so my assumption is you would just support the options as we do like `(options ? systemd)`, but ideally we want to expose as much info as possible to the module abstractions and leave the systemd for stuff like default targets eg. `multi-user.target`, `default.target`, etc.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600722`
+Commit: `ad854de3a157537ff5811de296cd614e668ddc7f`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- silverfort-client
