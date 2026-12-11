@@ -1,29 +1,17 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edn-c: init at 0-unstable-2026-12-04
-Date: Fri, 11 Dec 2026 09:45:02 +0000
-Message-ID: <597937.rc4885949814@nixpkgs.nixlore.dev>
-In-Reply-To: <597937.patch.f0d49ccc9611@nixpkgs.nixlore.dev>
-References: <597937@nixpkgs.nixlore.dev> <597937.patch.f0d49ccc9611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] treewide: install upstream AppStream metainfo (Rust packages)
+Date: Fri, 11 Dec 2026 09:53:18 +0000
+Message-ID: <574150.c7616615560@nixpkgs.nixlore.dev>
+In-Reply-To: <574150@nixpkgs.nixlore.dev>
+References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#discussion_r4885949814
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150#issuecomment-7616615560
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211094502.Uuq9mxZdPtSW4Uuy0FGZSG0_o4mTZ6UBbEIcOc3lAmA@z>
 
-> diff --git a/pkgs/by-name/ed/edn-c/package.nix b/pkgs/by-name/ed/edn-c/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  '';
-> +
-> +  passthru.tests = {
-> +    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +  };
-> +
-> +  meta = {
-> +    description = "Fast, zero-copy EDN (Extensible Data Notation) reader and writer written in C11 with SIMD acceleration";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-homepage = "https://github.com/DotFox/edn.c";
-changelog = "https://github.com/DotFox/edn.c/releases/tag/v${finalAttrs.version}"; #did not find a release, so for now the first line should be in there
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3573
