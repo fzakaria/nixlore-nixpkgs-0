@@ -1,18 +1,25 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
-Date: Fri, 11 Dec 2026 09:30:28 +0000
-Message-ID: <600487.rc4885800002@nixpkgs.nixlore.dev>
-In-Reply-To: <600487.patch.00ff54f9ff74@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev> <600487.patch.00ff54f9ff74@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 11:03:30 +0000
+Message-ID: <600487.rc4886770169@nixpkgs.nixlore.dev>
+In-Reply-To: <600487.rc4885752553@nixpkgs.nixlore.dev>
+References: <600487@nixpkgs.nixlore.dev> <600487.rc4885752553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r4885800002
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r4886770169
+X-GitHub-Login: Kruemmelspalter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211093028.lACbgb9sKkjulLmVB0xOK7bz-Ic_0VbxJYwRF8d1K9w@z>
 
-> diff --git a/nixos/tests/matrix/tuwunel.nix b/nixos/tests/matrix/tuwunel.nix
+> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
+> @@ -96,17 +152,17 @@ in
+>                If set to `null`, tuwunel will listen on IPv4 and IPv6 localhost.
+>              '';
+>            };
+> -          global.port = lib.mkOption {
+> -            type = lib.types.listOf lib.types.port;
+> -            default = [ 6167 ];
+> +          global.http.listen.port = lib.mkOption {
 
-This should be `host2` (same one line below).  I must've typo'd this when I wrote the test and only now noticed.  Let's fix this since we're actually using the tests here.
+also, is the option default deliberately different from the tuwunel default (which would be 8008)?
