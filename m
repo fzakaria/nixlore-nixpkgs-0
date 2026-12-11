@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abkein" <abkein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alejandra: 4.1.0 -> 5.0.0
-Date: Fri, 11 Dec 2026 02:11:33 +0000
-Message-ID: <600589.patch.17a0481d51ee@nixpkgs.nixlore.dev>
-In-Reply-To: <600589@nixpkgs.nixlore.dev>
-References: <600589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/regreet: set greeter user home to a writable state dir
+Date: Fri, 11 Dec 2026 02:13:10 +0000
+Message-ID: <531211.c7607378563@nixpkgs.nixlore.dev>
+In-Reply-To: <531211@nixpkgs.nixlore.dev>
+References: <531211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600589/commits/17a0481d51ee6ab025ff6ac5d8b5944dee6d695e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531211#issuecomment-7607378563
+X-GitHub-Login: abkein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alejandra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/al/alejandra/package.nix b/pkgs/by-name/al/alejandra/package.nix
-index 7a820937d447..17786df9587c 100644
---- a/pkgs/by-name/al/alejandra/package.nix
-+++ b/pkgs/by-name/al/alejandra/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "alejandra";
--  version = "4.1.0";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "kamadorueda";
-     repo = "alejandra";
-     tag = finalAttrs.version;
--    hash = "sha256-7NLiwk8LB7U9qWrSyz+VqBbGLDuzskw7g52PSwk0kL8=";
-+    hash = "sha256-GKZA9Sa4/toSoecdqJnW44xiT7TeE7yX15d65FyM8tE=";
-   };
- 
--  cargoHash = "sha256-2zl5Qcunm50Gbt1cZPk9h293jMj8E3U9h+gVhmA4YPc=";
-+  cargoHash = "sha256-4K39gE+mam2nrdwQAJi82E9h6oV1MNsnejNFTJJfU1w=";
- 
-   passthru.tests = {
-     version = testers.testVersion { package = alejandra; };
+Hi @SuperSandro2000, could you please take another look at this PR when you have a chance? I've addressed the previous suggestions. Please let me know if you have remaining concerns about retaining compatibility with older ReGreet versions. Thanks!
