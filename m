@@ -1,33 +1,31 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pelican-panel: update + pelican-wings: update
-Date: Fri, 11 Dec 2026 10:11:39 +0000
-Message-ID: <600723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mycli: Fix build
+Date: Fri, 11 Dec 2026 10:13:11 +0000
+Message-ID: <600724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600723
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600724
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211101139.SsKJzWaALB7781xfYiy9tRIOeELl3KCv5vc_ky71yiw@z>
+Message-ID: <20261211101311.T-5dT_5qqkl61PMY0_BybJK8tu4LHiPClCKjjNxko4c@z>
 
-I have updated Pelican Wings and Panel to version `1.0.0`.
-As Pelican is now stable, I removed the `--version=unstable` argument from the update script.
+Fixes #600465 @graysonlee123.
 
-Pelican panel switched to the `php.buildComposerProject2` method.
-The output seems the same for me, but maybe you have also a look before approving.
+Add `pycryptodomex` to the relax dependency list.
 
 ## Things done
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +50,5 @@ The output seems the same for me, but maybe you have also a look before approvin
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600723
-base-commit: b73c48099754285d39f1e5ba73ac76c7dc9974ce
+GitHub: https://github.com/NixOS/nixpkgs/pull/600724
+base-commit: 214cb3b6bf9d5b0f23ca908af2a6d8ddd497e8e4
