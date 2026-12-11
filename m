@@ -1,17 +1,19 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pelican-panel: clear stale caches on boot
-Date: Fri, 11 Dec 2026 09:30:28 +0000
-Message-ID: <600283.r6296243869@nixpkgs.nixlore.dev>
-In-Reply-To: <600283@nixpkgs.nixlore.dev>
-References: <600283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sis: init at 1.0.1
+Date: Fri, 11 Dec 2026 09:31:14 +0000
+Message-ID: <600240.c7616115517@nixpkgs.nixlore.dev>
+In-Reply-To: <600240@nixpkgs.nixlore.dev>
+References: <600240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600283#pullrequestreview-6296243869
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240#issuecomment-7616115517
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > This package has a dependency on systemd. However, in its current form, it will build in a systemd-free environment—only to end up being non-functional. That is not acceptable.
+> 
+> you do realize that in the exact cases where it would not work (that is: systems with no systemd), adding systemd as a runtime dependency will not make it functional? and it's not anything the package can fix?
 
-Reviewed-by: Svenum <Svenum@users.noreply.github.com>
+Honestly, I get the impression that you don’t want to understand. Here’s a suggestion: add a check to the `checkphase` to verify whether `systemd` is present in the environment. If this check fails, the build process should abort at that point. This solves the problem, and it also means you won’t need `systemd` as a runtime dependency. Incidentally, I’ve already made this suggestion to you before.
