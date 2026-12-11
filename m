@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.9.23 -> 2026.12.9
-Date: Fri, 11 Dec 2026 08:53:05 +0000
-Message-ID: <600613.c7615227233@nixpkgs.nixlore.dev>
-In-Reply-To: <600613@nixpkgs.nixlore.dev>
-References: <600613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.65.6 -> 0.65.8
+Date: Fri, 11 Dec 2026 08:53:06 +0000
+Message-ID: <556675.c7615227579@nixpkgs.nixlore.dev>
+In-Reply-To: <556675@nixpkgs.nixlore.dev>
+References: <556675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600613#issuecomment-7615227233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556675#issuecomment-7615227579
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark wants to merge this PR.
+@mmahut wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: liberodark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: liberodark is a maintainer of all touched packages on the master branch.
+- :white_check_mark: mmahut is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: mmahut is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
