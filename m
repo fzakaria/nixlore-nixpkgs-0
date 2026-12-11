@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dasht, fbcat, hr, mwic and 5 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 10:05:58 +0000
-Message-ID: <600701.r6296703092@nixpkgs.nixlore.dev>
-In-Reply-To: <600701@nixpkgs.nixlore.dev>
-References: <600701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pyfa: 2.69.3 -> 2.71.0
+Date: Fri, 11 Dec 2026 10:06:03 +0000
+Message-ID: <600558.c7616907134@nixpkgs.nixlore.dev>
+In-Reply-To: <600558@nixpkgs.nixlore.dev>
+References: <600558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600701#pullrequestreview-6296703092
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600558#issuecomment-7616907134
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge
