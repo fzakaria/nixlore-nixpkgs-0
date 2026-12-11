@@ -1,31 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixl: 1.5.2 -> 1.6.0
-Date: Fri, 11 Dec 2026 09:39:26 +0000
-Message-ID: <600707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jibri, jicofo, jigasi, jitsi-videobridge: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:56:51 +0000
+Message-ID: <600718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600707
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600718
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211093926.81OPhRNXGOJSocUhpapfhb2n0sULVAKTT8wZjgajyn8@z>
 
-
-Diff: https://github.com/ai-dynamo/nixl/compare/v1.5.2...v1.6.0
-Changelog: https://github.com/ai-dynamo/nixl/releases/tag/v1.6.0
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +46,5 @@ Changelog: https://github.com/ai-dynamo/nixl/releases/tag/v1.6.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600707
-base-commit: 5f1a6e6b9556f3eea9f92c8cd44a6a745f9d8a58
+GitHub: https://github.com/NixOS/nixpkgs/pull/600718
+base-commit: 0788f8c1a3bf8955f546709d25e3c89cd129366b
