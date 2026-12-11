@@ -1,54 +1,82 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "Daniel Laing" <daniel@daniellaing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mycli: Fix build
-Date: Fri, 11 Dec 2026 10:13:11 +0000
-Message-ID: <600724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mycli: Relax pycryptodomex dependency
+Date: Fri, 11 Dec 2026 10:13:12 +0000
+Message-ID: <600724.patch.e0b442356704@nixpkgs.nixlore.dev>
+In-Reply-To: <600724@nixpkgs.nixlore.dev>
+References: <600724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600724/commits/e0b44235670438bc3f39b71cd93b9cd01e33ffea
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211101311.4dqXSemFu6KmLEWKjEFl6CEfjbSTO2IR55C1ZYZldQU@z>
-
-Fixes #600465.
-
-Add `pycryptodomex` to the relax dependency list.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261211101312.fIB74vDIjbtxFBzEI4KIK90yQY8Y9lQobdZ56T_uC0I@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600724
-base-commit: b73c48099754285d39f1e5ba73ac76c7dc9974ce
+ pkgs/by-name/my/mycli/package.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/my/mycli/package.nix b/pkgs/by-name/my/mycli/package.nix
+index bbe91377222d..30a87347f93a 100644
+--- a/pkgs/by-name/my/mycli/package.nix
++++ b/pkgs/by-name/my/mycli/package.nix
+@@ -4,7 +4,6 @@
+   python3Packages,
+   writableTmpDirAsHomeHook,
+ }:
+-
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mycli";
+   version = "2.20.0";
+@@ -22,6 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   };
+ 
+   pythonRelaxDeps = [
++    "pycryptodomex"
+     "pygments"
+     "pymysql"
+     "wcwidth"
+@@ -39,8 +39,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     setuptools-scm
+   ];
+ 
+-  dependencies =
+-    with python3Packages;
++  dependencies = with python3Packages;
+     [
+       cli-helpers
+       click
+@@ -62,15 +61,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       wcwidth
+     ]
+     ++ cli-helpers.optional-dependencies.styles
+-    ++ [ yaspin ];
++    ++ [yaspin];
+ 
+-  nativeCheckInputs = [
+-    writableTmpDirAsHomeHook
+-  ]
+-  ++ (with python3Packages; [
+-    pytestCheckHook
+-    pytest-random-order
+-  ]);
++  nativeCheckInputs =
++    [
++      writableTmpDirAsHomeHook
++    ]
++    ++ (with python3Packages; [
++      pytestCheckHook
++      pytest-random-order
++    ]);
+ 
+   disabledTestPaths = [
+     # require optional polars dependency (not packaged)
+@@ -97,6 +97,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     '';
+     homepage = "http://mycli.net";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ jojosch ];
++    maintainers = with lib.maintainers; [jojosch];
+   };
+ })
