@@ -1,26 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: build driver with kernelModuleMakeFlags
-Date: Thu, 29 Oct 2026 15:16:36 +0000
-Message-ID: <580470.rc4414188323@nixpkgs.nixlore.dev>
-In-Reply-To: <580470.patch.99dc2af1867c@nixpkgs.nixlore.dev>
-References: <580470@nixpkgs.nixlore.dev> <580470.patch.99dc2af1867c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.14.0 -> 1.14.1
+Date: Fri, 11 Dec 2026 09:26:17 +0000
+Message-ID: <600540.c7616005434@nixpkgs.nixlore.dev>
+In-Reply-To: <600540@nixpkgs.nixlore.dev>
+References: <600540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580470#discussion_r4414188323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600540#issuecomment-7616005434
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261029151636.-GObucgfINfn9sJO-bmywXdMXtuDEHlDZUYfKlTcmTE@z>
 
-> diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-> @@ -165,13 +166,16 @@ stdenv.mkDerivation {
->        kernel_dev=${kernel.dev}
->        kernel_dev=''${kernel_dev#${builtins.storeDir}/}
->        kernel_dev=''${kernel_dev%%-linux*dev*}
-> +      # sign after patching; aggregateModules needs scap.ko.cer
->        if test -f "$out/lib/modules/${kernel.modDirVersion}/extra/scap.ko"; then
->            sed -i "s#$kernel_dev#................................#g" $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
-> +          ${lib.getExe buildPackages.kmodigest} $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
+## :white_check_mark: `nixpkgs-review` result
 
-Please place this in nativeBuildInputs instead
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600540`
+Commit: [`362a16e836b8381d30f56f2e972760406bd81f98`](https://github.com/NixOS/nixpkgs/commit/362a16e836b8381d30f56f2e972760406bd81f98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/362a16e836b8381d30f56f2e972760406bd81f98..pull/600540/head))
+Merge: [`1e40fb0bcb7f07ad9c2263bc44e3eb82a4f0a07c`](https://github.com/NixOS/nixpkgs/commit/1e40fb0bcb7f07ad9c2263bc44e3eb82a4f0a07c)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/48753499469/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- frankenphp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- frankenphp
