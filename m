@@ -1,43 +1,51 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-identity-broker: 3.0.2 -> 3.0.4-resolute
-Date: Thu, 23 Jul 2026 06:50:43 +0000
-Message-ID: <544767.c5055351906@nixpkgs.nixlore.dev>
-In-Reply-To: <544767@nixpkgs.nixlore.dev>
-References: <544767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musicfree-desktop: 0.0.8 -> 1.0.1
+Date: Fri, 11 Dec 2026 06:40:14 +0000
+Message-ID: <600644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544767#issuecomment-5055351906
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600644
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260723065043.TLCVnHN-o26-IjPLVQd1Y1TI43fxGYBG_see2VV9mc4@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Assisted-by: codex / gpt-6.1-sol
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+## Things done
 
-Command: `nixpkgs-review pr 544767`
-Commit: [`dda3f048c59b79ed70e6aa98db7673ebc7897844`](https://github.com/NixOS/nixpkgs/commit/dda3f048c59b79ed70e6aa98db7673ebc7897844) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dda3f048c59b79ed70e6aa98db7673ebc7897844..pull/544767/head))
-Merge: [`8a38c169c998fdd472915ccaf789e85f3d02f0ac`](https://github.com/NixOS/nixpkgs/commit/8a38c169c998fdd472915ccaf789e85f3d02f0ac)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/codgician/nixpkgs-review-gha/actions/runs/29986064851/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-identity-broker
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/600644
+base-commit: acd34017fc625ec1f09091cd56beff67e8b0d9d7
