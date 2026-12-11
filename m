@@ -1,17 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/movim: finalPackage pattern + minor fixups
-Date: Fri, 11 Dec 2026 11:27:09 +0000
-Message-ID: <591174.rc4887016652@nixpkgs.nixlore.dev>
-In-Reply-To: <591174.rc4878342234@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev> <591174.rc4878342234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101056
+Date: Fri, 11 Dec 2026 11:28:05 +0000
+Message-ID: <599792.c7618927563@nixpkgs.nixlore.dev>
+In-Reply-To: <599792@nixpkgs.nixlore.dev>
+References: <599792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4887016652
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599792#issuecomment-7618927563
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-
-could do a warning instead of an assert
+Accidentally broke the branch history and the PR got closed, I'll re-open
