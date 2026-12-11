@@ -1,42 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getmail6: 6.21.03 -> 6.21.04
-Date: Fri, 11 Dec 2026 00:03:03 +0000
-Message-ID: <600562.patch.7a622e1c5ca5@nixpkgs.nixlore.dev>
-In-Reply-To: <600562@nixpkgs.nixlore.dev>
-References: <600562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: unstable-2026-11-29 -> unstable-2026-12-10
+Date: Fri, 11 Dec 2026 00:04:28 +0000
+Message-ID: <600529.c7604826224@nixpkgs.nixlore.dev>
+In-Reply-To: <600529@nixpkgs.nixlore.dev>
+References: <600529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600562/commits/7a622e1c5ca55bfc9287ae1ca9b70a9f9627b18a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600529#issuecomment-7604826224
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getmail6/getmail6/compare/v6.21.03...v6.21.04
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/getmail6/getmail6/blob/v6.21.04/docs/CHANGELOG
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600529`
+Commit: [`40c3d6cc18bad79a3c66a4e102087e76c9979c3c`](https://github.com/NixOS/nixpkgs/commit/40c3d6cc18bad79a3c66a4e102087e76c9979c3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40c3d6cc18bad79a3c66a4e102087e76c9979c3c..pull/600529/head))
+Merge: [`b10406a6d4495dae2de9abc7c454c6453db4d826`](https://github.com/NixOS/nixpkgs/commit/b10406a6d4495dae2de9abc7c454c6453db4d826)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/48675174482/attempts/1
+
 ---
- pkgs/by-name/ge/getmail6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ge/getmail6/package.nix b/pkgs/by-name/ge/getmail6/package.nix
-index 561b68bf1f31..52b152f732f8 100644
---- a/pkgs/by-name/ge/getmail6/package.nix
-+++ b/pkgs/by-name/ge/getmail6/package.nix
-@@ -8,14 +8,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "getmail6";
--  version = "6.21.03";
-+  version = "6.21.04";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getmail6";
-     repo = "getmail6";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EmHNJ0dVL11AurXhAAChNqiOvcz4qxG779so4ijuQmk=";
-+    hash = "sha256-UQEbY/lWrf5miHyW3enkBqk39TePzZIClg+NY8ulzAs=";
-   };
- 
-   build-system = with python3.pkgs; [
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
