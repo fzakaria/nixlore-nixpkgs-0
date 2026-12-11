@@ -1,26 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slippi-launcher: init at 2.15.2
-Date: Fri, 11 Dec 2026 05:06:50 +0000
-Message-ID: <600345.rc4883398651@nixpkgs.nixlore.dev>
-In-Reply-To: <600345.patch.c51235546d64@nixpkgs.nixlore.dev>
-References: <600345@nixpkgs.nixlore.dev> <600345.patch.c51235546d64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] nettle: point attr to nettle 4.x
+Date: Fri, 11 Dec 2026 06:22:56 +0000
+Message-ID: <598990.c7612064995@nixpkgs.nixlore.dev>
+In-Reply-To: <598990@nixpkgs.nixlore.dev>
+References: <598990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600345#discussion_r4883398651
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990#issuecomment-7612064995
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slippi-launcher/package.nix b/pkgs/by-name/sl/slippi-launcher/package.nix
-> @@ -0,0 +1,41 @@
-> +{
-> +  lib,
-> +  appimageTools,
-> +  fetchurl,
-> +}:
-> +
-> +appimageTools.wrapType2 (finalAttrs: {
-> +  pname = "slippi-launcher";
-
-if you are to stick with the appimage (which I recommend against) this needs the `-bin` suffix
+Nit: do we need to define the `nettle_4` attribute?  It's unused and I fail to see it's future use case; we'd be removing it soon?  (at least after `nettle_3` isn't needed anymore)
