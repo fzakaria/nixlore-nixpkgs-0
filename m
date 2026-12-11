@@ -1,50 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.tideways: 5.48.0 -> 5.49.0
-Date: Fri, 11 Dec 2026 08:37:48 +0000
-Message-ID: <600680.patch.9c9364c79092@nixpkgs.nixlore.dev>
-In-Reply-To: <600680@nixpkgs.nixlore.dev>
-References: <600680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/ISSUE_TEMPLATE: ask for nix-build reproducer instead of flake.nix
+Date: Fri, 11 Dec 2026 08:35:04 +0000
+Message-ID: <600679.patch.6ee37c8f8388@nixpkgs.nixlore.dev>
+In-Reply-To: <600679@nixpkgs.nixlore.dev>
+References: <600679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600680/commits/9c9364c7909213782388bb820e74fe380a71c7b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600679/commits/6ee37c8f838857dce247c5a292832d8f3b468c66
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Flakes is an *experimental* Nix feature; we shouldn't actively push
+users to enable it.
 ---
- pkgs/development/php-packages/tideways/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .github/ISSUE_TEMPLATE/01_bug_report.yml | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/php-packages/tideways/default.nix b/pkgs/development/php-packages/tideways/default.nix
-index f692a32646fa..b22852c62e80 100644
---- a/pkgs/development/php-packages/tideways/default.nix
-+++ b/pkgs/development/php-packages/tideways/default.nix
-@@ -26,7 +26,7 @@ in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tideways-php";
-   extensionName = "tideways";
--  version = "5.48.0";
-+  version = "5.49.0";
+diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+index afe79c62de1b..872f3eaca97c 100644
+--- a/.github/ISSUE_TEMPLATE/01_bug_report.yml
++++ b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+@@ -62,27 +62,15 @@ body:
+       description: |
+         A reproducer that another person can run is the fastest way to get this fixed.
  
-   src =
-     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-@@ -46,15 +46,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-x86_64.tar.gz";
--        hash = "sha256-95KxLtJmgwxXnARG99PCtpp4gUpd2QxOWmkPDojC1FM=";
-+        hash = "sha256-MdMyEjiGDHwwVWf+53AB6BYmu3BC176l1sDPoQMAT3Y=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-arm64.tar.gz";
--        hash = "sha256-CEGIDBSNtnqkcPvPzEXT3kqZ+wiJSMWT8JUxXiN15CA=";
-+        hash = "sha256-h+2quRMNTHndnU1kFaahcygl8dRDsOv3ms+1akE1df8=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-macos-arm.tar.gz";
--        hash = "sha256-mo7mpEdqKfnrFJP66ADGTceiYLTw7xhk+oVYNzAl4jU=";
-+        hash = "sha256-MRhXCr/J0CR1KSVRlQWUh/WG44JBgxr0YbDZPGNbpFo=";
-       };
-     };
+-        Please paste a `flake.nix` that triggers the bug, pinned to the Nixpkgs revision you tested, and say which command triggers it.
++        Please paste a nix-build command line that triggers the bug, with pinned Nixpkgs revision.
  
+-        ```nix
+-        {
+-          inputs.nixpkgs.url = "github:NixOS/nixpkgs/REVISION";
+-
+-          outputs =
+-            { nixpkgs, ... }:
+-            let
+-              system = "x86_64-linux";
+-              pkgs = nixpkgs.legacyPackages.${system};
+-            in
+-            {
+-              packages.${system}.default = pkgs.PACKAGENAME;
+-            };
+-        }
++        ```bash
++        nix-build -E 'let nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/GIT_COMMIT_ID.tar.gz"; pkgs = import nixpkgs { config = {}; overlays = []; }; in pkgs.PACKAGENAME'
+         ```
+ 
+-        If the reproducer needs more files than `flake.nix`, link to them in **Steps to reproduce**.
++        If the Nix expression is too big for a simple command line, put it in one or more files and link to them in **Steps to reproduce**.
+ 
+-        If this bug cannot be reduced to a flake, leave this empty and make sure **Steps to reproduce** gives a reviewer everything they need to see it themselves.
++        If this bug cannot be reduced to a Nix expression, leave this empty and make sure **Steps to reproduce** gives a reviewer everything they need to see it themselves.
+       render: "nix"
+     validations:
+       required: false
