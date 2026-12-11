@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fla-core: 0.6.0 -> 0.6.1
-Date: Fri, 11 Dec 2026 11:43:09 +0000
-Message-ID: <600746.patch.a0f3460a876d@nixpkgs.nixlore.dev>
-In-Reply-To: <600746@nixpkgs.nixlore.dev>
-References: <600746@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] alephone-rubicon-x: 20150620 -> 20240421
+Date: Fri, 11 Dec 2026 11:43:10 +0000
+Message-ID: <600745.patch.c18de49ef404@nixpkgs.nixlore.dev>
+In-Reply-To: <600745@nixpkgs.nixlore.dev>
+References: <600745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600746/commits/a0f3460a876de9a1e442ec65647d4a684f9e626f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600745/commits/c18de49ef404e8b0ae3722df95a40751baaa2b5c
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/fla-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/al/alephone-rubicon-x/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fla-core/default.nix b/pkgs/development/python-modules/fla-core/default.nix
-index 6ef49fc2e6e8..56b434e05d55 100644
---- a/pkgs/development/python-modules/fla-core/default.nix
-+++ b/pkgs/development/python-modules/fla-core/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/by-name/al/alephone-rubicon-x/package.nix b/pkgs/by-name/al/alephone-rubicon-x/package.nix
+index 5ac722a8ea57..04495580d65b 100644
+--- a/pkgs/by-name/al/alephone-rubicon-x/package.nix
++++ b/pkgs/by-name/al/alephone-rubicon-x/package.nix
+@@ -2,15 +2,15 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "fla-core";
--  version = "0.6.0";
-+  version = "0.6.1";
-   pyproject = true;
+ alephone.makeWrapper {
+   pname = "rubicon-x";
+-  version = "20150620";
++  version = "20240421";
+   desktopName = "Marathon-Rubicon-X";
  
-   src = fetchFromGitHub {
-     owner = "fla-org";
-     repo = "flash-linear-attention";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S09FoA3t1xnFKLimzqqcUKOJpuWHLXwq6dk3SIO1q9c=";
-+    hash = "sha256-5zYE0KZyCcJ8oMTC7JM7O8SfGHquI14sjoobFtDplXo=";
+   zip = fetchurl {
+     url = "http://files5.bungie.org/marathon/marathonRubiconX.zip";
+-    hash = "sha256-9UZii2VLDlAi0qJKq8LiMEPZDscfpLnnvuZcxROKuiQ=";
++    hash = "sha256-THghz0kLAjayCTXaHRouV9NKvugY8LvwHndxmjrHPXA=";
    };
  
-   # Upstream publishes two packages from the same repo: fla-core (fla/{ops,modules,utils}) and
+-  sourceRoot = "Rubicon X ƒ";
++  sourceRoot = "Rubicon X";
+ 
+   meta = {
+     description = "Unofficial forth chapter of the Marathon series";
