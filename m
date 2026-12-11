@@ -1,51 +1,33 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "Coca" <me@coca.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rescrobbled: add coca to maintainers; remove dash dependency
-Date: Fri, 11 Dec 2026 01:50:07 +0000
-Message-ID: <600584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rescrobbled: add coca to maintainers
+Date: Fri, 11 Dec 2026 01:50:08 +0000
+Message-ID: <600584.patch.e6d9a898f44f@nixpkgs.nixlore.dev>
+In-Reply-To: <600584@nixpkgs.nixlore.dev>
+References: <600584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600584/commits/e6d9a898f44fb97854490a153fe37c63099cdfc7
 X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding myself as a maintainer with the hopes of merging https://github.com/NixOS/nixpkgs/pull/591921, also a small fix to remove this unnecessary dep
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600584
-base-commit: ce099937d3e760078eed180da6a89bb74af4ac54
+ pkgs/by-name/re/rescrobbled/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/re/rescrobbled/package.nix b/pkgs/by-name/re/rescrobbled/package.nix
+index 08a70e8342a9..3c9495fb8dc9 100644
+--- a/pkgs/by-name/re/rescrobbled/package.nix
++++ b/pkgs/by-name/re/rescrobbled/package.nix
+@@ -45,6 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "rescrobbled";
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ negatethis ];
++    maintainers = with lib.maintainers; [
++      negatethis
++      coca
++    ];
+   };
+ })
