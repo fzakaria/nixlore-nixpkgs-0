@@ -1,65 +1,44 @@
-From: "Daniel Laing" <daniel@daniellaing.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] f
-Date: Fri, 11 Dec 2026 10:13:13 +0000
-Message-ID: <600724.patch.237dcd55f0d0@nixpkgs.nixlore.dev>
-In-Reply-To: <600724@nixpkgs.nixlore.dev>
-References: <600724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mobapp-game: init at 0.9.8
+Date: Fri, 11 Dec 2026 10:16:40 +0000
+Message-ID: <600533.c7617157559@nixpkgs.nixlore.dev>
+In-Reply-To: <600533@nixpkgs.nixlore.dev>
+References: <600533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600724/commits/237dcd55f0d09e52cb1dc8acb099badb79c3fe10
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600533#issuecomment-7617157559
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mycli/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#600533](https://github.com/NixOS/nixpkgs/pull/600533)
 
-diff --git a/pkgs/by-name/my/mycli/package.nix b/pkgs/by-name/my/mycli/package.nix
-index 30a87347f93a..0db3dd9f04e1 100644
---- a/pkgs/by-name/my/mycli/package.nix
-+++ b/pkgs/by-name/my/mycli/package.nix
-@@ -39,7 +39,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     setuptools-scm
-   ];
- 
--  dependencies = with python3Packages;
-+  dependencies =
-+    with python3Packages;
-     [
-       cli-helpers
-       click
-@@ -61,16 +62,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       wcwidth
-     ]
-     ++ cli-helpers.optional-dependencies.styles
--    ++ [yaspin];
-+    ++ [ yaspin ];
- 
--  nativeCheckInputs =
--    [
--      writableTmpDirAsHomeHook
--    ]
--    ++ (with python3Packages; [
--      pytestCheckHook
--      pytest-random-order
--    ]);
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ (with python3Packages; [
-+    pytestCheckHook
-+    pytest-random-order
-+  ]);
- 
-   disabledTestPaths = [
-     # require optional polars dependency (not packaged)
-@@ -97,6 +97,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     '';
-     homepage = "http://mycli.net";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [jojosch];
-+    maintainers = with lib.maintainers; [ jojosch ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600533`
+Commit: [`20d58e4166668b3f1cdce3ef31ead5717205f3ac`](https://github.com/NixOS/nixpkgs/commit/20d58e4166668b3f1cdce3ef31ead5717205f3ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20d58e4166668b3f1cdce3ef31ead5717205f3ac..pull/600533/head))
+Merge: [`312ee1f4decbaefc91bab7f15a3093eb8659523f`](https://github.com/NixOS/nixpkgs/commit/312ee1f4decbaefc91bab7f15a3093eb8659523f)
+
+Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/48676847275/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mobapp-game
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mobapp-game
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mobapp-game
