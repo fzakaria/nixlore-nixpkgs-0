@@ -1,16 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "qrzbing" <qrzbing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] rescrobbled: add coca to maintainers; remove dash dependency
-Date: Fri, 11 Dec 2026 02:54:03 +0000
-Message-ID: <600598.c7608120075@nixpkgs.nixlore.dev>
-In-Reply-To: <600598@nixpkgs.nixlore.dev>
-References: <600598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picgo: 3.0.3 -> 3.0.4
+Date: Fri, 11 Dec 2026 02:55:12 +0000
+Message-ID: <592418.c7608141075@nixpkgs.nixlore.dev>
+In-Reply-To: <592418@nixpkgs.nixlore.dev>
+References: <592418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600598#issuecomment-7608120075
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592418#issuecomment-7608141075
+X-GitHub-Login: qrzbing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211025403.02jLDsJP8roPnMT7fJ_R1jSl5XKhHrkzRdGyePfjf4U@z>
 
-still builds fine, etc. etc. gods do i love a rust package that doesn't spend too long compiling the final package and has very few deps.
+Close because #600198
