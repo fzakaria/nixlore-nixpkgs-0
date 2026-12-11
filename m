@@ -1,50 +1,41 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] projectlibre: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:50:50 +0000
-Message-ID: <600716.patch.5f66c064769a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] trimage: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:50:51 +0000
+Message-ID: <600716.patch.685b1d826d37@nixpkgs.nixlore.dev>
 In-Reply-To: <600716@nixpkgs.nixlore.dev>
 References: <600716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600716/commits/5f66c064769a4c12ae73961279a642e9808453fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600716/commits/685b1d826d3745a839f8ad7a5a3eff3d24dfc5ae
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/projectlibre/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/tr/trimage/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/pr/projectlibre/package.nix b/pkgs/by-name/pr/projectlibre/package.nix
-index 607e27248e85..4ef382aaaaff 100644
---- a/pkgs/by-name/pr/projectlibre/package.nix
-+++ b/pkgs/by-name/pr/projectlibre/package.nix
-@@ -8,6 +8,7 @@
-   makeWrapper,
-   stripJavaArchivesHook,
- 
-+  bashNonInteractive,
-   coreutils,
-   jre,
-   which,
-@@ -23,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-eGoPtHy1XfPLnJXNDOMcek4spNKkNyZdby0IsZFZfME=";
+diff --git a/pkgs/by-name/tr/trimage/package.nix b/pkgs/by-name/tr/trimage/package.nix
+index 594930775a1c..de1427d20511 100644
+--- a/pkgs/by-name/tr/trimage/package.nix
++++ b/pkgs/by-name/tr/trimage/package.nix
+@@ -35,12 +35,18 @@ stdenv.mkDerivation {
+     hash = "sha256-jdcGGTqr3f3Xnp6thYmASQYiZh9nagLUTmlFnJ5Hqmc=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     ant
-     jdk
-@@ -30,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
-     stripJavaArchivesHook
+     installShellFiles
+     makeWrapper
+     qt5.wrapQtAppsHook
    ];
  
-+  # Shebang of projectlibre
-+  buildInputs = [ bashNonInteractive ];
++  # Qt platform plugins for the wrapper
++  buildInputs = [ qt5.qtbase ];
 +
-   runtimeDeps = [
-     jre
-     coreutils
+   dontWrapQtApps = true;
+ 
+   installPhase = ''
