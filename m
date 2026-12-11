@@ -1,74 +1,30 @@
-From: "proitheus" <me@mail.proitheus.top>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ankiAddons.field-reporter: init
-Date: Fri, 11 Dec 2026 05:36:39 +0000
-Message-ID: <600636.patch.1f8f843522d2@nixpkgs.nixlore.dev>
-In-Reply-To: <600636@nixpkgs.nixlore.dev>
-References: <600636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glow: 3.0.0 -> 3.1.0
+Date: Fri, 11 Dec 2026 09:04:07 +0000
+Message-ID: <600001.c7615493548@nixpkgs.nixlore.dev>
+In-Reply-To: <600001@nixpkgs.nixlore.dev>
+References: <600001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600636/commits/1f8f843522d2e4a7164e854cb37f59c12aff87e5
-X-GitHub-Login: proItheus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600001#issuecomment-7615493548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously AutoOrder, automate various commonly language learning/mining related Anki related tasks. As mentioned in various famous language learning guides like TheMoeWay.
+@HigherOrderLogic wants to merge this PR.
 
-Used a newer fork as original repo is not compatible with modern anki.
----
- pkgs/by-name/an/anki/addons/default.nix       |  2 ++
- .../an/anki/addons/field-reporter/default.nix | 32 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/an/anki/addons/field-reporter/default.nix
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: HigherOrderLogic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: HigherOrderLogic is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/an/anki/addons/default.nix b/pkgs/by-name/an/anki/addons/default.nix
-index 68cda18fc101..f83706e227b1 100644
---- a/pkgs/by-name/an/anki/addons/default.nix
-+++ b/pkgs/by-name/an/anki/addons/default.nix
-@@ -14,6 +14,8 @@
- 
-   crowdanki = callPackage ./crowdanki { };
- 
-+  field-reporter = callPackage ./field-reporter { };
-+
-   fsrs4anki-helper = callPackage ./fsrs4anki-helper { };
- 
-   image-occlusion-enhanced = callPackage ./image-occlusion-enhanced { };
-diff --git a/pkgs/by-name/an/anki/addons/field-reporter/default.nix b/pkgs/by-name/an/anki/addons/field-reporter/default.nix
-new file mode 100644
-index 000000000000..deb8ab58b1e9
---- /dev/null
-+++ b/pkgs/by-name/an/anki/addons/field-reporter/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  anki-utils,
-+  nix-update-script,
-+}:
-+anki-utils.buildAnkiAddon (finalAttrs: {
-+  pname = "field-reporter";
-+  version = "0-unstable-2026-01-12";
-+  src = fetchFromGitHub {
-+    owner = "L-M-Sherlock";
-+    repo = "FieldReporter";
-+    rev = "429704e05cedc01af322cc04e189428ab08fcb95";
-+    sha256 = "AaZ9+2B5jQ0QnJIoZfTpY6k+zALP8PKfGpFGsiNlJp0=";
-+  };
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-+  meta = {
-+    description = "Various commonly manually handled Anki language learning/mining related tasks automated (previously auto reorder)";
-+    longDescription = ''
-+      The default addon config will not work correctly! See https://github.com/L-M-Sherlock/FieldReporter/blob/master/config.md for config options
-+
-+      This uses a newer fork, the original repo is incompatible with current anki.
-+      '';
-+    homepage = "https://github.com/KamWithK/FieldReporter";
-+    license = lib.licenses.unfree; # no clear license
-+    maintainers = with lib.maintainers; [ proitheus ];
-+  };
-+})
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
