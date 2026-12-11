@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Fri, 11 Dec 2026 08:50:14 +0000
-Message-ID: <597441.c7615163994@nixpkgs.nixlore.dev>
-In-Reply-To: <597441@nixpkgs.nixlore.dev>
-References: <597441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
+Date: Fri, 11 Dec 2026 08:50:32 +0000
+Message-ID: <600199.rc4885366440@nixpkgs.nixlore.dev>
+In-Reply-To: <600199.rc4885354848@nixpkgs.nixlore.dev>
+References: <600199@nixpkgs.nixlore.dev> <600199.rc4885354848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597441#issuecomment-7615163994
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4885366440
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Verified TLS connection established to gmail-smtp-in.l.google.com[2a00:1450:4001:c21::1a]:25: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange X25519MLKEM768 server-signature ECDSA (prime256v1) server-digest SHA256
+> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +    OMP_NUM_THREADS = 1;
+> +    NUMEXPR_MAX_THREADS = 1;
+> +  };
+> +
+> +  buildInputs = [
+> +    openmpi
+> +    fftw'
+> +  ];
 
-As a signature algorithm possibly, but P384 certificates are fine. I've been running with P384 keys since 2020, back when Micrsoft didn't support them for mailing, but those days have long passed.
+Everythin in this list also appears in `dependencies`. It's no longer needed. Therefore, it can be thrown away.
