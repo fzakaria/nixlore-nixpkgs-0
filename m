@@ -1,15 +1,17 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] cinny{,-desktop}: 5.0.1 -> 5.0.2
-Date: Fri, 11 Dec 2026 03:33:54 +0000
-Message-ID: <600575.c7608848686@nixpkgs.nixlore.dev>
-In-Reply-To: <600575@nixpkgs.nixlore.dev>
-References: <600575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/movim: finalPackage pattern + minor fixups
+Date: Fri, 11 Dec 2026 03:34:22 +0000
+Message-ID: <591174.rc4882732178@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.rc4878342234@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.rc4878342234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600575#issuecomment-7608848686
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4882732178
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+
+I can convinced either way. I would assume the idea is that debug overrides it. Meaning if you had the verbose flag, you *can* still enable the debug flag. Xor assertion would mean we get an error in evaluation over just superseding the verbose flag.
