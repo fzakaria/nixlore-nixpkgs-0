@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osv-detector: 0.11.1 -> 0.16.2
-Date: Tue, 17 Nov 2026 08:54:01 +0000
-Message-ID: <451364.closed.1794905641@nixpkgs.nixlore.dev>
-In-Reply-To: <451364@nixpkgs.nixlore.dev>
-References: <451364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-lpmd: limit platforms to linux x86
+Date: Fri, 11 Dec 2026 06:49:15 +0000
+Message-ID: <600612.c7612579421@nixpkgs.nixlore.dev>
+In-Reply-To: <600612@nixpkgs.nixlore.dev>
+References: <600612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451364
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612#issuecomment-7612579421
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+it is intended - hydra won't build it no matter what but some users might want to use it on that platform and I don't see a reason why that shouldn't be allowed
