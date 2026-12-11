@@ -11,9 +11,10 @@ X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211033741._HK5gbp1GpRg_vC3IQ8bpmr2pCSuutDlN78VLbxnbf0@z>
 
 > This looks good
 > 
 > A future pr could create a build hook for Janet to make some of this stuff easier…
 
-Thank you for the review. Re build hook: I just realized there _is_ a PR for this https://github.com/NixOS/nixpkgs/pull/600092 but this looks like it needs more polishing. I'll leave it to the discretion of the comitter to merge this or not -- I'm 100% open to this being repacked with Janet builder from the PR.
+Thank you for the review. Re build hook: I just realized there _is_ a PR for this https://github.com/NixOS/nixpkgs/pull/600092 but this looks like it needs more polishing. I'll leave it to the discretion of the comitter to merge this or not -- I'm 100% open to this being repackaged with Janet builder from the PR.
