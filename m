@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.tideways: 5.48.0 -> 5.49.0
-Date: Fri, 11 Dec 2026 09:51:27 +0000
-Message-ID: <600680.r6296515113@nixpkgs.nixlore.dev>
-In-Reply-To: <600680@nixpkgs.nixlore.dev>
-References: <600680@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: anytype-heart
+Date: Fri, 11 Dec 2026 09:51:46 +0000
+Message-ID: <600159.c7616580809@nixpkgs.nixlore.dev>
+In-Reply-To: <600159@nixpkgs.nixlore.dev>
+References: <600159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600680#pullrequestreview-6296515113
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600159#issuecomment-7616580809
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+I've narrowed this down to the zstd update to 1.6.0. Curiously, it only affects stable, unstable is still on 1.5.7. So a possible workaround for now is to use anytype from unstable. I tried bumping anytype-heart to latest (0.51.14), but the issue persists. I think we have to wait for a newer release compatible with zstd 1.6.0.+
