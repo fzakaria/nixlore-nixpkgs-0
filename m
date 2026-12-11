@@ -1,21 +1,44 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
-Date: Fri, 11 Dec 2026 08:40:32 +0000
-Message-ID: <599954.rc4885269437@nixpkgs.nixlore.dev>
-In-Reply-To: <599954.rc4872949241@nixpkgs.nixlore.dev>
-References: <599954@nixpkgs.nixlore.dev> <599954.rc4872949241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.14.1 -> 1.15.1
+Date: Fri, 11 Dec 2026 08:41:52 +0000
+Message-ID: <600245.c7614978138@nixpkgs.nixlore.dev>
+In-Reply-To: <600245@nixpkgs.nixlore.dev>
+References: <600245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#discussion_r4885269437
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600245#issuecomment-7614978138
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+## `nixpkgs-review` result
 
-What I'm trying to say is that you're not removing any roundtrips. You only "actually" confirm your understanding of the author after they give feedback about your interpretation of the now double-encoded message. You're trying to add a filter that's supposed to remove one kind of uncertainty, but it adds another and possibly a bias.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
 
-> ...yes, it is more efficient to just have the best version author can verify from the get-go.
+Command: `nixpkgs-review pr 600245`
+Commit: [`d384dbb97ca77da9b5c0e0a93376d5d09f5d829c`](https://github.com/NixOS/nixpkgs/commit/d384dbb97ca77da9b5c0e0a93376d5d09f5d829c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d384dbb97ca77da9b5c0e0a93376d5d09f5d829c..pull/600245/head))
+Merge: [`bd282e45e4330c2aebf7916e96482b0d8e083d1b`](https://github.com/NixOS/nixpkgs/commit/bd282e45e4330c2aebf7916e96482b0d8e083d1b)
 
-There's two bold assumptions in this sentence, but in any case: engaging with other contributors' own languages (incl. their broken Englishes) is something I as a reviewer do feel inclined to do (especially _now_ that _I_ possess autotranslation tools, and so can afford this experience), and engaging with their homogenized autotranslations is something I personally want to avoid 🤷🏿
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/48745724313/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- backrest
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- backrest
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- backrest
