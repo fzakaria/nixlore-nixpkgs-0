@@ -1,37 +1,19 @@
 From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wezterm: unstable-2026-11-29 -> unstable-2026-12-10
-Date: Fri, 11 Dec 2026 11:17:46 +0000
-Message-ID: <600529.c7618700052@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 11:17:47 +0000
+Message-ID: <600529.r6297636121@nixpkgs.nixlore.dev>
 In-Reply-To: <600529@nixpkgs.nixlore.dev>
 References: <600529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600529#issuecomment-7618700052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600529#pullrequestreview-6297636121
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 600529`
-Commit: [`40c3d6cc18bad79a3c66a4e102087e76c9979c3c`](https://github.com/NixOS/nixpkgs/commit/40c3d6cc18bad79a3c66a4e102087e76c9979c3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40c3d6cc18bad79a3c66a4e102087e76c9979c3c..pull/600529/head))
-Merge: [`6d7631b12ba536846b9c8865b9e03b89cc283046`](https://github.com/NixOS/nixpkgs/commit/6d7631b12ba536846b9c8865b9e03b89cc283046)
-
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/48768592965/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
