@@ -1,45 +1,47 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] powermanga: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:11:37 +0000
-Message-ID: <600691.patch.52775c6c9b05@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] rrootage: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:11:38 +0000
+Message-ID: <600691.patch.6139e453c74b@nixpkgs.nixlore.dev>
 In-Reply-To: <600691@nixpkgs.nixlore.dev>
 References: <600691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600691/commits/52775c6c9b05e805897e1c8b450296ec961c976b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600691/commits/6139e453c74b239c90094c136a22b709d42729ef
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/powermanga/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/rr/rrootage/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/powermanga/package.nix b/pkgs/by-name/po/powermanga/package.nix
-index 50f51acc53e7..30b467745eee 100644
---- a/pkgs/by-name/po/powermanga/package.nix
-+++ b/pkgs/by-name/po/powermanga/package.nix
-@@ -18,9 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-2nU/zoOQWm2z/Y6mXHDFfWYjYshsQp1saVRBcUT5Q+g=";
-   };
+diff --git a/pkgs/by-name/rr/rrootage/package.nix b/pkgs/by-name/rr/rrootage/package.nix
+index 5adfb52ebd76..dc67d984b6b0 100644
+--- a/pkgs/by-name/rr/rrootage/package.nix
++++ b/pkgs/by-name/rr/rrootage/package.nix
+@@ -48,8 +48,13 @@ stdenv.mkDerivation {
+     substituteInPlace "src/screen.c" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
+     substituteInPlace "src/soundmanager.c" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
+     substituteInPlace "src/barragemanager.cc" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
++    substituteInPlace src/makefile.lin \
++      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+   '';
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     autoconf
-     automake
-+    SDL # sdl.m4
+   buildInputs = [
+     libGL
+     libGLU
+@@ -59,8 +64,8 @@ stdenv.mkDerivation {
    ];
  
-   buildInputs = [
-@@ -33,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ./bootstrap
-   '';
+   makeFlags = [
+-    "-C src"
+-    "-f makefile.lin"
++    "--directory=src"
++    "--file=makefile.lin"
+   ];
  
-+  configureFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}" ];
-+
-   installFlags = [
-     # Default is $(out)/games
-     "gamesdir=$(out)/bin"
+   hardeningDisable = [
