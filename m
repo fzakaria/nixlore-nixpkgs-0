@@ -1,57 +1,25 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/ISSUE_TEMPLATE: ask for nix-build reproducer instead of flake.nix
-Date: Fri, 11 Dec 2026 08:35:04 +0000
-Message-ID: <600679.patch.6ee37c8f8388@nixpkgs.nixlore.dev>
-In-Reply-To: <600679@nixpkgs.nixlore.dev>
-References: <600679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sis: init at 1.0.1
+Date: Fri, 11 Dec 2026 08:38:54 +0000
+Message-ID: <600240.rc4885251259@nixpkgs.nixlore.dev>
+In-Reply-To: <600240.rc4878121126@nixpkgs.nixlore.dev>
+References: <600240@nixpkgs.nixlore.dev> <600240.rc4878121126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600679/commits/6ee37c8f838857dce247c5a292832d8f3b468c66
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240#discussion_r4885251259
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flakes is an *experimental* Nix feature; we shouldn't actively push
-users to enable it.
----
- .github/ISSUE_TEMPLATE/01_bug_report.yml | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/by-name/si/sis/package.nix b/pkgs/by-name/si/sis/package.nix
+> @@ -0,0 +1,36 @@
+> +{
 
-diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
-index afe79c62de1b..872f3eaca97c 100644
---- a/.github/ISSUE_TEMPLATE/01_bug_report.yml
-+++ b/.github/ISSUE_TEMPLATE/01_bug_report.yml
-@@ -62,27 +62,15 @@ body:
-       description: |
-         A reproducer that another person can run is the fastest way to get this fixed.
- 
--        Please paste a `flake.nix` that triggers the bug, pinned to the Nixpkgs revision you tested, and say which command triggers it.
-+        Please paste a nix-build command line that triggers the bug, with pinned Nixpkgs revision.
- 
--        ```nix
--        {
--          inputs.nixpkgs.url = "github:NixOS/nixpkgs/REVISION";
--
--          outputs =
--            { nixpkgs, ... }:
--            let
--              system = "x86_64-linux";
--              pkgs = nixpkgs.legacyPackages.${system};
--            in
--            {
--              packages.${system}.default = pkgs.PACKAGENAME;
--            };
--        }
-+        ```bash
-+        nix-build -E 'let nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/GIT_COMMIT_ID.tar.gz"; pkgs = import nixpkgs { config = {}; overlays = []; }; in pkgs.PACKAGENAME'
-         ```
- 
--        If the reproducer needs more files than `flake.nix`, link to them in **Steps to reproduce**.
-+        If the Nix expression is too big for a simple command line, put it in one or more files and link to them in **Steps to reproduce**.
- 
--        If this bug cannot be reduced to a flake, leave this empty and make sure **Steps to reproduce** gives a reviewer everything they need to see it themselves.
-+        If this bug cannot be reduced to a Nix expression, leave this empty and make sure **Steps to reproduce** gives a reviewer everything they need to see it themselves.
-       render: "nix"
-     validations:
-       required: false
+sorry @Guelakais it seems you are mixing things here, please correct me if i got your reply wrong.
+
+For *building* this app, we have no systemd deps. It builds perfectly fine without systemd. so all your build phase, check phase, test phase comments don't really apply here.
+
+At runtime, `sis` calls systemd tools to gather the information that the user wants to see. This will work out of the box on all systems that have systemd (leftover risk for interface version mismatches, mostly negligible).
+
+If you run the app on one of the distros that don't have systemd, it will crash out with an error that is specific enough so that the user sees that there is no systemd to work on.
