@@ -1,37 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wanderer" <wanderer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyghmi: 1.6.19 -> 1.6.20
-Date: Fri, 11 Dec 2026 07:44:03 +0000
-Message-ID: <600657.patch.d639890e41c1@nixpkgs.nixlore.dev>
-In-Reply-To: <600657@nixpkgs.nixlore.dev>
-References: <600657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] eigenwallet: fix build
+Date: Fri, 11 Dec 2026 07:43:39 +0000
+Message-ID: <600656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600657/commits/d639890e41c1c8a733339147f35bea8ffcc599f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600656
+X-GitHub-Login: wanderer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211074339.mGg_RMd_1qA82A9huDx5earTKUPMBIjJmE7VWTJp-yk@z>
+
+libgit2-sys 0.17 (pulled in by vergen-git2) requires libgit2 1.8.x, which is older than pkgs.libgit2, so override cargoSetupHook's LIBGIT2_NO_VENDOR=1 and use the vendored copy.
+
+Also add sqlite to buildInputs: libsqlite3-sys (via sqlx) emits a bare -lsqlite3 when pkg-config cannot find SQLite, which fails at link time.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/pyghmi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyghmi/default.nix b/pkgs/development/python-modules/pyghmi/default.nix
-index 0ab7066e2f74..f33204901648 100644
---- a/pkgs/development/python-modules/pyghmi/default.nix
-+++ b/pkgs/development/python-modules/pyghmi/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyghmi";
--  version = "1.6.19";
-+  version = "1.6.20";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MKCy4UWj5DKcjYaUhjXu47NHnsan7LxMw1B+bfP+WcI=";
-+    hash = "sha256-W2aY32LjRfoZ5h6BHUFpK57xUvJ5Ujz8Y/PpVfRbHJ8=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/600656
+base-commit: 24e04e920d2e09a36ad8d0df2397f4c24a7f4e77
