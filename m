@@ -1,15 +1,15 @@
-From: "u3kkasha" <u3kkasha@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: 1.5.28 -> 1.5.29
-Date: Fri, 11 Dec 2026 01:46:25 +0000
-Message-ID: <600582.c7606871947@nixpkgs.nixlore.dev>
-In-Reply-To: <600582@nixpkgs.nixlore.dev>
-References: <600582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.108.0 -> 1.113.0
+Date: Fri, 11 Dec 2026 01:49:18 +0000
+Message-ID: <600360.merged.1796953758@nixpkgs.nixlore.dev>
+In-Reply-To: <600360@nixpkgs.nixlore.dev>
+References: <600360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600582#issuecomment-7606871947
-X-GitHub-Login: u3kkasha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600360
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy This requires your help
+Merged into master as ce099937d3e760078eed180da6a89bb74af4ac54.
