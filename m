@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: update-script approach
-Date: Mon, 30 Nov 2026 21:15:41 +0000
-Message-ID: <468956.closed.1796073341@nixpkgs.nixlore.dev>
-In-Reply-To: <468956@nixpkgs.nixlore.dev>
-References: <468956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rescrobbled: 0.10.0 -> 0.10.1
+Date: Fri, 11 Dec 2026 03:04:17 +0000
+Message-ID: <600602.c7608310244@nixpkgs.nixlore.dev>
+In-Reply-To: <600602@nixpkgs.nixlore.dev>
+References: <600602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468956
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600602#issuecomment-7608310244
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
