@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 6.3.0 -> 6.4.0
-Date: Fri, 11 Dec 2026 10:56:44 +0000
-Message-ID: <600681.merged.1796986604@nixpkgs.nixlore.dev>
-In-Reply-To: <600681@nixpkgs.nixlore.dev>
-References: <600681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/mautrix: unify bridge modules
+Date: Fri, 11 Dec 2026 10:56:47 +0000
+Message-ID: <581772.c7618190212@nixpkgs.nixlore.dev>
+In-Reply-To: <581772@nixpkgs.nixlore.dev>
+References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600681
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7618190212
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5121df5f20b9aeb48254323e028ffa583fd8439d.
+I would like to say, I appreciate the large amount of upgrades, but the scope of this PR is geting much larger than just unifying the modules. A lot of this could be better served split into seperate PRs.
+
+This PR should really stick to *just* the unification
