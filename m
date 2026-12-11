@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.particle: 1.1.1 -> 1.1.2
-Date: Fri, 11 Dec 2026 00:14:39 +0000
-Message-ID: <600567.patch.450793abf2e0@nixpkgs.nixlore.dev>
-In-Reply-To: <600567@nixpkgs.nixlore.dev>
-References: <600567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.orjson: turn into wrapper around meteorjson
+Date: Fri, 11 Dec 2026 00:15:49 +0000
+Message-ID: <600461.c7605074221@nixpkgs.nixlore.dev>
+In-Reply-To: <600461@nixpkgs.nixlore.dev>
+References: <600461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600567/commits/450793abf2e06b8cd3af3aa5c31d6545b7eb1741
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461#issuecomment-7605074221
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/particle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/particle/default.nix b/pkgs/development/python-modules/particle/default.nix
-index 2aa18c0389c2..e871f3777a43 100644
---- a/pkgs/development/python-modules/particle/default.nix
-+++ b/pkgs/development/python-modules/particle/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "particle";
--  version = "1.1.1";
-+  version = "1.1.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1xRWIZaduxGQsyeYNXwmlaO0taKDgLKQrZ79WVMNqSs=";
-+    hash = "sha256-m/CTw6Fj4SOxiJxG3tLTvwlIV175womz/5IiwVS8yEo=";
-   };
- 
-   postPatch = ''
+Because this is a temporary fork (only maintained for 6 months), why not just override the orjson `src`? Otherwise we're introducing a package into nixpkgs which won't survive into 27.05.
