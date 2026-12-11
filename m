@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.laundrify-aio: 1.2.2 -> 1.2.3
-Date: Fri, 11 Dec 2026 08:12:51 +0000
-Message-ID: <600671.c7614285479@nixpkgs.nixlore.dev>
-In-Reply-To: <600671@nixpkgs.nixlore.dev>
-References: <600671@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.12.02_->_2026.1=E2=80=A6?=
+Date: Fri, 11 Dec 2026 08:13:18 +0000
+Message-ID: <600669.c7614294941@nixpkgs.nixlore.dev>
+In-Reply-To: <600669@nixpkgs.nixlore.dev>
+References: <600669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600671#issuecomment-7614285479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600669#issuecomment-7614294941
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 600671`
-Commit: `9a93b37a50a388e40058fbcaf52ffda5edf66c3b`
+Command: `nixpkgs-review pr 600669`
+Commit: `18bda3928b9610c01d3ce8f94f09e594be861d05`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 6 packages built:
 
-- python314Packages.laundrify-aio
-- python313Packages.laundrify-aio
-- tests.home-assistant-components.laundrify
+- python314Packages.validate-pyproject-schema-store
+- python314Packages.validate-pyproject
+- python313Packages.validate-pyproject-schema-store
+- python313Packages.validate-pyproject
+- python313Packages.ini2toml
+- python314Packages.ini2toml
