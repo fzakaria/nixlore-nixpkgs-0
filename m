@@ -1,31 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 6.3.0 -> 6.4.0
-Date: Fri, 11 Dec 2026 09:40:31 +0000
-Message-ID: <600681.c7616324847@nixpkgs.nixlore.dev>
-In-Reply-To: <600681@nixpkgs.nixlore.dev>
-References: <600681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] omniroute: 3.8.54-hotfix.1 -> 3.8.55
+Date: Fri, 11 Dec 2026 09:40:37 +0000
+Message-ID: <600470.merged.1796982037@nixpkgs.nixlore.dev>
+In-Reply-To: <600470@nixpkgs.nixlore.dev>
+References: <600470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600681#issuecomment-7616324847
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600681 --additional-package nixosTests.rundeck`
-Commit: `01e71387ae2cd5a8ff6a247b48495ba955da1a37`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.rundeck
-
-  ✅ 1 package built:
-
-- rundeck
+Merged into release-26.11 as 66a9b95664b79be8f06aa6db4d58e4d61224d2fe.
