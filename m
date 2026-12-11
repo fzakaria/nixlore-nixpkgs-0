@@ -1,39 +1,39 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] alephone-infinity: 20240510 -> 20260930
+Subject: [PATCH 1/1] python3Packages.fla-core: 0.6.0 -> 0.6.1
 Date: Fri, 11 Dec 2026 11:43:09 +0000
-Message-ID: <600745.patch.8c13cfed55b8@nixpkgs.nixlore.dev>
-In-Reply-To: <600745@nixpkgs.nixlore.dev>
-References: <600745@nixpkgs.nixlore.dev>
+Message-ID: <600746.patch.a0f3460a876d@nixpkgs.nixlore.dev>
+In-Reply-To: <600746@nixpkgs.nixlore.dev>
+References: <600746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600745/commits/8c13cfed55b811399ec128ef756368b3a71dc553
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600746/commits/a0f3460a876de9a1e442ec65647d4a684f9e626f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/al/alephone-infinity/package.nix | 4 ++--
+ pkgs/development/python-modules/fla-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/al/alephone-infinity/package.nix b/pkgs/by-name/al/alephone-infinity/package.nix
-index 139924feaabf..8c29a5375cb7 100644
---- a/pkgs/by-name/al/alephone-infinity/package.nix
-+++ b/pkgs/by-name/al/alephone-infinity/package.nix
-@@ -3,13 +3,13 @@
- alephone.makeWrapper rec {
-   pname = "marathon-infinity";
-   desktopName = "Marathon-Infinity";
--  version = "20240510";
-+  version = "20260930";
-   icon = alephone.icons + "/marathon-infinity.png";
+diff --git a/pkgs/development/python-modules/fla-core/default.nix b/pkgs/development/python-modules/fla-core/default.nix
+index 6ef49fc2e6e8..56b434e05d55 100644
+--- a/pkgs/development/python-modules/fla-core/default.nix
++++ b/pkgs/development/python-modules/fla-core/default.nix
+@@ -21,14 +21,14 @@
  
-   # nixpkgs-update: no auto update
-   zip = fetchurl {
-     url = "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${version}/MarathonInfinity-${version}-Data.zip";
--    hash = "sha256-+FPym4Avqzyo4cZtfYPHXCS+q21+g9AIdKOImkd/UjU=";
-+    hash = "sha256-eChoxd52Xo/FGboIoJNWYkdl8d939i5XECPwp2hYtWM=";
+ buildPythonPackage (finalAttrs: {
+   pname = "fla-core";
+-  version = "0.6.0";
++  version = "0.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fla-org";
+     repo = "flash-linear-attention";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-S09FoA3t1xnFKLimzqqcUKOJpuWHLXwq6dk3SIO1q9c=";
++    hash = "sha256-5zYE0KZyCcJ8oMTC7JM7O8SfGHquI14sjoobFtDplXo=";
    };
  
-   meta = {
+   # Upstream publishes two packages from the same repo: fla-core (fla/{ops,modules,utils}) and
