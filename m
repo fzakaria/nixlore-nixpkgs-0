@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "implr" <implr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tencentcloud-sdk-python: 3.1.223 -> 3.1.225
-Date: Fri, 11 Dec 2026 00:22:20 +0000
-Message-ID: <600568.patch.21440c6a8650@nixpkgs.nixlore.dev>
-In-Reply-To: <600568@nixpkgs.nixlore.dev>
-References: <600568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltfs: init at 2.4.9.1-10524
+Date: Fri, 11 Dec 2026 00:26:15 +0000
+Message-ID: <509379.rc4881354072@nixpkgs.nixlore.dev>
+In-Reply-To: <509379.rc3790001340@nixpkgs.nixlore.dev>
+References: <509379@nixpkgs.nixlore.dev> <509379.rc3790001340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600568/commits/21440c6a865015d005c4ff2d0d53d5c5736ef54d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379#discussion_r4881354072
+X-GitHub-Login: implr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/lt/ltfs/package.nix b/pkgs/by-name/lt/ltfs/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    autoconf
+> +    automake
+> +    autoreconfHook
+> +    icu78
+> +    libtool
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index ba55d9a7bdc1..d202434522b7 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.223";
-+  version = "3.1.225";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-p40MOEqPnCSZLqE0k20BOVLUnJyS7n7R0NQjAZ+snX0=";
-+    hash = "sha256-iZDi+OzHV9DguOL3so2SNLtfoIJdUCsJFY410CYK/Zs=";
-   };
- 
-   build-system = [ setuptools ];
+n/a, switched to cmake.
