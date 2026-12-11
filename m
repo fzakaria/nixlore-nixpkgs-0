@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: ask for nix-build reproducer instead of flake.nix
-Date: Fri, 11 Dec 2026 08:59:28 +0000
-Message-ID: <600679.rc4885466127@nixpkgs.nixlore.dev>
-In-Reply-To: <600679.rc4885319145@nixpkgs.nixlore.dev>
-References: <600679@nixpkgs.nixlore.dev> <600679.rc4885319145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.65.6 -> 0.65.8
+Date: Fri, 11 Dec 2026 08:59:31 +0000
+Message-ID: <556675.merged.1796979571@nixpkgs.nixlore.dev>
+In-Reply-To: <556675@nixpkgs.nixlore.dev>
+References: <556675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600679#discussion_r4885466127
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
-> @@ -62,27 +62,15 @@ body:
->        description: |
->          A reproducer that another person can run is the fastest way to get this fixed.
->  
-> -        Please paste a `flake.nix` that triggers the bug, pinned to the Nixpkgs revision you tested, and say which command triggers it.
-> +        Please paste a nix-build command line that triggers the bug, with pinned Nixpkgs revision.
-
-Thanks, applied.
+Merged into master as 0191fecc9a59a149d76ee5d5ff53372243b66fc7.
