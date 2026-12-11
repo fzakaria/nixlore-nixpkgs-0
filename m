@@ -1,50 +1,68 @@
-From: "proItheus" <proItheus@users.noreply.github.com>
+From: "proitheus" <me@mail.proitheus.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ankiAddons.field-reporter: init
-Date: Fri, 11 Dec 2026 05:36:38 +0000
-Message-ID: <600636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ankiAddons.field-reporter: init
+Date: Fri, 11 Dec 2026 05:36:39 +0000
+Message-ID: <600636.patch.9e69c99ffded@nixpkgs.nixlore.dev>
+In-Reply-To: <600636@nixpkgs.nixlore.dev>
+References: <600636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600636/commits/9e69c99ffdedaf4dc80ddd463b32947ff3e6325b
 X-GitHub-Login: proItheus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Previously AutoOrder, automate various commonly language learning/mining related Anki related tasks. As mentioned in various famous language learning guides like TheMoeWay.
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600636
-base-commit: 74cf570357c235e03e9e822696bec9ca519e1cf1
+ pkgs/by-name/an/anki/addons/default.nix       |  2 ++
+ .../an/anki/addons/field-reporter/default.nix | 28 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/an/anki/addons/field-reporter/default.nix
+
+diff --git a/pkgs/by-name/an/anki/addons/default.nix b/pkgs/by-name/an/anki/addons/default.nix
+index 7aadfabde19d..73b5098b7b8c 100644
+--- a/pkgs/by-name/an/anki/addons/default.nix
++++ b/pkgs/by-name/an/anki/addons/default.nix
+@@ -10,6 +10,8 @@
+ 
+   anki-quizlet-importer-extended = callPackage ./anki-quizlet-importer-extended { };
+ 
++  field-reporter = callPackage ./field-reporter { };
++
+   fsrs4anki-helper = callPackage ./fsrs4anki-helper { };
+ 
+   image-occlusion-enhanced = callPackage ./image-occlusion-enhanced { };
+diff --git a/pkgs/by-name/an/anki/addons/field-reporter/default.nix b/pkgs/by-name/an/anki/addons/field-reporter/default.nix
+new file mode 100644
+index 000000000000..a845704141a5
+--- /dev/null
++++ b/pkgs/by-name/an/anki/addons/field-reporter/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  fetchFromGitHub,
++  anki-utils,
++  nix-update-script,
++}:
++anki-utils.buildAnkiAddon (finalAttrs: {
++  pname = "field-reporter";
++  version = "0-unstable-2022-07-23";
++  src = fetchFromGitHub {
++    owner = "KamWithK";
++    repo = "FieldReporter";
++    rev = "10ebe8ccf6c20f8c41772f70dc9add2d33c54d4f";
++    sha256 = "5/cEv5f50/TYc+AnR0c+dVoNZkFhPKAHSgeyYhOapwM=";
++  };
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
++  meta = {
++    description = "Various commonly manually handled Anki language learning/mining related tasks automated (previously auto reorder)";
++    longDescription = "The default addon config will not work correctly! See https://github.com/KamWithK/FieldReporter/blob/master/config.md for config options";
++    homepage = "https://github.com/KamWithK/FieldReporter";
++    license = lib.licenses.unfree; # no clear license
++    maintainers = with lib.maintainers; [ proitheus ];
++  };
++})
