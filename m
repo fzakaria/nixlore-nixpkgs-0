@@ -1,48 +1,29 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] jitsi-videobridge: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:56:55 +0000
-Message-ID: <600718.patch.4ae3758220ea@nixpkgs.nixlore.dev>
-In-Reply-To: <600718@nixpkgs.nixlore.dev>
-References: <600718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixl: 1.5.2 -> 1.6.0
+Date: Fri, 11 Dec 2026 09:57:38 +0000
+Message-ID: <600707.c7616713934@nixpkgs.nixlore.dev>
+In-Reply-To: <600707@nixpkgs.nixlore.dev>
+References: <600707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600718/commits/4ae3758220eab3e9b2602d68e94ee0f4523055ab
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600707#issuecomment-7616713934
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jitsi-videobridge/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ji/jitsi-videobridge/package.nix b/pkgs/by-name/ji/jitsi-videobridge/package.nix
-index 4a74a2d7b7c0..c1d3adb3cb04 100644
---- a/pkgs/by-name/ji/jitsi-videobridge/package.nix
-+++ b/pkgs/by-name/ji/jitsi-videobridge/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   makeWrapper,
-   dpkg,
-+  bashNonInteractive,
-   jre_headless,
-   openssl,
-   nixosTests,
-@@ -19,11 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontBuild = true;
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     dpkg
-     makeWrapper
-   ];
- 
-+  # Shebangs of jvb.sh and the other scripts
-+  buildInputs = [ bashNonInteractive ];
-+
-   installPhase = ''
-     runHook preInstall
-     substituteInPlace usr/share/jitsi-videobridge/jvb.sh \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600707 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `3bc00082a97fec0fcb719d50547a8c83fe32b99b`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- nixl
+- python314Packages.nixl
+- python313Packages.nixl
