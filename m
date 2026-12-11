@@ -1,19 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] the-island-of-linux: init at 1.1.3
-Date: Fri, 11 Dec 2026 08:18:40 +0000
-Message-ID: <600246.r6295295237@nixpkgs.nixlore.dev>
-In-Reply-To: <600246@nixpkgs.nixlore.dev>
-References: <600246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix60.*: Drop
+Date: Fri, 11 Dec 2026 08:20:36 +0000
+Message-ID: <591252.c7614448776@nixpkgs.nixlore.dev>
+In-Reply-To: <591252@nixpkgs.nixlore.dev>
+References: <591252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246#pullrequestreview-6295295237
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591252#issuecomment-7614448776
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+I think we can drop it, at least it will prompt users to migrate before it is really EOL.
