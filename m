@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Fri, 04 Dec 2026 22:24:30 +0000
-Message-ID: <432526.r6197629760@nixpkgs.nixlore.dev>
-In-Reply-To: <432526@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-fsm-2: 4.2.4 -> 4.3.0
+Date: Fri, 11 Dec 2026 10:04:16 +0000
+Message-ID: <588416.merged.1796983456@nixpkgs.nixlore.dev>
+In-Reply-To: <588416@nixpkgs.nixlore.dev>
+References: <588416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#pullrequestreview-6197629760
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588416
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I really don't like blocking on stuff like this, but yea on rereview this is actually pretty hard to follow and there's a bit of cruft that's easily removed
+Merged into master as b73c48099754285d39f1e5ba73ac76c7dc9974ce.
