@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] cinny{,-desktop}: 5.0.1 -> 5.0.2
-Date: Fri, 11 Dec 2026 03:36:54 +0000
-Message-ID: <600575.c7608905942@nixpkgs.nixlore.dev>
-In-Reply-To: <600575@nixpkgs.nixlore.dev>
-References: <600575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spork: init at 1.3.0
+Date: Fri, 11 Dec 2026 03:37:41 +0000
+Message-ID: <600433.c7608919518@nixpkgs.nixlore.dev>
+In-Reply-To: <600433@nixpkgs.nixlore.dev>
+References: <600433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600575#issuecomment-7608905942
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600433#issuecomment-7608919518
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rebmit wants to merge this PR.
+> This looks good
+> 
+> A future pr could create a build hook for Janet to make some of this stuff easier…
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: rebmit is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: rebmit is a maintainer of all touched packages on the release-26.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Thank you for the review. Re build hook: I just realized there _is_ a PR for this https://github.com/NixOS/nixpkgs/pull/600092 but this looks like it needs more polishing. I'll leave it to the discretion of the comitter to merge this or not -- I'm 100% open to this being repacked with Janet builder from the PR.
