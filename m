@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] cinny{,-desktop}: 5.0.1 -> 5.0.2
-Date: Fri, 11 Dec 2026 03:43:10 +0000
-Message-ID: <600575.merged.1796960590@nixpkgs.nixlore.dev>
-In-Reply-To: <600575@nixpkgs.nixlore.dev>
-References: <600575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/movim: finalPackage pattern + minor fixups
+Date: Fri, 11 Dec 2026 03:45:49 +0000
+Message-ID: <591174.rc4882812505@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.rc4878377848@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.rc4878377848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600575
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4882812505
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 040f28602516146eb739924a07ee5296e677343c.
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -875,9 +876,9 @@ in
+> [...]
+> -          MOVIM_VERSION="${package.version}"
+> +          MOVIM_VERSION="${cfg.finalPackage.version}"
+>            if [[ ! -f "${cfg.dataDir}/.migration-version" ]] || [[ "$MOVIM_VERSION" != "$(<${cfg.dataDir}/.migration-version)" ]]; then
+> -            ${package}/bin/movim-composer movim:migrate && echo $MOVIM_VERSION > ${cfg.dataDir}/.migration-version
+> +            ${cfg.finalPackage}/bin/movim-composer movim:migrate && echo $MOVIM_VERSION > ${cfg.dataDir}/.migration-version
+>            fi
+>          ''
+>          + lib.optionalString (podConfigFlags != "") (
+
+Yeah, I don’t know _what_ the original idea is here—let me take a look…
