@@ -1,45 +1,17 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pipes: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:26:55 +0000
-Message-ID: <600701.patch.4c8413328964@nixpkgs.nixlore.dev>
-In-Reply-To: <600701@nixpkgs.nixlore.dev>
-References: <600701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.14.0 -> 1.14.1
+Date: Fri, 11 Dec 2026 09:26:56 +0000
+Message-ID: <600540.r6296200196@nixpkgs.nixlore.dev>
+In-Reply-To: <600540@nixpkgs.nixlore.dev>
+References: <600540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600701/commits/4c8413328964c58192191c1287587847202e699d
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600540#pullrequestreview-6296200196
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pipes/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/pi/pipes/package.nix b/pkgs/by-name/pi/pipes/package.nix
-index 77aeedd5bc64..6b0e1c20c772 100644
---- a/pkgs/by-name/pi/pipes/package.nix
-+++ b/pkgs/by-name/pi/pipes/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   makeWrapper,
-+  bashNonInteractive,
-   coreutils,
-   ncurses,
- }:
-@@ -18,8 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-856OWlnNiGB20571TJg7Ayzcz4r6NqdW5DMDiim09mc=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  # Shebang of the wrapped pipes.sh
-+  buildInputs = [ bashNonInteractive ];
-+
-   installPhase = ''
-     mkdir $out -p
-     make PREFIX=$out/ install
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
