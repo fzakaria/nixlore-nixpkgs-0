@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gi-crystal: 0.26.0 -> 0.26.1
-Date: Fri, 11 Dec 2026 00:31:57 +0000
-Message-ID: <600569.patch.93f11441eb5c@nixpkgs.nixlore.dev>
-In-Reply-To: <600569@nixpkgs.nixlore.dev>
-References: <600569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: use mold over ld.gold
+Date: Fri, 11 Dec 2026 00:32:38 +0000
+Message-ID: <600559.c7605411610@nixpkgs.nixlore.dev>
+In-Reply-To: <600559@nixpkgs.nixlore.dev>
+References: <600559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600569/commits/93f11441eb5c5c448f5a1818ee0cd99638669b72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600559#issuecomment-7605411610
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gi-crystal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gi-crystal/package.nix b/pkgs/by-name/gi/gi-crystal/package.nix
-index 501f2395e6cf..c4bde24720f6 100644
---- a/pkgs/by-name/gi/gi-crystal/package.nix
-+++ b/pkgs/by-name/gi/gi-crystal/package.nix
-@@ -7,13 +7,13 @@
- }:
- crystal.buildCrystalPackage rec {
-   pname = "gi-crystal";
--  version = "0.26.0";
-+  version = "0.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "hugopl";
-     repo = "gi-crystal";
-     rev = "v${version}";
--    hash = "sha256-/N4byXwWTKvqcXcABrvN2ei2ExQqgoMhbTZr7wHvw7E=";
-+    hash = "sha256-QFddHin2xIwIOxEMnaKY92KVC/CqIhH00Ml89ay5gvc=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600559`
+Commit: `99103fe226cdee1ef630c66d81189dfb3a964126`
+
+---
+### `x86_64-linux`
+
+  ✅ 41 packages built:
+
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-gw
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.orftvthek
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.pvr-vdr-vnsi
+- kodiPackages.screensaver-asteroids
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-rar
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-fishbmc
+- kodiPackages.visualization-goom
+- kodiPackages.visualization-matrix
+- kodiPackages.visualization-pictureit
+- kodiPackages.visualization-projectm
+- kodiPackages.visualization-shadertoy
+- kodiPackages.visualization-spectrum
+- kodiPackages.visualization-starburst
+- kodiPackages.visualization-waveform
+- kodiPackages.youtube
