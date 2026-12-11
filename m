@@ -1,27 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] bitwig-studio-beta: init at 6.2 Beta 1
-Date: Fri, 11 Dec 2026 06:10:59 +0000
-Message-ID: <600436.r6293917912@nixpkgs.nixlore.dev>
-In-Reply-To: <600436@nixpkgs.nixlore.dev>
-References: <600436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright-chromium: init at 156.0.8078.4
+Date: Fri, 11 Dec 2026 06:12:28 +0000
+Message-ID: <572572.c7611870862@nixpkgs.nixlore.dev>
+In-Reply-To: <572572@nixpkgs.nixlore.dev>
+References: <572572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#pullrequestreview-6293917912
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572#issuecomment-7611870862
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211061059.mTk10Y-SCMHB1tEijA1x4TGjSDRoBANfe58F4vYenLo@z>
 
-Thanks for contributing to the documentation.
+That makes sense, thanks for explaining. The CfT bundle ID requirement is a good reason. Let's go with the passthru. Here's roughly what I have in mind for `pkgs/development/web/playwright/chromium.nix`:
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+```diff
+-  # Playwright expects different directory names for different architectures:
+-  # - linux-x64 expects: chrome-linux64
+-  # - linux-arm64 expects: chrome-linux-arm64
+-  chromeDir =
+-    {
+-      x86_64-linux = "chrome-linux64";
+-      aarch64-linux = "chrome-linux-arm64";
+-    }
+-    .${system} or throwSystem;
++  # Path of the browser executable relative to the component root.
++  # Playwright expects these directory names per platform.
++  executables = {
++    x86_64-linux = "chrome-linux64/chrome";
++    aarch64-linux = "chrome-linux-arm64/chrome";
++    aarch64-darwin = "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
++  };
++  executable = executables.${system} or throwSystem;
++  chromeDir = builtins.dirOf executable;
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+-  chromium-linux = stdenv.mkDerivation {
++  chromium-linux = stdenv.mkDerivation (finalAttrs: {
+     name = "playwright-chromium";
+@@
+       ln -s -t "$out/${chromeDir}" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
+     '';
+-  };
++
++    passthru.executablePath = "${finalAttrs.finalPackage}/${executable}";
++  });
+   chromium-darwin = fetchzip {
+     inherit (download) url stripRoot;
++    passthru.executablePath = "${chromium-darwin}/${executable}";
+```
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+You'd then use `${playwright-driver.components.chromium.executablePath}` directly. I checked that it evaluates on all three systems, runs on aarch64-darwin (`Google Chrome for Testing 156.0.8078.4`), and doesn't change any derivation hashes.
+
+Could you open a new PR with this change? Then we can close this one. Please leave license metadata out of it, since marking the component unfree would affect all `playwright-driver.browsers` users.
