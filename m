@@ -1,22 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: rename fetchzip -> fetchArchive
-Date: Fri, 11 Dec 2026 08:55:31 +0000
-Message-ID: <142204.rc4885424711@nixpkgs.nixlore.dev>
-In-Reply-To: <142204.patch.ff251ce4a0db@nixpkgs.nixlore.dev>
-References: <142204@nixpkgs.nixlore.dev> <142204.patch.ff251ce4a0db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sis: init at 1.0.1
+Date: Fri, 11 Dec 2026 08:57:22 +0000
+Message-ID: <600240.rc4885443560@nixpkgs.nixlore.dev>
+In-Reply-To: <600240.rc4878121126@nixpkgs.nixlore.dev>
+References: <600240@nixpkgs.nixlore.dev> <600240.rc4878121126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142204#discussion_r4885424711
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600240#discussion_r4885443560
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -235,6 +235,7 @@ mapAliases ({
->    fastnlo = fastnlo_toolkit; # added 2021-04-24
->    fedora-coreos-config-transpiler = throw "fedora-coreos-config-transpiler has been renamed to 'butane'."; # added 2021-04-13
->    fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H.";
-> +  fetchzip = fetchArchive;
+> diff --git a/pkgs/by-name/si/sis/package.nix b/pkgs/by-name/si/sis/package.nix
+> @@ -0,0 +1,36 @@
+> +{
 
-Add "added YYYY-MM-DD" comment?
+An application that simply breaks during runtime is a sign that someone has done a truly sloppy job with the programming. Something like this must not happen. Furthermore, the fact that you marked "Basic functionality of all binary files, usually in ./result/bin/." as confirmed is nothing short of fraud! This is not acceptable!
