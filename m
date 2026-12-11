@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] humanbound: 2.16.0 -> 2.17.0
-Date: Fri, 11 Dec 2026 08:10:52 +0000
-Message-ID: <600667.c7614243639@nixpkgs.nixlore.dev>
-In-Reply-To: <600667@nixpkgs.nixlore.dev>
-References: <600667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keba-kecontact: 1.3.0 -> 4.3.2
+Date: Fri, 11 Dec 2026 08:11:33 +0000
+Message-ID: <600668.c7614258193@nixpkgs.nixlore.dev>
+In-Reply-To: <600668@nixpkgs.nixlore.dev>
+References: <600668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600667#issuecomment-7614243639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600668#issuecomment-7614258193
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,41 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 600667`
-Commit: `fdf570e950c32402b0bcd1569b053c6d044c06ef`
+Command: `nixpkgs-review pr 600668`
+Commit: `c0edc843612be4b7d3e7e18c6b1bbc5180bd27e4`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ❌ 1 package failed to build:
 
-- humanbound
+- tests.home-assistant-components.keba
+
+  ✅ 2 packages built:
+
+- python313Packages.keba-kecontact
+- python314Packages.keba-kecontact
+
+---
+
+tests.home-assistant-components.keba
+<pre>ERROR tests/components/keba/test_binary_sensor.py::test_charging_state[True-charging-on] - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_binary_sensor.py::test_charging_state[False-error-off] - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_binary_sensor.py::test_failsafe_mode_is_inverted[False-on] - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_binary_sensor.py::test_failsafe_mode_is_inverted[True-off] - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_setup - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_setup_disables_failsafe_by_default - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_setup_applies_configured_failsafe[keba_config0] - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_setup_failsafe_rejected - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_setup_unreachable_station - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_setup_without_serial - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_polls_every_refresh_interval - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_refresh_interval_has_a_floor[2-5] - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_refresh_interval_has_a_floor[5-5] - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_refresh_interval_has_a_floor[30-30] - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_init.py::test_command_switches_to_fast_polling - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_sensor.py::test_sensors - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_sensor.py::test_sensors_follow_the_station - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_sensor.py::test_charging_power_attributes - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+ERROR tests/components/keba/test_sensor.py::test_max_current_hardware_attribute - AttributeError: &lt;class &#x27;keba_kecontact.connection.KebaKeContact&#x27;&gt; does not ...
+============================== 25 errors in 2.65s ==============================</pre>
