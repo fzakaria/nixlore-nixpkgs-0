@@ -1,26 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchgit: fetch tags reproducibly and allow unstable version package to use `git describe`
-Date: Tue, 08 Dec 2026 22:13:34 +0000
-Message-ID: <466743.r6250467206@nixpkgs.nixlore.dev>
-In-Reply-To: <466743@nixpkgs.nixlore.dev>
-References: <466743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/movim: finalPackage pattern + minor fixups
+Date: Fri, 11 Dec 2026 03:45:49 +0000
+Message-ID: <591174.rc4882812505@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.rc4878377848@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.rc4878377848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466743#pullrequestreview-6250467206
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4882812505
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211034549.MGPox6aKF-Z2ZkbdMjCBLTFMvWoy00qquKDSg-Zs404@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -875,9 +876,9 @@ in
+> [...]
+> -          MOVIM_VERSION="${package.version}"
+> +          MOVIM_VERSION="${cfg.finalPackage.version}"
+>            if [[ ! -f "${cfg.dataDir}/.migration-version" ]] || [[ "$MOVIM_VERSION" != "$(<${cfg.dataDir}/.migration-version)" ]]; then
+> -            ${package}/bin/movim-composer movim:migrate && echo $MOVIM_VERSION > ${cfg.dataDir}/.migration-version
+> +            ${cfg.finalPackage}/bin/movim-composer movim:migrate && echo $MOVIM_VERSION > ${cfg.dataDir}/.migration-version
+>            fi
+>          ''
+>          + lib.optionalString (podConfigFlags != "") (
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+~~Yeah, I don’t know _what_ the original idea is here; let me take a look…~~
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Ah, this is part `movim-data-setup`. Flags set in the NixOS config will set the config in the DB. If there is no config, then the commend needs to run. If the command isn’t run, then yeah, we don’t need these flags applied.
