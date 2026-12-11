@@ -11,5 +11,6 @@ X-GitHub-Login: shibahex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211031505.36SYJkXkVLmkuG7bJX8uQ14cuM0C8Mk3uHzr1SxQdIo@z>
 
-this had an approval half broken and now its fully broken, might have to just update everything
+this had an approval with half the features broken and now its fully broken, might have to just update everything, and handle the gamescope fork dependency better to avoid breaking.
