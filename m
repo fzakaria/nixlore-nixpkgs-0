@@ -1,55 +1,52 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteto: 3.25.0 -> 3.26.0
-Date: Fri, 11 Dec 2026 02:10:33 +0000
-Message-ID: <600588.patch.85e287bc15ee@nixpkgs.nixlore.dev>
-In-Reply-To: <600588@nixpkgs.nixlore.dev>
-References: <600588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] okteto: 3.25.0 -> 3.26.0
+Date: Fri, 11 Dec 2026 02:10:32 +0000
+Message-ID: <600588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600588/commits/85e287bc15ee3ff506d4c5a14a4c5a4145add769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600588
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211021032.HWp94WYUHpPidVdkLiQ1aKjAJ-HDIDwnEyoQTSm3Ttg@z>
 
-Assisted-by: Pi (DeepSeek V4.1 Flash)
+AI-disclosure: Implemented with the Pi agent using Muse Ember 1.1.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ok/okteto/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ok/okteto/package.nix b/pkgs/by-name/ok/okteto/package.nix
-index 1f1778bdc0ea..084b1b120c80 100644
---- a/pkgs/by-name/ok/okteto/package.nix
-+++ b/pkgs/by-name/ok/okteto/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "okteto";
--  version = "3.25.0";
-+  version = "3.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "okteto";
-     repo = "okteto";
-     tag = finalAttrs.version;
--    hash = "sha256-zXjaYUevyzwkQI1Xd4j6dZJigg+D+KuMExrmxS15a5w=";
-+    hash = "sha256-UghXNUZO6UPKM/fiLwFVZYWGTuiHDw5dx6dGoedma9k=";
-   };
- 
--  vendorHash = "sha256-CroivLnXbHU1oqytgpKsuOHG0mbGn0DUSXslUpmndiA=";
-+  vendorHash = "sha256-wyio/31qaJew0AYgGMaeI2kPc68oDruRl0TX1HqrSFU=";
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -64,6 +64,11 @@ buildGoModule (finalAttrs: {
-         "Test_translateJobWithVolumes"
-         "Test_translateService"
-         "TestProtobufTranslator_Translate_Success"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+        # Go on darwin reports x509 errors as `OSStatus -26276` instead of the
-+        # Linux `certificate signed by unknown authority` string asserted here
-+        "TestInternalAPIHTTPClientDoesNotTrustTheCertificateWithoutIt"
-       ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/600588
+base-commit: d879335687195b28fcf7d9d64fd03d91b9668681
