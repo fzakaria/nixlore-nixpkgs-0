@@ -1,29 +1,15 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edn-c: init at 0-unstable-2026-12-04
-Date: Fri, 11 Dec 2026 09:45:02 +0000
-Message-ID: <597937.rc4885949814@nixpkgs.nixlore.dev>
-In-Reply-To: <597937.patch.91cd250e91aa@nixpkgs.nixlore.dev>
-References: <597937@nixpkgs.nixlore.dev> <597937.patch.91cd250e91aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycli: Fix build
+Date: Fri, 11 Dec 2026 10:19:33 +0000
+Message-ID: <600724.c7617223371@nixpkgs.nixlore.dev>
+In-Reply-To: <600724@nixpkgs.nixlore.dev>
+References: <600724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#discussion_r4885949814
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600724#issuecomment-7617223371
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211094502.cVUTWEDSrFIG_3UG8T-EKihK5cj6zD-Vb7EWILkzDHc@z>
 
-> diff --git a/pkgs/by-name/ed/edn-c/package.nix b/pkgs/by-name/ed/edn-c/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  '';
-> +
-> +  passthru.tests = {
-> +    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +  };
-> +
-> +  meta = {
-> +    description = "Fast, zero-copy EDN (Extensible Data Notation) reader and writer written in C11 with SIMD acceleration";
-
-homepage = "https://github.com/DotFox/edn.c";
-changelog = "https://github.com/DotFox/edn.c/releases/tag/v${finalAttrs.version}"; #did not find a release, so for now the first line should be in there
+Needs to be backported to 26.11
