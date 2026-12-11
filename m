@@ -1,56 +1,82 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "cktiel" <tiel@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] dotnet-{sdk,runtime,aspnetcore}: 8 -> 10
-Date: Fri, 11 Dec 2026 05:36:04 +0000
-Message-ID: <600635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bms-to-osu: use dotnet 10
+Date: Fri, 11 Dec 2026 05:36:05 +0000
+Message-ID: <600635.patch.422f03984db9@nixpkgs.nixlore.dev>
+In-Reply-To: <600635@nixpkgs.nixlore.dev>
+References: <600635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600635/commits/422f03984db92fff84c7f07378188d18d3e21823
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #599548 to `release-26.11`. The automatic backport failed because of a release notes conflict.
-
-Changes from the original:
-
-- The release note goes in `rl-2611.section.md` instead of `rl-2705.section.md`.
-- Also backports #596971 (`bms-to-osu: use dotnet 10`) as the first commit. Without it, `bms-to-osu` fails to restore its .NET 8 runtime packs once the default SDK is 10.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 16fcd4dab1ca7ad46767b0440770e5d43532a0bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600635
-base-commit: bdd1ef33172488131e817c9546ba768658b57172
+ pkgs/by-name/bm/bms-to-osu/deps.json   | 15 ---------------
+ pkgs/by-name/bm/bms-to-osu/package.nix | 13 +++++++++++++
+ 2 files changed, 13 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/bm/bms-to-osu/deps.json b/pkgs/by-name/bm/bms-to-osu/deps.json
+index 567b37a938f6..42879dfaf8f5 100644
+--- a/pkgs/by-name/bm/bms-to-osu/deps.json
++++ b/pkgs/by-name/bm/bms-to-osu/deps.json
+@@ -54,26 +54,11 @@
+     "version": "0.17.1",
+     "hash": "sha256-sVuArQwL2dzytCei2fhCNg1Bcm4vntPb+PpXStk3rqM="
+   },
+-  {
+-    "pname": "System.Diagnostics.DiagnosticSource",
+-    "version": "6.0.0",
+-    "hash": "sha256-RY9uWSPdK2fgSwlj1OHBGBVo3ZvGQgBJNzAsS5OGMWc="
+-  },
+-  {
+-    "pname": "System.Runtime.CompilerServices.Unsafe",
+-    "version": "6.0.0",
+-    "hash": "sha256-bEG1PnDp7uKYz/OgLOWs3RWwQSVYm+AnPwVmAmcgp2I="
+-  },
+   {
+     "pname": "System.Text.Encoding.CodePages",
+     "version": "6.0.0",
+     "hash": "sha256-nGc2A6XYnwqGcq8rfgTRjGr+voISxNe/76k2K36coj4="
+   },
+-  {
+-    "pname": "System.ValueTuple",
+-    "version": "4.5.0",
+-    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
+-  },
+   {
+     "pname": "Terminal.Gui",
+     "version": "1.7.2",
+diff --git a/pkgs/by-name/bm/bms-to-osu/package.nix b/pkgs/by-name/bm/bms-to-osu/package.nix
+index 457eaa17e51d..d52e6ebb1097 100644
+--- a/pkgs/by-name/bm/bms-to-osu/package.nix
++++ b/pkgs/by-name/bm/bms-to-osu/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildDotnetModule,
++  dotnetCorePackages,
+   ncurses,
+   ffmpeg,
+ }:
+@@ -17,6 +18,18 @@ buildDotnetModule {
+     hash = "sha256-JaehaKjV2fGyH6hAKwoo0t2B+hRWOjpQoIJpZq8J8C8=";
+   };
+ 
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++
++  patchPhase = ''
++    substituteInPlace BmsToOsu/BmsToOsu.csproj \
++      --replace-fail net8.0 net10
++  '';
++
++  dotnetFlags = [
++    "-p:TargetFramework=net10.0"
++  ];
++
+   makeWrapperArgs = [
+     "--suffix"
+     "PATH"
