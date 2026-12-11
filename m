@@ -1,28 +1,51 @@
-From: "VincentRavera" <VincentRavera@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 26.11 Upgrade destroyed my system (GRUB error: symbol grub_memcpy not found)
+Subject: [PATCH 0/1] humanbound: 2.16.0 -> 2.17.0
 Date: Fri, 11 Dec 2026 08:02:05 +0000
-Message-ID: <597629.c7614054149@nixpkgs.nixlore.dev>
-In-Reply-To: <597629@nixpkgs.nixlore.dev>
-References: <597629@nixpkgs.nixlore.dev>
+Message-ID: <600667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597629#issuecomment-7614054149
-X-GitHub-Login: VincentRavera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600667
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#
+Changelog: https://github.com/humanbound/humanbound/blob/refs/tags/v2.17.0/CHANGELOG.md
 
-> > Wonder what can cause this, and why it not a issue every body has.
-> 
-> Since [#507588](https://github.com/NixOS/nixpkgs/pull/507588) all user services with changed configuration get restarted including the desktop session. This is a fatal flaw. I don't understand why no one catched it in unstable or beta. They might just be used to having an unstable system. It needs to be fixed per desktor or window manager and we have like 40 and there is no coordinated effort to bring them to the same quality standard, so most don't work well. I have tested many desktops and created issues and some issues i created in 2017 are still open, ever security related ones.
-> 
-> [@VincentRavera](https://github.com/VincentRavera) which desktop do you use?
+## Things done
 
-I was using GNOME.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-(still I don't get how `restarting a systemd service (desktop)` and `/boot beeing borked so much that grub cannot launch` are linked but if we are the only 2 souls to have the issue i can live with that)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-In my case I did not have any services failed during upgrade, just a borked /boot.
-Maybe we had 2 different issues with same consequence/fix ?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600667
+base-commit: 853afc3cf1b47e993add5d8de1c1cf9bf5805465
