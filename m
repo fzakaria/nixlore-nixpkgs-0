@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.linode-api4: 5.49.0 -> 5.50.0
-Date: Fri, 11 Dec 2026 09:52:38 +0000
-Message-ID: <600670.merged.1796982758@nixpkgs.nixlore.dev>
-In-Reply-To: <600670@nixpkgs.nixlore.dev>
-References: <600670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edn-c: init at 0-unstable-2026-12-04
+Date: Fri, 11 Dec 2026 09:45:02 +0000
+Message-ID: <597937.rc4885949814@nixpkgs.nixlore.dev>
+In-Reply-To: <597937.patch.f0d49ccc9611@nixpkgs.nixlore.dev>
+References: <597937@nixpkgs.nixlore.dev> <597937.patch.f0d49ccc9611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600670
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#discussion_r4885949814
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211094502.Uuq9mxZdPtSW4Uuy0FGZSG0_o4mTZ6UBbEIcOc3lAmA@z>
 
-Merged into master as f53947ee555cd5dd97b1f8cc1daa3548d01054a8.
+> diff --git a/pkgs/by-name/ed/edn-c/package.nix b/pkgs/by-name/ed/edn-c/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests = {
+> +    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+> +  };
+> +
+> +  meta = {
+> +    description = "Fast, zero-copy EDN (Extensible Data Notation) reader and writer written in C11 with SIMD acceleration";
+
+homepage = "https://github.com/DotFox/edn.c";
+changelog = "https://github.com/DotFox/edn.c/releases/tag/v${finalAttrs.version}"; #did not find a release, so for now the first line should be in there
