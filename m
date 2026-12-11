@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] alephone: 1.11 -> 1.11.1
-Date: Fri, 11 Dec 2026 11:43:06 +0000
-Message-ID: <600745.patch.bbb1bc7c2da3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] alephone-marathon: 20240510 -> 20260930
+Date: Fri, 11 Dec 2026 11:43:07 +0000
+Message-ID: <600745.patch.973e973438f1@nixpkgs.nixlore.dev>
 In-Reply-To: <600745@nixpkgs.nixlore.dev>
 References: <600745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600745/commits/bbb1bc7c2da3537ecd54152801a0f96b52b3c89d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600745/commits/973e973438f1058251d177375e46f5807af95d9b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/al/alephone/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/al/alephone-marathon/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/al/alephone/package.nix b/pkgs/by-name/al/alephone/package.nix
-index 5df2542d7234..444f99b76205 100644
---- a/pkgs/by-name/al/alephone/package.nix
-+++ b/pkgs/by-name/al/alephone/package.nix
-@@ -36,15 +36,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "icons"
-   ];
-   pname = "alephone";
--  version = "1.11";
-+  version = "1.11.1";
+diff --git a/pkgs/by-name/al/alephone-marathon/package.nix b/pkgs/by-name/al/alephone-marathon/package.nix
+index 7075e0104457..c83746cf0b57 100644
+--- a/pkgs/by-name/al/alephone-marathon/package.nix
++++ b/pkgs/by-name/al/alephone-marathon/package.nix
+@@ -3,13 +3,13 @@
+ alephone.makeWrapper rec {
+   pname = "marathon";
+   desktopName = "Marathon";
+-  version = "20240510";
++  version = "20260930";
+   icon = alephone.icons + "/marathon.png";
  
-   src = fetchurl {
-     url =
-       let
--        date = "20250829";
-+        date = "20260930";
-       in
-       "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${date}/AlephOne-${date}.tar.bz2";
--    hash = "sha256-58RHA0qjXdhcpoNt2DZwNMT0USqg0U6XgdcDOUYJiAY=";
-+    hash = "sha256-IxFMP0tCqb518DnDPmiPy7uhpfQyHoNUhKGmdDcirHM=";
+   # nixpkgs-update: no auto update
+   zip = fetchurl {
+     url = "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${version}/Marathon-${version}-Data.zip";
+-    hash = "sha256-shZ82e7veaaT/petxDQ8Fd7YtJPmTgxSCStf0kGfrFs=";
++    hash = "sha256-1Zjar34wDfbHCX5gO31oMHxKLKZkiMvkNs2I1d4j+E4=";
    };
  
-   nativeBuildInputs = [
+   meta = {
