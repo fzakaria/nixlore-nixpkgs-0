@@ -1,52 +1,57 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/ISSUE_TEMPLATE: ask for nix-build reproducer instead of flake.nix
-Date: Fri, 11 Dec 2026 08:35:03 +0000
-Message-ID: <600679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/ISSUE_TEMPLATE: ask for nix-build reproducer instead of flake.nix
+Date: Fri, 11 Dec 2026 08:35:04 +0000
+Message-ID: <600679.patch.2ce80be532eb@nixpkgs.nixlore.dev>
+In-Reply-To: <600679@nixpkgs.nixlore.dev>
+References: <600679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600679/commits/2ce80be532ebd11f879f7f354d0cbc05c701ec33
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Flakes is an *experimental* Nix feature; we shouldn't actively push
 users to enable it.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600679
-base-commit: 9fc0b72917e4f23fa3e8452f1acf37da4479245f
+ .github/ISSUE_TEMPLATE/01_bug_report.yml | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
+
+diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+index afe79c62de1b..c3993ba9225f 100644
+--- a/.github/ISSUE_TEMPLATE/01_bug_report.yml
++++ b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+@@ -62,27 +62,15 @@ body:
+       description: |
+         A reproducer that another person can run is the fastest way to get this fixed.
+ 
+-        Please paste a `flake.nix` that triggers the bug, pinned to the Nixpkgs revision you tested, and say which command triggers it.
++        Please paste a nix-build command line that triggers the bug, with pinned Nixpkgs revision:
+ 
+-        ```nix
+-        {
+-          inputs.nixpkgs.url = "github:NixOS/nixpkgs/REVISION";
+-
+-          outputs =
+-            { nixpkgs, ... }:
+-            let
+-              system = "x86_64-linux";
+-              pkgs = nixpkgs.legacyPackages.${system};
+-            in
+-            {
+-              packages.${system}.default = pkgs.PACKAGENAME;
+-            };
+-        }
++        ```bash
++        nix-build -E 'let nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/GIT_COMMIT_ID.tar.gz"; pkgs = import nixpkgs { config = {}; overlays = []; }; in pkgs.PACKAGE'
+         ```
+ 
+-        If the reproducer needs more files than `flake.nix`, link to them in **Steps to reproduce**.
++        If the Nix expression is too big for a simple command line, put it in one or more files and link to them in **Steps to reproduce**.
+ 
+-        If this bug cannot be reduced to a flake, leave this empty and make sure **Steps to reproduce** gives a reviewer everything they need to see it themselves.
++        If this bug cannot be reduced to a Nix expression, leave this empty and make sure **Steps to reproduce** gives a reviewer everything they need to see it themselves.
+       render: "nix"
+     validations:
+       required: false
